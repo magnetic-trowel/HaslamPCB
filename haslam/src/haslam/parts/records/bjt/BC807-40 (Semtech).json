@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC807-40 (Semtech)",
+ "manufacturer": "Semtech",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "BC807-40 (Semtech): 45 V 500 mA PNP transistor in SOT-23; hFE 250-600 (IC 100 mA), VCE(sat) 0.7 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "Semtech BC807-40 (Semtech)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2cd9fca6b9e640ee8c68f36b048f0114.pdf?productCode=C85076",
+   "revision": "Rev. 01, 13/09/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0352afb7e7e5f72d1213e939516798dca0480d97bbefe89091181c2d5f38d698"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Semtech TO-236)",
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "loc": "p. 1 pin list",
+  "note": "The sheet has no outline drawing.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 45.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 250.0,
+   "max": 600.0,
+   "cond": "IC 100 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.7,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 1.2,
+   "cond": "IC 500 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 80.0,
+   "cond": "IC 10 mA, VCE 5 V, f 50 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 9.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet has no drawing."
+  },
+  {
+   "key": "body_mm",
+   "reason": "The sheet has no drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

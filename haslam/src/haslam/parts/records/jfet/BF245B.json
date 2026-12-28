@@ -1,0 +1,157 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BF245B",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BF245B: N-channel VHF JFET, 30 V, TO-92-3 (TO-226, onsemi CASE 29-11).",
+ "family": "onsemi BF245, N-channel VHF and UHF JFET",
+ "variants": [
+  {
+   "mpn": "BF245A",
+   "note": "own record"
+  },
+  {
+   "mpn": "BF245B",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/bf245a-d.pdf",
+   "revision": "June, 2001 – Rev. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "4c7b8233c4266515470e88cf33a1057ef1b4afee97643e76fc60d263e3e11a37"
+  }
+ ],
+ "package": {
+  "name": "TO-92-3 (TO-226, onsemi CASE 29-11)",
+  "body_mm": [
+   4.83,
+   3.69,
+   5.33
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "src": "ds",
+  "loc": "p. 7 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.5,
+   "max": 8.0,
+   "cond": "VDS 15 V, ID 10 nA, all groups together",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 6.0,
+   "max": 15.0,
+   "cond": "VDS 15 V, group B",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 5.0,
+   "cond": "VGS 20 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.003,
+   "max": 0.0065,
+   "cond": "VDS 15 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 3.0,
+   "cond": "VDS 20 V, VGS -1 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 0.7,
+   "cond": "VDS 20 V, VGS -1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "storage channel temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_max_mA": {
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_200uA_V": {
+   "min": 1.6,
+   "max": 3.8,
+   "cond": "gate voltage at VDS 15 V, ID 200 µA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives no noise voltage density."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "id_vs_vds",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

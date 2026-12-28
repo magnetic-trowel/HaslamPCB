@@ -1,0 +1,670 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "C4D05120E",
+ "manufacturer": "Wolfspeed",
+ "class": "diode",
+ "status": "research record",
+ "summary": "C4D05120E: 1200 V 5 A silicon carbide Schottky diode in TO-252-2; VF 1.4 V typ (IF 5 A), IR 150 uA max at 25 C, CJ 390 pF, no SPICE model.",
+ "family": "Wolfspeed C4D series, silicon carbide (SiC) Schottky diode, 4th generation",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c0aaf13f46f37ef43db358f47424d93.pdf?productCode=C5713497",
+   "revision": "Rev. F, 01-2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ae7c47bb69dd1789d7ff95c66a36a9a240d7eee9b0861476e8904de87f602490"
+  }
+ ],
+ "package": {
+  "name": "TO-252-2 (DPAK)",
+  "body_mm": [
+   7.341,
+   6.248,
+   2.413
+  ],
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)",
+   "3": "K (cathode, tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.39,
+    5.0,
+    1.3,
+    2.4
+   ],
+   [
+    2,
+    2.39,
+    5.0,
+    1.3,
+    2.4
+   ],
+   [
+    3,
+    0,
+    -2.95,
+    6.2,
+    6.5
+   ]
+  ],
+  "loc": "p. 5 package dimensions (body maxima) and \"Recommended Solder Pad Layout\": tab pad 6.2 x 6.5 mm, lead pads 1.3 x 2.4 mm at 2.39 mm from the centre line, 12.4 mm over all",
+  "note": "The sheet calls the tab CASE; numbered 3 here.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1200.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 5.0,
+   "cond": "continuous, TC 161 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_25C_A": {
+   "max": 19.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_135C_A": {
+   "max": 9.5,
+   "cond": "continuous, TC 135 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 26.0,
+   "cond": "repetitive peak, half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 46.0,
+   "cond": "half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_110C_A": {
+   "max": 36.0,
+   "cond": "half sine pulse of 10 ms, TC 110 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_10us_A": {
+   "max": 400.0,
+   "cond": "pulse of 10 us, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 100.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 1.4,
+   "max": 1.8,
+   "cond": "IF 5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_175C_V": {
+   "typ": 1.9,
+   "max": 3.0,
+   "cond": "IF 5 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 20.0,
+   "max": 150.0,
+   "cond": "VR 1200 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_175C_uA": {
+   "typ": 40.0,
+   "max": 300.0,
+   "cond": "VR 1200 V, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 390.0,
+   "cond": "total capacitance, VR 0 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_400V_pF": {
+   "typ": 27.0,
+   "cond": "total capacitance, VR 400 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_800V_pF": {
+   "typ": 20.0,
+   "cond": "total capacitance, VR 800 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_800V_nC": {
+   "typ": 27.0,
+   "cond": "total capacitive charge, VR 800 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 1.5,
+   "cond": "junction to case; the sheet gives no maximum",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 28.7,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 989 V",
+   "src": "ds",
+   "loc": "p. 3 Figure 6 Capacitance vs. Reverse Voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.8967,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 14.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5-5 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.158,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 14.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5-5 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.7722,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 19.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5-5 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.2434,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 19.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5-5 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.4806,
+     0.9577
+    ],
+    [
+     0.9501,
+     1.051
+    ],
+    [
+     2.214,
+     1.251
+    ],
+    [
+     2.395,
+     1.287
+    ],
+    [
+     2.547,
+     1.303
+    ],
+    [
+     4.815,
+     1.655
+    ],
+    [
+     5.416,
+     1.74
+    ],
+    [
+     5.899,
+     1.822
+    ],
+    [
+     6.108,
+     1.849
+    ],
+    [
+     6.235,
+     1.875
+    ],
+    [
+     7.687,
+     2.097
+    ],
+    [
+     7.978,
+     2.155
+    ],
+    [
+     8.322,
+     2.203
+    ],
+    [
+     9.925,
+     2.473
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "As drawn: the lines of the figure are ragged, the trace of a measurement."
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.4723,
+     0.9098
+    ],
+    [
+     0.9831,
+     1.024
+    ],
+    [
+     1.616,
+     1.154
+    ],
+    [
+     1.922,
+     1.205
+    ],
+    [
+     2.244,
+     1.272
+    ],
+    [
+     3.995,
+     1.6
+    ],
+    [
+     5.295,
+     1.831
+    ],
+    [
+     6.729,
+     2.1
+    ],
+    [
+     7.02,
+     2.147
+    ],
+    [
+     7.686,
+     2.281
+    ],
+    [
+     8.809,
+     2.481
+    ],
+    [
+     8.959,
+     2.517
+    ],
+    [
+     9.274,
+     2.568
+    ],
+    [
+     9.911,
+     2.692
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "As drawn: the lines of the figure are ragged, the trace of a measurement."
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.4685,
+     0.8647
+    ],
+    [
+     0.792,
+     0.961
+    ],
+    [
+     1.265,
+     1.087
+    ],
+    [
+     2.549,
+     1.4
+    ],
+    [
+     4.02,
+     1.747
+    ],
+    [
+     4.166,
+     1.789
+    ],
+    [
+     4.322,
+     1.811
+    ],
+    [
+     4.629,
+     1.899
+    ],
+    [
+     4.792,
+     1.929
+    ],
+    [
+     5.745,
+     2.161
+    ],
+    [
+     5.909,
+     2.195
+    ],
+    [
+     6.247,
+     2.285
+    ],
+    [
+     6.382,
+     2.307
+    ],
+    [
+     7.199,
+     2.508
+    ],
+    [
+     7.543,
+     2.584
+    ],
+    [
+     9.584,
+     3.076
+    ],
+    [
+     9.915,
+     3.162
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "As drawn: the lines of the figure are ragged, the trace of a measurement."
+  },
+  "vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.4752,
+     0.8333
+    ],
+    [
+     0.9631,
+     1.01
+    ],
+    [
+     1.596,
+     1.213
+    ],
+    [
+     3.84,
+     1.904
+    ],
+    [
+     4.795,
+     2.183
+    ],
+    [
+     5.251,
+     2.336
+    ],
+    [
+     5.455,
+     2.389
+    ],
+    [
+     5.764,
+     2.488
+    ],
+    [
+     6.078,
+     2.598
+    ],
+    [
+     6.234,
+     2.638
+    ],
+    [
+     7.032,
+     2.892
+    ],
+    [
+     7.189,
+     2.934
+    ],
+    [
+     9.106,
+     3.552
+    ],
+    [
+     9.927,
+     3.808
+    ]
+   ],
+   "cond": "TJ 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.01,
+     382.1
+    ],
+    [
+     0.1912,
+     355.2
+    ],
+    [
+     0.392,
+     331.7
+    ],
+    [
+     0.634,
+     309.0
+    ],
+    [
+     0.9,
+     289.1
+    ],
+    [
+     1.191,
+     271.4
+    ],
+    [
+     1.544,
+     253.9
+    ],
+    [
+     2.304,
+     225.9
+    ],
+    [
+     3.238,
+     201.9
+    ],
+    [
+     4.46,
+     179.8
+    ],
+    [
+     5.9,
+     161.6
+    ],
+    [
+     7.65,
+     145.6
+    ],
+    [
+     9.724,
+     131.8
+    ],
+    [
+     12.37,
+     119.0
+    ],
+    [
+     18.87,
+     99.0
+    ],
+    [
+     29.58,
+     80.85
+    ],
+    [
+     41.12,
+     69.47
+    ],
+    [
+     57.2,
+     59.6
+    ],
+    [
+     74.89,
+     52.52
+    ],
+    [
+     114.0,
+     43.09
+    ],
+    [
+     163.4,
+     36.32
+    ],
+    [
+     214.1,
+     31.94
+    ],
+    [
+     335.8,
+     25.78
+    ],
+    [
+     467.0,
+     22.06
+    ],
+    [
+     611.7,
+     19.49
+    ],
+    [
+     988.8,
+     16.11
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 6 Capacitance vs. Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figure draws the leakage on a linear axis up to several times the current at the rated voltage and beyond that voltage: within the rating the curves lie on the axis."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_400V_pF"
+   ],
+   "says": "cj_400V_pF: the typical curve reads 24, the table 27 typical (-11%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_800V_pF"
+   ],
+   "says": "cj_800V_pF: the typical curve reads 17.8, the table 20 typical (-11%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_175C_V"
+   ],
+   "says": "vf_175C_V: the typical curve reads 2.252 V, the table 1.9 V typical (+352 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_V"
+   ],
+   "says": "vf_V: the typical curve reads 1.681 V, the table 1.4 V typical (+281 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Figure 1 draws the -55 C forward curve only above 3 A; it is not taken."
+ ]
+}

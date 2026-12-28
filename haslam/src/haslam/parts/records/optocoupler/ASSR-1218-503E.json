@@ -1,0 +1,244 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASSR-1218-503E",
+ "manufacturer": "Broadcom",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "ASSR-1218-503E: solid state relay, 60 V, 0.2 A of either polarity, on at 3 mA, 3.75 kV, SO-4 (ASSR-1218).",
+ "family": "Broadcom ASSR-12xx, solid state relay with MOSFET output",
+ "variants": [
+  {
+   "mpn": "ASSR-1218-003E",
+   "note": "own record"
+  },
+  {
+   "mpn": "ASSR-1218-503E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.broadcom.com/doc/AV02-0173EN",
+   "revision": "AV02-0173EN",
+   "retrieved": "2026-12-25",
+   "sha256": "22c84ebb860b8b87090715f72ac4719ab53ec209db7d9b9715b5ef887bc8e447"
+  }
+ ],
+ "package": {
+  "name": "SO-4 (ASSR-1218)",
+  "body_mm": [
+   4.4,
+   4.3,
+   2.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.0,
+    -1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "2",
+    -3.0,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "3",
+    3.0,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "4",
+    3.0,
+    -1.27,
+    1.2,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "DRAIN2",
+   "4": "DRAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 4 land pattern recommendation"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "single channel, normally off",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.1,
+   "typ": 1.3,
+   "max": 1.6,
+   "cond": "IF 5 mA",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum, average",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.4,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 4.9,
+   "cond": "external tracking",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "absolute maximum, average, 25 C ambient; less when warmer: figure 1 (p. 12)",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 60.0,
+   "cond": "either polarity, absolute maximum",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "max": 3.0,
+   "cond": "recommended smallest input current; the sheet advises 5 mA over temperature",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "off_leakage_uA": {
+   "max": 1.0,
+   "cond": "60 V, input at 0.8 V",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "typ": 0.2,
+   "max": 10.0,
+   "cond": "IF 5 mA, 200 mA, pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 130.0,
+   "max": 5000.0,
+   "cond": "IF 5 mA, 200 mA",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 60.0,
+   "max": 5000.0,
+   "cond": "IF 5 mA, 200 mA",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  }
+ },
+ "curves": {
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     0.7,
+     1.164
+    ],
+    [
+     1.59,
+     1.187
+    ],
+    [
+     3.2,
+     1.209
+    ],
+    [
+     8.15,
+     1.244
+    ],
+    [
+     16.4,
+     1.277
+    ],
+    [
+     29.5,
+     1.313
+    ]
+   ],
+   "cond": "25 C",
+   "loc": "p. 13 Figure 7",
+   "method": "digitized",
+   "uncertainty": "traced on the page drawn at 400 dpi, axes set by the printed grid; reading error about 1 to 2 % of the axis",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "output_capacitance_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_ohm"
+   ],
+   "says": "The table on p. 11 gives 0.2 ohm typical, the feature list on p. 1 gives 1 ohm typical for either polarity.",
+   "used": "the table"
+  }
+ ]
+}

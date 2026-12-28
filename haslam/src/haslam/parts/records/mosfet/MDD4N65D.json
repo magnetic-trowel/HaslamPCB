@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MDD4N65D",
+ "manufacturer": "MDD",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "650 V N-channel MOSFET in TO-252; 2.5 / 2.8 ohm typ/max at VGS 10 V, Qg 12 nC at 10 V, VGS max 30 V, 4 A continuous.",
+ "family": "MDD MDD series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8df94916f60a2c9595b72bba4124cde3.pdf?productCode=C5299402",
+   "revision": "V 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "e7a8b0da3ff741441cb6385c0e0883af274133e751db86e59ec078c0cce5294d"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, MDD 4N65 sheet)",
+  "body_mm": [
+   6.6,
+   6.1,
+   2.38
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "loc": "p. 9 \"Mechanical Dimensions for TO-252\": nominal E 6.60, D 6.10, height A is the 2.38 maximum; pins from the view on p. 1",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 650.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 4.0,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 16.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.198,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "is_A": {
+   "max": 4.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 77.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 1.62,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 650.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 2.0,
+   "max": 4.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 30 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 650 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 2500.0,
+   "max": 2800.0,
+   "cond": "VGS 10 V, ID 2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "IS 4 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 600.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 55.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 3.2,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 12.0,
+   "cond": "VDS 520 V, ID 4 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 3.2,
+   "cond": "VDS 520 V, ID 4 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 5.1,
+   "cond": "VDS 520 V, ID 4 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "max": 12.0,
+   "cond": "VDS 325 V, ID 4 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "max": 31.0,
+   "cond": "VDS 325 V, ID 4 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "max": 42.0,
+   "cond": "VDS 325 V, ID 4 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "max": 15.0,
+   "cond": "VDS 325 V, ID 4 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 282.0,
+   "cond": "IF 4 A, di/dt 100 A/us, VR 400 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 1400.0,
+   "cond": "IF 4 A, di/dt 100 A/us, VR 400 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure on p. 3 is a picture, not a drawing; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is a picture, not a drawing; not read."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_ja_K_W"
+   ],
+   "says": "77 W and 62.5 K/W together mean a rise of 4812 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time",
+   "used": "the printed values"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (V 1.0); the maker may have issued a later one."
+ ]
+}

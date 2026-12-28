@@ -1,0 +1,192 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P6SMB24CA",
+ "manufacturer": "Eaton",
+ "class": "protection",
+ "status": "research record",
+ "summary": "P6SMB24CA: 20.5 V 600 W bidirectional TVS diode in SMB; stand-off 20.5 V, clamps at 33.2 V max at 18.4 A (10/1000 us pulse).",
+ "family": "Eaton P6SMB, TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2214024d87c96c0fde8c85b2b7dc5483.pdf?productCode=C3720348",
+   "revision": "P6SMB, Technical Data 11212, Effective November 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "4c8ec74485159ad943cbb6548ee16dd8a29d68e92aff855cdae3267c73dc5381"
+  }
+ ],
+ "package": {
+  "name": "SMB (Eaton)",
+  "body_mm": [
+   4.55,
+   3.62,
+   2.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.4,
+    0,
+    2.2,
+    2.3
+   ],
+   [
+    2,
+    2.4,
+    0,
+    2.2,
+    2.3
+   ]
+  ],
+  "loc": "p. 2 pad layout: pads 2.20 x 2.30 mm, gap 2.60 mm; body middles of the table, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 20.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 22.8,
+   "max": 25.2,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "20.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 18.4,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "steady state, lead at 75 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 33.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 18.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     25.2
+    ],
+    [
+     18.4,
+     33.2
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

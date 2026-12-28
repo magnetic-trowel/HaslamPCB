@@ -1,0 +1,802 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAS40-04LT1G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAS40-04LT1G: 40 V 120 mA series pair of Schottky diodes in SOT-23; VF 1 V max (IF 40 mA), IR 1 uA max at 25 C, CJ 5 pF, no SPICE model.",
+ "family": "onsemi BAS40-04L, dual series Schottky barrier diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/bas40-04lt1-d.pdf",
+   "revision": "Rev. 15, September 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "a5c480810934e9acd8e5fd05c532d8ad158a442782f58d3f51227790f7f8b185"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236-3, onsemi CASE 318)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.11
+  ],
+  "pins": {
+   "1": "A1 (anode of diode 1)",
+   "2": "K2 (cathode of diode 2)",
+   "3": "K1 A2 (cathode of diode 1, anode of diode 2)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    2,
+    0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    3,
+    0,
+    -0.975,
+    0.56,
+    0.95
+   ]
+  ],
+  "loc": "case outline 318 \"Recommended mounting footprint\": pads 0.56 x 0.95 mm, pitch 0.95, 2.90 mm over the pad rows. Body D x E nominal, height the maximum (nominal 1.00)",
+  "note": "Top view, y down, origin at the pattern centre. Two diodes: every rating and curve in this record is for one of them.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "reverse voltage; the sheet gives no separate repetitive rating",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.12,
+   "cond": "continuous forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 0.6,
+   "cond": "single pulse up to 10 ms",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_1s_A": {
+   "max": 0.2,
+   "cond": "single pulse up to 1 s",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "v_br_V": {
+   "min": 40.0,
+   "cond": "IR 10 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_1mA_V": {
+   "max": 0.38,
+   "cond": "IF 1.0 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_10mA_V": {
+   "max": 0.5,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 40 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "VR 25 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 5.0,
+   "cond": "VR 1.0 V, 1.0 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "25 C ambient; the board is not named",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 508.0,
+   "cond": "junction to ambient, FR-4, minimum pad; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 508.0,
+   "cond": "junction to ambient, FR-4, minimum pad",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_inch_K_W": {
+   "max": 311.0,
+   "cond": "junction to ambient, FR-4, 1.0 x 1.0 inch pad",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.0388,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 39.9 V",
+   "src": "ds",
+   "loc": "p. 2 Figure 3. Typical Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3691,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 7.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.004-0.04 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 5.637,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 7.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.004-0.04 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2677,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 34.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.004-0.04 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 7.7,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 34.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.004-0.04 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.07092
+    ],
+    [
+     0.000159,
+     0.08892
+    ],
+    [
+     0.0002394,
+     0.1055
+    ],
+    [
+     0.0004761,
+     0.134
+    ],
+    [
+     0.0008408,
+     0.1586
+    ],
+    [
+     0.001329,
+     0.1792
+    ],
+    [
+     0.003213,
+     0.2262
+    ],
+    [
+     0.00623,
+     0.2761
+    ],
+    [
+     0.01044,
+     0.333
+    ],
+    [
+     0.01441,
+     0.3768
+    ],
+    [
+     0.01924,
+     0.4181
+    ],
+    [
+     0.02452,
+     0.4532
+    ],
+    [
+     0.02993,
+     0.4817
+    ],
+    [
+     0.03656,
+     0.5097
+    ],
+    [
+     0.05022,
+     0.5523
+    ],
+    [
+     0.06933,
+     0.5946
+    ],
+    [
+     0.09678,
+     0.6418
+    ]
+   ],
+   "cond": "TA 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.1072
+    ],
+    [
+     0.000167,
+     0.1247
+    ],
+    [
+     0.0002574,
+     0.1404
+    ],
+    [
+     0.0005219,
+     0.1674
+    ],
+    [
+     0.0009084,
+     0.1898
+    ],
+    [
+     0.001426,
+     0.2083
+    ],
+    [
+     0.00363,
+     0.2584
+    ],
+    [
+     0.007087,
+     0.3108
+    ],
+    [
+     0.0117,
+     0.3643
+    ],
+    [
+     0.01682,
+     0.4141
+    ],
+    [
+     0.02218,
+     0.4578
+    ],
+    [
+     0.02751,
+     0.493
+    ],
+    [
+     0.03246,
+     0.5192
+    ],
+    [
+     0.03855,
+     0.5443
+    ],
+    [
+     0.0542,
+     0.5942
+    ],
+    [
+     0.07303,
+     0.6378
+    ],
+    [
+     0.09678,
+     0.6791
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_85C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.1706
+    ],
+    [
+     0.000163,
+     0.1876
+    ],
+    [
+     0.0002464,
+     0.2024
+    ],
+    [
+     0.0004903,
+     0.2273
+    ],
+    [
+     0.0008715,
+     0.2486
+    ],
+    [
+     0.001415,
+     0.2673
+    ],
+    [
+     0.003075,
+     0.2994
+    ],
+    [
+     0.006436,
+     0.3405
+    ],
+    [
+     0.009325,
+     0.3709
+    ],
+    [
+     0.0142,
+     0.4144
+    ],
+    [
+     0.02431,
+     0.4921
+    ],
+    [
+     0.03045,
+     0.5316
+    ],
+    [
+     0.0452,
+     0.6058
+    ],
+    [
+     0.05723,
+     0.6489
+    ],
+    [
+     0.07423,
+     0.6913
+    ],
+    [
+     0.09678,
+     0.7302
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.2592
+    ],
+    [
+     0.0001996,
+     0.2835
+    ],
+    [
+     0.0003598,
+     0.3036
+    ],
+    [
+     0.0006019,
+     0.3207
+    ],
+    [
+     0.0009342,
+     0.3353
+    ],
+    [
+     0.001931,
+     0.3601
+    ],
+    [
+     0.003453,
+     0.38
+    ],
+    [
+     0.006457,
+     0.4037
+    ],
+    [
+     0.02545,
+     0.5186
+    ],
+    [
+     0.04799,
+     0.6265
+    ],
+    [
+     0.05807,
+     0.6694
+    ],
+    [
+     0.07688,
+     0.7376
+    ],
+    [
+     0.09548,
+     0.7912
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m40C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.3612
+    ],
+    [
+     0.0001764,
+     0.3758
+    ],
+    [
+     0.0002903,
+     0.3878
+    ],
+    [
+     0.000673,
+     0.4074
+    ],
+    [
+     0.001394,
+     0.4266
+    ],
+    [
+     0.002352,
+     0.4422
+    ],
+    [
+     0.00489,
+     0.4641
+    ],
+    [
+     0.009824,
+     0.4891
+    ],
+    [
+     0.02799,
+     0.5558
+    ],
+    [
+     0.0445,
+     0.6064
+    ],
+    [
+     0.0546,
+     0.6469
+    ],
+    [
+     0.06853,
+     0.6873
+    ],
+    [
+     0.09678,
+     0.7801
+    ]
+   ],
+   "cond": "TA -40 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001019,
+     0.3837
+    ],
+    [
+     0.0001827,
+     0.3981
+    ],
+    [
+     0.00029,
+     0.4091
+    ],
+    [
+     0.0006561,
+     0.4281
+    ],
+    [
+     0.001307,
+     0.445
+    ],
+    [
+     0.002174,
+     0.458
+    ],
+    [
+     0.005113,
+     0.4817
+    ],
+    [
+     0.01023,
+     0.5048
+    ],
+    [
+     0.01999,
+     0.5385
+    ],
+    [
+     0.04329,
+     0.6062
+    ],
+    [
+     0.05684,
+     0.6537
+    ],
+    [
+     0.07158,
+     0.6915
+    ],
+    [
+     0.09678,
+     0.7702
+    ]
+   ],
+   "cond": "TA -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1. Typical Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.5108,
+     0.003636
+    ],
+    [
+     5.099,
+     0.00651
+    ],
+    [
+     15.77,
+     0.01154
+    ],
+    [
+     24.96,
+     0.01408
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Reverse Current versus Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.5108,
+     0.5042
+    ],
+    [
+     3.297,
+     0.7606
+    ],
+    [
+     14.22,
+     1.267
+    ],
+    [
+     24.96,
+     1.593
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Reverse Current versus Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.5108,
+     5.713
+    ],
+    [
+     1.944,
+     7.192
+    ],
+    [
+     4.003,
+     8.396
+    ],
+    [
+     24.96,
+     16.71
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Reverse Current versus Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.5108,
+     20.49
+    ],
+    [
+     2.646,
+     25.94
+    ],
+    [
+     24.96,
+     52.79
+    ]
+   ],
+   "cond": "TA 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2. Reverse Current versus Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.121,
+     3.143
+    ],
+    [
+     0.1431,
+     3.112
+    ],
+    [
+     0.1935,
+     2.975
+    ],
+    [
+     0.2738,
+     2.84
+    ],
+    [
+     0.383,
+     2.706
+    ],
+    [
+     0.6838,
+     2.439
+    ],
+    [
+     1.326,
+     2.04
+    ],
+    [
+     2.017,
+     1.766
+    ],
+    [
+     2.958,
+     1.543
+    ],
+    [
+     4.342,
+     1.328
+    ],
+    [
+     5.866,
+     1.192
+    ],
+    [
+     9.862,
+     1.032
+    ],
+    [
+     19.94,
+     0.8378
+    ],
+    [
+     31.41,
+     0.7224
+    ],
+    [
+     39.89,
+     0.664
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 3. Typical Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; onsemi's library was not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

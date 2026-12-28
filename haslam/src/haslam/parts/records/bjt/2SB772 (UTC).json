@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SB772 (UTC)",
+ "manufacturer": "Unisonic Technologies",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "2SB772 (UTC): 30 V 3 A PNP transistor in TO-126; hFE 100-400 (IC 1 A), VCE(sat) 0.5 V max (IC 2 A, IB 200 mA), no SPICE model.",
+ "family": "Unisonic Technologies 2SB772 (UTC)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/afb58ce4ae4348629a6e04e560b483d6.pdf?productCode=C73308",
+   "revision": "QW-R213-016.F, 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "cd4208517b05805e650a4f7e4197bb8ddce5f01a25fa1841e4abc986017facd3"
+  }
+ ],
+ "package": {
+  "name": "TO-126 (UTC)",
+  "pins": {
+   "1": "E",
+   "2": "C",
+   "3": "B"
+  },
+  "loc": "p. 1 pin assignment",
+  "note": "The sheet has no dimensioned outline.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 30.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 40.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 3.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 7.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.6,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 12.5,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_20mA_ratio": {
+   "min": 30.0,
+   "typ": 200.0,
+   "cond": "IC 20 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "typ": 150.0,
+   "max": 400.0,
+   "cond": "IC 1 A, VCE 2 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 1.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "typ": 0.3,
+   "max": 0.5,
+   "cond": "IC 2 A, IB 200 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 2.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "IC 2 A, IB 200 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 80.0,
+   "cond": "IC 100 mA, VCE 5 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 45.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 1000.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iceo_nA": {
+   "max": 1000.0,
+   "cond": "VCE 30 V, base open, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 1000.0,
+   "cond": "VEB 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the power at 25 C ambient and the resistance to the case."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn (p. 4); not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn (p. 4); not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the base voltage in saturation only."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The exponents printed on the voltage axis (p. 3) fall from left to right; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in the gain groups Q (100 to 200), P (160 to 320) and E (200 to 400) at 1 A; the limits here are those of the whole type.",
+  "The same sheet covers TO-126C, TO-251, TO-252 and TO-92NL."
+ ]
+}

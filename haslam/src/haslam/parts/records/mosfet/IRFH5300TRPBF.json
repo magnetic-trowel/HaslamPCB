@@ -1,0 +1,349 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRFH5300TRPBF",
+ "manufacturer": "Infineon",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in PQFN 5 x 6 mm; 1.7 / 2.1 mohm typ/max at VGS 4.5 V, Qg 50 nC at 4.5 V, VGS max 20 V, 40 A continuous.",
+ "family": "Infineon HEXFET (International Rectifier) power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irfh5300-datasheet-en.pdf",
+   "revision": "Rev. 2.4",
+   "retrieved": "2026-12-24",
+   "sha256": "b47e90b047988fe8012741a74e6c9a9a122a3817b2d4d03b600a453451c98f86"
+  }
+ ],
+ "package": {
+  "name": "PQFN 5 x 6 mm (8 leads, International Rectifier outline B or G)",
+  "body_mm": [
+   6.0,
+   5.0,
+   1.05
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (pad)"
+  },
+  "loc": "p. 7 two outlines: B with D 5.00, E 6.00, A at most 0.90 (length and width used here) and G with D 5.15, E 6.15, A at most 1.05 (height used here); pins from the view on p. 1. The height in body_mm, 1.05 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 1344.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 0.5,
+   "cond": "junction to case, bottom",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 35.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "eas_J": {
+   "max": 0.42,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ias_A": {
+   "max": 50.0,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.35,
+   "typ": 1.8,
+   "max": 2.35,
+   "cond": "VDS = VGS, ID 150 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 5.0,
+   "cond": "VDS 24 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 150.0,
+   "cond": "VDS 24 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 1.1,
+   "max": 1.4,
+   "cond": "VGS 10 V, ID 50 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1.7,
+   "max": 2.1,
+   "cond": "VGS 4.5 V, ID 50 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.0,
+   "cond": "IS 50 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 7200.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 1360.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 590.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_10V_nC": {
+   "typ": 120.0,
+   "cond": "VDS 15 V, ID 50 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "VDS 15 V, ID 50 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 12.0,
+   "cond": "before the threshold; VDS 15 V, ID 50 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 16.0,
+   "cond": "VDS 15 V, ID 50 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 26.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 50 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 30.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 50 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 31.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 50 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 13.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 50 A, RG 1.8 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 34.0,
+   "max": 51.0,
+   "cond": "IF 50 A, di/dt 200 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 68.0,
+   "max": 100.0,
+   "cond": "IF 50 A, di/dt 200 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 1.3,
+   "cond": "internal gate resistance",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 30.0,
+   "cond": "VDS 16 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 250.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.6,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 250.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 190.0,
+   "cond": "VDS 15 V, ID 50 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs2_nC": {
+   "typ": 6.5,
+   "cond": "after the threshold; VDS 15 V, ID 50 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "id_A": {
+   "max": 40.0,
+   "cond": "continuous, TA 25 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_70C_A": {
+   "max": 32.0,
+   "cond": "continuous, TA 70 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "id_tc25_A": {
+   "max": 336.0,
+   "cond": "continuous, TC 25 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "id_tc100_A": {
+   "max": 212.0,
+   "cond": "continuous, TC 100 C, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "max": 15.0,
+   "cond": "junction to case, top",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_10s_K_W": {
+   "max": 21.0,
+   "cond": "junction to ambient, t < 10 s",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "No figure of the sheet could be read curve by curve."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet refers to application note AN-1136 for the footprint."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure on p. 3 is a picture, not a drawing; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is a picture, not a drawing; not read."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CPDQR24V0U-HF",
+ "manufacturer": "Comchip",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CPDQR24V0U-HF: one-line 24 V unidirectional ESD and surge protection diode in 0402; stand-off 24 V, clamps at 50 V max at 3 A (8/20 us pulse), 35 pF.",
+ "family": "Comchip CPDQR24V0U-HF",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/55fd441a057b6898a2408df1c512f948.pdf?productCode=C2444943",
+   "revision": "CPDQR24V0U-HF, QW-G7034, REV:B",
+   "retrieved": "2026-12-25",
+   "sha256": "a37c62d9323a3456a3127ef26cb4b28b77d1fbbf05db14c97b2db6e2ac381ba3"
+  }
+ ],
+ "package": {
+  "name": "0402/SOD-923F (Comchip)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.375,
+    0,
+    0.5,
+    0.7
+   ],
+   [
+    2,
+    0.375,
+    0,
+    0.5,
+    0.7
+   ]
+  ],
+  "loc": "p. 4 \"Suggested PAD Layout\": pads 0.500 x 0.700 mm, centres 0.750 mm apart, 1.250 mm over both; body middles, height maximum of p. 1",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "the voltage of the leakage row; the sheet gives no stand-off voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.25,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 35.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 150.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge, printed as a maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 20.0,
+   "cond": "IEC 61000-4-2 air discharge, printed as a maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operation temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 38.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 50.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     38.0
+    ],
+    [
+     3.0,
+     50.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.2278,
+     32.63
+    ],
+    [
+     1.961,
+     22.44
+    ],
+    [
+     4.389,
+     15.28
+    ],
+    [
+     7.338,
+     10.61
+    ],
+    [
+     10.64,
+     7.85
+    ],
+    [
+     14.12,
+     6.451
+    ],
+    [
+     17.6,
+     5.851
+    ],
+    [
+     20.92,
+     5.491
+    ],
+    [
+     23.91,
+     4.811
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The sheet gives a pulse power and no pulse current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "Figure 3 has typical clamping voltages of 32.6 V at 1 A and 39.6 V at 3 A."
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MDS3753E",
+ "manufacturer": "Magnachip",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "40 V P-channel MOSFET in SOIC-8; 20 / 30 mohm typ/max at VGS 10 V, Qg 32.7 nC at 10 V, VGS max 20 V, 7.1 A continuous.",
+ "family": "Magnachip MDS series trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.magnachip.com/wp-content/uploads/2020/10/MDS3753E_Datasheet_v1.3_20240710-1.pdf",
+   "revision": "Rev 1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "ab36c320caefbf819298938757c9efdd15059ae19cef035aada2b4f13ead3cd2"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (SOIC-8L, Magnachip)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D"
+  },
+  "loc": "p. 5 outline SOIC-8L: D 4.9, E 3.9, leads 1.27 apart, height is the 1.75 maximum; pins from the picture on p. 1",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 40.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 7.1,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 50.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 2.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.098,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 50.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 25.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 40.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.8,
+   "max": 3.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 10000.0,
+   "cond": "VGS 16 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 10.0,
+   "cond": "VDS 40 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "VGS 10 V, ID 3.3 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 27.0,
+   "max": 37.0,
+   "cond": "VGS 4.5 V, ID 3.3 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 14.0,
+   "cond": "VDS 10 V, ID 3.3 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.81,
+   "max": 1.2,
+   "cond": "IS 4.7 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1423.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 129.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 221.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 32.7,
+   "cond": "VDS 32 V, ID 4.7 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 4.1,
+   "cond": "VDS 32 V, ID 4.7 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 7.4,
+   "cond": "VDS 32 V, ID 4.7 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 14.7,
+   "cond": "VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 7.1,
+   "cond": "VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 44.2,
+   "cond": "VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 9.0,
+   "cond": "VDS 20 V, VGS 10 V, ID 3.3 A, RG 4.7 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 34.0,
+   "cond": "IF 4.7 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 36.5,
+   "cond": "IF 4.7 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No normalized RDS(on) figure could be read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No capacitance figure could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No capacitance figure could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The gate-charge figure could not be read as one curve."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

@@ -1,0 +1,338 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4E1B06DCKR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4E1B06DCKR: four-line 0.7 pF bidirectional ESD protector in SC-70; stand-off 5.5 V, clamps at 14.55 V typical at 5 A (100 ns transmission line pulse), 0.7 pF.",
+ "family": "TI TPD4E1B06, four-line bidirectional ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4e1b06.pdf",
+   "revision": "SLVSBQ8E, December 2012, revised October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "aedcd32565788c952ea393d591bbd4f5f68310fba6a9abf171e39da009c13596"
+  }
+ ],
+ "package": {
+  "name": "SC-70-6 (DCK0006A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    -0.65,
+    0.9,
+    0.4
+   ],
+   [
+    2,
+    -1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    3,
+    -1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    4,
+    1.1,
+    0.65,
+    0.9,
+    0.4
+   ],
+   [
+    5,
+    1.1,
+    0.0,
+    0.9,
+    0.4
+   ],
+   [
+    6,
+    1.1,
+    -0.65,
+    0.9,
+    0.4
+   ]
+  ],
+  "loc": "example board layout DCK0006A: pads 0.9 x 0.4 mm, pitch 0.65, rows 2.2 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "4",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.0,
+   "max": 9.5,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.0005,
+   "cond": "2.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.0,
+   "cond": "I/O to GND, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.8,
+   "cond": "GND to I/O, TLP between 10 and 20 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "max": 10.9,
+   "cond": "1 A, 8/20 us, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 14.5,
+   "cond": "3 A, 8/20 us, either way",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.7,
+   "max": 0.95,
+   "cond": "2.5 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 227.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 45.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 14.55,
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 10.9 V maximum (1 A, 8/20 us, either way); 14.5 V maximum (3 A, 8/20 us, either way)."
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     9.233
+    ],
+    [
+     1,
+     9.92
+    ],
+    [
+     2,
+     11.2
+    ],
+    [
+     3,
+     12.37
+    ],
+    [
+     4,
+     13.46
+    ],
+    [
+     5,
+     14.55
+    ],
+    [
+     6,
+     15.62
+    ],
+    [
+     8,
+     17.46
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.6802
+    ],
+    [
+     0.4999,
+     0.6851
+    ],
+    [
+     1.0,
+     0.682
+    ],
+    [
+     1.5,
+     0.683
+    ],
+    [
+     1.999,
+     0.6851
+    ],
+    [
+     2.5,
+     0.6881
+    ],
+    [
+     3.0,
+     0.693
+    ],
+    [
+     3.5,
+     0.6979
+    ],
+    [
+     4.0,
+     0.7068
+    ],
+    [
+     4.5,
+     0.7159
+    ],
+    [
+     4.986,
+     0.7296
+    ]
+   ],
+   "cond": "I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 125 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": []
+}

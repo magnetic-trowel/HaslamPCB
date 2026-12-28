@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XQEROY-H0-0000-000000Q01",
+ "manufacturer": "Cree LED",
+ "class": "led",
+ "chips": {
+  "blue": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "XQEROY-H0-0000-000000Q01: power LED, royal blue, high intensity, XQ, 1.6 mm square, 2 pads.",
+ "family": "Cree XLamp XQ-E",
+ "variants": [
+  {
+   "mpn": "XQEROY-H0-0000-000000Q01",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XQE.pdf",
+   "revision": "REV 22B",
+   "retrieved": "2026-12-25",
+   "sha256": "51bed507f5e2ade4b24c901dbe644d7161754548989218bc768a41e9c122a022"
+  }
+ ],
+ "package": {
+  "name": "XQ, 1.6 mm square, 2 pads",
+  "body_mm": [
+   1.6,
+   1.6,
+   0.93
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.45,
+    0,
+    0.6,
+    1.5
+   ],
+   [
+    2,
+    0.45,
+    0,
+    0.6,
+    1.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 116 recommended pads, length, width and gap 0.60 1.50 0.30 mm; nominal body, maximum height with the dome, p. 115"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.8,
+   "max": 3.25,
+   "cond": "350 mA, junction at 25 C",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 350.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 1500.0,
+   "cond": "no temperature stated",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 1.0,
+   "cond": "no temperature stated",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.2,
+   "cond": "no current stated",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "LED junction temperature, characteristics table; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics"
+  },
+  "theta_js_K_W": {
+   "typ": 3.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 18 thermal characteristics"
+  },
+  "radiant_power_mW": {
+   "min": 600.0,
+   "cond": "350 mA, junction at 25 C",
+   "src": "ds",
+   "loc": "p. 20 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 450.0,
+   "max": 465.0,
+   "cond": "dominant, 350 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 20 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1003,
+     2.631
+    ],
+    [
+     0.1874,
+     2.693
+    ],
+    [
+     0.3212,
+     2.786
+    ],
+    [
+     0.4258,
+     2.838
+    ],
+    [
+     0.6156,
+     2.922
+    ],
+    [
+     0.9522,
+     3.043
+    ],
+    [
+     1.232,
+     3.124
+    ],
+    [
+     1.5,
+     3.197
+    ]
+   ],
+   "cond": "typical, junction at 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 22 Electrical Characteristics",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.3% of the frame width; reading error about 0.5 % of full scale"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     0.0,
+     1500.0
+    ],
+    [
+     27.61,
+     1501.0
+    ],
+    [
+     28.61,
+     1495.0
+    ],
+    [
+     58.49,
+     1140.0
+    ],
+    [
+     91.99,
+     732.0
+    ],
+    [
+     122.0,
+     357.4
+    ],
+    [
+     149.7,
+     0.0
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature, junction to ambient 25 K/W",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 25 Thermal Design",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "XQEROY-00-0000-000000Q01"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, 2 the anode."
+ ],
+ "gaps": [
+  {
+   "key": "ir_uA",
+   "reason": "The sheet prints no reverse current."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "ifp_max_mA",
+   "reason": "The sheet gives no pulse rating."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet prints no power rating: the junction temperature limits it."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "A matter of the board; the sheet gives junction to solder point."
+  },
+  {
+   "key": "temperature_min_C",
+   "reason": "The sheet prints no operating range, only the largest junction temperature."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The sheet prints no operating range, only the largest junction temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

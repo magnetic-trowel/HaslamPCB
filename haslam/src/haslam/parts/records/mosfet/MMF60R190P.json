@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMF60R190P",
+ "manufacturer": "Magnachip",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "600 V N-channel MOSFET in TO-220F; 170 / 190 mohm typ/max at VGS 10 V, Qg 51 nC at 10 V, VGS max 30 V, 20 A continuous.",
+ "family": "Magnachip MMF series super junction MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.magnachip.com/wp-content/uploads/2020/10/MMF60R190P_Datasheet_v1.5_20210610-3.pdf",
+   "revision": "Jun. 2021. Version 1.5",
+   "retrieved": "2026-12-25",
+   "sha256": "629eb4c2d2cc38660a2507296e0c4f128fe43447bb7ffa29d3207c59eb2dfef0"
+  }
+ ],
+ "package": {
+  "name": "TO-220F (Magnachip)",
+  "body_mm": [
+   10.155,
+   4.715,
+   16.13
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S"
+  },
+  "note": "Through-hole, full-pack body.",
+  "loc": "p. 9 outline TO-220F: E 9.60-10.71, A 4.50-4.93, D 15.47-16.13 mm; leads in line at 2.54 mm, b 0.63-0.91 x C 0.33-0.63. Leads named on p. 1 by place, from the left. The height in body_mm, 16.13 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 600.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 20.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_tc100_A": {
+   "max": 12.7,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 60.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 34.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "eas_J": {
+   "max": 0.42,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 3.7,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 62.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 600.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 2.0,
+   "typ": 3.0,
+   "max": 4.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 30 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 600 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 170.0,
+   "max": 190.0,
+   "cond": "VGS 10 V, ID 9.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.4,
+   "cond": "IS 20 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 1630.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 1250.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 74.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 51.0,
+   "cond": "VDS 480 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 12.0,
+   "cond": "VDS 480 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 19.0,
+   "cond": "VDS 480 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 32.0,
+   "cond": "VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 73.0,
+   "cond": "VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 146.0,
+   "cond": "VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 47.0,
+   "cond": "VDS 300 V, VGS 10 V, ID 20 A, RG 25 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 483.0,
+   "cond": "IF 20 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 7600.0,
+   "cond": "IF 20 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "irrm_A": {
+   "typ": 31.5,
+   "cond": "IF 20 A, di/dt 100 A/us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 3.0,
+   "cond": "VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "is_A": {
+   "max": 20.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are bitmaps; not digitized."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no hole or land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

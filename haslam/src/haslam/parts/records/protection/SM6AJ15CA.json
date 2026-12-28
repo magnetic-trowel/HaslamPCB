@@ -1,0 +1,176 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM6AJ15CA",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SM6AJ15CA: 15 V 600 W bidirectional TVS diode in SMA; stand-off 15 V, clamps at 24.4 V max at 24.6 A (10/1000 us pulse).",
+ "family": "ProTek SM6AJ, TVS diodes, 600 W 10/1000 us in SMA",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/sm6aj.pdf",
+   "revision": "05667.R0 11/24",
+   "retrieved": "2026-12-25",
+   "sha256": "3a944a557231a18800f2f964c230796e3e36d80f64c949292b5337c85cae0e81"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC, ProTek)",
+  "body_mm": [
+   4.4,
+   2.8,
+   2.44
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.15,
+    0,
+    2.0,
+    1.8
+   ],
+   [
+    2,
+    2.15,
+    0,
+    2.0,
+    1.8
+   ]
+  ],
+  "loc": "p. 4 \"Pad layout dimensions\": pads 2.00 x 1.80 mm minimum, 2.30 mm between them at most; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 16.7,
+   "max": 18.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 24.6,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "infinite heat sink, leads at 75 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "max": 24.4,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 24.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     17.6
+    ],
+    [
+     24.6,
+     24.4
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The features say compatible with the IEC 61000-4-2 levels; the ratings table has no ESD rating."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

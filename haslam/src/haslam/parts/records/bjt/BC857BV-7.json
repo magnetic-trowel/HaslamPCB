@@ -1,0 +1,403 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC857BV-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "BC857BV-7: Two 45 V 100 mA PNP transistors in SOT-563; hFE 220-475 (IC 2 mA), VCE(sat) 0.1 V max (IC 10 mA, IB 0.5 mA), no SPICE model.",
+ "family": "Diodes Incorporated BC857BV-7",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f1fbb8decb47421e95ec92156a93fff8.pdf?productCode=C155263",
+   "revision": "DS30433 Rev. 7-2, March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "167857f6426665ef7ce0b9d9ade7b3d148990df2ab2d4de471651fbbdb0bc301"
+  }
+ ],
+ "package": {
+  "name": "SOT-563 (Diodes SOT563)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "E1",
+   "2": "B1",
+   "3": "C2",
+   "4": "E2",
+   "5": "B2",
+   "6": "C1"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.5,
+    0.85,
+    0.375,
+    0.5
+   ],
+   [
+    2,
+    0.0,
+    0.85,
+    0.375,
+    0.5
+   ],
+   [
+    3,
+    0.5,
+    0.85,
+    0.375,
+    0.5
+   ],
+   [
+    4,
+    0.5,
+    -0.85,
+    0.375,
+    0.5
+   ],
+   [
+    5,
+    0.0,
+    -0.85,
+    0.375,
+    0.5
+   ],
+   [
+    6,
+    -0.5,
+    -0.85,
+    0.375,
+    0.5
+   ]
+  ],
+  "loc": "p. 4 suggested pad layout: pads 0.375 x 0.5, pitch 0.5, 1.2 between the rows, 2.2 over all; same page: outline (typical, height K 0.60); p. 1 device schematic; the height is the largest value of the outline",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 45.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "TA 25 C, whole package, FR-4 board, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 833.0,
+   "cond": "junction to ambient, whole package, FR-4 board, minimum recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 220.0,
+   "typ": 290.0,
+   "max": 475.0,
+   "cond": "IC 2 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.002,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.1,
+   "cond": "IC 10 mA, IB 0.5 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_100mA_V": {
+   "max": 0.4,
+   "cond": "IC 100 mA, IB 5 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "typ": 0.7,
+   "cond": "IC 10 mA, IB 0.5 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_100mA_V": {
+   "typ": 0.9,
+   "cond": "IC 100 mA, IB 5 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "min": 0.6,
+   "max": 0.75,
+   "cond": "IC 2 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_on_10mA_V": {
+   "max": 0.82,
+   "cond": "IC 10 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 4.5,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "cond": "IC 10 mA, VCE 5 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 15.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic_150C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.001006,
+     537.3
+    ],
+    [
+     0.00147,
+     503.4
+    ],
+    [
+     0.01222,
+     463.4
+    ],
+    [
+     0.01904,
+     467.8
+    ],
+    [
+     0.04219,
+     418.7
+    ],
+    [
+     0.06452,
+     323.4
+    ],
+    [
+     0.08056,
+     240.7
+    ],
+    [
+     0.08361,
+     205.7
+    ],
+    [
+     0.09171,
+     182.4
+    ]
+   ],
+   "cond": "VCE 5 V, 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 1.2% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.001025,
+     344.8
+    ],
+    [
+     0.01015,
+     300.4
+    ],
+    [
+     0.02377,
+     300.4
+    ],
+    [
+     0.07279,
+     253.9
+    ],
+    [
+     0.1007,
+     213.6
+    ],
+    [
+     0.1192,
+     152.9
+    ],
+    [
+     0.1342,
+     105.5
+    ],
+    [
+     0.139,
+     100.2
+    ],
+    [
+     0.1526,
+     67.98
+    ],
+    [
+     0.1658,
+     61.43
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 1.2% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "hfe_vs_ic_m50C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.0009873,
+     194.6
+    ],
+    [
+     0.01515,
+     176.5
+    ],
+    [
+     0.05463,
+     143.6
+    ],
+    [
+     0.07291,
+     126.5
+    ],
+    [
+     0.1006,
+     108.4
+    ],
+    [
+     0.1349,
+     88.55
+    ],
+    [
+     0.2087,
+     61.97
+    ]
+   ],
+   "cond": "VCE 5 V, -50 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 1.2% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance curve."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no base voltage."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The three temperatures run together in the figure; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "hfe_ratio",
+    "hfe_vs_ic"
+   ],
+   "says": "hfe_ratio: the typical curve (VCE 5 V, 25 C, typical) reads 340, the table 290 typical (IC 2 mA, VCE 5 V, pulsed): hfe_vs_ic, the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Two transistors in one package; every value is for one of them unless its condition says otherwise.",
+  "The sheet says that the package has no marked polarity: it works in either orientation, the two transistors changing places.",
+  "hfe_vs_ic_150C: read from 0.00101 to 0.0917 A, the other temperatures of the figure from 0.000987 to 0.209 A; no further piece of its line could be told apart in the drawing."
+ ]
+}

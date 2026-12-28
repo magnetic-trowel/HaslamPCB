@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM1LIN",
+ "manufacturer": "ProTek Devices",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PAM1LIN: one-line asymmetric LIN bus protector, +15 V and -24 V, in SOD-323; stand-off 15 V, clamps at 30 V typical at 5 A (8/20 us pulse), 14 pF.",
+ "family": "ProTek PAM1LIN, asymmetrical LIN bus protector, avalanche diodes",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://protekdevices.com/wp-content/uploads/datasheets/pam1lin.pdf",
+   "revision": "05478.R4 11/17",
+   "retrieved": "2026-12-25",
+   "sha256": "619a037b10649b6ebdb5629ee7b51ad29789f75f0703ebf68ef04dc3f7e58d3c"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (ProTek)",
+  "body_mm": [
+   1.75,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.105,
+    0,
+    0.785,
+    0.785
+   ],
+   [
+    2,
+    1.105,
+    0,
+    0.785,
+    0.785
+   ]
+  ],
+  "loc": "SOD-323 \"Pad layout dimensions\": pads 0.66 to 0.91 mm square, 2.87 to 3.12 mm over both; body middles, height maximum",
+  "note": "Pin 1 is the cathode band.",
+  "pins": {
+   "1": "LIN (band, +15 V side)",
+   "2": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 17.2,
+   "typ": 19.0,
+   "max": 22.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.001,
+   "max": 0.045,
+   "cond": "15.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 14.0,
+   "max": 17.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 200.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vrwm_negative_V": {
+   "max": 24.0,
+   "cond": "pin 2 positive; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_negative_V": {
+   "min": 25.5,
+   "typ": 31.0,
+   "max": 36.0,
+   "cond": "5 mA, pin 2 positive; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_negative_uA": {
+   "typ": 0.001,
+   "max": 0.045,
+   "cond": "24 V, pin 2 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2, air and contact",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2, air and contact",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 20.5,
+   "cond": "1 A, 8/20 us pulse, pin 1 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 30.0,
+   "cond": "8/20 us pulse, pin 1 positive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 44.0
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     20.5
+    ],
+    [
+     5.0,
+     30.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 1 positive, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     37.0
+    ],
+    [
+     3.0,
+     55.0
+    ]
+   ],
+   "cond": "8/20 us pulse, pin 2 positive, typical, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "vclamp_V",
+    "vclamp_vs_ipp"
+   ],
+   "says": "p. 2 gives 30 V typical at 5 A for pin 1 positive, Figure 4 on p. 4 reads 23 V there.",
+   "used": "the table."
+  }
+ ],
+ "notes": [
+  "The table prints the clamping maxima 25 V at 1 A and 44 V at 5 A for pin 1 positive, 40 V at 1 A and 70 V at 3 A for pin 2 positive."
+ ]
+}

@@ -1,0 +1,178 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD12VD3B-TP",
+ "manufacturer": "MCC (Micro Commercial Components)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD12VD3B-TP: one-line 12 V, 80 pF bidirectional ESD protector in SOD-323; stand-off 12 V, clamps at 15.5 V max at 1 A (8/20 us pulse), 80 pF.",
+ "family": "MCC (Micro Commercial Components) ESD12VD3B",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mccsemi.com/pdf/Products/ESD12VD3B(SOD-323).pdf",
+   "revision": "ESD12VD3B, Rev.3-3-12012020",
+   "retrieved": "2026-12-25",
+   "sha256": "90ea1eaa62cb58eafbac3f7a9adfc8c30880125e0a735057cc178cce34c4817d"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (MCC)",
+  "body_mm": [
+   1.7,
+   1.25,
+   1.15
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.22,
+    0,
+    0.56,
+    0.69
+   ],
+   [
+    2,
+    1.22,
+    0,
+    0.56,
+    0.69
+   ]
+  ],
+  "loc": "p. 1 \"Suggested Solder Pad Layout\": pads 0.56 x 0.69 mm, 1.88 mm apart; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 15.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     13.5
+    ],
+    [
+     1.0,
+     15.5
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima; the first point is the minimum breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "The ratings have no pulse current; the clamping voltages are given up to 1 A."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

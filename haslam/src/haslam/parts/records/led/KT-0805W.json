@@ -1,0 +1,176 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KT-0805W",
+ "manufacturer": "Hubei KENTO Elec",
+ "class": "led",
+ "chips": {
+  "white": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "KT-0805W: LED, cool white, 0805 (2012 metric).",
+ "family": "Hubei KENTO KT-0805, chip LED",
+ "variants": [
+  {
+   "mpn": "KT-0805W",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/48953f05e6e6e0a517af2e319c9c297c.pdf?productCode=C34499",
+   "revision": "A.0",
+   "retrieved": "2026-12-25",
+   "sha256": "812a05737b3783e753ec28fac797d4363535b655524bbac55308afa130efdd55",
+   "note": "copy of the maker's sheet kept by LCSC under C34499"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.95
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    0,
+    1.0,
+    1.4
+   ],
+   [
+    2,
+    0.95,
+    0,
+    1.0,
+    1.4
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. 1 is the anode.",
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 1.00 1.40 0.90 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 2.6,
+   "max": 3.1,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 5.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 60.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 120.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 145.0,
+   "max": 360.0,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cct_K": {
+   "min": 13172.0,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet names the part by its size and colour only; the part number is that of the distributor. The sheet numbers the anode 1."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

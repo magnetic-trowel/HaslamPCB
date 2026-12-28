@@ -1,0 +1,295 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4S010DQAR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4S010DQAR: four-line 0.8 pF ESD protector with flow-through pin-out in USON-10; stand-off 5.5 V, clamping voltage not given, 0.8 pF.",
+ "family": "TI TPD4S009 and TPD4S010, four-channel TVS diode arrays",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4s010.pdf",
+   "revision": "SLVS817G, May 2008, revised June 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "6c9b627de675e6047c6fedf39f6caae6f719b06d9e1295e5481bfd5988c1fa4b"
+  }
+ ],
+ "package": {
+  "name": "USON-10 (DQA0010A)",
+  "body_mm": [
+   2.5,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4175,
+    -1.0,
+    0.565,
+    0.2
+   ],
+   [
+    2,
+    -0.4175,
+    -0.5,
+    0.565,
+    0.2
+   ],
+   [
+    3,
+    -0.4175,
+    0.0,
+    0.565,
+    0.4
+   ],
+   [
+    4,
+    -0.4175,
+    0.5,
+    0.565,
+    0.2
+   ],
+   [
+    5,
+    -0.4175,
+    1.0,
+    0.565,
+    0.2
+   ],
+   [
+    6,
+    0.4175,
+    1.0,
+    0.565,
+    0.2
+   ],
+   [
+    7,
+    0.4175,
+    0.5,
+    0.565,
+    0.2
+   ],
+   [
+    8,
+    0.4175,
+    0.0,
+    0.565,
+    0.4
+   ],
+   [
+    9,
+    0.4175,
+    -0.5,
+    0.565,
+    0.2
+   ],
+   [
+    10,
+    0.4175,
+    -1.0,
+    0.565,
+    0.2
+   ]
+  ],
+  "loc": "example board layout DQA0010A: pads 0.565 x 0.2 mm (3 and 8: 0.4 mm), pitch 0.5, rows 0.835 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "D1+",
+   "2": "D1-",
+   "3": "GND",
+   "4": "D2+",
+   "5": "D2-",
+   "6": "not connected",
+   "7": "not connected",
+   "8": "GND",
+   "9": "not connected",
+   "10": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ],
+   [
+    "avalanche",
+    "4",
+    "3"
+   ],
+   [
+    "avalanche",
+    "5",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "any I/O pin to ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 9.0,
+   "cond": "1 mA, any I/O pin to ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "3.3 V, any I/O pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "8 mA, lower clamp diode",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.008,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.1,
+   "cond": "1 A, any I/O pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.8,
+   "cond": "2.5 V, any I/O pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 9.0,
+   "cond": "IEC 61000-4-2 air-gap discharge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 25.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     0.6464
+    ],
+    [
+     2.0,
+     0.5881
+    ],
+    [
+     4.0,
+     0.5881
+    ],
+    [
+     5.0,
+     0.7049
+    ]
+   ],
+   "cond": "5 V on VCC, typical, Figure 3",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vclamp_V",
+   "reason": "The sheet gives no clamping voltage at a stated current."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "No clamping voltage."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "Not given; breakdown voltage 9 V at least and 1.1 ohm typical at 1 A."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "notes": [
+  "Pins 6, 7, 9 and 10 have no connection inside: each line runs through the package.",
+  "cj_pF: the figure reads 0.588 pF at 2.5 V, the table 0.8 pF typical. Both are kept."
+ ]
+}

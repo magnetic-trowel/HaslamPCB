@@ -1,0 +1,220 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BU406 (OSEN)",
+ "manufacturer": "OSEN",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BU406 (OSEN): 200 V 7 A NPN power transistor in TO-220; hFE 50-85 (IC 2 A), VCE(sat) 1 V max (IC 5 A, IB 1000 mA), no SPICE model.",
+ "family": "OSEN BU406 (OSEN)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7b92c236dc63436ecdcf12e23af33f66.pdf?productCode=C20607950",
+   "revision": "Rev 20.2.10",
+   "retrieved": "2026-12-25",
+   "sha256": "c25cd66eb5f15bc6e1bd3cb79ca6683f66a2abbd73ffcaf18d424a3e228dceeb"
+  }
+ ],
+ "package": {
+  "name": "TO-220AB (OSEN)",
+  "body_mm": [
+   15.5,
+   10.0,
+   4.7
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 symbol with pin numbers, photograph and outline (6.5 tab and 9.0 body high); the height is the nominal value plus its tolerance",
+  "note": "Through-hole; pitch 2.54.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 200.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 400.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 9.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 7.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 4.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 60.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 2.08,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 50.0,
+   "max": 85.0,
+   "cond": "IC 2 A, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 2.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 1.0,
+   "cond": "IC 5 A, IB 1000 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 5.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 5.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.5,
+   "cond": "IC 2 A, IB 400 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 10.0,
+   "cond": "IC 500 mA, VCE 10 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "min": 1000.0,
+   "max": 2500.0,
+   "cond": "IC 500 mA; the sheet names the test (UI9600) only",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 1000.0,
+   "cond": "IC 500 mA; the sheet names the test (UI9600) only",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 1000.0,
+   "cond": "IC 500 mA; the sheet names the test (UI9600) only",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "icbo_uA": {
+   "max": 10.0,
+   "cond": "VCB 400 V, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "iebo_uA": {
+   "max": 10.0,
+   "cond": "VEB 9 V, TC 25 C",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the case only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  }
+ ],
+ "notes": [
+  "The ratings of this sheet (200 V, 7 A, VEBO 9 V) differ from those of the BU406 of other makers."
+ ]
+}

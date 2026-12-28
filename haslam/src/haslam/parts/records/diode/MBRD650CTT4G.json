@@ -1,0 +1,675 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MBRD650CTT4G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MBRD650CTT4G: dual 50 V 3 A per diode Schottky rectifier, common cathode, in DPAK; VF 0.7 V max (IF 3 A), IR 100 uA max at 25 C, CJ 215 pF.",
+ "family": "onsemi MBRD620CT, 630CT, 640CT, 650CT, 660CT, Schottky power rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mbrd620ct-d.pdf",
+   "revision": "MBRD620CT/D, October 2025, Rev. 17",
+   "retrieved": "2026-12-24",
+   "sha256": "ab779d176044ab0c93cf67539529b2464f76923e4b1d5b4e48581724838cabeb"
+  }
+ ],
+ "package": {
+  "name": "DPAK (onsemi CASE 369C)",
+  "body_mm": [
+   6.54,
+   6.1,
+   2.38
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.285,
+    4.39,
+    1.6,
+    3.0
+   ],
+   [
+    3,
+    2.285,
+    4.39,
+    1.6,
+    3.0
+   ],
+   [
+    4,
+    0,
+    -2.79,
+    5.8,
+    6.2
+   ]
+  ],
+  "loc": "case outline 369C \"Recommended mounting footprint\": tab 5.80 x 6.20 mm, leads 1.60 x 3.00 mm, 6.17 over the leads, 2.58 between tab and leads; body nominal, height the maximum (nominal 2.28)",
+  "pins": {
+   "1": "A1 (anode, diode 1)",
+   "3": "A2 (anode, diode 2)",
+   "4": "K (common cathode, tab)"
+  },
+  "note": "Pin 2 is cut short, has no land and is not drawn in the circuit. Origin at the middle of the land pattern.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 50.0,
+   "cond": "repetitive peak, working peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "per diode, TC 130 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 6.0,
+   "cond": "per diode, square wave, duty 0.5, TC 130 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 75.0,
+   "cond": "per diode, 60 Hz half wave, single phase, on rated load",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 175.0,
+   "cond": "operating junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 6.0,
+   "cond": "junction to case, per diode",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 80.0,
+   "cond": "junction to ambient, per diode, minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 0.7,
+   "cond": "IF 3 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_125C_V": {
+   "max": 0.65,
+   "cond": "IF 3 A, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_6A_V": {
+   "max": 0.9,
+   "cond": "IF 6 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_6A_125C_V": {
+   "max": 0.85,
+   "cond": "IF 6 A, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_uA": {
+   "max": 100.0,
+   "cond": "VR 50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_125C_uA": {
+   "max": 15000.0,
+   "cond": "VR 50 V, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MBRD660CTT4G"
+  },
+  "if_avg_package_A": {
+   "max": 6.0,
+   "cond": "both diodes, TC 130 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "irrm_A": {
+   "max": 1.0,
+   "cond": "repetitive reverse surge, 2 us, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 215.0,
+   "cond": "VR 4 V, 25 C; read off the typical curve, the table gives no value",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 Capacitance",
+   "method": "digitized",
+   "uncertainty": "+/- 3 %"
+  },
+  "qc_nC": {
+   "typ": 5.27,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 50 V, held constant below 0.6567 V",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3766,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TC 25 C typical, max residual 24.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.05824,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TC 25 C typical, max residual 24.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2346,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TC 125 C typical, max residual 22.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.07398,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TC 125 C typical, max residual 22.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.3-3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1004,
+     0.1349
+    ],
+    [
+     0.2192,
+     0.1618
+    ],
+    [
+     0.5889,
+     0.2168
+    ],
+    [
+     1.125,
+     0.2702
+    ],
+    [
+     2.562,
+     0.3634
+    ],
+    [
+     3.932,
+     0.4252
+    ],
+    [
+     5.476,
+     0.476
+    ],
+    [
+     7.646,
+     0.5335
+    ],
+    [
+     13.99,
+     0.6614
+    ]
+   ],
+   "cond": "TC 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1004,
+     0.1635
+    ],
+    [
+     0.2192,
+     0.1905
+    ],
+    [
+     0.5889,
+     0.2456
+    ],
+    [
+     1.125,
+     0.2989
+    ],
+    [
+     2.503,
+     0.3888
+    ],
+    [
+     3.932,
+     0.454
+    ],
+    [
+     5.476,
+     0.5046
+    ],
+    [
+     7.646,
+     0.5623
+    ],
+    [
+     13.99,
+     0.69
+    ]
+   ],
+   "cond": "TC 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1004,
+     0.1952
+    ],
+    [
+     0.2192,
+     0.2218
+    ],
+    [
+     0.5889,
+     0.277
+    ],
+    [
+     1.125,
+     0.3302
+    ],
+    [
+     2.562,
+     0.4235
+    ],
+    [
+     3.932,
+     0.4854
+    ],
+    [
+     5.593,
+     0.5396
+    ],
+    [
+     7.646,
+     0.5938
+    ],
+    [
+     13.99,
+     0.7213
+    ]
+   ],
+   "cond": "TC 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1004,
+     0.2497
+    ],
+    [
+     0.2192,
+     0.2767
+    ],
+    [
+     0.5889,
+     0.3317
+    ],
+    [
+     1.125,
+     0.3851
+    ],
+    [
+     2.503,
+     0.475
+    ],
+    [
+     3.932,
+     0.5402
+    ],
+    [
+     5.476,
+     0.5908
+    ],
+    [
+     7.646,
+     0.6485
+    ],
+    [
+     13.99,
+     0.7761
+    ]
+   ],
+   "cond": "TC 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBRD660CTT4G"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1004,
+     0.3309
+    ],
+    [
+     0.2092,
+     0.356
+    ],
+    [
+     0.45,
+     0.3935
+    ],
+    [
+     0.8878,
+     0.438
+    ],
+    [
+     1.712,
+     0.4863
+    ],
+    [
+     2.719,
+     0.5295
+    ],
+    [
+     9.205,
+     0.7355
+    ],
+    [
+     13.99,
+     0.8573
+    ]
+   ],
+   "cond": "TC 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.14,
+     0.3685
+    ],
+    [
+     7.155,
+     0.603
+    ],
+    [
+     13.79,
+     0.9407
+    ],
+    [
+     29.27,
+     1.938
+    ],
+    [
+     39.73,
+     2.992
+    ],
+    [
+     44.33,
+     3.714
+    ],
+    [
+     50.0,
+     5.158
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.14,
+     23.75
+    ],
+    [
+     8.941,
+     39.13
+    ],
+    [
+     24.65,
+     77.72
+    ],
+    [
+     38.27,
+     122.7
+    ],
+    [
+     44.33,
+     153.7
+    ],
+    [
+     50.0,
+     200.5
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.14,
+     706.7
+    ],
+    [
+     26.84,
+     2047.0
+    ],
+    [
+     39.24,
+     2915.0
+    ],
+    [
+     50.0,
+     4292.0
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.14,
+     2398.0
+    ],
+    [
+     27.08,
+     7014.0
+    ],
+    [
+     39.24,
+     9919.0
+    ],
+    [
+     50.0,
+     14590.0
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBRD660CTT4G"
+  },
+  "ir_vs_vr_175C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.14,
+     9235.0
+    ],
+    [
+     28.05,
+     26490.0
+    ],
+    [
+     39.97,
+     36780.0
+    ],
+    [
+     50.0,
+     52220.0
+    ]
+   ],
+   "cond": "TJ 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "MBRD660CTT4G"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.6567,
+     352.7
+    ],
+    [
+     1.644,
+     284.3
+    ],
+    [
+     2.262,
+     257.8
+    ],
+    [
+     4.755,
+     195.7
+    ],
+    [
+     7.598,
+     157.2
+    ],
+    [
+     9.955,
+     135.2
+    ],
+    [
+     13.96,
+     109.4
+    ],
+    [
+     19.49,
+     92.26
+    ],
+    [
+     28.51,
+     73.95
+    ],
+    [
+     34.53,
+     65.85
+    ],
+    [
+     50.0,
+     54.51
+    ]
+   ],
+   "cond": "TJ 25 C, typical, the figure names no frequency",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 6 Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "MBRD660CTT4G"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://www.onsemi.com/download/models/lib/mbrd650ct.lib",
+   "note": "The file is marked as proprietary licensed software: no value here is taken from it; get it from the maker."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The sheet says of its reverse figure: typical for the highest voltage device of the group, 60 V."
+ ]
+}

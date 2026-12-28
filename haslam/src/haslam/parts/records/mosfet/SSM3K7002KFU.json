@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSM3K7002KFU",
+ "manufacturer": "Toshiba",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "60 V N-channel MOSFET in SC-70; 1.2 / 1.75 ohm typ/max at VGS 4.5 V, Qg 0.39 nC at 4.5 V, VGS max 20 V, 0.4 A continuous.",
+ "family": "Toshiba SSM3K series, silicon N-channel MOS",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/56ff8e2df4cba8094bfb1b38ad310441.pdf?productCode=C6685663",
+   "revision": "2021-05-28",
+   "retrieved": "2026-12-25",
+   "sha256": "57df946885ad637d4927aea805346d418c759962b0d5c05166e6c5fca49ee18d"
+  }
+ ],
+ "package": {
+  "name": "SC-70 (USM, Toshiba)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.0
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "loc": "p. 7 outline USM: 2.0 +-0.2 x 1.25 +-0.1 x 0.90 +-0.1, 2.1 +-0.1 over the leads; leads 1 and 2 1.3 apart, b 0.3 mm; pins from p. 1. The height in body_mm, 1 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 0.4,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 1.2,
+   "cond": "pulse up to 10 us, duty up to 1 %",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.15,
+   "cond": "FR-4 board 25.4 x 25.4 x 1.6 mm, 3 pads of 0.6 mm2 Cu",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "channel temperature, under \"Absolute Maximum Ratings\"",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 10000.0,
+   "cond": "VGS 16 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 60 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.1,
+   "max": 2.1,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1200.0,
+   "max": 1750.0,
+   "cond": "VGS 4.5 V, ID 0.1 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_5V_mohm": {
+   "typ": 1150.0,
+   "max": 1650.0,
+   "cond": "VGS 5.0 V, ID 0.1 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 1050.0,
+   "max": 1500.0,
+   "cond": "VGS 10 V, ID 0.1 A, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 1.0,
+   "cond": "VDS 10 V, ID 0.2 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 26.0,
+   "max": 40.0,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 1.3,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 5.5,
+   "cond": "VDS 10 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 3.6,
+   "cond": "VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 5.5,
+   "max": 11.0,
+   "cond": "VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 17.0,
+   "cond": "VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 38.0,
+   "max": 90.0,
+   "cond": "VDD 30 V, ID 0.2 A, VGS 0 to 10 V, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 0.39,
+   "max": 0.6,
+   "cond": "VDS 30 V, ID 0.2 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 0.2,
+   "cond": "VDS 30 V, ID 0.2 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.11,
+   "cond": "VDS 30 V, ID 0.2 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.79,
+   "max": 1.1,
+   "cond": "IS 0.115 A, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pd_board_W": {
+   "max": 0.7,
+   "cond": "FR-4 board 25.4 x 25.4 x 1.6 mm, 645 mm2 Cu",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are pictures and were not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (2021-05-28); the maker may have issued a later one."
+ ]
+}

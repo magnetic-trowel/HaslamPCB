@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ8231ADI-24",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "protection",
+ "status": "research record",
+ "summary": "AOZ8231ADI-24: one-line 24 V, 12 pF bidirectional ESD protection diode in DFN 1.0 x 0.6; stand-off 24 V, clamps at 39 V max at 12 A (100 ns transmission line pulse), 12 pF.",
+ "family": "Alpha & Omega AOZ8231A",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ec345326c575ce6b71e11f38807a926a.pdf?productCode=C431199",
+   "revision": "AOZ8231A, Rev. 4.0, August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "96bbe68c0bcf8ea738074d2fccf4348b85c048e389a3b4d0becf65c5f738a5aa"
+  }
+ ],
+ "package": {
+  "name": "DFN 1.0 x 0.6 (Alpha & Omega)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.35,
+    0,
+    0.3,
+    0.55
+   ],
+   [
+    2,
+    0.35,
+    0,
+    0.3,
+    0.55
+   ]
+  ],
+  "loc": "p. 5 recommended land pattern: 0.3 x 0.55 mm, 0.4 mm between the lands; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre. The corner of land 1 is cut 0.125 mm at 45 degrees.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 27.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "24.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "min": 9.6,
+   "typ": 12.0,
+   "max": 15.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 18.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "maximum operating rating, junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 35.0,
+   "cond": "1 A, 100 ns transmission line pulse, rise 1 ns, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "max": 38.0,
+   "cond": "5 A, 100 ns transmission line pulse, rise 1 ns, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 39.0,
+   "cond": "100 ns transmission line pulse, rise 1 ns, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     35.0
+    ],
+    [
+     5.0,
+     38.0
+    ],
+    [
+     12.0,
+     39.0
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, rise 1 ns, maximum",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     12.0
+    ],
+    [
+     0.875,
+     10.43
+    ],
+    [
+     1.375,
+     9.822
+    ],
+    [
+     2.375,
+     8.999
+    ],
+    [
+     3.5,
+     8.303
+    ],
+    [
+     5.25,
+     7.527
+    ],
+    [
+     8.5,
+     6.681
+    ],
+    [
+     15.0,
+     5.686
+    ],
+    [
+     23.0,
+     4.987
+    ]
+   ],
+   "cond": "1 MHz, typical; normalized figure times the typical capacitance of the table",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, about 1.5 % between them"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not printed; the table gives only the largest clamping voltage at three currents."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

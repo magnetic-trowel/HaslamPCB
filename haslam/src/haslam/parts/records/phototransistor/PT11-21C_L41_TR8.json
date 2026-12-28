@@ -1,0 +1,167 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PT11-21C/L41/TR8",
+ "manufacturer": "Everlight",
+ "class": "phototransistor",
+ "status": "research record",
+ "summary": "PT11-21C/L41/TR8: phototransistor, 1206 with a lens, clear, near infrared, 1206 (3015 metric).",
+ "family": "Everlight PT11-21C",
+ "variants": [
+  {
+   "mpn": "PT11-21C/L41/TR8",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/PT11-21C-L41-TR8.pdf",
+   "revision": "DPT-0000288",
+   "retrieved": "2026-12-25",
+   "sha256": "d4e00749ea37ac2bb50edab8b59c9b06d14e85a5ef6c59a628b29b3f7038972f"
+  }
+ ],
+ "package": {
+  "name": "1206 (3015 metric)",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.25,
+    0,
+    0.9,
+    1.3
+   ],
+   [
+    2,
+    1.25,
+    0,
+    0.9,
+    1.3
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "COLLECTOR",
+   "2": "EMITTER"
+  },
+  "src": "ds",
+  "loc": "p. 2 land pattern two of 0.9 x 1.3, 1.6 apart, of a drawing that is a picture mm; nominal body, maximum height"
+ },
+ "params": {
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE = 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "veco_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "collector_max_mA": {
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "2 mA, 1 mW/cm2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.075,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "photocurrent_uA": {
+   "min": 300.0,
+   "typ": 800.0,
+   "cond": "VCE = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "photocurrent_at_mW_cm2": {
+   "typ": 1.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "photocurrent_at_nm",
+   "reason": "The sheet does not name the wavelength of its test; the peak is at 940 nm."
+  },
+  {
+   "key": "cce_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "half_angle_deg",
+   "reason": "The sheet prints no angle."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The sheet prints no switching time."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The figure of the sheet is a picture, or there is none: it was not read."
+  },
+  {
+   "key": "sensitivity_vs_wavelength",
+   "reason": "The figure of the sheet is a picture, or there is none: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

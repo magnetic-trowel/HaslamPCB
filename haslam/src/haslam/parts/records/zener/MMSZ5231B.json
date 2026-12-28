@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5231B",
+ "manufacturer": "Panjit",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5231B: 5.1 V, 4.85 to 5.36 V, 500 mW Zener diode, SOD-123, at most 17 ohm at 20 mA.",
+ "family": "Panjit MMSZ52xxB series, planar die construction Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "MMSZ5231B",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/MMSZ5221B_SERIES.pdf",
+   "revision": "MMSZ5221B_SERIES-REV.09, March 28, 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "0cc033680d09ea8aecbd9ecbdbffb4d222463c5c90316e87b5b1d5068828a6ec",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 4.85,
+   "typ": 5.1,
+   "max": 5.36,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "vz_at_mA": {
+   "typ": 20.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "zz_ohm": {
+   "max": 17.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "zzk_ohm": {
+   "max": 1600.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "ir_at_V": {
+   "typ": 2.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "MMBZ5231B"
+  },
+  "tempco_mV_K": {
+   "typ": 1.14,
+   "cond": "at the test current, typical, read at this nominal voltage",
+   "loc": "p. 4 Fig.1",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "1 % of the axis on linear axes, 3 % of the value on logarithmic ones"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "mounted on 100 cm2 of 1 mm copper (note A)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 430.0,
+   "cond": "typical, FR4 board, single-sided copper, mini pad (note B)",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_large_K_W": {
+   "typ": 325.0,
+   "cond": "typical, 100 cm2 copper (note A)",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     2,
+     0.6921
+    ],
+    [
+     3,
+     0.7047
+    ],
+    [
+     5,
+     0.7216
+    ],
+    [
+     7,
+     0.7342
+    ],
+    [
+     10,
+     0.7494
+    ],
+    [
+     20,
+     0.7863
+    ],
+    [
+     30,
+     0.8095
+    ],
+    [
+     50,
+     0.8415
+    ],
+    [
+     70,
+     0.866
+    ],
+    [
+     100,
+     0.8976
+    ],
+    [
+     200,
+     0.9876
+    ],
+    [
+     300,
+     1.058
+    ],
+    [
+     400,
+     1.108
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 4 Fig.4",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZX84B10LT1G"
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Panjit)",
+  "body_mm": [
+   2.8,
+   1.8,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.64,
+    0,
+    0.97,
+    1.22
+   ],
+   [
+    2,
+    1.64,
+    0,
+    0.97,
+    1.22
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 1 package drawing SOD-123, maxima, pin 1 cathode; p. 5 mounting pad layout: pads 0.97 x 1.22 mm, gap 2.31, 4.25 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives forward voltage as typical curves only (Fig. 4)"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "no forward voltage limit, so no test current"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet draws neither impedance nor breakdown curves"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

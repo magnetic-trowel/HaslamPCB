@@ -19,7 +19,9 @@ from haslam.parts import zener
 import partgen_zener
 
 NGSPICE = os.environ.get('NGSPICE') or shutil.which('ngspice')
-RECORDS = [partlib.load(p) for p in sorted((partlib.ROOT/'zener').glob('*.json'))]
+EVERY = [partlib.load(p) for p in sorted((partlib.ROOT/'zener').glob('*.json'))]
+ONE_LIMIT = [r for r in EVERY if 'zzk_ohm' not in r['params'] and not {'zz_vs_iz','vz_vs_iz'}&set(r.get('curves',{}))]     # one impedance limit only: no model
+RECORDS = [r for r in EVERY if r not in ONE_LIMIT]
 get = lambda mpn:next(r for r in RECORDS if r['mpn']==mpn)
 
 
@@ -28,6 +30,11 @@ def ngspice(text):
         p = Path(d)/'z.cir'
         p.write_text('\n'.join(text)+'\n')
         return subprocess.run([NGSPICE,'-b',str(p)],capture_output=True,text=True).stdout
+
+
+def forward(r):
+    """Whether the sheet gives the forward drop, as a curve or as a limit; the subcircuit needs one."""
+    return 'vf_vs_if' in r.get('curves',{}) or 'vf_V' in r['params']
 
 
 def volts(records,ma,temp=27):
@@ -61,13 +68,17 @@ class Records(unittest.TestCase):
                 if zener.tempco_mV_K(r) is None:
                     with self.assertRaisesRegex(ValueError,'temperature coefficient; .{20}'):
                         zener.vz_V(r,it,85)
-                else:
+                elif zener.tempco_mV_K(r):              # limits such as +-0.03 %/K have zero as their middle
                     self.assertNotEqual(zener.vz_V(r,it,85),zener.vz_V(r,it))
         self.assertGreater(curves,280)
 
     def test_the_subcircuit_says_what_it_assumed(self):
         for r in RECORDS:
             with self.subTest(r['mpn']):
+                if not forward(r):
+                    with self.assertRaisesRegex(ValueError,'forward drop needs vf_vs_if or vf_V: .{20}'):
+                        zener.subckt(r)
+                    continue
                 text,assumed = zener.subckt(r)
                 self.assertTrue(any(re.match('impedance (typical|maximum)',a) for a in assumed))
                 if 'zz_vs_iz' in r.get('curves',{}):
@@ -125,10 +136,26 @@ class Records(unittest.TestCase):
         self.assertLess(zener.tempco_mV_K(r,1),-1)
         self.assertGreater(zener.tempco_mV_K(r,14),0)
 
+    def test_one_impedance_limit_is_no_model(self):
+        self.assertEqual({r['mpn'][:4] for r in ONE_LIMIT},{'MM1W'})
+        for r in ONE_LIMIT:
+            with self.subTest(r['mpn']),self.assertRaisesRegex(ValueError,'zzk_ohm: the table has no impedance at a low current'):
+                zener.subckt(r)
+
     def test_missing_impedance_is_named(self):
         r = get('BZX84B5V6LT1G')
         with self.assertRaisesRegex(ValueError,'zzk_ohm: the table of the tight'):
             zener.impedance({**r,'curves':{}})
+
+    def test_without_forward_data_the_command_says_that_there_is_no_model(self):
+        lacking = [r for r in RECORDS if not forward(r)]
+        self.assertTrue(lacking)
+        for r in lacking:
+            out = io.StringIO()
+            with self.subTest(r['mpn']),contextlib.redirect_stdout(out):
+                self.assertEqual(zener.main([r['mpn']]),1)
+                self.assertRegex(out.getvalue(),'no simulation model can be built from this record; the forward drop needs vf_vs_if or vf_V: ')
+                self.assertRegex(zener.why(r,'vf_V'),'no simulation model can be built')
 
 
 class Licence(unittest.TestCase):
@@ -148,28 +175,31 @@ class Licence(unittest.TestCase):
 @unittest.skipUnless(NGSPICE,'ngspice is not installed')
 class Spice(unittest.TestCase):
     def test_nominal_voltage_at_the_test_current(self):
-        got = volts(RECORDS,lambda r:r['params']['vz_at_mA']['typ'])
-        self.assertEqual(len(got),len(RECORDS))
-        for r,v in zip(RECORDS,got):
+        some = [r for r in RECORDS if forward(r)]
+        got = volts(some,lambda r:r['params']['vz_at_mA']['typ'])
+        self.assertEqual(len(got),len(some))
+        for r,v in zip(some,got):
             self.assertAlmostEqual(v/r['params']['vz_V']['typ'],1,delta=.002,msg=r['mpn'])
 
     def test_low_current(self):
         """At a tenth of the test current, against the record's curve. The two constants miss the sharp bend near 5 V by up to 3.8 %.
 
         An impedance at the maximum bends more: the voltage is at or below the curve."""
-        some = [r for r in RECORDS if 'vz_vs_iz' in r.get('curves',{})]
+        some = [r for r in RECORDS if 'vz_vs_iz' in r.get('curves',{}) and forward(r)]
         at = lambda r:max(r['curves']['vz_vs_iz']['points'][0][0],r['params']['vz_at_mA']['typ']/10)
         for r,v in zip(some,volts(some,at)):
             with self.subTest(r['mpn']):
                 want,basis = zener.vz_V(r,at(r)),zener.impedance(r)[2]
                 if basis.startswith('maximum'):
                     self.assertLess(v,want+2*zener.reading_error(r['curves']['vz_vs_iz']))
+                elif 'lowered' in basis:                    # a drawn curve softer than the table allows: the subcircuit keeps to the table
+                    self.assertGreater(v,want*.96)
                 else:
                     self.assertAlmostEqual(v/want,1,delta=.04)
 
     def test_capacitance(self):
         """The last point of the capacitance curve, from the AC current at 1 MHz."""
-        some = [r for r in RECORDS if 'cj_vs_vr' in r.get('curves',{})]
+        some = [r for r in RECORDS if 'cj_vs_vr' in r.get('curves',{}) and forward(r)]
         self.assertGreater(len(some),190)
         text = ['zener']
         for k,r in enumerate(some):

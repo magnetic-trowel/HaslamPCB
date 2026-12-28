@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDALC20-1BF4",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDALC20-1BF4: one-line 20 V, 10.5 pF bidirectional ESD protection diode in 0201; stand-off 20 V, clamps at 32.6 V typical at 0.7 A (pulse of Figure 7 \"Dynamic resistance\" (the sheet does not give its length)), 10.5 pF.",
+ "family": "ST ESDALC20-1BF4",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eabe372924e24c238c95d96f4fda5704.pdf?productCode=C182496",
+   "revision": "ESDALC20-1BF4, DocID028009 Rev 2, August 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "90f1086354ab738eceac1f05be94087662b6fee7fd971d42b25ba98a6dd09449"
+  }
+ ],
+ "package": {
+  "name": "ST0201 (ST)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.2065,
+    0,
+    0.243,
+    0.3
+   ],
+   [
+    2,
+    0.2065,
+    0,
+    0.243,
+    0.3
+   ]
+  ],
+  "loc": "p. 5 Figure 10 footprint: pads 0.243 x 0.300 mm, 0.170 mm between them, 0.656 mm over both; body typical, height maximum",
+  "note": "The bar indicates pin 1.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 22.0,
+   "typ": 23.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.01,
+   "cond": "20 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 10.5,
+   "max": 11.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_esd_30ns_V": {
+   "typ": 37.0,
+   "cond": "8 kV contact discharge, 30 ns after the start (16 A), IEC 61000-4-2",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 2.4,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 90.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 32.6,
+   "cond": "pulse of Figure 7 \"Dynamic resistance\" (the sheet does not give its length), typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 37 V typical (8 kV contact discharge, 30 ns after the start (16 A), IEC 61000-4-2)."
+  },
+  "vclamp_at_A": {
+   "typ": 0.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.7,
+     32.6
+    ],
+    [
+     21.0,
+     41.4
+    ]
+   ],
+   "cond": "pulse of Figure 7 \"Dynamic resistance\" (the sheet does not give its length), typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     10.6
+    ],
+    [
+     0.3,
+     10.6
+    ],
+    [
+     1.0,
+     9.4
+    ],
+    [
+     2.0,
+     8.2
+    ],
+    [
+     3.0,
+     7.4
+    ],
+    [
+     5.0,
+     6.45
+    ],
+    [
+     10.0,
+     5.1
+    ],
+    [
+     15.0,
+     4.35
+    ],
+    [
+     20.0,
+     3.85
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 3 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

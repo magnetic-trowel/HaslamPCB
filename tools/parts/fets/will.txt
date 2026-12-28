@@ -1,0 +1,602 @@
+# defaults
+trim: yes
+maker: Will Semiconductor
+
+# WNM2021
+file: lcsc/C239556
+polarity: N
+package: WL_SOT323
+pkg_page: 6
+revision: Rev. 1.3
+family: Will Semiconductor WNM series trench MOSFET
+curves: {'diode_t': (150, 25), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source voltage'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'cap': (5, 0, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'gate': 'The sheet has no gate-charge figure.'}, 'temp': '4.5/0.55', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}, 'vgs_current': 'ID not printed at the figure'}
+channel: {'transfer': (4, 0, 'Transfer characteristics', 'VDS 5 V', (-50, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+ambiguity: figure|vgs_th_V transfer_25C|the transfer curve at 25 C is drawn as a straight line from 0 V, 62 mA at 0.48 V and 113 mA at 0.77 V, the table gives VGS(th) 0.45 / 0.58 / 0.85 V at 250 uA: the figure on p. 4 and the table disagree below about 0.95 V at all three temperatures|VGS(th) of the table is the value to use for the threshold; the curves are kept from 0.95 V up
+cut: {'transfer_m50C': (0.95, 'the line below 0.95 V, drawn straight from 0 V, is left out: at VGS(th) the table has 250 uA'), 'transfer_25C': (0.95, 'the line below 0.95 V, drawn straight from 0 V, is left out: at VGS(th) the table has 250 uA'), 'transfer_125C': (0.95, 'the line below 0.95 V, drawn straight from 0 V, is left out: at VGS(th) the table has 250 uA')}
+id_A|2|//0.82|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_70C_A|2|//0.65|1|continuous, TA 70 C, 1 square inch pad, steady state
+id_10s_A|2|//0.89|1|continuous, TA 25 C, 1 square inch pad, t at most 10 s
+id_70C_10s_A|2|//0.71|1|continuous, TA 70 C, 1 square inch pad, t at most 10 s
+pd_W|2|//0.31|1|TA 25 C, 1 square inch pad, steady state
+pd_70C_W|2|//0.20|1|TA 70 C, 1 square inch pad, steady state
+pd_10s_W|2|//0.37|1|TA 25 C, 1 square inch pad, t at most 10 s
+pd_70C_10s_W|2|//0.23|1|TA 70 C, 1 square inch pad, t at most 10 s
+theta_ja_K_W|2|/325/395|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/275/335|1|junction to ambient, 1 square inch pad, t at most 10 s
+theta_ja_min_pad_K_W|2|/445/535|1|junction to ambient, minimum pad, steady state
+rds_on_mohm|3|/220/310|1|VGS 4.5 V, ID 0.55 A, TJ 25 C
+rds_on_2V5_mohm|3|/260/360|1|VGS 2.5 V, ID 0.45 A, TJ 25 C
+rds_on_1V8_mohm|3|/320/460|1|VGS 1.8 V, ID 0.35 A, TJ 25 C
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±6|1|TA 25 C
+idm_A|2|//1.4|1|pulsed
+tj_max_C|2|//150|1|junction temperature
+theta_jc_K_W|2|/260/300|1|junction to case; face not stated
+bvdss_V|3|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.45/0.58/0.85|1|VDS = VGS, ID 250 uA
+igss_nA|3|//5|1000|VGS 5 V, VDS 0 V
+idss_uA|3|//1|1|VDS 16 V, VGS 0 V
+gfs_S|3|/2.0/|1|VDS 5 V, ID 0.55 A
+body_diode_vf_V|3|0.5/0.7/1.5|1|IS 0.35 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/50/|1|VDS 10 V, VGS 0 V, f 0.1 MHz
+coss_pF|3|/13/|1|VDS 10 V, VGS 0 V, f 0.1 MHz
+crss_pF|3|/8/|1|VDS 10 V, VGS 0 V, f 0.1 MHz
+qg_nC|3|/1.15/|1|VDS 10 V, ID 0.55 A, VGS 4.5 V
+qgs_nC|3|/0.15/|1|VDS 10 V, ID 0.55 A, VGS 4.5 V
+qgd_nC|3|/0.23/|1|VDS 10 V, ID 0.55 A, VGS 4.5 V
+td_on_ns|3|/22/|1|VDS 10 V, VGS 4.5 V, ID 0.55 A, RG 6 ohm
+tr_ns|3|/80/|1|VDS 10 V, VGS 4.5 V, ID 0.55 A, RG 6 ohm
+td_off_ns|3|/700/|1|VDS 10 V, VGS 4.5 V, ID 0.55 A, RG 6 ohm
+tf_ns|3|/380/|1|VDS 10 V, VGS 4.5 V, ID 0.55 A, RG 6 ohm
+
+# WNM2046C
+file: lcsc/C506106
+polarity: N
+package: WL_DFN1006
+pkg_page: 7
+revision: Rev.1.0
+family: Will Semiconductor WNM series trench MOSFET
+curves: {'diode_t': (150, 25), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-source voltage'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'skip': {}, 'temp': '4.5/0.54', 'crossing': 'vertices', 'gate_at': 'VDS 10 V, ID 0.54 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}, 'vgs_current': 'ID not printed at the figure', 'accept': {'rds_on_vs_vgs_25C': 'at 1.72 V the curve is above the 1.5 V row of the table, which holds at 40 mA only; the current of the figure is not printed'}}
+channel: {'transfer': (4, 1, 'Transfer characteristics', 'VDS 1 V', (-50, 25, 150)), 'way': {'tol': 0.006, 'crossing': 'vertices'}}
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_A|2|//0.55|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_70C_A|2|//0.44|1|continuous, TA 70 C, 1 square inch pad, steady state
+id_10s_A|2|//0.6|1|continuous, TA 25 C, 1 square inch pad, t at most 10 s
+id_70C_10s_A|2|//0.48|1|continuous, TA 70 C, 1 square inch pad, t at most 10 s
+pd_W|2|//0.27|1|TA 25 C, 1 square inch pad, steady state
+pd_70C_W|2|//0.18|1|TA 70 C, 1 square inch pad, steady state
+pd_10s_W|2|//0.32|1|TA 25 C, 1 square inch pad, t at most 10 s
+pd_70C_10s_W|2|//0.21|1|TA 70 C, 1 square inch pad, t at most 10 s
+theta_ja_K_W|2|/395/455|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/350/390|1|junction to ambient, 1 square inch pad, t at most 10 s
+theta_ja_min_pad_K_W|2|/445/505|1|junction to ambient, minimum pad, steady state
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±10|1|TA 25 C
+idm_A|2|//1.4|1|pulsed
+theta_jc_K_W|2|/240/280|1|junction to case, steady state; face not stated
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.45/0.70/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//5|1000|VGS 10 V, VDS 0 V
+idss_uA|3|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|3|/420/600|1|VGS 4.5 V, ID 0.35 A, TJ 25 C
+rds_on_3V1_mohm|3|/500/700|1|VGS 3.1 V, ID 0.2 A, TJ 25 C
+rds_on_2V5_mohm|3|/580/800|1|VGS 2.5 V, ID 0.2 A, TJ 25 C
+rds_on_1V8_mohm|3|/840/1300|1|VGS 1.8 V, ID 0.2 A, TJ 25 C
+rds_on_1V5_mohm|3|/1100/1600|1|VGS 1.5 V, ID 40 mA, TJ 25 C
+gfs_S|3|/0.85/|1|VDS 10 V, ID 0.35 A
+body_diode_vf_V|3|/0.85/1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/30/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|3|/1.07/|1|VDS 10 V, ID 0.54 A, VGS 4.5 V
+qgs_nC|3|/0.32/|1|VDS 10 V, ID 0.54 A, VGS 4.5 V
+qgd_nC|3|/0.14/|1|VDS 10 V, ID 0.54 A, VGS 4.5 V
+td_on_ns|3|/7.2/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 6 ohm
+tr_ns|3|/9.5/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 6 ohm
+td_off_ns|3|/19.6/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 6 ohm
+tf_ns|3|/4.6/|1|VDS 10 V, VGS 4.5 V, ID 0.54 A, RG 6 ohm
+
+# WNM3003
+file: lcsc/C239653
+polarity: N
+package: WL_SOT23
+pkg_page: 7
+revision: undated (the sheet prints no revision)
+family: Will Semiconductor WNM series trench MOSFET
+curves: {'ends': {(5, 179.5, 396.5): (('log', 0.01, 600.0), ('linear', 0.0, 12.0))}, 'vgs_current': 'ID 3.1 A', 'gate_at': 'VDS 15 V, ID 3.1 A', 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'rds_t_mohm': True, 'skip': {'diode': 'The two curves of the body-diode figure on p. 5 run along the axis into each other and could not be told apart.'}, 'temp': '10/3.1', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer characteristics', 'VDS 5 V', (-50, 25, 125)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_A|2|//3.7|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_70C_A|2|//3.0|1|continuous, TA 70 C, 1 square inch pad, steady state
+id_10s_A|2|//4.0|1|continuous, TA 25 C, 1 square inch pad, t at most 10 s
+id_70C_10s_A|2|//3.2|1|continuous, TA 70 C, 1 square inch pad, t at most 10 s
+pd_W|2|//0.7|1|TA 25 C, 1 square inch pad, steady state
+pd_70C_W|2|//0.4|1|TA 70 C, 1 square inch pad, steady state
+pd_10s_W|2|//0.8|1|TA 25 C, 1 square inch pad, t at most 10 s
+pd_70C_10s_W|2|//0.5|1|TA 70 C, 1 square inch pad, t at most 10 s
+theta_ja_K_W|2|/132/168|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/120/145|1|junction to ambient, 1 square inch pad, t at most 10 s
+theta_ja_min_pad_K_W|2|/158/202|1|junction to ambient, minimum pad, steady state
+rds_on_mohm|3|/33/47|1|VGS 10 V, ID 3.1 A, TJ 25 C
+rds_on_4V5_mohm|3|/43/59|1|VGS 4.5 V, ID 2 A, TJ 25 C
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+idm_A|2|//10|1|pulsed
+tj_max_C|2|//150|1|junction temperature
+theta_jc_K_W|2|/60/75|1|junction to case; face not stated
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0/1.6/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+gfs_S|3|/5.8/|1|VDS 4.5 V, ID 2.8 A
+body_diode_vf_V|3|0.50/0.84/1.50|1|IS 1.5 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/570/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/72/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/64/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/11.6/|1|VDS 15 V, ID 3.1 A, VGS 10 V
+qgs_nC|3|/1.25/|1|VDS 15 V, ID 3.1 A, VGS 10 V
+qgd_nC|3|/3.0/|1|VDS 15 V, ID 3.1 A, VGS 10 V
+td_on_ns|3|/5/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|3|/3.3/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|3|/39/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|3|/4.4/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+
+# WNM3040
+file: lcsc/C2941865
+polarity: N
+package: WL_PDFN3333
+pkg_page: 7
+revision: Rev.1.0
+family: Will Semiconductor WNM series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|4 W and 64 K/W together mean a rise of 256 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'vgs_current': 'ID 15 A', 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 25, -50), 'figures': {'output': (4, 0, 'Output Characteristics e'), 'transfer': (4, 1, 'Transfer Characteristics e'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source Voltagee'), 'rds_t': (4, 4, 'On-Resistance vs. Junction Temperature e'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'skip': {}, 'crossing': 'vertices', 'gate_at': 'VDS 15 V, ID 15 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer Characteristics e', 'VDS 5 V', (-50, 25, 150)), 'output': (4, 0, 'Output Characteristics e', (10.0, 7.0, 5.0, 4.5, 3.0))}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 10 A the output curve gives 16.1 mohm (its VDS over its ID), the table 12 mohm typical, 15 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+id_A|2|//13|1|continuous, TA 25 C, 1 square inch pad
+id_70C_A|2|//10|1|continuous, TA 70 C, 1 square inch pad
+id_tc25_A|2|//19|1|continuous, TC 25 C
+id_tc100_A|2|//15|1|continuous, TC 100 C
+pd_W|2|//4.0|1|TA 25 C, from the thermal resistance for t at most 10 s
+pd_70C_W|2|//2.6|1|TA 70 C, from the thermal resistance for t at most 10 s
+pd_tc25_W|2|//14|1|TC 25 C
+pd_tc100_W|2|//6|1|TC 100 C
+theta_ja_K_W|2|/51/64|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/25/31|1|junction to ambient, 1 square inch pad, t at most 10 s
+ciss_pF|3|/540/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/95/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/68/|1|VDS 15 V, VGS 0 V, f 1 MHz
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+idm_A|2|//67|1|pulsed
+eas_J|2|//12|0.001|single pulse
+theta_jc_K_W|2|/7.2/9|1|junction to case, steady state
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|3|/12.0/15.0|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|3|/17.5/24.5|1|VGS 4.5 V, ID 8 A, TJ 25 C
+gfs_S|3|/9/|1|VDS 5 V, ID 15 A
+body_diode_vf_V|3|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+qg_nC|3|/10.6/|1|VDS 15 V, ID 15 A, VGS 10 V
+qgs_nC|3|/1.9/|1|VDS 15 V, ID 15 A, VGS 10 V
+qgd_nC|3|/2.1/|1|VDS 15 V, ID 15 A, VGS 10 V
+td_on_ns|3|/4/|1|VDS 15 V, VGS 10 V, RL 1 ohm, RG 3 ohm
+tr_ns|3|/17/|1|VDS 15 V, VGS 10 V, RL 1 ohm, RG 3 ohm
+td_off_ns|3|/18/|1|VDS 15 V, VGS 10 V, RL 1 ohm, RG 3 ohm
+tf_ns|3|/9/|1|VDS 15 V, VGS 10 V, RL 1 ohm, RG 3 ohm
+rg_ohm|3|/1.4/|1|f 1 MHz
+
+# WNM3057
+file: lcsc/C2939851
+polarity: N
+package: WL_PDFN3333
+pkg_page: 7
+revision: Rev.1.0
+family: Will Semiconductor WNM series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|5.2 W and 55 K/W together mean a rise of 286 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'vgs_current': 'ID 20 A', 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 25, -50), 'figures': {'transfer': (4, 1, 'Transfer Characteristics e'), 'rds_v': (4, 3, 'On-Resistance vs. Gate to Source Voltagee'), 'rds_t': (4, 4, 'On-Resistance vs. Junction Temperaturee'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'cap': (5, 0, 'Capacitance')}, 'skip': {'gate': 'The gate-charge figure on p. 5 could not be read as one curve.'}, 'crossing': 'vertices', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer Characteristics', 'VDS 10 V', (-50, 25, 150)), 'way': {'tol': 0.006, 'crossing': 'vertices'}}
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_A|2|//27|1|continuous, TA 25 C, 1 square inch pad
+id_70C_A|2|//21|1|continuous, TA 70 C, 1 square inch pad
+id_tc25_A|2|//75|1|continuous, TC 25 C
+id_tc100_A|2|//46|1|continuous, TC 100 C
+pd_W|2|//5.2|1|TA 25 C, from the thermal resistance for t at most 10 s
+pd_70C_W|2|//3.3|1|TA 70 C, from the thermal resistance for t at most 10 s
+pd_tc25_W|2|//39|1|TC 25 C
+pd_tc100_W|2|//16|1|TC 100 C
+theta_ja_K_W|2|/46/55|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/20/24|1|junction to ambient, 1 square inch pad, t at most 10 s
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+idm_A|2|//186|1|pulsed
+eas_J|2|//66|0.001|single pulse
+theta_jc_K_W|2|/2.7/3.2|1|junction to case, steady state
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|3|/3.1/4.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|3|/4.4/6.0|1|VGS 4.5 V, ID 16 A, TJ 25 C
+body_diode_vf_V|3|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/1474/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/301/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/195/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/32.5/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|3|/5.5/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|3|/5.3/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|3|/11.3/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 6 ohm
+tr_ns|3|/15.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 6 ohm
+td_off_ns|3|/56.4/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 6 ohm
+tf_ns|3|/14.8/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 6 ohm
+rg_ohm|3|/2.2/|1|f 1 MHz
+
+# WNM6001
+file: lcsc/C239589
+polarity: N
+package: WL_SOT23_13
+pkg_page: 7
+revision: Rev.1.1
+family: Will Semiconductor WNM series trench MOSFET
+note: The electrical table is the same as that of WNM6002 (SOT-323), the same transistor in another package.
+curves: {'vgs_current': 'ID 0.5 A', 'diode_t': (150, 125, 85, 25, -50), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source voltage'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'skip': {}, 'temp': '10/0.5', 'crossing': 'vertices', 'gate_at': 'VDD 30 V, ID 0.37 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer characteristics', 'VDS 5 V', (-50, 25, 125)), 'way': {'tol': 0.006, 'crossing': 'vertices'}, 'output': (4, 0, 'Output characteristics', (10.0, 8.0, 6.0, 4.5, 3.5, 3.0)), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+id_A|2|//0.44|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_70C_A|2|//0.35|1|continuous, TA 70 C, 1 square inch pad, steady state
+id_10s_A|2|//0.50|1|continuous, TA 25 C, 1 square inch pad, t at most 10 s
+id_70C_10s_A|2|//0.40|1|continuous, TA 70 C, 1 square inch pad, t at most 10 s
+pd_W|2|//0.53|1|TA 25 C, 1 square inch pad, steady state
+pd_70C_W|2|//0.34|1|TA 70 C, 1 square inch pad, steady state
+pd_10s_W|2|//0.69|1|TA 25 C, 1 square inch pad, t at most 10 s
+pd_70C_10s_W|2|//0.44|1|TA 70 C, 1 square inch pad, t at most 10 s
+theta_ja_K_W|2|/176/232|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/140/180|1|junction to ambient, 1 square inch pad, t at most 10 s
+theta_ja_min_pad_K_W|2|/198/261|1|junction to ambient, minimum pad, steady state
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+idm_A|2|//1.0|1|pulsed
+theta_jc_K_W|2|/100/120|1|junction to case, steady state; face not stated
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.8/1.3/2|1|VDS = VGS, ID 250 uA
+igss_nA|3|//5|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|3|/1.4/2.0|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_4V5_mohm|3|/1.7/2.6|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|3|/0.42/|1|VDS 15 V, ID 0.25 A
+body_diode_vf_V|3|/0.9/1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/23.37/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/7.33/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/5.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/1.2/|1|VDS 30 V, ID 0.37 A, VGS 10 V
+qgs_nC|3|/0.21/|1|VDS 30 V, ID 0.37 A, VGS 10 V
+qgd_nC|3|/0.12/|1|VDS 30 V, ID 0.37 A, VGS 10 V
+td_on_ns|3|/7.6/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+tr_ns|3|/5.1/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+td_off_ns|3|/24.6/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+tf_ns|3|/10/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+
+# WNM6002
+file: lcsc/C501342
+polarity: N
+package: WL_SOT323_10L
+pkg_page: 7
+revision: Rev.1.1
+family: Will Semiconductor WNM series trench MOSFET
+note: The electrical table is the same as that of WNM6001 (SOT-23), the same transistor in another package.
+curves: {'vgs_current': 'ID 0.3 A', 'diode_t': (150, 125, 85, 25, -50), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source voltage'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'temp': '10/0.3', 'crossing': 'vertices', 'gate_at': 'VDD 30 V, ID 0.37 A', 'skip': {}, 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer characteristics', 'VDS 5 V', (-50, 25, 125)), 'way': {'tol': 0.006, 'crossing': 'vertices'}, 'output': (4, 0, 'Output characteristics', (10.0, 8.0, 6.0, 4.5, 3.5, 3.0), 'TA 25 C, printed in the heading of the page'), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+id_A|2|//0.28|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_70C_A|2|//0.22|1|continuous, TA 70 C, 1 square inch pad, steady state
+id_10s_A|2|//0.30|1|continuous, TA 25 C, 1 square inch pad, t at most 10 s
+id_70C_10s_A|2|//0.24|1|continuous, TA 70 C, 1 square inch pad, t at most 10 s
+pd_W|2|//0.31|1|TA 25 C, 1 square inch pad, steady state
+pd_70C_W|2|//0.20|1|TA 70 C, 1 square inch pad, steady state
+pd_10s_W|2|//0.37|1|TA 25 C, 1 square inch pad, t at most 10 s
+pd_70C_10s_W|2|//0.23|1|TA 70 C, 1 square inch pad, t at most 10 s
+theta_ja_K_W|2|/325/395|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/245/335|1|junction to ambient, 1 square inch pad, t at most 10 s
+theta_ja_min_pad_K_W|2|/445/535|1|junction to ambient, minimum pad, steady state
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+idm_A|2|//1.0|1|pulsed
+theta_jc_K_W|2|/260/300|1|junction to case, steady state; face not stated
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.8/1.3/2|1|VDS = VGS, ID 250 uA
+igss_nA|3|//5|1000|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|3|/1.4/2.0|1000|VGS 10 V, ID 0.37 A, TJ 25 C
+rds_on_4V5_mohm|3|/1.7/2.6|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|3|/0.42/|1|VDS 15 V, ID 0.25 A
+body_diode_vf_V|3|/0.9/1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/23.37/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/7.33/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/5.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/1.2/|1|VDS 30 V, ID 0.37 A, VGS 10 V
+qgs_nC|3|/0.21/|1|VDS 30 V, ID 0.37 A, VGS 10 V
+qgd_nC|3|/0.12/|1|VDS 30 V, ID 0.37 A, VGS 10 V
+td_on_ns|3|/7.6/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+tr_ns|3|/5.1/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+td_off_ns|3|/24.6/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+tf_ns|3|/10/|1|VDS 30 V, VGS 10 V, ID 0.2 A, RG 10 ohm
+
+# WNM6006
+file: lcsc/C2931331
+polarity: N
+package: WL_PDFN56
+pkg_page: 7
+revision: Rev.1.0
+family: Will Semiconductor WNM series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|6.3 W and 50 K/W together mean a rise of 315 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'vgs_current': 'ID 15 A', 'diode_t': (150, 25, -50), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'skip': {}, 'temp': '10/15', 'crossing': 'vertices', 'gate_at': 'VDS 30 V, ID 15 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer Characteristics', 'VDS 5 V', (-50, 25, 150)), 'way': {'tol': 0.006, 'crossing': 'vertices'}, 'output': (4, 0, 'Output Characteristics', (10.0, 6.0, 5.0)), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+id_A|2|//32|1|continuous, TA 25 C, 1 square inch pad
+id_70C_A|2|//25|1|continuous, TA 70 C, 1 square inch pad
+id_tc25_A|2|//100|1|continuous, TC 25 C
+id_tc100_A|2|//63|1|continuous, TC 100 C
+pd_W|2|//6.3|1|TA 25 C, from the thermal resistance for t at most 10 s
+pd_70C_W|2|//4.0|1|TA 70 C, from the thermal resistance for t at most 10 s
+pd_tc25_W|2|//62|1|TC 25 C
+pd_tc100_W|2|//25|1|TC 100 C
+theta_ja_K_W|2|/41/50|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/16/20|1|junction to ambient, 1 square inch pad, t at most 10 s
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+idm_A|2|//310|1|pulsed
+eas_J|2|//158|0.001|single pulse
+theta_jc_K_W|2|/1.5/2.0|1|junction to case, steady state
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 48 V, VGS 0 V
+rds_on_mohm|3|/2.5/3.4|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_6V_mohm|3|/4.2/6.0|1|VGS 6 V, ID 10 A, TJ 25 C
+body_diode_vf_V|3|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2910/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|3|/1720/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|3|/55/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|3|/42/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgs_nC|3|/14/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgd_nC|3|/7.5/|1|VDS 30 V, ID 15 A, VGS 10 V
+td_on_ns|3|/17/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 4.7 ohm
+tr_ns|3|/37/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 4.7 ohm
+td_off_ns|3|/33/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 4.7 ohm
+tf_ns|3|/23/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 4.7 ohm
+rg_ohm|3|/1.2/|1|f 1 MHz
+
+# WPM2341
+file: lcsc/C167138
+polarity: P
+package: WL_SOT23_3
+pkg_page: 7
+revision: Rev. 1.9
+family: Will Semiconductor WPM series MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/3.3', 'diode_t': (150, 25), 'gate_at': 'VDS 6 V, ID 3.3 A', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 has a curve for ID 2 A and one for 3.3 A that run into each other and could not be told apart.'}, 'crossing': True}
+channel: {'transfer': (3, 1, 'Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125))}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+id_A|1|//3.5|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_80C_A|1|//2.5|1|continuous, TA 80 C, 1 square inch pad, steady state
+id_5s_A|1|//4.3|1|continuous, TA 25 C, 1 square inch pad, 5 s
+pd_W|1|//0.75|1|TA 25 C, 1 square inch pad, steady state
+pd_80C_W|1|//0.42|1|TA 80 C, 1 square inch pad, steady state
+pd_5s_W|1|//1.25|1|TA 25 C, 1 square inch pad, 5 s
+is_A|1|//1|1|continuous body diode current, steady state
+theta_ja_K_W|2|/125/165|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_5s_K_W|2|/75/100|1|junction to ambient, 1 square inch pad, t at most 5 s
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/52/61|1|VGS 4.5 V, ID 3.3 A, TJ 25 C
+rds_on_2V5_mohm|2|/65/71|1|VGS 2.5 V, ID 2.8 A, TJ 25 C
+body_diode_vf_V|2|/0.8/|1|IS 1.6 A, VGS 0 V, TJ 25 C
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+idm_A|1|//20|1|pulsed
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35/0.63/1.00|1|VDS = VGS, ID 250 uA
+gfs_S|2|/3.0/|1|VDS 5 V, ID 3.3 A
+ciss_pF|2|//700|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|//160|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|//120|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8/13|1|VDS 6 V, ID 3.3 A, VGS 4.5 V
+qgs_nC|2|/1.2/|1|VDS 6 V, ID 3.3 A, VGS 4.5 V
+qgd_nC|2|/2.2/|1|VDS 6 V, ID 3.3 A, VGS 4.5 V
+td_on_ns|2|//25|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|//55|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|//90|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|//60|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+
+# WPM3021
+file: lcsc/C506175
+polarity: P
+package: WL_SO8
+pkg_page: 7
+revision: Rev.1.3
+family: Will Semiconductor WPM series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|3.8 W and 63 K/W together mean a rise of 239 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+note: The electrical table is the same as that of WPM3028 (DFN3x3-8L), the same transistor in another package.
+curves: {'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 13 A', 'diode_t': (150, 25), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-source voltage'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'skip': {}, 'temp': '10/13', 'gate_at': 'VDS 15 V, ID 5 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer characteristics', 'VDS 5 V', (-50, 25, 150)), 'way': {'tol': 0.02, 'crossing': 'vertices'}, 'output': (4, 0, 'Output characteristics', (10.0, 4.5, 3.5)), 'output_way': {'tol': 0.02, 'crossing': 'vertices'}}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 13 A the output curve gives 15.8 mohm (its VDS over its ID), the table 11 mohm typical, 15 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+id_A|2|//13|1|continuous, TA 25 C
+id_70C_A|2|//10|1|continuous, TA 70 C
+pd_W|2|//3.8|1|TA 25 C, from the thermal resistance for t at most 10 s
+pd_70C_W|2|//2.4|1|TA 70 C, from the thermal resistance for t at most 10 s
+theta_ja_K_W|2|/50/63|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/25/33|1|junction to ambient, 1 square inch pad, t at most 10 s
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+idm_A|2|//72|1|pulsed
+theta_jl_K_W|2|/10/13|1|junction to lead, foot or solder point, steady state
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 25 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|3|/11/15|1|VGS 10 V, ID 13 A, TJ 25 C
+rds_on_5V_mohm|3|/15/20|1|VGS 5 V, ID 7 A, TJ 25 C
+gfs_S|3|/7/16|1|VDS 5 V, ID 8 A
+body_diode_vf_V|3|0.5/0.8/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2106/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/353/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/274/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/38/|1|VDS 15 V, ID 13 A, VGS 10 V
+qgs_nC|3|/7.7/|1|VDS 15 V, ID 13 A, VGS 10 V
+qgd_nC|3|/6.5/|1|VDS 15 V, ID 13 A, VGS 10 V
+td_on_ns|3|/18/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+tr_ns|3|/24/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+td_off_ns|3|/114/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+tf_ns|3|/47/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+
+# WPM3028
+file: lcsc/C719458
+polarity: P
+package: WL_DFN33
+pkg_page: 8
+revision: Rev.1.3
+family: Will Semiconductor WPM series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|4.5 W and 58 K/W together mean a rise of 261 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+note: The electrical table is the same as that of WPM3021 (SOP-8L), the same transistor in another package.
+curves: {'vgs_current': 'ID 10 A', 'diode_t': (150, 25), 'figures': {'rds_t': (4, 4, 'On-Resistance vs. Junction temperature'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'diode': (5, 0, 'Body Diode Forward Voltage'), 'gate': (5, 3, 'Gate Charge Characteristics')}, 'skip': {'cap': 'The axes of the capacitance figure on p. 5 could not be read.'}, 'temp': '10/10', 'crossing': 'vertices', 'gate_at': 'VDS 15 V, ID 5 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}}
+channel: {'transfer': (4, 1, 'Transfer Characteristics', 'VDS 5 V', (-50, 25, 150)), 'way': {'tol': 0.006, 'crossing': 'vertices'}, 'output': (4, 0, 'Output Characteristics', (10.0, 4.5, 3.5)), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 10 A the output curve gives 16.3 mohm (its VDS over its ID), the table 11 mohm typical, 15 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+id_A|2|//14|1|continuous, TA 25 C, 1 square inch pad
+id_70C_A|2|//11|1|continuous, TA 70 C, 1 square inch pad
+id_tc25_A|2|//22|1|continuous, TC 25 C
+id_tc70_A|2|//22|1|continuous, TC 70 C
+pd_W|2|//4.5|1|TA 25 C, from the thermal resistance for t at most 10 s
+pd_70C_W|2|//2.8|1|TA 70 C, from the thermal resistance for t at most 10 s
+pd_tc25_W|2|//43|1|TC 25 C
+pd_tc70_W|2|//27|1|TC 70 C
+theta_ja_K_W|2|/46/58|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/21/28|1|junction to ambient, 1 square inch pad, t at most 10 s
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+idm_A|2|//88|1|pulsed
+eas_J|2|//97|0.001|single pulse
+theta_jc_K_W|2|/2.1/3|1|junction to case, steady state
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 25 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|3|/11/15|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_5V_mohm|3|/15/20|1|VGS 5 V, ID 7 A, TJ 25 C
+gfs_S|3|/7/16|1|VDS 5 V, ID 8 A
+body_diode_vf_V|3|/0.8/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2106/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/353/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/274/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/38/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgs_nC|3|/7.7/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgd_nC|3|/6.5/|1|VDS 15 V, ID 10 A, VGS 10 V
+td_on_ns|3|/18/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+tr_ns|3|/24/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+td_off_ns|3|/114/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+tf_ns|3|/47/|1|VDS 15 V, VGS 10 V, ID 5 A, RG 6 ohm
+rg_ohm|3|/10/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|3|//22|1|continuous body diode current
+
+# WPM3033
+file: lcsc/C2931333
+polarity: P
+package: WL_PDFN33
+pkg_page: 8
+revision: Rev.1.4
+family: Will Semiconductor WPM series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|4.6 W and 60 K/W together mean a rise of 276 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'vgs_current': 'ID 20 A', 'temp': '4.5/16 10/20', 'diode_t': (150, 25, -50), 'figures': {'output': (4, 0, 'Output Characteristics e'), 'transfer': (4, 1, 'Transfer Characteristics e'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source voltage'), 'rds_t': (4, 4, 'On-Resistance vs. Junction Temperaturee'), 'diode': (5, 1, 'Body Diode Forward Voltage'), 'gate': (5, 4, 'Gate Charge Characteristics'), 'cap': (5, 0, 'Capacitance')}, 'skip': {}, 'crossing': 'vertices', 'gate_at': 'VDS 15 V, ID 20 A', 'vgs_t': (25,), 'labels': {'rds_v': 'in the heading of the page'}, 'accept': {'gate_charge': 'the kink at the start of the plateau is drawn so'}}
+channel: {'transfer': (4, 1, 'Transfer Characteristics', 'VDS 5 V', (-50, 25, 150)), 'way': {'tol': 0.006, 'crossing': 'vertices'}, 'output': (4, 0, 'Output Characteristics', (10.0, 4.5, 4.0, 3.5, 3.0)), 'output_way': {'tol': 0.006, 'crossing': 'vertices'}}
+id_A|2|//21|1|continuous, TA 25 C, 1 square inch pad
+id_70C_A|2|//17|1|continuous, TA 70 C, 1 square inch pad
+id_tc25_A|2|//38|1|continuous, TC 25 C
+id_tc100_A|2|//38|1|continuous, TC 100 C
+pd_W|2|//4.6|1|TA 25 C, from the thermal resistance for t at most 10 s
+pd_70C_W|2|//3.0|1|TA 70 C, from the thermal resistance for t at most 10 s
+pd_tc25_W|2|//43.1|1|TC 25 C
+pd_tc100_W|2|//17.2|1|TC 100 C
+theta_ja_K_W|2|/48/60|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/21/27|1|junction to ambient, 1 square inch pad, t at most 10 s
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+idm_A|2|//110|1|pulsed
+eas_J|2|//80|0.001|single pulse
+theta_jc_K_W|2|/2.3/2.9|1|junction to case, steady state
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0/1.7/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 25 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|3|/5.7/7.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|3|/8.6/12.5|1|VGS 4.5 V, ID 16 A, TJ 25 C
+gfs_S|3|/23/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|3|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2686/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/476/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/417/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/58.2/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|3|/11.1/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|3|/11.5/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|3|/22.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|3|/20.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|3|/126.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|3|/67.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|3|/48/|1|IF 16 A, di/dt 100 A/us
+qrr_nC|3|/28/|1|IF 16 A, di/dt 100 A/us
+rg_ohm|3|/12.5/|1|f 1 MHz
+
+# WPM3407
+file: lcsc/C167139
+polarity: P
+package: WL_SOT23_3
+pkg_page: 7
+revision: Rev. 1.3
+family: Will Semiconductor WPM series trench MOSFET
+curves: {'vgs_current': 'ID 3 A', 'gate_at': 'VDS 15 V, ID 6 A', 'figures': {'rds_v': (3, 2, 'Gate-Source Voltage vs ON Resistance'), 'gate': (4, 0, '-V GS (Volts) 10 0 1 2 3 4 5 6 7 8 9 against -Qg (nC)'), 'cap': (4, 1, 'Capacitance Characteristics')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.'}, 'vgs_t': (25,), 'labels': {'rds_v': 'not printed'}}
+gap_transfer: The transfer figure on p. 3 does not say at which temperature its curve holds; not read.
+channel: {'output': (3, 0, 'ID vs. VDS', (10.0, 6.0, 4.0, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 4.4 A the output curve gives 54.8 mohm (its VDS over its ID), the table 36 mohm typical, 46 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+id_A|1|//3.7|1|continuous, TA 25 C, 1 square inch pad, steady state
+id_70C_A|1|//2.9|1|continuous, TA 70 C, 1 square inch pad, steady state
+id_10s_A|1|//4.4|1|continuous, TA 25 C, 1 square inch pad, t at most 10 s
+id_70C_10s_A|1|//3.5|1|continuous, TA 70 C, 1 square inch pad, t at most 10 s
+pd_W|1|//1.0|1|TA 25 C, 1 square inch pad, steady state
+pd_70C_W|1|//0.6|1|TA 70 C, 1 square inch pad, steady state
+pd_10s_W|1|//1.4|1|TA 25 C, 1 square inch pad, t at most 10 s
+pd_70C_10s_W|1|//0.9|1|TA 70 C, 1 square inch pad, t at most 10 s
+theta_ja_K_W|2|/90/125|1|junction to ambient, 1 square inch pad, steady state
+theta_ja_10s_K_W|2|/70/90|1|junction to ambient, 1 square inch pad, t at most 10 s
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+idm_A|1|//20|1|pulsed
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|/50/80|1|junction to case, steady state; face not stated
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_85C_uA|2|//10|1|VDS 24 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|/36/46|1|VGS 10 V, ID 4.4 A, TJ 25 C
+rds_on_4V5_mohm|2|/53/66|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|5/8/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|0.5/0.79/1.5|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|700/950/1200|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|90/120/150|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|75/100/125|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|13/18/23|1|VDS 15 V, ID 5 A, VGS 10 V
+qgs_nC|2|2/2.5/3|1|VDS 15 V, ID 5 A, VGS 10 V
+qgd_nC|2|3/3.8/4.5|1|VDS 15 V, ID 5 A, VGS 10 V
+td_on_ns|2|8/11/15|1|VDS 15 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+tr_ns|2|4/6/9|1|VDS 15 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+td_off_ns|2|30/40/50|1|VDS 15 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+tf_ns|2|5/7.5/10|1|VDS 15 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+trr_ns|2|/25/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/14/|1|IF 5 A, di/dt 100 A/us
+rg_ohm|2|/5/8|1|VGS 0 V, VDS 0 V, f 1 MHz

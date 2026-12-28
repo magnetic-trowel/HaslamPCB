@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2N2219A",
+ "manufacturer": "Central Semiconductor",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2N2219A: 40 V 800 mA NPN switching transistor in TO-39; hFE 100-300 (IC 150 mA), VCE(sat) 0.3 V max (IC 150 mA, IB 15 mA), no SPICE model.",
+ "family": "Central Semiconductor 2N2219A",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://my.centralsemi.com/datasheets/2N2219-19A.PDF",
+   "revision": "R1 (31-July 2013)",
+   "retrieved": "2026-12-25",
+   "sha256": "4c24bfba8eefce18cd0a13664a20c48d7aa5f15d59bf00241060668da7d2020f"
+  }
+ ],
+ "package": {
+  "name": "TO-39 (Central Semiconductor, REV: R1)",
+  "body_mm": [
+   9.4,
+   9.4,
+   6.6
+  ],
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "loc": "p. 2 mechanical outline: diameter A and height D, maxima; lead code",
+  "note": "Through-hole metal can; leads on a circle of 5.08 mm; the sheet gives no hole pattern and does not say what the can is connected to.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 75.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 6.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.8,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.8,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 3.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 200.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "IC 150 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_0A1m_ratio": {
+   "min": 35.0,
+   "cond": "IC 0.1 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 50.0,
+   "cond": "IC 1.0 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_10mA_ratio": {
+   "min": 75.0,
+   "cond": "IC 10 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_150mA_1V_ratio": {
+   "min": 50.0,
+   "cond": "IC 150 mA, VCE 1.0 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.3,
+   "cond": "IC 150 mA, IB 15 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.15,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_500mA_V": {
+   "max": 1.0,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.2,
+   "cond": "IC 150 mA, IB 15 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vbe_sat_500mA_V": {
+   "max": 2.0,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 300.0,
+   "cond": "IC 20 mA, VCE 20 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 8.0,
+   "cond": "VCB 10 V, f 100 kHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "max": 35.0,
+   "cond": "VCC 30 V, IC 150 mA, IB 15 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "max": 285.0,
+   "cond": "VCC 30 V, IC 150 mA, IB1 = IB2 = 15 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 10.0,
+   "cond": "VCB 60 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icev_nA": {
+   "max": 10.0,
+   "cond": "VCE 60 V, VEB 3.0 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 10.0,
+   "cond": "VEB 3.0 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Page 3 draws the typical curves as pictures; not digitized."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Page 3 draws the typical curves as pictures; not digitized."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Page 3 draws the typical curves as pictures; not digitized."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "Page 3 draws the typical curves as pictures; not digitized."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives the sum only: t_off_ns."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives the sum only: t_off_ns."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the power rating only."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

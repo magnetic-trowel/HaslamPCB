@@ -58,7 +58,7 @@ LEADED_LS = (1e-9,5e-9)         # H: a package with leads or bond wires at its s
 LEADLESS = re.compile(r'DFN|QFN|SON|PowerPAK|LFPAK|SuperSO8|SO-8FL|HSMT|SOP Advance|CSP|BGA|DirectFET',re.I)
 # s: 10 % and 90 % of the current's fall of the library's MOSFETs, each at its sheet's own test current, fall time and gate drive: the class
 # range of a switch of which nothing is known, not even the current (tests/test_parts_commutation.py compares it with the records)
-DISCRETE_S = (1.82e-9,1.71e-8)
+DISCRETE_S = (2.12e-9,2.30e-8)
 CONTROLLER_OUT = dict(sink=(('gate_pulldown_ohm','driver_pulldown_ohm'),(('gate_sink_A',1.),('gate_sink_mA',1e-3))),
                       source=(('gate_pullup_ohm','driver_pullup_ohm'),(('gate_source_A',1.),('gate_source_mA',1e-3))))
 SUPPLY = dict(controller=('drive_voltage_V','vcc_V'),gate_driver=('switching_supply_V','supply_V'))     # what an output swings up to

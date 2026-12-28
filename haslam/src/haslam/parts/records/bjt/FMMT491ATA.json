@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FMMT491ATA",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "FMMT491ATA: 40 V 1 A NPN transistor in SOT-23; hFE 300-900 (IC 500 mA), VCE(sat) 0.3 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "Diodes Incorporated FMMT491ATA",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a5c17e2180c0c015d11834efc1515a19.pdf?productCode=C110504",
+   "revision": "DS33092 Rev. 5-2, December 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "623af61c5133cb8e07ac0ab9f66063f9a9218683a8e2bb8b2ec8505e43641ae2"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Diodes SOT23 Type DN)",
+  "body_mm": [
+   3.0,
+   1.37,
+   1.12
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 6 suggested pad layout: pads 0.8 x 0.9, rows 2.0 between centres, 2.9 over all, outer edges 1.35 from the middle; same page: outline (body typical, height maximum); p. 1 pin-out top view",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 40.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 40.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 7.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 1.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 2.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.2,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "TA 25 C, FR-4 board 15 x 15 mm, 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 250.0,
+   "cond": "junction to ambient, FR-4 board 15 x 15 mm, 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_js_K_W": {
+   "max": 197.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ices_nA": {
+   "max": 100.0,
+   "cond": "VCE 30 V, base shorted, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_1mA_ratio": {
+   "min": 300.0,
+   "cond": "IC 1 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 300.0,
+   "max": 900.0,
+   "cond": "IC 500 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_1A_ratio": {
+   "min": 200.0,
+   "cond": "IC 1 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_2A_ratio": {
+   "min": 35.0,
+   "cond": "IC 2 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.3,
+   "cond": "IC 500 mA, IB 50 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_1A_V": {
+   "max": 0.5,
+   "cond": "IC 1 A, IB 100 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.1,
+   "cond": "IC 1 A, IB 100 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 1.0,
+   "cond": "IC 1 A, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 10.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 150.0,
+   "cond": "IC 50 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

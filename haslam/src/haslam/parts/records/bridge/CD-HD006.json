@@ -1,0 +1,274 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD-HD006",
+ "manufacturer": "Bourns",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "CD-HD006: Schottky bridge rectifier, 1 A, 60 V, CD-HD chip carrier, 4 pads.",
+ "family": "Bourns CD-HD0x, Schottky bridge",
+ "variants": [
+  {
+   "mpn": "CD-HD004",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-HD006",
+   "note": "this record"
+  },
+  {
+   "mpn": "CD-HD01",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/cd-hd0x.pdf",
+   "revision": "REV. 04/21/20",
+   "retrieved": "2026-12-25",
+   "sha256": "a27fd24b927421231b28d97b24a8b31d27e997f8ad9f6d2b2eff544b837e1bbe"
+  }
+ ],
+ "package": {
+  "name": "CD-HD chip carrier, 4 pads",
+  "body_mm": [
+   6.25,
+   4.85,
+   1.22
+  ],
+  "lands_mm": [
+   [
+    "1",
+    1.25,
+    -2.95,
+    1.2,
+    1.2
+   ],
+   [
+    "2",
+    1.25,
+    2.95,
+    1.2,
+    1.2
+   ],
+   [
+    "3",
+    -1.25,
+    2.95,
+    1.2,
+    1.2
+   ],
+   [
+    "4",
+    -1.25,
+    -2.95,
+    1.2,
+    1.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The long side lies along y.",
+  "pins": {
+   "1": "PLUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "MINUS"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended footprint"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 1.0,
+   "cond": "output of the bridge, TA 55 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.6,
+   "max": 0.7,
+   "cond": "1 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 25.0,
+   "max": 200.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 250.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 110.0,
+   "cond": "junction to ambient, 5 x 5 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 15.0,
+   "cond": "junction to lead, 5 x 5 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01107,
+     0.2577
+    ],
+    [
+     0.01347,
+     0.263
+    ],
+    [
+     0.01776,
+     0.2713
+    ],
+    [
+     0.02487,
+     0.2824
+    ],
+    [
+     0.03624,
+     0.2966
+    ],
+    [
+     0.05389,
+     0.3136
+    ],
+    [
+     0.08013,
+     0.3336
+    ],
+    [
+     0.1168,
+     0.3565
+    ],
+    [
+     0.1635,
+     0.3823
+    ],
+    [
+     0.2424,
+     0.4128
+    ],
+    [
+     0.3124,
+     0.4361
+    ],
+    [
+     0.4141,
+     0.4657
+    ],
+    [
+     0.5539,
+     0.5014
+    ],
+    [
+     0.94,
+     0.5904
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Forward Characteristics",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale, and the axis labels stand up to 0.7% of the frame off its grid"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.5522,
+     2.765
+    ],
+    [
+     7.449,
+     3.287
+    ],
+    [
+     14.87,
+     4.023
+    ],
+    [
+     23.86,
+     5.251
+    ],
+    [
+     33.62,
+     7.241
+    ],
+    [
+     43.35,
+     10.45
+    ],
+    [
+     52.25,
+     15.63
+    ],
+    [
+     59.51,
+     24.02
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Reverse Characteristics",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The capacitance lines of the figure on p. 2 follow no scale (3000, 2000, 1000 ... 200, 100, 0 pF at uneven distances), so its curve cannot be read exactly."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

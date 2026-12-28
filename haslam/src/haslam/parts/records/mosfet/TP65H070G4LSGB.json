@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TP65H070G4LSGB",
+ "manufacturer": "Renesas",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "TP65H070G4LSGB: 650 V N-channel gallium nitride cascode (GaN transistor over a silicon MOSFET), 72 / 85 mohm typ/max at VGS 10 V, Qg 8.4 nC typ, no reverse recovery, gate limits -20 to 20 V, PQFN 8 x 8 mm.",
+ "family": "Renesas (Transphorm) SuperGaN 650 V gallium nitride (GaN) cascode transistors",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/tp65h070g4lsgb-datasheet",
+   "revision": "TP65H070G4LSGB.1v5",
+   "retrieved": "2026-12-25",
+   "sha256": "003652f1f4ff6d257631477c0a6ec31ec1bdb3907646de2d91fdd7be1606bc3f"
+  }
+ ],
+ "package": {
+  "name": "PQFN 8 x 8 mm (Transphorm outline for TP65HxxxG4LSGB)",
+  "body_mm": [
+   8.0,
+   8.0,
+   1.1
+  ],
+  "pins": {
+   "1": "D",
+   "2": "D",
+   "3": "D",
+   "4": "D",
+   "5": "S",
+   "6": "S",
+   "7": "S (Kelvin source, gate return)",
+   "8": "G",
+   "9": "S (large pad)"
+  },
+  "loc": "outline drawing: D and E nominal, A maximum; leads 1.00 x 0.50 at 2.00 mm, source pad 6.94 x 3.20; pin numbers and names from the bottom view on p. 1",
+  "note": "The sheet gives no land pattern, so none is stored.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 650.0,
+   "cond": "absolute maximum, TJ -55 to 150 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vds_transient_V": {
+   "max": 800.0,
+   "cond": "off state, spikes under 30 us, not repetitive",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_max_V": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "absolute maximum, both signs",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 29.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_tc100_A": {
+   "max": 18.4,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "idm_A": {
+   "max": 120.0,
+   "cond": "10 us pulse",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 96.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature, TJ, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.0,
+   "cond": "junction to ambient; see the sheet for the board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 650.0,
+   "cond": "VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 3.2,
+   "typ": 4.0,
+   "max": 4.6,
+   "cond": "VDS = VGS, ID 0.7 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 72.0,
+   "max": 85.0,
+   "cond": "VGS 10 V, ID 16 A, 25 C; dynamic on-resistance, tested after high drain voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_150C_mohm": {
+   "typ": 148.0,
+   "cond": "VGS 10 V, ID 16 A, 150 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_uA": {
+   "max": 0.1,
+   "cond": "VGS 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 600.0,
+   "cond": "VDS 400 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 74.0,
+   "cond": "VDS 400 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 2.0,
+   "cond": "VDS 400 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "co_er_pF": {
+   "typ": 109.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "co_tr_pF": {
+   "typ": 200.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 8.4,
+   "cond": "VDS 400 V, ID 16 A, VGS 0 to 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 3.3,
+   "cond": "VDS 400 V, ID 16 A, VGS 0 to 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.3,
+   "cond": "VDS 400 V, ID 16 A, VGS 0 to 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 78.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 27.0,
+   "cond": "VDS 400 V, ID 16 A, gate drive 0 to 12 V, RG 50 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 9.0,
+   "cond": "VDS 400 V, ID 16 A, gate drive 0 to 12 V, RG 50 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 71.0,
+   "cond": "VDS 400 V, ID 16 A, gate drive 0 to 12 V, RG 50 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 6.5,
+   "cond": "VDS 400 V, ID 16 A, gate drive 0 to 12 V, RG 50 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 2.2,
+   "max": 2.6,
+   "cond": "IS 16 A, VGS 0 V, 25 C; the GaN channel and the silicon MOSFET in series, there is no body diode of the 650 V switch",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 0.0,
+   "cond": "IS 16 A, VDD 400 V, di/dt 1000 A/us, 25 C; the sheet gives zero and leaves the output charge out: qoss_nC still has to be moved",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 34.0,
+   "cond": "IS 16 A, VDD 400 V, di/dt 1000 A/us, 25 C; the time in which the output charge is moved",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figure of the sheet is a picture without vectors; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figure of the sheet is a picture without vectors; not read. The output charge from 0 to 400 V is in the table."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet links a page of models; none was read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figure of the sheet is a picture without vectors; not read."
+  }
+ ],
+ "notes": [
+  "A cascode: the gate drives a low-voltage silicon MOSFET, so threshold and gate limits are those of a silicon part, and the gate resistor controls the drain edge only weakly.",
+  "There is no body diode of the 650 V switch itself: reverse current flows through the GaN channel and the body diode or channel of the silicon MOSFET."
+ ]
+}

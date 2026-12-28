@@ -1,0 +1,351 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SK32",
+ "manufacturer": "Panjit",
+ "class": "diode",
+ "status": "research record",
+ "summary": "SK32: 20 V 3 A Schottky rectifier in SMC; VF 0.5 V max (IF 3 A), IR 200 uA max at 25 C, no capacitance published, no SPICE model.",
+ "family": "Panjit SK32 to SK36, surface mount Schottky barrier rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/SK32_SERIES.pdf",
+   "revision": "REV.09S, April 19, 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "801d61c8634abe08883502bf6187cd6c9b3cb82ec63f5cfc9909e44fac9f98d9"
+  }
+ ],
+ "package": {
+  "name": "SMC (DO-214AB, Panjit)",
+  "body_mm": [
+   7.11,
+   6.22,
+   2.62
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.435,
+    0,
+    3.03,
+    3.82
+   ],
+   [
+    2,
+    3.435,
+    0,
+    3.03,
+    3.82
+   ]
+  ],
+  "loc": "p. 1 outline drawing, maxima; p. 3 mounting pad layout: pads 3.03 x 3.82 mm, gap 3.84 mm, 9.90 mm over both",
+  "note": "Pin 1 is the cathode, pin 2 the anode, as numbered in the circuit drawing on p. 1; the colour band marks the cathode.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 20.0,
+   "cond": "recurrent peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "average forward current; derated with the lead temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 100.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 0.5,
+   "cond": "IF 3 A, 25 C, pulse 300 us, 1 % duty",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "SK34"
+  },
+  "ir_uA": {
+   "max": 200.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "SK34"
+  },
+  "ir_100C_uA": {
+   "max": 20000.0,
+   "cond": "rated VR, 100 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "SK34"
+  },
+  "theta_K_W": {
+   "typ": 15.0,
+   "cond": "junction to lead, FR4, one-sided copper, 100 cm2 pad area",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 110.0,
+   "cond": "junction to ambient, FR4, one-sided copper, mini pad",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3015,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 18.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.06128,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 18.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1,
+     0.2646
+    ],
+    [
+     0.1538,
+     0.2803
+    ],
+    [
+     0.371,
+     0.3124
+    ],
+    [
+     0.8555,
+     0.3593
+    ],
+    [
+     1.475,
+     0.4017
+    ],
+    [
+     2.221,
+     0.441
+    ],
+    [
+     3.392,
+     0.4909
+    ],
+    [
+     4.522,
+     0.5237
+    ],
+    [
+     4.833,
+     0.5404
+    ],
+    [
+     7.515,
+     0.6173
+    ],
+    [
+     10.86,
+     0.6981
+    ],
+    [
+     16.79,
+     0.8234
+    ],
+    [
+     30.18,
+     1.088
+    ],
+    [
+     31.46,
+     1.099
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.2- TYPICAL INSTANTANEOUS FORWARD CHARACTERISTICS",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "SK34"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.2524,
+     11.7
+    ],
+    [
+     3.267,
+     16.93
+    ],
+    [
+     5.003,
+     20.82
+    ],
+    [
+     7.054,
+     26.62
+    ],
+    [
+     9.26,
+     34.83
+    ],
+    [
+     12.0,
+     49.04
+    ],
+    [
+     13.59,
+     60.17
+    ],
+    [
+     15.34,
+     77.18
+    ],
+    [
+     17.05,
+     102.6
+    ],
+    [
+     17.98,
+     124.8
+    ],
+    [
+     18.94,
+     161.5
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 20 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3- TYPICAL REVERSE CHARACTERISTICS",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.2524,
+     219.4
+    ],
+    [
+     5.266,
+     262.3
+    ],
+    [
+     9.476,
+     330.8
+    ],
+    [
+     11.49,
+     380.4
+    ],
+    [
+     14.18,
+     482.1
+    ],
+    [
+     16.38,
+     613.2
+    ],
+    [
+     17.59,
+     724.2
+    ],
+    [
+     18.93,
+     901.3
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 20 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3- TYPICAL REVERSE CHARACTERISTICS",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     0.0,
+     3336.0
+    ],
+    [
+     10.32,
+     4432.0
+    ],
+    [
+     14.89,
+     5274.0
+    ],
+    [
+     18.94,
+     6550.0
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 20 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3- TYPICAL REVERSE CHARACTERISTICS",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives neither a capacitance value nor a capacitance figure."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives neither a capacitance value nor a capacitance figure."
+  },
+  {
+   "key": "qc_nC",
+   "reason": "No capacitance curve to integrate."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The forward figure draws 25 C only, one curve for 20 to 40 V and one for 50 to 60 V; the leakage figure draws the same two groups, the second dashed.",
+  "The leakage figure draws the curves straight up at 100 % of the rated voltage, into each other; they are kept to 95 % of it."
+ ]
+}

@@ -1,0 +1,512 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SS1040FL_R1_00001",
+ "manufacturer": "PANJIT",
+ "class": "diode",
+ "status": "research record",
+ "summary": "SS1040FL_R1_00001: 40 V 1 A Schottky rectifier in SOD-123FL; VF 0.55 V max (IF 1 A), IR 30 uA max at 25 C, CJ 54.9 pF, no SPICE model.",
+ "family": "PANJIT SS1020FL to SS10200FL, surface mount Schottky barrier rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0843abf8ceecf887fbd559de23edda0d.pdf?productCode=C391721",
+   "revision": "SS1020FL~SS10200FL, June 14, 2017, REV.13",
+   "retrieved": "2026-12-24",
+   "sha256": "dae1909a125f22054da4ad01cd7b404ee7a3e331329e5e9cf723225d987ef788"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (PANJIT)",
+  "body_mm": [
+   2.8,
+   1.8,
+   1.1
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.55,
+    0,
+    1.15,
+    1.22
+   ],
+   [
+    2,
+    1.55,
+    0,
+    1.15,
+    1.22
+   ]
+  ],
+  "loc": "p. 1 outline: 2.70-2.90 x 1.70-1.90 x 0.90-1.10 mm, middles, height the maximum; p. 4 \"Mounting pad layout\": pads 1.15 x 1.22 mm, centres 3.10 mm apart, 4.25 mm over both",
+  "note": "Pin 1 is the cathode in the circuit symbol of p. 1, marked by the band.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "peak reverse voltage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average rectified; derated above a case temperature of 100 C in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_rms_A": {
+   "max": 2.0,
+   "cond": "duty 0.5",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 40.0,
+   "cond": "8.3 ms, non-repetitive",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 32.0,
+   "cond": "junction to case, FR-4, 100 cm2 copper, one side",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_min_pad_K_W": {
+   "typ": 200.0,
+   "cond": "junction to ambient, FR-4, smallest pads, one side",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "v_br_V": {
+   "min": 40.0,
+   "cond": "IR 500 uA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.55,
+   "cond": "IF 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 30.0,
+   "cond": "VR 40 V, 25 C; the row does not say typical or maximum",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cj_0V_pF": {
+   "typ": 155.0,
+   "cond": "VR 0 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 54.9,
+   "cond": "VR 4 V; read off the typical curve, the table gives no value",
+   "src": "ds",
+   "loc": "p. 2 Fig.2 Typical Junction Capacitance",
+   "method": "digitized",
+   "uncertainty": "+/- 3 %"
+  },
+  "qc_nC": {
+   "typ": 1.47,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 39.9 V",
+   "src": "ds",
+   "loc": "p. 2 Fig.2 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3383,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 15.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-0.999 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1298,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 15.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-0.999 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2029,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 23.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-0.999 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.2,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 23.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-0.999 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.09993,
+     0.1674
+    ],
+    [
+     0.137,
+     0.1902
+    ],
+    [
+     0.1842,
+     0.2114
+    ],
+    [
+     0.2431,
+     0.2312
+    ],
+    [
+     0.3121,
+     0.2494
+    ],
+    [
+     0.5772,
+     0.2993
+    ],
+    [
+     0.7494,
+     0.3352
+    ],
+    [
+     0.9993,
+     0.3788
+    ]
+   ],
+   "cond": "TJ 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.7 Typical Forward Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.09993,
+     0.1997
+    ],
+    [
+     0.137,
+     0.2207
+    ],
+    [
+     0.1842,
+     0.2401
+    ],
+    [
+     0.2431,
+     0.2584
+    ],
+    [
+     0.3121,
+     0.2751
+    ],
+    [
+     0.7494,
+     0.3539
+    ],
+    [
+     0.9993,
+     0.3949
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.7 Typical Forward Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.09993,
+     0.2681
+    ],
+    [
+     0.1382,
+     0.2858
+    ],
+    [
+     0.1858,
+     0.3018
+    ],
+    [
+     0.315,
+     0.3304
+    ],
+    [
+     0.7494,
+     0.3935
+    ],
+    [
+     0.9993,
+     0.4261
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.7 Typical Forward Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.09993,
+     0.3354
+    ],
+    [
+     0.1395,
+     0.3502
+    ],
+    [
+     0.1875,
+     0.3632
+    ],
+    [
+     0.3178,
+     0.3865
+    ],
+    [
+     0.7439,
+     0.4359
+    ],
+    [
+     0.9993,
+     0.4622
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.7 Typical Forward Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.997,
+     0.9541
+    ],
+    [
+     22.75,
+     1.975
+    ],
+    [
+     30.87,
+     3.0
+    ],
+    [
+     34.87,
+     3.864
+    ],
+    [
+     40.0,
+     5.534
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.997,
+     50.96
+    ],
+    [
+     24.0,
+     94.01
+    ],
+    [
+     31.62,
+     127.0
+    ],
+    [
+     40.0,
+     197.8
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.997,
+     1065.0
+    ],
+    [
+     25.12,
+     1850.0
+    ],
+    [
+     32.0,
+     2335.0
+    ],
+    [
+     40.0,
+     3356.0
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.997,
+     3895.0
+    ],
+    [
+     24.87,
+     6467.0
+    ],
+    [
+     32.0,
+     8172.0
+    ],
+    [
+     40.0,
+     11730.0
+    ]
+   ],
+   "cond": "TJ 150 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 Typical Reverse Characteristics (20 to 40 V)",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.09976,
+     139.8
+    ],
+    [
+     0.1892,
+     123.7
+    ],
+    [
+     0.3139,
+     112.4
+    ],
+    [
+     0.6609,
+     97.25
+    ],
+    [
+     1.466,
+     79.49
+    ],
+    [
+     1.996,
+     70.46
+    ],
+    [
+     3.249,
+     58.83
+    ],
+    [
+     4.718,
+     51.09
+    ],
+    [
+     6.399,
+     45.56
+    ],
+    [
+     8.302,
+     41.33
+    ],
+    [
+     12.81,
+     35.33
+    ],
+    [
+     18.57,
+     31.04
+    ],
+    [
+     24.47,
+     28.41
+    ],
+    [
+     39.94,
+     25.06
+    ]
+   ],
+   "cond": "the figure names no temperature, typical, the figure names no frequency",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.2 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

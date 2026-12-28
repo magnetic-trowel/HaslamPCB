@@ -1,0 +1,982 @@
+# defaults
+trim: yes
+maker: UMW
+
+# 100N03A(UMW)
+file: lcsc/C668200
+polarity: N
+package: UMW_DPAK
+pkg_page: 7
+revision: Nov.2024
+family: UMW 100N03A(UMW) series trench MOSFET
+ambiguity_a: document|pd_tc25_W theta_jc_K_W|105 W and 3.3 K/W together mean a rise of 346 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//100|1|continuous, TC 25 C
+id_tc100_A|1|//63|1|continuous, TC 100 C
+idm_A|1|//200|1|pulsed
+eas_J|1|//280|0.001|single pulse
+ias_A|1|//33|1|single pulse
+pd_tc25_W|1|//105|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|/3.3/|1|junction to case
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/3.8/4.9|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_4V5_mohm|2|/6.4/7.9|1|VGS 4.5 V, ID 20 A, TJ 25 C
+ciss_pF|2|/1963/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/248/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/221/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/41/|1|VDS 15 V, ID 45 A, VGS 10 V
+qgs_nC|2|/6.4/|1|VDS 15 V, ID 45 A, VGS 10 V
+qgd_nC|2|/11/|1|VDS 15 V, ID 45 A, VGS 10 V
+td_on_ns|2|/55/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/36.4/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/37.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/14/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+rg_ohm|2|/1.43/|1|VGS 1 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|3|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+trr_ns|3|/21.7/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|3|/7.2/|1|IF 20 A, di/dt 100 A/us
+
+# 15N10(UMW)
+file: lcsc/C359106
+polarity: N
+package: UMW_DPAK
+pkg_page: 8
+revision: Nov.2024
+family: UMW 15N10(UMW) series trench MOSFET
+curves: {'raster': "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 632 pF); not taken over."}
+ambiguity: document|rds_on_mohm|p. 1 prints "RDS(ON) < 95 mohm (VGS 10 V)" and "< 100 mohm (VGS 4.5 V)"; the table on p. 2 has 95 and 100 as typical and 110 and 130 as maximum|the table
+gap_transfer: The transfer figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table.
+gap_output: The output figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table.
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//15|1|continuous, TC 25 C
+id_tc100_A|1|//10|1|continuous, TC 100 C
+idm_A|1|//60|1|pulsed
+pd_tc25_W|1|//55|1|TC 25 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|2|//2.72|1|junction to case
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/95/110|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/100/130|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|2//|1|VDS 5 V, ID 4 A
+ciss_pF|2|/632/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/37/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/21/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/19.2/|1|VDS 80 V, ID 10 A, VGS 10 V
+qgs_nC|2|/3.4/|1|VDS 80 V, ID 10 A, VGS 10 V
+qgd_nC|2|/6.1/|1|VDS 80 V, ID 10 A, VGS 10 V
+td_on_ns|2|/12.6/|1|VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm
+tr_ns|2|/6/|1|VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm
+td_off_ns|2|/32.5/|1|VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm
+tf_ns|2|/4.3/|1|VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm
+body_diode_vf_V|3|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+
+# 20N06(UMW)
+file: lcsc/C2890395
+polarity: N
+package: UMW_DPAK
+pkg_page: 8
+revision: Nov.2024
+family: UMW 20N06(UMW) series trench MOSFET
+curves: {'raster': "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 1000 pF against 1562 pF, RDS(on) 17 mohm against 23 mohm); not taken over."}
+ambiguity: document|rds_on_mohm|p. 1 prints "RDS(ON) < 23 mohm (VGS 10 V)" and "< 29 mohm (VGS 4.5 V)"; the table on p. 3 has 23 and 29 as typical and 35 and 40 as maximum|the table
+ambiguity_d: document|qrr_nC|the recovery charge is printed as 45 uC, which 29 ns at 100 A/us cannot hold|45 nC
+gap_transfer: The transfer figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table.
+gap_output: The output figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//20|1|continuous, TC 25 C
+id_tc100_A|1|//14|1|continuous, TC 100 C
+idm_A|1|//120|1|pulsed
+eas_J|1|//72|0.001|single pulse
+pd_tc25_W|1|//55|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//2.7|1|junction to case
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|3|/23/35|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_4V5_mohm|3|/29/40|1|VGS 4.5 V, ID 10 A, TJ 25 C
+ciss_pF|3|/1562/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/75.4/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/66.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/25/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgs_nC|3|/4.5/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgd_nC|3|/6.5/|1|VDS 30 V, ID 15 A, VGS 10 V
+td_on_ns|3|/7.5/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+tr_ns|3|/21/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+td_off_ns|3|/16/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+tf_ns|3|/23.5/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+body_diode_vf_V|4|//1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+trr_ns|4|/29/|1|IF 15 A, di/dt 100 A/us
+qrr_nC|4|/45/|1|IF 15 A, di/dt 100 A/us
+
+# 30N06(UMW)
+file: lcsc/C369599
+polarity: N
+package: UMW_DPAK
+pkg_page: 8
+revision: Nov.2024
+family: UMW 30N06(UMW) series trench MOSFET
+curves: {'raster': "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 1562 pF, RDS(on) 509 mohm against 23 mohm); not taken over."}
+ambiguity: document|rds_on_mohm|p. 1 prints "RDS(ON) < 23 mohm (VGS 10 V)" and "< 29 mohm (VGS 4.5 V)"; the table on p. 3 has 23 and 29 as typical and 29 and 40 as maximum|the table
+ambiguity_d: document|qrr_nC|the recovery charge is printed as 45 uC, which 29 ns at 100 A/us cannot hold|45 nC
+gap_transfer: The transfer figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table.
+gap_output: The output figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//30|1|continuous, TC 25 C
+id_tc100_A|1|//20|1|continuous, TC 100 C
+idm_A|1|//120|1|pulsed
+eas_J|1|//72|0.001|single pulse
+pd_tc25_W|1|//55|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//2.7|1|junction to case
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|3|/23/29|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_4V5_mohm|3|/29/40|1|VGS 4.5 V, ID 10 A, TJ 25 C
+ciss_pF|3|/1562/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/75.4/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/66.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/25/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgs_nC|3|/4.5/|1|VDS 30 V, ID 15 A, VGS 10 V
+qgd_nC|3|/6.5/|1|VDS 30 V, ID 15 A, VGS 10 V
+td_on_ns|3|/7.5/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+tr_ns|3|/21/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+td_off_ns|3|/16/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+tf_ns|3|/23.5/|1|VDS 30 V, VGS 10 V, ID 15 A, RG 1.8 ohm
+body_diode_vf_V|4|//1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+trr_ns|4|/29/|1|IF 15 A, di/dt 100 A/us
+qrr_nC|4|/45/|1|IF 15 A, di/dt 100 A/us
+
+# 50N06(UMW)
+file: lcsc/C668201
+polarity: N
+package: UMW_DPAK
+pkg_page: 7
+revision: Nov.2024
+family: UMW 50N06(UMW) series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+ambiguity: document|qrr_nC|the recovery charge is printed as 42 uC, which 29 ns at 100 A/us cannot hold|42 nC
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//50|1|continuous, TC 25 C
+id_tc100_A|1|//33|1|continuous, TC 100 C
+idm_A|1|//200|1|pulsed
+eas_J|1|//64|0.001|single pulse
+pd_tc25_W|1|//105|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.4|1|junction to case
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/12/17|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_4V5_mohm|2|/16/21|1|VGS 4.5 V, ID 20 A, TJ 25 C
+ciss_pF|2|/2928/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/141/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/120/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/50/|1|VDS 30 V, ID 25 A, VGS 10 V
+qgs_nC|2|/6/|1|VDS 30 V, ID 25 A, VGS 10 V
+qgd_nC|2|/15/|1|VDS 30 V, ID 25 A, VGS 10 V
+td_on_ns|2|/7.5/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 1.8 ohm
+tr_ns|2|/6/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 1.8 ohm
+td_off_ns|2|/28.4/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 1.8 ohm
+tf_ns|2|/5.5/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 1.8 ohm
+body_diode_vf_V|3|//1.2|1|IS 30 A, VGS 0 V, TJ 25 C
+trr_ns|3|/29/|1|IF 25 A, di/dt 100 A/us
+qrr_nC|3|/42/|1|IF 25 A, di/dt 100 A/us
+
+# AO3400A(UMW)
+file: lcsc/C347475
+polarity: N
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+ambiguity_b: document|rds_on_mohm|The RDS(on) against VGS figure on p. 3 reads 43.3 mohm at VGS 2.5 V where the table gives 24 typ|the table value; the curve is left out
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 5 A', 'temp': '4.5/? 10/? 2.5/?', 'figures': {'output': (3, 0, 'Fig 1: On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: On-Resistance vs. Junction Temperature'), 'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'diode': (3, 5, 'Figure 6: Body-Diode Characteristics'), 'gate': (4, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 3 reads 43.3 mohm at VGS 2.5 V where the table gives 24 typ: the two disagree and the curve is left out.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'Fig 1: On-Region Characteristics', (10.0, 4.5, 3.0, 2.5, 2.0))}
+ambiguity: document|rds_on_mohm|p. 1 prints "RDS(ON) < 17 mohm (VGS 10 V)", "< 20 mohm (4.5 V)" and "< 24 mohm (2.5 V)"; the table on p. 2 has these as typical and 27, 31 and 48 as maximum|the table
+ambiguity_c: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5 rds_on_2V5_mohm output_2V5|at VGS 10 V and 5.8 A the output curve gives 23.6 mohm (its VDS over its ID), the table 17 mohm typical, 27 maximum; at VGS 4.5 V and 5 A the output curve gives 30.6 mohm (its VDS over its ID), the table 20 mohm typical, 31 maximum; at VGS 2.5 V and 4 A the output curve gives 46.9 mohm (its VDS over its ID), the table 24 mohm typical, 48 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//5.8|1|continuous, TA 25 C
+id_70C_A|1|//4.9|1|continuous, TA 70 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//1|1|TA 70 C
+theta_ja_K_W|1|//125|1|junction to ambient
+theta_jc_K_W|1|//60|1|junction to case; face not stated
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7/1.1/1.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/17/27|1|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_mohm|2|/20/31|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/24/48|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|2|/33/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|/0.71/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/823/1050|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/99/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.7/12|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+qgd_nC|2|/3.1/|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+td_on_ns|2|/3.3/5|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tr_ns|2|/4.8/7|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+td_off_ns|2|/26.3/40|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tf_ns|2|/4.1/6|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+trr_ns|2|/16/20|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/8.9/12|1|IF 5 A, di/dt 100 A/us
+rg_ohm|2|/1.4/3.6|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//2.5|1|continuous body diode current
+
+# AO3401A(UMW)
+file: lcsc/C347476
+polarity: P
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+note: The conditions of RDS(on) at VGS -2.5 V print "VDS=-1A", read as ID -1 A.
+curves: {'temp': '4.5/3.5&10/3.5 2.5/1', 'vgs_current': 'ID 2 A', 'vgs_t': (25, 125), 'figures': {'output': (3, 0, 'Fig 1: On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: On-Resistance vs. Junction Temperature'), 'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'Fig 1: On-Region Characteristics', (10.0, 4.5, 3.0, 2.5, 2.0))}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.2|1|continuous, TA 25 C
+id_70C_A|1|//3.5|1|continuous, TA 70 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//1|1|TA 70 C
+theta_ja_10s_K_W|1|//90|1|junction to ambient, t < 10 s
+theta_jc_K_W|1|//60|1|junction to case; face not stated
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|//50|1|VGS 10 V, ID 4.2 A, TJ 25 C
+rds_on_mohm|2|//65|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|//120|1|VGS 2.5 V, TJ 25 C
+gfs_S|2|7/11/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|/0.75/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/954/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/115/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.4/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/2/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/3/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/6.3/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tr_ns|2|/3.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+td_off_ns|2|/38.3/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tf_ns|2|/12/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+trr_ns|2|/20.2/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/11.2/|1|IF 5 A, di/dt 100 A/us
+rg_ohm|2|/6/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//2.2|1|continuous body diode current
+theta_ja_K_W|1|//125|1|junction to ambient, steady state
+
+# AO3404A(UMW)
+file: lcsc/C347497
+polarity: N
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'figures': {'rds_t': (3, 3, 'Figure 4: On-Resistance vs. Junction Temperature'), 'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp': '10/5.8 4.5/4.8', 'vgs_current': 'ID 5.8 A', 'vgs_t': (25, 125), 'skip': {'gate': 'Figure 7 reaches VGS 10 V at 7.1 nC where the table gives 13.88 nC; not taken over.', 'cap': 'Figure 8 shows Ciss about 370 pF at VDS 15 V where the table gives 680 pF; not taken over.', 'diode': 'Only one of the two curves of Figure 6 was found as a line; not taken over.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125))}
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5.8|1|continuous, TA 25 C
+id_100C_A|1|//4.9|1|continuous, TA 100 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//1|1|TA 70 C
+theta_ja_5s_K_W|1|//90|1|junction to ambient, t < 5 s
+theta_jc_K_W|1|//60|1|junction to case; face not stated
+tj_max_C|1|-55//150|1|junction temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.9/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/18/25|1|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/24/36|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|10//|1|VDS 5 V, ID 5.8 A
+body_diode_vf_V|2|/0.76/1|1|IS 1 A, TJ 25 C
+ciss_pF|2|/680/820|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/102/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/13.88/17|1|VDS 15 V, ID 5.8 A, VGS 10 V
+qg_nC|2|/6.78/8.1|1|VDS 15 V, ID 5.8 A, VGS 4.5 V
+qgs_nC|2|/1.8/|1|VDS 15 V, ID 5.8 A, VGS 10 V
+qgd_nC|2|/3.12/|1|VDS 15 V, ID 5.8 A, VGS 10 V
+td_on_ns|2|/4.6/6.5|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tr_ns|2|/3.8/5.7|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+td_off_ns|2|/20.9/30|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tf_ns|2|/5/7.5|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+trr_ns|2|/16.1/21|1|IF 5.8 A, di/dt 100 A/us
+qrr_nC|2|/7.4/10|1|IF 5.8 A, di/dt 100 A/us
+rg_ohm|2|/3/3.6|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//2.5|1|continuous body diode current
+theta_ja_K_W|1|//125|1|junction to ambient, steady state
+
+# AO3407A(UMW)
+file: lcsc/C347478
+polarity: P
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+ambiguity: document|qg_nC|the table gives 14.3 nC typ at VGS 4.5 V, the gate charge figure of the same sheet reads 7.6 nC at 4.5 V|the table value; the figure is left out
+curves: {'temp': '4.5/2 10/2', 'vgs_current': 'ID 2 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 15 V, ID 4 A', 'figures': {'output': (3, 0, 'Fig 1: On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: On-Resistance vs. Junction Temperature'), 'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'gate': (4, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'skip': {'gate': 'The gate-charge figure on p. 4 and the table disagree (gate charge: figure 7.636, table 14.3); the curve is left out.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'Fig 1: On-Region Characteristics', (10.0, 5.0, 4.5, 4.0, 3.5, 3.0))}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.2|1|continuous, TA 25 C
+id_70C_A|1|//3.5|1|continuous, TA 70 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//1.4|1|TA 25 C
+pd_70C_W|1|//1|1|TA 70 C
+theta_ja_10s_K_W|1|//90|1|junction to ambient, t < 10 s
+theta_jl_K_W|1|//60|1|junction to lead, foot or solder point
+tj_max_C|1|-55//150|1|junction temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.8/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 24 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/37/48|1|VGS 10 V, ID 4.1 A, TJ 25 C
+rds_on_mohm|2|/52/65|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|5.5/8.2/|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|/0.77/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/700/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/75/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14.3/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/7/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/3.1/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tr_ns|2|/5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+td_off_ns|2|/28.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tf_ns|2|/13.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+trr_ns|2|/27/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/15/|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|/10/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//2.2|1|continuous body diode current
+theta_ja_K_W|1|//125|1|junction to ambient, steady state
+
+# AO4407A(UMW)
+file: lcsc/C2841482
+polarity: P
+package: UMW_SO8
+pkg_page: 8
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+ambiguity_a: document|pd_W theta_ja_K_W|3.1 W and 75 K/W together mean a rise of 232 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'vgs_current': 'ID 14 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 14 A', 'temp': '10/14 4.5/10', 'figures': {'output': (5, 0, 'Fig 1: On-Region Characteristics (Note E)'), 'transfer': (5, 1, 'Figure 2: Transfer Characteristics (Note E)'), 'rds_t': (5, 3, 'Figure 4: On-Resistance vs. Junction Temperature'), 'rds_v': (5, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'diode': (5, 5, 'Figure 6: Body-Diode Characteristics(Note E)'), 'gate': (6, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (6, 1, 'Figure 8: Capacitance Characteristics')}}
+channel: {'transfer': (5, 1, 'Figure 2: Transfer Characteristics (Note E)', 'VDS 5 V', (25, 125))}
+ambiguity: document|rds_on_mohm|p. 1 prints "RDS(ON) < 9.5 mohm (VGS 10 V)" and "< 14.7 mohm (VGS 4.5 V)"; the table on p. 3 has these as typical and 11.5 and 18.5 as maximum|the table
+gap_output: The output figure on p. 5 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±25|1|TA 25 C
+id_A|1|//14|1|continuous, TA 25 C
+id_70C_A|1|//11|1|continuous, TA 70 C
+idm_A|1|//56|1|pulsed
+ias_A|1|//33|1|single pulse
+eas_J|1|//54|0.001|single pulse
+pd_W|1|//3.1|1|TA 25 C
+pd_70C_W|1|//2.0|1|TA 70 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|/59/75|1|junction to ambient, steady state
+theta_jl_K_W|2|/16/24|1|junction to lead, foot or solder point, steady state
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.3/1.8/2.3|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 25 V, VDS 0 V
+idss_uA|3|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|3|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|3|/9.5/11.5|1|VGS 10 V, ID 14 A, TJ 25 C
+rds_on_mohm|3|/14.7/18.5|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|3|/42/|1|VDS 5 V, ID 14 A
+body_diode_vf_V|3|/0.7/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2050/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/330/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/300/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|3|/40/60|1|VDS 15 V, ID 14 A, VGS 10 V
+qg_nC|3|/20/30|1|VDS 15 V, ID 14 A, VGS 4.5 V
+qgs_nC|3|/6/|1|VDS 15 V, ID 14 A, VGS 10 V
+qgd_nC|3|/10/|1|VDS 15 V, ID 14 A, VGS 10 V
+td_on_ns|3|/11/|1|VDS 15 V, VGS 10 V, RL 1.05 ohm, RG 3 ohm
+tr_ns|3|/10/|1|VDS 15 V, VGS 10 V, RL 1.05 ohm, RG 3 ohm
+td_off_ns|3|/40/|1|VDS 15 V, VGS 10 V, RL 1.05 ohm, RG 3 ohm
+tf_ns|3|/18/|1|VDS 15 V, VGS 10 V, RL 1.05 ohm, RG 3 ohm
+trr_ns|3|/14/|1|IF 14 A, di/dt 500 A/us
+qrr_nC|3|/25/|1|IF 14 A, di/dt 500 A/us
+rg_ohm|3|/3.2/6.4|1|f 1 MHz
+is_A|3|//4|1|continuous body diode current
+theta_ja_10s_K_W|2|/31/40|1|junction to ambient, t < 10 s
+
+# AO4435(UMW)
+file: lcsc/C2944310
+polarity: P
+package: UMW_SO8
+pkg_page: 5
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+ambiguity_a: document|qg_nC|The gate-charge figure on p. 4 and the table disagree (gate charge: figure 9.699, table 18)|the table value; the curve is left out
+curves: {'strokes': 0.9, 'temp': '10/10 20/11 5/5', 'vgs_current': 'ID 11 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 10 A', 'figures': {'output': (3, 0, 'Figure 1: On-Region Characteristics'), 'transfer': (3, 1, 'Figure 2: Transfer Characteristics'), 'rds_t': (3, 3, 'Figure 4: On-Resistance vs. Junction Temperature'), 'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'diode': (3, 5, 'Figure 6: Body-Diode Characteristics'), 'gate': (4, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'skip': {'gate': 'The gate-charge figure on p. 4 and the table disagree (gate charge: figure 9.699, table 18); the curve is left out.'}}
+gap_transfer: The curves of the transfer figure on p. 3 are drawn in pieces that could not be put together; not read.
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12|1|continuous, TA 25 C
+id_70C_A|1|//10|1|continuous, TA 70 C
+idm_A|1|//50|1|pulsed
+pd_W|1|//2.5|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//5|1|VDS 24 V, VGS 0 V
+rds_on_10V_mohm|2|/15/20|1|VGS 10 V, ID 7 A, TJ 25 C
+rds_on_mohm|2|/25/32|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|/16/|1|VDS 10 V, ID 7 A
+body_diode_vf_V|2|//1.2|1|IS 2.1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1175/1690|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/195/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/190/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/18/29|1|VDS 24 V, ID 7 A, VGS 4.5 V
+qgs_nC|2|/3/|1|VDS 24 V, ID 7 A, VGS 4.5 V
+qgd_nC|2|/10/|1|VDS 24 V, ID 7 A, VGS 4.5 V
+td_on_ns|2|/8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tr_ns|2|/6.6/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+td_off_ns|2|/44/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tf_ns|2|/34/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+trr_ns|2|/28/|1|IF 7 A, di/dt 100 A/us
+qrr_nC|2|/18/|1|IF 7 A, di/dt 100 A/us
+
+# AO4485(UMW)
+file: lcsc/C5125949
+polarity: P
+package: UMW_SO8
+pkg_page: 7
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+curves: {'temp': '10/10 4.5/7.5', 'vgs_current': 'ID 10 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 10 A', 'figures': {'transfer': (5, 0, 'Figure 2: Transfer Characteristics'), 'output': (5, 1, 'Fig 1: On-Region Characteristics'), 'rds_t': (5, 3, 'Figure 4: On-Resistance vs. Junction'), 'rds_v': (5, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage'), 'diode': (5, 5, 'Figure 6: Body-Diode Characteristics'), 'gate': (6, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (6, 1, 'Figure 8: Capacitance Characteristics')}}
+channel: {'transfer': (5, 0, 'Figure 2: Transfer Characteristics', 'VDS 5 V', (25, 125)), 'output': (5, 1, 'Fig 1: On-Region Characteristics', (10.0, 4.5, 4.0, 3.5, 3.0))}
+theta_ja_10s_K_W|2|/31/40|1|junction to ambient, t < 10 s
+theta_jl_K_W|2|/16/24|1|junction to lead, foot or solder point, steady state
+bvdss_V|3|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 40 V, VGS 0 V
+idss_55C_uA|3|//5|1|VDS 40 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|3|/12.5/15|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_mohm|3|/16/20|1|VGS 4.5 V, ID 8 A, TJ 25 C
+gfs_S|3|/25/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|3|/0.7/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/2500/3000|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/260/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/180/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_10V_nC|3|/42/55|1|VDS 20 V, ID 10 A, VGS 10 V
+qg_nC|3|/18.6/|1|VDS 20 V, ID 10 A, VGS 4.5 V
+qgs_nC|3|/7/|1|VDS 20 V, ID 10 A, VGS 10 V
+qgd_nC|3|/8.6/|1|VDS 20 V, ID 10 A, VGS 10 V
+td_on_ns|3|/9.4/|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 3 ohm
+tr_ns|3|/20/|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 3 ohm
+td_off_ns|3|/55/|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 3 ohm
+tf_ns|3|/30/|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 3 ohm
+trr_ns|3|/38/49|1|IF 10 A, di/dt 100 A/us
+qrr_nC|3|/47/|1|IF 10 A, di/dt 100 A/us
+rg_ohm|3|2.5/4/6|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|3|//3|1|continuous body diode current
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//10|1|continuous, steady state, TA 25 C
+id_70C_A|1|//8|1|continuous, steady state, TA 70 C
+idm_A|1|//120|1|pulsed
+pd_W|1|//1.7|1|steady state, TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|/59/75|1|junction to ambient, steady state
+ias_A|1|//28|1|repetitive
+eas_J|1|//118|0.001|repetitive avalanche energy, L 0.3 mH
+
+# AO4828(UMW)
+file: lcsc/C5125954
+polarity: N
+package: UMW_SO8_DUAL
+pkg_page: 7
+revision: Nov.2024
+family: UMW AO series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//60|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//6.5|1|continuous, TA 25 C
+id_70C_A|1|//5|1|continuous, TA 70 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//2.1|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//60|1|junction to ambient
+bvdss_V|2|60/69/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/30/36|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|2|/36/47|1|VGS 4.5 V, ID 4 A, TJ 25 C
+gfs_S|2|/20/|1|VDS 5 V, ID 6 A
+ciss_pF|2|/1920/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/155/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/116/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/50/|1|VDS 30 V, ID 6 A, VGS 10 V
+qgs_nC|2|/8/|1|VDS 30 V, ID 6 A, VGS 10 V
+qgd_nC|2|/16/|1|VDS 30 V, ID 6 A, VGS 10 V
+td_on_ns|2|/8/|1|VDS 30 V, VGS 10 V, RL 4.7 ohm, RG 3 ohm
+tr_ns|2|/5/|1|VDS 30 V, VGS 10 V, RL 4.7 ohm, RG 3 ohm
+td_off_ns|2|/29/|1|VDS 30 V, VGS 10 V, RL 4.7 ohm, RG 3 ohm
+tf_ns|2|/6/|1|VDS 30 V, VGS 10 V, RL 4.7 ohm, RG 3 ohm
+body_diode_vf_V|3|//1.2|1|IS 6 A, VGS 0 V, TJ 25 C
+trr_ns|3|/35/|1|IF 7 A, di/dt 100 A/us
+qrr_nC|3|/43/|1|IF 7 A, di/dt 100 A/us
+
+# BSS138(UMW)
+file: lcsc/C347484
+polarity: N
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW BSS series trench MOSFET
+curves: {'tol': 0.02, 'diode_t': (150, 25, -55), 'figures': {'transfer': (3, 1, 'Figure 3: Transfer Characteristics'), 'diode': (3, 4, 'Figure 6: Body Diode Current vs. Body Diode Voltage')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+gap_transfer: The numbers along the voltage axis of the transfer figure on p. 3 stand up to 0.1 V beside their grid lines, so that the axis is uncertain; not read.
+channel: {'output': (3, 0, 'ID vs. VDS', (3.5, 3.25, 3.0, 2.75, 2.5)), 'output_way': {'tol': 0.02, 'crossing': True}}
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//300|0.001|continuous, TA 25 C
+pd_W|1|//300|0.001|TA 25 C
+theta_ja_K_W|1|//417|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+rds_on_mohm|2|//2.5|1000|VGS 10 V, ID 0.3 A, TJ 25 C
+rds_on_2V5_mohm|2|//3.5|1000|VGS 2.5 V, ID 0.1 A, TJ 25 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.3 A
+ciss_pF|2|//50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|//8|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDS 30 V, ID 0.3 A, RG 50 ohm
+td_off_ns|2|//20|1|VDS 30 V, ID 0.3 A, RG 50 ohm
+
+# FDN304P(UMW)
+file: lcsc/C347509
+polarity: P
+package: UMW_SOT23
+pkg_page: 6
+revision: Nov.2024
+family: UMW FDN series trench MOSFET
+curves: {'temp': '4.5/2.4', 'vgs_current': 'ID 1.2 A', 'diode_t': (None,), 'gate_at': 'VDS 5 V, ID 2.4 A', 'figures': {'output': (4, 0, 'Figure 1: On-Region Characteristics.'), 'rds_t': (4, 2, 'Figure 3: On-Resistance Variation with Temperature'), 'rds_v': (4, 3, 'Figure 4: On-Resistance Variation with Gate-to-Source Voltage.'), 'transfer': (4, 4, 'Figure 5: Transfer Characteristics.'), 'diode': (4, 5, 'Figure 6: . Body Diode Forward Voltage Variation with Source Current and Temperature.'), 'gate': (5, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (5, 1, 'Figure 8: Capacitance Characteristics')}, 'skip': {'cap': 'The capacitance figure on p. 5 could not be read curve by curve.'}, 'vgs_t': (25, 125)}
+ambiguity: document|pd_W theta_ja_10s_K_W|1.1 W and 250 K/W together mean a rise of 275 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+gap_transfer: The curves of the transfer figure on p. 4 are drawn in pieces that could not be put together; not read.
+channel: {'output': (4, 0, 'Figure 1: On-Region Characteristics', (4.5, 3.0, 2.5, 2.0, 1.8, 1.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+ambiguity_a: figure|rds_on_mohm output_4V5|at VGS 4.5 V and 2.4 A the output curve gives 51.4 mohm (its VDS over its ID), the table 36 mohm typical, 52 maximum: the output figure on p. 4 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2.4|1|continuous, TA 25 C
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.1|1|TA 25 C
+theta_ja_10s_K_W|1|//250|1|junction to ambient, t < 10 s
+tj_max_C|1|//150|1|junction temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/36/52|1|VGS 4.5 V, ID 2.4 A, TJ 25 C
+rds_on_2V5_mohm|2|/47/70|1|VGS 2.5 V, ID 2 A, TJ 25 C
+rds_on_1V8_mohm|2|/65/100|1|VGS 1.8 V, ID 1.8 A, TJ 25 C
+gfs_S|2|/12/|1|VDS 4.5 V, ID 2.4 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1312/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/240/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/106/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12/|1|VDS 10 V, ID 2.4 A, VGS 4.5 V
+qgs_nC|2|/2/|1|VDS 10 V, ID 2.4 A, VGS 4.5 V
+qgd_nC|2|/2/|1|VDS 10 V, ID 2.4 A, VGS 4.5 V
+td_on_ns|2|/15/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+tr_ns|2|/15/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+td_off_ns|2|/40/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+tf_ns|2|/25/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+rg_ohm|2|0.5//3.2|1|f 1 MHz
+is_A|2|//1.2|1|continuous body diode current
+
+# FDN340P(UMW)
+file: lcsc/C347510
+polarity: P
+package: UMW_SOT23
+pkg_page: 6
+revision: Nov.2024
+family: UMW FDN series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+ambiguity: document|pd_W theta_ja_10s_K_W|1.1 W and 250 K/W together mean a rise of 275 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2|1|continuous, TA 25 C
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.1|1|TA 25 C
+theta_ja_10s_K_W|1|//250|1|junction to ambient, t < 10 s
+tj_max_C|1|//150|1|junction temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/52/70|1|VGS 4.5 V, ID 2 A, TJ 25 C
+rds_on_2V5_mohm|2|/78/110|1|VGS 2.5 V, ID 1.7 A, TJ 25 C
+rds_on_1V8_mohm|2|//210|1|VGS 1.8 V, ID 1.2 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 4.5 V, ID 2 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/600/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/175/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgs_nC|2|/1.3/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgd_nC|2|/2.2/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+td_on_ns|2|/6/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+tr_ns|2|/9/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+td_off_ns|2|/31/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+tf_ns|2|/26/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 3.5 ohm, RG 3 ohm
+rg_ohm|2|0.5//3.2|1|f 1 MHz
+is_A|2|//1.2|1|continuous body diode current
+
+# IRLML6401TR(UMW)
+file: lcsc/C347501
+polarity: P
+package: UMW_SOT23
+pkg_page: 8
+revision: Nov.2024
+family: UMW IRLML series MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/4.3', 'gate_at': 'VDS 10 V, ID 4.3 A', 'diode_t': (150, 25), 'figures': {'rds_t': (4, 3, 'Fig 4. Nomalized On-ResistanceVs. Temperature'), 'cap': (5, 0, 'Fig 5. Typical Capacitance Vs.'), 'gate': (5, 1, 'Fig 6. Typical Gate Charge Vs.'), 'diode': (5, 2, 'Fig 7. Typical Source-Drain Diode')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+ambiguity: document|vds_max_V bvdss_V|p. 1 and the table say -12 V, the headline of the following pages says -20 V P-channel MOSFET|12 V, the rating and the table
+gap_transfer: The axes of the transfer figure on p. 4 could not be fitted to their labels; not read.
+gap_output: The output figure on p. 4 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//4.3|1|continuous, TA 25 C
+id_70C_A|1|//3.4|1|continuous, TA 70 C
+idm_A|1|//34|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+pd_70C_W|1|//0.8|1|TA 70 C
+eas_J|1|//33|0.001|single pulse
+bvdss_V|3|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.4/0.55/0.95|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 8 V, VDS 0 V
+idss_uA|3|//1|1|VDS 12 V, VGS 0 V
+idss_55C_uA|3|//25|1|VDS 9.6 V, VGS 0 V, TJ 55 C
+rds_on_mohm|3|//50|1|VGS 4.5 V, ID 4.3 A, TJ 25 C
+rds_on_2V5_mohm|3|//85|1|VGS 2.5 V, ID 2.5 A, TJ 25 C
+rds_on_1V8_mohm|3|//125|1|VGS 1.8 V, ID 2 A, TJ 25 C
+gfs_S|3|8.6//|1|VDS 10 V, ID 4.3 A
+body_diode_vf_V|3|//1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/830/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/180/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/125/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|3|/10/15|1|VDS 10 V, ID 4.3 A, VGS 5 V
+qgs_nC|3|/1.4/2.1|1|VDS 10 V, ID 4.3 A, VGS 5 V
+qgd_nC|3|/2.6/3.9|1|VDS 10 V, ID 4.3 A, VGS 5 V
+td_on_ns|3|/11/|1|VDS 6 V, ID 1 A, RL 6 ohm, RG 89 ohm
+tr_ns|3|/32/|1|VDS 6 V, ID 1 A, RL 6 ohm, RG 89 ohm
+td_off_ns|3|/250/|1|VDS 6 V, ID 1 A, RL 6 ohm, RG 89 ohm
+tf_ns|3|/210/|1|VDS 6 V, ID 1 A, RL 6 ohm, RG 89 ohm
+trr_ns|3|/22/33|1|IF 1.3 A, di/dt 100 A/us
+qrr_nC|3|/8/12|1|IF 1.3 A, di/dt 100 A/us
+is_A|3|//1.3|1|continuous body diode current
+tj_max_C|2|//150|1|junction temperature
+theta_ja_K_W|2|//100|1|junction to ambient
+
+# IRLR7843TR(UMW)
+file: lcsc/C7499399
+polarity: N
+package: UMW_DPAK
+pkg_page: 10
+revision: Nov.2024
+family: UMW IRLR series MOSFET; the sheet names no cell technology
+note: The sheet gives a second RthJA of 50 K/W for a mounting on a 1 in square board.
+curves: {'temp': '10/30', 'diode_t': (175, 25), 'figures': {'transfer': (5, 2, 'Figure 3: Typical Transfer Characteristics'), 'rds_t': (5, 3, 'Figure 4: Nomalized On-ResistanceVs. Temperature'), 'cap': (6, 0, 'Figure 5: Typical Capacitance Vs.'), 'gate': (6, 1, 'Figure 6: Typical Gate Charge Vs.'), 'diode': (6, 2, 'Figure 7: Typical Source-Drain Diode')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+channel: {'transfer': (5, 2, 'Figure 3: Typical Transfer Characteristics', 'VDS 15 V', (25, 175)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//30|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//161|1|continuous, TC 25 C
+id_tc100_A|1|//113|1|continuous, TC 100 C
+idm_A|1|//620|1|pulsed
+pd_tc25_W|1|//140|1|TC 25 C
+pd_tc100_W|1|//71|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.05|1|junction to case
+theta_ja_K_W|2|//110|1|junction to ambient
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+idss_125C_uA|3|//150|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|3|/2.6/3.3|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_mohm|3|/3.2/4|1|VGS 4.5 V, ID 12 A, TJ 25 C
+gfs_S|3|37//|1|VDS 15 V, ID 12 A
+ciss_pF|3|/4380/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/940/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/430/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/34/50|1|VDS 15 V, ID 12 A, VGS 4.5 V
+qgs_nC|3|/9.1/|1|VDS 15 V, ID 12 A, VGS 4.5 V
+qgd_nC|3|/12/|1|VDS 15 V, ID 12 A, VGS 4.5 V
+td_on_ns|3|/25/|1|VDS 15 V, VGS 4.5 V, ID 12 A
+tr_ns|3|/42/|1|VDS 15 V, VGS 4.5 V, ID 12 A
+td_off_ns|3|/34/|1|VDS 15 V, VGS 4.5 V, ID 12 A
+tf_ns|3|/19/|1|VDS 15 V, VGS 4.5 V, ID 12 A
+qoss_nC|3|/21/|1|VDS 15 V, VGS 0 V
+body_diode_vf_V|4|//1|1|IS 12 A, VGS 0 V, TJ 25 C
+trr_ns|4|/39/59|1|IF 12 A, di/dt 100 A/us
+qrr_nC|4|/36/54|1|IF 12 A, di/dt 100 A/us
+eas_J|4|//1440|0.001|single pulse
+ias_A|4|//12|1|avalanche current
+
+# SI2308A(UMW)
+file: lcsc/C347491
+polarity: N
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW SI series MOSFET; the sheet names no cell technology
+ambiguity_a: document|rds_on_mohm|The RDS(on) against VGS figure on p. 4 and the table disagree (rds_on_mohm: figure 127.3, table 65)|the table value; the curve is left out
+curves: {'rules': True, 'vgs_current': 'ID 2 A', 'temp': '10/2', 'figures': {'output': (3, 0, 'Output Characteristics'), 'transfer': (3, 1, 'Transfer Characteristics'), 'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 and the table disagree (rds_on_mohm: figure 127.3, table 65); the curve is left out.'}}
+gap_transfer: The transfer figure on p. 3 shows its curves up to about 9.5 A, while the lines in the file run on to 12 A; not read.
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3|1|continuous, TA 25 C
+id_70C_A|1|//1.9|1|continuous, TA 70 C
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.25|1|TA 25 C
+pd_70C_W|1|//0.8|1|TA 70 C
+theta_ja_K_W|1|//100|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//0.5|1|VDS 60 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/65/80|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/75/95|1|VGS 4.5 V, ID 1.9 A, TJ 25 C
+gfs_S|2|/4.6/|1|VDS 4.5 V, ID 2 A
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/240/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/15/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.8/10|1|VDS 30 V, ID 2 A, VGS 10 V
+qgs_nC|2|/0.8/|1|VDS 30 V, ID 2 A, VGS 10 V
+qgd_nC|2|/1/|1|VDS 30 V, ID 2 A, VGS 10 V
+td_on_ns|2|/7/15|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+tr_ns|2|/10/20|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+td_off_ns|2|/17/35|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+tf_ns|2|/6/15|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+rg_ohm|2|0.5//3.3|1|VGS 0 V, VDS 25 V, f 1 MHz
+is_A|2|//1|1|continuous body diode current
+
+# SI2309A(UMW)
+file: lcsc/C2681220
+polarity: P
+package: UMW_SOT23
+pkg_page: 6
+revision: Nov.2024
+family: UMW SI series MOSFET; the sheet names no cell technology
+ambiguity_a: document|pd_W theta_ja_K_W|1.25 W and 166 K/W together mean a rise of 208 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+curves: {'rules': True, 'diode_t': (150, 25), 'vgs_current': 'ID 1.25 A', 'temp': '10/1.25', 'figures': {'output': (3, 0, 'Output Characteristics'), 'transfer': (3, 1, 'Transfer Characteristics'), 'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'cap': 'The capacitance figure on p. 3 and the table disagree (ciss_pF: figure 154.9, table 270); the curve is left out.', 'rds_v': 'The RDS(on) against VGS figure on p. 4 could not be read curve by curve.'}}
+channel: {'transfer': (3, 1, 'Transfer Characteristics', 'the figure states no VDS', (-55, 25, 125)), 'way': {'tol': 0.006, 'crossing': True, 'rules': True}}
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//1.25|1|continuous, TA 25 C
+id_70C_A|1|//0.85|1|continuous, TA 70 C
+idm_A|1|//8|1|pulsed
+ias_A|1|//5|1|single pulse
+pd_W|1|//1.25|1|TA 25 C, t at most 5 s
+pd_70C_W|1|//0.8|1|TA 70 C
+theta_ja_5s_K_W|1|//100|1|junction to ambient, t < 5 s
+theta_jc_K_W|1|//60|1|junction to case; face not stated
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+idss_125C_uA|2|//50|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|//340|1|VGS 10 V, ID 1.25 A, TJ 25 C
+rds_on_4V5_mohm|2|//550|1|VGS 4.5 V, ID 1 A, TJ 25 C
+gfs_S|2|/1.9/|1|VDS 4.5 V, ID 1 A
+body_diode_vf_V|2|/0.82/1.2|1|IS 1.25 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/270/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/170/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/31/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.4/12|1|VDS 30 V, ID 1.25 A, VGS 10 V
+qgs_nC|2|/1.15/|1|VDS 30 V, ID 1.25 A, VGS 10 V
+qgd_nC|2|/0.92/|1|VDS 30 V, ID 1.25 A, VGS 10 V
+td_on_ns|2|/10.5/20|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+tr_ns|2|/11.5/20|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+td_off_ns|2|/15.5/30|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+tf_ns|2|/7.5/15|1|VDS 30 V, VGS 4.5 V, ID 1 A, RL 30 ohm, RG 6 ohm
+trr_ns|2|/30/55|1|IF 1.25 A, di/dt 100 A/us
+is_A|2|//1.25|1|continuous body diode current
+theta_ja_K_W|1|//166|1|junction to ambient, steady state
+
+# SI2310A(UMW)
+file: lcsc/C347492
+polarity: N
+package: UMW_SOT23
+pkg_page: 5
+revision: Nov.2024
+family: UMW SI series MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3|1|continuous, TA 25 C
+id_70C_A|1|//2.3|1|continuous, TA 70 C
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.38|1|TA 25 C
+theta_ja_K_W|1|//90|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//10|1|VDS 60 V, VGS 0 V
+idss_70C_uA|2|//25|1|VDS 48 V, VGS 0 V, TJ 70 C
+rds_on_10V_mohm|2|/67/80|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_mohm|2|/77/95|1|VGS 4.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/5/|1|VDS 5 V, ID 3 A
+body_diode_vf_V|2|//1.2|1|IS 1.2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/490/780|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/55/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/40/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6/10|1|VDS 48 V, ID 3 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 48 V, ID 3 A, VGS 4.5 V
+qgd_nC|2|/3/|1|VDS 48 V, ID 3 A, VGS 4.5 V
+td_on_ns|2|/6/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+tr_ns|2|/5/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+td_off_ns|2|/16/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+tf_ns|2|/3/|1|VDS 30 V, VGS 10 V, ID 1 A, RL 30 ohm, RG 3.3 ohm
+trr_ns|2|/25/|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/26/|1|IF 3 A, di/dt 100 A/us
+
+# SI2318A(UMW)
+file: lcsc/C2681218
+polarity: N
+package: UMW_SOT23
+pkg_page: 8
+revision: Nov.2024
+family: UMW SI series trench MOSFET
+ambiguity: document|qg_nC qg_4V5_nC|the gate charge conditions print "VGS=20V, VDS=10V" and "VGS=20V, VDS=4.5V", but the gate may only see 20 V as a limit and the figure sweeps VGS at VDS 20 V|the two names read as exchanged: VDS 20 V with VGS 10 V and 4.5 V
+curves: {'rules': True, 'gate_at': 'VDS 20 V (the middle one of three curves)', 'temp': '10/3.9 4.5/3.9', 'figures': {'cap': (5, 3, 'Capacitance'), 'gate': (5, 4, 'Gate Charge'), 'rds_t': (5, 5, 'On-Resistance vs. Junction Temperature')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+ambiguity_d: document|qrr_nC|the unit of the recovery charge is printed as ns|nC
+gap_transfer: The axes of the transfer figure on p. 5 could not be fitted to their labels; not read.
+gap_output: The output figure on p. 5 is not read: its curves could not be matched one to one to the gate voltages printed.
+bvdss_V|3|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.2//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 40 V, VGS 0 V
+idss_70C_uA|3|//10|1|VDS 10 V, VGS 0 V, TJ 70 C
+rds_on_mohm|3|//36|1|VGS 10 V, ID 4.7 A, TJ 25 C
+rds_on_4V5_mohm|3|//46|1|VGS 4.5 V, ID 3.9 A, TJ 25 C
+gfs_S|3|/17/|1|VDS 20 V, ID 4.3 A
+ciss_pF|3|/340/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|3|/60/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|3|/30/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|3|/5.8/9|1|VDS 20 V, ID 4.3 A, VGS 10 V
+qg_4V5_nC|3|/2.9/6|1|VDS 20 V, ID 4.3 A, VGS 4.5 V
+qgs_nC|3|/1.1/|1|VDS 20 V, ID 4.3 A, VGS 4.5 V
+qgd_nC|3|/0.9/|1|VDS 20 V, ID 4.3 A, VGS 4.5 V
+td_on_ns|3|/12/20|1|VDS 20 V, VGS 4.5 V, ID 3.5 A, RL 5.7 ohm, RG 1 ohm
+tr_ns|3|/50/75|1|VDS 20 V, VGS 4.5 V, ID 3.5 A, RL 5.7 ohm, RG 1 ohm
+td_off_ns|3|/10/20|1|VDS 20 V, VGS 4.5 V, ID 3.5 A, RL 5.7 ohm, RG 1 ohm
+tf_ns|3|/8/16|1|VDS 20 V, VGS 4.5 V, ID 3.5 A, RL 5.7 ohm, RG 1 ohm
+rg_ohm|3|0.6//6.6|1|VGS 0 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|4|//1.2|1|IS 3.5 A, VGS 0 V, TJ 25 C
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5.6|1|continuous, TC 25 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//1.25|1|TA 25 C, 1 in x 1 in FR4 board, t 5 s
+theta_ja_K_W|2|//100|1|junction to ambient, 1 in x 1 in FR4 board
+theta_jl_K_W|2|//60|1|junction to foot
+tj_max_C|2|//150|1|junction temperature
+trr_ns|4|/15/23|1|IF 3.5 A, di/dt 100 A/us
+qrr_nC|4|/7/14|1|IF 3.5 A, di/dt 100 A/us
+is_A|4|//1.75|1|continuous body diode current, TC 25 C
+
+# SI2319A(UMW)
+file: lcsc/C545576
+polarity: P
+package: UMW_SOT23
+pkg_page: 7
+revision: Nov.2024
+family: UMW SI series MOSFET; the sheet names no cell technology
+ambiguity: document|theta_ja_5s_K_W rg_ohm|the row "Thermal Resistance from Junction to Ambient (t<=5s)" carries the symbol RthJF, and the gate resistance is printed in nC|read as junction to ambient and as ohm
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+ambiguity_d: document|pd_W theta_ja_5s_K_W|1.25 W and 166 K/W together mean a rise of 208 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time|the printed values
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.4|1|continuous, TA 25 C
+idm_A|1|//12|1|pulsed
+is_A|1|//1.25|1|continuous body diode current
+pd_W|1|//1.25|1|TA 25 C
+tj_max_C|1|//150|1|junction temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|//50|1|VGS 10 V, ID 4.4 A, TJ 25 C
+rds_on_4V5_mohm|2|//55|1|VGS 4.5 V, ID 3.5 A, TJ 25 C
+gfs_S|2|/7/|1|VDS 5 V, ID 3 A
+body_diode_vf_V|2|/0.8/1.25|1|IS 1.25 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/470/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/85/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/65/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/11.5/17|1|VDS 20 V, ID 3 A, VGS 10 V
+qgs_nC|2|/1.8/|1|VDS 20 V, ID 3 A, VGS 10 V
+qgd_nC|2|/3.3/|1|VDS 20 V, ID 3 A, VGS 10 V
+td_on_ns|2|/7/15|1|VDS 20 V, VGS 4.5 V, ID 1 A, RL 20 ohm, RG 6 ohm
+tr_ns|2|/15/25|1|VDS 20 V, VGS 4.5 V, ID 1 A, RL 20 ohm, RG 6 ohm
+td_off_ns|2|/25/40|1|VDS 20 V, VGS 4.5 V, ID 1 A, RL 20 ohm, RG 6 ohm
+tf_ns|2|/25/42|1|VDS 20 V, VGS 4.5 V, ID 1 A, RL 20 ohm, RG 6 ohm
+rg_ohm|2|/9/|1|f 1 MHz
+theta_ja_5s_K_W|1|//166|1|junction to ambient, t < 5 s

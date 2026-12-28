@@ -1,0 +1,185 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KPTR-3216SURCK",
+ "manufacturer": "Kingbright",
+ "class": "led",
+ "chips": {
+  "red": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "KPTR-3216SURCK: LED, hyper red, AlGaInP, reverse mount, 1206 (3216 metric), reverse mount.",
+ "family": "Kingbright KPTR-3216, 1206 chip LED, reverse mount",
+ "variants": [
+  {
+   "mpn": "KPTR-3216SURCK",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4c4594d5baab2ab47c5e3cd3f23abdf.pdf?productCode=C598398",
+   "revision": "V.15A",
+   "retrieved": "2026-12-25",
+   "sha256": "84d7445a886b5a6024b15cea7d180e111b659d6f844f909597c14843c0362a14",
+   "note": "copy of the maker's sheet kept by LCSC under C598398"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric), reverse mount",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.25
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.5,
+    1.6
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.5,
+    1.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The part lies face down over a hole of 2.1 x 2.3 mm between the pads.",
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 1.5 1.6 2.1 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.95,
+   "max": 2.5,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 185.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 35.0,
+   "cond": "VF = 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.075,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 140.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 630.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 645.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 40.0,
+   "typ": 80.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The sheet prints two rows of intensity; the starred one, traceable to CIE 127-2007, is taken.",
+  "The anode is pin 1 here; it is pin 2 in other sheets of this maker."
+ ],
+ "gaps": [
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure letters its axes in drawn strokes, which the figure reader does not know: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure letters its axes in drawn strokes, which the figure reader does not know: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

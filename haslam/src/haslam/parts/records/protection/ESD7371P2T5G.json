@@ -1,0 +1,343 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD7371P2T5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD7371P2T5G: one-line 0.43 pF 5.3 V ESD protection diode for antennas in SOD-923; stand-off 5.3 V, clamps at 13.63 V typical at 5 A (100 ns transmission line pulse), 0.43 pF.",
+ "family": "onsemi ESD7371, ultra low capacitance ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd7371-d.pdf",
+   "revision": "ESD7371/D, October 2024, Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "46a805b915f56d4703a065a3e83f8727eaa4a07e535251863e6b84c4be139e3d"
+  }
+ ],
+ "package": {
+  "name": "SOD-923 (onsemi CASE 514AB)",
+  "body_mm": [
+   0.8,
+   0.6,
+   0.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.42,
+    0,
+    0.36,
+    0.25
+   ],
+   [
+    2,
+    0.42,
+    0,
+    0.36,
+    0.25
+   ]
+  ],
+  "loc": "case outline 514AB \"Recommended mounting footprint\": pads 0.36 x 0.25 mm, 1.20 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 7.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "5.3 V; typical below 1 nA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.45,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "typ": 11.0,
+   "max": 15.0,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 14.0,
+   "max": 20.0,
+   "cond": "3 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.43,
+   "max": 0.7,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "recommended minimum pads on FR-4, 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "typ": 13.63,
+   "cond": "100 ns transmission line pulse, cathode to anode, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 11 V typical (1 A, 8/20 us); 14 V typical (3 A, 8/20 us)."
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     11.08
+    ],
+    [
+     1,
+     11.48
+    ],
+    [
+     2,
+     12.1
+    ],
+    [
+     3,
+     12.63
+    ],
+    [
+     4,
+     13.21
+    ],
+    [
+     5,
+     13.63
+    ],
+    [
+     6,
+     14.06
+    ],
+    [
+     8,
+     15.02
+    ],
+    [
+     10,
+     16.03
+    ],
+    [
+     12,
+     16.87
+    ],
+    [
+     14,
+     17.82
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, cathode to anode, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.336
+    ],
+    [
+     1,
+     1.611
+    ],
+    [
+     2,
+     2.114
+    ],
+    [
+     3,
+     2.61
+    ],
+    [
+     4,
+     3.048
+    ],
+    [
+     5,
+     3.448
+    ],
+    [
+     6,
+     3.798
+    ],
+    [
+     8,
+     4.667
+    ],
+    [
+     10,
+     5.484
+    ],
+    [
+     12,
+     6.367
+    ],
+    [
+     14,
+     7.235
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, anode to cathode, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.4051
+    ],
+    [
+     0.1237,
+     0.41
+    ],
+    [
+     0.2743,
+     0.4098
+    ],
+    [
+     0.5992,
+     0.3981
+    ],
+    [
+     0.8493,
+     0.3949
+    ],
+    [
+     3.049,
+     0.4016
+    ],
+    [
+     5.862,
+     0.3977
+    ],
+    [
+     5.944,
+     0.3952
+    ],
+    [
+     6.0,
+     0.4012
+    ]
+   ],
+   "cond": "typical, Figure 2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The sheet is stamped DISCONTINUED (not recommended for new design)."
+ ]
+}

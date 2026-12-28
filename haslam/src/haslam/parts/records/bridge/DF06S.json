@@ -1,0 +1,371 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DF06S",
+ "manufacturer": "onsemi",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "DF06S: bridge rectifier, 1.5 A, 600 V, SDIP-4 (PDIP4 GW, case 709AE).",
+ "family": "onsemi DF005S to DF10S, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "DF06S",
+   "note": "this record"
+  },
+  {
+   "mpn": "DF10S",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/df10s-d.pdf",
+   "revision": "March, 2025 − Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "1dcaccf0b6649704cfbbe820aa82f1da68292f95bb73fd5bec1929fd6246fab4"
+  }
+ ],
+ "package": {
+  "name": "SDIP-4 (PDIP4 GW, case 709AE)",
+  "body_mm": [
+   8.51,
+   6.5,
+   2.93
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.45,
+    -2.55,
+    1.5,
+    1.3
+   ],
+   [
+    "2",
+    -4.45,
+    2.55,
+    1.5,
+    1.3
+   ],
+   [
+    "3",
+    4.45,
+    2.55,
+    1.5,
+    1.3
+   ],
+   [
+    "4",
+    4.45,
+    -2.55,
+    1.5,
+    1.3
+   ]
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 5 mounting pad layout"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 1.5,
+   "cond": "output of the bridge, TA 40 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 50.0,
+   "cond": "one half sine wave of 8.3 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 10.0,
+   "cond": "t < 8.35 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "1.5 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient, two diodes heated, 13 x 13 mm lands of 2 oz copper on a board of 76.2 x 114.3 mm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_min_pad_K_W": {
+   "typ": 105.0,
+   "cond": "junction to ambient, two diodes heated, 1.3 x 1.5 mm lands",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01001,
+     0.6813
+    ],
+    [
+     0.01661,
+     0.7053
+    ],
+    [
+     0.0223,
+     0.7189
+    ],
+    [
+     0.02991,
+     0.7327
+    ],
+    [
+     0.04008,
+     0.7467
+    ],
+    [
+     0.05365,
+     0.7609
+    ],
+    [
+     0.07174,
+     0.7754
+    ],
+    [
+     0.09581,
+     0.7901
+    ],
+    [
+     0.1278,
+     0.8052
+    ],
+    [
+     0.1702,
+     0.8205
+    ],
+    [
+     0.1979,
+     0.8287
+    ],
+    [
+     0.2461,
+     0.8405
+    ],
+    [
+     0.3067,
+     0.8525
+    ],
+    [
+     0.3826,
+     0.8648
+    ],
+    [
+     0.4772,
+     0.8773
+    ],
+    [
+     0.5946,
+     0.8902
+    ],
+    [
+     0.7391,
+     0.9032
+    ],
+    [
+     0.9155,
+     0.9165
+    ],
+    [
+     1.129,
+     0.93
+    ],
+    [
+     2.351,
+     1.001
+    ],
+    [
+     3.152,
+     1.039
+    ],
+    [
+     3.643,
+     1.059
+    ],
+    [
+     4.998,
+     1.1
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01001,
+     0.4954
+    ],
+    [
+     0.01526,
+     0.5211
+    ],
+    [
+     0.02232,
+     0.5437
+    ],
+    [
+     0.02994,
+     0.5617
+    ],
+    [
+     0.04012,
+     0.5798
+    ],
+    [
+     0.0537,
+     0.5982
+    ],
+    [
+     0.07179,
+     0.6168
+    ],
+    [
+     0.09584,
+     0.6356
+    ],
+    [
+     0.1278,
+     0.6545
+    ],
+    [
+     0.1837,
+     0.6791
+    ],
+    [
+     0.2469,
+     0.6992
+    ],
+    [
+     0.3079,
+     0.7145
+    ],
+    [
+     0.3838,
+     0.7299
+    ],
+    [
+     0.4777,
+     0.7455
+    ],
+    [
+     0.5939,
+     0.7614
+    ],
+    [
+     0.7371,
+     0.7775
+    ],
+    [
+     0.9132,
+     0.7939
+    ],
+    [
+     2.041,
+     0.878
+    ],
+    [
+     2.745,
+     0.9249
+    ],
+    [
+     3.163,
+     0.9489
+    ],
+    [
+     3.647,
+     0.9728
+    ],
+    [
+     4.998,
+     1.024
+    ]
+   ],
+   "cond": "125 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives the capacitance at 4 V only."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "Figure 6 (p. 3) has an axis in volts and does not name its part."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

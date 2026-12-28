@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC857B-AU",
+ "manufacturer": "Panjit",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "BC857B-AU: 45 V 100 mA PNP transistor in SOT-23; hFE 220-475 (IC 2 mA), VCE(sat) 0.3 V max (IC 10 mA, IB 0.5 mA), no SPICE model.",
+ "family": "Panjit BC857B-AU",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/BC856X-AU_SERIES.pdf",
+   "revision": "BC856X-AU_SERIES-REV.05S, October 19, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "fd1aeacbbb334a0488950723c4543951ba591848a505f2a3880053ecf9f95a8d"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Panjit)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 4 SOT-23 pad layout: pads 0.80 x 0.90 mm at least, 1.10 mm apart (2.70 over both), rows 2.00 between centres, 1.10 between edges; p. 1 pin drawing and outline (body middles, height maximum)",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 45.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 0.2,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.33,
+   "cond": "TA 25 C, FR-4 board 8 cm2",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -50.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 375.0,
+   "cond": "junction to ambient, FR-4 board 8 cm2; printed as typical",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "hfe_10uA_ratio": {
+   "typ": 150.0,
+   "cond": "IC 10 uA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 220.0,
+   "typ": 290.0,
+   "max": 475.0,
+   "cond": "IC 2 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.002,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.3,
+   "cond": "IC 10 mA, IB 0.5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_100mA_V": {
+   "max": 0.65,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "typ": 0.7,
+   "cond": "IC 10 mA, IB 0.5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_100mA_V": {
+   "typ": 0.9,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "min": 0.6,
+   "max": 0.75,
+   "cond": "IC 2 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_on_10mA_V": {
+   "max": 0.82,
+   "cond": "IC 10 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 4.5,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 200.0,
+   "cond": "IC 10 mA, VCE 5 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 15.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn on p. 3 with letters that are outlines, one set for all types; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn on p. 3 with letters that are outlines, one set for all types; not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn on p. 3 with letters that are outlines, one set for all types; not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "Drawn on p. 3 with letters that are outlines, one set for all types; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

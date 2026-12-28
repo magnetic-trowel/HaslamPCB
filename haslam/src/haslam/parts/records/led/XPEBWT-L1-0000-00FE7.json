@@ -1,0 +1,316 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XPEBWT-L1-0000-00FE7",
+ "manufacturer": "Cree LED",
+ "class": "led",
+ "chips": {
+  "white": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "XPEBWT-L1-0000-00FE7: power LED, white, 3000 K, XP, 3.45 mm square, 3 pads.",
+ "family": "Cree XLamp XP-E2",
+ "variants": [
+  {
+   "mpn": "XPEBWT-L1-0000-00FE7",
+   "note": "this record"
+  },
+  {
+   "mpn": "XPEBRY-L1-0000-00T01",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPEBBL-L1-0000-00301",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPEBGR-L1-0000-00M01",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPEBAM-L1-0000-00A01",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPEBRD-L1-0000-00801",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPEBFR-L1-0000-00B01",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPE2.pdf",
+   "revision": "REV 25B",
+   "retrieved": "2026-12-25",
+   "sha256": "a0bb92943b52754bb2e7303fb53794e18df011220b124cdc33bd4c8fb5f82209"
+  }
+ ],
+ "package": {
+  "name": "XP, 3.45 mm square, 3 pads",
+  "body_mm": [
+   3.45,
+   3.45,
+   2.39
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    0,
+    0.5,
+    3.3
+   ],
+   [
+    2,
+    1.4,
+    0,
+    0.5,
+    3.3
+   ],
+   [
+    3,
+    0,
+    0,
+    1.3,
+    3.3
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A",
+   "3": "PAD"
+  },
+  "src": "ds",
+  "loc": "p. 39 recommended pads; nominal body, maximum height with the dome, p. 38"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.84,
+   "max": 3.1,
+   "cond": "350 mA, junction at 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 350.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 1500.0,
+   "cond": "no temperature stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 1.0,
+   "cond": "no temperature stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.5,
+   "cond": "no current stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "LED junction temperature, characteristics table; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "viewing_angle_deg": {
+   "typ": 110.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_js_K_W": {
+   "typ": 5.8,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "flux_lm": {
+   "min": 122.0,
+   "cond": "350 mA, junction at 85 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "cct_K": {
+   "typ": 3000.0,
+   "cond": "350 mA, junction at 85 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vf_at_C": {
+   "typ": 85.0,
+   "cond": "junction temperature of vf_V and of its curve",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1001,
+     2.675
+    ],
+    [
+     0.1368,
+     2.7
+    ],
+    [
+     0.1817,
+     2.731
+    ],
+    [
+     0.2347,
+     2.767
+    ],
+    [
+     0.3,
+     2.812
+    ],
+    [
+     0.3502,
+     2.84
+    ],
+    [
+     0.4198,
+     2.875
+    ],
+    [
+     0.5,
+     2.916
+    ],
+    [
+     0.5942,
+     2.958
+    ],
+    [
+     0.7001,
+     3.005
+    ],
+    [
+     0.8439,
+     3.061
+    ],
+    [
+     0.9997,
+     3.121
+    ],
+    [
+     1.232,
+     3.197
+    ],
+    [
+     1.363,
+     3.24
+    ],
+    [
+     1.5,
+     3.285
+    ]
+   ],
+   "cond": "typical, junction at 85 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 16 Electrical Characteristics",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.3% of the frame width; reading error about 0.5 % of full scale"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     0.0,
+     1500.0
+    ],
+    [
+     33.62,
+     1501.0
+    ],
+    [
+     34.5,
+     1496.0
+    ],
+    [
+     62.37,
+     1152.0
+    ],
+    [
+     93.0,
+     760.6
+    ],
+    [
+     120.6,
+     397.5
+    ],
+    [
+     149.7,
+     0.0
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature, junction to ambient 25 K/W",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 20 Thermal Design",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, 2 the anode. 3 is the centre pad, isolated from both."
+ ],
+ "gaps": [
+  {
+   "key": "ir_uA",
+   "reason": "The sheet prints no reverse current."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "ifp_max_mA",
+   "reason": "The sheet gives no pulse rating."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet prints no power rating: the junction temperature limits it."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "A matter of the board; the sheet gives junction to solder point."
+  },
+  {
+   "key": "temperature_min_C",
+   "reason": "The sheet prints no operating range, only the largest junction temperature."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The sheet prints no operating range, only the largest junction temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

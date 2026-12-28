@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VESD05A1-02V-G-08",
+ "manufacturer": "Vishay",
+ "class": "protection",
+ "status": "research record",
+ "summary": "VESD05A1-02V-G-08: one-line 5 V, 130 pF ESD protection diode in SOD-523; stand-off 5 V, clamps at 10.5 V typical at 16 A (8/20 us pulse), 130 pF.",
+ "family": "Vishay VESD05A1-02V",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b64b693ebd84efa8d9fcd5305d10cb1a.pdf?productCode=C241907",
+   "revision": "VESD05A1-02V, Document Number 83369, Rev. 1.2, 15-Jul-15",
+   "retrieved": "2026-12-25",
+   "sha256": "3220eee8efdd68cf2abc0a038549004ded58c4cf28006f4f23a44c73fe50e5d1"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (Vishay)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.725,
+    0,
+    0.35,
+    0.4
+   ],
+   [
+    2,
+    0.725,
+    0,
+    0.35,
+    0.4
+   ]
+  ],
+  "loc": "p. 3 \"foot print recommendation\": pads 0.35 x 0.4 mm, centres 1.45 mm apart; body middles, height maximum with the 0.1 mm stand-off",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band), line",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 6.8,
+   "max": 7.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "5 V; the typical value is printed as below 0.1 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.88,
+   "max": 1.1,
+   "cond": "0.2 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 130.0,
+   "max": 150.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 16.0,
+   "cond": "8/20 us, single shot",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 192.0,
+   "cond": "8/20 us, single shot",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "max": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge, 10 pulses, printed as rating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "max": 30.0,
+   "cond": "IEC 61000-4-2 air discharge, 10 pulses, printed as rating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "typ": 7.2,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 8.5
+  },
+  "vclamp_V": {
+   "typ": 10.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 12.0
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     7.2
+    ],
+    [
+     16.0,
+     10.5
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.2,
+     0.88
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     16.0,
+     3.2
+    ]
+   ],
+   "cond": "8/20 us pulse, forward, typical, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     130.0
+    ],
+    [
+     2.5,
+     76.0
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,655 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NSPM0051MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "NSPM0051MUT5G: one-line 5 V 70 A ESD and surge protection diode in 1.6 x 1.0 mm; stand-off 5 V, clamps at 11.5 V max at 70 A (8/20 us pulse), 16 pF.",
+ "family": "onsemi NSPM0051, ESD and surge protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nspm0051-d.pdf",
+   "revision": "NSPM0051/D, February 2025, Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "d20f3e753353f2a43930579796d52f2288df4cfd47ccfa4eafacc45627bd935f"
+  }
+ ],
+ "package": {
+  "name": "UDFN-2 1.6 x 1.0 (onsemi CASE 517CZ)",
+  "body_mm": [
+   1.6,
+   1.0,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.56,
+    0,
+    0.58,
+    1.0
+   ],
+   [
+    2,
+    0.56,
+    0,
+    0.58,
+    1.0
+   ]
+  ],
+  "loc": "case outline 517CZ \"Recommended soldering footprint\": pads 0.58 x 1.00 mm, 1.70 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 7.0,
+   "max": 9.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.04,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 16.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 70.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 7.5,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_35A_V": {
+   "max": 9.5,
+   "cond": "35 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 11.5,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.738,
+     7.675
+    ],
+    [
+     2.209,
+     7.675
+    ],
+    [
+     2.673,
+     7.675
+    ],
+    [
+     3.122,
+     7.675
+    ],
+    [
+     3.559,
+     7.676
+    ],
+    [
+     3.996,
+     7.682
+    ],
+    [
+     4.432,
+     7.69
+    ],
+    [
+     4.877,
+     7.697
+    ],
+    [
+     5.313,
+     7.708
+    ],
+    [
+     5.754,
+     7.724
+    ],
+    [
+     6.189,
+     7.744
+    ],
+    [
+     6.626,
+     7.766
+    ],
+    [
+     7.071,
+     7.791
+    ],
+    [
+     7.525,
+     7.819
+    ],
+    [
+     7.964,
+     7.846
+    ],
+    [
+     8.409,
+     7.87
+    ],
+    [
+     8.845,
+     7.895
+    ],
+    [
+     9.277,
+     7.916
+    ],
+    [
+     9.692,
+     7.933
+    ],
+    [
+     10.12,
+     7.953
+    ],
+    [
+     10.56,
+     7.975
+    ],
+    [
+     11.01,
+     7.997
+    ],
+    [
+     11.48,
+     8.02
+    ],
+    [
+     11.97,
+     8.047
+    ],
+    [
+     12.44,
+     8.077
+    ],
+    [
+     12.86,
+     8.102
+    ],
+    [
+     13.26,
+     8.126
+    ],
+    [
+     13.68,
+     8.152
+    ],
+    [
+     14.08,
+     8.183
+    ],
+    [
+     14.57,
+     8.209
+    ],
+    [
+     15.29,
+     8.215
+    ],
+    [
+     16.2,
+     8.204
+    ],
+    [
+     17.15,
+     8.22
+    ],
+    [
+     18.13,
+     8.303
+    ],
+    [
+     19.11,
+     8.412
+    ],
+    [
+     19.82,
+     8.462
+    ],
+    [
+     20.19,
+     8.434
+    ],
+    [
+     20.55,
+     8.404
+    ],
+    [
+     21.25,
+     8.45
+    ],
+    [
+     22.23,
+     8.546
+    ],
+    [
+     23.08,
+     8.622
+    ],
+    [
+     23.51,
+     8.643
+    ],
+    [
+     23.84,
+     8.647
+    ],
+    [
+     24.41,
+     8.674
+    ],
+    [
+     25.33,
+     8.736
+    ],
+    [
+     26.34,
+     8.8
+    ],
+    [
+     27.31,
+     8.835
+    ],
+    [
+     28.32,
+     8.847
+    ],
+    [
+     29.17,
+     8.865
+    ],
+    [
+     29.69,
+     8.916
+    ],
+    [
+     30.06,
+     8.976
+    ],
+    [
+     30.65,
+     9.019
+    ],
+    [
+     31.5,
+     9.036
+    ],
+    [
+     32.36,
+     9.053
+    ],
+    [
+     32.9,
+     9.089
+    ],
+    [
+     33.29,
+     9.143
+    ],
+    [
+     33.85,
+     9.201
+    ],
+    [
+     35.0,
+     9.28
+    ],
+    [
+     36.42,
+     9.367
+    ],
+    [
+     37.69,
+     9.423
+    ],
+    [
+     38.83,
+     9.435
+    ],
+    [
+     39.83,
+     9.443
+    ],
+    [
+     40.51,
+     9.488
+    ],
+    [
+     40.91,
+     9.557
+    ],
+    [
+     41.36,
+     9.62
+    ],
+    [
+     41.98,
+     9.649
+    ],
+    [
+     42.71,
+     9.672
+    ],
+    [
+     43.53,
+     9.714
+    ],
+    [
+     44.52,
+     9.787
+    ],
+    [
+     45.47,
+     9.858
+    ],
+    [
+     46.11,
+     9.891
+    ],
+    [
+     46.5,
+     9.895
+    ],
+    [
+     46.99,
+     9.912
+    ],
+    [
+     47.72,
+     9.962
+    ],
+    [
+     48.58,
+     10.03
+    ],
+    [
+     49.47,
+     10.08
+    ],
+    [
+     50.45,
+     10.13
+    ],
+    [
+     51.39,
+     10.17
+    ],
+    [
+     52.1,
+     10.22
+    ],
+    [
+     52.62,
+     10.26
+    ],
+    [
+     53.23,
+     10.3
+    ],
+    [
+     54.15,
+     10.36
+    ],
+    [
+     55.17,
+     10.42
+    ],
+    [
+     55.94,
+     10.46
+    ],
+    [
+     56.39,
+     10.46
+    ],
+    [
+     56.8,
+     10.46
+    ],
+    [
+     57.42,
+     10.5
+    ],
+    [
+     58.17,
+     10.56
+    ],
+    [
+     58.86,
+     10.61
+    ],
+    [
+     59.25,
+     10.63
+    ],
+    [
+     59.7,
+     10.66
+    ],
+    [
+     60.46,
+     10.71
+    ],
+    [
+     61.94,
+     10.82
+    ],
+    [
+     63.46,
+     10.94
+    ],
+    [
+     64.44,
+     11.03
+    ],
+    [
+     65.06,
+     11.11
+    ],
+    [
+     65.73,
+     11.18
+    ],
+    [
+     66.62,
+     11.22
+    ],
+    [
+     67.59,
+     11.25
+    ],
+    [
+     68.54,
+     11.28
+    ],
+    [
+     69.55,
+     11.33
+    ],
+    [
+     70.48,
+     11.37
+    ],
+    [
+     71.16,
+     11.43
+    ],
+    [
+     71.66,
+     11.5
+    ],
+    [
+     71.97,
+     11.54
+    ]
+   ],
+   "cond": "8/20 us pulse, typical, Figure 2",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     11.71
+    ],
+    [
+     0.1066,
+     11.89
+    ],
+    [
+     1.054,
+     11.89
+    ],
+    [
+     2.303,
+     12.36
+    ],
+    [
+     3.449,
+     12.99
+    ],
+    [
+     4.2,
+     13.58
+    ],
+    [
+     4.75,
+     14.21
+    ],
+    [
+     5.298,
+     15.1
+    ],
+    [
+     5.648,
+     15.92
+    ],
+    [
+     6.009,
+     17.2
+    ]
+   ],
+   "cond": "typical, Figure 3",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The sheet is stamped DISCONTINUED (not recommended for new design)."
+ ]
+}

@@ -1,0 +1,272 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRV05-4(MSKSEMI)",
+ "manufacturer": "MSKSEMI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SRV05-4(MSKSEMI): four-line 5 V, 0.6 pF ESD protector with supply clamp in SOT-23-6; stand-off 5 V, clamps at 12 V typical at 4.5 A (8/20 us pulse), 0.6 pF.",
+ "family": "MSKSEMI SRV05-4",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7eb40d5288eb1975909bdefa1beb8811.pdf?productCode=C2836319",
+   "revision": "SRV05-4",
+   "retrieved": "2026-12-25",
+   "sha256": "fa39c5fae8a02610f2cd090872f8f80f1ae6d8a0a8da3d6aea1bfb2a812a319a"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (MSKSEMI)",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "loc": "p. 5 \"Suggested Pad Layout\": pads 0.70 x 1.00 mm, pitch 0.95, rows 2.40 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "GND",
+   "3": "I/O 2",
+   "4": "I/O 3",
+   "5": "VCC",
+   "6": "I/O 4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.6,
+   "max": 0.8,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 12.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 17.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 60.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "cj_line_line_pF": {
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "I/O to I/O, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 9.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 12.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     9.0
+    ],
+    [
+     4.5,
+     12.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

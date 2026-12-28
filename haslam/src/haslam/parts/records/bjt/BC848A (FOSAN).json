@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC848A (FOSAN)",
+ "manufacturer": "FOSAN",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BC848A (FOSAN): 30 V 100 mA NPN transistor in SOT-23; hFE 110-220 (IC 2 mA), VCE(sat) 0.5 V max (IC 100 mA, IB 5 mA), no SPICE model.",
+ "family": "FOSAN BC848A (FOSAN)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a3254ad0c5c1bbe19c0fe13d0ae60824.pdf?productCode=C2926205",
+   "revision": "undated; copy of LCSC part page C2926205",
+   "retrieved": "2026-12-25",
+   "sha256": "fe538c68d30b6f61ec8ec90614ce94ee2a77f930dfd6b9c764ecb4198050bf57"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (FOSAN)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.15
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "loc": "p. 1 pin drawing names B, E, C; p. 4 outline (middles of D and E, height maximum A)",
+  "note": "The sheet names the leads; they are numbered here as is usual for SOT-23.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 30.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 30.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 110.0,
+   "typ": 180.0,
+   "max": 220.0,
+   "cond": "IC 2 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.002,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.1,
+   "cond": "IC 100 mA, IB 5 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "cond": "IC 10 mA, VCE 5 V; the sheet states no frequency",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 4.5,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 30 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the typical curve is a picture (p. 3)."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

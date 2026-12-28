@@ -1,0 +1,169 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KAQY214",
+ "manufacturer": "Cosmo",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "KAQY214: solid state relay, 400 V, 0.13 A of either polarity, on at 3 mA, 5 kV, DIP-4 (KAQY214).",
+ "family": "Cosmo KAQY214, solid state relay with MOSFET output",
+ "variants": [
+  {
+   "mpn": "KAQY214",
+   "note": "this record"
+  },
+  {
+   "mpn": "KAQY214S",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3a404e5c9a2b435481b777d9b399ba31.pdf?productCode=C113331",
+   "revision": "69M00005.6",
+   "retrieved": "2026-12-25",
+   "sha256": "6b3a8b8ba65d979547e3e14336a1b5b37b116065a6243b005314614fdda8b141"
+  }
+ ],
+ "package": {
+  "name": "DIP-4 (KAQY214)",
+  "body_mm": [
+   6.5,
+   4.6,
+   3.7
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "DRAIN2",
+   "4": "DRAIN1"
+  },
+  "src": "ds",
+  "loc": "p. 2 package outline; height of the body only, no seated height is printed"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one normally open switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "IF 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 6.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 5.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_state_max_V": {
+   "max": 400.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.13,
+   "cond": "absolute maximum, continuous, 25 C ambient; less when warmer: figure 1 (p. 5)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_threshold_mA": {
+   "max": 3.0,
+   "cond": "to carry 100 mA at 20 V; the sheet asks for 5 mA or more (p. 7)",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_leakage_uA": {
+   "typ": 0.2,
+   "max": 1.0,
+   "cond": "400 V, no input current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "typ": 20.0,
+   "max": 30.0,
+   "cond": "100 mA, input 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 300.0,
+   "max": 1000.0,
+   "cond": "input 10 mA, 20 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 100.0,
+   "max": 1000.0,
+   "cond": "input 10 mA, 20 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "output_capacitance_pF",
+   "reason": "Only figure 12 (p. 6) gives it."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

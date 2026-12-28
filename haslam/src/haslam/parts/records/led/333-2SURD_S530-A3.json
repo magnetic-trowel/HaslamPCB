@@ -1,0 +1,168 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "333-2SURD/S530-A3",
+ "manufacturer": "Everlight",
+ "class": "led",
+ "chips": {
+  "red": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "333-2SURD/S530-A3: LED, red, AlGaInP, diffused, Radial, 5 mm round, 2.54 mm pitch.",
+ "family": "Everlight 333-2SURD",
+ "variants": [
+  {
+   "mpn": "333-2SURD/S530-A3",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/333-2SURD-S530-A3.pdf",
+   "revision": "DLE-0005189_Rev.4",
+   "retrieved": "2026-12-25",
+   "sha256": "553cde28abd36e7ae96aa852dab8730671731e2217f6bd376143c6537bd50e48"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5 mm round, 2.54 mm pitch",
+  "body_mm": [
+   6.2,
+   6.2,
+   8.9
+  ],
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions, width over the rim and height without leads, maximum"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 25.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 60.0,
+   "cond": "1/10 duty, 1 kHz",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.06,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 30.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 624.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 632.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 100.0,
+   "typ": 200.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The anode is the longer lead."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure reader does not follow the axes of this figure: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure reader does not follow the axes of this figure: it was not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet draws leads at 2.54 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

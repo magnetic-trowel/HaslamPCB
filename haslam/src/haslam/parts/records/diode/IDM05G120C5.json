@@ -1,0 +1,184 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IDM05G120C5",
+ "manufacturer": "Infineon",
+ "class": "diode",
+ "status": "research record",
+ "summary": "IDM05G120C5: 1200 V 5 A silicon carbide Schottky diode in TO-252-2; VF 1.5 V typ (IF 5 A), IR 33 uA max at 25 C, no curves, no SPICE model.",
+ "family": "Infineon CoolSiC 5th generation series, silicon carbide (SiC) Schottky diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-idm05g120c5-datasheet-en.pdf",
+   "revision": "Rev. 2.1, 2021-06-09",
+   "retrieved": "2026-12-25",
+   "sha256": "3af73950b5d926c4deebfecccf578c218e72916802ec973fb35006929e5299a7"
+  }
+ ],
+ "package": {
+  "name": "TO-252-2 (DPAK, Infineon PG-TO252-2)",
+  "body_mm": [
+   6.65,
+   6.22,
+   2.35
+  ],
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)",
+   "3": "K (cathode, tab)"
+  },
+  "loc": "p. 2 pins, p. 9 package outline: E, D and A, maxima",
+  "note": "The sheet calls the tab backside; numbered 3 here.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1200.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 5.0,
+   "cond": "continuous, TC 164 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "if_135C_A": {
+   "max": 10.8,
+   "cond": "continuous, TC 135 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "if_25C_A": {
+   "max": 22.2,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 59.0,
+   "cond": "half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "ifsm_150C_A": {
+   "max": 50.0,
+   "cond": "half sine pulse of 10 ms, TC 150 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "ifsm_10us_A": {
+   "max": 472.0,
+   "cond": "pulse of 10 us, TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 144.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating temperature, TJ",
+   "src": "ds",
+   "loc": "p. 4 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "IF 5 A, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "vf_150C_V": {
+   "typ": 1.95,
+   "max": 2.6,
+   "cond": "IF 5 A, 150 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 2.5,
+   "max": 33.0,
+   "cond": "VR 1200 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "ir_150C_uA": {
+   "typ": 12.0,
+   "max": 175.0,
+   "cond": "VR 1200 V, 150 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 301.0,
+   "cond": "total capacitance, VR 1 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "cj_400V_pF": {
+   "typ": 21.0,
+   "cond": "total capacitance, VR 400 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "cj_800V_pF": {
+   "typ": 17.0,
+   "cond": "total capacitance, VR 800 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "qc_800V_nC": {
+   "typ": 24.0,
+   "cond": "total capacitive charge, VR 800 V, 150 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 0.8,
+   "max": 1.04,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 Thermal characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure is a picture without vector curves; not read."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figure is a picture without vector curves; not read."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The figure is a picture without vector curves; not read."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published: a Schottky diode has only the charge of its junction, the qc rows."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

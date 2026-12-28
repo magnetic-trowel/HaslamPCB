@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P6SMB33A/TR13",
+ "manufacturer": "Brightking",
+ "class": "protection",
+ "status": "research record",
+ "summary": "P6SMB33A/TR13: 28.2 V 600 W unidirectional TVS diode in SMB; stand-off 28.2 V, clamps at 45.7 V max at 13.3 A (10/1000 us pulse), 835 pF.",
+ "family": "Brightking P6SMB, TVS diode, 600 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4fdc5be7291b4ce388b4a018c3d234e7.pdf?productCode=C78395",
+   "revision": "P6SMB Series, Revision 21-Jul-14",
+   "retrieved": "2026-12-25",
+   "sha256": "46657645be085fc45ca8aab8a64247173f3da1b8b136b64d4a671b24a34f2b37"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA, Brightking)",
+  "body_mm": [
+   4.57,
+   3.94,
+   2.65
+  ],
+  "loc": "p. 2 outline: body 4.06-4.57 x 3.30-3.94 mm, 2.65 mm high, maxima; no land pattern is printed",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 28.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 31.4,
+   "max": 34.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "28.20 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 13.3,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "min": 600.0,
+   "cond": "10/1000 us pulse, 25 C; the sheet prints it as the minimum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "steady state at 50 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ifsm_A": {
+   "max": 100.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 835.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this voltage",
+   "src": "ds",
+   "loc": "p. 4 Figure 4 typical junction capacitance, the unidirectional lines at VBR 33.05 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 10 %"
+  },
+  "vclamp_V": {
+   "max": 45.7,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 13.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     34.7
+    ],
+    [
+     13.3,
+     45.7
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     835.0
+    ],
+    [
+     28.2,
+     243.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and VR, taken as the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 10 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 2 outline: body 4.06-4.57 x 3.30-3.94 mm, 2.65 mm high, maxima; no land pattern is printed."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

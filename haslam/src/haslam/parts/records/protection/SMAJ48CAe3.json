@@ -1,0 +1,195 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMAJ48CAe3",
+ "manufacturer": "Microchip (Microsemi)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMAJ48CAe3: 48 V 500 W bidirectional TVS diode in DO-214AC; stand-off 48 V, clamps at 77.4 V max at 6.5 A (10/1000 us pulse), 194 pF.",
+ "family": "Microchip (Microsemi) SMAJ, TVS diode, 500 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e34ddfad9177dec8dacdbc652d754b59.pdf?productCode=C2445255",
+   "revision": "SMAJ5.0 thru SMAJ170CA, e3, MSC0270A, REV L, 5-24-2009",
+   "retrieved": "2026-12-25",
+   "sha256": "b271a9ec62e26f5998087793c3df96b101272fdf607277189f449e11ce05dbad"
+  }
+ ],
+ "package": {
+  "name": "DO-214AC (Microsemi SMAJ)",
+  "body_mm": [
+   4.245,
+   2.68,
+   3.05
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.16,
+    0,
+    1.9,
+    2.39
+   ],
+   [
+    2,
+    2.16,
+    0,
+    1.9,
+    2.39
+   ]
+  ],
+  "loc": "p. 5 \"Pad layout\": pads 1.90 x 2.39 mm, 6.22 mm over both; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 48.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 53.3,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "48 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 6.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 500.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "leads at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "on FR4 with 1 oz copper and the recommended footprint",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "cj_pF": {
+   "typ": 194.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this voltage",
+   "src": "ds",
+   "loc": "p. 4 Figure 4 typical capacitance, at zero bias and at stand-off, the bidirectional lines at VBR 56.1 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "read by eye from a picture, straight in log-log, about 5 %"
+  },
+  "vclamp_V": {
+   "max": 77.4,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 6.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     53.3
+    ],
+    [
+     6.5,
+     77.4
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the lowest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Figure 4 has a line at the stand-off voltage too, but the note on bidirectional types (half the capacitance) speaks of zero volts only."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "e3 marks the RoHS version; the same part without e3 has tin-lead terminals."
+ ]
+}

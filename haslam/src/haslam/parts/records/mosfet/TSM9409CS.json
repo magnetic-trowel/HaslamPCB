@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSM9409CS",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "60 V P-channel MOSFET in SOP-8; 125 / 155 mohm typ/max at VGS 10 V, Qg 6 nC at 10 V, VGS max 20 V, 3.5 A continuous.",
+ "family": "Taiwan Semiconductor TSM series Power MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d9de67c1382785175f1876498f75cbd8.pdf?productCode=C19856207",
+   "revision": "Version: C15",
+   "retrieved": "2026-12-25",
+   "sha256": "02abdb5183b490048db154a4a5f6dc59d0703301d348cdeb41098f4ab618e81d"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 (Taiwan Semiconductor)",
+  "body_mm": [
+   4.85,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D"
+  },
+  "loc": "p. 5 SOP-8 mechanical drawing: body 4.85 x 3.9, height 1.55 + 0.2 mm, 6.0 over leads, leads 1.27 apart; the pins are named on p. 1. The height in body_mm, 1.75 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 3.5,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 30.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "is_A": {
+   "max": 2.5,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_10s_W": {
+   "max": 3.0,
+   "cond": "TA 25 C, on FR-4 board, t < 10 s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_10s_70C_W": {
+   "max": 2.1,
+   "cond": "TA 70 C, on FR-4 board, t < 10 s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 30.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_ja_10s_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient, PCB mounted, t < 10 s",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 60 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 125.0,
+   "max": 155.0,
+   "cond": "VGS 10 V, ID 3.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 153.0,
+   "max": 200.0,
+   "cond": "VGS 4.5 V, ID 3.1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 8.0,
+   "cond": "VDS 15 V, ID 3.5 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 1.25,
+   "max": 1.5,
+   "cond": "IS 2.5 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 6.0,
+   "cond": "VDS 15 V, ID 3.5 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.7,
+   "cond": "VDS 15 V, ID 3.5 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 1.5,
+   "cond": "VDS 15 V, ID 3.5 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 540.0,
+   "cond": "VDS 30 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 60.0,
+   "cond": "VDS 30 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 30.0,
+   "cond": "VDS 30 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 7.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 9.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 19.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 4.0,
+   "cond": "VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The gate-charge figure on p. 3 (VDS 30 V) reaches 10 V near 16 nC, the table gives 6 nC at VDS 15 V; the curve is left out."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "qg_nC"
+   ],
+   "says": "the gate-charge figure on p. 3 (VDS 30 V, ID 3.5 A) reaches 10 V near 16 nC, the table on p. 2 gives 6 nC at VDS 15 V",
+   "used": "the table"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Version: C15); the maker may have issued a later one.",
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

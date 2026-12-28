@@ -1,0 +1,2037 @@
+# defaults
+maker: Vishay
+
+# SUD50P04-08-GE3
+file: lcsc/C506582
+polarity: P
+package: VI_DPAK
+pkg_page: 8
+revision: S14-2535-Rev. B, 29-Dec-14
+family: Vishay SUD series TrenchFET MOSFET
+curves: {'vgs_current': 'the figure states no ID', 'vgs_t': (25, 150), 'gate_at': 'VDS 20 V, ID 20 A (the middle one of three curves)', 'diode_t': (150, 25), 'temp': '10/20 4.5/20', 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-to-Source Voltage'), 'gate': (3, 5, 'Gate Charge'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'cap': (4, 2, 'Capacitance'), 'rds_t': (4, 4, 'On-Resistance vs. Junction Temperature')}}
+vds_max_V|1|//40|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//50|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//50|1|continuous, TC 70 C, package limited
+idm_A|1|//100|1|pulsed
+ias_A|1|//46|1|single pulse
+eas_J|1|//106|0.001|single pulse
+pd_tc25_W|1|//73.5|1|TC 25 C
+pdsm_W|1|//2.5|1|TA 25 C, 1 in square FR-4 board
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//50|1|junction to ambient, 1 in square FR-4 board
+theta_jc_K_W|1|//1.7|1|junction to case
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//250|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_125C_uA|2|//50|1|VDS 40 V, VGS 0 V, TJ 125 C
+idss_150C_uA|2|//250|1|VDS 40 V, VGS 0 V, TJ 150 C
+rds_on_10V_mohm|2|/0.0067/0.0081|1000|VGS 10 V, ID 22 A, TJ 25 C
+rds_on_mohm|2|/0.0097/0.0117|1000|VGS 4.5 V, ID 19 A, TJ 25 C
+gfs_S|2|/45/|1|VDS 15 V, ID 22 A
+body_diode_vf_V|2|/0.8/1.5|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5380/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/570/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/500/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/106/159|1|VDS 20 V, ID 20 A, VGS 10 V
+qg_nC|2|/60/90|1|VDS 20 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/22/|1|VDS 20 V, ID 20 A, VGS 4.5 V
+qgd_nC|2|/27/|1|VDS 20 V, ID 20 A, VGS 4.5 V
+td_on_ns|2|/15/23|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+tr_ns|2|/12/18|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+td_off_ns|2|/70/105|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+tf_ns|2|/18/27|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+trr_ns|2|/35/53|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/33/50|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.4/1.8/3.6|1|f 1 MHz
+is_A|2|//50|1|continuous body diode current
+
+# SUD50P06-15-GE3
+file: lcsc/C141584
+polarity: P
+package: VI_DPAK
+pkg_page: 6
+revision: S12-2439 Rev. C, 15-Oct-12
+family: Vishay SUD series TrenchFET MOSFET
+curves: {'rules': True, 'ends': {(4, 306.1, 597.4): (('log!', 0.0001, 1.0), ('log', 0.01, 2.0))}, 'gate_at': 'VDS 30 V, ID 50 A', 'temp': '10/17', 'diode_t': (150, 25), 'figures': {'cap': (3, 4, 'Capacitance'), 'gate': (3, 5, 'Gate Charge'), 'rds_t': (4, 0, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 1, 'Source-Drain Diode Forward Voltage')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//50|1|continuous, TC 25 C, package limited
+id_tc125_A|1|//27.5|1|continuous, TC 125 C
+idm_A|1|//80|1|pulsed
+ias_A|1|//50|1|single pulse
+eas_J|1|//125|0.001|single pulse
+pd_tc25_W|1|//113|1|TC 25 C
+pdsm_W|1|//2.5|1|TA 25 C, 1 in square FR-4 board
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|/40/50|1|junction to ambient, steady state, 1 in square FR-4 board
+theta_jc_K_W|1|/0.82/1.1|1|junction to case
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//50|1|VDS 60 V, VGS 0 V, TJ 125 C
+idss_150C_uA|2|//100|1|VDS 60 V, VGS 0 V, TJ 150 C
+rds_on_mohm|2|/0.012/0.015|1000|VGS 10 V, ID 17 A, TJ 25 C
+rds_on_125C_mohm|2|//0.025|1000|VGS 10 V, ID 50 A, TJ 125 C
+rds_on_150C_mohm|2|//0.028|1000|VGS 10 V, ID 50 A, TJ 150 C
+rds_on_4V5_mohm|2|//0.020|1000|VGS 4.5 V, ID 14 A, TJ 25 C
+gfs_S|2|/61/|1|VDS 15 V, ID 17 A
+body_diode_vf_V|2|/1/1.6|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4950/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/480/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/405/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/110/165|1|VDS 30 V, ID 50 A, VGS 10 V
+qgs_nC|2|/19/|1|VDS 30 V, ID 50 A, VGS 10 V
+qgd_nC|2|/28/|1|VDS 30 V, ID 50 A, VGS 10 V
+td_on_ns|2|/15/23|1|VDS 30 V, VGS 10 V, RL 0.6 ohm, RG 6 ohm
+tr_ns|2|/70/105|1|VDS 30 V, VGS 10 V, RL 0.6 ohm, RG 6 ohm
+td_off_ns|2|/175/260|1|VDS 30 V, VGS 10 V, RL 0.6 ohm, RG 6 ohm
+tf_ns|2|/175/260|1|VDS 30 V, VGS 10 V, RL 0.6 ohm, RG 6 ohm
+trr_ns|2|/45/70|1|IF 50 A, di/dt 100 A/us
+is_A|2|//50|1|continuous body diode current
+theta_ja_10s_K_W|1|/15/18|1|junction to ambient, t < 10 s, 1 in square FR-4 board
+
+# Si1024X-T1-GE3
+file: lcsc/C86784
+polarity: N
+package: VI_SC89_DUAL
+pkg_page: 6
+revision: S11-0854-Rev. E, 02-May-11
+family: Vishay Si1xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'gate_at': 'VDS 10 V, ID 0.25 A', 'temp': '4.5/0.6 1.8/0.35', 'diode_t': (125, 25, -55), 'figures': {'cap': (3, 1, 'Capacitance'), 'gate': (3, 2, 'Gate Charge'), 'rds_t': (3, 3, 'On-Resistance vs. Junction Temperature'), 'diode': (3, 4, 'Source-Drain Diode Forward Voltage'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure has a curve for each drain current; the curves were not told apart.'}, 'diode_scale': (1, 0.001)}
+vgs_th_V|2|0.45//0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|/0.5/1|1000|VGS 4.5 V, VDS 0 V
+idss_uA|2|/0.3/100|0.001|VDS 20 V, VGS 0 V
+idss_85C_uA|2|//5|1|VDS 20 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|/0.41/0.70|1000|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.53/0.85|1000|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.70/1.25|1000|VGS 1.8 V, ID 0.35 A, TJ 25 C
+gfs_S|2|/1/|1|VDS 10 V, ID 0.4 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+qg_nC|2|/750/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgs_nC|2|/75/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgd_nC|2|/225/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|2|/10/|1|VDS 10 V, VGS 4.5 V, RL 47 ohm, RG 10 ohm
+td_off_ns|2|/36/|1|VDS 10 V, VGS 4.5 V, RL 47 ohm, RG 10 ohm
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±6|1|TA 25 C
+id_A|1|//485|0.001|continuous, TA 25 C, steady state, FR4 board
+id_85C_A|1|//350|0.001|continuous, TA 85 C, steady state, FR4 board
+id_5s_A|1|//515|0.001|TA 25 C, t = 5 s, FR4 board
+id_5s_85C_A|1|//370|0.001|TA 85 C, t = 5 s, FR4 board
+idm_A|1|//650|0.001|pulsed
+is_A|1|//380|0.001|continuous body diode current, steady state, FR4 board
+is_5s_A|1|//450|0.001|body diode current, t = 5 s, FR4 board
+pd_W|1|//250|0.001|TA 25 C, steady state, FR4 board
+pd_85C_W|1|//130|0.001|TA 85 C, steady state, FR4 board
+pd_5s_W|1|//280|0.001|TA 25 C, t = 5 s, FR4 board
+pd_5s_85C_W|1|//145|0.001|TA 85 C, t = 5 s, FR4 board
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+
+# Si1922EDH-T1-GE3
+file: lcsc/C141538
+polarity: N
+package: VI_SOT363_DUAL
+pkg_page: 11
+revision: S11-2307-Rev. B, 21-Nov-11
+family: Vishay Si1xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'diode_t': (150, 25), 'temp': '2.5/1 4.5/1', 'figures': {'diode': (4, 0, 'Source-Drain Diode Forward Voltage')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//1.3|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//1.3|1|continuous, TC 70 C, package limited
+idsm_A|1|//1.3|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s, package limited
+idsm_70C_A|1|//1.2|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//4|1|pulsed
+is_A|1|//1|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//1.25|1|TC 25 C
+pd_tc70_W|1|//0.8|1|TC 70 C
+pdsm_W|1|//0.74|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.47|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/130/170|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/80/100|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//25|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.165/0.198|1000|VGS 4.5 V, ID 1 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.187/0.225|1000|VGS 2.5 V, ID 1 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.210/0.263|1000|VGS 1.8 V, ID 0.2 A, TJ 25 C
+gfs_S|2|/4/|1|VDS 4 V, ID 1.5 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 1.2 A, VGS 0 V, TJ 25 C
+qg_8V_nC|2|/1.6/2.5|1|VDS 10 V, ID 1.5 A, VGS 8 V
+qg_nC|2|/0.9/1.8|1|VDS 10 V, ID 1.5 A, VGS 4.5 V
+qgs_nC|2|/0.1/|1|VDS 10 V, ID 1.5 A, VGS 4.5 V
+qgd_nC|2|/0.2/|1|VDS 10 V, ID 1.5 A, VGS 4.5 V
+td_on_ns|2|/43/65|1|VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm
+tr_ns|2|/80/120|1|VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm
+td_off_ns|2|/480/720|1|VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm
+tf_ns|2|/220/330|1|VDS 10 V, VGS 4.5 V, RL 8.3 ohm, RG 1 ohm
+trr_ns|2|/9/18|1|IF 1.2 A, di/dt 100 A/us
+qrr_nC|2|/2/4|1|IF 1.2 A, di/dt 100 A/us
+rg_ohm|2|0.4/1.9/3.8|1000|f 1 MHz (the gate has a resistor of 1 kohm inside)
+theta_ja_K_W|1|//220|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si2300DS-T1-GE3
+file: lcsc/C72271
+polarity: N
+package: VI_SOT23
+pkg_page: 9
+revision: S10-0111-Rev. A, 18-Jan-10
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 15 V, ID 3.1 A (the middle one of three curves)', 'temp': '4.5/2.9 2.5/2.9', 'diode_t': (150, 25), 'vgs_current': 'ID 2.9 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//3.6|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//3.0|1|continuous, TC 70 C
+idsm_A|1|//3.1|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//2.5|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//15|1|pulsed
+is_A|1|//1.4|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//1.7|1|TC 25 C
+pd_tc70_W|1|//1.1|1|TC 70 C
+pdsm_W|1|//1.1|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.7|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/90/115|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/60/75|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.055/0.068|1000|VGS 4.5 V, ID 2.9 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.070/0.085|1000|VGS 2.5 V, ID 2.6 A, TJ 25 C
+gfs_S|2|/13/|1|VDS 15 V, ID 2.9 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 2.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/320/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/45/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/19/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/6.5/10|1|VDS 15 V, ID 3.1 A, VGS 10 V
+qg_nC|2|/3/4.5|1|VDS 15 V, ID 3.1 A, VGS 4.5 V
+qgs_nC|2|/0.8/|1|VDS 15 V, ID 3.1 A, VGS 4.5 V
+qgd_nC|2|/0.5/|1|VDS 15 V, ID 3.1 A, VGS 4.5 V
+td_on_ns|2|/10/15|1|VDS 15 V, VGS 4.5 V, RL 6 ohm, RG 1 ohm
+tr_ns|2|/15/25|1|VDS 15 V, VGS 4.5 V, RL 6 ohm, RG 1 ohm
+td_off_ns|2|/20/30|1|VDS 15 V, VGS 4.5 V, RL 6 ohm, RG 1 ohm
+tf_ns|2|/11/20|1|VDS 15 V, VGS 4.5 V, RL 6 ohm, RG 1 ohm
+trr_ns|2|/11/20|1|IF 2.5 A, di/dt 100 A/us
+qrr_nC|2|/5/10|1|IF 2.5 A, di/dt 100 A/us
+rg_ohm|2|0.6/3.2/6.4|1|f 1 MHz
+theta_ja_K_W|1|//130|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si2306BDS-T1-GE3
+file: lcsc/C727384
+polarity: N
+package: VI_SOT23
+pkg_page: 6
+revision: S-80642-Rev. B, 24-Mar-08
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'vgs_t': (25,), 'rules': True, 'gate_at': 'VDS 15 V, ID 3.5 A', 'temp': '10/3.5', 'diode_t': (150, 25), 'vgs_current': 'ID 3.5 A', 'figures': {'cap': (3, 1, 'Capacitance'), 'gate': (3, 2, 'Gate Charge'), 'rds_t': (3, 3, 'On-Resistance vs. Junction Temperature'), 'diode': (3, 4, 'Source-Drain Diode Forward Voltage'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-to-Source Voltage')}}
+theta_ja_5s_K_W|1|/80/100|1|junction to ambient, t < 5 s, FR4 board
+theta_jl_K_W|1|/60/75|1|junction to lead, foot or solder point, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//0.5|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.038/0.047|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.052/0.065|1000|VGS 4.5 V, ID 2.8 A, TJ 25 C
+gfs_S|2|/7.0/|1|VDS 4.5 V, ID 2.5 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 1.25 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/305/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/29/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6/9|1|VDS 15 V, ID 2.5 A, VGS 10 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 2.5 A, VGS 10 V
+qgd_nC|2|/0.6/|1|VDS 15 V, ID 2.5 A, VGS 10 V
+td_on_ns|2|/7/11|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+tr_ns|2|/12/18|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+td_off_ns|2|/14/25|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+tf_ns|2|/6/10|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+trr_ns|2|/14/21|1|IF 1.25 A, di/dt 100 A/us
+qrr_nC|2|/6/10|1|IF 1.25 A, di/dt 100 A/us
+rg_ohm|2|2.5/5/7.5|1|f 1 MHz
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.16|1|continuous, TA 25 C, steady state, FR4 board
+id_70C_A|1|//2.7|1|continuous, TA 70 C, steady state, FR4 board
+id_5s_A|1|//4.0|1|TA 25 C, t = 5 s, FR4 board
+id_5s_70C_A|1|//3.5|1|TA 70 C, t = 5 s, FR4 board
+idm_A|1|//20|1|pulsed
+is_A|1|//0.62|1|continuous body diode current, steady state, FR4 board
+is_5s_A|1|//1.04|1|body diode current, t = 5 s, FR4 board
+pd_W|1|//0.75|1|TA 25 C, steady state, FR4 board
+pd_70C_W|1|//0.48|1|TA 70 C, steady state, FR4 board
+pd_5s_W|1|//1.25|1|TA 25 C, t = 5 s, FR4 board
+pd_5s_70C_W|1|//0.8|1|TA 70 C, t = 5 s, FR4 board
+theta_ja_K_W|1|/130/166|1|junction to ambient, steady state, FR4 board
+qg_5V_nC|2|/3.0/4.5|1|VDS 15 V, ID 2.5 A, VGS 5 V
+
+# Si2308CDS-T1-GE3
+file: lcsc/C727281
+polarity: N
+package: VI_SOT23_OUTLINE
+pkg_page: 7
+revision: S17-0939-Rev. A, 19-Jun-17
+family: Vishay Si23xx series TrenchFET Gen IV MOSFET
+ambiguity: document|trr_ns qrr_nC|p. 2 prints a recovery time of 15 ns typical beside a fall time of 27 ns, a rise time of 17 ns and a charge of 53 nC at 1.5 A|the recovery time and the charge as printed
+curves: {'vgs_current': 'the figure states no ID', 'ends': {(3, 172.1, 398.2): (('linear', 0.0, 6.0), ('linear', 0.0, 0.3))}, 'gate_at': 'VDS 30 V, ID 1.9 A (the middle one of three curves)', 'temp': '10/1.9 4.5/1.5', 'diode_t': (150, 25), 'vgs_t': (25, 150), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.6|1|continuous, TC 25 C
+id_tc70_A|1|//2.1|1|continuous, TC 70 C
+idsm_A|1|//1.9|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//1.5|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//6|1|pulsed
+is_A|1|//1.3|1|continuous body diode current, TC 25 C
+ias_A|1|//4|1|single pulse
+eas_J|1|//0.8|0.001|single pulse
+pd_tc25_W|1|//1.6|1|TC 25 C
+pd_tc70_W|1|//1|1|TC 70 C
+pdsm_W|1|//0.9|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//0.6|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/120/145|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/62/78|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_70C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 70 C
+rds_on_10V_mohm|2|/0.120/0.144|1000|VGS 10 V, ID 1.9 A, TJ 25 C
+rds_on_mohm|2|/0.160/0.200|1000|VGS 4.5 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/3.2/|1|VDS 30 V, ID 1.9 A
+body_diode_vf_V|2|/0.85/1.2|1|IS 1.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/105/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/55/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/7/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/2/4|1|VDS 30 V, ID 1.9 A, VGS 10 V
+qg_nC|2|/1.05/2.1|1|VDS 30 V, ID 1.9 A, VGS 4.5 V
+qgs_nC|2|/0.62/|1|VDS 30 V, ID 1.9 A, VGS 4.5 V
+qgd_nC|2|/0.17/|1|VDS 30 V, ID 1.9 A, VGS 4.5 V
+td_on_ns|2|/8/16|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 1 ohm
+tr_ns|2|/5/10|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 1 ohm
+td_off_ns|2|/11/20|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 1 ohm
+tf_ns|2|/3/6|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 1 ohm
+trr_ns|2|/15/30|1|IF 1.5 A, di/dt 100 A/us
+qrr_nC|2|/53/80|1|IF 1.5 A, di/dt 100 A/us
+rg_ohm|2|0.3/1.5/3|1|f 1 MHz
+theta_ja_K_W|1|//175|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si2318CDS-T1-GE3
+file: lcsc/C14498
+polarity: N
+package: VI_SOT23
+pkg_page: 9
+revision: S10-2250-Rev. A, 04-Oct-10
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'rules': True, 'gate_at': 'VDS 20 V, ID 4.3 A (the middle one of three curves)', 'temp': '10/4.3 4.5/3.9', 'diode_t': (150, 25), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5.6|1|continuous, TC 25 C
+id_tc70_A|1|//4.5|1|continuous, TC 70 C
+idsm_A|1|//4.3|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//3.5|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//20|1|pulsed
+is_A|1|//1.75|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//2.1|1|TC 25 C
+pd_tc70_W|1|//1.3|1|TC 70 C
+pdsm_W|1|//1.25|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.8|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/80/100|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/40/60|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_70C_uA|2|//10|1|VDS 40 V, VGS 0 V, TJ 70 C
+gfs_S|2|/17/|1|VDS 20 V, ID 4.3 A
+body_diode_vf_V|2|/0.85/1.2|1|IS 3.5 A, TJ 25 C
+ciss_pF|2|/340/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/60/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/2.9/6|1|VDS 20 V, ID 4.3 A, VGS 4.5 V
+qgs_nC|2|/1.1/|1|VDS 20 V, ID 4.3 A, VGS 4.5 V
+qgd_nC|2|/0.9/|1|VDS 20 V, ID 4.3 A, VGS 4.5 V
+td_on_ns|2|/12/20|1|VDS 20 V, VGS 4.5 V, RL 5.7 ohm, RG 1 ohm
+tr_ns|2|/50/75|1|VDS 20 V, VGS 4.5 V, RL 5.7 ohm, RG 1 ohm
+td_off_ns|2|/10/20|1|VDS 20 V, VGS 4.5 V, RL 5.7 ohm, RG 1 ohm
+tf_ns|2|/8/16|1|VDS 20 V, VGS 4.5 V, RL 5.7 ohm, RG 1 ohm
+trr_ns|2|/15/23|1|IF 3.5 A, di/dt 100 A/us
+qrr_nC|2|/7/14|1|IF 3.5 A, di/dt 100 A/us
+rg_ohm|2|0.6/3.3/6.6|1|f 1 MHz
+theta_ja_K_W|1|//125|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+rds_on_10V_mohm|2|/0.035/0.042|1000|VGS 10 V, ID 4.3 A, TJ 25 C
+rds_on_mohm|2|/0.041/0.051|1000|VGS 4.5 V, ID 3.9 A, TJ 25 C
+qg_10V_nC|2|/5.8/9|1|VDS 20 V, ID 4.3 A, VGS 10 V
+
+# Si2325DS-T1-GE3
+file: lcsc/C60773
+polarity: P
+package: VI_SOT23
+pkg_page: 8
+revision: S09-0133-Rev. B, 02-Feb-09
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'vgs_t': (25,), 'gate_at': 'VDS 75 V, ID 0.5 A', 'temp': '10/0.5', 'diode_t': (150, 25), 'vgs_current': 'ID 0.5 A', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+theta_ja_5s_K_W|1|/75/100|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/40/50|1|junction to lead, foot or solder point, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 150 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 150 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/1.0/1.2|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_6V_mohm|2|/1.05/1.3|1000|VGS 6 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/2.2/|1|VDS 15 V, ID 0.5 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/340/510|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.7/12|1|VDS 75 V, ID 0.5 A, VGS 10 V
+qgs_nC|2|/1.5/|1|VDS 75 V, ID 0.5 A, VGS 10 V
+qgd_nC|2|/2.5/|1|VDS 75 V, ID 0.5 A, VGS 10 V
+td_on_ns|2|/7/11|1|VDS 75 V, VGS 10 V, RL 75 ohm, RG 6 ohm
+tr_ns|2|/11/17|1|VDS 75 V, VGS 10 V, RL 75 ohm, RG 6 ohm
+td_off_ns|2|/16/25|1|VDS 75 V, VGS 10 V, RL 75 ohm, RG 6 ohm
+tf_ns|2|/11/17|1|VDS 75 V, VGS 10 V, RL 75 ohm, RG 6 ohm
+qrr_nC|2|/90/135|1|IF 0.5 A, di/dt 100 A/us
+rg_ohm|2|/9/|1|f 1 MHz
+vds_max_V|1|//150|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//0.53|1|continuous, TA 25 C, steady state, 1 in x 1 in FR4 board
+id_70C_A|1|//0.43|1|continuous, TA 70 C, steady state, 1 in x 1 in FR4 board
+id_5s_A|1|//0.69|1|TA 25 C, t = 5 s, 1 in x 1 in FR4 board
+id_5s_70C_A|1|//0.55|1|TA 70 C, t = 5 s, 1 in x 1 in FR4 board
+idm_A|1|//1.6|1|pulsed
+ias_A|1|//4.5|1|single pulse, L 1.0 mH
+eas_J|1|//1.01|0.001|single pulse, L 1.0 mH
+is_A|1|//0.6|1|continuous body diode current, steady state, 1 in x 1 in FR4 board
+is_5s_A|1|//1.0|1|body diode current, t = 5 s, 1 in x 1 in FR4 board
+pd_W|1|//0.75|1|TA 25 C, steady state, 1 in x 1 in FR4 board
+pd_70C_W|1|//0.48|1|TA 70 C, steady state, 1 in x 1 in FR4 board
+pd_5s_W|1|//1.25|1|TA 25 C, t = 5 s, 1 in x 1 in FR4 board
+pd_5s_70C_W|1|//0.8|1|TA 70 C, t = 5 s, 1 in x 1 in FR4 board
+theta_ja_K_W|1|/120/166|1|junction to ambient, steady state, 1 in x 1 in FR4 board
+
+# Si2333CDS-T1-GE3
+file: lcsc/C48179
+polarity: P
+package: VI_SOT23
+pkg_page: 8
+revision: S09-2433-Rev. C, 16-Nov-09
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 6 V, ID 5.1 A (the middle one of three curves)', 'temp': '2.5/5.1 4.5/5.1', 'diode_t': (150, 25, -55), 'vgs_current': 'ID 5.1 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//7.1|1|continuous, TC 25 C
+id_tc70_A|1|//5.7|1|continuous, TC 70 C
+idsm_A|1|//5.1|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//4.0|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//20|1|pulsed
+is_A|1|//1.0|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//2.5|1|TC 25 C
+pd_tc70_W|1|//1.6|1|TC 70 C
+pdsm_W|1|//1.25|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.8|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/75/100|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/40/50|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|12//|1|ID 250 uA
+vgs_th_V|2|0.4//1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 12 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 12 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.0285/0.035|1000|VGS 4.5 V, ID 5.1 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.036/0.045|1000|VGS 2.5 V, ID 4.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.046/0.059|1000|VGS 1.8 V, ID 2 A, TJ 25 C
+gfs_S|2|/18.5/|1|VDS 5 V, ID 5.3 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, TJ 25 C
+ciss_pF|2|/1225/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/315/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/260/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15/25|1|VDS 6 V, ID 5.1 A, VGS 4.5 V
+qg_2V5_nC|2|/9/15|1|VDS 6 V, ID 5.1 A, VGS 2.5 V
+qgs_nC|2|/1.9/|1|VDS 6 V, ID 5.1 A, VGS 2.5 V
+qgd_nC|2|/3.8/|1|VDS 6 V, ID 5.1 A, VGS 2.5 V
+td_on_ns|2|/13/20|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 1 ohm
+tr_ns|2|/35/60|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 1 ohm
+td_off_ns|2|/45/70|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 1 ohm
+tf_ns|2|/12/20|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 1 ohm
+trr_ns|2|/32/50|1|IF 1 A, di/dt 100 A/us
+qrr_nC|2|/20/40|1|IF 1 A, di/dt 100 A/us
+rg_ohm|2|/4.0/|1|f 1 MHz
+theta_ja_K_W|1|//166|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si2333DDS-T1-GE3
+file: lcsc/C183004
+polarity: P
+package: VI_SOT23
+pkg_page: 9
+revision: S12-0801-Rev. A, 16-Apr-12
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 6 V, ID 5 A (the middle one of three curves)', 'diode_t': (150, 25), 'vgs_current': 'ID 5 A', 'vgs_t': (25, 125), 'temp': '4.5/5 2.5/5', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'cap': 'The capacitance figure on p. 3 could not be read curve by curve.', 'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.'}}
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//6|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//5.2|1|continuous, TC 70 C
+idsm_A|1|//5|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//4|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//20|1|pulsed
+is_A|1|//1.4|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//1.7|1|TC 25 C
+pd_tc70_W|1|//1.1|1|TC 70 C
+pdsm_W|1|//1.20|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.6|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/100/130|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/60/75|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|12//|1|ID 250 uA
+vgs_th_V|2|0.4//1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 12 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 12 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.023/0.028|1000|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_3V7_mohm|2|/0.026/0.032|1000|VGS 3.7 V, ID 4.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.033/0.040|1000|VGS 2.5 V, ID 4.3 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.048/0.063|1000|VGS 1.8 V, ID 1 A, TJ 25 C
+rds_on_1V5_mohm|2|/0.075/0.150|1000|VGS 1.5 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/18/|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 4 A, TJ 25 C
+ciss_pF|2|/1275/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/255/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/236/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_8V_nC|2|/23/35|1|VDS 6 V, ID 5 A, VGS 8 V
+qg_nC|2|/14/21|1|VDS 6 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/2.3/|1|VDS 6 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/3.6/|1|VDS 6 V, ID 5 A, VGS 4.5 V
+td_on_ns|2|/26/40|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+tr_ns|2|/24/40|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+td_off_ns|2|/45/70|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+tf_ns|2|/20/35|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+trr_ns|2|/24/48|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/8/16|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|1.9/9.5/19|1|f 1 MHz
+theta_ja_K_W|1|//175|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si2333DS-T1-E3
+file: lcsc/C142520
+polarity: P
+package: VI_SOT23
+pkg_page: 8
+revision: S09-0130-Rev. C, 02-Feb-09
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 6 V, ID 5.3 A', 'temp': '4.5/5.3', 'diode_t': (150, 25), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure has a curve for each drain current; the curves were not told apart.'}}
+theta_ja_5s_K_W|1|/75/100|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/40/50|1|junction to lead, foot or solder point, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.40//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 9.6 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 9.6 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.025/0.032|1000|VGS 4.5 V, ID 5.3 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.033/0.042|1000|VGS 2.5 V, ID 4.6 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.046/0.059|1000|VGS 1.8 V, ID 2 A, TJ 25 C
+gfs_S|2|/17/|1|VDS 5 V, ID 5.3 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1100/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/390/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/300/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/11.5/18|1|VDS 6 V, VGS 4.5 V
+qgs_nC|2|/1.5/|1|VDS 6 V, VGS 4.5 V
+qgd_nC|2|/3.2/|1|VDS 6 V, VGS 4.5 V
+td_on_ns|2|/25/40|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+tr_ns|2|/45/70|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+td_off_ns|2|/72/110|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+tf_ns|2|/60/90|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//4.1|1|continuous, TA 25 C, steady state, 1 in x 1 in FR4 board
+id_70C_A|1|//3.3|1|continuous, TA 70 C, steady state, 1 in x 1 in FR4 board
+id_5s_A|1|//5.3|1|TA 25 C, t = 5 s, 1 in x 1 in FR4 board
+id_5s_70C_A|1|//4.2|1|TA 70 C, t = 5 s, 1 in x 1 in FR4 board
+idm_A|1|//20|1|pulsed
+is_A|1|//0.6|1|continuous body diode current, steady state, 1 in x 1 in FR4 board
+is_5s_A|1|//1.0|1|body diode current, t = 5 s, 1 in x 1 in FR4 board
+pd_W|1|//0.75|1|TA 25 C, steady state, 1 in x 1 in FR4 board
+pd_70C_W|1|//0.48|1|TA 70 C, steady state, 1 in x 1 in FR4 board
+pd_5s_W|1|//1.25|1|TA 25 C, t = 5 s, 1 in x 1 in FR4 board
+pd_5s_70C_W|1|//0.8|1|TA 70 C, t = 5 s, 1 in x 1 in FR4 board
+theta_ja_K_W|1|/120/166|1|junction to ambient, steady state, 1 in x 1 in FR4 board
+
+# Si2347DS-T1-GE3
+file: lcsc/C145002
+polarity: P
+package: VI_SOT23
+pkg_page: 9
+revision: S13-0111-Rev. A, 21-Jan-13
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 15 V, ID 3.8 A (the middle one of three curves)', 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 25), 'vgs_current': 'ID 3.8 A', 'vgs_t': (25, 125), 'skip': {'rds_t': 'The normalized RDS(on) figure on p. 3 names two of its three curves with one label (10 V and 6 V); the curves were not told apart.'}, 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5|1|continuous, TC 25 C
+id_tc70_A|1|//4|1|continuous, TC 70 C
+idsm_A|1|//3.8|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//3|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//20|1|pulsed
+is_A|1|//1.4|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//1.7|1|TC 25 C
+pd_tc70_W|1|//1.1|1|TC 70 C
+pdsm_W|1|//1.20|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.6|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/100/130|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/60/75|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.033/0.042|1000|VGS 10 V, ID 3.8 A, TJ 25 C
+rds_on_6V_mohm|2|/0.041/0.054|1000|VGS 6 V, ID 3.3 A, TJ 25 C
+rds_on_mohm|2|/0.050/0.068|1000|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 5 V, ID 3.8 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 3 A, TJ 25 C
+ciss_pF|2|/705/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/93/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/73/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/14.5/22|1|VDS 15 V, ID 5 A, VGS 10 V
+qg_nC|2|/6.9/10.4|1|VDS 15 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/2.3/|1|VDS 15 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/2.1/|1|VDS 15 V, ID 5 A, VGS 4.5 V
+td_on_ns|2|/6/12|1|VDS 15 V, VGS 10 V, ID 3 A, RL 5 ohm, RG 1 ohm
+tr_ns|2|/6/12|1|VDS 15 V, VGS 10 V, ID 3 A, RL 5 ohm, RG 1 ohm
+td_off_ns|2|/19/29|1|VDS 15 V, VGS 10 V, ID 3 A, RL 5 ohm, RG 1 ohm
+tf_ns|2|/9/18|1|VDS 15 V, VGS 10 V, ID 3 A, RL 5 ohm, RG 1 ohm
+trr_ns|2|/13/20|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/5/10|1|IF 3 A, di/dt 100 A/us
+rg_ohm|2|1.7/8.3/17|1|f 1 MHz
+theta_ja_K_W|1|//175|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si4202DY-T1-GE3
+file: lcsc/C442454
+polarity: N
+package: VI_SO8_DUAL
+pkg_page: 8
+revision: S10-2602-Rev. A, 15-Nov-10
+family: Vishay Si4xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'rules': True, 'ends': {(4, 303.8, 605.4): (('log', 0.01, 100.0), ('log', 0.01, 100.0))}, 'gate_at': 'VDS 15 V, ID 8 A (the middle one of three curves)', 'diode_t': (150, 25), 'temp': '10/8&4.5/8', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12.1|1|continuous, TC 25 C
+id_tc70_A|1|//11|1|continuous, TC 70 C
+idsm_A|1|//9.7|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//8.2|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//50|1|pulsed
+is_A|1|//3.1|1|continuous body diode current, TC 25 C
+ias_A|1|//15|1|single pulse
+eas_J|1|//11.25|0.001|single pulse
+pd_tc25_W|1|//3.7|1|TC 25 C
+pd_tc70_W|1|//2.6|1|TC 70 C
+pdsm_W|1|//2.4|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//1.7|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/50/62.5|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/33/41|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.0115/0.0140|1000|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_mohm|2|/0.0138/0.0170|1000|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|/33/|1|VDS 15 V, ID 8 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 3 A, TJ 25 C
+ciss_pF|2|/710/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/146/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/63/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/11.2/17|1|VDS 15 V, ID 8 A, VGS 10 V
+qg_nC|2|/5.4/8|1|VDS 15 V, ID 8 A, VGS 4.5 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 8 A, VGS 4.5 V
+qgd_nC|2|/1.6/|1|VDS 15 V, ID 8 A, VGS 4.5 V
+td_on_ns|2|/11/22|1|VDS 15 V, VGS 4.5 V, RL 3 ohm, RG 1 ohm
+tr_ns|2|/18/35|1|VDS 15 V, VGS 4.5 V, RL 3 ohm, RG 1 ohm
+td_off_ns|2|/14/28|1|VDS 15 V, VGS 4.5 V, RL 3 ohm, RG 1 ohm
+tf_ns|2|/8/16|1|VDS 15 V, VGS 4.5 V, RL 3 ohm, RG 1 ohm
+trr_ns|2|/13/26|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/5.5/11|1|IF 5 A, di/dt 100 A/us
+rg_ohm|2|0.5/2.5/5|1|f 1 MHz
+theta_ja_K_W|1|//110|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si4401FDY-T1-GE3
+file: lcsc/C5224047
+polarity: P
+package: VI_SO8
+pkg_page: 8
+revision: S17-1783-Rev. A, 27-Nov-17
+family: Vishay Si4xxx series TrenchFET Gen III MOSFET
+curves: {'gate_at': 'VDS 20 V, ID 10 A (the middle one of three curves)', 'temp': '10/10 4.5/10', 'diode_t': (150, 25), 'vgs_current': 'ID 10 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//14|1|continuous, TC 25 C
+id_tc70_A|1|//11|1|continuous, TC 70 C
+idsm_A|1|//9.9|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//7.9|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//80|1|pulsed, package limited
+is_A|1|//4.5|1|continuous body diode current, TC 25 C
+ias_A|1|//20|1|single pulse
+eas_J|1|//20|0.001|single pulse
+pd_tc25_W|1|//5|1|TC 25 C
+pd_tc70_W|1|//3.2|1|TC 70 C
+pdsm_W|1|//2.5|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//1.6|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/40/50|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/21/25|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 40 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.0118/0.0142|1000|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_mohm|2|/0.0150/0.0183|1000|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/45/|1|VDS 10 V, ID 10 A
+body_diode_vf_V|2|/0.77/1.1|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4000/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/280/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/270/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/66/100|1|VDS 20 V, ID 10 A, VGS 10 V
+qg_nC|2|/31/47|1|VDS 20 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/9.8/|1|VDS 20 V, ID 10 A, VGS 4.5 V
+qgd_nC|2|/10/|1|VDS 20 V, ID 10 A, VGS 4.5 V
+td_on_ns|2|/12/24|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+tr_ns|2|/6/12|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+td_off_ns|2|/44/88|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+tf_ns|2|/6/12|1|VDS 20 V, VGS 10 V, RL 2 ohm, RG 1 ohm
+trr_ns|2|/24/48|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/16/32|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.5/1.6/3|1|f 1 MHz
+theta_ja_K_W|1|//85|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si4925DDY-T1-GE3
+file: lcsc/C469464
+polarity: P
+package: VI_SO8_DUAL
+pkg_page: 8
+revision: S-82574-Rev. A, 27-Oct-08
+family: Vishay Si4xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'gate_at': 'VDS 15 V, ID 9.1 A (the middle one of three curves)', 'temp': '10/7.3 4.5/7.3', 'diode_t': (150, 25, -50), 'vgs_current': 'ID 7.3 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//8.0|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//8.0|1|continuous, TC 70 C, package limited
+idsm_A|1|//7.3|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//5.9|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//32|1|pulsed, package limited
+is_A|1|//4.1|1|continuous body diode current, TC 25 C
+ias_A|1|//20|1|single pulse
+eas_J|1|//20|0.001|single pulse
+pd_tc25_W|1|//5.0|1|TC 25 C
+pd_tc70_W|1|//3.2|1|TC 70 C
+pdsm_W|1|//2.5|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//1.6|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/38/50|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/20/25|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.024/0.029|1000|VGS 10 V, ID 7.3 A, TJ 25 C
+rds_on_mohm|2|/0.033/0.041|1000|VGS 4.5 V, ID 6.2 A, TJ 25 C
+gfs_S|2|/23/|1|VDS 10 V, ID 9.1 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1350/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/215/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/185/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/32/50|1|VDS 15 V, ID 9.1 A, VGS 10 V
+qg_nC|2|/15/25|1|VDS 15 V, ID 9.1 A, VGS 4.5 V
+qgs_nC|2|/4/|1|VDS 15 V, ID 9.1 A, VGS 4.5 V
+qgd_nC|2|/7.5/|1|VDS 15 V, ID 9.1 A, VGS 4.5 V
+td_on_ns|2|/10/15|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 1 ohm
+tr_ns|2|/8/15|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 1 ohm
+td_off_ns|2|/45/70|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 1 ohm
+tf_ns|2|/12/25|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 1 ohm
+trr_ns|2|/34/60|1|IF 2 A, di/dt 100 A/us
+qrr_nC|2|/22/40|1|IF 2 A, di/dt 100 A/us
+rg_ohm|2|/5.8/|1|f 1 MHz
+theta_ja_K_W|1|//85|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si4948BEY-T1-GE3
+file: lcsc/C143744
+polarity: P
+package: VI_SO8_DUAL
+pkg_page: 7
+revision: S09-1002-Rev. B, 01-Jun-09
+family: Vishay Si4xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_t': (25,), 'rules': True, 'gate_at': 'VDS 30 V, ID 3.1 A', 'temp': '10/3.1', 'diode_t': (150, 25), 'vgs_current': 'ID 3.1 A', 'figures': {'cap': (3, 1, 'Capacitance'), 'gate': (3, 2, 'Gate Charge'), 'rds_t': (3, 3, 'On-Resistance vs. Junction Temperature'), 'diode': (3, 4, 'Source-Drain Diode Forward Voltage'), 'rds_v': (3, 5, 'On-Resistance vs. Gate-to-Source Voltage')}}
+theta_ja_10s_K_W|1|/53/62.5|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/30/37|1|junction to lead, foot or solder point, steady state
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_70C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 70 C
+rds_on_mohm|2|/0.100/0.120|1000|VGS 10 V, ID 3.1 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.126/0.150|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|2|/8.5/|1|VDS 15 V, ID 3.1 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+qg_nC|2|/14.5/22|1|VDS 30 V, ID 3.1 A, VGS 10 V
+qgs_nC|2|/2.2/|1|VDS 30 V, ID 3.1 A, VGS 10 V
+qgd_nC|2|/3.7/|1|VDS 30 V, ID 3.1 A, VGS 10 V
+td_on_ns|2|/10/15|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+tr_ns|2|/15/22|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+td_off_ns|2|/50/75|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+tf_ns|2|/35/55|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+trr_ns|2|/30/50|1|IF 2 A, di/dt 100 A/us
+rg_ohm|2|/14/|1|f 1 MHz
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.4|1|continuous, TA 25 C, steady state, 1 in x 1 in FR4 board
+id_70C_A|1|//2.0|1|continuous, TA 70 C, steady state, 1 in x 1 in FR4 board
+id_10s_A|1|//3.1|1|TA 25 C, t = 10 s, 1 in x 1 in FR4 board
+id_10s_70C_A|1|//2.6|1|TA 70 C, t = 10 s, 1 in x 1 in FR4 board
+idm_A|1|//25|1|pulsed, 10 us
+ias_A|1|//15|1|single pulse, L 0.1 mH
+eas_J|1|//11|0.001|single pulse, L 0.1 mH
+is_A|1|//1.1|1|continuous body diode current, steady state, 1 in x 1 in FR4 board
+is_10s_A|1|//2|1|body diode current, t = 10 s, 1 in x 1 in FR4 board
+pd_W|1|//1.4|1|TA 25 C, steady state, 1 in x 1 in FR4 board
+pd_70C_W|1|//0.95|1|TA 70 C, steady state, 1 in x 1 in FR4 board
+pd_10s_W|1|//2.4|1|TA 25 C, t = 10 s, 1 in x 1 in FR4 board
+pd_10s_70C_W|1|//1.7|1|TA 70 C, t = 10 s, 1 in x 1 in FR4 board
+theta_ja_K_W|1|/85/110|1|junction to ambient, steady state, 1 in x 1 in FR4 board
+
+# Si5935CDC-T1-GE3
+file: lcsc/C511061
+polarity: P
+package: VI_CHIPFET_DUAL
+pkg_page: 10
+revision: S10-0548-Rev. B, 08-Mar-10
+family: Vishay Si5xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '2.5/2.8 4.5/3.1', 'diode_t': (150, 25), 'vgs_current': 'ID 3.1 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//4|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//3.8|1|continuous, TC 70 C
+idsm_A|1|//3.1|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//2.5|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//10|1|pulsed
+is_A|1|//2.6|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//3.1|1|TC 25 C
+pd_tc70_W|1|//2.0|1|TC 70 C
+pdsm_W|1|//1.3|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.8|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/77/95|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/33/40|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.083/0.100|1000|VGS 4.5 V, ID 3.1 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.100/0.120|1000|VGS 2.5 V, ID 2.8 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.130/0.156|1000|VGS 1.8 V, ID 2.5 A, TJ 25 C
+gfs_S|2|/9.5/|1|VDS 10 V, ID 3.1 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 2.4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/455/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/70/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/54/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.2/9.3|1|VDS 10 V, ID 3.1 A, VGS 4.5 V
+qgs_nC|2|/0.85/|1|VDS 10 V, ID 3.1 A, VGS 4.5 V
+qgd_nC|2|/1.75/|1|VDS 10 V, ID 3.1 A, VGS 4.5 V
+td_on_ns|2|/3/6|1|VDS 10 V, VGS 8 V, RL 4.2 ohm, RG 1 ohm
+tr_ns|2|/11/17|1|VDS 10 V, VGS 8 V, RL 4.2 ohm, RG 1 ohm
+td_off_ns|2|/21/32|1|VDS 10 V, VGS 8 V, RL 4.2 ohm, RG 1 ohm
+tf_ns|2|/6/12|1|VDS 10 V, VGS 8 V, RL 4.2 ohm, RG 1 ohm
+trr_ns|2|/21/32|1|IF 2.4 A, di/dt 100 A/us
+qrr_nC|2|/13/20|1|IF 2.4 A, di/dt 100 A/us
+rg_ohm|2|1.22/6.1/12.2|1|f 1 MHz
+theta_ja_K_W|1|//130|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+qg_5V_nC|2|/7/11|1|VDS 10 V, ID 3.1 A, VGS 5 V
+
+# Si7137DP-T1-GE3
+file: lcsc/C784367
+polarity: P
+package: VI_SO8PP
+pkg_page: 12
+revision: S09-0865-Rev. D, 18-May-09
+family: Vishay Si7xxx series TrenchFET Gen III MOSFET
+ambiguity: figure|coss_pF crss_pF|the table on p. 2 prints Coss 2150 pF and Crss 2650 pF at 10 V; the capacitance figure on p. 3 draws Coss at 2.68 nF above Crss at 2.16 nF, and Crss is a part of Coss|the figure: the two table values exchanged
+curves: {'tol': 0.02, 'crossing': 'vertices', 'ends': {(3, 440, 385): (('linear!', 0, 20), ('linear!', 0, 28000))}, 'gate_at': 'VDS 15 V, ID 20 A (the middle one of three curves)', 'temp': '10/25 2.5/25', 'diode_t': (150, 25), 'vgs_current': 'ID 25 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//60|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//60|1|continuous, TC 70 C, package limited
+idsm_A|1|//42|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//33.7|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//100|1|pulsed
+is_A|1|//60|1|continuous body diode current, TC 25 C, package limited
+ias_A|1|//50|1|single pulse
+eas_J|1|//125|0.001|single pulse
+pd_tc25_W|1|//104|1|TC 25 C
+pd_tc70_W|1|//66.6|1|TC 70 C
+pdsm_W|1|//6.25|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//4|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/15/20|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/0.9/1.2|1|junction to case, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5//1.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.00160/0.00195|1000|VGS 10 V, ID 25 A, TJ 25 C
+rds_on_mohm|2|/0.00200/0.00250|1000|VGS 4.5 V, ID 20 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.00310/0.00390|1000|VGS 2.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/95/|1|VDS 10 V, ID 25 A
+body_diode_vf_V|2|/0.64/1.1|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/20/|1000|VDS 10 V, VGS 0 V, f 1 MHz (printed 20 000)
+coss_pF|2|/2650/|1|VDS 10 V, VGS 0 V, f 1 MHz (printed in the row of Crss)
+crss_pF|2|/2150/|1|VDS 10 V, VGS 0 V, f 1 MHz (printed in the row of Coss)
+qg_10V_nC|2|/390/585|1|VDS 10 V, ID 20 A, VGS 10 V
+qg_nC|2|/188/282|1|VDS 10 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/33.6/|1|VDS 10 V, ID 20 A, VGS 4.5 V
+qgd_nC|2|/46/|1|VDS 10 V, ID 20 A, VGS 4.5 V
+td_on_ns|2|/20/40|1|VDS 10 V, VGS 10 V, RL 1 ohm, RG 1 ohm
+tr_ns|2|/14/28|1|VDS 10 V, VGS 10 V, RL 1 ohm, RG 1 ohm
+td_off_ns|2|/230/400|1|VDS 10 V, VGS 10 V, RL 1 ohm, RG 1 ohm
+tf_ns|2|/72/125|1|VDS 10 V, VGS 10 V, RL 1 ohm, RG 1 ohm
+trr_ns|2|/88/140|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/105/160|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.9/1.8/3.6|1|f 1 MHz
+theta_ja_K_W|1|//54|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si7234DP-T1-GE3
+file: lcsc/C222421
+polarity: N
+package: VI_SO8PP_DUAL
+pkg_page: 12
+revision: S-81219-Rev. A, 02-Jun-08
+family: Vishay Si7xxx series TrenchFET MOSFET
+ambiguity: document|is_A|p. 1 rates the body diode at 38 A at TC 25 C, the table on p. 2 gives 60 A maximum|38 A
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_current': 'the figure states no ID', 'ends': {(4, 322.3, 605.0): (('log', 0.01, 100.0), ('log', 0.01, 100.0))}, 'temp': '4.5/20 2.5/20', 'diode_t': (150, 25), 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//60|1|continuous, TC 25 C, package limited
+id_tc85_A|1|//60|1|continuous, TC 85 C, package limited
+idsm_A|1|//24.8|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_85C_A|1|//20|1|continuous, TA 85 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//80|1|pulsed
+is_A|1|//38|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//46|1|TC 25 C
+pd_tc85_W|1|//29|1|TC 85 C
+pdsm_W|1|//3.5|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_85C_W|1|//2.2|1|TA 85 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/26/35|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/2.2/2.7|1|junction to case, steady state
+bvdss_V|2|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 12 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 12 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.0028/0.0034|1000|VGS 4.5 V, ID 20 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.004/0.005|1000|VGS 2.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/100/|1|VDS 6 V, ID 20 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5000/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1500/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/800/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/80/120|1|VDS 6 V, ID 20 A, VGS 10 V
+qg_nC|2|/37/56|1|VDS 6 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/7.4/|1|VDS 6 V, ID 20 A, VGS 4.5 V
+qgd_nC|2|/7.2/|1|VDS 6 V, ID 20 A, VGS 4.5 V
+td_on_ns|2|/30/45|1|VDS 6 V, VGS 4.5 V, RL 0.6 ohm, RG 1 ohm
+tr_ns|2|/15/25|1|VDS 6 V, VGS 4.5 V, RL 0.6 ohm, RG 1 ohm
+td_off_ns|2|/90/135|1|VDS 6 V, VGS 4.5 V, RL 0.6 ohm, RG 1 ohm
+tf_ns|2|/25/40|1|VDS 6 V, VGS 4.5 V, RL 0.6 ohm, RG 1 ohm
+trr_ns|2|/40/60|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/30/45|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|/2.5/5|1|f 1 MHz
+theta_ja_K_W|1|//85|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si7272DP-T1-GE3
+file: lcsc/C7465340
+polarity: N
+package: VI_SO8PP_DUAL
+pkg_page: 12
+revision: S09-0269-Rev. B, 16-Feb-09
+family: Vishay Si7xxx series TrenchFET MOSFET
+ambiguity: document|is_A|p. 1 rates the body diode at 19 A at TC 25 C, the table on p. 2 gives 13 A maximum|19 A
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'tol': 0.02, 'crossing': 'vertices', 'temp': '10/15&4.5/15', 'diode_t': (150, 25), 'vgs_current': 'ID 15 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//25|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//25|1|continuous, TC 70 C, package limited
+idsm_A|1|//15|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//12|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//60|1|pulsed
+is_A|1|//19|1|continuous body diode current, TC 25 C
+pd_tc25_W|1|//22|1|TC 25 C
+pd_tc70_W|1|//14|1|TC 70 C
+pdsm_W|1|//3.6|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//2.3|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/26/35|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/4/5.5|1|junction to case, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_85C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 85 C
+rds_on_10V_mohm|2|/0.0076/0.0093|1000|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_mohm|2|/0.0103/0.0124|1000|VGS 4.5 V, ID 13 A, TJ 25 C
+gfs_S|2|/45/|1|VDS 10 V, ID 15 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 10 A, TJ 25 C
+ciss_pF|2|/1100/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/200/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/90/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/17/26|1|VDS 15 V, ID 15 A, VGS 10 V
+qg_nC|2|/8.2/13|1|VDS 15 V, ID 15 A, VGS 4.5 V
+qgs_nC|2|/3.2/|1|VDS 15 V, ID 15 A, VGS 4.5 V
+qgd_nC|2|/2.7/|1|VDS 15 V, ID 15 A, VGS 4.5 V
+td_on_ns|2|/20/30|1|VDS 15 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+tr_ns|2|/15/25|1|VDS 15 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+td_off_ns|2|/22/35|1|VDS 15 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+tf_ns|2|/10/15|1|VDS 15 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+trr_ns|2|/20/30|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/15/25|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|/3.5/7|1|f 1 MHz
+theta_ja_K_W|1|//80|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si7461DP-T1-GE3
+file: lcsc/C553968
+polarity: P
+package: VI_SO8PP
+pkg_page: 11
+revision: S15-1616-Rev. J, 13-Jul-15
+family: Vishay Si7xxx series TrenchFET MOSFET
+curves: {'vgs_t': (25,), 'ends': {(3, 440, 390): (('linear!', 0, 60), ('linear', 0, 8000)), (3, 176, 610): (('linear!', 0, 125), ('linear', 0, 10)), (4, 440, 180): (('linear!', 0, 10), ('linear', 0, 0.04))}, 'gate_at': 'VDS 30 V, ID 17 A', 'temp': '10/14.4', 'diode_t': (150, 25), 'vgs_current': 'ID 14.4 A', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+theta_ja_K_W|1|/52/65|1|junction to ambient, steady state, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/1/1.3|1|junction to case, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_70C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 70 C
+rds_on_mohm|2|/0.0115/0.0145|1000|VGS 10 V, ID 14.4 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.0150/0.0190|1000|VGS 4.5 V, ID 12.6 A, TJ 25 C
+gfs_S|2|/31/|1|VDS 15 V, ID 14.4 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 4.5 A, VGS 0 V, TJ 25 C
+qg_nC|2|/121/190|1|VDS 30 V, ID 14.4 A, VGS 10 V
+qgs_nC|2|/20/|1|VDS 30 V, ID 14.4 A, VGS 10 V
+qgd_nC|2|/32/|1|VDS 30 V, ID 14.4 A, VGS 10 V
+td_on_ns|2|/20/30|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+tr_ns|2|/20/30|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+td_off_ns|2|/205/310|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+tf_ns|2|/90/135|1|VDS 30 V, VGS 10 V, RL 30 ohm, RG 6 ohm
+trr_ns|2|/45/70|1|IF 4.5 A, di/dt 100 A/us
+rg_ohm|2|/3/|1|the sheet states no test condition
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//8.6|1|continuous, TA 25 C, steady state, 1 in x 1 in FR4 board
+id_70C_A|1|//6.9|1|continuous, TA 70 C, steady state, 1 in x 1 in FR4 board
+id_10s_A|1|//14.4|1|TA 25 C, t = 10 s, 1 in x 1 in FR4 board
+id_10s_70C_A|1|//11.5|1|TA 70 C, t = 10 s, 1 in x 1 in FR4 board
+idm_A|1|//60|1|pulsed
+ias_A|1|//50|1|single pulse, L 0.1 mH
+eas_J|1|//125|0.001|single pulse, L 0.1 mH
+is_A|1|//1.6|1|continuous body diode current, steady state, 1 in x 1 in FR4 board
+is_10s_A|1|//4.5|1|body diode current, t = 10 s, 1 in x 1 in FR4 board
+pd_W|1|//1.9|1|TA 25 C, steady state, 1 in x 1 in FR4 board
+pd_70C_W|1|//1.2|1|TA 70 C, steady state, 1 in x 1 in FR4 board
+pd_10s_W|1|//5.4|1|TA 25 C, t = 10 s, 1 in x 1 in FR4 board
+pd_10s_70C_W|1|//3.4|1|TA 70 C, t = 10 s, 1 in x 1 in FR4 board
+theta_ja_10s_K_W|1|/18/23|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+
+# Si7617DN-T1-GE3
+file: lcsc/C727607
+polarity: P
+package: VI_1212_8
+pkg_page: 12
+revision: S15-1032-Rev. B, 04-May-15
+family: Vishay Si7xxx series TrenchFET MOSFET
+curves: {'vgs_current': 'the figure states no ID', 'ends': {(4, 172.0, 180.8): (('linear', 0.0, 1.2), ('log', 0.1, 100.0))}, 'gate_at': 'VDS 15 V, ID 13.9 A (the middle one of three curves)', 'temp': '10/13.9 4.5/13.9', 'diode_t': (150, 25), 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±25|1|TA 25 C
+id_A|1|//35|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//35|1|continuous, TC 70 C, package limited
+idsm_A|1|//13.9|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//11.1|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//60|1|pulsed
+is_A|1|//35|1|continuous body diode current, TC 25 C, package limited
+ias_A|1|//29|1|single pulse
+eas_J|1|//42|0.001|single pulse
+pd_tc25_W|1|//52|1|TC 25 C
+pd_tc70_W|1|//33|1|TC 70 C
+pdsm_W|1|//3.7|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//2.4|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/26/33|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/1.9/2.4|1|junction to case, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.0103/0.0123|1000|VGS 10 V, ID 13.9 A, TJ 25 C
+rds_on_mohm|2|/0.0185/0.0222|1000|VGS 4.5 V, ID 10.3 A, TJ 25 C
+gfs_S|2|/35/|1|VDS 15 V, ID 13.9 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 11.1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1800/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/370/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/312/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/39/59|1|VDS 15 V, ID 13.9 A, VGS 10 V
+qg_nC|2|/20.5/31|1|VDS 15 V, ID 13.9 A, VGS 4.5 V
+qgs_nC|2|/6/|1|VDS 15 V, ID 13.9 A, VGS 4.5 V
+qgd_nC|2|/11/|1|VDS 15 V, ID 13.9 A, VGS 4.5 V
+td_on_ns|2|/11/22|1|VDS 15 V, VGS 10 V, RL 1.35 ohm, RG 1 ohm
+tr_ns|2|/9/18|1|VDS 15 V, VGS 10 V, RL 1.35 ohm, RG 1 ohm
+td_off_ns|2|/32/50|1|VDS 15 V, VGS 10 V, RL 1.35 ohm, RG 1 ohm
+tf_ns|2|/9/18|1|VDS 15 V, VGS 10 V, RL 1.35 ohm, RG 1 ohm
+trr_ns|2|/33/50|1|IF 11.1 A, di/dt 100 A/us
+qrr_nC|2|/30/45|1|IF 11.1 A, di/dt 100 A/us
+rg_ohm|2|0.4/2/4|1|f 1 MHz
+theta_ja_K_W|1|//81|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# Si9407BDY-T1-GE3
+file: lcsc/C141567
+polarity: P
+package: VI_SO8
+pkg_page: 8
+revision: S09-0704-Rev. B, 27-Apr-09
+family: Vishay Si9xxx series TrenchFET MOSFET
+curves: {'tol': 0.02, 'crossing': 'vertices', 'gate_at': 'VDS 30 V, ID 3.2 A', 'temp': '10/3.2 4.5/3.2', 'diode_t': (150, 25), 'vgs_current': 'ID 3.2 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.7|1|continuous, TC 25 C
+id_tc70_A|1|//3.8|1|continuous, TC 70 C
+idsm_A|1|//3.2|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//2.6|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//20|1|pulsed
+is_A|1|//4.2|1|continuous body diode current, TC 25 C
+ias_A|1|//15|1|single pulse
+eas_J|1|//11|0.001|single pulse
+pd_tc25_W|1|//5|1|TC 25 C
+pd_tc70_W|1|//3.2|1|TC 70 C
+pdsm_W|1|//2.4|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//1.5|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/42/53|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/19/25|1|junction to lead, foot or solder point, steady state
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.100/0.120|1000|VGS 10 V, ID 3.2 A, TJ 25 C
+rds_on_mohm|2|/0.126/0.150|1000|VGS 4.5 V, ID 2.9 A, TJ 25 C
+gfs_S|2|/8.5/|1|VDS 15 V, ID 3.2 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/600/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/70/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/14.5/22|1|VDS 30 V, ID 3.2 A, VGS 10 V
+qg_nC|2|/8/12|1|VDS 30 V, ID 3.9 A, VGS 4.5 V
+qgs_nC|2|/2.2/|1|VDS 30 V, ID 3.9 A, VGS 4.5 V
+qgd_nC|2|/3.7/|1|VDS 30 V, ID 3.9 A, VGS 4.5 V
+td_on_ns|2|/30/45|1|VDS 30 V, VGS 4.5 V, RL 11.5 ohm, RG 1 ohm
+tr_ns|2|/70/105|1|VDS 30 V, VGS 4.5 V, RL 11.5 ohm, RG 1 ohm
+td_off_ns|2|/40/60|1|VDS 30 V, VGS 4.5 V, RL 11.5 ohm, RG 1 ohm
+tf_ns|2|/30/45|1|VDS 30 V, VGS 4.5 V, RL 11.5 ohm, RG 1 ohm
+trr_ns|2|/30/50|1|IF 2 A, di/dt 100 A/us
+qrr_nC|2|/35/60|1|IF 2 A, di/dt 100 A/us
+rg_ohm|2|/14/|1|f 1 MHz
+theta_ja_K_W|1|//85|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiA415DJ-T1-GE3
+file: lcsc/C141537
+polarity: P
+package: VI_SC70
+pkg_page: 8
+revision: S-80435-Rev. B, 03-Mar-08
+family: Vishay SiA series TrenchFET MOSFET
+curves: {'vgs_t': (25, 125), 'temp': '4.5/5.6&2.5/5.6', 'diode_t': (150, 25), 'vgs_current': 'ID 5.6 A', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//12|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//12|1|continuous, TC 70 C, package limited
+idsm_A|1|//8.4|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//6.7|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//30|1|pulsed
+is_A|1|//12|1|continuous body diode current, TC 25 C, package limited
+pd_tc25_W|1|//19|1|TC 25 C
+pd_tc70_W|1|//12|1|TC 70 C
+pdsm_W|1|//3.5|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//2.2|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/28/36|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/5.3/6.5|1|junction to case, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.029/0.035|1000|VGS 4.5 V, ID 5.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.042/0.051|1000|VGS 2.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/20/|1|VDS 10 V, ID 5.6 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 6.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1250/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/250/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/190/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/31/47|1|VDS 10 V, ID 8.4 A, VGS 10 V
+qg_nC|2|/15/23|1|VDS 10 V, ID 8.4 A, VGS 4.5 V
+qgs_nC|2|/2.8/|1|VDS 10 V, ID 8.4 A, VGS 4.5 V
+qgd_nC|2|/5/|1|VDS 10 V, ID 8.4 A, VGS 4.5 V
+td_on_ns|2|/25/40|1|VDS 10 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+tr_ns|2|/50/75|1|VDS 10 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+td_off_ns|2|/40/60|1|VDS 10 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+tf_ns|2|/20/30|1|VDS 10 V, VGS 4.5 V, RL 1.5 ohm, RG 1 ohm
+trr_ns|2|/35/55|1|IF 6.7 A, di/dt 100 A/us
+qrr_nC|2|/21/35|1|IF 6.7 A, di/dt 100 A/us
+rg_ohm|2|/7/|1|f 1 MHz
+theta_ja_K_W|1|//80|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiA436DJ-T1-GE3
+file: lcsc/C143722
+polarity: N
+package: VI_SC70
+pkg_page: 8
+revision: S11-2242-Rev. A, 14-Nov-11
+family: Vishay SiA series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 4 V, ID 15.7 A (the middle one of three curves)', 'temp': '4.5/15.7 2.5/15.7', 'diode_t': (150, 25), 'vgs_current': 'ID 15.7 A', 'vgs_t': (25, 125), 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 is drawn at 15.7 A and reads 17 mohm at 1.5 V, where the table gives 12 typical at 2.5 A; the curve is left out.'}, 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//8|1|TA 25 C
+vgs_max_V|1|//±5|1|TA 25 C
+id_A|1|//12|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//12|1|continuous, TC 70 C, package limited
+idsm_A|1|//12|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s, package limited
+idsm_70C_A|1|//12|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s, package limited
+idm_A|1|//50|1|pulsed
+is_A|1|//12|1|continuous body diode current, TC 25 C, package limited
+pd_tc25_W|1|//19|1|TC 25 C
+pd_tc70_W|1|//12|1|TC 70 C
+pdsm_W|1|//3.5|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//2.2|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/28/36|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/5.3/6.5|1|junction to case, steady state
+bvdss_V|2|8//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35//0.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 5 V, VDS 0 V
+idss_uA|2|//1|1|VDS 8 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 8 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.0078/0.0094|1000|VGS 4.5 V, ID 15.7 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.0087/0.0105|1000|VGS 2.5 V, ID 14.9 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.0104/0.0125|1000|VGS 1.8 V, ID 13.6 A, TJ 25 C
+rds_on_1V5_mohm|2|/0.0120/0.0180|1000|VGS 1.5 V, ID 2.5 A, TJ 25 C
+rds_on_1V2_mohm|2|/0.0180/0.0360|1000|VGS 1.2 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/70/|1|VDS 4 V, ID 15.7 A
+body_diode_vf_V|2|/0.73/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1508/|1|VDS 4 V, VGS 0 V, f 1 MHz
+coss_pF|2|/535/|1|VDS 4 V, VGS 0 V, f 1 MHz
+crss_pF|2|/321/|1|VDS 4 V, VGS 0 V, f 1 MHz
+qg_5V_nC|2|/16.8/25.2|1|VDS 4 V, ID 15.7 A, VGS 5 V
+qg_nC|2|/15/23|1|VDS 4 V, ID 15.7 A, VGS 4.5 V
+qgs_nC|2|/1.7/|1|VDS 4 V, ID 15.7 A, VGS 4.5 V
+qgd_nC|2|/0.9/|1|VDS 4 V, ID 15.7 A, VGS 4.5 V
+td_on_ns|2|/11/20|1|VDS 4 V, VGS 4.5 V, RL 0.4 ohm, RG 1 ohm
+tr_ns|2|/10/20|1|VDS 4 V, VGS 4.5 V, RL 0.4 ohm, RG 1 ohm
+td_off_ns|2|/30/45|1|VDS 4 V, VGS 4.5 V, RL 0.4 ohm, RG 1 ohm
+tf_ns|2|/8/16|1|VDS 4 V, VGS 4.5 V, RL 0.4 ohm, RG 1 ohm
+trr_ns|2|/10/20|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/1/4|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.5/2.5/5|1|f 1 MHz
+theta_ja_K_W|1|//80|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiA441DJ-T1-GE3
+file: lcsc/C511084
+polarity: P
+package: VI_SC70
+pkg_page: 8
+revision: S11-1183-Rev. A, 13-Jun-11
+family: Vishay SiA series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 20 V, ID 4.9 A (the middle one of three curves)', 'temp': '10/4.4 4.5/4.4', 'vgs_current': 'ID 4.4 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//12|1|continuous, TC 70 C, package limited
+idsm_A|1|//6.6|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//5.3|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//30|1|pulsed
+is_A|1|//12|1|continuous body diode current, TC 25 C, package limited
+ias_A|1|//13|1|single pulse
+eas_J|1|//8.5|0.001|single pulse
+pd_tc25_W|1|//19|1|TC 25 C
+pd_tc70_W|1|//12|1|TC 70 C
+pdsm_W|1|//3.5|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//2.2|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/28/36|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/5.3/6.5|1|junction to case, steady state
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 40 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.039/0.047|1000|VGS 10 V, ID 4.4 A, TJ 25 C
+rds_on_mohm|2|/0.053/0.065|1000|VGS 4.5 V, ID 3.7 A, TJ 25 C
+gfs_S|2|/13/|1|VDS 15 V, ID 4.4 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 3.9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/890/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/115/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/95/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/22/35|1|VDS 20 V, ID 4.9 A, VGS 10 V
+qg_nC|2|/11/17|1|VDS 20 V, ID 4.9 A, VGS 4.5 V
+qgs_nC|2|/2.9/|1|VDS 20 V, ID 4.9 A, VGS 4.5 V
+qgd_nC|2|/5.2/|1|VDS 20 V, ID 4.9 A, VGS 4.5 V
+td_on_ns|2|/40/80|1|VDS 20 V, VGS 4.5 V, RL 5.1 ohm, RG 1 ohm
+tr_ns|2|/30/60|1|VDS 20 V, VGS 4.5 V, RL 5.1 ohm, RG 1 ohm
+td_off_ns|2|/30/60|1|VDS 20 V, VGS 4.5 V, RL 5.1 ohm, RG 1 ohm
+tf_ns|2|/12/25|1|VDS 20 V, VGS 4.5 V, RL 5.1 ohm, RG 1 ohm
+trr_ns|2|/25/50|1|IF 3.9 A, di/dt 100 A/us
+qrr_nC|2|/22/50|1|IF 3.9 A, di/dt 100 A/us
+rg_ohm|2|1.4/7.2/14.4|1|f 1 MHz
+theta_ja_K_W|1|//80|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiA906EDJ-T1-GE3
+file: lcsc/C142544
+polarity: N
+package: VI_SC70_DUAL
+pkg_page: 8
+revision: S-83087-Rev. A, 29-Dec-08
+family: Vishay SiA series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '4.5/3.9&2.5/3.9', 'diode_t': (150, 25), 'vgs_current': 'ID 2 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 5, 'Capacitance'), 'gate': (4, 0, 'Gate Charge'), 'rds_t': (4, 1, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 2, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 3, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.5|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//4.5|1|continuous, TC 70 C, package limited
+idsm_A|1|//4.5|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s, package limited
+idsm_70C_A|1|//4.1|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//15|1|pulsed
+is_A|1|//4.5|1|continuous body diode current, TC 25 C, package limited
+pd_tc25_W|1|//7.8|1|TC 25 C
+pd_tc70_W|1|//5|1|TC 70 C
+pdsm_W|1|//1.9|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//1.2|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/52/65|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/12.5/16|1|junction to case, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6//1.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//8|1000|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.037/0.046|1000|VGS 4.5 V, ID 3.9 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.051/0.063|1000|VGS 2.5 V, ID 3.3 A, TJ 25 C
+gfs_S|2|/14/|1|VDS 10 V, ID 3.9 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 4.1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/350/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/63/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/37/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/7.5/12|1|VDS 10 V, ID 5.1 A, VGS 10 V
+qg_nC|2|/3.5/5.5|1|VDS 10 V, ID 5.1 A, VGS 4.5 V
+qgs_nC|2|/0.95/|1|VDS 10 V, ID 5.1 A, VGS 4.5 V
+qgd_nC|2|/0.75/|1|VDS 10 V, ID 5.1 A, VGS 4.5 V
+td_on_ns|2|/10/15|1|VDS 10 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+tr_ns|2|/12/20|1|VDS 10 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+td_off_ns|2|/18/30|1|VDS 10 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+tf_ns|2|/12/20|1|VDS 10 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+trr_ns|2|/15/30|1|IF 4.1 A, di/dt 100 A/us
+qrr_nC|2|/8/20|1|IF 4.1 A, di/dt 100 A/us
+rg_ohm|2|/3.5/|1|f 1 MHz
+theta_ja_K_W|1|//110|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiA931DJ-T1-GE3
+file: lcsc/C727343
+polarity: P
+package: VI_SC70_DUAL
+pkg_page: 8
+revision: S13-1163-Rev. A, 13-May-13
+family: Vishay SiA series TrenchFET Gen III MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'gate_at': 'VDS 15 V, ID 4 A (the middle one of three curves)', 'temp': '10/3&6/3 4.5/3', 'vgs_current': 'ID 3 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.5|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//4.5|1|continuous, TC 70 C, package limited
+idsm_A|1|//4.3|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//3.4|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//28|1|pulsed
+is_A|1|//4.5|1|continuous body diode current, TC 25 C, package limited
+pd_tc25_W|1|//7.8|1|TC 25 C
+pd_tc70_W|1|//5|1|TC 70 C
+pdsm_W|1|//1.9|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//1.2|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/52/65|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/12.5/16|1|junction to case, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.052/0.065|1000|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_6V_mohm|2|/0.063/0.080|1000|VGS 6 V, ID 2 A, TJ 25 C
+rds_on_mohm|2|/0.077/0.100|1000|VGS 4.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 15 V, ID 3 A
+body_diode_vf_V|2|/0.9/1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/445/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/55/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/45/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/8.5/13|1|VDS 15 V, ID 4 A, VGS 10 V
+qg_nC|2|/4.1/6.2|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/1.2/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/1.5/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/23/45|1|VDS 15 V, VGS 4.5 V, RL 5 ohm, RG 1 ohm
+tr_ns|2|/18/35|1|VDS 15 V, VGS 4.5 V, RL 5 ohm, RG 1 ohm
+td_off_ns|2|/17/35|1|VDS 15 V, VGS 4.5 V, RL 5 ohm, RG 1 ohm
+tf_ns|2|/5/10|1|VDS 15 V, VGS 4.5 V, RL 5 ohm, RG 1 ohm
+trr_ns|2|/15/30|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/8/20|1|IF 3 A, di/dt 100 A/us
+rg_ohm|2|1.1/5.5/11|1|f 1 MHz
+theta_ja_K_W|1|//110|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiHF15N60E-GE3
+file: lcsc/C6488232
+polarity: N
+package: VI_TO220F
+pkg_page: 7
+revision: S16-1602-Rev. I, 15-Aug-16
+family: Vishay SiHF series E Series Power MOSFET
+curves: {'ends': {(4, 457.7, 384.4): (('linear', -60.0, 160.0), ('linear', 525.0, 750.0))}, 'temp': '10/8', 'diode_t': (150, 25), 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'figures': {'rds_t': (3, 1, 'Fig. 4 - Normalized On-Resistance vs. Temperature'), 'cap': (3, 3, 'Fig. 5 - Typical Capacitance vs. Drain-to-Source Voltage'), 'diode': (4, 2, 'Fig. 8 - Typical Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//600|1|TC 25 C
+vgs_max_V|1|//±30|1|TC 25 C
+idm_A|1|//39|1|pulsed
+eas_J|1|//102|0.001|single pulse
+pd_tc25_W|1|//34|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|//65|1|junction to ambient
+theta_jc_K_W|2|//3.7|1|junction to case
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 480 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/0.23/0.28|1000|VGS 10 V, ID 8 A, TJ 25 C
+gfs_S|2|/4.6/|1|VDS 30 V, ID 8 A
+body_diode_vf_V|2|/1.0/1.2|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1350/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|2|/70/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|2|/39/78|1|VDS 480 V, ID 8 A, VGS 10 V
+qgs_nC|2|/11/|1|VDS 480 V, ID 8 A, VGS 10 V
+qgd_nC|2|/17/|1|VDS 480 V, ID 8 A, VGS 10 V
+td_on_ns|2|/16/32|1|VDS 480 V, VGS 10 V, ID 8 A, RG 9.1 ohm
+tr_ns|2|/26/52|1|VDS 480 V, VGS 10 V, ID 8 A, RG 9.1 ohm
+td_off_ns|2|/41/82|1|VDS 480 V, VGS 10 V, ID 8 A, RG 9.1 ohm
+tf_ns|2|/22/44|1|VDS 480 V, VGS 10 V, ID 8 A, RG 9.1 ohm
+trr_ns|2|/302/604|1|IF 8 A, di/dt 100 A/us, VR 25 V
+qrr_nC|2|/4.0/8|1000|IF 8 A, di/dt 100 A/us, VR 25 V
+irrm_A|2|/24/|1|IF 8 A, di/dt 100 A/us, VR 25 V
+rg_ohm|2|0.3/0.86/1.7|1|f 1 MHz
+is_A|2|//15|1|continuous body diode current
+id_A|1|//15|1|continuous, VGS 10 V, TC 25 C, limited by maximum junction temperature
+id_tc100_A|1|//9.6|1|continuous, VGS 10 V, TC 100 C, limited by maximum junction temperature
+co_er_pF|2|/53/|1|VDS 0 V to 480 V, VGS 0 V
+co_tr_pF|2|/177/|1|VDS 0 V to 480 V, VGS 0 V
+
+# SiHG22N60AE-GE3
+file: lcsc/C6228082
+polarity: N
+package: VI_TO247
+pkg_page: 7
+revision: S16-1715-Rev. A, 29-Aug-16
+family: Vishay SiHG series E Series Power MOSFET
+curves: {'temp': '10/11', 'diode_t': (150, 25), 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'figures': {'rds_t': (3, 1, 'Fig. 4 - Normalized On-Resistance vs. Temperature'), 'cap': (3, 3, 'Fig. 5 - Typical Capacitance vs. Drain-to-Source Voltage'), 'diode': (4, 2, 'Fig. 8 - Typical Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//600|1|TC 25 C
+vgs_max_V|1|//±30|1|TC 25 C
+idm_A|1|//49|1|pulsed
+eas_J|1|//204|0.001|single pulse
+pd_tc25_W|1|//179|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|//62|1|junction to ambient
+theta_jc_K_W|2|//0.7|1|junction to case
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2//4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 480 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/0.156/0.180|1000|VGS 10 V, ID 11 A, TJ 25 C
+gfs_S|2|/4.8/|1|VDS 30 V, ID 11 A
+body_diode_vf_V|2|//1.2|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1451/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|2|/73/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 100 V, VGS 0 V, f 1 MHz
+qg_nC|2|/48/96|1|VDS 480 V, ID 11 A, VGS 10 V
+qgs_nC|2|/12/|1|VDS 480 V, ID 11 A, VGS 10 V
+qgd_nC|2|/25/|1|VDS 480 V, ID 11 A, VGS 10 V
+td_on_ns|2|/19/38|1|VDS 480 V, VGS 10 V, ID 11 A, RG 9.1 ohm
+tr_ns|2|/33/66|1|VDS 480 V, VGS 10 V, ID 11 A, RG 9.1 ohm
+td_off_ns|2|/45/90|1|VDS 480 V, VGS 10 V, ID 11 A, RG 9.1 ohm
+tf_ns|2|/21/42|1|VDS 480 V, VGS 10 V, ID 11 A, RG 9.1 ohm
+trr_ns|2|/319/638|1|IF 11 A, di/dt 100 A/us, VR 25 V
+qrr_nC|2|/4.9/9.8|1000|IF 11 A, di/dt 100 A/us, VR 25 V
+irrm_A|2|/28/|1|IF 11 A, di/dt 100 A/us, VR 25 V
+rg_ohm|2|0.3/0.6/1.2|1|f 1 MHz
+is_A|2|//20|1|continuous body diode current
+id_A|1|//20|1|continuous, VGS 10 V, TC 25 C
+id_tc100_A|1|//12|1|continuous, VGS 10 V, TC 100 C
+co_er_pF|2|/50/|1|VDS 0 V to 480 V, VGS 0 V
+co_tr_pF|2|/258/|1|VDS 0 V to 480 V, VGS 0 V
+
+# SiR626DP-T1-RE3
+file: lcsc/C467944
+polarity: N
+package: VI_SO8PP
+pkg_page: 12
+revision: S16-2410-Rev. A, 28-Nov-16
+family: Vishay SiR series TrenchFET Gen IV MOSFET
+curves: {'tol': 0.02, 'crossing': 'vertices', 'gate_at': 'VDS 30 V, ID 10 A (the middle one of three curves)', 'temp': '10/20 7.5/20 6/20', 'diode_t': (150, 25), 'vgs_t': (25, 125), 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 could not be read curve by curve.'}, 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//100|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//100|1|continuous, TC 70 C, package limited
+idsm_A|1|//42.8|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//34.2|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//200|1|pulsed
+is_A|1|//100|1|continuous body diode current, TC 25 C, package limited
+ias_A|1|//50|1|single pulse
+eas_J|1|//125|0.001|single pulse
+pd_tc25_W|1|//104|1|TC 25 C
+pd_tc70_W|1|//66.6|1|TC 70 C
+pdsm_W|1|//6.25|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//4|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/15/20|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/0.9/1.2|1|junction to case, steady state
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2//3.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_70C_uA|2|//15|1|VDS 60 V, VGS 0 V, TJ 70 C
+rds_on_mohm|2|/0.0014/0.0017|1000|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_7V5_mohm|2|/0.0016/0.0020|1000|VGS 7.5 V, ID 20 A, TJ 25 C
+rds_on_6V_mohm|2|/0.0020/0.0026|1000|VGS 6 V, ID 10 A, TJ 25 C
+gfs_S|2|/78/|1|VDS 15 V, ID 20 A
+body_diode_vf_V|2|/0.72/1.1|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5130/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/992/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/94/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/68/102|1|VDS 30 V, ID 10 A, VGS 10 V
+qg_7V5_nC|2|/52/78|1|VDS 30 V, ID 10 A, VGS 7.5 V
+qgs_nC|2|/21/|1|VDS 30 V, ID 10 A, VGS 7.5 V
+qgd_nC|2|/8.2/|1|VDS 30 V, ID 10 A, VGS 7.5 V
+td_on_ns|2|/16/32|1|VDS 30 V, VGS 10 V, RL 3 ohm, RG 1 ohm
+tr_ns|2|/24/48|1|VDS 30 V, VGS 10 V, RL 3 ohm, RG 1 ohm
+td_off_ns|2|/30/60|1|VDS 30 V, VGS 10 V, RL 3 ohm, RG 1 ohm
+tf_ns|2|/11/22|1|VDS 30 V, VGS 10 V, RL 3 ohm, RG 1 ohm
+trr_ns|2|/54/108|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/64/128|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.3/0.91/1.6|1|f 1 MHz
+qoss_nC|2|/68/|1|VDS 30 V, VGS 0 V
+theta_ja_K_W|1|//54|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiR680LDP-T1-RE3
+file: lcsc/C3279524
+polarity: N
+package: VI_SO8PP
+pkg_page: 8
+revision: S23-1058-Rev. C, 04-Dec-2023
+family: Vishay SiR series TrenchFET Gen IV MOSFET
+curves: {'gate_at': 'VDS 40 V, ID 20 A (the middle one of three curves)', 'diode_t': (150, 25), 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'temp': '10/20 4.5/20', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 2, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//80|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//130|1|continuous, TC 25 C
+id_tc70_A|1|//104|1|continuous, TC 70 C
+idsm_A|1|//31.8|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//25.4|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//300|1|pulsed
+is_A|1|//94.5|1|continuous body diode current, TC 25 C
+ias_A|1|//50|1|single pulse
+eas_J|1|//125|0.001|single pulse
+pd_tc25_W|1|//104|1|TC 25 C
+pd_tc70_W|1|//66.6|1|TC 70 C
+pdsm_W|1|//6.25|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//4|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/15/20|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/0.9/1.2|1|junction to case, steady state
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+idss_70C_uA|2|//15|1|VDS 80 V, VGS 0 V, TJ 70 C
+rds_on_10V_mohm|2|/0.00233/0.0028|1000|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/0.00292/0.00355|1000|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/130/|1|VDS 15 V, ID 20 A
+body_diode_vf_V|2|/0.72/1.1|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/7250/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/570/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/23/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/90/135|1|VDS 40 V, ID 20 A, VGS 10 V
+qg_nC|2|/40.5/62|1|VDS 40 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/20/|1|VDS 40 V, ID 20 A, VGS 4.5 V
+qgd_nC|2|/8.8/|1|VDS 40 V, ID 20 A, VGS 4.5 V
+td_on_ns|2|/16/32|1|VDS 40 V, VGS 4.5 V, RL 2 ohm, RG 1 ohm
+tr_ns|2|/66/132|1|VDS 40 V, VGS 4.5 V, RL 2 ohm, RG 1 ohm
+td_off_ns|2|/47/94|1|VDS 40 V, VGS 4.5 V, RL 2 ohm, RG 1 ohm
+tf_ns|2|/12/24|1|VDS 40 V, VGS 4.5 V, RL 2 ohm, RG 1 ohm
+trr_ns|2|/49/98|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/77/154|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|0.4/0.95/1.6|1|f 1 MHz
+qoss_nC|2|/73/|1|VDS 40 V, VGS 0 V
+theta_ja_K_W|1|//54|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# SiR882ADP-T1-GE3
+file: lcsc/C553986
+polarity: N
+package: VI_SO8PP
+pkg_page: 12
+revision: S17-0407-Rev. B, 20-Mar-17
+family: Vishay SiR series TrenchFET MOSFET
+curves: {'vgs_t': (25, 125), 'gate_at': 'VDS 50 V, ID 20 A (the middle one of three curves)', 'temp': '10/20 4.5/20', 'diode_t': (150, 25), 'vgs_current': 'ID 20 A', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//60|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//55|1|continuous, TC 70 C
+idsm_A|1|//17.6|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//13.9|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//80|1|pulsed
+is_A|1|//60|1|continuous body diode current, TC 25 C, package limited
+ias_A|1|//30|1|single pulse
+eas_J|1|//45|0.001|single pulse
+pd_tc25_W|1|//83|1|TC 25 C
+pd_tc70_W|1|//53|1|TC 70 C
+pdsm_W|1|//5.4|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//3.4|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/18/23|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/1/1.5|1|junction to case, steady state
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 100 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.0072/0.0087|1000|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_7V5_mohm|2|/0.0077/0.0094|1000|VGS 7.5 V, ID 17 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.0092/0.0115|1000|VGS 4.5 V, ID 15 A, TJ 25 C
+gfs_S|2|/60/|1|VDS 10 V, ID 20 A
+body_diode_vf_V|2|/0.74/1.1|1|IS 5 A, TJ 25 C
+ciss_pF|2|/1975/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/748/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/60/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/39.5/60|1|VDS 50 V, ID 20 A, VGS 10 V
+qg_7V5_nC|2|/30.3/45.5|1|VDS 50 V, ID 20 A, VGS 7.5 V
+qgs_nC|2|/5.7/|1|VDS 50 V, ID 20 A, VGS 4.5 V
+qgd_nC|2|/8.3/|1|VDS 50 V, ID 20 A, VGS 4.5 V
+td_on_ns|2|/11/22|1|VDS 50 V, VGS 10 V, RL 5 ohm, RG 1 ohm
+tr_ns|2|/12/24|1|VDS 50 V, VGS 10 V, RL 5 ohm, RG 1 ohm
+td_off_ns|2|/34/65|1|VDS 50 V, VGS 10 V, RL 5 ohm, RG 1 ohm
+tf_ns|2|/9/18|1|VDS 50 V, VGS 10 V, RL 5 ohm, RG 1 ohm
+trr_ns|2|/49/95|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/54/105|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.2/0.95/1.9|1|f 1 MHz
+qoss_nC|2|/61/92|1|VDS 50 V, VGS 0 V
+theta_ja_K_W|1|//65|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+qg_4V5_nC|2|/19.5/29.5|1|VDS 50 V, ID 20 A, VGS 4.5 V
+
+# SiS412DN-T1-GE3
+file: lcsc/C111309
+polarity: N
+package: VI_1212_8
+pkg_page: 12
+revision: S09-0135-Rev. C, 02-Feb-09
+family: Vishay SiS series TrenchFET MOSFET
+curves: {'tol': 0.02, 'crossing': 'vertices', 'temp': '10/7.8 4.5/7.8', 'diode_t': (150, 25), 'vgs_current': 'ID 7.8 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//12|1|continuous, TC 70 C, package limited
+idsm_A|1|//8.7|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//7|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//30|1|pulsed
+is_A|1|//12|1|continuous body diode current, TC 25 C, package limited
+ias_A|1|//5|1|single pulse
+eas_J|1|//1.25|0.001|single pulse
+pd_tc25_W|1|//15.6|1|TC 25 C
+pd_tc70_W|1|//10|1|TC 70 C
+pdsm_W|1|//3.2|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//2|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/32/39|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_jc_K_W|1|/6.5/8|1|junction to case, steady state
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_10V_mohm|2|/0.020/0.024|1000|VGS 10 V, ID 7.8 A, TJ 25 C
+rds_on_mohm|2|/0.024/0.030|1000|VGS 4.5 V, ID 7 A, TJ 25 C
+gfs_S|2|/17/|1|VDS 10 V, ID 7.8 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 6.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/435/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/95/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/42/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/8/12|1|VDS 15 V, ID 7.8 A, VGS 10 V
+qg_nC|2|/3.8/6|1|VDS 15 V, ID 7.8 A, VGS 4.5 V
+qgs_nC|2|/1.4/|1|VDS 15 V, ID 7.8 A, VGS 4.5 V
+qgd_nC|2|/1.1/|1|VDS 15 V, ID 7.8 A, VGS 4.5 V
+td_on_ns|2|/15/25|1|VDS 15 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+tr_ns|2|/12/20|1|VDS 15 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+td_off_ns|2|/13/20|1|VDS 15 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+tf_ns|2|/10/15|1|VDS 15 V, VGS 4.5 V, RL 2.4 ohm, RG 1 ohm
+trr_ns|2|/15/25|1|IF 6.3 A, di/dt 100 A/us
+qrr_nC|2|/7/12|1|IF 6.3 A, di/dt 100 A/us
+rg_ohm|2|1.5/3.2/4.5|1|f 1 MHz
+theta_ja_K_W|1|//81|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+
+# TP0610K-T1-GE3
+file: lcsc/C193222
+polarity: P
+package: VI_SOT23
+pkg_page: 7
+revision: S10-1476-Rev. H, 05-Jul-10
+family: Vishay TP0610 series TrenchFET MOSFET
+curves: {'diode_t': (125, 25, -55), 'temp': '10/0.5 4.5/0.025', 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'The RDS(on) against VGS figure has a curve for each drain current; the curves were not told apart.', 'diode': 'The current axis of the figure on p. 4 is printed "A" from 1 to 1000, for a part rated 0.8 A pulsed; no other number of the sheet proves the scale, so the curves are left out.'}, 'figures': {'cap': (3, 3, 'Capacitance'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-Source Voltage')}}
+ambiguity: figure|body_diode_vf_V|p. 4, "Source-Drain Diode Forward Voltage": current axis 1 to 1000 "A"; p. 1: 0.8 A pulsed|the curves are left out
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//185|0.001|continuous, TA 25 C
+id_100C_A|1|//115|0.001|continuous, TA 100 C
+idm_A|1|//800|0.001|pulsed
+pd_W|1|//350|0.001|TA 25 C
+pd_100C_W|1|//140|0.001|TA 100 C
+theta_ja_K_W|1|//350|1|junction to ambient, FR4 board
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//200|1|VGS 10 V, VDS 0 V
+idss_uA|2|//25|0.001|VDS 60 V, VGS 0 V
+idss_85C_uA|2|//250|0.001|VDS 60 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|//6|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_4V5_mohm|2|//10|1000|VGS 4.5 V, ID 25 mA, TJ 25 C
+rds_on_125C_mohm|2|//9|1000|VGS 10 V, ID 0.5 A, TJ 125 C
+gfs_S|2|80//|0.001|VDS 10 V, ID 0.1 A
+body_diode_vf_V|2|//1.4|1|IS 0.2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/23/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/10/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.7/|1|VDS 30 V, ID 0.5 A, VGS 15 V
+qgs_nC|2|/0.26/|1|VDS 30 V, ID 0.5 A, VGS 15 V
+qgd_nC|2|/0.46/|1|VDS 30 V, ID 0.5 A, VGS 15 V
+td_on_ns|2|/20/|1|VDS 25 V, VGS 10 V, RL 150 ohm, RG 10 ohm
+td_off_ns|2|/35/|1|VDS 25 V, VGS 10 V, RL 150 ohm, RG 10 ohm
+
+# Si2312CDS-T1-GE3
+file: lcsc/C142518
+polarity: N
+package: VI_SOT23_BARE
+pkg_page: 1
+revision: S10-0641-Rev. A, 22-Mar-10
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 10 V, ID 5 A (the middle one of three curves)', 'temp': '2.5/4.7 4.5/5', 'diode_t': (150, 25), 'vgs_current': 'ID 5 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//6|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//5.1|1|continuous, TC 70 C
+idsm_A|1|//5|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+idsm_70C_A|1|//4|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+idm_A|1|//20|1|pulsed
+is_A|1|//1.75|1|continuous body diode current, TC 25 C
+ism_A|2|//20|1|pulsed body diode current
+pd_tc25_W|1|//2.1|1|TC 25 C
+pd_tc70_W|1|//1.3|1|TC 70 C
+pdsm_W|1|//1.25|1|TA 25 C, 1 in x 1 in FR4 board, t = 5 s
+pdsm_70C_W|1|//0.8|1|TA 70 C, 1 in x 1 in FR4 board, t = 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_5s_K_W|1|/80/100|1|junction to ambient, t < 5 s, 1 in x 1 in FR4 board
+theta_jl_K_W|1|/40/60|1|junction to foot (drain), steady state
+theta_ja_K_W|1|//125|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_70C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 70 C
+rds_on_mohm|2|/0.0265/0.0318|1000|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.0296/0.0356|1000|VGS 2.5 V, ID 4.7 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.0345/0.0414|1000|VGS 1.8 V, ID 4.3 A, TJ 25 C
+gfs_S|2|/24/|1|VDS 10 V, ID 5 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/865/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/105/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_5V_nC|2|/12/18|1|VDS 10 V, ID 5 A, VGS 5 V
+qg_nC|2|/8.8/14|1|VDS 10 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/1.1/|1|VDS 10 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/0.7/|1|VDS 10 V, ID 5 A, VGS 4.5 V
+rg_ohm|2|0.5/2.4/4.8|1|f 1 MHz
+td_on_ns|2|/8/16|1|VDS 10 V, VGS 4.5 V, RL 2.2 ohm, RG 1 ohm
+tr_ns|2|/17/26|1|VDS 10 V, VGS 4.5 V, RL 2.2 ohm, RG 1 ohm
+td_off_ns|2|/31/47|1|VDS 10 V, VGS 4.5 V, RL 2.2 ohm, RG 1 ohm
+tf_ns|2|/8/16|1|VDS 10 V, VGS 4.5 V, RL 2.2 ohm, RG 1 ohm
+trr_ns|2|/12/20|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/5/10|1|IF 4 A, di/dt 100 A/us
+
+# SiHP065N60E-GE3
+file: lcsc/C3290445
+polarity: N
+package: VI_TO220_BARE
+pkg_page: 1
+revision: S22-0949-Rev. E, 21-Nov-2022
+family: Vishay SiHP series E Series Power MOSFET
+curves: {'accept': {'capacitance_vs_vds': 'the rise by 11 % between 0 and 1.2 V is as drawn'}, 'temp': '10/16', 'diode_t': (150, 25), 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'The sheet has no RDS(on) against VGS figure.'}, 'figures': {'rds_t': (3, 1, 'Fig. 4 - Normalized On-Resistance vs. Temperature'), 'cap': (3, 3, 'Fig. 5 - Typical Capacitance vs. Drain-to-Source Voltage'), 'diode': (4, 2, 'Fig. 8 - Typical Source-Drain Diode Forward Voltage')}}
+vds_max_V|1|//600|1|TC 25 C
+vgs_max_V|1|//30|1|TC 25 C
+id_A|1|//40|1|continuous, VGS 10 V, TC 25 C
+id_tc100_A|1|//25|1|continuous, VGS 10 V, TC 100 C
+idm_A|1|//116|1|pulsed
+eas_J|1|//226|0.001|single pulse, VDD 120 V, start 25 C, L 28.2 mH, RG 25 ohm, IAS 4 A
+pd_tc25_W|1|//250|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|2|//62|1|junction to ambient
+theta_jc_K_W|2|//0.5|1|junction to case (drain)
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|3//5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 480 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/0.057/0.065|1000|VGS 10 V, ID 16 A, TJ 25 C
+gfs_S|2|/12/|1|VDS 20 V, ID 16 A
+body_diode_vf_V|2|//1.2|1|IS 16 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2700/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|2|/102/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 100 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/93/|1|VDS 0 V to 480 V, VGS 0 V
+co_tr_pF|2|/593/|1|VDS 0 V to 480 V, VGS 0 V
+qg_nC|2|/49/74|1|VDS 480 V, ID 16 A, VGS 10 V
+qgs_nC|2|/19/|1|VDS 480 V, ID 16 A, VGS 10 V
+qgd_nC|2|/15/|1|VDS 480 V, ID 16 A, VGS 10 V
+td_on_ns|2|/28/56|1|VDS 480 V, VGS 10 V, ID 16 A, RG 9.1 ohm
+tr_ns|2|/46/92|1|VDS 480 V, VGS 10 V, ID 16 A, RG 9.1 ohm
+td_off_ns|2|/54/108|1|VDS 480 V, VGS 10 V, ID 16 A, RG 9.1 ohm
+tf_ns|2|/13/26|1|VDS 480 V, VGS 10 V, ID 16 A, RG 9.1 ohm
+rg_ohm|2|0.3/0.7/1.4|1|f 1 MHz, open drain
+is_A|2|//40|1|continuous body diode current
+ism_A|2|//116|1|pulsed body diode current
+trr_ns|2|/382/764|1|IF 16 A, di/dt 100 A/us, VR 400 V
+qrr_nC|2|/7.1/14.2|1000|IF 16 A, di/dt 100 A/us, VR 400 V
+irrm_A|2|/34/|1|IF 16 A, di/dt 100 A/us, VR 400 V
+
+# Si2315BDS-T1-E3
+file: lcsc/C553960
+polarity: P
+package: VI_SOT23
+pkg_page: 7
+revision: S-80642-Rev. E, 24-Mar-08
+family: Vishay Si23xx series TrenchFET MOSFET
+curves: {'rules': True, 'gate_at': 'VDS 6 V, ID 3.5 A', 'temp': '4.5/3.5', 'diode_t': (150, 25), 'vgs_t': (25,), 'vgs_current': 'ID 3.5 A', 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+theta_ja_5s_K_W|1|/85/105|1|junction to ambient, t < 5 s, surface mounted on FR4 board
+theta_jl_K_W|1|/60/75|1|junction to lead, foot or solder point, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|12//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.45//0.90|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 12 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 12 V, VGS 0 V, TJ 55 C
+rds_on_2V5_mohm|2|/0.050/0.065|1000|VGS 2.5 V, ID 3.4 A, TJ 25 C
+rds_on_mohm|2|/0.040/0.050|1000|VGS 4.5 V, ID 3.85 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.071/0.100|1000|VGS 1.8 V, ID 2.7 A, TJ 25 C
+gfs_S|2|/7/|1|VDS 5 V, ID 3.85 A
+body_diode_vf_V|2|//1.2|1|IS 1.6 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/715/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/275/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/200/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8/15|1|VDS 6 V, ID 3.85 A, VGS 4.5 V
+qgs_nC|2|/1.1/|1|VDS 6 V, ID 3.85 A, VGS 4.5 V
+qgd_nC|2|/2.3/|1|VDS 6 V, ID 3.85 A, VGS 4.5 V
+td_on_ns|2|/15/20|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+tr_ns|2|/35/50|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+td_off_ns|2|/50/70|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+tf_ns|2|/50/75|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//3.0|1|continuous, TA 25 C, steady state, surface mounted on FR4 board
+id_70C_A|1|//2.45|1|continuous, TA 70 C, steady state, surface mounted on FR4 board
+id_5s_A|1|//3.85|1|TA 25 C, t = 5 s, surface mounted on FR4 board
+id_5s_70C_A|1|//3.0|1|TA 70 C, t = 5 s, surface mounted on FR4 board
+idm_A|1|//12|1|pulsed
+is_A|1|//0.62|1|continuous body diode current, steady state, surface mounted on FR4 board
+is_5s_A|1|//1.0|1|body diode current, t = 5 s, surface mounted on FR4 board
+pd_W|1|//0.75|1|TA 25 C, steady state, surface mounted on FR4 board
+pd_70C_W|1|//0.48|1|TA 70 C, steady state, surface mounted on FR4 board
+pd_5s_W|1|//1.19|1|TA 25 C, t = 5 s, surface mounted on FR4 board
+pd_5s_70C_W|1|//0.76|1|TA 70 C, t = 5 s, surface mounted on FR4 board
+theta_ja_K_W|1|/130/166|1|junction to ambient, steady state, surface mounted on FR4 board
+
+# SiSS23DN-T1-GE3
+file: lcsc/C222439
+ambiguity_c: figure|coss_pF crss_pF|the table on p. 2 prints Coss 835 pF and Crss 900 pF at 15 V, and the capacitance figure on p. 3 writes Crss over and Coss under two curves that nearly touch; Crss is a part of Coss and cannot exceed it|the larger value and the upper curve as Coss, the smaller value and the lower curve as Crss
+ambiguity: document|is_A|p. 1 prints a continuous diode current of 47.5 A at TC 25 C, p. 2 prints 50 A, limited by the package|47.5 A, the lower
+polarity: P
+package: VI_1212_8S
+pkg_page: 8
+revision: S13-1162-Rev. A, 13-May-13
+family: Vishay SiS series TrenchFET MOSFET
+curves: {'gate_at': 'VDS 10 V, ID 20 A (the middle one of three curves)', 'temp': '4.5/20 2.5/20 1.8/20', 'diode_t': (150, 25), 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//50|1|continuous, TC 25 C, limited by the package
+id_tc70_A|1|//50|1|continuous, TC 70 C, limited by the package
+idsm_A|1|//27|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//21|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//200|1|pulsed, t = 100 us
+is_A|1|//47.5|1|continuous body diode current, TC 25 C
+ias_A|1|//23|1|single pulse, L 0.1 mH
+eas_J|1|//26|0.001|single pulse, L 0.1 mH
+pd_tc25_W|1|//57|1|TC 25 C
+pd_tc70_W|1|//36|1|TC 70 C
+pdsm_W|1|//4.8|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//3|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-50//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|2|/21/26|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_ja_K_W|2|//63|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+theta_jc_K_W|2|/1.7/2.2|1|junction to case, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.0035/0.0045|1000|VGS 4.5 V, ID 20 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.0051/0.0063|1000|VGS 2.5 V, ID 10 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.0081/0.0115|1000|VGS 1.8 V, ID 10 A, TJ 25 C
+gfs_S|2|/44/|1|VDS 10 V, ID 20 A
+ism_A|2|//200|1|pulsed body diode current, t = 100 us
+body_diode_vf_V|2|/0.8/1.2|1|IS 10 A, TJ 25 C
+ciss_pF|2|/8840/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/900/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/835/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/195/300|1|VDS 15 V, ID 20 A, VGS 10 V
+qg_nC|2|/93/140|1|VDS 15 V, ID 20 A, VGS 4.5 V
+qgs_nC|2|/12/|1|VDS 15 V, ID 20 A, VGS 4.5 V
+qgd_nC|2|/21/|1|VDS 15 V, ID 20 A, VGS 4.5 V
+td_on_ns|2|/45/90|1|VDS 10 V, VGS 4.5 V, RL 1 ohm, RG 1 ohm
+tr_ns|2|/50/100|1|VDS 10 V, VGS 4.5 V, RL 1 ohm, RG 1 ohm
+td_off_ns|2|/140/280|1|VDS 10 V, VGS 4.5 V, RL 1 ohm, RG 1 ohm
+tf_ns|2|/50/100|1|VDS 10 V, VGS 4.5 V, RL 1 ohm, RG 1 ohm
+trr_ns|2|/30/60|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/15/30|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|0.5/2.6/5.2|1|f 1 MHz
+
+# SI7232DN-T1-GE3
+file: lcsc/C144854
+polarity: N
+package: VI_1212_8_DUAL
+pkg_page: 12
+revision: S15-0931-Rev. C, 27-Apr-15
+family: Vishay Si7xxx series TrenchFET MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'crossing': 'vertices', 'gate_at': 'VDS 16 V, ID 10 A', 'temp': '4.5/10', 'diode_t': (150, 25), 'vgs_current': 'ID 10 A', 'vgs_t': (25, 125), 'figures': {'cap': (3, 3, 'Capacitance'), 'gate': (3, 4, 'Gate Charge'), 'rds_t': (3, 5, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 0, 'Source-Drain Diode Forward Voltage'), 'rds_v': (4, 1, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//25|1|continuous, TC 25 C, package limited
+id_tc70_A|1|//23.8|1|continuous, TC 70 C
+idsm_A|1|//10|1|continuous, TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+idsm_70C_A|1|//8|1|continuous, TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+idm_A|1|//40|1|pulsed
+is_A|1|//19|1|continuous body diode current, TC 25 C
+ias_A|1|//15|1|single pulse, L 0.1 mH
+eas_J|1|//11|0.001|single pulse, L 0.1 mH
+pd_tc25_W|1|//23|1|TC 25 C
+pd_tc70_W|1|//14.8|1|TC 70 C
+pdsm_W|1|//2.6|1|TA 25 C, 1 in x 1 in FR4 board, t = 10 s
+pdsm_70C_W|1|//1.7|1|TA 70 C, 1 in x 1 in FR4 board, t = 10 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_10s_K_W|1|/38/48|1|junction to ambient, t < 10 s, 1 in x 1 in FR4 board
+theta_ja_K_W|1|//94|1|junction to ambient, steady state, 1 in x 1 in FR4 board (table note)
+theta_jc_K_W|1|/4.3/5.4|1|junction to case, steady state
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 20 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.0135/0.0164|1000|VGS 4.5 V, ID 10 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.0160/0.0200|1000|VGS 2.5 V, ID 9 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.0190/0.0240|1000|VGS 1.8 V, ID 8.2 A, TJ 25 C
+gfs_S|2|/47/|1|VDS 10 V, ID 10 A
+ism_A|2|//40|1|pulsed body diode current
+body_diode_vf_V|2|/0.81/1.2|1|IS 8 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1220/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/180/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_8V_nC|2|/21/32|1|VDS 15 V, ID 10 A, VGS 8 V
+qg_nC|2|/12/18|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/2/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qgd_nC|2|/1.3/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+td_on_ns|2|/10/15|1|VDS 10 V, VGS 4.5 V, RL 1.25 ohm, RG 1 ohm
+tr_ns|2|/10/15|1|VDS 10 V, VGS 4.5 V, RL 1.25 ohm, RG 1 ohm
+td_off_ns|2|/35/55|1|VDS 10 V, VGS 4.5 V, RL 1.25 ohm, RG 1 ohm
+tf_ns|2|/10/15|1|VDS 10 V, VGS 4.5 V, RL 1.25 ohm, RG 1 ohm
+trr_ns|2|/20/30|1|IF 8 A, di/dt 100 A/us
+qrr_nC|2|/15/25|1|IF 8 A, di/dt 100 A/us
+rg_ohm|2|/1.8/3.6|1|f 1 MHz
+
+# SQJB90EP-T1_GE3
+file: lcsc/C727731
+polarity: N
+package: VI_SO8L_DUAL
+pkg_page: 9
+revision: S16-1733-Rev. A, 29-Aug-16
+family: Vishay SQJ series automotive TrenchFET MOSFET
+dual: The sheet gives the drain current per transistor ("per leg"); it does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'crossing': 'vertices', 'gate_at': 'VDS 40 V, ID 1.5 A', 'temp': '10/5', 'diode_t': (150, 25), 'vgs_current': 'the figure states no ID', 'vgs_t': (25, 150), 'figures': {'cap': (3, 4, 'Capacitance'), 'gate': (3, 5, 'Gate Charge'), 'rds_t': (4, 0, 'On-Resistance vs. Junction Temperature'), 'diode': (4, 1, 'Source Drain Diode Forward Voltage'), 'rds_v': (4, 2, 'On-Resistance vs. Gate-to-Source Voltage')}}
+vds_max_V|1|//80|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//30|1|continuous, per transistor, TC 25 C, package limited
+id_125C_A|1|//18|1|continuous, per transistor, TC 125 C
+idm_A|1|//80|1|pulsed, up to 300 us, duty up to 2 %
+is_A|1|//30|1|continuous body diode current, package limited
+ias_A|1|//22|1|single pulse, L 0.1 mH
+eas_J|1|//24|0.001|single pulse, L 0.1 mH
+pd_tc25_W|1|//48|1|TC 25 C
+pd_tc125_W|1|//16|1|TC 125 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+theta_ja_K_W|1|//85|1|junction to ambient, 1 in square FR4 board
+theta_jc_K_W|1|//3.1|1|junction to case (drain)
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.5/3.0/3.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+idss_125C_uA|2|//50|1|VDS 80 V, VGS 0 V, TJ 125 C
+idss_175C_uA|2|//150|1|VDS 80 V, VGS 0 V, TJ 175 C
+rds_on_mohm|2|/0.0179/0.0215|1000|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_125C_mohm|2|//0.0353|1000|VGS 10 V, ID 10 A, TJ 125 C
+rds_on_175C_mohm|2|//0.0439|1000|VGS 10 V, ID 10 A, TJ 175 C
+gfs_S|2|/24/|1|VDS 15 V, ID 10 A
+ism_A|2|//80|1|pulsed body diode current, up to 300 us, duty up to 2 %
+body_diode_vf_V|2|/0.86/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/875/1200|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/445/600|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/25/35|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14/25|1|VDS 40 V, ID 1.5 A, VGS 10 V
+qgs_nC|2|/4/|1|VDS 40 V, ID 1.5 A, VGS 10 V
+qgd_nC|2|/3/|1|VDS 40 V, ID 1.5 A, VGS 10 V
+td_on_ns|2|/13/25|1|VDS 40 V, VGS 10 V, RL 26.7 ohm, RG 1 ohm
+tr_ns|2|/3/10|1|VDS 40 V, VGS 10 V, RL 26.7 ohm, RG 1 ohm
+td_off_ns|2|/21/40|1|VDS 40 V, VGS 10 V, RL 26.7 ohm, RG 1 ohm
+tf_ns|2|/22/40|1|VDS 40 V, VGS 10 V, RL 26.7 ohm, RG 1 ohm
+rg_ohm|2|0.18/0.41/0.65|1|f 1 MHz

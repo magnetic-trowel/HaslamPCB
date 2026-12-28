@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TIP41C (UTC)",
+ "manufacturer": "Unisonic Technologies",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "TIP41C (UTC): 100 V 6 A NPN power transistor in TO-220; hFE 15-75 (IC 3 A), VCE(sat) 1.5 V max (IC 6 A, IB 600 mA), no SPICE model.",
+ "family": "Unisonic Technologies TIP41C (UTC)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8da545a9b0924615a52a69b6ba6b836c.pdf?productCode=C93073",
+   "revision": "QW-R203-008.J, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "af893c89c204b6bb402c29a17ec5d591121e7923dbb72e59b32a1f9113415bea"
+  }
+ ],
+ "package": {
+  "name": "TO-220 (UTC)",
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E"
+  },
+  "loc": "p. 1 pin assignment",
+  "note": "The sheet has no dimensioned outline.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 100.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 100.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 6.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 10.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 2.0,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 65.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 2.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_300mA_ratio": {
+   "min": 30.0,
+   "cond": "IC 300 mA, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 15.0,
+   "max": 75.0,
+   "cond": "IC 3 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 3.0,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 1.5,
+   "cond": "IC 6 A, IB 600 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 6.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_on_V": {
+   "max": 2.0,
+   "cond": "IC 6 A, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 3.0,
+   "cond": "IC 500 mA, VCE 10 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iceo_mA": {
+   "max": 0.7,
+   "cond": "VCE 60 V, base open, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ices_uA": {
+   "max": 400.0,
+   "cond": "VCE 100 V, base shorted, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 1.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn (p. 3), but the grid lines do not stand where a logarithmic scale between the printed ends puts them; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn (p. 3), but the grid lines do not stand where a logarithmic scale between the printed ends puts them; not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the base voltage in saturation only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in the gain groups A (15 to 30), B (28 to 48) and C (45 to 75) at 3 A.",
+  "The same sheet covers TO-220F (22 W) and TO-252 (25 W)."
+ ]
+}

@@ -1,0 +1,809 @@
+# defaults
+trim: yes
+maker: Slkor
+
+# BSN20
+file: lcsc/C2965526
+polarity: N
+package: SL_SOT23_PADS
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Slkor BSN series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+theta_ja_K_W|1|//357|1|junction to ambient
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//300|0.001|continuous, TA 25 C
+idm_A|1|//1.5|1|pulsed
+pd_W|1|//350|0.001|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 50 V, VGS 0 V
+rds_on_mohm|2|/1.3/2.5|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+rds_on_4V5_mohm|2|/1.5/3.0|1000|VGS 4.5 V, ID 50 mA, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 0.1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/17.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/11.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.7/2.4|1|VDS 25 V, ID 0.3 A, VGS 10 V
+td_on_ns|2|/5/|1|VDS 25 V, VGS 10 V, ID 0.3 A, RG 6 ohm
+td_off_ns|2|/17/|1|VDS 25 V, VGS 10 V, ID 0.3 A, RG 6 ohm
+trr_ns|2|/30/|1|IF 0.3 A, VR 25 V, di/dt 100 A/us
+is_A|2|//100|0.001|continuous body diode current
+
+# BSS83
+file: lcsc/C42415153
+polarity: P
+package: SL_SOT23
+pkg_page: 4
+revision: Rev.1
+family: Slkor BSS series trench MOSFET
+curves: {'figures': {'cap': (3, 5, 'Fig6 Typical Capacitance Vs.Drain-Source Voltage')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The sheet has no gate-charge figure.', 'diode': 'The sheet has no body-diode figure.', 'rds_t': 'The two curves of Fig4 end on each other and could not be told apart by the reader; not read.'}, 'pieces': True}
+gap_transfer: The transfer figure on p. 3 is not read: the reader tells the temperatures apart at a small current, where these curves lie on each other; higher up they are apart and labelled.
+channel: {'output': (3, 0, 'Fig1. Typical Output Characteristics', (10.0, 6.0, 4.5, 4.0, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_10V_mohm output_10V rds_on_mohm output_4V5|at VGS 10 V and 0.33 A the output curve gives 5160 mohm (its VDS over its ID), the table 1400 mohm typical, 2000 maximum; at VGS 4.5 V the straight part of the output curve gives about 7000 mohm (0.8 V at 0.11 A; at the 0.27 A of the table the curve is past the knee), the table 2000 mohm typical, 3000 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|-50//150|1|operating junction and storage temperature
+is_A|1|//0.33|1|continuous body diode current, TC 25 C
+idm_A|1|//1.2|1|pulsed
+id_A|1|//0.33|1|continuous, TC 25 C
+pd_tc25_W|1|//0.35|1|TC 25 C
+theta_ja_K_W|1|//350|1|junction to ambient
+vgs_th_V|2|1.0/1.5/2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/1.4/2.0|1000|VGS 10 V, ID 0.33 A, TJ 25 C
+rds_on_mohm|2|/2.0/3.0|1000|VGS 4.5 V, ID 0.27 A, TJ 25 C
+body_diode_vf_V|2|//1.5|1|IS 0.24 A, TJ 25 C
+ciss_pF|2|/60/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/19/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/8/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.77/|1|VDS 30 V, ID 0.15 A, VGS 4.5 V
+qgs_nC|2|/0.57/|1|VDS 30 V, ID 0.15 A, VGS 4.5 V
+qgd_nC|2|/0.18/|1|VDS 30 V, ID 0.15 A, VGS 4.5 V
+td_on_ns|2|/2.5/|1|VDS 30 V, VGS 4.5 V, ID 0.15 A, RG 2.5 ohm
+tr_ns|2|/1/|1|VDS 30 V, VGS 4.5 V, ID 0.15 A, RG 2.5 ohm
+td_off_ns|2|/16/|1|VDS 30 V, VGS 4.5 V, ID 0.15 A, RG 2.5 ohm
+tf_ns|2|/8/|1|VDS 30 V, VGS 4.5 V, ID 0.15 A, RG 2.5 ohm
+
+# SL05P10A
+file: lcsc/C42380679
+polarity: P
+package: SL_SOT23_3L
+pkg_page: 4
+revision: Rev.1
+family: Slkor SL series split gate trench MOSFET
+curves: {'temp': '10/10', 'figures': {'output': (3, 0, 'Fig1. Typical Output Characteristics'), 'gate': (3, 1, 'Fig2. Typical Gate Charge Vs.Gate-Source Voltage'), 'rds_t': (3, 2, 'Fig3. Normalized On-Resistance Vs. Temperature'), 'cap': (3, 5, 'Fig6 Typical Capacitance Vs.Drain-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The sheet has no transfer figure.
+channel: {'output': (3, 0, 'Fig1. Typical Output Characteristics', (10.0, 6.0, 4.0, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|//150|1|junction temperature
+is_A|1|//5|1|continuous body diode current, TC 25 C
+idm_A|1|//28|1|pulsed
+id_A|1|//5|1|continuous, TC 25 C
+pd_tc25_W|1|//1.8|1|TC 25 C
+theta_ja_K_W|1|//315|1|junction to ambient
+vgs_th_V|2|1.0/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/155/200|1|VGS 10 V, ID 8 A, TJ 25 C
+rds_on_4V5_mohm|2|/170/250|1|VGS 4.5 V, ID 6 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 8 A, TJ 25 C
+ciss_pF|2|/1488/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/39/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/26.5/|1|VDS 50 V, ID 6 A, VGS 10 V
+qgs_nC|2|/6/|1|VDS 50 V, ID 6 A, VGS 10 V
+qgd_nC|2|/4/|1|VDS 50 V, ID 6 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 6 A, RG 4.5 ohm
+tr_ns|2|/45/|1|VDS 50 V, VGS 10 V, ID 6 A, RG 4.5 ohm
+td_off_ns|2|/227/|1|VDS 50 V, VGS 10 V, ID 6 A, RG 4.5 ohm
+tf_ns|2|/93/|1|VDS 50 V, VGS 10 V, ID 6 A, RG 4.5 ohm
+
+# SL0C100A
+file: lcsc/C42415157
+polarity: N
+package: SL_PDFN56
+pkg_page: 4
+revision: Rev.2
+family: Slkor SL series trench MOSFET
+curves: {'figures': {'rds_t': (3, 2, 'Fig3. Normalized On-Resistance Vs. Temperature'), 'gate': (3, 1, 'Fig2. Typical Gate Charge Vs.Gate-Source Voltage'), 'cap': (3, 4, 'Fig6 Typical Capacitance Vs.Drain-Source Voltage')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp_drive': 'VGS 10 V, ID not stated in the figure', 'gate_at': 'VDS 12.5 V, ID not stated in the figure', 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'diode': 'The sheet has no body-diode figure.'}, 'pieces': True}
+gap_transfer: The sheet has no transfer figure.
+channel: {'output': (3, 0, 'Fig1. Typical Output Characteristics', (10.0, 6.0, 5.0, 4.0, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+ambiguity: figure|rds_on_mohm output_10V|at VGS 10 V and 30 A the output curve gives 6.47 mohm (its VDS over its ID), the table 3.8 mohm typical, 4.6 maximum: the output figure on p. 3 and the table disagree|the table counts for RDS(on); the curves are kept as drawn. Neither is corrected.
+vds_max_V|1|//25|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+is_A|1|//100|1|continuous body diode current, TC 25 C
+idm_A|1|//460|1|pulsed
+id_A|1|//100|1|continuous, TC 25 C
+pd_tc25_W|1|//3.3|1|TC 25 C
+theta_ja_K_W|1|//89|1|junction to ambient
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|25//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 25 V, VGS 0 V
+rds_on_mohm|2|/3.8/4.6|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_4V5_mohm|2|/7.9/10|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 30 A, TJ 25 C
+ciss_pF|2|/1050/|1|VDS 12.5 V, VGS 0 V, f 1 MHz
+coss_pF|2|/220/|1|VDS 12.5 V, VGS 0 V, f 1 MHz
+crss_pF|2|/190/|1|VDS 12.5 V, VGS 0 V, f 1 MHz
+qg_nC|2|/33/|1|VDS 12.5 V, ID 30 A, VGS 10 V
+qgs_nC|2|/7/|1|VDS 12.5 V, ID 30 A, VGS 10 V
+qgd_nC|2|/11/|1|VDS 12.5 V, ID 30 A, VGS 10 V
+td_on_ns|2|/6/|1|VDS 12.5 V, VGS 10 V, ID 30 A, RG 2.5 ohm
+tr_ns|2|/20.5/|1|VDS 12.5 V, VGS 10 V, ID 30 A, RG 2.5 ohm
+td_off_ns|2|/19/|1|VDS 12.5 V, VGS 10 V, ID 30 A, RG 2.5 ohm
+tf_ns|2|/9/|1|VDS 12.5 V, VGS 10 V, ID 30 A, RG 2.5 ohm
+
+# SL0G150AG
+file: lcsc/C55318440
+polarity: N
+package: SL_PDFN56
+pkg_page: 4
+revision: Rev.2
+family: Slkor SL series split gate trench MOSFET
+curves: {'temp': '10/?', 'figures': {'output': (3, 0, 'Fig1. Typical Output Characteristics'), 'gate': (3, 1, 'Fig2. Typical Gate Charge Vs.Gate-Source Voltage'), 'rds_t': (3, 2, 'Fig3. Normalized On-Resistance Vs. Temperature'), 'cap': (3, 4, 'Fig6 Typical Capacitance Vs.Drain-Source')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The sheet has no transfer figure.
+channel: {'output': (3, 0, 'Fig1. Typical Output Characteristics', (10.0, 6.0, 4.5, 3.5, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.006, 'crossing': True}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|//150|1|junction temperature
+is_A|1|//150|1|continuous body diode current, TC 25 C
+idm_A|1|//600|1|pulsed
+id_A|1|//150|1|continuous, TC 25 C
+pd_tc25_W|1|//113|1|TC 25 C
+theta_ja_K_W|1|//40|1|junction to ambient
+vgs_th_V|2|1.0//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/2.2/2.8|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/3.0/4.0|1|VGS 4.5 V, ID 15 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 10 A, TJ 25 C
+ciss_pF|2|/4320/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1510/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/71/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/17/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/11/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/15/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/47/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/53/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/19/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+
+# SL100N03D
+file: lcsc/C19632491
+polarity: N
+package: SL_DPAK_DPAK
+pkg_page: 8
+revision: Rev.1
+family: Slkor SL series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 4 is a picture, not a drawing; not read.
+ciss_pF|3|/3270/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/358/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/315/|1|VDS 15 V, VGS 0 V, f 1 MHz
+theta_jc_K_W|2|//1.78|1|junction to case
+vds_max_V|2|//30|1|TC 25 C
+vgs_max_V|2|//±20|1|TC 25 C
+id_A|2|//100|1|continuous, TC 25 C
+id_tc100_A|2|//65|1|continuous, TC 100 C
+idm_A|2|//400|1|pulsed
+pd_tc25_W|2|//70|1|TC 25 C
+eas_J|2|//272|0.001|single pulse
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0//2.2|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|3|/3.2/4.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|3|/5.3/7.0|1|VGS 4.5 V, ID 15 A, TJ 25 C
+body_diode_vf_V|3|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+qg_nC|3|/62/|1|VDS 10 V, ID 30 A, VGS 10 V
+qgs_nC|3|/30/|1|VDS 10 V, ID 30 A, VGS 10 V
+qgd_nC|3|/3.2/|1|VDS 10 V, ID 30 A, VGS 10 V
+td_on_ns|3|/12/|1|VDS 10 V, VGS 10 V, ID 30 A, RL 3 ohm
+tr_ns|3|/110/|1|VDS 10 V, VGS 10 V, ID 30 A, RL 3 ohm
+td_off_ns|3|/56/|1|VDS 10 V, VGS 10 V, ID 30 A, RL 3 ohm
+tf_ns|3|/100/|1|VDS 10 V, VGS 10 V, ID 30 A, RL 3 ohm
+trr_ns|3|/20/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|3|/10/|1|IF 20 A, di/dt 100 A/us
+is_A|3|//100|1|continuous body diode current
+
+# SL10N06A
+file: lcsc/C2965541
+polarity: N
+package: SL_SOT223
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Slkor SL series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+theta_ja_K_W|1|//105|1|junction to ambient
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//10|1|continuous, TA 25 C
+idm_A|1|//33|1|pulsed
+pd_tc25_W|1|//1.2|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/30/35|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|2|/35/45|1|VGS 4.5 V, ID 4 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1018/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/70/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/62/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/26/|1|VDS 30 V, ID 10 A, VGS 10 V
+qgs_nC|2|/5.4/|1|VDS 30 V, ID 10 A, VGS 10 V
+qgd_nC|2|/6.5/|1|VDS 30 V, ID 10 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 1 ohm, RG 3 ohm
+tr_ns|2|/20/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 1 ohm, RG 3 ohm
+td_off_ns|2|/29/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 1 ohm, RG 3 ohm
+tf_ns|2|/22/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 1 ohm, RG 3 ohm
+qrr_nC|2|/11.7/|1|IF 20 A, di/dt 500 A/us
+trr_ns|2|/23/|1|IF 20 A, di/dt 500 A/us
+is_A|2|//3.0|1|continuous body diode current
+
+# SL10N10A
+file: lcsc/C2965540
+polarity: N
+package: SL_SOT223
+pkg_page: 5
+revision: undated (the sheet prints no revision)
+family: Slkor SL series trench MOSFET
+curves: {'temp': '10/?', 'figures': {'output': (3, 0, 'Fig1. Typical Output Characteristics'), 'transfer': (3, 1, 'Fig2. Typical Transfer Characteristic'), 'rds_t': (3, 2, 'Fig3. Normalized On-Resistance Vs. Temperature'), 'gate': (3, 4, 'Fig5. Typical Gate Charge Vs.Gate-Source Voltage'), 'cap': (3, 5, 'Fig6 Typical Capacitance Vs.Drain-Source')}, 'skip': {'cap': 'The capacitance figure on p. 3 and the table disagree (coss_pF: figure 70.04, table 33); the curve is left out.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}, 'gate_at': 'VDS 50 V, the figure states no ID'}
+channel: {'transfer': (3, 1, 'Fig2. Typical Transfer Characteristic', 'the figure states no VDS', (25, 125)), 'way': {'tol': 0.006, 'crossing': True}}
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|//150|1|junction temperature
+is_A|1|//15|1|continuous body diode current, TC 25 C
+idm_A|1|//35|1|pulsed
+id_A|1|//10|1|continuous, TC 25 C
+pd_tc25_W|1|//3.1|1|TC 25 C
+theta_ja_K_W|1|//40|1|junction to ambient
+vgs_th_V|2|1/1.9/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/80/95|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/93/120|1|VGS 4.5 V, ID 8 A, TJ 25 C
+body_diode_vf_V|2|/0.9/1.2|1|IS 15 A, TJ 25 C
+ciss_pF|2|/1070/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/33/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/26/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/5.4/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/5.8/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/7/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/24/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/25/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/31/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+
+# SL15N65CD
+file: lcsc/C5632290
+polarity: N
+package: SL_DPAK_TOL
+pkg_page: 6
+revision: Rev.1
+family: Slkor SL series super junction MOSFET
+curves: {'figures': {'rds_t': (4, 1, 'Figure 8. On-Resistance Variation vs Temperature'), 'diode': (3, 3, 'Figure 4. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'cap': (3, 4, 'Figure 5. Capacitance Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 25), 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The two curves of Figure 6 share their first part and were not told apart; not read.'}, 'pieces': True, 'cap_f': '250 kHz'}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (25, 150)), 'way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}, 'pieces': True, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (20.0, 10.0, 8.0, 7.0, 6.0, 5.5, 5.0, 4.5)), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+vds_max_V|1|//650|1|TC 25 C
+id_A|1|//15|1|continuous, TC 25 C
+id_tc100_A|1|//8|1|continuous, TC 100 C
+idm_A|1|//37.5|1|pulsed
+vgs_max_V|1|//±30|1|TC 25 C
+eas_J|1|//711|0.001|single pulse
+pd_tc25_W|1|//111|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|1|//1.13|1|junction to case
+theta_ja_K_W|1|//62.5|1|junction to ambient
+bvdss_V|2|650//|1|VGS 0 V, ID 0.25 A
+vgs_th_V|2|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|2|/2/|1|VDS 480 V, TJ 125 C
+rds_on_mohm|2|/238/280|1|VGS 10 V, ID 7.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 5.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/780/|1|VDS 400 V, VGS 0 V, f 1 MHz
+coss_pF|2|/23/|1|VDS 400 V, VGS 0 V, f 1 MHz
+qg_nC|2|/19.6/|1|VDS 400 V, ID 5.3 A, VGS 10 V
+qgs_nC|2|/3.7/|1|VDS 400 V, ID 5.3 A, VGS 10 V
+qgd_nC|2|/9.7/|1|VDS 400 V, ID 5.3 A, VGS 10 V
+td_on_ns|2|/7.6/|1|VDS 10 V, ID 5.3 A, RG 10 ohm
+tr_ns|2|/6.7/|1|VDS 10 V, ID 5.3 A, RG 10 ohm
+td_off_ns|2|/38.2/|1|VDS 10 V, ID 5.3 A, RG 10 ohm
+tf_ns|2|/8.4/|1|VDS 10 V, ID 5.3 A, RG 10 ohm
+trr_ns|2|/234/|1|IF 5.3 A, VDD 400 V, di/dt 100 A/us
+qrr_nC|2|/2.2/|1000|IF 5.3 A, VDD 400 V, di/dt 100 A/us
+rg_ohm|2|/1.1/|1|f 1 MHz
+is_A|2|//12.5|1|continuous body diode current
+
+# SL2301T
+file: lcsc/C42380675
+polarity: P
+package: SL_SOT523
+pkg_page: 4
+revision: Rev.1
+family: Slkor SL series trench MOSFET
+curves: {'raster': 'The grid of the figures is drawn like their curves and the reader could not separate them; not read.'}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±10|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+is_A|1|//2.3|1|continuous body diode current, TC 25 C
+idm_A|1|//5.2|1|pulsed
+id_A|1|//2.3|1|continuous, TC 25 C
+pd_tc25_W|1|//0.7|1|TC 25 C
+theta_ja_K_W|1|//178|1|junction to ambient
+vgs_th_V|2|0.4/0.62/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 10 V, VDS 0 V
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/90/130|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/105/150|1|VGS 2.5 V, ID 1.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/150/250|1|VGS 1.8 V, ID 1.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 2.5 A, TJ 25 C
+ciss_pF|2|/327/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/60/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/3.8/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgs_nC|2|/0.7/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+qgd_nC|2|/0.9/|1|VDS 10 V, ID 2 A, VGS 4.5 V
+td_on_ns|2|/6/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.8 ohm
+tr_ns|2|/31/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.8 ohm
+td_off_ns|2|/45/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.8 ohm
+tf_ns|2|/40/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.8 ohm
+
+# SL2310
+file: lcsc/C400798
+polarity: N
+package: SL_SOT23
+pkg_page: 6
+revision: undated (the sheet prints no revision)
+family: Slkor SL series MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 4 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+vgs_th_V|2|1.0/1.3/2.0|1|VDS = VGS, ID 250 uA
+rds_on_mohm|2|/78/105|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/95/125|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|3//|1|VDS 15 V, ID 2 A
+ciss_pF|2|/247/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/34/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/19.5/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6/|1|VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm
+tr_ns|2|/15/|1|VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm
+td_off_ns|2|/15/|1|VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm
+tf_ns|2|/10/|1|VDD 30 V, ID 1.5 A, VGS 10 V, RG 1 ohm
+qg_nC|2|/6/|1|VDS 30 V, ID 3 A, VGS 4.5 V
+qgs_nC|2|/1/|1|VDS 30 V, ID 3 A, VGS 4.5 V
+qgd_nC|2|/1.3/|1|VDS 30 V, ID 3 A, VGS 4.5 V
+is_A|2|//3|1|continuous body diode current
+theta_ja_K_W|1|//73.5|1|junction to ambient
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3|1|continuous, TA 25 C
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.7|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|1|60/65/|1|VGS 0 V, ID 250 uA
+idss_uA|1|//1|1|VDS 60 V, VGS 0 V
+body_diode_vf_V|2|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+
+# SL25N10
+file: lcsc/C2965548
+polarity: N
+package: SL_DPAK_B
+pkg_page: 3
+revision: undated (the sheet prints no revision)
+family: Slkor SL series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The sheet has no output figure.
+theta_jc_K_W|1|//4.4|1|junction to case
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//25|1|continuous, TA 25 C
+idm_A|1|//120|1|pulsed
+eas_J|1|//29|0.001|single pulse
+pd_W|1|//34|1|TA 25 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.1/1.8/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/35/45|1|VGS 10 V, ID 15 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2250/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/33/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/26/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/5.4/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/5.8/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/7/|1|VDS 50 V, VGS 10 V, RL 6.4 ohm, RG 3 ohm
+tr_ns|2|/24/|1|VDS 50 V, VGS 10 V, RL 6.4 ohm, RG 3 ohm
+td_off_ns|2|/24/|1|VDS 50 V, VGS 10 V, RL 6.4 ohm, RG 3 ohm
+tf_ns|2|/31/|1|VDS 50 V, VGS 10 V, RL 6.4 ohm, RG 3 ohm
+qrr_nC|2|/30.1/|1|IF 10 A, di/dt 100 A/us
+trr_ns|2|/40/|1|IF 10 A, di/dt 100 A/us
+is_A|2|//15|1|continuous body diode current
+
+# SL2P10A
+file: lcsc/C5223656
+polarity: P
+package: SL_SOT23
+pkg_page: 4
+revision: undated (the sheet prints no revision)
+family: Slkor SL series trench MOSFET
+curves: {'temp_drive': 'the figure states no VGS or ID', 'figures': {'output': (3, 0, 'Fig1. Typical Output Characteristics'), 'gate': (3, 1, 'Fig2. Typical Gate Charge Vs.Gate-Source Voltage'), 'rds_t': (3, 3, 'Fig4. Normalized On-Resistance Vs. Temperature'), 'cap': (3, 5, 'Fig6 Typical Capacitance Vs.Drain-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 3 is not read: its frame or curves were not found among the lines of the drawing.
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+is_A|1|//2|1|continuous body diode current, TC 25 C
+idm_A|1|//5|1|pulsed
+id_A|1|//2|1|continuous, TC 25 C
+pd_tc25_W|1|//1|1|TC 25 C
+theta_ja_K_W|1|//125|1|junction to ambient
+vgs_th_V|2|1/2/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_10V_mohm|2|/560/650|1|VGS 10 V, ID 1 A, TJ 25 C
+rds_on_mohm|2|/630/700|1|VGS 4.5 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 2 A, TJ 25 C
+ciss_pF|2|/553/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/29/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.5/|1|VDS 15 V, ID 0.5 A, VGS 4.5 V
+qgs_nC|2|/1.15/|1|VDS 15 V, ID 0.5 A, VGS 4.5 V
+qgd_nC|2|/1.5/|1|VDS 15 V, ID 0.5 A, VGS 4.5 V
+td_on_ns|2|/13.6/|1|VDS 50 V, VGS 10 V, ID 0.5 A, RG 3.3 ohm
+tr_ns|2|/6.8/|1|VDS 50 V, VGS 10 V, ID 0.5 A, RG 3.3 ohm
+td_off_ns|2|/34/|1|VDS 50 V, VGS 10 V, ID 0.5 A, RG 3.3 ohm
+tf_ns|2|/3/|1|VDS 50 V, VGS 10 V, ID 0.5 A, RG 3.3 ohm
+
+# SL403
+file: lcsc/C2999975
+polarity: P
+package: SL_DPAK_LAND
+pkg_page: 7
+revision: undated (the sheet prints no revision)
+family: Slkor SL series MOSFET; the sheet names no cell technology
+curves: {'figures': {'rds_v': (3, 4, 'Figure 5: On-Resistance vs. Gate-Source Voltage (Note E)'), 'diode': (3, 5, 'Figure 6: Body-Diode Characteristics (Note E)'), 'gate': (4, 0, 'Figure 7: Gate-Charge Characteristics'), 'cap': (4, 1, 'Figure 8: Capacitance Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'skip': {'rds_t': 'The two curves of Figure 4 lie on each other and could not be told apart; not read.'}}
+channel: {'transfer': (3, 1, 'Figure 2: Transfer Characteristics (Note E)', 'VDS 5 V', (25, 125)), 'output': (3, 0, 'Fig 1: On-Region Characteristics (Note E)', (10.0, 6.0, 5.0, 4.5, 4.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+theta_ja_K_W|1|//50|1|junction to ambient, steady state
+theta_ja_10s_K_W|1|//20|1|junction to ambient, t at most 10 s
+idsm_A|1|//15|1|continuous, TA 25 C
+idsm_70C_A|1|//12|1|continuous, TA 70 C
+theta_jc_K_W|1|//1.6|1|junction to case
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±25|1|TA 25 C
+id_A|1|//70|1|continuous, TC 25 C
+id_tc100_A|1|//55|1|continuous, TC 100 C
+idm_A|1|//200|1|pulsed
+pd_tc25_W|1|//90|1|TC 25 C
+pd_tc100_W|1|//45|1|TC 100 C
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+pdsm_W|1|//2.5|1|TA 25 C
+pdsm_70C_W|1|//1.6|1|TA 70 C
+ias_A|1|//50|1|single pulse
+eas_J|1|//125|0.001|single pulse
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.5/2.5/3.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/5.1/6.2|1|VGS 20 V, ID 20 A, TJ 25 C
+rds_on_125C_mohm|2|/7.6/9.2|1|VGS 20 V, ID 20 A, TJ 125 C
+rds_on_10V_mohm|2|/6.2/8|1|VGS 10 V, ID 20 A, TJ 25 C
+gfs_S|2|/42/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|/0.7/1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|2310/2890/3500|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|410/585/760|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|280/470/660|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|40/51/61|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|2|10/12/14|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|10/16/22|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/16/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tr_ns|2|/12/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+td_off_ns|2|/45/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tf_ns|2|/22/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+trr_ns|2|14/18/22|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|9/11/13|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|1.9/3.8/5.7|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//70|1|continuous body diode current
+
+# SL4407A
+file: lcsc/C2965536
+polarity: P
+package: SL_SO8_PADS
+pkg_page: 6
+revision: undated (the sheet prints no revision)
+family: Slkor SL series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12|1|continuous, TA 25 C
+idm_A|1|//55|1|pulsed
+eas_J|1|//105|0.001|single pulse
+pd_W|1|//3.2|1|TA 25 C
+theta_ja_K_W|1|//39|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.7/2.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/9.0/11|1|VGS 20 V, ID 12 A, TJ 25 C
+rds_on_10V_mohm|2|/10.2/13|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_6V_mohm|2|/12.3/17|1|VGS 6 V, ID 8 A, TJ 25 C
+rds_on_4V5_mohm|2|/16/27|1|VGS 4.5 V, ID 8 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 12 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2152/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/308/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/242/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/40.1/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|2|/8.4/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|2|/8.6/|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|2|/8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+tr_ns|2|/19/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+td_off_ns|2|/75/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+tf_ns|2|/46/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+qrr_nC|2|/7.8/|1|IF 12 A, di/dt 100 A/us
+trr_ns|2|/18/|1|IF 12 A, di/dt 100 A/us
+
+# SL4459A
+file: lcsc/C48392755
+polarity: P
+package: SL_SO8
+pkg_page: 4
+revision: Rev.1
+family: Slkor SL series trench MOSFET
+curves: {'figures': {'rds_t': (3, 2, 'Fig3. Normalized On-Resistance Vs. Temperature')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp_drive': 'VGS 10 V, ID not stated in the figure', 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'diode': 'The sheet has no body-diode figure.', 'gate': 'The grid of Fig2 is drawn like its curve and the reader could not separate them; not read.', 'cap': 'The grid of Fig6 is drawn like its curves and the reader could not separate them; not read.'}}
+gap_transfer: The sheet has no transfer figure.
+channel: {'output': (3, 0, 'Fig1. Typical Output Characteristics', (10.0, 8.0, 5.0, 4.5, 4.0, 3.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+tj_max_C|1|//150|1|junction temperature
+is_A|1|//6.5|1|continuous body diode current, TC 25 C
+idm_A|1|//30|1|pulsed
+id_A|1|//6.5|1|continuous, TC 25 C
+pd_tc25_W|1|//3.1|1|TC 25 C
+theta_ja_K_W|1|//40|1|junction to ambient
+vgs_th_V|2|1/1.8/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/33/46|1|VGS 10 V, ID 6.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/50/72|1|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 6.5 A, TJ 25 C
+ciss_pF|2|/520/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/100/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/65/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.2/|1|VDS 15 V, ID 6.5 A, VGS 10 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 6.5 A, VGS 10 V
+qgd_nC|2|/2.2/|1|VDS 15 V, ID 6.5 A, VGS 10 V
+td_on_ns|2|/7.5/|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 3 ohm
+tr_ns|2|/5.5/|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 3 ohm
+td_off_ns|2|/19/|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 3 ohm
+tf_ns|2|/7/|1|VDS 15 V, VGS 10 V, ID 6.5 A, RG 3 ohm
+
+# SL50P06D
+file: lcsc/C5330390
+polarity: P
+package: SL_DPAK_ABC
+pkg_page: 6
+revision: undated (the sheet prints no revision)
+family: Slkor SL series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+gap_transfer: The transfer figure on p. 3 is a picture, not a drawing; not read.
+gap_output: The output figure on p. 3 is a picture, not a drawing; not read.
+theta_jc_K_W|1|//0.46|1|junction to case
+vds_max_V|1|//60|1|TC 25 C
+vgs_max_V|1|//±20|1|TC 25 C
+id_A|1|//50|1|continuous, TC 25 C
+id_tc100_A|1|//40|1|continuous, TC 100 C
+idm_A|1|//280|1|pulsed
+pd_tc25_W|1|//270|1|TC 25 C
+eas_J|1|//700|0.001|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.1/1.6/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/16.5/20|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/18.5/22|1|VGS 4.5 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4399/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/258/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/211/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/114/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/27.3/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/49/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/23/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm
+tr_ns|2|/17/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm
+td_off_ns|2|/55/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm
+tf_ns|2|/29/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1 ohm
+trr_ns|3|/117/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|3|/420/|1|IF 20 A, di/dt 100 A/us
+
+# SL8N65CD
+file: lcsc/C18208653
+polarity: N
+package: SL_DPAK_TOL
+pkg_page: 8
+revision: Rev.1
+family: Slkor SL series super junction MOSFET
+curves: {'figures': {'rds_t': (4, 1, 'Figure 8. On-Resistance Variation vs Temperature'), 'diode': (3, 3, 'Figure 4. Body Diode Forward Voltage Variation with Source Current and Temperature'), 'cap': (3, 4, 'Figure 5. Capacitance Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 25), 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The two curves of Figure 6 share their first part and were not told apart; not read.'}, 'pieces': True, 'cap_f': '250 kHz'}
+channel: {'transfer': (3, 1, 'Figure 2. Transfer Characteristics', 'the figure states no VDS', (25, 150)), 'way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}, 'pieces': True, 'output': (3, 0, 'Figure 1. On-Region Characteristics', (20.0, 10.0, 8.0, 7.0, 6.0, 5.5, 5.0, 4.5)), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}}
+theta_jc_K_W|1|//1.8|1|junction to case (SL8N65CD column)
+id_A|1|//8|1|continuous, TC 25 C
+pd_tc25_W|1|//69|1|TC 25 C (SL8N65CD column)
+vds_max_V|1|//650|1|TC 25 C
+id_tc100_A|1|//4.8|1|continuous, TC 100 C
+idm_A|1|//24|1|pulsed
+vgs_max_V|1|//±30|1|TC 25 C
+eas_J|1|//156|0.001|single pulse
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_ja_K_W|1|//62.5|1|junction to ambient
+bvdss_V|2|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+idss_125C_uA|2|/2.1/|1|VDS 480 V, TJ 125 C
+rds_on_mohm|2|/550/600|1|VGS 10 V, ID 2.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 2.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/383/|1|VDS 400 V, VGS 0 V, f 1 MHz
+coss_pF|2|/20/|1|VDS 400 V, VGS 0 V, f 1 MHz
+qg_nC|2|/10.1/|1|VDS 400 V, ID 2.5 A, VGS 10 V
+qgs_nC|2|/2.1/|1|VDS 400 V, ID 2.5 A, VGS 10 V
+qgd_nC|2|/4.9/|1|VDS 400 V, ID 2.5 A, VGS 10 V
+td_on_ns|2|/6/|1|VDS 400 V, VGS 10 V, ID 2.5 A, RG 10 ohm
+tr_ns|2|/7/|1|VDS 400 V, VGS 10 V, ID 2.5 A, RG 10 ohm
+td_off_ns|2|/26/|1|VDS 400 V, VGS 10 V, ID 2.5 A, RG 10 ohm
+tf_ns|2|/13/|1|VDS 400 V, VGS 10 V, ID 2.5 A, RG 10 ohm
+trr_ns|2|/173/|1|IF 2.5 A, VDD 400 V, di/dt 100 A/us
+qrr_nC|2|/1.1/|1000|IF 2.5 A, VDD 400 V, di/dt 100 A/us
+rg_ohm|2|/0.7/|1|f 1 MHz
+is_A|2|//8|1|continuous body diode current
+
+# SLE0D50AP
+file: lcsc/C42415162
+polarity: P
+package: SL_PDFN33
+pkg_page: 4
+revision: Rev.1
+family: Slkor SLE series MOSFET; the sheet names no cell technology
+curves: {'temp': '10/20', 'figures': {'output': (3, 0, 'Fig1. Typical Output Characteristics'), 'gate': (3, 1, 'Fig2. Typical Gate Charge Vs.Gate-Source Voltage'), 'rds_t': (3, 2, 'Fig3. Normalized On-Resistance Vs. Temperature'), 'cap': (3, 5, 'Fig6 Typical Capacitance Vs.Drain-Source Voltage')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+eas_J|1|//81|0.001|single pulse
+tj_max_C|1|-55//175|1|operating junction and storage temperature
+is_A|1|//50|1|continuous body diode current, TC 25 C
+idm_A|1|//200|1|pulsed
+id_A|1|//50|1|continuous, TC 25 C
+pd_tc25_W|1|//30|1|TC 25 C
+theta_ja_K_W|1|//55|1|junction to ambient
+vgs_th_V|2|1/1.5/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/6.5/8|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_4V5_mohm|2|/10/13|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 28 A, TJ 25 C
+ciss_pF|2|/2690/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/495/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/360/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/45/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|2|/6.2/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/13.5/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/11/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/9.5/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/24/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/12/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+
+# SLMN830V40CP
+file: lcsc/C55313835
+polarity: P
+package: SL_DFN3030
+pkg_page: 6
+revision: Rev.2
+family: Slkor SLMN series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 14 A', 'temp': '10/14', 'gate_at': 'VDS 24 V, ID 14 A', 'figures': {'output': (3, 0, 'Fig 1. Output Characteristics'), 'rds_v': (4, 1, 'Fig 7. Gate-Source on Resistance'), 'rds_t': (4, 2, 'Fig 8. Rdson vs. Junction Tem Characteristics'), 'gate': (4, 3, 'Fig 9. Gate Charge Characteristics')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.'}, 'vgs_t': (25,), 'labels': {'rds_v': 'not printed'}}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//34|1|continuous, TC 25 C
+id_tc100_A|1|//21|1|continuous, TC 100 C
+idm_A|1|//136|1|pulsed
+pd_tc25_W|1|//34|1|TC 25 C
+pd_tc100_W|1|//13|1|TC 100 C
+eas_J|1|//50|0.001|single pulse
+tj_max_C|1|//150|1|junction temperature
+theta_jc_K_W|1|//3.6|1|junction to case
+theta_ja_K_W|1|//55|1|junction to ambient
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_85C_uA|2|//30|1|VDS 30 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|/12/14.5|1|VGS 10 V, ID 17 A, TJ 25 C
+rds_on_4V5_mohm|2|/15.5/18.6|1|VGS 4.5 V, ID 8 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 34 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1168/|1|VDS 15 V, VGS 0 V
+coss_pF|2|/196/|1|VDS 15 V, VGS 0 V
+crss_pF|2|/145/|1|VDS 15 V, VGS 0 V
+qg_nC|2|/22/|1|VDS 24 V, ID 17 A, VGS 10 V
+qgs_nC|2|/6.6/|1|VDS 24 V, ID 17 A, VGS 10 V
+qgd_nC|2|/3.5/|1|VDS 24 V, ID 17 A, VGS 10 V
+td_on_ns|2|/11/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/32/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/11/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/10/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+is_A|2|//34|1|continuous body diode current
+
+# SLT075P02N2S
+file: lcsc/C55315251
+polarity: P
+package: SL_PDFN3333
+pkg_page: 6
+revision: Rev.2
+family: Slkor SLT series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 15 A', 'temp': '4.5/10', 'gate_at': 'VDS 16 V, ID 10 A', 'figures': {'output': (3, 0, 'Fig 1. Output Characteristics'), 'rds_v': (4, 1, 'Fig 7. Gate-Source on Resistance'), 'rds_t': (4, 2, 'Fig 8. Rdson vs. Junction Tem Characteristics'), 'gate': (4, 3, 'Fig 9. Gate Charge Characteristics')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.'}, 'vgs_t': (25,), 'labels': {'rds_v': 'not printed'}}
+gap_transfer: The sheet has no transfer figure.
+gap_output: The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//55|1|continuous, TC 25 C
+id_tc100_A|1|//35|1|continuous, TC 100 C
+idm_A|1|//220|1|pulsed
+pd_tc25_W|1|//46|1|TC 25 C
+pd_tc100_W|1|//18|1|TC 100 C
+eas_J|1|//57|0.001|single pulse
+tj_max_C|1|//150|1|junction temperature
+theta_jc_K_W|1|//2.7|1|junction to case
+theta_ja_K_W|1|//60|1|junction to ambient
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35/0.60/1.1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+idss_85C_uA|2|//30|1|VDS 20 V, VGS 0 V, TJ 85 C
+rds_on_mohm|2|/5.7/7.4|1|VGS 4.5 V, ID 15 A, TJ 25 C
+rds_on_2V5_mohm|2|/7.7/10|1|VGS 2.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|/0.75/1.2|1|IS 55 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3510/|1|VDS 10 V, VGS 0 V
+coss_pF|2|/508/|1|VDS 10 V, VGS 0 V
+crss_pF|2|/430/|1|VDS 10 V, VGS 0 V
+qg_nC|2|/52/|1|VDS 16 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/12/|1|VDS 16 V, ID 10 A, VGS 4.5 V
+qgd_nC|2|/9/|1|VDS 16 V, ID 10 A, VGS 4.5 V
+td_on_ns|2|/12/|1|VDS 10 V, VGS 4.5 V, ID 10 A, RG 3 ohm
+tr_ns|2|/120/|1|VDS 10 V, VGS 4.5 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/98/|1|VDS 10 V, VGS 4.5 V, ID 10 A, RG 3 ohm
+tf_ns|2|/140/|1|VDS 10 V, VGS 4.5 V, ID 10 A, RG 3 ohm
+is_A|2|//55|1|continuous body diode current

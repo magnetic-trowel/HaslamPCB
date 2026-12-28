@@ -1,0 +1,217 @@
+# defaults
+gap_transfer: The transfer figure (Fig 2) is vector, but each curve is drawn twice in short thick pieces that could not be put together; not read.
+trim: yes
+maker: CR Micro
+polarity: N
+pkg_page: 8
+
+# CRSM034N06L2
+file: lcsc/C467174
+package: CR_DFN56
+revision: 2019-6-25, 2.0
+family: CR Micro SkyMOS2 trench MOSFET
+curves: {'figures': {'rds_t': (4, 4, 'Fig 5: Rds(on) vs. Temperature'), 'cap': (4, 5, 'Fig 6: Capacitance Characteristics'), 'gate': (5, 0, 'Fig 7: Gate Charge Characteristics'), 'diode': (5, 1, 'Fig 8: Body-diode Forward Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp': '10/20 4.5/20', 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'skip': {'rds_v': 'The curves of the figure are drawn twice, in short thick pieces, and could not be told apart; not read.'}}
+channel: {'output': (4, 0, 'Fig 1: Output Characteristics', (10.0, 4.5, 3.5, 3.0, 2.5), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': 'centre'}, 'output_pieces': True}
+vds_max_V|1|//60|1|TJ 25 C
+id_A|1|//80|1|continuous, TC 25 C, package limited
+id_silicon_A|1|//117|1|continuous, TC 25 C, silicon limited
+id_tc100_A|1|//74|1|continuous, TC 100 C, silicon limited
+idm_A|1|//320|1|pulsed, TC 25 C, pulse length limited by TJ max
+eas_J|1|//135|0.001|single pulse, L 0.3 mH, RG 25 ohm
+vgs_max_V|1|//±20|1|TJ 25 C
+pd_tc25_W|1|//79.1|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jl_K_W|2|//1.58|1|junction to lead
+theta_ja_K_W|2|//47.0|1|junction to ambient
+bvdss_V|2|60/66/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.7/2.2|1|VDS = VGS, ID 250 uA
+idss_uA|2|/0.02/1|1|VDS 60 V, VGS 0 V, TJ 25 C
+idss_125C_uA|2|//10|1|VDS 60 V, VGS 0 V, TJ 125 C
+igss_nA|2|/10/100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|2|/2.8/3.4|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/3.6/4.4|1|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/102/|1|VDS 5 V, ID 20 A
+ciss_pF|2|/3224/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1050/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/34/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/54.2/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/10.2/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/7.8/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/11.6/|1|VDS 30 V, VGS 10 V, external RG 2.7 ohm
+tr_ns|2|/46.5/|1|VDS 30 V, VGS 10 V, external RG 2.7 ohm
+td_off_ns|2|/47/|1|VDS 30 V, VGS 10 V, external RG 2.7 ohm
+tf_ns|2|/58/|1|VDS 30 V, VGS 10 V, external RG 2.7 ohm
+rg_ohm|2|/2.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|3|/0.78/1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+trr_ns|3|/34/|1|IF 20 A, di/dt 400 A/us
+qrr_nC|3|/100/|1|IF 20 A, di/dt 400 A/us
+
+# CRTM030N04L
+file: lcsc/C467172
+package: CR_DFN56
+revision: 2018/12/5, 1.0
+family: CR Micro trench MOSFET
+curves: {'figures': {'rds_v': (4, 3, 'Fig 4: Rds(on) vs Gate Voltage'), 'rds_t': (4, 4, 'Fig 5: Rds(on) vs. Temperature'), 'cap': (4, 5, 'Fig 6: Capacitance Characteristics'), 'gate': (5, 0, 'Fig 7: Gate Charge Characteristics'), 'diode': (5, 1, 'Fig 8: Body-diode Forward Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp': '10/40', 'vgs_current': 'ID 40 A', 'vgs_t': (25, 150), 'diode_t': (150, 25), 'skip': {}, 'diode_top': 120}
+channel: {'output': (4, 0, 'Fig 1: Output Characteristics', (10.0, 7.0, 5.0, 4.0, 3.5)), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': 'centre'}, 'output_pieces': True}
+vds_max_V|1|//40|1|TJ 25 C
+id_A|1|//80|1|continuous, TC 25 C, package limited
+id_silicon_A|1|//116|1|continuous, TC 25 C, silicon limited
+id_tc100_A|1|//74|1|continuous, TC 100 C, silicon limited
+idm_A|1|//320|1|pulsed, TC 25 C, pulse length limited by TJ max
+eas_J|1|//210|0.001|single pulse, L 0.5 mH, RG 25 ohm
+vgs_max_V|1|//±20|1|TJ 25 C
+pd_tc25_W|1|//61|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//2.04|1|junction to case
+theta_ja_K_W|2|//70|1|junction to ambient, minimum footprint, in one cubic foot of still air
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/2/2.7|1|VDS = VGS, ID 250 uA
+idss_uA|2|/0.05/1|1|VDS 40 V, VGS 0 V, TJ 25 C
+idss_150C_uA|2|//100|1|VDS 40 V, VGS 0 V, TJ 150 C
+igss_nA|2|/±10/±100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|2|/2.1/2.5|1|VGS 10 V, ID 40 A, TJ 25 C
+rds_on_150C_mohm|2|/3.7/4.5|1|VGS 10 V, ID 40 A, TJ 150 C
+rds_on_4V5_mohm|2|/2.9/3.5|1|VGS 4.5 V, ID 30 A, TJ 25 C
+gfs_S|2|/209/|1|VDS 5 V, ID 40 A
+ciss_pF|2|/5734/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/686/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/338/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/126/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgs_nC|2|/24/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgd_nC|2|/31/|1|VDS 20 V, ID 40 A, VGS 10 V
+td_on_ns|2|/20/|1|VDS 20 V, VGS 10 V, external RG 2.7 ohm
+tr_ns|2|/106/|1|VDS 20 V, VGS 10 V, external RG 2.7 ohm
+td_off_ns|2|/68/|1|VDS 20 V, VGS 10 V, external RG 2.7 ohm
+tf_ns|2|/112/|1|VDS 20 V, VGS 10 V, external RG 2.7 ohm
+rg_ohm|2|/0.8/|1|VGS 0 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|3|/0.9/1.3|1|IS 40 A, VGS 0 V, TJ 25 C
+is_A|3|//80|1|continuous body diode current, TC 25 C
+trr_ns|3|/29/|1|IF 40 A, di/dt 100 A/us
+qrr_nC|3|/28/|1|IF 40 A, di/dt 100 A/us
+
+# CRTM105N06L
+file: lcsc/C841354
+package: CR_DFN56
+revision: 2019/8/6, 2.0
+family: CR Micro trench MOSFET
+curves: {'figures': {'rds_v': (4, 3, 'Fig 4: Rds(on) vs Gate Voltage'), 'rds_t': (4, 4, 'Fig 5: Rds(on) vs. Temperature'), 'cap': (4, 5, 'Fig 6: Capacitance Characteristics'), 'gate': (5, 0, 'Fig 7: Gate Charge Characteristics'), 'diode': (5, 1, 'Fig 8: Body-diode Forward Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp': '10/30', 'vgs_current': 'ID 30 A', 'vgs_t': (25, 150), 'diode_t': (150, 25), 'skip': {}, 'diode_top': 180}
+channel: {'output': (4, 0, 'Fig 1: Output Characteristics', (10.0, 7.0, 5.0, 4.0, 3.0)), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': True}, 'output_pieces': True}
+vds_max_V|1|//60|1|TJ 25 C
+id_A|1|//56|1|continuous, TC 25 C, silicon limited
+id_package_A|1|//124|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//36|1|continuous, TC 100 C, silicon limited
+idm_A|1|//224|1|pulsed, TC 25 C, pulse length limited by TJ max
+eas_J|1|//60|0.001|single pulse, L 0.5 mH, RG 25 ohm
+vgs_max_V|1|//±20|1|TJ 25 C
+pd_tc25_W|1|//61|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//2.05|1|junction to case
+theta_ja_K_W|2|//47|1|junction to ambient, on a PCB of 32 mm x 36 mm in one cubic foot of still air
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.8/2.3|1|VDS = VGS, ID 250 uA
+idss_uA|2|/0.03/1|1|VDS 60 V, VGS 0 V, TJ 25 C
+idss_150C_uA|2|//100|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|2|/±5/±100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|2|/8/10.5|1|VGS 10 V, ID 30 A, TJ 25 C
+rds_on_150C_mohm|2|/15.5/19|1|VGS 10 V, ID 30 A, TJ 150 C
+rds_on_4V5_mohm|2|/10/12.5|1|VGS 4.5 V, ID 25 A, TJ 25 C
+gfs_S|2|/77/|1|VDS 5 V, ID 30 A
+ciss_pF|2|/1902/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/201/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/142/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/46/|1|VDS 30 V, ID 30 A, VGS 10 V
+qgs_nC|2|/8.3/|1|VDS 30 V, ID 30 A, VGS 10 V
+qgd_nC|2|/13/|1|VDS 30 V, ID 30 A, VGS 10 V
+td_on_ns|2|/11/|1|VDS 30 V, VGS 10 V, ID 30 A, external RG 2.7 ohm
+tr_ns|2|/61/|1|VDS 30 V, VGS 10 V, ID 30 A, external RG 2.7 ohm
+td_off_ns|2|/34/|1|VDS 30 V, VGS 10 V, ID 30 A, external RG 2.7 ohm
+tf_ns|2|/90/|1|VDS 30 V, VGS 10 V, ID 30 A, external RG 2.7 ohm
+rg_ohm|2|/1.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|3|/0.8/1.3|1|IS 30 A, VGS 0 V, TJ 25 C
+is_A|3|//56|1|continuous body diode current, TC 25 C
+trr_ns|3|/23/|1|IF 30 A, di/dt 100 A/us
+qrr_nC|3|/19/|1|IF 30 A, di/dt 100 A/us
+
+# CRTD030N04L
+file: lcsc/C495581
+package: CR_DPAK
+revision: 2019/7/29, 2.0
+family: CR Micro trench MOSFET
+curves: {'figures': {'rds_v': (4, 3, 'Fig 4: Rds(on) vs Gate Voltage'), 'rds_t': (4, 4, 'Fig 5: Rds(on) vs. Temperature'), 'cap': (4, 5, 'Fig 6: Capacitance Characteristics'), 'gate': (5, 0, 'Fig 7: Gate Charge Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp': '10/40', 'vgs_current': 'ID 40 A', 'vgs_t': (25, 150), 'diode_t': (150, 25), 'skip': {'diode': 'The curves of the figure are drawn twice, in short thick pieces, and could not be told apart; not read.'}}
+channel: {'output': (4, 0, 'Fig 1: Output Characteristics', (10.0, 7.0, 6.0, 5.0, 4.5, 3.0), 'TJ not printed at the figure, taken as 25 C like the table'), 'output_way': {'tol': 0.008, 'crossing': True, 'rules': True, 'ribbons': 'centre'}}
+vds_max_V|1|//40|1|TJ 25 C
+id_A|1|//80|1|continuous, TC 25 C, package limited
+id_silicon_A|1|//149|1|continuous, TC 25 C, silicon limited
+id_tc100_A|1|//94|1|continuous, TC 100 C, silicon limited
+idm_A|1|//320|1|pulsed, TC 25 C, pulse length limited by TJ max
+eas_J|1|//225|0.001|single pulse, L 0.5 mH, RG 25 ohm
+vgs_max_V|1|//±20|1|TJ 25 C
+pd_tc25_W|1|//116|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.07|1|junction to case
+theta_ja_K_W|2|//105|1|junction to ambient, minimum footprint
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/2/3|1|VDS = VGS, ID 250 uA
+idss_uA|2|/0.05/1|1|VDS 40 V, VGS 0 V, TJ 25 C
+idss_150C_uA|2|//100|1|VDS 40 V, VGS 0 V, TJ 150 C
+igss_nA|2|//±100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|2|/2.5/3.3|1|VGS 10 V, ID 40 A, TJ 25 C
+rds_on_150C_mohm|2|/4.1/5.0|1|VGS 10 V, ID 40 A, TJ 150 C
+rds_on_4V5_mohm|2|/3.2/4.0|1|VGS 4.5 V, ID 30 A, TJ 25 C
+gfs_S|2|/153/|1|VDS 5 V, ID 40 A
+ciss_pF|2|/5391/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/679/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/309/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/114/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgs_nC|2|/22/|1|VDS 20 V, ID 40 A, VGS 10 V
+qgd_nC|2|/25/|1|VDS 20 V, ID 40 A, VGS 10 V
+td_on_ns|2|/20/|1|VDS 20 V, VGS 10 V, ID 40 A, external RG 2.7 ohm
+tr_ns|2|/117/|1|VDS 20 V, VGS 10 V, ID 40 A, external RG 2.7 ohm
+td_off_ns|2|/67/|1|VDS 20 V, VGS 10 V, ID 40 A, external RG 2.7 ohm
+tf_ns|2|/112/|1|VDS 20 V, VGS 10 V, ID 40 A, external RG 2.7 ohm
+rg_ohm|2|/1.3/|1|VGS 0 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|3|/0.8/1.3|1|IS 40 A, VGS 0 V, TJ 25 C
+is_A|3|//80|1|continuous body diode current, TC 25 C
+trr_ns|3|/29/|1|IF 40 A, di/dt 100 A/us
+qrr_nC|3|/24/|1|IF 40 A, di/dt 100 A/us
+
+# CRSD082N10L2
+file: lcsc/C455309
+package: CR_DPAK_B
+revision: 2018-08-14, 1.0
+family: CR Micro SkyMOS2 trench MOSFET
+curves: {'figures': {'rds_v': (4, 3, 'Fig 4: Rds(on) vs Gate Voltage'), 'cap': (4, 5, 'Fig 6: Capacitance Characteristics'), 'diode': (5, 1, 'Fig 8: Body-diode Forward Characteristics')}, 'rules': True, 'ribbons': True, 'crossing': True, 'tol': 0.008, 'temp': '10/50 4.5/50', 'vgs_current': 'ID 50 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'skip': {'rds_t': 'Each curve of Figure 5 is drawn twice and the two gate voltages could not be told apart; not read.', 'gate': 'The curve of Figure 7 was not found among the lines of the drawing; not read.'}, 'diode_top': 100}
+gap_output: The output figure on p. 4 is not read: its curves could not be matched one to one to the gate voltages printed.
+vds_max_V|1|//100|1|TJ 25 C
+id_A|1|//78|1|continuous, TC 25 C, silicon limited
+id_package_A|1|//80|1|continuous, TC 25 C, package limited
+id_tc100_A|1|//50|1|continuous, TC 100 C, silicon limited
+idm_A|1|//313|1|pulsed, TC 25 C, pulse length limited by TJ max
+eas_J|1|//121|0.001|single pulse, L 0.5 mH, RG 25 ohm
+vgs_max_V|1|//±20|1|TJ 25 C
+pd_tc25_W|1|//101|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|2|//1.24|1|junction to case
+theta_ja_K_W|2|//93.8|1|junction to ambient, minimum footprint
+bvdss_V|2|100/115/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.4/1.8/2.2|1|VDS = VGS, ID 250 uA
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V, TJ 25 C
+idss_125C_uA|2|//10|1|VDS 80 V, VGS 0 V, TJ 125 C
+igss_nA|2|//±100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|2|/7.2/8.6|1|VGS 10 V, ID 50 A, TJ 25 C
+rds_on_4V5_mohm|2|/9.0/10.8|1|VGS 4.5 V, ID 50 A, TJ 25 C
+gfs_S|2|/91/|1|VDS 5 V, ID 50 A
+ciss_pF|2|/2626/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/457/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/38/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/44.5/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/10.4/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/6.8/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/10.3/|1|VDS 50 V, VGS 10 V, external RG 3.0 ohm
+tr_ns|2|/62/|1|VDS 50 V, VGS 10 V, external RG 3.0 ohm
+td_off_ns|2|/30/|1|VDS 50 V, VGS 10 V, external RG 3.0 ohm
+tf_ns|2|/98/|1|VDS 50 V, VGS 10 V, external RG 3.0 ohm
+rg_ohm|2|/1.1/|1|VGS 0 V, VDS 0 V, f 1 MHz
+body_diode_vf_V|3|/0.93/1.4|1|IS 50 A, VGS 0 V, TJ 25 C
+trr_ns|3|/64/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|3|/101/|1|IF 50 A, di/dt 100 A/us

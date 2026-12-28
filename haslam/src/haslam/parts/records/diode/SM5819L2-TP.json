@@ -1,0 +1,562 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM5819L2-TP",
+ "manufacturer": "MCC",
+ "class": "diode",
+ "status": "research record",
+ "summary": "SM5819L2-TP: 40 V 1 A Schottky diode in DFN1006-2; VF 0.6 V max (IF 1.0 A), IR 60 uA max at 25 C, no capacitance published, no SPICE model.",
+ "family": "MCC SM5819L2, Schottky barrier rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d7616ea3611633ee871d287b65d245be.pdf?productCode=C6297199",
+   "revision": "SM5819L2, Rev.3-6-01122022",
+   "retrieved": "2026-12-24",
+   "sha256": "dbcd8f1b3af613433ec0e1aa09436bd0ee4562b8e6299973bcfa689b59d4212b"
+  }
+ ],
+ "package": {
+  "name": "DFN1006-2 (MCC)",
+  "body_mm": [
+   1.015,
+   0.615,
+   0.55
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.4,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "loc": "p. 1 dimensions: D 0.95-1.08, E 0.55-0.68 mm, middles, A 0.55 mm maximum; \"Suggested solder pad layout\": pads 0.5 x 0.6 mm, gap 0.3, centres 0.8 mm apart",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 40.0,
+   "cond": "recurrent peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average forward, square wave, duty 0.5",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 10.0,
+   "cond": "8.3 ms half sine",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient; no board is stated, nor whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient; no board is stated and there is no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 0.6,
+   "cond": "IF 1.0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_500mA_V": {
+   "max": 0.5,
+   "cond": "IF 500 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_100mA_V": {
+   "max": 0.4,
+   "cond": "IF 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_10mA_V": {
+   "max": 0.3,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 60.0,
+   "cond": "VR 40 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cj_0V_pF": {
+   "typ": 90.0,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3231,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 14.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1533,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 14.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.1974,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 20.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.2261,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 20.2 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01002,
+     0.1049
+    ],
+    [
+     0.01459,
+     0.1196
+    ],
+    [
+     0.0204,
+     0.1327
+    ],
+    [
+     0.02786,
+     0.1449
+    ],
+    [
+     0.03638,
+     0.1556
+    ],
+    [
+     0.05986,
+     0.1762
+    ],
+    [
+     0.09316,
+     0.1967
+    ],
+    [
+     0.1409,
+     0.2188
+    ],
+    [
+     0.2032,
+     0.2422
+    ],
+    [
+     0.2707,
+     0.2635
+    ],
+    [
+     0.3525,
+     0.2855
+    ],
+    [
+     0.4559,
+     0.3099
+    ],
+    [
+     0.6051,
+     0.3414
+    ],
+    [
+     0.9071,
+     0.3978
+    ],
+    [
+     1.208,
+     0.4458
+    ],
+    [
+     1.527,
+     0.4887
+    ],
+    [
+     1.846,
+     0.5245
+    ],
+    [
+     2.171,
+     0.5553
+    ],
+    [
+     2.511,
+     0.5831
+    ],
+    [
+     2.948,
+     0.614
+    ],
+    [
+     3.403,
+     0.6418
+    ],
+    [
+     3.862,
+     0.6666
+    ],
+    [
+     4.444,
+     0.6947
+    ],
+    [
+     5.057,
+     0.7208
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1 Typical Instantaneous Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01002,
+     0.182
+    ],
+    [
+     0.01461,
+     0.194
+    ],
+    [
+     0.02043,
+     0.2051
+    ],
+    [
+     0.03642,
+     0.2251
+    ],
+    [
+     0.05986,
+     0.2435
+    ],
+    [
+     0.08822,
+     0.2593
+    ],
+    [
+     0.1293,
+     0.2766
+    ],
+    [
+     0.1855,
+     0.2953
+    ],
+    [
+     0.3224,
+     0.3297
+    ],
+    [
+     0.549,
+     0.3727
+    ],
+    [
+     0.9133,
+     0.4314
+    ],
+    [
+     1.308,
+     0.4882
+    ],
+    [
+     1.644,
+     0.5316
+    ],
+    [
+     1.959,
+     0.5685
+    ],
+    [
+     2.34,
+     0.6083
+    ],
+    [
+     2.705,
+     0.6424
+    ],
+    [
+     3.152,
+     0.6797
+    ],
+    [
+     3.569,
+     0.7109
+    ],
+    [
+     4.033,
+     0.7421
+    ],
+    [
+     5.054,
+     0.8011
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1 Typical Instantaneous Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01002,
+     0.253
+    ],
+    [
+     0.01782,
+     0.2704
+    ],
+    [
+     0.02907,
+     0.2854
+    ],
+    [
+     0.04434,
+     0.2984
+    ],
+    [
+     0.06376,
+     0.3097
+    ],
+    [
+     0.1275,
+     0.3342
+    ],
+    [
+     0.2185,
+     0.3581
+    ],
+    [
+     0.3255,
+     0.3793
+    ],
+    [
+     0.4517,
+     0.3995
+    ],
+    [
+     0.9342,
+     0.4625
+    ],
+    [
+     1.923,
+     0.5773
+    ],
+    [
+     2.356,
+     0.6234
+    ],
+    [
+     2.711,
+     0.6585
+    ],
+    [
+     3.166,
+     0.6998
+    ],
+    [
+     3.598,
+     0.7353
+    ],
+    [
+     3.997,
+     0.765
+    ],
+    [
+     4.532,
+     0.8011
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 1 Typical Instantaneous Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.993,
+     1.979
+    ],
+    [
+     24.0,
+     4.27
+    ],
+    [
+     31.02,
+     5.893
+    ],
+    [
+     34.97,
+     7.218
+    ],
+    [
+     40.0,
+     9.445
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 2 Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.993,
+     65.57
+    ],
+    [
+     15.28,
+     90.11
+    ],
+    [
+     24.0,
+     126.0
+    ],
+    [
+     31.4,
+     170.2
+    ],
+    [
+     35.22,
+     203.3
+    ],
+    [
+     40.0,
+     258.8
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 2 Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     7.993,
+     1187.0
+    ],
+    [
+     15.79,
+     1579.0
+    ],
+    [
+     25.03,
+     2128.0
+    ],
+    [
+     31.91,
+     2711.0
+    ],
+    [
+     35.47,
+     3135.0
+    ],
+    [
+     40.0,
+     3839.0
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 40 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 2 Typical Reverse Leakage Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives one value, at 0 V, and no capacitance figure."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives one value, at 0 V, and no capacitance figure."
+  },
+  {
+   "key": "qc_nC",
+   "reason": "No capacitance curve to integrate."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

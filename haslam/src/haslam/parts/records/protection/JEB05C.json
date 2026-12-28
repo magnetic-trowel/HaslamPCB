@@ -1,0 +1,217 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JEB05C",
+ "manufacturer": "Leiditech",
+ "class": "protection",
+ "status": "research record",
+ "summary": "JEB05C: one-line 5 V, 0.6 pF, 18 A bidirectional ESD and surge protection diode in SOD-323; stand-off 5 V, clamps at 20 V max at 18 A (8/20 us pulse), 0.6 pF.",
+ "family": "Leiditech JEB05C",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/602e04b9f06f20abe00d0b054c266ab7.pdf?productCode=C5180086",
+   "revision": "JEB05C, Rev 2.0 : 12.01.2019",
+   "retrieved": "2026-12-25",
+   "sha256": "7003587658ff0cf93690ecb64cfa2d3944ac08fe8566e1a325cd72e835c4b4e3"
+  }
+ ],
+ "package": {
+  "name": "SOD-323 (Leiditech)",
+  "body_mm": [
+   1.65,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.175,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    1.175,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Land Pattern\": pads 0.80 mm square, 3.15 mm over both; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "typ": 6.0,
+   "cond": "1 mA; the table does not say whether typical or limit",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.2,
+   "cond": "5 V, taken as the stand-off voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.6,
+   "cond": "the sheet states neither bias nor frequency",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 18.0,
+   "cond": "8/20 us; the current of the highest clamping voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 350.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 10.0,
+   "cond": "1 A, 8/20 us pulse, maximum; the column at 1 A is not marked as typical or maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 20.0,
+   "cond": "8/20 us pulse, maximum; the column at 1 A is not marked as typical or maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     10.0
+    ],
+    [
+     18.0,
+     20.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the column at 1 A is not marked as typical or maximum",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.6
+    ],
+    [
+     2.0,
+     0.5796
+    ],
+    [
+     5.001,
+     0.6
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "ppk_W"
+   ],
+   "says": "The features on p. 1 give 450 W peak pulse power (8/20 us), the table of absolute maximum ratings 350 W.",
+   "used": "350 W, the rating."
+  }
+ ],
+ "notes": [
+  "TUSD05FB of the same maker has the same table and package.",
+  "The figure has lower clamping voltages: 6.5 V at 1 A and 14.2 V at 17 A."
+ ]
+}

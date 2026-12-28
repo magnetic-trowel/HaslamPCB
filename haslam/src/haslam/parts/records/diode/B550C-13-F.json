@@ -1,0 +1,1039 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B550C-13-F",
+ "manufacturer": "Diodes Incorporated",
+ "class": "diode",
+ "status": "research record",
+ "summary": "B550C-13-F: 50 V 5 A Schottky rectifier in SMC; VF 0.575 V typ (IF 5.0 A), IR 500 uA max at 25 C, CJ 300 pF, no SPICE model.",
+ "family": "Diodes Incorporated B520C-B560C, Schottky barrier rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0b35057a5705662aaaaf16ec2990df33.pdf?productCode=C110488",
+   "revision": "DS13012 Rev. 18-2, March 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "1b1de94df0a7729f4a69a885edd54213594acdce3cd6d4fa072961431ddf71ff"
+  }
+ ],
+ "package": {
+  "name": "SMC (DO-214AB, Diodes Incorporated)",
+  "body_mm": [
+   6.855,
+   5.905,
+   2.5
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.45,
+    0,
+    2.5,
+    3.3
+   ],
+   [
+    2,
+    3.45,
+    0,
+    2.5,
+    3.3
+   ]
+  ],
+  "loc": "package outline SMC: B 6.60-7.11, A 5.59-6.22, J 2.00-2.50 mm, middles, height the maximum; suggested pad layout SMC: C 6.90, X 2.50, Y 3.30, G 4.40, X1 9.40 mm",
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 50.0,
+   "cond": "peak repetitive, working peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 5.0,
+   "cond": "average rectified output, 60 Hz half wave, resistive or inductive load; derated from 110 C terminal in Figure 7",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 100.0,
+   "cond": "8.3 ms single half sine wave superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 10.0,
+   "cond": "junction to terminal",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 0.575,
+   "max": 0.7,
+   "cond": "IF 5.0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "B560C-13-F"
+  },
+  "ir_uA": {
+   "max": 500.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "B560C-13-F"
+  },
+  "ir_100C_uA": {
+   "max": 20000.0,
+   "cond": "rated VR, 100 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "B560C-13-F"
+  },
+  "cj_pF": {
+   "max": 300.0,
+   "cond": "VR 4 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient, PC board with 8.0 mm2 copper pads, 0.033 mm thick",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 6.24,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 50 V",
+   "src": "ds",
+   "loc": "p. 3 Figure 6 Total Capacitance vs. Reverse Voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.3359,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 12.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5-5 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.04751,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 12.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.5-5 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.2154,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 28.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5-5 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.06852,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 125 C typical, max residual 28.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.5-5 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.5583,
+     0.2
+    ],
+    [
+     1.143,
+     0.2714
+    ],
+    [
+     1.526,
+     0.307
+    ],
+    [
+     2.488,
+     0.3845
+    ],
+    [
+     3.134,
+     0.4261
+    ],
+    [
+     4.52,
+     0.4914
+    ],
+    [
+     6.484,
+     0.5509
+    ],
+    [
+     7.408,
+     0.5747
+    ],
+    [
+     10.08,
+     0.6253
+    ],
+    [
+     12.93,
+     0.6697
+    ],
+    [
+     16.14,
+     0.7115
+    ],
+    [
+     16.88,
+     0.7264
+    ],
+    [
+     17.63,
+     0.7323
+    ],
+    [
+     18.84,
+     0.7502
+    ],
+    [
+     19.7,
+     0.756
+    ],
+    [
+     22.03,
+     0.7858
+    ],
+    [
+     23.05,
+     0.7948
+    ],
+    [
+     28.79,
+     0.8603
+    ],
+    [
+     30.77,
+     0.8749
+    ],
+    [
+     31.22,
+     0.884
+    ],
+    [
+     32.14,
+     0.8899
+    ],
+    [
+     32.89,
+     0.8988
+    ],
+    [
+     35.14,
+     0.9138
+    ]
+   ],
+   "cond": "TA 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "B560C-13-F"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.3518,
+     0.2
+    ],
+    [
+     0.4493,
+     0.2149
+    ],
+    [
+     0.896,
+     0.2684
+    ],
+    [
+     1.07,
+     0.2834
+    ],
+    [
+     1.143,
+     0.2951
+    ],
+    [
+     1.282,
+     0.3071
+    ],
+    [
+     1.995,
+     0.3636
+    ],
+    [
+     2.279,
+     0.3814
+    ],
+    [
+     2.613,
+     0.4112
+    ],
+    [
+     3.744,
+     0.4795
+    ],
+    [
+     4.436,
+     0.5152
+    ],
+    [
+     5.149,
+     0.5389
+    ],
+    [
+     6.699,
+     0.5866
+    ],
+    [
+     8.321,
+     0.6252
+    ],
+    [
+     9.892,
+     0.655
+    ],
+    [
+     13.51,
+     0.7144
+    ],
+    [
+     15.09,
+     0.7323
+    ],
+    [
+     16.88,
+     0.7591
+    ],
+    [
+     17.63,
+     0.765
+    ],
+    [
+     18.84,
+     0.7828
+    ],
+    [
+     19.7,
+     0.7887
+    ],
+    [
+     22.03,
+     0.8185
+    ],
+    [
+     25.77,
+     0.8542
+    ],
+    [
+     25.78,
+     0.8603
+    ],
+    [
+     28.79,
+     0.884
+    ],
+    [
+     29.22,
+     0.8929
+    ],
+    [
+     30.08,
+     0.8988
+    ],
+    [
+     30.77,
+     0.9077
+    ],
+    [
+     32.89,
+     0.9225
+    ],
+    [
+     32.9,
+     0.9286
+    ],
+    [
+     35.14,
+     0.9435
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "B560C-13-F"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1844,
+     0.2
+    ],
+    [
+     0.3518,
+     0.2327
+    ],
+    [
+     0.6795,
+     0.272
+    ],
+    [
+     1.176,
+     0.319
+    ],
+    [
+     1.505,
+     0.3458
+    ],
+    [
+     2.88,
+     0.4409
+    ],
+    [
+     4.436,
+     0.533
+    ],
+    [
+     6.922,
+     0.6223
+    ],
+    [
+     7.91,
+     0.649
+    ],
+    [
+     9.058,
+     0.6729
+    ],
+    [
+     9.463,
+     0.6847
+    ],
+    [
+     11.56,
+     0.7204
+    ],
+    [
+     12.93,
+     0.7502
+    ],
+    [
+     16.14,
+     0.7948
+    ],
+    [
+     16.88,
+     0.8097
+    ],
+    [
+     17.63,
+     0.8155
+    ],
+    [
+     18.84,
+     0.8334
+    ],
+    [
+     19.7,
+     0.8393
+    ],
+    [
+     22.03,
+     0.869
+    ],
+    [
+     25.17,
+     0.8988
+    ],
+    [
+     25.77,
+     0.9077
+    ],
+    [
+     28.14,
+     0.9255
+    ],
+    [
+     28.79,
+     0.9345
+    ],
+    [
+     32.14,
+     0.9613
+    ],
+    [
+     32.89,
+     0.9702
+    ],
+    [
+     35.14,
+     0.985
+    ]
+   ],
+   "cond": "TA 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "B560C-13-F"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.06935,
+     0.2
+    ],
+    [
+     0.08457,
+     0.2089
+    ],
+    [
+     0.1686,
+     0.2327
+    ],
+    [
+     0.3518,
+     0.2655
+    ],
+    [
+     0.725,
+     0.3063
+    ],
+    [
+     0.9352,
+     0.3219
+    ],
+    [
+     1.143,
+     0.3427
+    ],
+    [
+     1.521,
+     0.3695
+    ],
+    [
+     2.279,
+     0.4141
+    ],
+    [
+     2.721,
+     0.4438
+    ],
+    [
+     3.689,
+     0.5004
+    ],
+    [
+     4.692,
+     0.5509
+    ],
+    [
+     6.922,
+     0.6432
+    ],
+    [
+     7.91,
+     0.6758
+    ],
+    [
+     9.058,
+     0.7056
+    ],
+    [
+     9.892,
+     0.7323
+    ],
+    [
+     12.93,
+     0.8037
+    ],
+    [
+     16.14,
+     0.8603
+    ],
+    [
+     16.88,
+     0.8781
+    ],
+    [
+     17.63,
+     0.8869
+    ],
+    [
+     18.84,
+     0.9077
+    ],
+    [
+     19.7,
+     0.9138
+    ],
+    [
+     21.08,
+     0.9375
+    ],
+    [
+     25.17,
+     0.985
+    ],
+    [
+     25.77,
+     0.997
+    ],
+    [
+     26.31,
+     1.001
+    ]
+   ],
+   "cond": "TA 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "The lines of 25 C and 75 C run together between 5 and 6.5 A and cross there: the figure draws each line in pieces, one line after the other, and so the one that starts as 25 C ends at the higher voltage.",
+   "same_as": "B560C-13-F"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01,
+     0.2267
+    ],
+    [
+     0.01708,
+     0.2416
+    ],
+    [
+     0.02973,
+     0.2565
+    ],
+    [
+     0.06935,
+     0.2802
+    ],
+    [
+     0.1131,
+     0.2951
+    ],
+    [
+     0.1527,
+     0.3041
+    ],
+    [
+     0.2016,
+     0.3129
+    ],
+    [
+     0.4493,
+     0.3427
+    ],
+    [
+     0.7012,
+     0.3636
+    ],
+    [
+     1.396,
+     0.4082
+    ],
+    [
+     2.279,
+     0.4468
+    ],
+    [
+     2.976,
+     0.4824
+    ],
+    [
+     4.436,
+     0.5449
+    ],
+    [
+     5.542,
+     0.5865
+    ],
+    [
+     7.514,
+     0.6698
+    ],
+    [
+     9.058,
+     0.7204
+    ],
+    [
+     9.892,
+     0.756
+    ],
+    [
+     12.08,
+     0.8185
+    ],
+    [
+     12.93,
+     0.8483
+    ],
+    [
+     14.11,
+     0.8749
+    ],
+    [
+     16.14,
+     0.9286
+    ],
+    [
+     16.88,
+     0.9553
+    ],
+    [
+     17.63,
+     0.9673
+    ],
+    [
+     18.61,
+     1.001
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "The lines of 25 C and 75 C run together between 5 and 6.5 A and cross there: the figure draws each line in pieces, one line after the other, and so the one that starts as 25 C ends at the higher voltage.",
+   "same_as": "B560C-13-F"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     5.217
+    ],
+    [
+     19.96,
+     7.491
+    ],
+    [
+     30.08,
+     10.47
+    ],
+    [
+     35.05,
+     12.54
+    ],
+    [
+     39.88,
+     15.34
+    ],
+    [
+     45.02,
+     19.46
+    ],
+    [
+     50.0,
+     25.18
+    ]
+   ],
+   "cond": "TA 25 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     263.8
+    ],
+    [
+     19.96,
+     351.0
+    ],
+    [
+     31.94,
+     488.9
+    ],
+    [
+     40.04,
+     618.4
+    ],
+    [
+     50.0,
+     911.6
+    ]
+   ],
+   "cond": "TA 75 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     1275.0
+    ],
+    [
+     30.08,
+     2135.0
+    ],
+    [
+     40.04,
+     2837.0
+    ],
+    [
+     45.02,
+     3307.0
+    ],
+    [
+     50.0,
+     4067.0
+    ]
+   ],
+   "cond": "TA 100 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     5270.0
+    ],
+    [
+     30.08,
+     8606.0
+    ],
+    [
+     40.04,
+     11150.0
+    ],
+    [
+     45.02,
+     13340.0
+    ],
+    [
+     50.0,
+     16390.0
+    ]
+   ],
+   "cond": "TA 125 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     10.0,
+     17750.0
+    ],
+    [
+     21.98,
+     24820.0
+    ],
+    [
+     30.39,
+     31570.0
+    ],
+    [
+     40.04,
+     43720.0
+    ],
+    [
+     45.02,
+     55180.0
+    ],
+    [
+     50.0,
+     77170.0
+    ]
+   ],
+   "cond": "TA 150 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 5 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1,
+     737.3
+    ],
+    [
+     0.1235,
+     707.7
+    ],
+    [
+     0.1524,
+     678.1
+    ],
+    [
+     0.2264,
+     621.9
+    ],
+    [
+     0.3197,
+     572.0
+    ],
+    [
+     0.4293,
+     528.7
+    ],
+    [
+     0.5448,
+     496.0
+    ],
+    [
+     0.6908,
+     464.2
+    ],
+    [
+     0.8801,
+     430.3
+    ],
+    [
+     1.095,
+     398.8
+    ],
+    [
+     1.538,
+     349.6
+    ],
+    [
+     2.032,
+     309.4
+    ],
+    [
+     2.922,
+     258.2
+    ],
+    [
+     4.007,
+     216.6
+    ],
+    [
+     5.036,
+     191.7
+    ],
+    [
+     6.793,
+     166.7
+    ],
+    [
+     7.685,
+     162.5
+    ],
+    [
+     8.84,
+     150.1
+    ],
+    [
+     16.93,
+     116.8
+    ],
+    [
+     22.43,
+     99.9
+    ],
+    [
+     33.02,
+     83.27
+    ],
+    [
+     45.33,
+     75.01
+    ],
+    [
+     50.0,
+     75.01
+    ]
+   ],
+   "cond": "T 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 6 Total Capacitance vs. Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "B560C-13-F"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [],
+   "says": "The reverse figure names its axis \"instantaneous reverse voltage (V)\" from 20 to 100, which conflicts with ratings of 20 to 60 V: read here as percent of rated VRRM, the name of the same axis in the B320A series.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "vf_V"
+   ],
+   "says": "vf_V: the typical curve reads 0.566 V, the table 0.575 V typical (-9 mV, more than reading and rounding explain): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

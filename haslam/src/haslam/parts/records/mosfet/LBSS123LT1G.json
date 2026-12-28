@@ -1,0 +1,388 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LBSS123LT1G",
+ "manufacturer": "LRC",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "100 V N-channel MOSFET in SOT-23; 5 / 6 ohm typ/max at VGS 10 V, VGS max 20 V, 0.17 A continuous.",
+ "family": "LRC LBSS series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/12c06c38d47e4c7797de59d721e02f74.pdf?productCode=C8491",
+   "revision": "Rev .A",
+   "retrieved": "2026-12-25",
+   "sha256": "91acd693367c4903cf920672682961c797cc52d1f663735adaf6e2b921502bf4"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (TO-236AB, LRC)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.11
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 4 solder footprint: pads 0.80 x 0.90 mm, two at +/-0.95, rows 2.00 apart. Body: middles of A 2.80-3.04, B 1.20-1.40, height C is the 1.11 maximum; pins from the symbol on p. 1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 100.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_transient_V": {
+   "max": 40.0,
+   "min": -40.0,
+   "cond": "non-repetitive, tp 50 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "id_A": {
+   "max": 0.17,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 0.68,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "TA 25 C, FR-5 board 1.0 x 0.75 x 0.062 in",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 556.0,
+   "cond": "junction to ambient, FR-5 board 1.0 x 0.75 x 0.062 in",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "idss_uA": {
+   "max": 15.0,
+   "cond": "VDS 100 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 60.0,
+   "cond": "VDS 100 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 50.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.08,
+   "cond": "VDS 25 V, ID 0.1 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 20.0,
+   "cond": "VCC 30 V, VGS 10 V, ID 0.28 A, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 40.0,
+   "cond": "VCC 30 V, VGS 10 V, ID 0.28 A, RG 50 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 100.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.8,
+   "max": 2.0,
+   "cond": "VDS = VGS, ID 1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 5000.0,
+   "max": 6000.0,
+   "cond": "VGS 10 V, ID 0.1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.3,
+   "cond": "IS 0.34 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 20.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 9.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 4.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "transfer_125C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     2.065,
+     0.0009718
+    ],
+    [
+     2.726,
+     0.06134
+    ],
+    [
+     3.631,
+     0.1564
+    ],
+    [
+     4.049,
+     0.2064
+    ],
+    [
+     5.089,
+     0.3487
+    ],
+    [
+     5.853,
+     0.4618
+    ],
+    [
+     6.757,
+     0.6082
+    ],
+    [
+     8.906,
+     0.9947
+    ]
+   ],
+   "cond": "VDS 10 V, TJ 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 2. Transfer Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "transfer_25C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     2.454,
+     0.0009718
+    ],
+    [
+     3.237,
+     0.09189
+    ],
+    [
+     3.864,
+     0.1745
+    ],
+    [
+     4.618,
+     0.2897
+    ],
+    [
+     5.357,
+     0.4132
+    ],
+    [
+     5.872,
+     0.5097
+    ],
+    [
+     6.533,
+     0.6512
+    ],
+    [
+     7.205,
+     0.806
+    ],
+    [
+     7.944,
+     0.9933
+    ]
+   ],
+   "cond": "VDS 10 V, TJ 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 2. Transfer Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "transfer_m55C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     2.96,
+     0.003059
+    ],
+    [
+     3.446,
+     0.08148
+    ],
+    [
+     4.919,
+     0.3702
+    ],
+    [
+     5.673,
+     0.5478
+    ],
+    [
+     6.144,
+     0.6679
+    ],
+    [
+     6.864,
+     0.8629
+    ],
+    [
+     7.316,
+     0.9947
+    ]
+   ],
+   "cond": "VDS 10 V, TJ -55 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 2. Transfer Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The temperature axis of Figure 3 could not be fitted to its grid; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The sheet has no gate-charge figure."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet has no RDS(on) against VGS figure."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The sheet has no body-diode figure."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is not read: its curves could not be matched one to one to the gate voltages printed."
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Rev .A); the maker may have issued a later one."
+ ]
+}

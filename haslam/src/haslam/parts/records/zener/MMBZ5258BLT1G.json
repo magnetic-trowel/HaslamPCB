@@ -1,0 +1,279 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMBZ5258BLT1G",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMBZ5258BLT1G: 36 V, 34.2 to 37.8 V, 225 mW Zener diode, SOT-23, at most 70 ohm at 3.4 mA.",
+ "family": "onsemi MMBZ52xxB series, Zener voltage regulator, 225 mW",
+ "variants": [
+  {
+   "mpn": "MMBZ5258BLT1G",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbz5221blt1-d.pdf",
+   "revision": "MMBZ5221BLT1/D, November 2026, Rev. 17",
+   "retrieved": "2026-12-25",
+   "sha256": "98f9c52e1e5cf3d7cce3e2ccdcbc27f8fc75f10d8a95592642adbf17cf1ebbf1",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 34.2,
+   "typ": 36.0,
+   "max": 37.8,
+   "cond": "3.4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "vz_at_mA": {
+   "typ": 3.4,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "zz_ohm": {
+   "max": 70.0,
+   "cond": "3.4 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "zzk_ohm": {
+   "max": 700.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 27 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "ir_at_V": {
+   "typ": 27.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "same_as": "CMHZ5258B"
+  },
+  "tempco_mV_K": {
+   "typ": 25.0,
+   "cond": "at the test current, typical, read at this nominal voltage",
+   "loc": "p. 4 Figure 2",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "1 % of the axis on linear axes, 3 % of the value on logarithmic ones"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C, all types (table heading; the symbol drawing says 0.95 V)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 33.6,
+   "cond": "VR 0 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Figure 5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "FR-5 board, 25 C; derate 1.8 mW/K above",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 556.0,
+   "cond": "FR-5 board (note 1); 417 K/W on alumina",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     82.2
+    ],
+    [
+     5,
+     20.9
+    ],
+    [
+     20,
+     7.51
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 4 Figure 3",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZX84C36LT1G"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     35.89
+    ],
+    [
+     1.5,
+     35.924
+    ],
+    [
+     2,
+     35.95
+    ],
+    [
+     3,
+     35.988
+    ],
+    [
+     3.4,
+     36.0
+    ],
+    [
+     5,
+     36.039
+    ],
+    [
+     7,
+     36.076
+    ],
+    [
+     10,
+     36.119
+    ],
+    [
+     15,
+     36.172
+    ],
+    [
+     20,
+     36.214
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 4 Figure 3 and the table of electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 3.4 mA plus the integral of zz_vs_iz",
+   "same_as": "BZX84C36LT1G"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     33.6
+    ],
+    [
+     1.0,
+     24.9
+    ],
+    [
+     18.0,
+     10.8
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 5 Figure 5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit",
+   "same_as": "BZX84C36LT1G"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (TO-236, onsemi CASE 318)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.11
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "no connection",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.975,
+    -0.95,
+    0.95,
+    0.56
+   ],
+   [
+    2,
+    -0.975,
+    0.95,
+    0.95,
+    0.56
+   ],
+   [
+    3,
+    0.975,
+    0.0,
+    0.95,
+    0.56
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 7 case outline 318, maxima; recommended mounting footprint: pads 0.95 x 0.56 mm, 2.90 mm over both rows, pitch 0.95 mm to the centre line; pinout p. 2"
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library was not searched for this series"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

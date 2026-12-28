@@ -1,0 +1,180 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL-2012SYGC",
+ "manufacturer": "XINGLIGHT",
+ "class": "led",
+ "chips": {
+  "yellow_green": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "XL-2012SYGC: LED, yellow green, 0805 (2012 metric).",
+ "family": "XINGLIGHT XL-2012, chip LED",
+ "variants": [
+  {
+   "mpn": "XL-2012SYGC",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/90a0be2b5d1bb4e7e87952a76f77a371.pdf?productCode=C965816",
+   "revision": "undated",
+   "retrieved": "2026-12-25",
+   "sha256": "d97cda2954bca74be43a2df8ca749cdae91c70d78b66e21806bb30d9a11e4ce7",
+   "note": "copy of the maker's sheet kept by LCSC under C965816"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.8,
+    0,
+    0.6,
+    1.2
+   ],
+   [
+    2,
+    0.8,
+    0,
+    0.6,
+    1.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. 1 is the cathode.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 7 recommended pads, length, width and gap 0.6 1.2 1.0 mm; nominal body, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "min": 1.8,
+   "max": 2.4,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 80.0,
+   "cond": "1/10 duty, pulses of 0.1 ms or less",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.05,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 120.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "min": 565.0,
+   "max": 575.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 570.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 50.0,
+   "max": 120.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

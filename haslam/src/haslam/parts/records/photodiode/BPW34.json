@@ -1,0 +1,415 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BPW34",
+ "manufacturer": "Vishay",
+ "class": "photodiode",
+ "status": "research record",
+ "summary": "BPW34: photodiode, silicon PIN, 7.5 mm2, visible and near infrared, DIP-2, clear, 5.08 mm pitch.",
+ "family": "Vishay BPW34",
+ "variants": [
+  {
+   "mpn": "BPW34",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d7a00f3fe379416eb45468507b660b33.pdf?productCode=C85128",
+   "revision": "Rev. 2.1, 23-Aug-11",
+   "retrieved": "2026-12-25",
+   "sha256": "5440c2647840cb1f5328571799b89c44406b650e2e20109b223b6d8dea4b3c50",
+   "note": "copy of the maker's sheet kept by LCSC under C85128"
+  }
+ ],
+ "package": {
+  "name": "DIP-2, clear, 5.08 mm pitch",
+  "body_mm": [
+   5.4,
+   4.3,
+   3.2
+  ],
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions; nominal"
+ },
+ "params": {
+  "dark_current_nA": {
+   "typ": 2.0,
+   "max": 30.0,
+   "cond": "VR = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_pF": {
+   "typ": 70.0,
+   "cond": "VR = 0 V, 1 MHz, dark",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 900.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 65.0,
+   "cond": "from the axis to half the sensitivity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 100.0,
+   "cond": "VR = 10 V, 1 kohm, 820 nm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.215,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 350.0,
+   "cond": "copper wire of 0.14 mm2",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "photocurrent_uA": {
+   "min": 40.0,
+   "typ": 50.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_at_mW_cm2": {
+   "typ": 1.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_at_nm": {
+   "typ": 950.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_visible_uA": {
+   "typ": 75.0,
+   "cond": "VR = 5 V, standard illuminant A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_visible_at_lx": {
+   "typ": 1000.0,
+   "cond": "of photocurrent_visible_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 100.0,
+   "cond": "VR = 10 V, 1 kohm, 820 nm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "dark_current_vs_temperature": {
+   "x": "T_C",
+   "y": "dark_current_nA",
+   "points": [
+    [
+     25.67,
+     1.999
+    ],
+    [
+     94.39,
+     769.9
+    ]
+   ],
+   "cond": "VR = 10 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Reverse Dark Current vs. Ambient Temperature",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.09984,
+     69.32
+    ],
+    [
+     0.1859,
+     62.32
+    ],
+    [
+     0.3016,
+     56.41
+    ],
+    [
+     0.452,
+     51.29
+    ],
+    [
+     0.6356,
+     46.86
+    ],
+    [
+     0.8568,
+     42.89
+    ],
+    [
+     1.154,
+     38.83
+    ],
+    [
+     1.908,
+     31.5
+    ],
+    [
+     2.632,
+     27.26
+    ],
+    [
+     3.716,
+     23.44
+    ],
+    [
+     5.113,
+     20.47
+    ],
+    [
+     6.324,
+     18.73
+    ],
+    [
+     8.246,
+     16.7
+    ],
+    [
+     11.93,
+     14.32
+    ],
+    [
+     19.11,
+     11.81
+    ],
+    [
+     30.43,
+     9.885
+    ],
+    [
+     49.34,
+     8.372
+    ]
+   ],
+   "cond": "1 MHz, dark",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Diode Capacitance vs. Reverse Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "sensitivity_vs_wavelength": {
+   "x": "wavelength_nm",
+   "y": "sensitivity_ratio",
+   "points": [
+    [
+     401.3,
+     0.04255
+    ],
+    [
+     430.3,
+     0.09504
+    ],
+    [
+     463.2,
+     0.1629
+    ],
+    [
+     490.0,
+     0.2233
+    ],
+    [
+     517.0,
+     0.2895
+    ],
+    [
+     577.9,
+     0.4312
+    ],
+    [
+     634.6,
+     0.5574
+    ],
+    [
+     687.4,
+     0.6679
+    ],
+    [
+     736.0,
+     0.7629
+    ],
+    [
+     780.5,
+     0.8423
+    ],
+    [
+     820.9,
+     0.906
+    ],
+    [
+     857.2,
+     0.954
+    ],
+    [
+     889.5,
+     0.9867
+    ],
+    [
+     898.7,
+     0.9943
+    ],
+    [
+     913.4,
+     0.9996
+    ],
+    [
+     937.6,
+     0.9953
+    ],
+    [
+     952.2,
+     0.981
+    ],
+    [
+     959.7,
+     0.9638
+    ],
+    [
+     968.4,
+     0.9347
+    ],
+    [
+     978.2,
+     0.8927
+    ],
+    [
+     989.1,
+     0.8391
+    ],
+    [
+     1001.0,
+     0.7754
+    ],
+    [
+     1013.0,
+     0.703
+    ],
+    [
+     1025.0,
+     0.6232
+    ],
+    [
+     1037.0,
+     0.5375
+    ],
+    [
+     1050.0,
+     0.442
+    ],
+    [
+     1051.0,
+     0.4494
+    ],
+    [
+     1056.0,
+     0.3902
+    ],
+    [
+     1063.0,
+     0.3363
+    ],
+    [
+     1076.0,
+     0.2457
+    ],
+    [
+     1083.0,
+     0.2096
+    ],
+    [
+     1089.0,
+     0.1803
+    ],
+    [
+     1094.0,
+     0.1579
+    ],
+    [
+     1099.0,
+     0.1429
+    ]
+   ],
+   "cond": "relative to the peak",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Relative Spectral Sensitivity vs. Wavelength",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet does not number the terminals: 1 is the cathode here.",
+  "BPW34S is the same part packed in tubes."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, 5.1 mm over all, and no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

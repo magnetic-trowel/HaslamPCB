@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FMMT619 (BORN)",
+ "manufacturer": "BORN",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "FMMT619 (BORN): 50 V 2 A low-saturation NPN transistor in SOT-23; hFE 300 or more (IC 200 mA), VCE(sat) 0.22 V max (IC 2 A, IB 100 mA), no SPICE model.",
+ "family": "BORN FMMT619 (BORN)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/227a28b4e5d90135ddbd2a661d51d417.pdf?productCode=C20416646",
+   "revision": "2022-Jan-1-A",
+   "retrieved": "2026-12-25",
+   "sha256": "1ed03101bae26dc49fd7221bad4e7b4aa768af4c4f635620f5232a2cc38b263e"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (BORN)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.01,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.95,
+    1.01,
+    0.6,
+    0.8
+   ],
+   [
+    3,
+    0,
+    -1.01,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 5 pad drawing: pads 0.6 x 0.8, 1.9 apart, rows 2.02; same page: outline (typical D, E1 and A); p. 1 pin drawing; the outline prints no largest height",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 2.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 357.0,
+   "cond": "junction to ambient, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_10mA_ratio": {
+   "min": 200.0,
+   "cond": "IC 10 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_ratio": {
+   "min": 300.0,
+   "cond": "IC 200 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.2,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_1A_ratio": {
+   "min": 200.0,
+   "cond": "IC 1 A, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_2A_ratio": {
+   "min": 100.0,
+   "cond": "IC 2 A, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_6A_ratio": {
+   "min": 20.0,
+   "typ": 40.0,
+   "cond": "IC 6 A, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.22,
+   "cond": "IC 2 A, IB 100 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 2.0,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_100mA_V": {
+   "max": 0.02,
+   "cond": "IC 100 mA, IB 10 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_1A_V": {
+   "max": 0.2,
+   "cond": "IC 1 A, IB 10 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "max": 1.0,
+   "cond": "IC 2 A, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 1.0,
+   "cond": "IC 2 A, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 100.0,
+   "cond": "IC 50 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 20.0,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "typ": 170.0,
+   "cond": "VCC 10 V, IC 1 A, IB1 = IB2 = 10 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "typ": 750.0,
+   "cond": "VCC 10 V, IC 1 A, IB1 = IB2 = 10 mA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 40 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives the turn-off time as one value, t_off_ns."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives the turn-off time as one value, t_off_ns."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the typical curve is a picture (p. 4)."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The curves are pictures, which the reader does not take."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The thermal resistance is printed with the unit mW; read as K/W, it agrees with 0.35 W at 150 C."
+ ]
+}

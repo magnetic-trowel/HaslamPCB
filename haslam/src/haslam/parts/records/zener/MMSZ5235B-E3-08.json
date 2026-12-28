@@ -1,0 +1,223 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5235B-E3-08",
+ "manufacturer": "Vishay Semiconductors",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5235B-E3-08: 6.8 V, 6.46 to 7.14 V, 500 mW Zener diode, SOD-123, at most 5 ohm at 20 mA.",
+ "family": "Vishay MMSZ5225 to MMSZ5267 series, silicon planar Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "MMSZ5235B-E3-08",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a2bf19c474544a9f79517c7b1a18b3d0.pdf?productCode=C506594",
+   "revision": "Document 85774, Rev. 2.0, 20-Feb-18",
+   "retrieved": "2026-12-25",
+   "sha256": "94ff617b3a6ced0fd0ee3ffbcfe2a347dee75728344a930ee10d08579f87be6a",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 6.46,
+   "typ": 6.8,
+   "max": 7.14,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "note": "the table prints the nominal voltage; the limits are the tolerance of 5 % (p. 1)",
+   "same_as": "1N5235B"
+  },
+  "vz_at_mA": {
+   "typ": 20.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "zz_ohm": {
+   "max": 5.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "zzk_ohm": {
+   "max": 750.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "ir_uA": {
+   "max": 3.0,
+   "cond": "VR 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "ir_at_V": {
+   "typ": 5.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "tempco_mV_K": {
+   "typ": 3.4,
+   "cond": "at 20 mA; the typical value of the table, +0.05 %/C, times the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "lead at 75 C, FR-4 or FR-5 board with minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 340.0,
+   "cond": "junction to ambient air, FR-4 or FR-5 board with minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     6.758
+    ],
+    [
+     2,
+     6.767
+    ],
+    [
+     5,
+     6.78
+    ],
+    [
+     10,
+     6.794
+    ],
+    [
+     20,
+     6.819
+    ],
+    [
+     30,
+     6.839
+    ],
+    [
+     50,
+     6.864
+    ],
+    [
+     70,
+     6.882
+    ],
+    [
+     99,
+     6.901
+    ]
+   ],
+   "cond": "25 C, typical, the curve labelled with this voltage",
+   "src": "ds",
+   "loc": "p. 3 Fig. 5",
+   "method": "digitized",
+   "uncertainty": "about 0.06 V, half the width of the drawn line or 0.5 % of the axis",
+   "note": "At the test current of 20 mA the figure reads 6.819 V, +0.3 % from the nominal 6.8 V."
+  }
+ },
+ "package": {
+  "name": "SOD-123 (Vishay)",
+  "body_mm": [
+   2.85,
+   1.7,
+   1.35
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    0.85,
+    0.85
+   ],
+   [
+    2,
+    1.675,
+    0,
+    0.85,
+    0.85
+   ]
+  ],
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds",
+  "loc": "p. 4 package dimensions SOD-123, maxima, cathode bar; mounting pad layout: pads 0.85 x 0.85 mm, gap 2.5 mm"
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the maker's site refuses automated requests, so its model pages were not read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

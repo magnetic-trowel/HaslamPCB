@@ -1,0 +1,547 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "C3D04060A",
+ "manufacturer": "Wolfspeed",
+ "class": "diode",
+ "status": "research record",
+ "summary": "C3D04060A: 600 V 4 A silicon carbide Schottky diode in TO-220-2; VF 1.4 V typ (IF 4 A), IR 25 uA max at 25 C, CJ 231 pF, no SPICE model.",
+ "family": "Wolfspeed C3D series, silicon carbide (SiC) Schottky diode, 3rd generation",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e3acd9d981c06028b1378b1ab2841df8.pdf?productCode=C5693023",
+   "revision": "Rev. G, 08-2016",
+   "retrieved": "2026-12-25",
+   "sha256": "a3ff88bb6b84375afaa831dcb9fcb512b5cf92517035ab6ac10dd56f71a11ad4"
+  }
+ ],
+ "package": {
+  "name": "TO-220-2 (TO-220AC)",
+  "body_mm": [
+   15.621,
+   10.414,
+   4.699
+  ],
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)",
+   "3": "K (cathode, tab)"
+  },
+  "loc": "p. 5 package dimensions: E, A and P, maxima",
+  "note": "The sheet calls the tab CASE; numbered 3 here.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 4.0,
+   "cond": "continuous, TC 155 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_25C_A": {
+   "max": 13.5,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_135C_A": {
+   "max": 6.0,
+   "cond": "continuous, TC 135 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 17.0,
+   "cond": "repetitive peak, half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 30.5,
+   "cond": "half sine pulse of 10 ms, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_110C_A": {
+   "max": 20.0,
+   "cond": "half sine pulse of 10 ms, TC 110 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_10us_A": {
+   "max": 220.0,
+   "cond": "pulse of 10 us, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 52.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "typ": 1.4,
+   "max": 1.7,
+   "cond": "IF 4 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_175C_V": {
+   "typ": 1.7,
+   "max": 2.4,
+   "cond": "IF 4 A, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 5.0,
+   "max": 25.0,
+   "cond": "VR 600 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_175C_uA": {
+   "typ": 10.0,
+   "max": 100.0,
+   "cond": "VR 600 V, 175 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 231.0,
+   "cond": "total capacitance, VR 0 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_200V_pF": {
+   "typ": 18.5,
+   "cond": "total capacitance, VR 200 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_400V_pF": {
+   "typ": 15.0,
+   "cond": "total capacitance, VR 400 V, 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_400V_nC": {
+   "typ": 10.0,
+   "cond": "total capacitive charge, VR 400 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 2.9,
+   "cond": "junction to case; the sheet gives no maximum",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 13.0,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 600 V",
+   "src": "ds",
+   "loc": "p. 3 Figure 6 Capacitance vs. Reverse Voltage",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.9574,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 16.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.4-4 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1035,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 16.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.4-4 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_125C_V": {
+   "typ": 0.8428,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 17.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.4-4 A",
+   "method": "fit"
+  },
+  "rd_fit_125C_ohm": {
+   "typ": 0.1758,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 125 C typical, max residual 17.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_125C over 0.4-4 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1333,
+     0.7541
+    ],
+    [
+     0.3002,
+     0.8292
+    ],
+    [
+     0.7467,
+     0.957
+    ],
+    [
+     1.369,
+     1.113
+    ],
+    [
+     2.325,
+     1.333
+    ],
+    [
+     4.401,
+     1.79
+    ],
+    [
+     6.02,
+     2.133
+    ],
+    [
+     6.498,
+     2.244
+    ],
+    [
+     7.578,
+     2.471
+    ],
+    [
+     9.716,
+     2.939
+    ],
+    [
+     10.63,
+     3.135
+    ],
+    [
+     10.96,
+     3.197
+    ],
+    [
+     11.9,
+     3.393
+    ]
+   ],
+   "cond": "TJ 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_125C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1211,
+     0.8094
+    ],
+    [
+     0.273,
+     0.8621
+    ],
+    [
+     0.5012,
+     0.9219
+    ],
+    [
+     0.9577,
+     1.016
+    ],
+    [
+     2.41,
+     1.274
+    ],
+    [
+     4.36,
+     1.597
+    ],
+    [
+     5.294,
+     1.743
+    ],
+    [
+     10.94,
+     2.665
+    ],
+    [
+     11.95,
+     2.838
+    ]
+   ],
+   "cond": "TJ 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_75C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1388,
+     0.8699
+    ],
+    [
+     0.2941,
+     0.9144
+    ],
+    [
+     0.7926,
+     1.005
+    ],
+    [
+     1.893,
+     1.16
+    ],
+    [
+     3.285,
+     1.337
+    ],
+    [
+     9.433,
+     2.085
+    ],
+    [
+     11.88,
+     2.39
+    ]
+   ],
+   "cond": "TJ 75 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1236,
+     0.9224
+    ],
+    [
+     0.3519,
+     0.9758
+    ],
+    [
+     0.7462,
+     1.032
+    ],
+    [
+     1.327,
+     1.102
+    ],
+    [
+     2.656,
+     1.237
+    ],
+    [
+     12.0,
+     2.115
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.1279,
+     1.024
+    ],
+    [
+     0.3769,
+     1.072
+    ],
+    [
+     0.7921,
+     1.118
+    ],
+    [
+     2.951,
+     1.304
+    ],
+    [
+     5.691,
+     1.518
+    ],
+    [
+     11.88,
+     1.983
+    ]
+   ],
+   "cond": "TJ -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1038,
+     233.9
+    ],
+    [
+     0.4361,
+     205.9
+    ],
+    [
+     0.6395,
+     191.1
+    ],
+    [
+     0.8714,
+     178.0
+    ],
+    [
+     1.159,
+     165.4
+    ],
+    [
+     1.511,
+     153.7
+    ],
+    [
+     1.99,
+     141.1
+    ],
+    [
+     2.455,
+     131.5
+    ],
+    [
+     3.036,
+     122.0
+    ],
+    [
+     4.373,
+     106.3
+    ],
+    [
+     6.144,
+     92.82
+    ],
+    [
+     8.608,
+     80.64
+    ],
+    [
+     11.1,
+     72.38
+    ],
+    [
+     15.53,
+     62.34
+    ],
+    [
+     20.55,
+     54.99
+    ],
+    [
+     28.61,
+     47.16
+    ],
+    [
+     36.88,
+     42.01
+    ],
+    [
+     53.84,
+     35.16
+    ],
+    [
+     70.54,
+     30.94
+    ],
+    [
+     103.0,
+     25.77
+    ],
+    [
+     134.9,
+     22.59
+    ],
+    [
+     200.6,
+     18.56
+    ],
+    [
+     272.4,
+     16.0
+    ],
+    [
+     320.4,
+     15.13
+    ],
+    [
+     600.0,
+     14.84
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 6 Capacitance vs. Reverse Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The figure draws the leakage on a linear axis up to several times the current at the rated voltage and beyond that voltage: within the rating the curves lie on the axis."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

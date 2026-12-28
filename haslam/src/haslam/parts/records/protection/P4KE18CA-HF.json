@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P4KE18CA-HF",
+ "manufacturer": "Comchip",
+ "class": "protection",
+ "status": "research record",
+ "summary": "P4KE18CA-HF: 15.3 V 400 W bidirectional TVS diode in DO-41; stand-off 15.3 V, clamps at 25.2 V max at 15.87 A (10/1000 us pulse), 538 pF.",
+ "family": "Comchip P4KE, TVS diode, 400 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/102a191b55e3bf6db2d69962d4cef9a5.pdf?productCode=C3014202",
+   "revision": "P4KE-HF Series, QW-JTV11, REV:C",
+   "retrieved": "2026-12-25",
+   "sha256": "32615a418c4024be4d93af4b7101f76cd36836c5a66f6c1ebb2cb50be301f9d7"
+  }
+ ],
+ "package": {
+  "name": "DO-41 (Comchip)",
+  "body_mm": [
+   4.655,
+   2.97,
+   2.97
+  ],
+  "loc": "p. 1 outline: body 4.10-5.21 mm long, 2.00-2.97 mm in diameter, leads 0.70-0.90 mm; axial leads, no hole pattern is printed",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 15.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 17.1,
+   "max": 18.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "15.3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 15.87,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 400.0,
+   "cond": "10/1000 us pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "infinite heat sink at 75 C lead temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_pF": {
+   "typ": 538.0,
+   "cond": "0 V, 1 MHz, 25 C, typical of the series at this voltage",
+   "src": "ds",
+   "loc": "p. 2 Fig. 6 typical junction capacitance, the bidirectional lines at VBR 18 V, the middle of its limits",
+   "method": "digitized",
+   "uncertainty": "vector path read from the PDF; which of the two crossing lines at the stand-off voltage is which is taken from their arrows, they differ by up to 18 %"
+  },
+  "vclamp_V": {
+   "max": 25.2,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 15.87,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     18.9
+    ],
+    [
+     15.87,
+     25.2
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the highest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     538.0
+    ],
+    [
+     15.3,
+     279.0
+    ]
+   ],
+   "cond": "1 MHz, 25 C, typical; two points, 0 V and VR, taken as the stand-off voltage",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "vector path read from the PDF; which of the two crossing lines at the stand-off voltage is which is taken from their arrows, they differ by up to 18 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "ifsm_A",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives it for unidirectional types only."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 1 outline: body 4.10-5.21 mm long, 2.00-2.97 mm in diameter, leads 0.70-0.90 mm; axial leads, no hole pattern is printed."
+  }
+ ],
+ "notes": [
+  "The table is for 25 C. The surge ratings are for a single pulse, derated above 25 C by the pulse derating curve."
+ ]
+}

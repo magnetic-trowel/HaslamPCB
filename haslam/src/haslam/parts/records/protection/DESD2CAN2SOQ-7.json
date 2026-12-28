@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DESD2CAN2SOQ-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "protection",
+ "status": "research record",
+ "summary": "DESD2CAN2SOQ-7: two-line 24 V, 25 pF bidirectional automotive CAN bus protector in SOT23; stand-off 24 V, clamps at 41 V max at 5 A (8/20 us pulse), 25 pF.",
+ "family": "Diodes Incorporated DESD2CAN2SOQ",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2e6de31e1cd599bfd341cebf73a4e843.pdf?productCode=C194383",
+   "revision": "DS37367 Rev. 5 - 2, October 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "66200cbf1cc4d597b329a48cb1c6cb7a44da15854832df35066fade6092acf7f"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (Diodes Incorporated)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "loc": "p. 4 \"Suggested Pad Layout\": pads 0.90 x 0.80 mm, rows 2.0 mm apart, 2.9 mm over both; column pitch from the outline (0.95 mm to the centre line); body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 25.4,
+   "typ": 28.0,
+   "max": 30.3,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.01,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 230.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 417.0,
+   "cond": "FR-4 board, suggested pad layout",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "rdyn_ohm": {
+   "typ": 0.4,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "max": 34.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 41.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     34.0
+    ],
+    [
+     5.0,
+     41.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     21.3
+    ],
+    [
+     1.0,
+     19.3
+    ],
+    [
+     2.0,
+     17.9
+    ],
+    [
+     5.0,
+     15.2
+    ],
+    [
+     10.0,
+     13.2
+    ],
+    [
+     15.0,
+     12.0
+    ],
+    [
+     20.0,
+     11.2
+    ],
+    [
+     24.0,
+     10.6
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 2 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The capacitance figure starts at 21.3 pF at 0 V where the table gives 25 pF.",
+  "The table prints 0.4 Ohm at 1 A; its clamping voltages rise by 1.75 Ohm and Figure 5 by about 1.5 Ohm."
+ ]
+}

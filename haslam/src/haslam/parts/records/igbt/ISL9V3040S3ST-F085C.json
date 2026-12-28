@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL9V3040S3ST-F085C",
+ "manufacturer": "onsemi",
+ "class": "igbt",
+ "status": "research record",
+ "summary": "ISL9V3040S3ST-F085C: ignition IGBT clamped at 400 V, logic level gate, 17 A, D2PAK, TO-263 (D2PAK-3, onsemi CASE 418AJ).",
+ "family": "onsemi EcoSPARK ISL9V3040, ignition IGBT with a gate-collector clamp",
+ "variants": [
+  {
+   "mpn": "ISL9V3040D3ST-F085C",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL9V3040S3ST-F085C",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e4c8a5031c5cf19046e05f0cb74921b9.pdf?productCode=C603080",
+   "revision": "August, 2019 − Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "f5273dc0e8b7793f57d207354885fe49413ceb9438992dbbb68a20f3937c8857",
+   "note": "copy of the maker's sheet kept by LCSC under C603080"
+  }
+ ],
+ "package": {
+  "name": "TO-263 (D2PAK-3, onsemi CASE 418AJ)",
+  "body_mm": [
+   10.16,
+   9.02,
+   4.83
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.54,
+    6.147,
+    1.6,
+    4.293
+   ],
+   [
+    3,
+    2.54,
+    6.147,
+    1.6,
+    4.293
+   ],
+   [
+    4,
+    0,
+    -3.645,
+    11.074,
+    9.296
+   ]
+  ],
+  "pins": {
+   "1": "G",
+   "2": "C",
+   "3": "E",
+   "4": "C (tab)"
+  },
+  "src": "ds",
+  "loc": "p. 8 mounting footprint"
+ },
+ "params": {
+  "switches_count": {
+   "typ": 1,
+   "cond": "counted in the circuit diagram",
+   "src": "ds",
+   "loc": "p. 1 circuit diagram",
+   "method": "computed"
+  },
+  "vces_max_V": {
+   "max": 400.0,
+   "cond": "collector to emitter with the gate resistor inside, 1 mA; the clamp conducts from 370 V on",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vge_max_V": {
+   "max": 10.0,
+   "cond": "absolute maximum, ±",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vge_th_V": {
+   "min": 1.3,
+   "max": 2.2,
+   "cond": "VCE = VGE, 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 17.0,
+   "cond": "VGE 4.0 V, TC 110 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 1.25,
+   "max": 1.65,
+   "cond": "VGE 4 V, 6 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 6.0,
+   "cond": "the value at 25 C; the one at 150 C holds at 10 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 17.0,
+   "cond": "10 A, 12 V, VGE 5 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 1.0,
+   "cond": "junction to case, IGBT",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ic_25C_A": {
+   "max": 21.0,
+   "cond": "VGE 4.0 V, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "escis_mJ": {
+   "max": 300.0,
+   "cond": "one self-clamped pulse, 14.2 A, 3 mH, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "escis_150C_mJ": {
+   "max": 170.0,
+   "cond": "one self-clamped pulse, 10.6 A, 3 mH, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 150.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "bv_ces_V": {
+   "min": 390.0,
+   "typ": 420.0,
+   "max": 450.0,
+   "cond": "10 mA, VGE 0 V, RGE 0, -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "bv_ecs_V": {
+   "min": 30.0,
+   "cond": "75 mA, reverse, VGE 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_th_150C_V": {
+   "min": 0.75,
+   "max": 1.8,
+   "cond": "VCE = VGE, 1 mA, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_150C_V": {
+   "typ": 1.58,
+   "max": 1.8,
+   "cond": "VGE 4.5 V, 10 A, 150 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_int_ohm": {
+   "typ": 70.0,
+   "cond": "in series with the gate",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "eon_mJ",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "eoff_mJ",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "eon_vs_ic",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "eoff_vs_ic",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "switching_at_A",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "switching_at_V",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "rg_test_ohm",
+   "reason": "The sheet gives no switching energy: an ignition IGBT, rated for the energy of one clamped pulse (escis_mJ)."
+  },
+  {
+   "key": "diode_vf_V",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "diode_vf_at_A",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "diode_qrr_nC",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "diode_trr_ns",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "diode_theta_jc_K_W",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "diode_vf_vs_if",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "diode_erec_mJ",
+   "reason": "No diode from emitter to collector: the reverse breakdown is 30 V at least."
+  },
+  {
+   "key": "icm_A",
+   "reason": "The sheet gives no pulsed current."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Figure 5 (p. 3) could not be read from the page."
+  },
+  {
+   "key": "short_circuit_us",
+   "reason": "The sheet gives no short-circuit withstand time."
+  },
+  {
+   "key": "cies_pF",
+   "reason": "Figure 13 (p. 5), the only source of the capacitances, could not be read from the page."
+  },
+  {
+   "key": "coes_pF",
+   "reason": "Figure 13 (p. 5), the only source of the capacitances, could not be read from the page."
+  },
+  {
+   "key": "cres_pF",
+   "reason": "Figure 13 (p. 5), the only source of the capacitances, could not be read from the page."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

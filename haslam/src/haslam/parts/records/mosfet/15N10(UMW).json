@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "15N10(UMW)",
+ "manufacturer": "UMW",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "100 V N-channel MOSFET in TO-252; 95 / 110 mohm typ/max at VGS 10 V, Qg 19.2 nC at 10 V, VGS max 20 V, 15 A continuous.",
+ "family": "UMW 15N10(UMW) series trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/df7875d246cd08726b7efab74a433f8e.pdf?productCode=C359106",
+   "revision": "Nov.2024",
+   "retrieved": "2026-12-25",
+   "sha256": "fb840971b7d44d7421df9dddd1d286eb9b8e199a739c002ed5399e969a6b9467"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, UMW)",
+  "body_mm": [
+   6.54,
+   6.095,
+   2.39
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "loc": "p. 8 outline TO-252: middles of D 6.35-6.73, E1 5.97-6.22, height A2 is the 2.39 maximum, e 2.286; pins from the table and view on p. 1, the tab is the drain",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 100.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 15.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_tc100_A": {
+   "max": 10.0,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 60.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 55.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 2.72,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 100.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.6,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 100 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 95.0,
+   "max": 110.0,
+   "cond": "VGS 10 V, ID 10 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VGS 4.5 V, ID 5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 2.0,
+   "cond": "VDS 5 V, ID 4 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 632.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 37.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 21.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 19.2,
+   "cond": "VDS 80 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 3.4,
+   "cond": "VDS 80 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 6.1,
+   "cond": "VDS 80 V, ID 10 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 12.6,
+   "cond": "VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 6.0,
+   "cond": "VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 32.5,
+   "cond": "VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 4.3,
+   "cond": "VDS 50 V, VGS 10 V, ID 10 A, RL 2.8 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 10 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 632 pF); not taken over."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 632 pF); not taken over."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 632 pF); not taken over."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 632 pF); not taken over."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The figures of this sheet are the same drawings as in the maker's sheets for 15N10, 20N06 and 30N06, only with other axis values, and contradict the table (Ciss about 100 pF against 632 pF); not taken over."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No Coss curve to integrate."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure is left out like the others of this sheet: the same drawings, with other numbers on the axes, stand in the sheets of the 15N10, 20N06 and 30N06, and they contradict the table."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "rds_on_mohm"
+   ],
+   "says": "p. 1 prints \"RDS(ON) < 95 mohm (VGS 10 V)\" and \"< 100 mohm (VGS 4.5 V)\"; the table on p. 2 has 95 and 100 as typical and 110 and 130 as maximum",
+   "used": "the table"
+  }
+ ],
+ "notes": [
+  "Read from a distributor's copy of the sheet (Nov.2024); the maker may have issued a later one."
+ ]
+}

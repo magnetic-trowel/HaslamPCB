@@ -1,0 +1,436 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S3A",
+ "manufacturer": "Panjit",
+ "class": "diode",
+ "status": "research record",
+ "summary": "S3A: 50 V 3 A standard rectifier in SMC; VF 1.2 V max (IF 3 A), IR 1 uA max at 25 C, CJ 53 pF, no SPICE model.",
+ "family": "Panjit S3A to S3M, surface mount rectifier, glass passivated junction",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/S3A_SERIES.pdf",
+   "revision": "REV.10S, May 23, 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "985796016ca066e03d0600c70cc29a980e23da1bc9b82aadaf6deb18cf1b0dbf"
+  }
+ ],
+ "package": {
+  "name": "SMC (DO-214AB, Panjit)",
+  "body_mm": [
+   7.11,
+   6.22,
+   2.62
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -3.435,
+    0,
+    3.03,
+    3.82
+   ],
+   [
+    2,
+    3.435,
+    0,
+    3.03,
+    3.82
+   ]
+  ],
+  "loc": "p. 1 outline drawing, maxima; p. 3 mounting pad layout: pads 3.03 x 3.82 mm, gap 3.84 mm, 9.90 mm over both",
+  "note": "Pin 1 is the cathode, pin 2 the anode, as numbered in the circuit drawing on p. 1; the colour band marks the cathode.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 50.0,
+   "cond": "recurrent peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "average forward current, TL 75 C; derated with the lead temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 200.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 1.2,
+   "cond": "IF 3 A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "S3K"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "S3K"
+  },
+  "ir_125C_uA": {
+   "max": 250.0,
+   "cond": "rated VR, 125 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "S3K"
+  },
+  "cj_pF": {
+   "max": 53.0,
+   "cond": "VR 4 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 10.0,
+   "cond": "junction to lead, FR-4, one-sided copper, 100 cm2 pad area",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient, FR-4, one-sided copper, 100 cm2 pad area",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 1.72,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 50 V",
+   "src": "ds",
+   "loc": "p. 2 Fig.5 TYPICAL JUNCTION CAPACITANCE",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.7999,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 57.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1353,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TJ 25 C typical, max residual 57.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.09852,
+     0.6937
+    ],
+    [
+     0.2603,
+     0.7679
+    ],
+    [
+     0.3771,
+     0.8119
+    ],
+    [
+     0.6916,
+     0.8983
+    ],
+    [
+     1.162,
+     0.9858
+    ],
+    [
+     1.733,
+     1.06
+    ],
+    [
+     1.957,
+     1.084
+    ],
+    [
+     2.119,
+     1.092
+    ],
+    [
+     2.157,
+     1.104
+    ],
+    [
+     2.424,
+     1.128
+    ],
+    [
+     3.34,
+     1.198
+    ],
+    [
+     4.361,
+     1.259
+    ],
+    [
+     5.654,
+     1.321
+    ],
+    [
+     8.724,
+     1.434
+    ],
+    [
+     12.66,
+     1.541
+    ],
+    [
+     16.98,
+     1.636
+    ],
+    [
+     25.76,
+     1.811
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.2 TYPICAL INSTANTANEOUS FORWARD CHARACTERISTICS",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "S3K"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     4.641,
+     0.02187
+    ],
+    [
+     14.5,
+     0.07754
+    ],
+    [
+     14.63,
+     0.07325
+    ],
+    [
+     28.42,
+     0.1546
+    ],
+    [
+     28.49,
+     0.146
+    ],
+    [
+     38.11,
+     0.2439
+    ],
+    [
+     42.94,
+     0.3352
+    ],
+    [
+     45.47,
+     0.417
+    ],
+    [
+     47.44,
+     0.5236
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3-TYPICAL REVERSE CHARACTERISTIC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     1.288,
+     0.7082
+    ],
+    [
+     3.137,
+     1.2
+    ],
+    [
+     7.539,
+     1.973
+    ],
+    [
+     14.27,
+     2.757
+    ],
+    [
+     36.65,
+     4.494
+    ],
+    [
+     42.75,
+     5.581
+    ],
+    [
+     45.32,
+     6.534
+    ],
+    [
+     47.35,
+     7.876
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3-TYPICAL REVERSE CHARACTERISTIC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.125,
+     4.074
+    ],
+    [
+     3.124,
+     5.603
+    ],
+    [
+     5.222,
+     7.276
+    ],
+    [
+     12.86,
+     10.85
+    ],
+    [
+     28.17,
+     16.08
+    ],
+    [
+     28.23,
+     15.19
+    ],
+    [
+     40.74,
+     20.76
+    ],
+    [
+     47.48,
+     28.35
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 50 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3-TYPICAL REVERSE CHARACTERISTIC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1014,
+     101.1
+    ],
+    [
+     0.1905,
+     91.32
+    ],
+    [
+     0.3355,
+     82.74
+    ],
+    [
+     0.7033,
+     71.5
+    ],
+    [
+     1.829,
+     57.08
+    ],
+    [
+     1.853,
+     59.13
+    ],
+    [
+     2.629,
+     53.58
+    ],
+    [
+     4.045,
+     48.45
+    ],
+    [
+     7.998,
+     41.07
+    ],
+    [
+     13.56,
+     35.96
+    ],
+    [
+     20.76,
+     32.21
+    ],
+    [
+     28.74,
+     29.57
+    ],
+    [
+     50.0,
+     25.5
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.5 TYPICAL JUNCTION CAPACITANCE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "S3K"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The grid of the capacitance figure is drawn unevenly, its lines up to 3 % of the axis off a logarithmic scale; the curve is read between the ends of the axes, good to about 7 %.",
+  "The leakage figure draws the curves straight up at 100 % of the rated voltage, into each other; they are kept to 95 % of it."
+ ]
+}

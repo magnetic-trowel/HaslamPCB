@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAS21 RFG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAS21 RFG: 250 V 200 mA high-voltage switching diode in SOT-23; VF 1.25 V max (IF 200 mA), IR 0.1 uA max at 25 C, CJ 5 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor BAS21, BAS21A, BAS21C, BAS21S, switching diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BAS21%20SERIES_E2001.pdf",
+   "revision": "Version E2001",
+   "retrieved": "2026-12-25",
+   "sha256": "956e98dac263afd9cf36fe9935b3849ce4f9461e1d00f292b626a52b2661c120"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (TO-236, Taiwan Semiconductor)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.12
+  ],
+  "pins": {
+   "1": "A (anode)",
+   "2": "not connected",
+   "3": "K (cathode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.98,
+    1.05,
+    0.85,
+    1.0
+   ],
+   [
+    2,
+    0.98,
+    1.05,
+    0.85,
+    1.0
+   ],
+   [
+    3,
+    0,
+    -1.05,
+    0.85,
+    1.0
+   ]
+  ],
+  "loc": "p. 4 package outline SOT-23, maxima; suggested pad layout: pads 0.85 x 1 mm, rows 2.1 mm apart, 0.98 mm to the centre line",
+  "note": "Top view, y down, origin at the pattern centre. Pin numbers assigned here as usual for SOT-23; the sheet draws the circuit in the outline and prints no numbers.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 250.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "forward current; no half-wave average rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 0.625,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 1.0,
+   "cond": "t = 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 500.0,
+   "cond": "junction to ambient; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 500.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.25,
+   "cond": "IF 200 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_100mA_V": {
+   "max": 1.0,
+   "cond": "IF 100 mA, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "v_br_V": {
+   "min": 250.0,
+   "cond": "IR 100 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 200 V, 25 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 5.0,
+   "cond": "VR 1 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 50.0,
+   "cond": "IF = IR = 30 mA, to 1 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.7517,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 52.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.02-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 2.306,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 52.7 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.02-0.2 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     9.782e-06,
+     0.3973
+    ],
+    [
+     2.579e-05,
+     0.4107
+    ],
+    [
+     6.889e-05,
+     0.4235
+    ],
+    [
+     0.0001766,
+     0.4422
+    ],
+    [
+     0.0006643,
+     0.4821
+    ],
+    [
+     0.00143,
+     0.5183
+    ],
+    [
+     0.002623,
+     0.5516
+    ],
+    [
+     0.006303,
+     0.6153
+    ],
+    [
+     0.01157,
+     0.6765
+    ],
+    [
+     0.01811,
+     0.7331
+    ],
+    [
+     0.02591,
+     0.783
+    ],
+    [
+     0.03539,
+     0.8295
+    ],
+    [
+     0.04647,
+     0.8717
+    ],
+    [
+     0.06265,
+     0.9201
+    ],
+    [
+     0.07875,
+     0.9583
+    ],
+    [
+     0.1481,
+     1.088
+    ],
+    [
+     0.1946,
+     1.191
+    ],
+    [
+     0.2179,
+     1.231
+    ],
+    [
+     0.2476,
+     1.295
+    ],
+    [
+     0.2661,
+     1.305
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.1 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "note": "As drawn: the line of the figure has a corner at 1.0 V, 0.22 A."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure, one table value at 1 V only."
+  },
+  {
+   "key": "qc_nC",
+   "reason": "No capacitance curve to integrate."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "The sheet draws leakage over junction temperature at one voltage only (Fig. 2), not over reverse voltage."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time in a small-signal test is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

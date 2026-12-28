@@ -1,0 +1,270 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DF06S-E3/77",
+ "manufacturer": "Vishay General Semiconductor",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "DF06S-E3/77: bridge rectifier, 1 A, 600 V, DFS.",
+ "family": "Vishay DF005S to DF10S, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "DF005S-E3/77",
+   "note": "own record"
+  },
+  {
+   "mpn": "DF06S-E3/77",
+   "note": "this record"
+  },
+  {
+   "mpn": "DF10S-E3/77",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24c50ddcc92d5c4da7829326aca258a2.pdf?productCode=C428753",
+   "revision": "09-Jul-2020",
+   "retrieved": "2026-12-25",
+   "sha256": "b972eec022c5d0433524cffc749833751d78bc9be26e74c7f6fd7d6994ba85ef",
+   "note": "copy of the maker's sheet kept by LCSC under C428753"
+  }
+ ],
+ "package": {
+  "name": "DFS",
+  "body_mm": [
+   8.51,
+   6.5,
+   3.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.37,
+    -2.55,
+    1.52,
+    1.2
+   ],
+   [
+    "2",
+    -4.37,
+    2.55,
+    1.52,
+    1.2
+   ],
+   [
+    "3",
+    4.37,
+    2.55,
+    1.52,
+    1.2
+   ],
+   [
+    "4",
+    4.37,
+    -2.55,
+    1.52,
+    1.2
+   ]
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "MINUS",
+   "3": "AC1",
+   "4": "AC2"
+  },
+  "src": "ds",
+  "loc": "p. 4 mounting pad layout"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 1.0,
+   "cond": "output of the bridge, TA 40 C, 13 x 13 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 50.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 10.0,
+   "cond": "t < 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "1.0 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient, 13 x 13 mm copper pads",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 500.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 15.0,
+   "cond": "junction to lead, 13 x 13 mm copper pads",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.01008,
+     0.6221
+    ],
+    [
+     0.03428,
+     0.6913
+    ],
+    [
+     0.2034,
+     0.8003
+    ],
+    [
+     0.6572,
+     0.8887
+    ],
+    [
+     1.232,
+     0.9429
+    ],
+    [
+     2.026,
+     0.9967
+    ],
+    [
+     3.559,
+     1.093
+    ],
+    [
+     5.933,
+     1.202
+    ],
+    [
+     10.16,
+     1.362
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr_50C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     -0.8197,
+     0.03417
+    ],
+    [
+     339.0,
+     0.1021
+    ],
+    [
+     599.7,
+     0.2141
+    ]
+   ],
+   "cond": "50 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     -0.8197,
+     9.174
+    ],
+    [
+     479.5,
+     20.4
+    ],
+    [
+     599.9,
+     26.97
+    ]
+   ],
+   "cond": "125 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here anticlockwise from plus, seen from above."
+ ],
+ "gaps": [
+  {
+   "key": "cj_vs_vr",
+   "reason": "Figure 5 (p. 3) could not be read from the page."
+  },
+  {
+   "key": "ir_vs_vr",
+   "reason": "Figure 4 (p. 3) labels its lower curve 50 C, not 25 C: ir_vs_vr_50C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

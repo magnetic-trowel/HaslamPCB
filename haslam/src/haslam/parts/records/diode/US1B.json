@@ -1,0 +1,400 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "US1B",
+ "manufacturer": "Panjit",
+ "class": "diode",
+ "status": "research record",
+ "summary": "US1B: 100 V 1 A ultrafast rectifier in SMA; VF 1 V max (IF 1 A), IR 1 uA max at 25 C, CJ 17 pF, no SPICE model.",
+ "family": "Panjit US1A to US1M, surface mount ultrafast rectifier, glass passivated junction",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/US1A_SERIES.pdf",
+   "revision": "REV.10, August 13, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "778fba747482c6ba89f6c8286fde9a016e93d286c3aef2bdeaca0c620dd76564"
+  }
+ ],
+ "package": {
+  "name": "SMA (DO-214AC, Panjit)",
+  "body_mm": [
+   4.6,
+   2.9,
+   2.44
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.865,
+    0,
+    2.07,
+    2.06
+   ],
+   [
+    2,
+    1.865,
+    0,
+    2.07,
+    2.06
+   ]
+  ],
+  "loc": "p. 1 outline drawing, maxima; p. 3 mounting pad layout: pads 2.07 x 2.06 mm, gap 1.66 mm, 5.80 mm over both",
+  "note": "Pin 1 is the cathode, pin 2 the anode, as numbered in the circuit drawing on p. 1; the colour band marks the cathode.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 100.0,
+   "cond": "recurrent peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "average forward current; derated with the lead temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 30.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "rated VR, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 100.0,
+   "cond": "rated VR, 125 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 50.0,
+   "cond": "IF 0.5 A, IR 1 A, recovered to 0.25 A",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 17.0,
+   "cond": "VR 4 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 30.0,
+   "cond": "junction to lead, 8 mm2 land areas, 0.013 mm thick",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 28.0,
+   "cond": "junction to case, 100 cm2 FR4 board; face not stated",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.921,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 100 V",
+   "src": "ds",
+   "loc": "p. 2 Fig.5 TYPICAL JUNCTION CAPACITANCE",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.8554,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 19.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1297,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 19.4 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.009978,
+     0.7988
+    ],
+    [
+     0.07432,
+     0.8406
+    ],
+    [
+     0.1886,
+     0.8778
+    ],
+    [
+     0.3951,
+     0.9159
+    ],
+    [
+     0.5962,
+     0.9416
+    ],
+    [
+     1.345,
+     1.003
+    ],
+    [
+     2.503,
+     1.061
+    ],
+    [
+     3.667,
+     1.106
+    ],
+    [
+     6.487,
+     1.187
+    ],
+    [
+     9.991,
+     1.261
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.3 FORWARD CHARACTERISTICS",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     3.609,
+     0.09995
+    ],
+    [
+     6.671,
+     0.1325
+    ],
+    [
+     10.88,
+     0.1954
+    ],
+    [
+     23.27,
+     0.293
+    ],
+    [
+     38.9,
+     0.3653
+    ],
+    [
+     72.37,
+     0.45
+    ],
+    [
+     86.47,
+     0.522
+    ],
+    [
+     94.67,
+     0.662
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4-TYPICAL REVERSE CHARACTERISTIC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     2.984,
+     7.046
+    ],
+    [
+     5.029,
+     8.729
+    ],
+    [
+     7.755,
+     11.61
+    ],
+    [
+     17.22,
+     16.24
+    ],
+    [
+     30.01,
+     20.13
+    ],
+    [
+     74.46,
+     28.98
+    ],
+    [
+     86.7,
+     34.54
+    ],
+    [
+     94.81,
+     44.77
+    ]
+   ],
+   "cond": "TJ 100 C, typical; x converted from percent of rated VRRM, 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4-TYPICAL REVERSE CHARACTERISTIC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "RS1B"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.04,
+     106.5
+    ],
+    [
+     9.113,
+     143.5
+    ],
+    [
+     19.67,
+     176.4
+    ],
+    [
+     68.98,
+     247.8
+    ],
+    [
+     84.19,
+     276.9
+    ],
+    [
+     94.69,
+     321.1
+    ]
+   ],
+   "cond": "TJ 150 C, typical; x converted from percent of rated VRRM, 100 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.4-TYPICAL REVERSE CHARACTERISTIC",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "RS1B"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.1025,
+     31.26
+    ],
+    [
+     0.4748,
+     26.12
+    ],
+    [
+     1.122,
+     22.05
+    ],
+    [
+     1.974,
+     19.32
+    ],
+    [
+     2.954,
+     17.49
+    ],
+    [
+     5.483,
+     14.82
+    ],
+    [
+     8.659,
+     13.08
+    ],
+    [
+     12.62,
+     11.77
+    ],
+    [
+     16.96,
+     10.83
+    ],
+    [
+     27.51,
+     9.48
+    ],
+    [
+     42.3,
+     8.423
+    ],
+    [
+     56.86,
+     7.811
+    ],
+    [
+     100.0,
+     6.764
+    ]
+   ],
+   "cond": "TJ 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig.5 TYPICAL JUNCTION CAPACITANCE",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "US1K"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The forward figure draws 25 C only, one curve for each group of voltages, grouped as in the table: 50 to 200 V, 400 V, 600 to 1000 V.",
+  "The leakage figure draws the curves straight up at 100 % of the rated voltage, into each other; they are kept to 95 % of it."
+ ]
+}

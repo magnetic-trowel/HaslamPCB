@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WP7113SRD/D",
+ "manufacturer": "Kingbright",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "WP7113SRD/D: LED, super bright red, GaAlAs, Radial, 5 mm round, 2.54 mm pitch.",
+ "family": "Kingbright WP7113, 5 mm round LED",
+ "variants": [
+  {
+   "mpn": "WP7113SRD/D",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.kingbrightusa.com/images/catalog/SPEC/WP7113SRD-D.pdf",
+   "revision": "Rev No: V.9A Date: 08/05/2020",
+   "retrieved": "2026-12-25",
+   "sha256": "8d57e73eba81bfa6ffab1e4f127c1917c58cca1d4d821b3ebf274fc1bb8b970b"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5 mm round, 2.54 mm pitch",
+  "body_mm": [
+   5.9,
+   5.9,
+   8.85
+  ],
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 1 dimensions, width over the rim, nominal; height without leads, maximum"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.85,
+   "max": 2.5,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 155.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 45.0,
+   "cond": "no bias stated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.9,
+   "cond": "IF = 20 mA, -10 to 85 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.075,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 580.0,
+   "cond": "FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 30.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 640.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 655.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 115.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_js_K_W": {
+   "max": 430.0,
+   "cond": "junction to solder point, FR4 board, pads of 16 mm2 or more each",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "intensity_mcd": {
+   "min": 120.0,
+   "typ": 210.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0002698,
+     1.587
+    ],
+    [
+     0.0005921,
+     1.635
+    ],
+    [
+     0.0007264,
+     1.663
+    ],
+    [
+     0.001396,
+     1.69
+    ],
+    [
+     0.00408,
+     1.744
+    ],
+    [
+     0.005423,
+     1.759
+    ],
+    [
+     0.009917,
+     1.799
+    ],
+    [
+     0.01703,
+     1.833
+    ],
+    [
+     0.02407,
+     1.868
+    ],
+    [
+     0.02991,
+     1.898
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current vs. Forward Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.5% of the frame width; reading error about 0.5 % of full scale",
+   "same_as": "WP710A10SRD/D"
+  },
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     25.13,
+     29.91
+    ],
+    [
+     85.0,
+     5.154
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Forward Current Derating Curve",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The leads carry no numbers in the sheet: 1 is the cathode, the shorter lead at the flat of the rim.",
+  "The sheet prints two rows of intensity; the starred one, traceable to CIE 127-2007, is taken."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes of 0.9 mm at 2.54 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

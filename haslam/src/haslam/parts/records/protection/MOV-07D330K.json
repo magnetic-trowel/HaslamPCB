@@ -1,0 +1,178 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MOV-07D330K",
+ "manufacturer": "Bourns",
+ "class": "protection",
+ "status": "research record",
+ "summary": "MOV-07D330K: 33 V, 20 V r.m.s., 7 mm radial metal oxide varistor; stand-off 26 V, clamps at 65 V max at 2.5 A (8/20 us pulse), 2640 pF.",
+ "family": "Bourns MOV-07DxxxK, 7 mm metal oxide varistors",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/mov07d.pdf",
+   "revision": "MOV-07DxxxK Series, REV. 07/25",
+   "retrieved": "2026-12-25",
+   "sha256": "a8dd56b459c2d1293d826b47665deca9d607d64e73eadb1bfaa8e118628187f9"
+  }
+ ],
+ "package": {
+  "name": "radial disc 7 mm, straight leads (Bourns MOV-07D)",
+  "body_mm": [
+   9,
+   3.4,
+   11
+  ],
+  "loc": "p. 2 \"Straight Leads\" and its table: disc diameter 9 mm, thickness 3.4 mm, height 11 mm, maxima; leads 0.6 mm in diameter, 5 mm apart along the disc and 1.5 mm across it; no hole pattern is printed",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "lead 1",
+   "2": "lead 2"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 26.0,
+   "cond": "maximum continuous d.c. voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vrms_V": {
+   "max": 20.0,
+   "cond": "maximum continuous r.m.s. voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 30.0,
+   "typ": 33.0,
+   "max": 36.0,
+   "cond": "varistor voltage at 1 mA d.c.",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 2640.0,
+   "cond": "1 kHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 250.0,
+   "cond": "8/20 us, one time",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "energy_J": {
+   "max": 1.7,
+   "cond": "maximum energy",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "rated wattage",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "operating temperature; the sheet gives no junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "max": 65.0,
+   "cond": "8/20 us pulse, maximum at the class current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     33.0
+    ],
+    [
+     2.5,
+     65.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum at the class current; the first point is the typical breakdown voltage at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ir_uA",
+   "reason": "The sheet gives no leakage current at the continuous voltage."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "The sheet rates energy and peak current, not pulse power."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "P. 2 \"Straight Leads\" and its table: disc diameter 9 mm, thickness 3.4 mm, height 11 mm, maxima; leads 0.6 mm in diameter, 5 mm apart along the disc and 1.5 mm across it; no hole pattern is printed."
+  }
+ ],
+ "notes": [
+  "A varistor has no junction: the model of this class draws its clamping curve, but the capacitance of a varistor does not fall with voltage as that of a diode does.",
+  "Page 4 draws the maximum clamping voltage up to the peak current; it was not read, so the curve here ends at the class current."
+ ]
+}

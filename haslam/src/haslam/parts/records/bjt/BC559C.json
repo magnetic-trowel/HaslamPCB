@@ -1,0 +1,570 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BC559C",
+ "manufacturer": "onsemi",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "BC559C: 30 V 100 mA low-noise PNP transistor in TO-92; hFE 380-800 (IC 2.0 mA), VCE(sat) 0.25 V max (IC 10 mA, IB 0.5 mA), no SPICE model.",
+ "family": "onsemi BC559",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/bc559-d.pdf",
+   "revision": "BC559/D, August, 2006, Rev. 3, marked obsolete",
+   "retrieved": "2026-12-25",
+   "sha256": "4cc17c6d8a52583a371a711327af0f47e96ed180d95e11bbb1f67fa15a0bf82e"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (onsemi CASE 29-04 style 17)",
+  "body_mm": [
+   5.2,
+   4.19,
+   5.33
+  ],
+  "pins": {
+   "1": "C",
+   "2": "B",
+   "3": "E"
+  },
+  "loc": "p. 5 case outline 029-04 issue AD, style 17, body maxima",
+  "note": "Through-hole; the sheet gives no hole pattern.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 30.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 30.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C; derate 5.0 mW/C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 1.5,
+   "cond": "TC 25 C; derate 12 mW/C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 83.3,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 380.0,
+   "typ": 500.0,
+   "max": 800.0,
+   "cond": "IC 2.0 mA, VCE 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.002,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_10uA_ratio": {
+   "min": 100.0,
+   "typ": 270.0,
+   "cond": "IC 10 uA, VCE 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 0.075,
+   "max": 0.25,
+   "cond": "IC 10 mA, IB 0.5 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics",
+   "method": "computed"
+  },
+  "vce_sat_100mA_V": {
+   "typ": 0.25,
+   "cond": "IC 100 mA, IB 5.0 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_sat_V": {
+   "typ": 1.1,
+   "cond": "IC 100 mA, IB 5.0 mA",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "min": 0.55,
+   "typ": 0.62,
+   "max": 0.7,
+   "cond": "IC 2.0 mA, VCE 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_on_10uA_V": {
+   "typ": 0.52,
+   "cond": "IC 10 uA, VCE 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vbe_on_100uA_V": {
+   "typ": 0.55,
+   "cond": "IC 100 uA, VCE 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 250.0,
+   "cond": "IC 10 mA, VCE 5.0 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 2.5,
+   "cond": "VCB 10 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 15.0,
+   "cond": "VCB 30 V, IE 0",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "icbo_125C_uA": {
+   "max": 5.0,
+   "cond": "VCB 30 V, IE 0, 125 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 15.0,
+   "cond": "VEB 4.0 V, IC 0",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "nf_dB": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "IC 200 uA, VCE 5.0 V, RS 2.0 k ohm, f 1.0 kHz",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_normalized_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_normalized_ratio",
+   "points": [
+    [
+     0.0002046,
+     0.6458
+    ],
+    [
+     0.000351,
+     0.7141
+    ],
+    [
+     0.0006061,
+     0.7825
+    ],
+    [
+     0.001109,
+     0.8497
+    ],
+    [
+     0.001336,
+     0.8701
+    ],
+    [
+     0.002864,
+     0.9401
+    ],
+    [
+     0.005472,
+     1.002
+    ],
+    [
+     0.005609,
+     1.004
+    ],
+    [
+     0.009868,
+     1.034
+    ],
+    [
+     0.01967,
+     1.042
+    ],
+    [
+     0.02164,
+     1.042
+    ],
+    [
+     0.03812,
+     0.9993
+    ],
+    [
+     0.04497,
+     0.9612
+    ],
+    [
+     0.05735,
+     0.8772
+    ],
+    [
+     0.07286,
+     0.7763
+    ],
+    [
+     0.08316,
+     0.7095
+    ],
+    [
+     0.09352,
+     0.6405
+    ],
+    [
+     0.1066,
+     0.5571
+    ],
+    [
+     0.1147,
+     0.5097
+    ],
+    [
+     0.1267,
+     0.4496
+    ],
+    [
+     0.1381,
+     0.4039
+    ],
+    [
+     0.1653,
+     0.3273
+    ],
+    [
+     0.1955,
+     0.2665
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 1",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "ft_vs_ic": {
+   "x": "ic_A",
+   "y": "ft_MHz",
+   "points": [
+    [
+     0.0005064,
+     77.61
+    ],
+    [
+     0.0006766,
+     92.61
+    ],
+    [
+     0.001044,
+     116.7
+    ],
+    [
+     0.001119,
+     120.9
+    ],
+    [
+     0.00158,
+     143.2
+    ],
+    [
+     0.002216,
+     166.6
+    ],
+    [
+     0.002423,
+     173.0
+    ],
+    [
+     0.003235,
+     193.5
+    ],
+    [
+     0.004335,
+     213.1
+    ],
+    [
+     0.005627,
+     227.6
+    ],
+    [
+     0.007065,
+     236.0
+    ],
+    [
+     0.007806,
+     238.8
+    ],
+    [
+     0.01222,
+     239.5
+    ],
+    [
+     0.01509,
+     233.6
+    ],
+    [
+     0.01871,
+     221.8
+    ],
+    [
+     0.02918,
+     189.0
+    ],
+    [
+     0.03516,
+     170.8
+    ],
+    [
+     0.04949,
+     137.4
+    ]
+   ],
+   "cond": "VCE 10 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 3",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cib_vs_veb": {
+   "x": "veb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.4056,
+     5.827
+    ],
+    [
+     0.7175,
+     5.533
+    ],
+    [
+     1.409,
+     4.881
+    ],
+    [
+     1.546,
+     4.786
+    ],
+    [
+     2.273,
+     4.26
+    ],
+    [
+     2.527,
+     4.114
+    ],
+    [
+     3.039,
+     3.85
+    ],
+    [
+     3.907,
+     3.483
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "cob_vs_vcb": {
+   "x": "vcb_V",
+   "y": "c_pF",
+   "points": [
+    [
+     0.4056,
+     3.368
+    ],
+    [
+     0.9402,
+     3.125
+    ],
+    [
+     1.194,
+     3.015
+    ],
+    [
+     1.55,
+     2.896
+    ],
+    [
+     2.046,
+     2.727
+    ],
+    [
+     2.641,
+     2.571
+    ],
+    [
+     3.256,
+     2.44
+    ],
+    [
+     4.975,
+     2.152
+    ],
+    [
+     6.271,
+     2.001
+    ],
+    [
+     6.875,
+     1.942
+    ],
+    [
+     8.945,
+     1.77
+    ],
+    [
+     10.93,
+     1.649
+    ],
+    [
+     15.81,
+     1.448
+    ],
+    [
+     20.99,
+     1.322
+    ],
+    [
+     23.41,
+     1.277
+    ],
+    [
+     25.41,
+     1.249
+    ],
+    [
+     39.65,
+     1.135
+    ]
+   ],
+   "cond": "25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws the gain normalized: hfe_normalized_vs_ic."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the typical curve is in cib_vs_veb."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Figure 2 draws all three voltages in one frame; not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Figure 2 draws all three voltages in one frame; not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cob_pF",
+    "cob_vs_vcb"
+   ],
+   "says": "cob_pF: the typical curve (25 C, typical) reads 1.71, the table 2.5 typical (VCB 10 V, IE 0, 1 MHz): cob_vs_vcb, the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "onsemi marks the sheet obsolete; other makers sell a BC559 with data sheets of their own.",
+  "The gain figure is normalized: multiply hfe_normalized_vs_ic by the gain at its reference current."
+ ]
+}

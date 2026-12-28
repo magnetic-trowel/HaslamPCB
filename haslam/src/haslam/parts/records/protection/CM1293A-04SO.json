@@ -1,0 +1,302 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CM1293A-04SO",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "CM1293A-04SO: four-channel 2 pF (maximum) ESD protector with supply Zener in SC-74; stand-off 5.5 V, clamps at 9.9 V typical at 1 A (positive transient), 2 pF.",
+ "family": "onsemi CM1293A-04SO, low capacitance ESD protection array, steering diodes with supply Zener",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f28c1f607878b4af63e468eafa751c79.pdf?productCode=C393377",
+   "revision": "CM1293A-04SO/D, January, 2012, Rev. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "9f847fef8804772ea9e0a509ae6531a4a08a73522b7db6641c69e3b5d8bd3bee"
+  }
+ ],
+ "package": {
+  "name": "SC-74 (onsemi CASE 318F)",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "loc": "case outline 318F \"Soldering footprint\": pads 1.00 x 0.70 mm, pitch 0.95, rows 2.40 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "CH1",
+   "2": "GND",
+   "3": "CH2",
+   "4": "CH3",
+   "5": "VP",
+   "6": "CH4"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "steering",
+    "2",
+    "1"
+   ],
+   [
+    "steering",
+    "1",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "3"
+   ],
+   [
+    "steering",
+    "3",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "4"
+   ],
+   [
+    "steering",
+    "4",
+    "5"
+   ],
+   [
+    "steering",
+    "2",
+    "6"
+   ],
+   [
+    "steering",
+    "6",
+    "5"
+   ],
+   [
+    "avalanche",
+    "5",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1",
+   "3",
+   "4",
+   "6"
+  ],
+  "reference": "2",
+  "supply": "5"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "maximum operating supply voltage VP-VN; the line clamps to the rails",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "channel leakage, 25 C, VP 5 V, VN 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.9,
+   "cond": "8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.008,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 1.65,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 9.9,
+   "cond": "positive transient, 8/20 us, 1 A, VP floating, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_negative_1A_V": {
+   "typ": 1.6,
+   "cond": "negative transient magnitude, 8/20 us, 1 A, VP floating, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.96,
+   "cond": "positive transient, 8/20 us, 1 A, any I/O to ground, VP floating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.5,
+   "cond": "negative transient, 8/20 us, 1 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 2.0,
+   "cond": "channel to VN, 1 MHz, VP 3.3 V, VIN 1.65 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_line_line_pF": {
+   "typ": 1.5,
+   "cond": "channel to channel",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.87
+    ],
+    [
+     0.5,
+     0.82
+    ],
+    [
+     1.0,
+     0.82
+    ],
+    [
+     1.5,
+     0.84
+    ],
+    [
+     2.0,
+     0.87
+    ],
+    [
+     2.5,
+     0.93
+    ],
+    [
+     3.0,
+     1.02
+    ],
+    [
+     3.3,
+     1.12
+    ]
+   ],
+   "cond": "channel to VN, 1 MHz, VP 3.3 V with 0.1 uF between VP and VN, 25 C, typical; the figure is an embedded picture",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.03 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge current rating: clamping is given at 1 A (8/20 us)."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "The sheet gives one clamping point per polarity (1 A) and no clamping figure."
+  },
+  {
+   "key": "vbr_V",
+   "reason": "The sheet prints no breakdown voltage of the supply Zener."
+  },
+  {
+   "key": "vbr_at_mA",
+   "reason": "No breakdown test current: see vbr_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the operating temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": []
+}

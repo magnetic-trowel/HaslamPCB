@@ -1,0 +1,575 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FGH50T65SQD-F155",
+ "manufacturer": "onsemi",
+ "class": "igbt",
+ "status": "research record",
+ "summary": "FGH50T65SQD-F155: field stop 4 IGBT with diode, 650 V, 50 A, TO-247-3 (case 340CH).",
+ "family": "onsemi FGH50T65SQD, field stop 4 IGBT with diode",
+ "variants": [
+  {
+   "mpn": "FGH50T65SQD-F155",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fgh50t65sqd-d.pdf",
+   "revision": "September, 2024 − Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "55951e4f13b6ddfd963f43d5f8826035c4766f79917653b62c87527259510ddd"
+  }
+ ],
+ "package": {
+  "name": "TO-247-3 (case 340CH)",
+  "body_mm": [
+   15.62,
+   4.7,
+   20.57
+  ],
+  "pins": {
+   "1": "G",
+   "2": "C",
+   "3": "E"
+  },
+  "src": "ds",
+  "loc": "p. 9 package outline"
+ },
+ "params": {
+  "switches_count": {
+   "typ": 1,
+   "cond": "counted in the circuit diagram",
+   "src": "ds",
+   "loc": "p. 1 circuit diagram",
+   "method": "computed"
+  },
+  "vces_max_V": {
+   "max": 650.0,
+   "cond": "absolute maximum, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum, ±",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_th_V": {
+   "min": 2.6,
+   "typ": 4.5,
+   "max": 6.4,
+   "cond": "VCE = VGE",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ic_max_A": {
+   "max": 50.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "icm_A": {
+   "max": 200.0,
+   "cond": "pulsed, limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "typ": 1.6,
+   "max": 2.1,
+   "cond": "VGE 15 V, 50 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eon_mJ": {
+   "typ": 0.41,
+   "cond": "inductive load, 400 V, 25 A, VGE 15 V, RG 4.7 ohm, 25 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eoff_mJ": {
+   "typ": 0.088,
+   "cond": "inductive load, 400 V, 25 A, VGE 15 V, RG 4.7 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_at_A": {
+   "typ": 25.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_at_V": {
+   "typ": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rg_test_ohm": {
+   "typ": 4.7,
+   "cond": "gate resistor of the switching test",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 99.0,
+   "cond": "400 V, 50 A, VGE 0 to 15 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "cies_pF": {
+   "typ": 3275.0,
+   "cond": "30 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "coes_pF": {
+   "typ": 84.0,
+   "cond": "30 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cres_pF": {
+   "typ": 12.0,
+   "cond": "30 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "diode_vf_V": {
+   "typ": 2.2,
+   "max": 2.6,
+   "cond": "30 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_vf_at_A": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_qrr_nC": {
+   "typ": 48.0,
+   "cond": "30 A, 200 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_trr_ns": {
+   "typ": 31.0,
+   "cond": "30 A, 200 A/µs, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 0.56,
+   "cond": "junction to case, IGBT",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "diode_theta_jc_K_W": {
+   "max": 1.25,
+   "cond": "junction to case, diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vge_transient_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum, ±, transient",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ic_25C_A": {
+   "max": 100.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_25C_A": {
+   "max": 50.0,
+   "cond": "diode, TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "if_max_A": {
+   "max": 30.0,
+   "cond": "diode, TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 268.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_100C_W": {
+   "max": 134.0,
+   "cond": "TC 100 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 40.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vce_sat_175C_V": {
+   "typ": 1.92,
+   "cond": "VGE 15 V, 50 A, 175 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "eon_175C_mJ": {
+   "typ": 0.641,
+   "cond": "inductive load, 400 V, 25 A, VGE 15 V, RG 4.7 ohm, 175 C, with diode recovery",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "eoff_175C_mJ": {
+   "typ": 0.203,
+   "cond": "inductive load, 400 V, 25 A, VGE 15 V, RG 4.7 ohm, 175 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_vf_175C_V": {
+   "typ": 1.9,
+   "cond": "30 A, 175 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_trr_175C_ns": {
+   "typ": 207.0,
+   "cond": "30 A, 200 A/µs, 175 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_qrr_175C_nC": {
+   "typ": 820.0,
+   "cond": "30 A, 200 A/µs, 175 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "diode_erec_175C_mJ": {
+   "typ": 0.04,
+   "cond": "recovery loss in the diode, 30 A, 200 A/µs, 175 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.1616,
+     0.002874
+    ],
+    [
+     1.653,
+     0.8003
+    ],
+    [
+     3.307,
+     0.8917
+    ],
+    [
+     5.828,
+     0.9796
+    ],
+    [
+     11.65,
+     1.112
+    ],
+    [
+     15.51,
+     1.173
+    ],
+    [
+     25.34,
+     1.295
+    ],
+    [
+     37.15,
+     1.424
+    ],
+    [
+     48.33,
+     1.526
+    ],
+    [
+     75.71,
+     1.754
+    ],
+    [
+     82.72,
+     1.802
+    ],
+    [
+     88.14,
+     1.845
+    ],
+    [
+     92.16,
+     1.87
+    ],
+    [
+     92.48,
+     1.876
+    ],
+    [
+     96.49,
+     1.901
+    ],
+    [
+     105.9,
+     1.971
+    ],
+    [
+     118.4,
+     2.057
+    ],
+    [
+     130.2,
+     2.144
+    ],
+    [
+     142.7,
+     2.223
+    ],
+    [
+     157.5,
+     2.331
+    ],
+    [
+     166.4,
+     2.383
+    ],
+    [
+     169.8,
+     2.41
+    ],
+    [
+     178.5,
+     2.463
+    ],
+    [
+     179.2,
+     2.463
+    ],
+    [
+     179.7,
+     2.471
+    ],
+    [
+     185.0,
+     2.508
+    ],
+    [
+     185.8,
+     2.517
+    ],
+    [
+     199.5,
+     2.61
+    ]
+   ],
+   "cond": "25 C, VGE 15 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "eon_vs_ic": {
+   "x": "ic_A",
+   "y": "eon_mJ",
+   "points": [
+    [
+     20.02,
+     0.2911
+    ],
+    [
+     25.01,
+     0.3793
+    ],
+    [
+     28.56,
+     0.4586
+    ],
+    [
+     33.12,
+     0.5816
+    ],
+    [
+     39.13,
+     0.7852
+    ],
+    [
+     61.9,
+     1.709
+    ],
+    [
+     72.69,
+     2.245
+    ],
+    [
+     90.31,
+     3.407
+    ],
+    [
+     99.06,
+     3.821
+    ],
+    [
+     119.1,
+     4.571
+    ],
+    [
+     126.0,
+     4.928
+    ],
+    [
+     135.2,
+     5.503
+    ],
+    [
+     150.0,
+     6.722
+    ]
+   ],
+   "cond": "400 V, VGE 15 V, RG 4.7 ohm, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 14",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "eoff_vs_ic": {
+   "x": "ic_A",
+   "y": "eoff_mJ",
+   "points": [
+    [
+     20.02,
+     0.07216
+    ],
+    [
+     23.57,
+     0.08526
+    ],
+    [
+     27.05,
+     0.1014
+    ],
+    [
+     32.1,
+     0.131
+    ],
+    [
+     35.16,
+     0.1561
+    ],
+    [
+     37.2,
+     0.1769
+    ],
+    [
+     40.05,
+     0.2138
+    ],
+    [
+     43.0,
+     0.2585
+    ],
+    [
+     51.43,
+     0.4141
+    ],
+    [
+     67.81,
+     0.68
+    ],
+    [
+     73.34,
+     0.8068
+    ],
+    [
+     77.2,
+     0.9336
+    ],
+    [
+     79.03,
+     1.011
+    ],
+    [
+     84.51,
+     1.282
+    ],
+    [
+     92.45,
+     1.763
+    ],
+    [
+     118.1,
+     3.227
+    ],
+    [
+     133.5,
+     4.267
+    ],
+    [
+     143.4,
+     5.042
+    ],
+    [
+     150.0,
+     5.655
+    ]
+   ],
+   "cond": "400 V, VGE 15 V, RG 4.7 ohm, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 14",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The text layer of the sheet spells the unit of the energies mJ; the rendered page shows µJ, which the record takes."
+ ],
+ "gaps": [
+  {
+   "key": "short_circuit_us",
+   "reason": "The sheet gives no short-circuit withstand time."
+  },
+  {
+   "key": "diode_vf_vs_if",
+   "reason": "Figure 17 (p. 7) could not be read from the page."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

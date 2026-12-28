@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEMD6200FX01",
+ "manufacturer": "Vishay",
+ "class": "photodiode",
+ "status": "research record",
+ "summary": "TEMD6200FX01: photodiode, ambient light sensor, 0805, close to the response of the eye, 0805 (2012 metric).",
+ "family": "Vishay TEMD6200FX01",
+ "variants": [
+  {
+   "mpn": "TEMD6200FX01",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78852cedb399916330af208a3f90d4e6.pdf?productCode=C499517",
+   "revision": "Rev. 1.5, 08-Apr-14",
+   "retrieved": "2026-12-25",
+   "sha256": "204bba34e494d8396697bf4540467937da9b9cc340174e032aa2e9b2a598c1d9",
+   "note": "copy of the maker's sheet kept by LCSC under C499517"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.95
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.8,
+    0,
+    1.0,
+    1.45
+   ],
+   [
+    2,
+    0.8,
+    0,
+    1.0,
+    1.45
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 4 land pattern two of 1 x 1.45, 0.6 apart, of a drawing without text, the cathode at the right in the view from the top mm; nominal body, maximum height"
+ },
+ "params": {
+  "dark_current_nA": {
+   "typ": 0.1,
+   "max": 5.0,
+   "cond": "VR = 10 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_pF": {
+   "typ": 60.0,
+   "cond": "VR = 0 V, 1 MHz, dark",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 540.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "half_angle_deg": {
+   "typ": 60.0,
+   "cond": "from the axis to half the sensitivity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 150.0,
+   "cond": "VR = 5 V, 50 ohm, white LED TLMW3300",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "up to 55 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 270.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "photocurrent_uA": {
+   "typ": 1.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_at_mW_cm2": {
+   "typ": 1.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_at_nm": {
+   "typ": 550.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_visible_uA": {
+   "min": 0.03,
+   "typ": 0.04,
+   "max": 0.09,
+   "cond": "bias not stated, standard illuminant A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "photocurrent_visible_at_lx": {
+   "typ": 100.0,
+   "cond": "of photocurrent_visible_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 150.0,
+   "cond": "VR = 5 V, 50 ohm, white LED TLMW3300",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "dark_current_vs_temperature": {
+   "x": "T_C",
+   "y": "dark_current_nA",
+   "points": [
+    [
+     23.01,
+     0.06312
+    ],
+    [
+     99.61,
+     646.6
+    ]
+   ],
+   "cond": "VR = 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Reverse Dark Current vs. Ambient Temperature",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.03457,
+     60.91
+    ],
+    [
+     0.2094,
+     57.35
+    ],
+    [
+     0.3842,
+     49.83
+    ],
+    [
+     0.5591,
+     47.06
+    ],
+    [
+     1.082,
+     40.33
+    ],
+    [
+     1.432,
+     37.96
+    ],
+    [
+     1.607,
+     35.98
+    ],
+    [
+     1.955,
+     32.81
+    ],
+    [
+     2.48,
+     30.44
+    ],
+    [
+     3.003,
+     28.46
+    ],
+    [
+     3.525,
+     26.88
+    ],
+    [
+     4.572,
+     24.5
+    ],
+    [
+     5.968,
+     22.13
+    ],
+    [
+     6.493,
+     21.73
+    ],
+    [
+     7.016,
+     20.94
+    ],
+    [
+     8.587,
+     19.76
+    ],
+    [
+     9.11,
+     19.76
+    ],
+    [
+     9.459,
+     19.36
+    ],
+    [
+     10.16,
+     19.36
+    ],
+    [
+     10.51,
+     18.96
+    ],
+    [
+     11.9,
+     18.96
+    ],
+    [
+     12.08,
+     18.57
+    ],
+    [
+     13.65,
+     18.57
+    ],
+    [
+     14.0,
+     18.17
+    ],
+    [
+     16.61,
+     18.17
+    ],
+    [
+     16.96,
+     17.78
+    ],
+    [
+     21.15,
+     17.78
+    ],
+    [
+     21.5,
+     17.38
+    ],
+    [
+     25.69,
+     17.38
+    ],
+    [
+     26.04,
+     16.99
+    ],
+    [
+     31.97,
+     16.99
+    ]
+   ],
+   "cond": "1 MHz, dark",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Diode Capacitance vs. Reverse Voltage",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet does not number the terminals: 1 is the anode here."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "sensitivity_vs_wavelength",
+   "reason": "The figure of the sheet draws the part and the eye over each other: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

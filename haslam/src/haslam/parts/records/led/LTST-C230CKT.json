@@ -1,0 +1,219 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTST-C230CKT",
+ "manufacturer": "Lite-On",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "LTST-C230CKT: LED, red, AlGaAs, reverse mount, 1206 (3216 metric), reverse mount.",
+ "family": "Lite-On LTST-C230, chip LED",
+ "variants": [
+  {
+   "mpn": "LTST-C230CKT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/55a79de60b0959c698d6de6412d4f1c7.pdf?productCode=C125105",
+   "revision": "undated",
+   "retrieved": "2026-12-25",
+   "sha256": "cda597b895dfc994674a03c0a24bffde82f6c301798f2bf131860f99008de7fb",
+   "note": "copy of the maker's sheet kept by LCSC under C125105"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric), reverse mount",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.5,
+    1.6
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.5,
+    1.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 5 recommended pads, length, width and gap 1.5 1.6 2.1 mm; pads 5.1 over all; body p. 1, nominal, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.8,
+   "max": 2.4,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "if_max_mA": {
+   "max": 40.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "ifp_max_mA": {
+   "max": 200.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 2 ratings, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "ir_uA": {
+   "max": 100.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "cj_pF": {
+   "typ": 30.0,
+   "cond": "VF = 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 ratings, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "wavelength_nm": {
+   "typ": 638.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "wavelength_peak_nm": {
+   "typ": 660.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "intensity_mcd": {
+   "min": 10.0,
+   "typ": 25.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical and optical characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     25.0,
+     40.0
+    ],
+    [
+     50.0,
+     40.0
+    ],
+    [
+     85.0,
+     12.0
+    ]
+   ],
+   "method": "computed",
+   "cond": "continuous current against the ambient temperature, from the slope in the table of ratings: 0.8 mA/C from 50 C",
+   "loc": "p. 2 ratings, Derating Linear From 50 C, read from the rendered page",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark.",
+  "The part shines through the board: the sheet draws a cutout, 2.30 mm across the part, between the pads."
+ ],
+ "gaps": [
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

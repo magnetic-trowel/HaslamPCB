@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDCAN24-2BLY",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDCAN24-2BLY: two-line 24 V bidirectional CAN bus TVS in SOT23-3L; stand-off 24 V, clamps at 43 V max at 5 A (8/20 us pulse), 30 pF.",
+ "family": "ST ESDCANxx-2BLY, automotive dual-line bidirectional TVS for CAN",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e15fffb6eb06f7144f557dad74060818.pdf?productCode=C1976606",
+   "revision": "DS11111 - Rev 3, April 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "dc14b03b544ec00dd0da729cc71d804f5c94cfa754b96aceb75f8220affe57df"
+  }
+ ],
+ "package": {
+  "name": "SOT23-3L (ST, ESDCANxx-2BLY)",
+  "body_mm": [
+   2.9,
+   1.475,
+   1.25
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.045,
+    -0.95,
+    1.01,
+    0.53
+   ],
+   [
+    2,
+    -1.045,
+    0.95,
+    1.01,
+    0.53
+   ],
+   [
+    3,
+    1.045,
+    0,
+    1.01,
+    0.53
+   ]
+  ],
+  "loc": "p. 9 Figure 17 footprint: pads 1.01 x 0.53 mm, 0.95 mm to the centre line, 3.10 mm over both rows; p. 8 body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 27.0,
+   "max": 32.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "max": 30.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.5,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "ISO 10605, 330 pF, 330 ohm, contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 43.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     29.4
+    ],
+    [
+     0.439,
+     30.54
+    ],
+    [
+     1.161,
+     32.45
+    ],
+    [
+     2.613,
+     35.7
+    ],
+    [
+     4.865,
+     40.62
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     24.1
+    ],
+    [
+     0.3009,
+     23.84
+    ],
+    [
+     1.035,
+     21.24
+    ],
+    [
+     1.853,
+     19.44
+    ],
+    [
+     3.535,
+     17.25
+    ],
+    [
+     5.696,
+     15.6
+    ],
+    [
+     8.658,
+     14.16
+    ],
+    [
+     15.54,
+     12.22
+    ],
+    [
+     24.0,
+     10.9
+    ]
+   ],
+   "cond": "1 MHz, 30 mV rms, typical; log scale",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, about 1.5 % between them"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "The features say up to 230 W (8/20 us) for the series; no value per type."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not in the table; the TLP figure 14 draws it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

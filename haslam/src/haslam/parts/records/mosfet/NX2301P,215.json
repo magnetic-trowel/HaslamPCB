@@ -1,0 +1,758 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NX2301P,215",
+ "manufacturer": "Nexperia",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "20 V P-channel MOSFET in SOT23; 100 / 120 mohm typ/max at VGS 4.5 V, Qg 4.5 nC at 4.5 V, VGS max 8 V, 2 A continuous.",
+ "family": "Nexperia NX series Trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3fd74aae38f784847bb8b34e0d524277.pdf?productCode=C191273",
+   "revision": "Rev. 1 — 26 October 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "4f0700bcd53310f32c7d476ad143e72b405d2d0dc09c6ee4d319e33b2380b7b5"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (TO-236AB, Nexperia)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.6,
+    0.7
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.6,
+    0.7
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.6,
+    0.7
+   ]
+  ],
+  "loc": "p. 12 reflow soldering footprint SOT23: solder lands 0.60 x 0.70 mm, columns 1.90 apart, rows 2.00 apart. Body: middles of the outline D 2.8-3.0, E 1.2-1.4, A 0.9-1.1 mm; origin at the pattern centre, y down. The height in body_mm, 1.1 mm, is the maximum",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vgs_max_V": {
+   "max": 8.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_A": {
+   "max": 2.0,
+   "cond": "continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "id_100C_A": {
+   "max": 1.2,
+   "cond": "continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 6.0,
+   "cond": "pulsed, TA 25 C, up to 10 us",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.4,
+   "cond": "TA 25 C, standard footprint",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "pd_board_W": {
+   "max": 0.71,
+   "cond": "TA 25 C, 6 cm2 drain pad",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_tsp25_W": {
+   "max": 2.8,
+   "cond": "TSP 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, under \"Limiting values\"",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "is_A": {
+   "max": 0.7,
+   "cond": "continuous body diode current, TA 25 C, 6 cm2 drain pad",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 315.0,
+   "cond": "junction to ambient, standard footprint",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_ja_board_K_W": {
+   "max": 175.0,
+   "cond": "junction to ambient, 6 cm2 drain pad",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "max": 45.0,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.5,
+   "typ": 0.75,
+   "max": 1.1,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 20 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 8 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "VGS 4.5 V, ID 1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_150C_mohm": {
+   "max": 180.0,
+   "cond": "VGS 4.5 V, ID 1 A, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 155.0,
+   "max": 190.0,
+   "cond": "VGS 2.5 V, ID 1 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 210.0,
+   "max": 270.0,
+   "cond": "VGS 1.8 V, ID 0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 4.7,
+   "cond": "VDS 5 V, ID 2 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 4.5,
+   "max": 6.0,
+   "cond": "VDS 6 V, ID 2.2 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.1,
+   "cond": "VDS 6 V, ID 2.2 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 0.9,
+   "cond": "VDS 6 V, ID 2.2 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 380.0,
+   "cond": "VDS 6 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 135.0,
+   "cond": "VDS 6 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 115.0,
+   "cond": "VDS 6 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 7.0,
+   "cond": "VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 15.0,
+   "cond": "VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 50.0,
+   "cond": "VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 25.0,
+   "cond": "VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "IS 1 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 1.25,
+   "cond": "VDS 6 V, VGS 0 V; not tabulated",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of the Coss curve (p. 8) from 0 to 6 V; the curve starts at 0.1 V and is held constant below"
+  },
+  "eoss_nJ": {
+   "typ": 3.06,
+   "cond": "VDS 6 V, VGS 0 V",
+   "method": "computed",
+   "src": "ds",
+   "loc": "integral of Coss*V over the same curve; the curve starts at 0.1 V and is held constant below"
+  },
+  "vgs_plateau_V": {
+   "typ": 1.71,
+   "cond": "VDS 6 V, ID 2 A; VGS at Qgs + Qgd/2 = 1.55 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9, \"Fig 14. Gate-source voltage as a function of gate charge; typical values\""
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -55.51,
+     0.7013
+    ],
+    [
+     149.5,
+     1.49
+    ]
+   ],
+   "cond": "the figure states no VGS or ID; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8, \"Fig 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.1004,
+     659.9
+    ],
+    [
+     0.3268,
+     598.8
+    ],
+    [
+     0.4265,
+     576.0
+    ],
+    [
+     0.7539,
+     527.7
+    ],
+    [
+     1.775,
+     463.9
+    ],
+    [
+     3.257,
+     425.0
+    ],
+    [
+     5.756,
+     390.9
+    ],
+    [
+     12.5,
+     349.9
+    ],
+    [
+     24.04,
+     321.4
+    ]
+   ],
+   "cond": "Ciss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8, \"Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 6 V reads 389 against 380 typ in the table"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.1004,
+     448.4
+    ],
+    [
+     0.2529,
+     398.0
+    ],
+    [
+     0.4265,
+     350.8
+    ],
+    [
+     0.4517,
+     345.7
+    ],
+    [
+     0.7024,
+     301.7
+    ],
+    [
+     0.9386,
+     275.1
+    ],
+    [
+     1.067,
+     262.7
+    ],
+    [
+     1.428,
+     238.0
+    ],
+    [
+     2.396,
+     198.1
+    ],
+    [
+     2.512,
+     194.3
+    ],
+    [
+     3.507,
+     170.4
+    ],
+    [
+     4.767,
+     150.5
+    ],
+    [
+     6.014,
+     135.9
+    ],
+    [
+     9.014,
+     113.3
+    ],
+    [
+     12.5,
+     96.94
+    ],
+    [
+     16.04,
+     86.05
+    ],
+    [
+     24.04,
+     70.49
+    ]
+   ],
+   "cond": "Coss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8, \"Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 6 V reads 136 against 135 typ in the table"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.1004,
+     379.1
+    ],
+    [
+     0.2529,
+     335.7
+    ],
+    [
+     0.4347,
+     293.5
+    ],
+    [
+     0.7024,
+     253.2
+    ],
+    [
+     0.7539,
+     247.7
+    ],
+    [
+     1.032,
+     222.6
+    ],
+    [
+     1.359,
+     203.2
+    ],
+    [
+     2.137,
+     174.6
+    ],
+    [
+     2.237,
+     171.7
+    ],
+    [
+     3.257,
+     149.1
+    ],
+    [
+     4.265,
+     134.3
+    ],
+    [
+     5.274,
+     123.6
+    ],
+    [
+     5.756,
+     118.8
+    ],
+    [
+     8.511,
+     100.5
+    ],
+    [
+     12.0,
+     86.26
+    ],
+    [
+     16.04,
+     75.65
+    ],
+    [
+     24.04,
+     62.58
+    ]
+   ],
+   "cond": "Crss, VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8, \"Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; logarithmic x, logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 6 V reads 117 against 115 typ in the table"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.01353,
+     0.01869
+    ],
+    [
+     1.156,
+     1.714
+    ],
+    [
+     2.017,
+     1.714
+    ],
+    [
+     4.814,
+     4.981
+    ]
+   ],
+   "cond": "VDS 6 V, ID 2 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9, \"Fig 14. Gate-source voltage as a function of gate charge; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 4.5 V reads 4.4 against 4.5 typ in the table at VDS 6 V, ID 2.2 A"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.842,
+     399.0
+    ],
+    [
+     1.846,
+     390.6
+    ],
+    [
+     1.85,
+     372.8
+    ],
+    [
+     1.854,
+     363.7
+    ],
+    [
+     1.858,
+     345.3
+    ],
+    [
+     1.862,
+     336.0
+    ],
+    [
+     1.866,
+     318.1
+    ],
+    [
+     1.886,
+     278.4
+    ],
+    [
+     1.89,
+     268.6
+    ],
+    [
+     1.902,
+     257.3
+    ],
+    [
+     1.926,
+     242.7
+    ],
+    [
+     2.007,
+     214.1
+    ],
+    [
+     2.043,
+     203.7
+    ],
+    [
+     2.115,
+     188.2
+    ],
+    [
+     2.239,
+     169.5
+    ],
+    [
+     2.44,
+     150.5
+    ],
+    [
+     2.641,
+     138.1
+    ],
+    [
+     2.889,
+     126.8
+    ],
+    [
+     3.291,
+     114.6
+    ],
+    [
+     4.19,
+     98.83
+    ],
+    [
+     5.787,
+     85.08
+    ],
+    [
+     7.981,
+     75.77
+    ]
+   ],
+   "cond": "ID 2 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 4.5 V reads 95.4 against 100 typ in the table (table at ID 1 A)"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.894,
+     399.0
+    ],
+    [
+     1.902,
+     393.2
+    ],
+    [
+     1.93,
+     363.1
+    ],
+    [
+     1.947,
+     350.9
+    ],
+    [
+     1.963,
+     333.6
+    ],
+    [
+     1.999,
+     306.3
+    ],
+    [
+     2.055,
+     284.1
+    ],
+    [
+     2.139,
+     260.9
+    ],
+    [
+     2.239,
+     240.9
+    ],
+    [
+     2.44,
+     213.9
+    ],
+    [
+     2.641,
+     195.7
+    ],
+    [
+     2.938,
+     177.1
+    ],
+    [
+     3.339,
+     160.5
+    ],
+    [
+     3.688,
+     150.0
+    ],
+    [
+     4.587,
+     132.5
+    ],
+    [
+     5.887,
+     117.9
+    ],
+    [
+     7.981,
+     105.0
+    ]
+   ],
+   "cond": "ID 2 A, 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7, \"Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value (junction to lead, foot or solder point is theta_jl_K_W)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of the junction is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "The sheet is for type NX2301P; NX2301P,215 is the ordering code.",
+  "Read from a distributor's copy of the sheet (Rev. 1 — 26 October 2010); the maker may have issued a later one.",
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

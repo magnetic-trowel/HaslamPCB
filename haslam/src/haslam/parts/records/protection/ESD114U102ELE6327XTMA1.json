@@ -1,0 +1,381 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD114U102ELE6327XTMA1",
+ "manufacturer": "Infineon",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD114U102ELE6327XTMA1: one-line 5.3 V, 0.4 pF, 3 A unidirectional ESD protection diode in TSLP-2 (1.0 x 0.6 mm); stand-off 5.3 V, clamps at 28 V typical at 30 A (100 ns transmission line pulse), 0.4 pF.",
+ "family": "Infineon ESD114U102ELE6327XTMA1",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/25b26ed285e1243baaa4c9a15a15c503.pdf?productCode=C2932926",
+   "revision": "ESD114-U1-02 Series, Revision 1.0, 2014-10-30",
+   "retrieved": "2026-12-25",
+   "sha256": "008866aa70e5a22c9374cb7e2fcece96795fa5a12679a18910146b81acdb51ee"
+  }
+ ],
+ "package": {
+  "name": "TSLP-2 (Infineon, 1.0 x 0.6 mm)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.32
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.325,
+    0,
+    0.35,
+    0.6
+   ],
+   [
+    2,
+    0.325,
+    0,
+    0.35,
+    0.6
+   ]
+  ],
+  "loc": "p. 11 footprint: copper 0.35 x 0.6 mm, 0.3 mm between them, 1 mm over both; body nominal, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "I/O (cathode side, pin 1)",
+   "2": "GND (pin 2)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "5.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.4,
+   "max": 0.6,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.56,
+   "cond": "TLP, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.43,
+   "cond": "pin 2 to pin 1, TLP, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_1A_V": {
+   "typ": 10.0,
+   "cond": "1 A, 100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_16A_V": {
+   "typ": 20.0,
+   "cond": "16 A, 100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 28.0,
+   "cond": "100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     9.308
+    ],
+    [
+     1,
+     9.872
+    ],
+    [
+     2,
+     10.85
+    ],
+    [
+     3,
+     11.67
+    ],
+    [
+     4,
+     12.38
+    ],
+    [
+     5,
+     13.05
+    ],
+    [
+     6,
+     13.75
+    ],
+    [
+     8,
+     15.23
+    ],
+    [
+     10,
+     16.54
+    ],
+    [
+     12,
+     17.85
+    ],
+    [
+     14,
+     19.1
+    ],
+    [
+     16,
+     20.41
+    ],
+    [
+     18,
+     21.65
+    ],
+    [
+     20,
+     22.83
+    ],
+    [
+     24,
+     25.13
+    ],
+    [
+     28,
+     27.32
+    ],
+    [
+     32,
+     29.38
+    ],
+    [
+     36,
+     31.32
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.826
+    ],
+    [
+     1,
+     2.564
+    ],
+    [
+     2,
+     3.94
+    ],
+    [
+     3,
+     5.211
+    ],
+    [
+     4,
+     6.379
+    ],
+    [
+     5,
+     7.508
+    ],
+    [
+     6,
+     8.669
+    ],
+    [
+     8,
+     11.05
+    ],
+    [
+     10,
+     12.67
+    ],
+    [
+     12,
+     13.78
+    ],
+    [
+     14,
+     14.79
+    ],
+    [
+     16,
+     15.65
+    ],
+    [
+     18,
+     16.44
+    ],
+    [
+     20,
+     17.18
+    ],
+    [
+     24,
+     18.65
+    ],
+    [
+     28,
+     20.24
+    ],
+    [
+     32,
+     21.91
+    ],
+    [
+     36,
+     23.93
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, pin 2 against pin 1, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.4031
+    ],
+    [
+     1.0,
+     0.3781
+    ],
+    [
+     1.813,
+     0.3742
+    ],
+    [
+     2.438,
+     0.374
+    ],
+    [
+     3.063,
+     0.3761
+    ],
+    [
+     3.688,
+     0.3808
+    ],
+    [
+     4.5,
+     0.39
+    ],
+    [
+     5.5,
+     0.422
+    ]
+   ],
+   "cond": "1 MHz, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only an operating temperature range is given (-55 to 125 C), not called a junction temperature."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "vf_V",
+   "reason": "No forward voltage at a direct current is printed."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

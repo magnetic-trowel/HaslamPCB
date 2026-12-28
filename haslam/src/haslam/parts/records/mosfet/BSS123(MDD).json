@@ -1,0 +1,380 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BSS123(MDD)",
+ "manufacturer": "MDD",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "100 V N-channel MOSFET in SOT-23; 3 / 5 ohm typ/max at VGS 10 V, Qg 1.61 nC at 10 V, VGS max 20 V, 0.2 A continuous.",
+ "family": "MDD BSS series trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/22ede24fe75f8cde039a1776ade326c1.pdf?productCode=C427379",
+   "revision": "V 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "6c226a8d26fc87bf8f9bc6e0f23bafc78721184a0068f625058e15a50dbb9cda"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (MDD)",
+  "body_mm": [
+   2.9,
+   1.4,
+   1.4
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    2,
+    0.95,
+    1.0,
+    0.8,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -1.0,
+    0.8,
+    0.9
+   ]
+  ],
+  "loc": "p. 5 \"Suggested Pad Layout\": pads 0.8 x 0.9 mm, two at +/-0.95, rows 2.0 apart. Body: middles of D 2.70-3.10, E 1.15-1.65, height A is the 1.40 maximum; pins from the view on p. 1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 100.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 0.2,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 0.8,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 357.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -50.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 100.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 1.8,
+   "max": 2.5,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 100 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 3000.0,
+   "max": 5000.0,
+   "cond": "VGS 10 V, ID 0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_4V5_mohm": {
+   "typ": 3500.0,
+   "max": 5500.0,
+   "cond": "VGS 4.5 V, ID 0.175 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 0.2 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 32.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 10.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 7.0,
+   "cond": "VDS 50 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 1.61,
+   "cond": "VDS 50 V, ID 0.2 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 1.7,
+   "cond": "VDS 50 V, VGS 10 V, ID 0.2 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 9.0,
+   "cond": "VDS 50 V, VGS 10 V, ID 0.2 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 17.0,
+   "cond": "VDS 50 V, VGS 10 V, ID 0.2 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 7.0,
+   "cond": "VDS 50 V, VGS 10 V, ID 0.2 A, RG 6 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 0.2,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.0,
+     20050.0
+    ],
+    [
+     3.007,
+     16230.0
+    ],
+    [
+     3.013,
+     15060.0
+    ],
+    [
+     3.025,
+     13950.0
+    ],
+    [
+     3.04,
+     12910.0
+    ],
+    [
+     3.057,
+     11980.0
+    ],
+    [
+     3.075,
+     11190.0
+    ],
+    [
+     3.107,
+     9974.0
+    ],
+    [
+     3.183,
+     8195.0
+    ],
+    [
+     3.23,
+     7239.0
+    ],
+    [
+     3.336,
+     5384.0
+    ],
+    [
+     3.392,
+     4562.0
+    ],
+    [
+     3.449,
+     3860.0
+    ],
+    [
+     3.506,
+     3319.0
+    ],
+    [
+     3.552,
+     3065.0
+    ],
+    [
+     3.611,
+     2901.0
+    ],
+    [
+     3.751,
+     2770.0
+    ],
+    [
+     4.503,
+     2767.0
+    ],
+    [
+     6.125,
+     2548.0
+    ],
+    [
+     9.99,
+     2409.0
+    ]
+   ],
+   "cond": "ID 0.2 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 9. On-Resistance vs Gate to Source Voltage\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 2.41e+03 against 3000 typ in the table (-20%: the figure and the table disagree) (table at ID 0.2 A)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "No normalized RDS(on) figure could be read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The capacitance figure is a picture; not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The capacitance figure is a picture; not read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The gate-charge figure is a picture or missing; not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure is a picture or missing; not read."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate-source charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate-drain charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The transfer figure on p. 3 is a picture, not a drawing; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 3 is a picture, not a drawing; not read."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_4V5_mohm",
+    "rds_on_vs_vgs_25C"
+   ],
+   "says": "rds_on_4V5_mohm: at 4.5 V the curve rds_on_vs_vgs_25C (ID 0.2 A) reads 2.77e+03 mohm, the table gives 3500 typ (VGS 4.5 V, ID 0.175 A, TJ 25 C; -21%): the figure and the table disagree.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_vs_vgs_25C"
+   ],
+   "says": "rds_on_vs_vgs_25C: at 10 V reads 2.41e+03 against 3000 typ in the table (-20%: the figure and the table disagree) (table at ID 0.2 A)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The sheet prints the name BSS123 alone; the bracket keeps this part apart from those of other makers under the same name.",
+  "Read from a distributor's copy of the sheet (V 1.1); the maker may have issued a later one."
+ ]
+}

@@ -1,0 +1,2044 @@
+# defaults
+maker: JSCJ
+
+# 2N7002K
+file: jscj/2N7002K
+polarity: N
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.4
+family: JSCJ 2N7002K series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 0.5 A', 'vgs_t': (25,), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'diode': 'The body-diode figure on p. 3 has a logarithmic axis with negative numbers, which the reader does not take.', 'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.3/2.5|1|VDS = VGS, ID 1 mA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+rds_on_4V5_mohm|2|/1.1/3|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+rds_on_mohm|2|/0.9/2.5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|2|//1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|//40|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|//30|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|//10|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//10|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 50 ohm
+td_off_ns|2|//15|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 50 ohm
+qrr_nC|2|/30/|1|IF 0.3 A, VR 25 V, di/dt 100 A/us
+trr_ns|2|/30/|1|IF 0.3 A, VR 25 V, di/dt 100 A/us
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//340|0.001|continuous, TA 25 C
+pd_W|1|//0.35|1|TA 25 C
+theta_ja_K_W|1|//357|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+
+# 2N7002KDW
+file: jscj/2N7002KDW
+polarity: N
+package: CJ_SOT363_DUAL
+pkg_page: 4
+revision: Rev. - 1.2
+family: JSCJ 2N7002K series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_current': 'ID 0.5 A', 'vgs_t': (25,), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//340|0.001|continuous, TA 25 C
+pd_W|1|//0.15|1|TA 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under the maximum ratings
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.3/2.5|1|VDS = VGS, ID 1 mA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+rds_on_4V5_mohm|2|/1.1/3|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+rds_on_mohm|2|/0.9/2.5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+body_diode_vf_V|2|//1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|//40|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|//30|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|//10|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//10|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 50 ohm
+td_off_ns|2|//15|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 50 ohm
+qrr_nC|2|/30/|1|IF 0.3 A, VR 25 V, di/dt 100 A/us
+trr_ns|2|/30/|1|IF 0.3 A, VR 25 V, di/dt 100 A/us
+theta_ja_K_W|1|//833|1|junction to ambient
+
+# 2SK3018
+file: jscj/2SK3018
+polarity: N
+package: CJ_SOT323
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ 2SK series MOSFET; the sheet names no cell technology
+curves: {'diode_t': (25,), 'figures': {'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'rds_v': 'The sheet has no RDS(on) against VGS figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}, 'diode_scale': (1, 0.001)}
+bvdss_V|2|30//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.8//1.5|1|VDS 3 V, ID 100 uA
+igss_nA|2|//2|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//0.2|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/5/8|1000|VGS 4 V, ID 10 mA, TJ 25 C
+rds_on_2V5_mohm|2|/8/13|1000|VGS 2.5 V, ID 1 mA, TJ 25 C
+gfs_S|2|20//|0.001|VDS 3 V, ID 10 mA
+ciss_pF|2|/13/|1|VDS 5 V, VGS 0 V, f 1 MHz
+coss_pF|2|/9/|1|VDS 5 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4/|1|VDS 5 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/15/|1|VDS 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+tr_ns|2|/35/|1|VDS 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+td_off_ns|2|/80/|1|VDS 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+tf_ns|2|/80/|1|VDS 5 V, VGS 5 V, ID 10 mA, RL 500 ohm, RG 10 ohm
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//0.1|1|continuous, TA 25 C
+pd_W|1|//0.2|1|TA 25 C
+theta_ja_K_W|1|//625|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+
+# CJ1012
+file: jscj/CJ1012
+polarity: N
+package: CJ_SOT523
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'diode_t': (25,), 'figures': {'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'rds_v': 'The sheet has no RDS(on) against VGS figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}, 'diode_scale': (1, 0.001)}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+pdsm_W|1|//150|0.001|TA 25 C
+pd_tc25_W|1|//275|0.001|TC 25 C
+theta_ja_K_W|1|//833|1|junction to ambient
+theta_jc_K_W|1|//455|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45/0.8/1.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//1|1000|VGS 4.5 V, VDS 0 V
+idss_uA|2|//100|0.001|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/250/700|1|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/330/850|1|VGS 2.5 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/1/|1|VDS 10 V, ID 0.4 A
+body_diode_vf_V|2|//1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/100/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/16/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/12/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/750/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgs_nC|2|/75/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgd_nC|2|/225/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|2|/5/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tr_ns|2|/5/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+td_off_ns|2|/25/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tf_ns|2|/11/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+id_A|1|//500|0.001|continuous, TA 25 C
+idm_A|1|//1000|0.001|pulsed
+
+# CJ2301
+file: jscj/CJ2301
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.3
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 2.8 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}, 'vgs_t': (25,)}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2.3|1|continuous, TA 25 C
+idm_A|1|//10|1|pulsed
+is_A|1|//0.72|1|continuous body diode current
+pd_W|1|//0.4|1|TA 25 C
+theta_ja_5s_K_W|1|//312.5|1|junction to ambient, t < 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4/0.7/1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/0.065/0.112|1000|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.079/0.142|1000|VGS 2.5 V, ID 2 A, TJ 25 C
+gfs_S|2|/6.5/|1|VDS 5 V, ID 2.8 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.7 A, TJ 25 C
+ciss_pF|2|/405/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/75/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.5/10|1|VDS 10 V, ID 3 A, VGS 4.5 V
+qg_2V5_nC|2|/3.3/6|1|VDS 10 V, ID 3 A, VGS 2.5 V
+qgs_nC|2|/0.7/|1|VDS 10 V, ID 3 A, VGS 2.5 V
+qgd_nC|2|/1.3/|1|VDS 10 V, ID 3 A, VGS 2.5 V
+td_on_ns|2|/11/20|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+tr_ns|2|/35/60|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+td_off_ns|2|/30/50|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+tf_ns|2|/10/20|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 1 ohm
+rg_ohm|2|/6.0/|1|f 1 MHz
+
+# CJ2302
+file: jscj/CJ2302
+polarity: N
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 3.6 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//2.1|1|continuous, TA 25 C
+is_A|1|//0.6|1|continuous body diode current
+pd_W|1|//0.4|1|TA 25 C
+theta_ja_5s_K_W|1|//312.5|1|junction to ambient, t < 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.65/0.95/1.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/0.035/0.060|1000|VGS 4.5 V, ID 3.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.045/0.115|1000|VGS 2.5 V, ID 3.1 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 5 V, ID 3.6 A
+body_diode_vf_V|2|/0.76/1.2|1|IS 0.94 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/300/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.0/10|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgs_nC|2|/0.65/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgd_nC|2|/1.5/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+td_on_ns|2|/7/15|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RL 5.5 ohm, RG 6 ohm
+tr_ns|2|/55/80|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RL 5.5 ohm, RG 6 ohm
+td_off_ns|2|/16/60|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RL 5.5 ohm, RG 6 ohm
+tf_ns|2|/10/25|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RL 5.5 ohm, RG 6 ohm
+
+# CJ2304
+file: jscj/CJ2304
+polarity: N
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 2.5 A', 'vgs_t': (25, 100), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3.3|1|continuous, TA 25 C
+idm_A|1|//15|1|pulsed
+is_A|1|//0.9|1|continuous body diode current
+pd_W|1|//0.35|1|TA 25 C
+theta_ja_5s_K_W|1|//357|1|junction to ambient, t < 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.55/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/0.037/0.060|1000|VGS 10 V, ID 3.2 A, TJ 25 C
+rds_on_mohm|2|/0.057/0.075|1000|VGS 4.5 V, ID 2.8 A, TJ 25 C
+gfs_S|2|2.5//|1|VDS 4.5 V, ID 2.5 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 2.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/235/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/45/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/17/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/4.5/6.7|1|VDS 15 V, ID 3.4 A, VGS 10 V
+qg_nC|2|/2.1/3.2|1|VDS 15 V, ID 3.4 A, VGS 4.5 V
+qgs_nC|2|/0.85/|1|VDS 15 V, ID 3.4 A, VGS 4.5 V
+qgd_nC|2|/0.65/|1|VDS 15 V, ID 3.4 A, VGS 4.5 V
+td_on_ns|2|/12/20|1|VDS 15 V, VGS 4.5 V, ID 2.7 A, RL 5.6 ohm, RG 1 ohm
+tr_ns|2|/50/75|1|VDS 15 V, VGS 4.5 V, ID 2.7 A, RL 5.6 ohm, RG 1 ohm
+td_off_ns|2|/12/20|1|VDS 15 V, VGS 4.5 V, ID 2.7 A, RL 5.6 ohm, RG 1 ohm
+tf_ns|2|/22/35|1|VDS 15 V, VGS 4.5 V, ID 2.7 A, RL 5.6 ohm, RG 1 ohm
+rg_ohm|2|0.8/4.4/8.8|1|f 1 MHz
+
+# CJ2305
+file: jscj/CJ2305
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.3
+family: JSCJ CJ series trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//4.1|1|continuous, TA 25 C
+idm_A|1|//16|1|pulsed
+is_A|1|//4.1|1|continuous body diode current
+pd_W|1|//0.35|1|TA 25 C
+theta_ja_10s_K_W|1|//357|1|junction to ambient, t < 10 s
+tj_max_C|1|-50//150|1|operating junction and storage temperature
+bvdss_V|2|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5//0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 8 V, VGS 0 V
+rds_on_mohm|2|/30/45|1|VGS 4.5 V, ID 3.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/40/60|1|VGS 2.5 V, ID 3 A, TJ 25 C
+rds_on_1V8_mohm|2|/60/90|1|VGS 1.8 V, ID 2 A, TJ 25 C
+gfs_S|2|6//|1|VDS 5 V, ID 4.1 A
+body_diode_vf_V|2|//1.2|1|IS 3.3 A, TJ 25 C
+ciss_pF|2|/740/|1|VDS 4 V, VGS 0 V, f 1 MHz
+coss_pF|2|/290/|1|VDS 4 V, VGS 0 V, f 1 MHz
+crss_pF|2|/190/|1|VDS 4 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.8/15|1|VDS 4 V, ID 4.1 A, VGS 4.5 V
+qg_2V5_nC|2|/4.5/9|1|VDS 4 V, ID 4.1 A, VGS 2.5 V
+qgs_nC|2|/1.2/|1|VDS 4 V, ID 4.1 A, VGS 2.5 V
+qgd_nC|2|/1.6/|1|VDS 4 V, ID 4.1 A, VGS 2.5 V
+td_on_ns|2|/13/20|1|VDS 4 V, VGS 4.5 V, ID 3.3 A, RL 1.2 ohm, RG 1 ohm
+tr_ns|2|/35/53|1|VDS 4 V, VGS 4.5 V, ID 3.3 A, RL 1.2 ohm, RG 1 ohm
+td_off_ns|2|/32/48|1|VDS 4 V, VGS 4.5 V, ID 3.3 A, RL 1.2 ohm, RG 1 ohm
+tf_ns|2|/10/20|1|VDS 4 V, VGS 4.5 V, ID 3.3 A, RL 1.2 ohm, RG 1 ohm
+rg_ohm|2|1.4/7/14|1|f 1 MHz
+
+# CJ2306
+file: jscj/CJ2306
+polarity: N
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 2.5 A', 'vgs_t': (25, 100), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+idm_A|1|//20|1|pulsed
+is_A|1|//0.62|1|continuous body diode current
+pd_W|1|//0.75|1|TA 25 C
+theta_ja_5s_K_W|1|//100|1|junction to ambient, t < 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//0.5|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/0.038/0.047|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/0.052/0.065|1000|VGS 4.5 V, ID 2.8 A, TJ 25 C
+gfs_S|2|/7.0/|1|VDS 4.5 V, ID 2.5 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 1.25 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/305/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/29/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6/9|1|VDS 15 V, ID 2.5 A, VGS 10 V
+qgs_nC|2|/1.6/|1|VDS 15 V, ID 2.5 A, VGS 10 V
+qgd_nC|2|/0.6/|1|VDS 15 V, ID 2.5 A, VGS 10 V
+td_on_ns|2|/7/11|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|2|/12/18|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|2|/14/25|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|2|/6/10|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+rg_ohm|2|2.5/5/7.5|1|f 1 MHz
+id_A|1|//3.16|1|continuous, TA 25 C, on a 1 x 1 inch FR4 board, t < 5 s
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+qg_5V_nC|2|/3.0/4.5|1|VDS 15 V, ID 2.5 A, VGS 5 V
+
+# CJ2307
+file: jscj/CJ2307
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 3.5 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2.7|1|continuous, TA 25 C
+is_A|1|//0.91|1|continuous body diode current
+pd_W|1|//1.1|1|TA 25 C
+theta_ja_K_W|1|//114|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_55C_uA|2|//10|1|VDS 30 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/0.110/0.138|1000|VGS 4.5 V, ID 2.5 A, TJ 25 C
+rds_on_10V_mohm|2|/0.073/0.088|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+gfs_S|2|/7/|1|VDS 10 V, ID 3.5 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.75 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/340/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/67/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/51/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.1/6.2|1|VDS 15 V, ID 2.5 A, VGS 4.5 V
+qgs_nC|2|/1.3/|1|VDS 15 V, ID 2.5 A, VGS 4.5 V
+qgd_nC|2|/1.8/|1|VDS 15 V, ID 2.5 A, VGS 4.5 V
+td_on_ns|2|/40/60|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 1 ohm
+tr_ns|2|/40/60|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 1 ohm
+td_off_ns|2|/20/40|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 1 ohm
+tf_ns|2|/17/30|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 1 ohm
+rg_ohm|2|/10/|1|f 1 MHz
+
+# CJ2312
+file: jscj/CJ2312
+polarity: N
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'diode': 'The body-diode figure on p. 3 and the table disagree (body diode: figure 1.135, table 0.75); the curve is left out.', 'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8.0|1|TA 25 C
+idm_A|1|//20|1|pulsed
+is_A|1|//1.04|1|continuous body diode current
+theta_ja_K_W|1|//357|1|junction to ambient
+tj_max_C|1|-50//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45/0.7/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/0.018/0.0318|1000|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.023/0.0356|1000|VGS 2.5 V, ID 4.7 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.030/0.0414|1000|VGS 1.8 V, ID 4.3 A, TJ 25 C
+gfs_S|2|/6/|1|VDS 10 V, ID 5 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/865/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/105/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//10|1|VDS 10 V, VGS 5 V, ID 4 A, RL 2.2 ohm, RG 1 ohm
+tr_ns|2|//20|1|VDS 10 V, VGS 5 V, ID 4 A, RL 2.2 ohm, RG 1 ohm
+td_off_ns|2|//32|1|VDS 10 V, VGS 5 V, ID 4 A, RL 2.2 ohm, RG 1 ohm
+tf_ns|2|//12|1|VDS 10 V, VGS 5 V, ID 4 A, RL 2.2 ohm, RG 1 ohm
+id_A|1|//5|1|continuous, TA 25 C, t = 5 s
+pd_W|1|//0.35|1|TA 25 C, t = 5 s
+rg_ohm|2|0.5//4.8|1|f 1 MHz
+
+# CJ2321
+file: jscj/CJ2321
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.1
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 3.3 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}, 'vgs_t': (25,)}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//2.9|1|continuous, TA 25 C
+idm_A|1|//12|1|pulsed
+is_A|1|//0.59|1|continuous body diode current
+pd_W|1|//0.35|1|TA 25 C
+theta_ja_K_W|1|//357|1|junction to ambient
+tj_max_C|1|-50//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.4//0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/0.035/0.057|1000|VGS 4.5 V, ID 3.3 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.048/0.076|1000|VGS 2.5 V, ID 2.8 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.065/0.110|1000|VGS 1.8 V, ID 2.3 A, TJ 25 C
+gfs_S|2|3//|1|VDS 5 V, ID 3.3 A
+body_diode_vf_V|2|//1.2|1|IS 1.6 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/715/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/170/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/120/|1|VDS 6 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//25|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+tr_ns|2|//55|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+td_off_ns|2|//90|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+tf_ns|2|//60|1|VDS 6 V, VGS 4.5 V, ID 1 A, RL 6 ohm, RG 6 ohm
+qg_nC|2|//13|1|VDS 6 V, ID 3.3 A, VGS 4.5 V
+qgs_nC|2|/1.2/|1|VDS 6 V, ID 3.3 A, VGS 4.5 V
+qgd_nC|2|/2.2/|1|VDS 6 V, ID 3.3 A, VGS 4.5 V
+
+# CJ2324
+file: jscj/CJ2324
+polarity: N
+package: CJ_SOT23
+pkg_page: 5
+revision: Rev. - 2.3
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 0.8 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//2|1|continuous, TA 25 C
+idm_A|1|//8|1|pulsed
+pd_W|1|//1.0|1|TA 25 C
+theta_ja_K_W|1|//125|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2//2.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_10V_mohm|2|/195/234|1|VGS 10 V, ID 1.5 A, TJ 25 C
+rds_on_6V_mohm|2|/200/267|1|VGS 6 V, ID 1 A, TJ 25 C
+rds_on_mohm|2|/208/278|1|VGS 4.5 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/2/|1|VDS 20 V, ID 1.5 A
+body_diode_vf_V|2|//1.2|1|IS 1.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/190/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/22/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/13/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|//5.8|1|VDS 50 V, ID 1.6 A, VGS 4.5 V
+qgs_nC|2|/0.75/|1|VDS 50 V, ID 1.6 A, VGS 4.5 V
+qgd_nC|2|/1.4/|1|VDS 50 V, ID 1.6 A, VGS 4.5 V
+td_on_ns|2|//45|1|VDS 50 V, VGS 4.5 V, ID 1.3 A, RL 39 ohm, RG 1 ohm
+tr_ns|2|//39|1|VDS 50 V, VGS 4.5 V, ID 1.3 A, RL 39 ohm, RG 1 ohm
+td_off_ns|2|//26|1|VDS 50 V, VGS 4.5 V, ID 1.3 A, RL 39 ohm, RG 1 ohm
+tf_ns|2|//20|1|VDS 50 V, VGS 4.5 V, ID 1.3 A, RL 39 ohm, RG 1 ohm
+rg_ohm|2|0.3//2.8|1|f 1 MHz
+
+# CJ2333
+file: jscj/CJ2333
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 100), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//12|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//6|1|continuous, TA 25 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//0.35|1|TA 25 C, without heat sink
+theta_ja_K_W|1|//357|1|junction to ambient, without heat sink
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//0.1|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 12 V, VGS 0 V
+rds_on_mohm|2|/22/28|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_3V7_mohm|2|/24/32|1|VGS 3.7 V, ID 4.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/27/40|1|VGS 2.5 V, ID 4.3 A, TJ 25 C
+rds_on_1V8_mohm|2|/34/63|1|VGS 1.8 V, ID 1 A, TJ 25 C
+rds_on_1V5_mohm|2|/42/150|1|VGS 1.5 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/18/|1|VDS 5 V, ID 5 A
+ciss_pF|2|/1275/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/255/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/236/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14/21|1|VDS 6 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/2.3/|1|VDS 6 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/3.6/|1|VDS 6 V, ID 5 A, VGS 4.5 V
+td_on_ns|2|/26/40|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+tr_ns|2|/24/40|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+td_off_ns|2|/45/70|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+tf_ns|2|/20/35|1|VDS 6 V, VGS 4.5 V, ID 4 A, RL 6 ohm, RG 1 ohm
+trr_ns|2|/24/48|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/8/16|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|1.9//19|1|f 1 MHz
+is_A|2|//6|1|continuous body diode current
+pd_board_W|1|//1.1|1|TA 25 C, on an FR-4 board with the minimum recommended pads, single side
+theta_ja_board_K_W|1|//113|1|junction to ambient, on an FR-4 board with the minimum recommended pads, single side
+body_diode_vf_V|2|//1.2|1|IS 4 A, VGS 0 V, TJ 25 C
+
+# CJ3134K
+file: jscj/CJ3134K
+polarity: N
+package: CJ_SOT723
+pkg_page: 4
+revision: 2.2, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+gap_qg_nc: The gate-charge rows are in a font that cannot be read in this copy of the sheet.
+gap_qgs_nc: The gate-charge rows are in a font that cannot be read in this copy of the sheet.
+gap_qgd_nc: The gate-charge rows are in a font that cannot be read in this copy of the sheet.
+curves: {'vgs_current': 'ID 0.65 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//0.75|1|continuous, TA 25 C
+idm_A|1|//1.8|1|pulsed
+pd_W|1|//150|0.001|TA 25 C
+theta_ja_K_W|1|//833|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35/0.54/1.1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//20|1000|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/270/380|1|VGS 4.5 V, ID 0.65 A, TJ 25 C
+rds_on_2V5_mohm|2|/320/450|1|VGS 2.5 V, ID 0.55 A, TJ 25 C
+rds_on_1V8_mohm|2|/390/800|1|VGS 1.8 V, ID 0.45 A, TJ 25 C
+gfs_S|2|/1.6/|1|VDS 10 V, ID 0.8 A
+body_diode_vf_V|2|//1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/79/120|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/13/20|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/9/15|1|VDS 16 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6.7/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+tr_ns|2|/4.8/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+td_off_ns|2|/17.3/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+tf_ns|2|/7.4/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+
+# CJ3134KDW
+file: jscj/CJ3134KDW
+polarity: N
+package: CJ_SOT363_DUAL
+pkg_page: 4
+revision: Rev. - 1.2
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_current': 'ID 0.65 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//0.75|1|continuous, TA 25 C
+pd_W|1|//0.15|1|TA 25 C
+theta_ja_K_W|1|//833|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35/0.54/1.1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//20|1000|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/270/380|1|VGS 4.5 V, ID 0.65 A, TJ 25 C
+rds_on_2V5_mohm|2|/320/450|1|VGS 2.5 V, ID 0.55 A, TJ 25 C
+rds_on_1V8_mohm|2|/390/800|1|VGS 1.8 V, ID 0.45 A, TJ 25 C
+gfs_S|2|/1.6/|1|VDS 10 V, ID 0.8 A
+body_diode_vf_V|2|//1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/79/120|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/13/20|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/9/15|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/750/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgs_nC|2|/75/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgd_nC|2|/225/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|2|/6.7/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+tr_ns|2|/4.8/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+td_off_ns|2|/17.3/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+tf_ns|2|/7.4/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+
+# CJ3400
+file: jscj/CJ3400
+polarity: N
+package: CJ_SOT23
+pkg_page: 5
+revision: Rev. - 2.6
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 10 V, ID 5 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//5.8|1|continuous, TA 25 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//2.0|1|TA 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7/0.9/1.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//1|1000|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/25/35|1|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/27/40|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/33/52|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|2|8//|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/820/1050|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/99/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/9.5/|1|VDS 10 V, ID 5 A, VGS 6 V
+qgs_nC|2|/1.5/|1|VDS 10 V, ID 5 A, VGS 6 V
+qgd_nC|2|/3/|1|VDS 10 V, ID 5 A, VGS 6 V
+td_on_ns|2|/3.3/5|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tr_ns|2|/4.8/7|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+td_off_ns|2|/26/40|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tf_ns|2|/4/6|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+rg_ohm|2|/3.6/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//5.8|1|continuous body diode current
+
+# CJ3401
+file: jscj/CJ3401
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.3
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 2 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}, 'vgs_t': (25,)}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.2|1|continuous, TA 25 C
+idm_A|1|//16.8|1|pulsed
+pd_W|1|//350|0.001|TA 25 C
+theta_ja_5s_K_W|1|//357|1|junction to ambient, t < 5 s
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7/0.9/1.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/50/65|1|VGS 10 V, ID 4.2 A, TJ 25 C
+rds_on_4V5_mohm|2|/60/75|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|/75/90|1|VGS 2.5 V, ID 1 A, TJ 25 C
+gfs_S|2|7//|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/954/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/115/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/77/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//6.3|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tr_ns|2|//3.2|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+td_off_ns|2|//38.2|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tf_ns|2|//12|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+
+# CJ3407
+file: jscj/CJ3407
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.5
+family: JSCJ CJ series trench MOSFET
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 4.1 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.1|1|continuous, TA 25 C
+idm_A|1|//15|1|pulsed
+pd_W|1|//1.3|1|TA 25 C
+theta_ja_K_W|1|//96.2|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.4/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/50/60|1|VGS 10 V, ID 4.1 A, TJ 25 C
+rds_on_4V5_mohm|2|/68/87|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|5.5//|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/700/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/75/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tr_ns|2|/5.0/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+td_off_ns|2|/28.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tf_ns|2|/13.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+
+# CJ3415
+file: jscj/CJ3415
+polarity: P
+package: CJ_SOT23
+pkg_page: 5
+revision: Rev. - 2.4
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±8|1|TA 25 C
+id_A|1|//4.0|1|continuous, TA 25 C
+pd_W|1|//1.3|1|TA 25 C
+theta_ja_K_W|1|//96.2|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.3/0.56/1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/0.037/0.050|1000|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.045/0.060|1000|VGS 2.5 V, ID 4 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.080/0.100|1000|VGS 1.8 V, ID 2 A, TJ 25 C
+gfs_S|2|8//|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1450/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/205/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/160/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/17.2/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/1.3/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/4.5/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/9.5/|1|VDS 10 V, VGS 4.5 V, RL 2.5 ohm, RG 3 ohm
+tr_ns|2|/17/|1|VDS 10 V, VGS 4.5 V, RL 2.5 ohm, RG 3 ohm
+td_off_ns|2|/94/|1|VDS 10 V, VGS 4.5 V, RL 2.5 ohm, RG 3 ohm
+tf_ns|2|/35/|1|VDS 10 V, VGS 4.5 V, RL 2.5 ohm, RG 3 ohm
+rg_ohm|2|/6.5/|1|VGS 0 V, VDS 0 V, f 1 MHz
+
+# CJ502K
+file: jscj/CJ502K
+polarity: P
+package: CJ_SOT23
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 0.1 A', 'vgs_t': (25, 100), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//50|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//0.18|1|continuous, TA 25 C
+idm_A|1|//0.7|1|pulsed
+pd_W|1|//350|0.001|TA 25 C, FR4, single-sided copper, standard footprint
+theta_ja_K_W|1|//357|1|junction to ambient, FR4, single-sided copper, standard footprint
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.9//2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//15|1|VDS 50 V, VGS 0 V
+idss_25V_uA|2|//0.1|1|VDS 50 V, VGS 0 V
+rds_on_5V_mohm|2|/5.5/10|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+rds_on_mohm|2|/4.1/8|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+gfs_S|2|50//|0.001|VDS 25 V, ID 0.1 A
+ciss_pF|2|/30/|1|VDS 5 V, VGS 0 V, f 1 MHz
+coss_pF|2|/10/|1|VDS 5 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 5 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/2.5/|1|VDS 15 V, ID 2.5 A, RL 50 ohm
+tr_ns|2|/1/|1|VDS 15 V, ID 2.5 A, RL 50 ohm
+td_off_ns|2|/16/|1|VDS 15 V, ID 2.5 A, RL 50 ohm
+tf_ns|2|/8/|1|VDS 15 V, ID 2.5 A, RL 50 ohm
+is_A|2|//0.18|1|continuous body diode current
+pd_board_W|1|//420|0.001|TA 25 C, FR4, single-sided copper, mounting pad for drain 1 cm2
+theta_ja_board_K_W|1|//298|1|junction to ambient, FR4, single-sided copper, mounting pad for drain 1 cm2
+body_diode_vf_V|2|//2.2|1|IS 0.13 A, VGS 0 V, TJ 25 C
+
+# CJA03N10S
+file: jscj/CJA03N10S
+polarity: N
+package: CJ_SOT89
+pkg_page: 4
+revision: Rev. - 1.3
+family: JSCJ CJA series trench MOSFET
+curves: {'diode_scale': (1e-3, 1), 'vgs_current': 'ID 5 A', 'diode_t': (25,), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3|1|continuous, TA 25 C
+idm_A|1|//20|1|pulsed
+eas_J|1|//25|0.001|single pulse
+pd_W|1|//0.5|1|TA 25 C
+theta_ja_K_W|1|//250|1|junction to ambient
+tj_abs_max_C|1|//150|1|junction temperature, under the maximum ratings
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.6/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/113/140|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/125/190|1|VGS 4.5 V, ID 2 A, TJ 25 C
+gfs_S|2|3//|1|VDS 5 V, ID 2.9 A
+body_diode_vf_V|2|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/607/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/38/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/13.7/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgs_nC|2|/3.1/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgd_nC|2|/4.5/|1|VDS 30 V, ID 3 A, VGS 10 V
+td_on_ns|2|/9.7/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 15 ohm, RG 2.5 ohm
+tr_ns|2|/6.5/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 15 ohm, RG 2.5 ohm
+td_off_ns|2|/31/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 15 ohm, RG 2.5 ohm
+tf_ns|2|/8/|1|VDS 30 V, VGS 10 V, ID 2 A, RL 15 ohm, RG 2.5 ohm
+
+# CJAB30SN10H
+file: jscj/CJAB30SN10H
+polarity: N
+package: CJ_PDFN33
+pkg_page: 6
+revision: Rev . - 1.3
+family: JSCJ CJAB series SGT MOSFET
+curves: {'vgs_current': 'ID 10 A', 'vgs_t': (25, 125), 'temp': '10/10', 'gate_at': 'VDS 50 V, ID 10 A', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge'), 'diode': (4, 2, 'Source-Drain Diode Forward Characteristics')}}
+vds_max_V|1|//100|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//30|1|continuous, TC 25 C
+id_tc100_A|1|//19|1|continuous, TC 100 C
+idm_A|1|//120|1|pulsed
+idsm_A|1|//7.9|1|continuous, TA 25 C
+idsm_75C_A|1|//6.1|1|continuous, TA 75 C
+ias_A|1|//14|1|single pulse
+eas_J|1|//49|0.001|single pulse
+pd_tc25_W|1|//54|1|TC 25 C
+theta_jc_K_W|1|/1.5/2.3|1|junction to case
+theta_ja_K_W|1|/50/60|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/14/17.5|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_125C_mohm|2|/25/31.5|1|VGS 10 V, ID 10 A, TJ 125 C
+gfs_S|2|/21/|1|VDS 5 V, ID 10 A
+body_diode_vf_V|2|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/929/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/176/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/3.6/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/17.3/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/3.9/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/5.9/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/8.1/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 10 ohm
+tr_ns|2|/12.1/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 10 ohm
+td_off_ns|2|/19.4/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 10 ohm
+tf_ns|2|/12.4/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 10 ohm
+trr_ns|2|/31/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/44/|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|/2.3/|1|f 1 MHz
+is_A|2|//30|1|continuous body diode current
+
+# CJAB35N03
+file: jscj/CJAB35N03
+polarity: N
+package: CJ_PDFN33
+pkg_page: 5
+revision: 2.3, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJAB series trench MOSFET
+curves: {'vgs_current': 'ID 12 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 12 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS — — VSD'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//35|1|continuous, TC 25 C
+idm_A|1|//120|1|pulsed
+eas_J|1|//80|0.001|single pulse
+pd_tc25_W|1|//25|1|TC 25 C
+theta_ja_K_W|1|//83.3|1|junction to ambient
+theta_jc_K_W|1|//5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/5.5/7.0|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_4V5_mohm|2|/8.5/12|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 12 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1300/2600|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/230/460|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/228/456|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/40/80|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|2|/5.1/10.2|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|2|/9.1/18.2|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|2|/9.0/18|1|VDS 15 V, VGS 10 V, ID 12 A, RG 6 ohm
+tr_ns|2|/26/50|1|VDS 15 V, VGS 10 V, ID 12 A, RG 6 ohm
+td_off_ns|2|/35/70|1|VDS 15 V, VGS 10 V, ID 12 A, RG 6 ohm
+tf_ns|2|/8.0/16|1|VDS 15 V, VGS 10 V, ID 12 A, RG 6 ohm
+rg_ohm|2|/1.7/|1|f 1 MHz
+is_A|2|//35|1|continuous body diode current
+
+# CJAB35P03
+file: jscj/CJAB35P03
+polarity: P
+package: CJ_PDFN33
+pkg_page: 5
+revision: 2.5, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJAB series trench MOSFET
+curves: {'vgs_current': 'ID 12 A', 'vgs_t': (25, 100), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//35|1|continuous, TC 25 C
+idm_A|1|//140|1|pulsed
+eas_J|1|//190|0.001|single pulse
+pd_tc25_W|1|//30|1|TC 25 C
+theta_jc_K_W|1|//4.17|1|junction to case
+theta_ja_K_W|1|//83.3|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/9/15|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_4V5_mohm|2|/14/25|1|VGS 4.5 V, ID 12 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 12 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2280/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/385/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/278/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/38/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|2|/7/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|2|/9/|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+tr_ns|2|/22/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+td_off_ns|2|/36/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+tf_ns|2|/9/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+is_A|2|//35|1|continuous body diode current
+
+# CJAB55N03S
+file: jscj/CJAB55N03S
+polarity: N
+package: CJ_PDFN33
+pkg_page: 5
+revision: 1.6, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJAB series trench MOSFET
+curves: {'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'temp': '10/20', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature')}, 'skip': {'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//55|1|continuous, TC 25 C
+idm_A|1|//220|1|pulsed
+pd_tc25_W|1|//40|1|TC 25 C
+eas_J|1|//120|0.001|single pulse
+theta_jc_K_W|1|//3.1|1|junction to case
+theta_ja_K_W|1|//83.3|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/3.8/5.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/5.9/8|1|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/10/|1|VDS 10 V, ID 20 A
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2800/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/295/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/240/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/50/|1|VDS 25 V, ID 14 A, VGS 10 V
+qgs_nC|2|/6.2/|1|VDS 25 V, ID 14 A, VGS 10 V
+qgd_nC|2|/11/|1|VDS 25 V, ID 14 A, VGS 10 V
+td_on_ns|2|/12/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tr_ns|2|/36/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+td_off_ns|2|/49/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tf_ns|2|/12/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+rg_ohm|2|/2.7/|1|f 1 MHz
+is_A|2|//55|1|continuous body diode current
+
+# CJAC13TH06
+file: jscj/CJAC13TH06
+polarity: N
+package: CJ_PDFN56
+pkg_page: 5
+revision: Rev . - 2.2
+family: JSCJ CJAC series shielded gate trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//130|1|continuous, TC 25 C
+idm_A|1|//390|1|pulsed
+pd_tc25_W|1|//140|1|TC 25 C
+eas_J|1|//250|0.001|single pulse
+theta_ja_K_W|1|//62|1|junction to ambient
+theta_jc_K_W|1|//0.89|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/2.2/3.0|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_4V5_mohm|2|/3.0/4.5|1|VGS 4.5 V, ID 12 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5298/|1|VDS 25 V, VGS 0 V, f 0.1 MHz
+coss_pF|2|/1635/|1|VDS 25 V, VGS 0 V, f 0.1 MHz
+crss_pF|2|/74.8/|1|VDS 25 V, VGS 0 V, f 0.1 MHz
+qg_nC|2|/63.7/|1|VDS 30 V, ID 25 A, VGS 10 V
+qgs_nC|2|/10.3/|1|VDS 30 V, ID 25 A, VGS 10 V
+qgd_nC|2|/11.4/|1|VDS 30 V, ID 25 A, VGS 10 V
+td_on_ns|2|/21.8/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+tr_ns|2|/6.3/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+td_off_ns|2|/78.5/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+tf_ns|2|/27.1/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+
+# CJAC4R5SN06AL
+file: jscj/CJAC4R5SN06AL
+polarity: N
+package: CJ_PDFN56_B
+pkg_page: 7
+revision: Rev . - 1.0
+family: JSCJ CJAC series SGT MOSFET
+curves: {'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'temp': '10/20 4.5/20', 'gate_at': 'VDS 30 V, ID 20 A', 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.'}}
+vds_max_V|1|//60|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//130|1|continuous, TC 25 C
+id_tc100_A|1|//82|1|continuous, TC 100 C
+idm_A|1|//390|1|pulsed
+idsm_A|1|//15.9|1|continuous, TA 25 C
+idsm_75C_A|1|//12.3|1|continuous, TA 75 C
+ias_A|1|//21|1|single pulse
+eas_J|1|//110|0.001|single pulse
+pd_tc25_W|1|//139|1|TC 25 C
+theta_jc_K_W|1|/0.6/0.9|1|junction to case
+theta_ja_K_W|1|/45/62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/2.1/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/3.2/4.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/5.2/7.4|1|VGS 10 V, ID 20 A, TJ 125 C
+rds_on_mohm|2|/5.1/6.8|1|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/90/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1547/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/944/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/15/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12.7/|1|VDS 30 V, ID 20 A, VGS 4.5 V
+qg_10V_nC|2|/25.6/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/4.9/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5.5/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/6.1/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/4.2/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/15.4/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/4.4/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|2|/18/|1|IF 20 A, di/dt 500 A/us
+qrr_nC|2|/63/|1|IF 20 A, di/dt 500 A/us
+rg_ohm|2|/1.3/|1|f 1 MHz
+is_A|2|//130|1|continuous body diode current
+
+# CJAC5R5SN10MS
+file: jscj/CJAC5R5SN10MS
+polarity: N
+package: CJ_PDFN56
+pkg_page: 6
+revision: Rev . - 1.0
+family: JSCJ CJAC series SGT MOSFET
+curves: {'vgs_current': 'ID 40 A', 'vgs_t': (25, 125), 'temp': '10/40 4.5/20', 'gate_at': 'VDS 50 V, ID 20 A', 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.'}}
+vds_max_V|1|//100|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//135|1|continuous, TC 25 C
+id_tc100_A|1|//85|1|continuous, TC 100 C
+idm_A|1|//540|1|pulsed
+idsm_A|1|//13|1|continuous, TA 25 C
+idsm_75C_A|1|//10|1|continuous, TA 75 C
+ias_A|1|//33.6|1|single pulse
+eas_J|1|//282|0.001|single pulse
+pd_tc25_W|1|//208|1|TC 25 C
+theta_jc_K_W|1|/0.40/0.60|1|junction to case
+theta_ja_K_W|1|/45/62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.5/2.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/4.0/5.5|1|VGS 10 V, ID 40 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/6.7/9.3|1|VGS 10 V, ID 40 A, TJ 125 C
+rds_on_mohm|2|/5.6/7.7|1|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/71/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4742/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/578/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/42/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/32.3/|1|VDS 50 V, ID 20 A, VGS 4.5 V
+qg_10V_nC|2|/68.8/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgs_nC|2|/11.4/|1|VDS 50 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9.7/|1|VDS 50 V, ID 20 A, VGS 10 V
+td_on_ns|2|/11.2/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 6 ohm
+tr_ns|2|/12.6/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 6 ohm
+td_off_ns|2|/76/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 6 ohm
+tf_ns|2|/25/|1|VDS 50 V, VGS 10 V, ID 20 A, RG 6 ohm
+trr_ns|2|/25/|1|IF 20 A, di/dt 500 A/us
+qrr_nC|2|/127/|1|IF 20 A, di/dt 500 A/us
+rg_ohm|2|/1.9/|1|f 1 MHz
+is_A|2|//135|1|continuous body diode current
+
+# CJAC70P06
+file: jscj/CJAC70P06
+polarity: P
+package: CJ_PDFN56
+pkg_page: 5
+revision: 2.2, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJAC series trench MOSFET
+curves: {'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//70|1|continuous, TC 25 C
+idm_A|1|//280|1|pulsed
+eas_J|1|//320|0.001|single pulse
+pd_tc25_W|1|//115|1|TC 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//1.09|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/7.6/8.6|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/9.2/12|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/17/|1|VDS 10 V, ID 3 A
+body_diode_vf_V|2|//1.2|1|IS 12 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/8600/12500|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/450/700|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/280/430|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/140/210|1|VDS 48 V, ID 5 A, VGS 10 V
+qgs_nC|2|/17/25|1|VDS 48 V, ID 5 A, VGS 10 V
+qgd_nC|2|/28/43|1|VDS 48 V, ID 5 A, VGS 10 V
+td_on_ns|2|/42/140|1|VDS 48 V, VGS 10 V, ID 1 A, RL 0.75 ohm
+tr_ns|2|/200/400|1|VDS 48 V, VGS 10 V, ID 1 A, RL 0.75 ohm
+td_off_ns|2|/400/800|1|VDS 48 V, VGS 10 V, ID 1 A, RL 0.75 ohm
+tf_ns|2|/200/400|1|VDS 48 V, VGS 10 V, ID 1 A, RL 0.75 ohm
+rg_ohm|2|/4.3/|1|f 1 MHz
+is_A|2|//70|1|continuous body diode current
+
+# CJAC80N03
+file: jscj/CJAC80N03
+polarity: N
+package: CJ_PDFN56
+pkg_page: 5
+revision: 2.1, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJAC series trench MOSFET
+curves: {'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 25 V, ID 14 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD'), 'cap': (4, 0, 'Capacitances'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//80|1|continuous, TC 25 C
+idm_A|1|//320|1|pulsed
+eas_J|1|//125|0.001|single pulse
+pd_tc25_W|1|//39|1|TC 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//3.2|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/3.0/4.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/4.3/7.3|1|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|2|/24/|1|VDS 10 V, ID 20 A
+body_diode_vf_V|2|//1.0|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2440/4880|1|VDS 15 V, VGS 0 V, f 0.1 MHz
+coss_pF|2|/416/832|1|VDS 15 V, VGS 0 V, f 0.1 MHz
+crss_pF|2|/381/762|1|VDS 15 V, VGS 0 V, f 0.1 MHz
+qg_nC|2|/62/124|1|VDS 25 V, ID 14 A, VGS 10 V
+qgs_nC|2|/4.6/9.2|1|VDS 25 V, ID 14 A, VGS 10 V
+qgd_nC|2|/20/40|1|VDS 25 V, ID 14 A, VGS 10 V
+td_on_ns|2|/19/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tr_ns|2|/44/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+td_off_ns|2|/58/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+tf_ns|2|/16.7/|1|VDS 15 V, VGS 10 V, RL 0.75 ohm, RG 3 ohm
+rg_ohm|2|/3.7/|1|f 1 MHz
+is_A|2|//80|1|continuous body diode current
+
+# CJAC90N04
+file: jscj/CJAC90N04
+polarity: N
+package: CJ_PDFN56
+pkg_page: 5
+revision: 2.1, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJAC series trench MOSFET
+curves: {'crossing': 'vertices', 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 32 V, ID 10 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//40|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//90|1|continuous, TC 25 C
+idm_A|1|//360|1|pulsed
+eas_J|1|//110|0.001|single pulse
+pd_tc25_W|1|//85|1|TC 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//1.47|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 32 V, VGS 0 V
+idss_125C_uA|2|//10|1|VDS 32 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/4.1/5.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|2|/5.6/7.0|1|VGS 4.5 V, ID 10 A, TJ 25 C
+gfs_S|2|/17/|1|VDS 10 V, ID 10 A
+body_diode_vf_V|2|//1.0|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2630/5260|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/213/426|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/180/360|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/25.5/52|1|VDS 32 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/6.0/12|1|VDS 32 V, ID 10 A, VGS 4.5 V
+qgd_nC|2|/12.8/25|1|VDS 32 V, ID 10 A, VGS 4.5 V
+td_on_ns|2|/15/30|1|VDS 20 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tr_ns|2|/19/38|1|VDS 20 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+td_off_ns|2|/39/78|1|VDS 20 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+tf_ns|2|/14/28|1|VDS 20 V, VGS 10 V, ID 1 A, RG 3.3 ohm
+rg_ohm|2|/2.0/|1|f 1 MHz
+is_A|2|//90|1|continuous body diode current
+
+# CJB4R9SN10MS
+file: jscj/CJB4R9SN10MS
+polarity: N
+package: CJ_D2PAK
+pkg_page: 5
+revision: Rev. - 1.0
+family: JSCJ CJB series shielded gate trench MOSFET
+curves: {'vgs_current': 'ID 50 A', 'vgs_t': (25, 125), 'temp': '10/50', 'gate_at': 'VDS 50 V, ID 50 A', 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge')}}
+vds_max_V|1|//100|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//135|1|continuous, TC 25 C
+idm_A|1|//540|1|pulsed
+eas_J|1|//320|0.001|single pulse
+pd_tc25_W|1|//178|1|TC 25 C
+theta_jc_K_W|1|/0.47/0.7|1|junction to case
+theta_ja_K_W|1|/40/60|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.2/3.1/3.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/4.5/4.9|1|VGS 10 V, ID 50 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 50 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4318/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/595/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/25/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/69.7/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/21.7/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/19.3/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/21/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 6 ohm
+tr_ns|2|/15/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 6 ohm
+td_off_ns|2|/31/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 6 ohm
+tf_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 50 A, RG 6 ohm
+trr_ns|2|/77/|1|IF 50 A, VDD 50 V, di/dt 100 A/us
+qrr_nC|2|/148/|1|IF 50 A, VDD 50 V, di/dt 100 A/us
+rg_ohm|2|/1.5/|1|f 1 MHz
+is_A|2|//135|1|continuous body diode current
+
+# CJBA3134K
+file: jscj/CJBA3134K
+polarity: N
+package: CJ_DFN1006
+pkg_page: 4
+revision: Rev. - 2.5
+family: JSCJ CJBA series MOSFET; the sheet names no cell technology
+ambiguity: document||package.lands_mm: the suggested pad layout on p. 4 prints 0.350 mm between the middles of the gate and source pads, but 0.200 mm wide pads with 0.200 mm between them are 0.400 mm apart; the 0.600 mm over all agrees with 0.400|0.400 mm between the middles, from the pad width, the space between the pads and the size over all
+curves: {'vgs_t': (25, 125), 'figures': {'rds_v': (3, 3, 'RDS(ON) ——VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//0.75|1|continuous, TA 25 C
+idm_A|1|//1.8|1|pulsed
+pd_W|1|//275|0.001|TA 25 C
+theta_ja_K_W|1|//455|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35/0.75/1.1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//20|1000|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/250/500|1|VGS 4.5 V, ID 0.15 A, TJ 25 C
+rds_on_2V5_mohm|2|/300/700|1|VGS 2.5 V, ID 0.15 A, TJ 25 C
+rds_on_1V8_mohm|2|/370/900|1|VGS 1.8 V, ID 0.15 A, TJ 25 C
+rds_on_1V5_mohm|2|/460/|1|VGS 1.5 V, ID 20 mA, TJ 25 C
+rds_on_1V2_mohm|2|/1200/|1|VGS 1.2 V, ID 10 mA, TJ 25 C
+gfs_S|2|150//|0.001|VDS 10 V, ID 0.15 A
+body_diode_vf_V|2|//1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/79/120|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/13/20|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/9/15|1|VDS 16 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/6.7/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+tr_ns|2|/4.8/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+td_off_ns|2|/17.3/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+tf_ns|2|/7.4/|1|VDS 10 V, VGS 4.5 V, ID 0.5 A, RG 10 ohm
+
+# CJK3400A
+file: jscj/CJK3400A
+polarity: N
+package: CJ_SOT23_3L
+pkg_page: 4
+revision: Rev. - 2.1
+family: JSCJ CJK series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 100), 'diode_t': (100, 75, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//5.8|1|continuous, TA 25 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//450|0.001|TA 25 C
+theta_ja_K_W|1|//278|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7/0.9/1.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/29/32|1|VGS 10 V, ID 5.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/32/38|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/40/45|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|2|8//|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|//1155|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/108/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/84/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//5|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tr_ns|2|//7|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+td_off_ns|2|//40|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+tf_ns|2|//6|1|VDS 15 V, VGS 10 V, RL 2.7 ohm, RG 3 ohm
+rg_ohm|2|//3.6|1|VGS 0 V, VDS 0 V, f 1 MHz
+
+# CJL3407
+file: jscj/CJL3407
+polarity: P
+package: CJ_SOT23_6L
+pkg_page: 5
+revision: Rev. - 2.2
+family: JSCJ CJL series trench MOSFET
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 4.1 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//4.1|1|continuous, TA 25 C
+idm_A|1|//20|1|pulsed
+pd_W|1|//1.5|1|TA 25 C
+theta_ja_K_W|1|//82.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.4/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/50/60|1|VGS 10 V, ID 4.1 A, TJ 25 C
+rds_on_4V5_mohm|2|/68/87|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|5.5//|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/700/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/75/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tr_ns|2|/5.0/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+td_off_ns|2|/28.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tf_ns|2|/13.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+
+# CJMN3010
+file: jscj/CJMN3010
+polarity: N
+package: CJ_DFN2020
+pkg_page: 5
+revision: Rev. - 2.4
+family: JSCJ CJMN series trench MOSFET
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'temp': '10/5', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD'), 'cap': (4, 0, 'Capacitances'), 'rds_t': (4, 1, 'On Resistance vs. Junction Temperature')}, 'skip': {'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//10|1|continuous, TA 25 C
+id_75C_A|1|//7.8|1|continuous, TA 75 C
+idm_A|1|//40|1|pulsed
+eas_J|1|//90|0.001|single pulse
+pd_W|1|//2.8|1|TA 25 C
+theta_ja_K_W|1|/58/90|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|6.0/9.4/12|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_4V5_mohm|2|10/12.8/16|1|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|//1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|800/1338/2650|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|100/155/320|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|90/145/290|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12.5/25|1|VDS 15 V, ID 10 A, VGS 5 V
+qgs_nC|2|/5.0/10|1|VDS 15 V, ID 10 A, VGS 5 V
+qgd_nC|2|/3.0/6.0|1|VDS 15 V, ID 10 A, VGS 5 V
+td_on_ns|2|/7.0/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3 ohm
+tr_ns|2|/14/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3 ohm
+td_off_ns|2|/20/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3 ohm
+tf_ns|2|/6.0/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 3 ohm
+is_A|2|//10|1|continuous body diode current
+rg_ohm|2|/4.6/|1|f 1 MHz
+theta_ja_10s_K_W|1|/29/45|1|junction to ambient, t < 10 s
+
+# CJP03N90M1
+file: jscj/CJP03N90M1
+polarity: N
+package: CJ_TO220
+pkg_page: 5
+revision: Rev. - 1.0
+family: JSCJ CJP series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 1.5 A', 'vgs_t': (25, 150), 'temp': '10/1.5', 'gate_at': 'VDS 50 V, ID 3 A', 'diode_t': (150, 25), 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge'), 'diode': (4, 2, 'Source-Drain Diode Forward Characteristics')}}
+ambiguity: document|rds_on_mohm|p. 1 heads the sheet with RDS(on) 4.4 ohm typical at 10 V; the table on p. 2 gives 4.8 ohm typical and 5.5 ohm maximum|the table
+vds_max_V|1|//900|1|TJ 25 C
+vgs_max_V|1|//±30|1|TJ 25 C
+id_A|1|//3|1|continuous, TC 25 C
+idm_A|1|//12|1|pulsed
+eas_J|1|//150|0.001|single pulse
+pd_tc25_W|1|//96|1|TC 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//1.3|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|900//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|2.0/3.5/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//25|1|VDS 900 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 900 V, VGS 0 V, TJ 125 C
+body_diode_vf_V|2|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/526/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/32/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.4/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12/|1|VDS 50 V, ID 3 A, VGS 10 V
+qgs_nC|2|/3/|1|VDS 50 V, ID 3 A, VGS 10 V
+qgd_nC|2|/4/|1|VDS 50 V, ID 3 A, VGS 10 V
+td_on_ns|2|/7/|1|VDS 450 V, VGS 10 V, ID 3 A, RG 10 ohm
+tr_ns|2|/6/|1|VDS 450 V, VGS 10 V, ID 3 A, RG 10 ohm
+td_off_ns|2|/17/|1|VDS 450 V, VGS 10 V, ID 3 A, RG 10 ohm
+tf_ns|2|/11/|1|VDS 450 V, VGS 10 V, ID 3 A, RG 10 ohm
+trr_ns|2|/328/|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/1885/|1|IF 3 A, di/dt 100 A/us
+rg_ohm|2|/4/|1|f 1 MHz
+is_A|2|//3|1|continuous body diode current
+rds_on_mohm|2|/4.8/5.5|1000|VGS 10 V, ID 1.5 A, TJ 25 C
+
+# CJP07N50M1
+file: jscj/CJP07N50M1
+polarity: N
+package: CJ_TO220
+pkg_page: 5
+revision: Rev. - 1.0
+family: JSCJ CJP series MOSFET; the sheet names no cell technology
+curves: {'temp': '10/3.5', 'gate_at': 'VDS 50 V, ID 7 A', 'figures': {'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure that could be read.'}, 'accept': {'crss_vs_vds': 'the figure draws Crss rising again above 25 V with a dip at 40 V'}}
+vds_max_V|1|//500|1|TJ 25 C
+vgs_max_V|1|//±30|1|TJ 25 C
+id_A|1|//7|1|continuous, TC 25 C
+idm_A|1|//28|1|pulsed
+eas_J|1|//400|0.001|single pulse
+pd_tc25_W|1|//139|1|TC 25 C
+theta_ja_K_W|1|//55|1|junction to ambient
+theta_jc_K_W|1|//0.9|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.1/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 500 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 500 V, VGS 0 V, TJ 125 C
+body_diode_vf_V|2|//1.2|1|IS 7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1067/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/75/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/9.0/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/23/|1|VDS 400 V, ID 3 A, VGS 10 V
+qgs_nC|2|/5/|1|VDS 400 V, ID 3 A, VGS 10 V
+qgd_nC|2|/7/|1|VDS 400 V, ID 3 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 250 V, VGS 10 V, ID 7 A, RG 10 ohm
+tr_ns|2|/11/|1|VDS 250 V, VGS 10 V, ID 7 A, RG 10 ohm
+td_off_ns|2|/33/|1|VDS 250 V, VGS 10 V, ID 7 A, RG 10 ohm
+tf_ns|2|/14/|1|VDS 250 V, VGS 10 V, ID 7 A, RG 10 ohm
+trr_ns|2|/228/|1|IF 7 A, di/dt 100 A/us
+qrr_nC|2|/1820/|1|IF 7 A, di/dt 100 A/us
+rg_ohm|2|/2.5/|1|f 1 MHz
+is_A|2|//7|1|continuous body diode current
+rds_on_mohm|2|/0.6/0.8|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+
+# CJPF07N80M1
+file: jscj/CJPF07N80M1
+polarity: N
+package: CJ_TO220F_B
+pkg_page: 5
+revision: Rev. - 1.2
+family: JSCJ CJPF series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 3.5 A', 'vgs_t': (25, 150), 'temp': '10/3.5', 'gate_at': 'VDS 50 V, ID 7 A', 'diode_t': (150, 25), 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'gate': (4, 1, 'Gate Charge'), 'diode': (4, 2, 'Source-Drain Diode Fo rward Characteristics')}, 'skip': {'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//800|1|TJ 25 C
+vgs_max_V|1|//±30|1|TJ 25 C
+id_A|1|//7|1|continuous, TC 25 C
+idm_A|1|//28|1|pulsed
+eas_J|1|//970|0.001|single pulse
+pd_tc25_W|1|//83|1|TC 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//1.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|800//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.5/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//25|1|VDS 800 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 800 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/1.2/1.8|1000|VGS 10 V, ID 3.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1427/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/83/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/8/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/34/|1|VDS 50 V, ID 7 A, VGS 10 V
+qgs_nC|2|/7/|1|VDS 50 V, ID 7 A, VGS 10 V
+qgd_nC|2|/13/|1|VDS 50 V, ID 7 A, VGS 10 V
+td_on_ns|2|/13/|1|VDS 400 V, VGS 10 V, ID 7 A, RG 10 ohm
+tr_ns|2|/13/|1|VDS 400 V, VGS 10 V, ID 7 A, RG 10 ohm
+td_off_ns|2|/53/|1|VDS 400 V, VGS 10 V, ID 7 A, RG 10 ohm
+tf_ns|2|/17/|1|VDS 400 V, VGS 10 V, ID 7 A, RG 10 ohm
+trr_ns|2|/439/|1|IF 7 A, di/dt 100 A/us
+qrr_nC|2|/4518/|1|IF 7 A, di/dt 100 A/us
+rg_ohm|2|/2.6/|1|f 1 MHz
+is_A|2|//7|1|continuous body diode current
+
+# CJPF10N65
+file: jscj/CJPF10N65
+polarity: N
+package: CJ_TO220F
+pkg_page: 4
+revision: Rev. - 2.2
+family: JSCJ CJPF series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 5 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//650|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//10|1|continuous, TC 25 C
+idm_A|1|//40|1|pulsed
+eas_J|1|//380|0.001|single pulse
+pd_tc25_W|1|//50|1|TC 25 C
+theta_ja_K_W|1|//62.5|1|junction to ambient
+theta_jc_K_W|1|//2.5|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.0/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 650 V, VGS 0 V
+rds_on_mohm|2|/0.75/1|1000|VGS 10 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|//1.4|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1570/2040|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/166/215|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/18/24|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/44/57|1|VDS 520 V, ID 10 A, VGS 10 V
+qgs_nC|2|/6.7/|1|VDS 520 V, ID 10 A, VGS 10 V
+qgd_nC|2|/18.5/|1|VDS 520 V, ID 10 A, VGS 10 V
+td_on_ns|2|/23/55|1|VDS 325 V, VGS 10 V, ID 10 A, RG 25 ohm
+tr_ns|2|/69/150|1|VDS 325 V, VGS 10 V, ID 10 A, RG 25 ohm
+td_off_ns|2|/144/300|1|VDS 325 V, VGS 10 V, ID 10 A, RG 25 ohm
+tf_ns|2|/77/165|1|VDS 325 V, VGS 10 V, ID 10 A, RG 25 ohm
+is_A|2|//10|1|continuous body diode current
+
+# CJQ014SN06AL
+file: jscj/CJQ014SN06AL
+polarity: N
+package: CJ_SO8
+pkg_page: 5
+revision: Rev. - 1.3
+family: JSCJ CJQ series shielded gate trench MOSFET
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//12|1|continuous, TA 25 C
+idm_A|1|//42|1|pulsed
+eas_J|1|//31|0.001|single pulse
+pd_W|1|//2.3|1|TA 25 C
+theta_ja_K_W|1|//55|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V
+idss_125C_uA|2|//50|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/9.4/11.5|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_4V5_mohm|2|/13.3/16.5|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|/0.83/1.0|1|IS 14 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/960/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/406/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/32.5/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/18.2/|1|VDS 30 V, ID 10 A, VGS 10 V
+qgs_nC|2|/2.9/|1|VDS 30 V, ID 10 A, VGS 10 V
+qgd_nC|2|/4.6/|1|VDS 30 V, ID 10 A, VGS 10 V
+td_on_ns|2|/6.7/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 10 ohm
+tr_ns|2|/4.2/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 10 ohm
+td_off_ns|2|/27.8/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 10 ohm
+tf_ns|2|/14.9/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 10 ohm
+trr_ns|2|/31.4/|1|IF 12 A, di/dt 100 A/us
+qrr_nC|2|/17.1/|1|IF 12 A, di/dt 100 A/us
+rg_ohm|2|/1.2/|1|f 1 MHz
+is_A|2|//12|1|continuous body diode current
+
+# CJQ4406A
+file: jscj/CJQ4406A
+polarity: N
+package: CJ_SO8
+pkg_page: 6
+revision: Rev. - 1.1
+family: JSCJ CJQ series trench MOSFET
+curves: {'vgs_current': 'ID 10 A', 'vgs_t': (25, 150), 'temp': '10/10', 'gate_at': 'VDS 15 V, ID 10 A', 'diode_t': (150, 25), 'figures': {'rds_v': (3, 3, 'On Resistance vs . Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'gate': (4, 1, 'Gate Charge'), 'diode': (4, 2, 'Source-Drain Diode Fo rward Characteristics')}, 'skip': {'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//30|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//10|1|continuous, TJ 25 C
+idm_A|1|//40|1|pulsed
+eas_J|1|//70|0.001|single pulse
+pd_W|1|//2.5|1|TJ 25 C
+theta_ja_K_W|1|//50|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.0/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 30 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/8.3/10.8|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_mohm|2|/10.8/15|1|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1280/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/177/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/121/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/10.7/|1|VDS 15 V, ID 10 A, VGS 4.5 V
+qg_10V_nC|2|/21.6/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgs_nC|2|/3.8/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgd_nC|2|/4.1/|1|VDS 15 V, ID 10 A, VGS 10 V
+td_on_ns|2|/30/|1|VDS 15 V, VGS 10 V, RL 5.26 ohm, RG 10 ohm
+tr_ns|2|/20/|1|VDS 15 V, VGS 10 V, RL 5.26 ohm, RG 10 ohm
+td_off_ns|2|/156/|1|VDS 15 V, VGS 10 V, RL 5.26 ohm, RG 10 ohm
+tf_ns|2|/60/|1|VDS 15 V, VGS 10 V, RL 5.26 ohm, RG 10 ohm
+rg_ohm|2|/4.9/|1|f 1 MHz
+is_A|2|//10|1|continuous body diode current
+
+# CJQ4410
+file: jscj/CJQ4410
+polarity: N
+package: CJ_SO8
+pkg_page: 5
+revision: Rev. - 2.3
+family: JSCJ CJQ series trench MOSFET
+curves: {'vgs_current': 'ID 10 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 15 V, ID 10 A', 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//7.5|1|continuous, TA 25 C
+idm_A|1|//50|1|pulsed
+eas_J|1|//72|0.001|single pulse
+pd_W|1|//3.0|1|TA 25 C
+theta_ja_K_W|1|//41.7|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.4/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 24 V, VGS 0 V
+idss_125C_uA|2|//250|1|VDS 24 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/5.6/13.5|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/8.5/20|1|VGS 4.5 V, ID 5 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 15 V, ID 5 A
+body_diode_vf_V|2|//1.1|1|IS 2.3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1290/2580|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/236/471|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/219/438|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/31/62|1|VDS 15 V, ID 10 A, VGS 10 V
+qgs_nC|2|/2.3/4.6|1|VDS 15 V, ID 10 A, VGS 10 V
+qgd_nC|2|/8.9/17.7|1|VDS 15 V, ID 10 A, VGS 10 V
+td_on_ns|2|//15|1|VDS 25 V, VGS 10 V, ID 1 A, RL 25 ohm, RG 6 ohm
+tr_ns|2|//15|1|VDS 25 V, VGS 10 V, ID 1 A, RL 25 ohm, RG 6 ohm
+td_off_ns|2|//60|1|VDS 25 V, VGS 10 V, ID 1 A, RL 25 ohm, RG 6 ohm
+tf_ns|2|//25|1|VDS 25 V, VGS 10 V, ID 1 A, RL 25 ohm, RG 6 ohm
+rg_ohm|2|/4.8/|1|f 1 MHz
+is_A|2|//7.5|1|continuous body diode current
+
+# CJQ4435A
+file: jscj/CJQ4435A
+polarity: P
+package: CJ_SO8
+pkg_page: 5
+revision: Rev.-1.0
+family: JSCJ CJQ series trench MOSFET
+curves: {'vgs_current': 'ID 9.1 A', 'vgs_t': (25, 150), 'temp': '10/9.1', 'diode_t': (150, 25), 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'diode': (4, 2, 'Source-Drain Diode Fo rward Characteristics')}, 'skip': {'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//9.9|1|continuous, TA 25 C
+idm_A|1|//40|1|pulsed
+eas_J|1|//76|0.001|single pulse
+pd_W|1|//2.5|1|TA 25 C
+theta_ja_K_W|1|/63/95|1|junction to ambient, steady state
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.1/1.6/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 30 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/13/17|1|VGS 10 V, ID 9.1 A, TJ 25 C
+rds_on_mohm|2|/17/24|1|VGS 4.5 V, ID 6.9 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1395/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/202/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/149/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/27/|1|VDS 15 V, ID 9.1 A, VGS 10 V
+qg_nC|2|/14/|1|VDS 15 V, ID 9.1 A, VGS 4.5 V
+qgs_nC|2|/4.2/|1|VDS 15 V, ID 9.1 A, VGS 4.5 V
+qgd_nC|2|/5.8/|1|VDS 15 V, ID 9.1 A, VGS 4.5 V
+td_on_ns|2|/5.7/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 1 ohm
+tr_ns|2|/2.6/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 1 ohm
+td_off_ns|2|/75/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 1 ohm
+tf_ns|2|/36/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 1 ohm
+rg_ohm|2|/14/|1|f 1 MHz
+is_A|2|//9.9|1|continuous body diode current
+theta_ja_10s_K_W|1|/33/50|1|junction to ambient, t < 10 s
+
+# CJQ4953
+file: jscj/CJQ4953
+polarity: P
+package: CJ_SO8_DUAL
+pkg_page: 5
+revision: Rev. - 2.2
+family: JSCJ CJQ series MOSFET; the sheet names no cell technology
+dual: The thermal resistance to ambient is for the dual device with one active die, on a 1 in2 FR-4 board, t <= 10 s; the sheet does not say for how many dies the power dissipation is.
+curves: {'vgs_current': 'ID 4.9 A', 'vgs_t': (25, 125), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//30|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//5|1|continuous, TA 25 C
+idm_A|1|//20|1|pulsed
+eas_J|1|//20|0.001|single pulse
+pd_W|1|//2.0|1|TA 25 C
+theta_ja_10s_K_W|1|//62.5|1|junction to ambient, t < 10 s, one active die, 1 in2 FR-4 board
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.4/2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+idss_125C_uA|2|//200|1|VDS 30 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/41/60|1|VGS 10 V, ID 4.9 A, TJ 25 C
+rds_on_4V5_mohm|2|/57/90|1|VGS 4.5 V, ID 3.7 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 1.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/615/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/57/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tr_ns|2|/5.0/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+td_off_ns|2|/28.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tf_ns|2|/13.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+is_A|2|//5|1|continuous body diode current
+
+# CJQ9926
+file: jscj/CJQ9926
+polarity: N
+package: CJ_SO8_DUAL_21
+pkg_page: 5
+revision: Rev. - 1.3
+family: JSCJ CJQ series trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+id_A|1|//4.8|1|continuous, TA 25 C
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.25|1|TA 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under the maximum ratings
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.6/1.0/1.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_2V5_mohm|2|/28/40|1|VGS 2.5 V, ID 5 A, TJ 25 C
+rds_on_mohm|2|/20/30|1|VGS 4.5 V, ID 6 A, TJ 25 C
+gfs_S|2|15//|1|VDS 15 V, ID 6 A
+body_diode_vf_V|2|//1.2|1|IS 1.7 A, VGS 0 V, TJ 25 C
+coss_pF|2|/140/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|//20|1|VDS 15 V, ID 6 A, VGS 4.5 V
+qgs_nC|2|/3/|1|VDS 15 V, ID 6 A, VGS 4.5 V
+qgd_nC|2|/3.3/|1|VDS 15 V, ID 6 A, VGS 4.5 V
+td_on_ns|2|//35|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|2|//60|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|2|//75|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|2|//30|1|VDS 15 V, VGS 4.5 V, ID 1 A, RL 15 ohm, RG 6 ohm
+trr_ns|2|//80|1|IF 1.7 A, di/dt 100 A/us
+is_A|2|//1|1|continuous body diode current
+ciss_pF|2|/640/|1|VDS 10 V, VGS 0 V, f 1 MHz
+theta_ja_K_W|1|//100|1|junction to ambient, on a 1 in2 FR-4 board with 2 oz copper
+
+# CJT03P10
+file: jscj/CJT03P10
+polarity: P
+package: CJ_SOT223
+pkg_page: 4
+revision: 1.1, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJT series trench MOSFET
+curves: {'vgs_current': 'ID 3 A', 'vgs_t': (25, 125), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//3|1|continuous, TA 25 C
+idm_A|1|//10|1|pulsed
+pd_W|1|//3.1|1|TA 25 C
+theta_ja_K_W|1|//40|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.75/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//1|1000|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/153/190|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_mohm|2|/166/210|1|VGS 4.5 V, ID 1 A, TJ 25 C
+gfs_S|2|/7/|1|VDS 5 V, ID 3 A
+body_diode_vf_V|2|/0.75/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1419/2500|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/89/170|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/45/90|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/20/40|1|VDS 25 V, ID 2.6 A, VGS 4.5 V
+qgs_nC|2|/3.5/7|1|VDS 25 V, ID 2.6 A, VGS 4.5 V
+qgd_nC|2|/4.6/9|1|VDS 25 V, ID 2.6 A, VGS 4.5 V
+td_on_ns|2|/18/36|1|VDS 50 V, VGS 10 V, ID 2.6 A, RG 25 ohm
+tr_ns|2|/8/16|1|VDS 50 V, VGS 10 V, ID 2.6 A, RG 25 ohm
+td_off_ns|2|/100/200|1|VDS 50 V, VGS 10 V, ID 2.6 A, RG 25 ohm
+tf_ns|2|/30/60|1|VDS 50 V, VGS 10 V, ID 2.6 A, RG 25 ohm
+rg_ohm|2|/16/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//3|1|continuous body diode current
+
+# CJU04N65
+file: jscj/CJU04N65
+polarity: N
+package: CJ_DPAK
+pkg_page: 4
+revision: 1.2, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJU series planar stripe MOSFET
+curves: {'vgs_current': 'ID 2 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//650|1|TA 25 C
+vgs_max_V|1|//±30|1|TA 25 C
+id_A|1|//4.0|1|continuous, TC 25 C
+idm_A|1|//16|1|pulsed
+eas_J|1|//280|0.001|single pulse
+pd_tc25_W|1|//48|1|TC 25 C
+theta_ja_K_W|1|//100|1|junction to ambient
+theta_jc_K_W|1|//2.6|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//25|1|VDS 600 V, VGS 0 V
+body_diode_vf_V|2|//1.5|1|IS 4 A, VGS 0 V, TJ 25 C
+ciss_pF|2|//760|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|//180|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|//20|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.0/10|1|VDS 480 V, ID 4 A, VGS 10 V
+qgs_nC|2|/2.7/|1|VDS 480 V, ID 4 A, VGS 10 V
+qgd_nC|2|/2.0/|1|VDS 480 V, ID 4 A, VGS 10 V
+td_on_ns|2|//20|1|VDS 300 V, VGS 10 V, ID 4 A, RG 9.1 ohm
+tr_ns|2|//10|1|VDS 300 V, VGS 10 V, ID 4 A, RG 9.1 ohm
+td_off_ns|2|//40|1|VDS 300 V, VGS 10 V, ID 4 A, RG 9.1 ohm
+tf_ns|2|//20|1|VDS 300 V, VGS 10 V, ID 4 A, RG 9.1 ohm
+rds_on_mohm|2|/2.3/3.0|1000|VGS 10 V, ID 2 A, TJ 25 C
+
+# CJU10N10
+file: jscj/CJU10N10
+polarity: N
+package: CJ_DPAK
+pkg_page: 4
+revision: 2.1, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJU series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 5 A', 'diode_t': (125, 25), 'figures': {'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.', 'rds_v': 'The two curves of the RDS(on) against VGS figure on p. 3 cross near 4.3 V and could not be read apart.'}, 'diode_scale': (0.001, 0.001)}
+vds_max_V|1|//100|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//9.6|1|continuous, TC 25 C
+idm_A|1|//38|1|pulsed
+eas_J|1|//150|0.001|single pulse
+pd_tc25_W|1|//30|1|TC 25 C
+theta_ja_K_W|1|//100|1|junction to ambient
+theta_jc_K_W|1|//4.17|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/2.0/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+body_diode_vf_V|2|//1.2|1|IS 9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/690/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/90/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15.5/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgs_nC|2|/3.2/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgd_nC|2|/4.7/|1|VDS 30 V, ID 3 A, VGS 10 V
+td_on_ns|2|/11/|1|VDS 30 V, VGS 10 V, ID 2 A, RG 2.5 ohm
+tr_ns|2|/7.4/|1|VDS 30 V, VGS 10 V, ID 2 A, RG 2.5 ohm
+td_off_ns|2|/35/|1|VDS 30 V, VGS 10 V, ID 2 A, RG 2.5 ohm
+tf_ns|2|/9.1/|1|VDS 30 V, VGS 10 V, ID 2 A, RG 2.5 ohm
+is_A|2|//9.6|1|continuous body diode current
+rds_on_mohm|2|/110/140|1|VGS 10 V, ID 5 A, TJ 25 C
+
+# CJU12P10
+file: jscj/CJU12P10
+polarity: P
+package: CJ_DPAK
+pkg_page: 7
+revision: Rev . - 1.3
+family: JSCJ CJU series trench MOSFET
+curves: {'vgs_current': 'ID 6 A', 'vgs_t': (25, 125), 'temp': '10/6 4.5/6', 'gate_at': 'VDS 50 V, ID 10 A', 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.'}}
+vds_max_V|1|//100|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//12|1|continuous, TC 25 C
+id_tc100_A|1|//7.6|1|continuous, TC 100 C
+idm_A|1|//48|1|pulsed
+idsm_A|1|//2|1|continuous, TA 25 C
+idsm_75C_A|1|//1.5|1|continuous, TA 75 C
+ias_A|1|//10|1|single pulse
+eas_J|1|//25|0.001|single pulse
+pd_tc25_W|1|//78|1|TC 25 C
+theta_jc_K_W|1|/1.2/1.6|1|junction to case
+theta_ja_K_W|1|/50/62.5|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.1/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 100 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 100 V, VGS 0 V, TJ 125 C
+rds_on_10V_mohm|2|/195/250|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_10V_125C_mohm|2|/365/470|1|VGS 10 V, ID 6 A, TJ 125 C
+rds_on_mohm|2|/220/280|1|VGS 4.5 V, ID 6 A, TJ 25 C
+gfs_S|2|/15/|1|VDS 5 V, ID 6 A
+body_diode_vf_V|2|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1755/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/43/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15.5/|1|VDS 50 V, ID 10 A, VGS 4.5 V
+qg_10V_nC|2|/32.7/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/6.0/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/7.4/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 9.1 ohm
+tr_ns|2|/18/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 9.1 ohm
+td_off_ns|2|/50/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 9.1 ohm
+tf_ns|2|/18/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 9.1 ohm
+trr_ns|2|/38/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/98/|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|/4.8/|1|f 1 MHz
+is_A|2|//12|1|continuous body diode current
+
+# CJU50P06
+file: jscj/CJU50P06
+polarity: P
+package: CJ_DPAK
+pkg_page: 5
+revision: 1.3, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJU series trench MOSFET
+curves: {'crossing': 'vertices', 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure that could be read.', 'cap': 'The sheet has no capacitance figure that could be read.', 'gate': 'The sheet has no gate-charge figure that could be read.'}}
+vds_max_V|1|//60|1|TA 25 C
+vgs_max_V|1|//±20|1|TA 25 C
+id_A|1|//50|1|continuous, TC 25 C
+idm_A|1|//200|1|pulsed
+eas_J|1|//196|0.001|single pulse
+pd_tc25_W|1|//75|1|TC 25 C
+theta_ja_K_W|1|//100|1|junction to ambient
+theta_jc_K_W|1|//1.66|1|junction to case
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/2.2/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 48 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/25/30|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/4500/7500|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/705/980|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/515/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/72/130|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/15/29|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/17/32|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/16/30|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+tr_ns|2|/18/35|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+td_off_ns|2|/39/78|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+tf_ns|2|/44/87|1|VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm
+rg_ohm|2|/5.7/|1|f 1 MHz
+is_A|2|//50|1|continuous body diode current
+
+# CJWT022SN25MK
+file: jscj/CJWT022SN25MK
+polarity: N
+package: CJ_TO247
+pkg_page: 6
+revision: Rev . - 1.0
+family: JSCJ CJWT series SGT MOSFET
+curves: {'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'temp': '10/20', 'gate_at': 'VDS 125 V, ID 20 A', 'diode_t': (125,), 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'gate': (4, 1, 'Gate Charge'), 'diode': (4, 2, 'Source-Drain Diode Forward Characteristics')}, 'skip': {'cap': 'The sheet has no capacitance figure that could be read.'}}
+vds_max_V|1|//250|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//100|1|continuous, TC 25 C
+id_tc100_A|1|//63|1|continuous, TC 100 C
+idm_A|1|//400|1|pulsed
+idsm_A|1|//7.1|1|continuous, TA 25 C
+idsm_75C_A|1|//5.5|1|continuous, TA 75 C
+ias_A|1|//24|1|single pulse
+eas_J|1|//144|0.001|single pulse
+pd_tc25_W|1|//625|1|TC 25 C
+theta_jc_K_W|1|/0.14/0.2|1|junction to case
+theta_ja_K_W|1|/30/45|1|junction to ambient
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|250//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.1/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 250 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 250 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/17/22|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_125C_mohm|2|/37/48|1|VGS 10 V, ID 20 A, TJ 125 C
+gfs_S|2|/80/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5430/|1|VDS 125 V, VGS 0 V, f 1 MHz
+coss_pF|2|/300/|1|VDS 125 V, VGS 0 V, f 1 MHz
+crss_pF|2|/6/|1|VDS 125 V, VGS 0 V, f 1 MHz
+qg_nC|2|/66.5/|1|VDS 125 V, ID 20 A, VGS 10 V
+qgs_nC|2|/21.6/|1|VDS 125 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9.7/|1|VDS 125 V, ID 20 A, VGS 10 V
+td_on_ns|2|/22/|1|VDS 125 V, VGS 10 V, ID 20 A, RG 10 ohm
+tr_ns|2|/63/|1|VDS 125 V, VGS 10 V, ID 20 A, RG 10 ohm
+td_off_ns|2|/100/|1|VDS 125 V, VGS 10 V, ID 20 A, RG 10 ohm
+tf_ns|2|/54/|1|VDS 125 V, VGS 10 V, ID 20 A, RG 10 ohm
+trr_ns|2|/172/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/1286/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/3.1/|1|f 1 MHz
+is_A|2|//100|1|continuous body diode current
+
+# CJ3139K
+file: jscj/CJ3139K
+polarity: P
+package: CJ_SOT723
+pkg_page: 4
+revision: 2.2, as shown on the pages (the text layer also holds the number before it)
+family: JSCJ CJ series MOSFET; the sheet names no cell technology
+gap_qg_nc: The sheet gives no gate charge.
+gap_qgs_nc: The sheet gives no gate charge.
+gap_qgd_nc: The sheet gives no gate charge.
+drawn: vgs_max_V|1|-12//12|1|TA 25 C, printed as "Typical Gate-Source Voltage" under "Maximum ratings" && vgs_th_V|2|0.35/0.45/1.1|1|VDS = VGS, ID 250 uA
+curves: {'ends': {(3, 185.5, 673): (('linear!', 0, 1.4), ('log!', 0.01, 2))}, 'vgs_current': 'ID 1 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'figures': {'rds_v': (3, 3, 'RDS(ON) —— VGS'), 'diode': (3, 4, 'IS —— VSD')}, 'skip': {'rds_t': 'The sheet has no RDS(on) against temperature figure.', 'cap': 'The sheet has no capacitance figure.', 'gate': 'The sheet has no gate-charge figure.'}}
+vds_max_V|1|//20|1|TA 25 C
+id_A|1|//0.66|1|continuous, TA 25 C, FR4 board, minimum recommended pads
+idm_A|1|//2.64|1|pulsed, tp 10 us
+pd_W|1|//150|0.001|TA 25 C, FR4 board, minimum recommended pads
+theta_ja_K_W|1|//833|1|junction to ambient, FR4 board, minimum recommended pads
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+igss_nA|2|//20|1000|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/430/520|1|VGS 4.5 V, ID 1 A, TA 25 C
+rds_on_2V5_mohm|2|/624/700|1|VGS 2.5 V, ID 0.8 A, TA 25 C
+rds_on_1V8_mohm|2|/950/|1|VGS 1.8 V, ID 0.5 A, TA 25 C
+gfs_S|2|/1.2/|1|VDS 10 V, ID 0.54 A
+body_diode_vf_V|2|//1.2|1|IS 0.5 A, VGS 0 V, TA 25 C
+ciss_pF|2|/113/170|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/15/25|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/9/15|1|VDS 16 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/9/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 10 ohm
+tr_ns|2|/5.8/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 10 ohm
+td_off_ns|2|/32.7/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 10 ohm
+tf_ns|2|/20.3/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 10 ohm
+
+# CJP035SN20MK
+file: jscj/CJP035SN20MK
+polarity: N
+package: CJ_TO220_CB
+pkg_page: 6
+revision: 1.0
+family: JSCJ CJP series SGT MOSFET
+curves: {'temp': '10/20', 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'diode_t': (125, 25), 'gate_at': 'VDS 100 V, ID 20 A', 'figures': {'rds_v': (3, 3, 'On Resistance vs. Gate-Source Bias'), 'rds_t': (3, 4, 'On Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Typical Capacitances'), 'gate': (4, 1, 'Gate Charge'), 'diode': (4, 2, 'Source-Drain Diode Forward Characteristics')}}
+vds_max_V|1|//200|1|TJ 25 C
+vgs_max_V|1|//±20|1|TJ 25 C
+id_A|1|//48|1|continuous, TC 25 C
+id_tc100_A|1|//30|1|continuous, TC 100 C
+idsm_A|1|//4.7|1|continuous, TA 25 C
+idsm_75C_A|1|//3.5|1|continuous, TA 75 C
+idm_A|1|//192|1|pulsed, TC 25 C, 10 us or shorter, duty 1 % or less
+ias_A|1|//22|1|avalanche current
+eas_J|1|//121|0.001|single pulse, starting TJ 25 C, VDD 100 V, VGS 10 V, L 0.5 mH, RG 25 ohm
+pd_tc25_W|1|//208|1|TC 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+theta_jc_K_W|1|/0.4/0.6|1|junction to case
+theta_ja_K_W|1|/45/67.5|1|junction to ambient, still air, TA 25 C, board not stated
+bvdss_V|2|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.2/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 200 V, VGS 0 V
+idss_125C_uA|2|//100|1|VDS 200 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/28.5/35|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_125C_mohm|2|/60/74|1|VGS 10 V, ID 20 A, TJ 125 C
+gfs_S|2|/42/|1|VDS 5 V, ID 20 A
+ciss_pF|2|/1508/|1|VDS 100 V, VGS 0 V, f 1 MHz
+coss_pF|2|/139/|1|VDS 100 V, VGS 0 V, f 1 MHz
+crss_pF|2|/8/|1|VDS 100 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/4.2/|1|f 1 MHz
+qg_nC|2|/18.7/|1|VDS 100 V, ID 20 A, VGS 10 V
+qgs_nC|2|/6.8/|1|VDS 100 V, ID 20 A, VGS 10 V
+qgd_nC|2|/2.6/|1|VDS 100 V, ID 20 A, VGS 10 V
+td_on_ns|2|/17/|1|VDS 100 V, VGS 10 V, ID 20 A, RG 10 ohm
+tr_ns|2|/18/|1|VDS 100 V, VGS 10 V, ID 20 A, RG 10 ohm
+td_off_ns|2|/29/|1|VDS 100 V, VGS 10 V, ID 20 A, RG 10 ohm
+tf_ns|2|/23/|1|VDS 100 V, VGS 10 V, ID 20 A, RG 10 ohm
+is_A|2|//48|1|continuous body diode current
+ism_A|2|//192|1|pulsed body diode current
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+trr_ns|2|/100/|1|IF 20 A, di/dt 100 A/us, VDD 100 V
+qrr_nC|2|/390/|1|IF 20 A, di/dt 100 A/us, VDD 100 V

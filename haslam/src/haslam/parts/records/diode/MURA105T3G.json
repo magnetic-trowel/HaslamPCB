@@ -1,0 +1,519 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MURA105T3G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "MURA105T3G: 50 V 1 A ultrafast rectifier in SMA; VF 0.875 V max (IF 1.0 A), IR 2 uA max at 25 C, CJ 17.4 pF, no SPICE model.",
+ "family": "onsemi MURA105T3G, MURA110T3G, ultrafast power rectifier",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mura105t3-d.pdf",
+   "revision": "MURA105T3/D, April 2023, Rev. 9",
+   "retrieved": "2026-12-24",
+   "sha256": "d668490e591819f918d13507a11f113f51cad12c0f808ae316f1d8d483195a3d"
+  }
+ ],
+ "package": {
+  "name": "SMA (onsemi CASE 403D)",
+  "body_mm": [
+   4.57,
+   2.92,
+   2.2
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.0,
+    0,
+    2.0,
+    2.0
+   ],
+   [
+    2,
+    2.0,
+    0,
+    2.0,
+    2.0
+   ]
+  ],
+  "loc": "case outline 403D \"Recommended mounting footprint\": pads 2.00 x 2.00 mm, centres 4.00 mm apart; body maxima",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 50.0,
+   "cond": "repetitive peak, working peak and DC blocking",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 1.0,
+   "cond": "TL 155 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 50.0,
+   "cond": "60 Hz half wave, single phase, on rated load",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 175.0,
+   "cond": "operating junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 24.0,
+   "cond": "junction to lead, minimum recommended pads on FR-4, printed as PsiJL",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 216.0,
+   "cond": "junction to ambient, minimum recommended pads on FR-4",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 0.875,
+   "cond": "IF 1.0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MURA110T3G"
+  },
+  "vf_150C_V": {
+   "max": 0.66,
+   "cond": "IF 1.0 A, 150 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MURA110T3G"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "VR 50 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MURA110T3G"
+  },
+  "ir_150C_uA": {
+   "max": 50.0,
+   "cond": "VR 50 V, 150 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "MURA110T3G"
+  },
+  "trr_ns": {
+   "max": 30.0,
+   "cond": "IF 1.0 A, di/dt 50 A/us",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "if_avg_135C_A": {
+   "max": 2.0,
+   "cond": "TL 135 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "cj_pF": {
+   "typ": 17.4,
+   "cond": "VR 4 V; read off the typical curve, the table gives no value",
+   "src": "ds",
+   "loc": "p. 4 Figure 5 Capacitance",
+   "method": "digitized",
+   "uncertainty": "+/- 3 %"
+  },
+  "qc_nC": {
+   "typ": 0.519,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 39.8 V",
+   "src": "ds",
+   "loc": "p. 4 Figure 5 Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.6765,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TC 25 C typical, max residual 23.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.1462,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TC 25 C typical, max residual 23.9 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.1-1 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.5672,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TC 100 C typical, max residual 26.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
+   "method": "fit"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 0.1552,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TC 100 C typical, max residual 26.1 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.1-1 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_175C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0205,
+     0.3535
+    ],
+    [
+     0.0319,
+     0.376
+    ],
+    [
+     0.04882,
+     0.3981
+    ],
+    [
+     0.07097,
+     0.4194
+    ],
+    [
+     0.09621,
+     0.4375
+    ],
+    [
+     0.1623,
+     0.4697
+    ],
+    [
+     0.2521,
+     0.4983
+    ],
+    [
+     0.3644,
+     0.5232
+    ],
+    [
+     0.5051,
+     0.5462
+    ],
+    [
+     0.7541,
+     0.5792
+    ],
+    [
+     0.975,
+     0.6029
+    ],
+    [
+     1.51,
+     0.646
+    ],
+    [
+     2.532,
+     0.7073
+    ],
+    [
+     3.536,
+     0.7558
+    ],
+    [
+     4.659,
+     0.7995
+    ]
+   ],
+   "cond": "TC 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MURA110T3G"
+  },
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0205,
+     0.4679
+    ],
+    [
+     0.03176,
+     0.4925
+    ],
+    [
+     0.04692,
+     0.5141
+    ],
+    [
+     0.0667,
+     0.5345
+    ],
+    [
+     0.08943,
+     0.5514
+    ],
+    [
+     0.153,
+     0.5825
+    ],
+    [
+     0.2432,
+     0.6102
+    ],
+    [
+     0.3547,
+     0.6332
+    ],
+    [
+     0.4984,
+     0.6549
+    ],
+    [
+     0.7395,
+     0.6848
+    ],
+    [
+     0.9855,
+     0.7091
+    ],
+    [
+     1.627,
+     0.7559
+    ],
+    [
+     2.552,
+     0.8064
+    ],
+    [
+     3.492,
+     0.8459
+    ],
+    [
+     4.659,
+     0.8855
+    ]
+   ],
+   "cond": "TC 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MURA110T3G"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0205,
+     0.5938
+    ],
+    [
+     0.03275,
+     0.6143
+    ],
+    [
+     0.04998,
+     0.6331
+    ],
+    [
+     0.1016,
+     0.6683
+    ],
+    [
+     0.1752,
+     0.6971
+    ],
+    [
+     0.2745,
+     0.723
+    ],
+    [
+     0.397,
+     0.7457
+    ],
+    [
+     0.5424,
+     0.7659
+    ],
+    [
+     1.019,
+     0.814
+    ],
+    [
+     1.588,
+     0.8523
+    ],
+    [
+     2.355,
+     0.8907
+    ],
+    [
+     3.451,
+     0.9344
+    ],
+    [
+     4.659,
+     0.9741
+    ]
+   ],
+   "cond": "TC 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3 Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "MURA110T3G"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     20.38,
+     0.001929
+    ],
+    [
+     50.0,
+     0.00338
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     20.38,
+     0.1849
+    ],
+    [
+     50.0,
+     0.2914
+    ]
+   ],
+   "cond": "TJ 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_175C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     20.38,
+     6.779
+    ],
+    [
+     50.0,
+     8.597
+    ]
+   ],
+   "cond": "TJ 175 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 1 Reverse Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.05477,
+     46.12
+    ],
+    [
+     0.8916,
+     33.85
+    ],
+    [
+     1.536,
+     26.45
+    ],
+    [
+     1.9,
+     23.31
+    ],
+    [
+     2.363,
+     21.15
+    ],
+    [
+     3.202,
+     19.02
+    ],
+    [
+     4.212,
+     17.0
+    ],
+    [
+     5.202,
+     15.75
+    ],
+    [
+     9.546,
+     13.37
+    ],
+    [
+     13.62,
+     11.94
+    ],
+    [
+     17.27,
+     11.24
+    ],
+    [
+     27.93,
+     10.38
+    ],
+    [
+     39.78,
+     10.04
+    ]
+   ],
+   "cond": "the figure names no temperature, typical, the figure names no frequency",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Figure 5 Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "MURA110T3G"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returns no file under this part's name."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

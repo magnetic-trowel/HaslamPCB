@@ -1,0 +1,331 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMSZ5235B RHG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "zener",
+ "status": "research record",
+ "summary": "MMSZ5235B RHG: 6.8 V, 6.46 to 7.14 V, 500 mW Zener diode, SOD-123F, at most 5 ohm at 20 mA.",
+ "family": "Taiwan Semiconductor MMSZ52xxB series, Zener diode, 500 mW",
+ "variants": [
+  {
+   "mpn": "MMSZ5235B RHG",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/MMSZ5221B%20SERIES_I2503.pdf",
+   "revision": "Version I2503",
+   "retrieved": "2026-12-25",
+   "sha256": "348eb03ae1723a8c77114c0c8c747f99aa7722b12cd87cfae37744b549623087",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 6.46,
+   "typ": 6.8,
+   "max": 7.14,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "vz_at_mA": {
+   "typ": 20.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "zz_ohm": {
+   "max": 5.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "zzk_ohm": {
+   "max": 750.0,
+   "cond": "0.25 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "zzk_at_mA": {
+   "typ": 0.25,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "ir_uA": {
+   "max": 3.0,
+   "cond": "VR 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "ir_at_V": {
+   "typ": 5.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "1N5235B"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 85.8,
+   "cond": "VR 1 V, 25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Fig.5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "pd_W": {
+   "max": 0.5,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 330.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "cj_at_V": {
+   "typ": 1.0,
+   "cond": "bias of cj_pF",
+   "src": "ds",
+   "loc": "p. 5 Fig.5"
+  }
+ },
+ "curves": {
+  "zz_vs_iz": {
+   "x": "iz_mA",
+   "y": "zz_ohm",
+   "points": [
+    [
+     1,
+     13.1
+    ],
+    [
+     5,
+     4.86
+    ],
+    [
+     20,
+     1.87
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage",
+   "loc": "p. 5 Fig.6",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     6.7287
+    ],
+    [
+     1.5,
+     6.7345
+    ],
+    [
+     2,
+     6.7391
+    ],
+    [
+     3,
+     6.7466
+    ],
+    [
+     5,
+     6.7579
+    ],
+    [
+     7,
+     6.7665
+    ],
+    [
+     10,
+     6.7767
+    ],
+    [
+     15,
+     6.7897
+    ],
+    [
+     20,
+     6.8
+    ]
+   ],
+   "src": "ds",
+   "method": "computed",
+   "loc": "p. 5 Fig.6 and the table of electrical characteristics",
+   "cond": "25 C at the junction, typical: nominal voltage at 20 mA plus the integral of zz_vs_iz"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     85.8
+    ],
+    [
+     3.4,
+     63.3
+    ]
+   ],
+   "cond": "25 C, typical, read at this nominal voltage; the last point is half of it",
+   "loc": "p. 5 Fig.5",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "3 % of the value on logarithmic axes: half the width of the drawn line and of the labels' fit"
+  },
+  "vf_vs_if": {
+   "x": "if_mA",
+   "y": "vf_V",
+   "points": [
+    [
+     1,
+     0.675
+    ],
+    [
+     2,
+     0.6935
+    ],
+    [
+     3,
+     0.7066
+    ],
+    [
+     5,
+     0.7228
+    ],
+    [
+     7,
+     0.7341
+    ],
+    [
+     10,
+     0.7471
+    ],
+    [
+     20,
+     0.7789
+    ],
+    [
+     30,
+     0.8034
+    ],
+    [
+     50,
+     0.8385
+    ],
+    [
+     70,
+     0.8632
+    ],
+    [
+     100,
+     0.8897
+    ],
+    [
+     200,
+     0.9712
+    ],
+    [
+     300,
+     1.048
+    ],
+    [
+     400,
+     1.102
+    ]
+   ],
+   "cond": "25 C, typical, one curve for the series",
+   "loc": "p. 4 Fig.1",
+   "src": "ds",
+   "method": "digitized",
+   "uncertainty": "10 mV: half the width of the drawn line and of the labels' fit",
+   "same_as": "MMSZ5226B RHG"
+  }
+ },
+ "package": {
+  "name": "SOD-123F (Taiwan Semiconductor)",
+  "body_mm": [
+   2.7,
+   1.7,
+   1.15
+  ],
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    1.65,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds",
+  "loc": "p. 6 package outline SOD-123F, maxima; suggested pad layout: pads 0.80 x 0.80 mm, gap 2.50, centres 3.30, 4.10 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "neither the table nor a figure of the sheet gives a temperature coefficient"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

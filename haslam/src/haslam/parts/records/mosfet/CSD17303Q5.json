@@ -1,0 +1,2111 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CSD17303Q5",
+ "manufacturer": "Texas Instruments",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "CSD17303Q5: 30 V N-channel NexFET, 2.7 mohm (3 V) / 2 mohm (4.5 V) / 1.7 mohm (8 V), in SON Q5; Qg 18 nC (4.5 V), Qgd 4 nC, Qrr 50 nC, RG 1.4 ohm typ.",
+ "family": "Texas Instruments NexFET 30 V N-channel power MOSFETs",
+ "variants": [
+  {
+   "mpn": "CSD17303Q5",
+   "note": "2500 pcs, large tape and reel; Active (package option addendum)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/csd17303q5.pdf",
+   "revision": "SLPS246B - JANUARY 2010 - REVISED SEPTEMBER 2010 (package option addendum dated 11-Nov-2025)",
+   "retrieved": "2026-12-24",
+   "sha256": "49e627f6f4f830bcc1ef336791b60be4b80621588c910efb91902e7f08682c84"
+  },
+  {
+   "id": "prod",
+   "kind": "web",
+   "url": "https://www.ti.com/product/CSD17303Q5",
+   "revision": "product page, read for the model list",
+   "retrieved": "2026-12-24",
+   "sha256": "b5b907a9fc462b1e177bf787438a579c6d95657b4c7963ce48198dd90f688b55"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLLM117",
+   "revision": "CSD17303Q5 PSpice model, SLLM117B.ZIP on the product page; no version line, dated 12/08/2010",
+   "retrieved": "2026-12-24",
+   "sha256": "cfba2d8d401d25742d956be7d6a3260654f67f5b741939612629095bd5306115",
+   "note": "inner CSD17303Q5.lib sha256 29fc2e3ec3e03dcef5192d83008cf76635713be40d1b05e1508d41bf20e92ce5; not committed"
+  }
+ ],
+ "package": {
+  "name": "SON 5 x 6 mm (Q5, VSON-CLIP DQH), 8 pins + exposed drain pad",
+  "body_mm": [
+   6.0,
+   5.0,
+   1.05
+  ],
+  "pins": {
+   "1": "S",
+   "2": "S",
+   "3": "S",
+   "4": "G",
+   "5": "D",
+   "6": "D",
+   "7": "D",
+   "8": "D",
+   "9": "D (exposed drain pad)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.7525,
+    -1.905,
+    0.7,
+    0.65
+   ],
+   [
+    2,
+    -2.7525,
+    -0.635,
+    0.7,
+    0.65
+   ],
+   [
+    3,
+    -2.7525,
+    0.635,
+    0.7,
+    0.65
+   ],
+   [
+    4,
+    -2.7525,
+    1.905,
+    0.7,
+    0.65
+   ],
+   [
+    5,
+    2.7875,
+    1.905,
+    0.63,
+    0.65
+   ],
+   [
+    6,
+    2.7875,
+    0.635,
+    0.63,
+    0.65
+   ],
+   [
+    7,
+    2.7875,
+    -0.635,
+    0.63,
+    0.65
+   ],
+   [
+    8,
+    2.7875,
+    -1.905,
+    0.63,
+    0.65
+   ],
+   [
+    9,
+    0.3375,
+    0,
+    4.27,
+    4.46
+   ]
+  ],
+  "src": "ds",
+  "loc": "body_mm = [x, y, height] in land coordinates: E1 5.90-6.10, D1 4.90-5.10, A 1.05 max (Q5 Package Dimensions, p. 6). Lands from the MIN column of Recommended PCB Pattern, p. 7: F1 6.205 overall, F7 0.70 deep and F4 0.65 wide source and gate lands at pitch 1.27, F6 0.63 drain fingers, F10 4.90 x F11 4.46 drain copper. Pin 1 at top left, y down (the drawing is turned 180 degrees). The exposed pad is one copper shape: land 9 is its body and lands 5-8 are its fingers, so they abut. Pin functions from the Top View on p. 1."
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "vgs_max_V": {
+   "min": -8,
+   "max": 10,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "vgs_th_V": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.6,
+   "cond": "VDS = VGS, ID 250 uA, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "rds_on_mohm": {
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "VGS 4.5 V, ID 25 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "rds_on_3V_mohm": {
+   "typ": 2.7,
+   "max": 3.7,
+   "cond": "VGS 3 V, ID 25 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "rds_on_8V_mohm": {
+   "typ": 1.7,
+   "max": 2.4,
+   "cond": "VGS 8 V, ID 25 A, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "gfs_S": {
+   "typ": 114.0,
+   "cond": "VDS 15 V, ID 25 A",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VGS 0 V, VDS 24 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VDS 0 V, VGS 10 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "ciss_pF": {
+   "typ": 2630.0,
+   "max": 3420.0,
+   "cond": "VGS 0 V, VDS 15 V, f 1 MHz",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "coss_pF": {
+   "typ": 1440.0,
+   "max": 1870.0,
+   "cond": "VGS 0 V, VDS 15 V, f 1 MHz",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "crss_pF": {
+   "typ": 83.0,
+   "max": 108.0,
+   "cond": "VGS 0 V, VDS 15 V, f 1 MHz",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "rg_ohm": {
+   "typ": 1.4,
+   "max": 2.8,
+   "cond": "series gate resistance",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "qg_nC": {
+   "typ": 18.0,
+   "max": 23.0,
+   "cond": "VDS 15 V, ID 25 A, VGS 0 to 4.5 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "qgd_nC": {
+   "typ": 4.0,
+   "cond": "VDS 15 V, ID 25 A",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "qgs_nC": {
+   "typ": 5.6,
+   "cond": "VDS 15 V, ID 25 A",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "qg_th_nC": {
+   "typ": 3.0,
+   "cond": "VDS 15 V, ID 25 A, charge at Vth",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "qoss_nC": {
+   "typ": 34.0,
+   "cond": "VDS 13.7 V, VGS 0 V",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "td_on_ns": {
+   "typ": 11.4,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "tr_ns": {
+   "typ": 16.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "td_off_ns": {
+   "typ": 27.0,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "tf_ns": {
+   "typ": 10.4,
+   "cond": "VDS 15 V, VGS 4.5 V, ID 25 A, RG 2 ohm",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "ISD 25 A, VGS 0 V, TA 25 C",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "qrr_nC": {
+   "typ": 50.0,
+   "cond": "VDS 13.7 V, IF 25 A, di/dt 300 A/us",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "trr_ns": {
+   "typ": 33.0,
+   "cond": "VDS 13.7 V, IF 25 A, di/dt 300 A/us",
+   "src": "ds",
+   "loc": "Electrical Characteristics, p. 2"
+  },
+  "id_A": {
+   "max": 100,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "id_board_A": {
+   "max": 32,
+   "cond": "continuous, RθJA 39 C/W on 1 in2 2-oz Cu, 0.06 in FR4 (note 1)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "idm_A": {
+   "max": 200,
+   "cond": "pulsed (note 2)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "pd_W": {
+   "max": 3.2,
+   "cond": "RθJA 39 C/W board (note 1)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "eas_J": {
+   "max": 0.53,
+   "cond": "single pulse, ID 103 A, L 0.1 mH, RG 25 ohm (table value 530 mJ)",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "tj_max_C": {
+   "min": -55,
+   "max": 150,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "Absolute Maximum Ratings, p. 1"
+  },
+  "theta_jc_K_W": {
+   "max": 1.1,
+   "cond": "device on a 1 in2 2-oz Cu pad on a 1.5 x 1.5 in, 0.06 in FR4 board; specified by design",
+   "src": "ds",
+   "loc": "Thermal Characteristics, p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 39,
+   "max": 49.0,
+   "cond": "1 in2 (6.45 cm2) 2-oz Cu pad on 0.06 in FR4; typ from Absolute Maximum Ratings note 1, which does not call it typical, max from the thermal table",
+   "src": "ds",
+   "loc": "Thermal Characteristics, p. 2; Absolute Maximum Ratings note 1, p. 1"
+  },
+  "theta_ja_min_pad_K_W": {
+   "max": 124.0,
+   "cond": "minimum pad area of 2-oz Cu",
+   "src": "ds",
+   "loc": "package thermal graphic below the thermal table, p. 3"
+  },
+  "vgs_plateau_V": {
+   "typ": 2.3,
+   "cond": "VDS 15 V, ID 25 A; Figure 4 VGS at Qg = Qgs + Qgd/2 = 7.6 nC",
+   "src": "ds",
+   "loc": "Figure 4, p. 4",
+   "method": "digitized"
+  },
+  "qoss_fig5_nC": {
+   "typ": 35.5,
+   "cond": "integral of the Figure 5 Coss curve from 0 to 13.7 V (EC: 34 nC)",
+   "src": "ds",
+   "loc": "Figure 5, p. 4",
+   "method": "computed"
+  },
+  "eoss_fig5_nJ": {
+   "typ": 195.0,
+   "cond": "integral of Coss*V from 0 to 13.7 V on the Figure 5 curve",
+   "src": "ds",
+   "loc": "Figure 5, p. 4",
+   "method": "computed"
+  },
+  "rg_model_ohm": {
+   "typ": 1.9,
+   "cond": "RGG gate resistor (data sheet RG 1.4 ohm typ)",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "lg_model_nH": {
+   "typ": 2.6,
+   "cond": "LGG gate lead inductance",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "ls_model_nH": {
+   "typ": 0.47,
+   "cond": "source inductance",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "ld_model_nH": {
+   "typ": 0.05,
+   "cond": "LDD drain inductance",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "rdd_model_mohm": {
+   "typ": 0.62,
+   "cond": "RDD, temperature-dependent (RTEMP), in series with the BSIM3 channel",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "rtemp_tc1_ppm_C": {
+   "typ": 3900.0,
+   "cond": "RTEMP TC1; TC2 9.2e-06 /C^2",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "diode_bv_model_V": {
+   "typ": 33.0,
+   "cond": "body diode DBD BV",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "diode_tt_model_ns": {
+   "typ": 7.0,
+   "cond": "body diode DBD transit time TT; IS 5.3e-12, N 1.01, RS 1.1e-3",
+   "src": "model",
+   "loc": "SLLM117 CSD17303Q5.lib",
+   "method": "model"
+  },
+  "rds_on_3V_model_mohm": {
+   "typ": 2.692,
+   "cond": "VGS 3 V, ID 25 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "rds_on_8V_model_mohm": {
+   "typ": 1.725,
+   "cond": "VGS 8 V, ID 25 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "rds_on_model_mohm": {
+   "typ": 1.985,
+   "cond": "VGS 4.5 V, ID 25 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "vgs_th_model_V": {
+   "typ": 1.187,
+   "cond": "VGS = VDS, ID 250 uA, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "qoss_model_nC": {
+   "typ": 32.83,
+   "cond": "VDS 0 to 13.7 V, VGS 0 V, integral of the simulated Coss",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "qg_8V_model_nC": {
+   "typ": 33.27,
+   "cond": "VDS 15 V, ID 25 A, VGS 0 to 8 V",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "qg_3V_model_nC": {
+   "typ": 13.81,
+   "cond": "VDS 15 V, ID 25 A, VGS 0 to 3 V",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "qg_model_nC": {
+   "typ": 19.68,
+   "cond": "VDS 15 V, ID 25 A, VGS 0 to 4.5 V",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -55.01,
+     0.8032
+    ],
+    [
+     -25.03,
+     0.8655
+    ],
+    [
+     24.85,
+     0.9998
+    ],
+    [
+     75.04,
+     1.169
+    ],
+    [
+     149.9,
+     1.453
+    ]
+   ],
+   "cond": "VGS 8 V, ID 25 A; x = case temperature TC; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 8, p. 5",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "capacitance_vs_vds": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     6115.0
+    ],
+    [
+     0.1123,
+     5791.0
+    ],
+    [
+     0.1879,
+     5505.0
+    ],
+    [
+     0.6048,
+     4783.0
+    ],
+    [
+     1.401,
+     3999.0
+    ],
+    [
+     2.197,
+     3526.0
+    ],
+    [
+     2.993,
+     3203.0
+    ],
+    [
+     4.585,
+     2730.0
+    ],
+    [
+     5.988,
+     2419.0
+    ],
+    [
+     7.997,
+     2096.0
+    ],
+    [
+     10.01,
+     1847.0
+    ],
+    [
+     15.01,
+     1448.0
+    ],
+    [
+     19.98,
+     1200.0
+    ],
+    [
+     24.98,
+     1075.0
+    ],
+    [
+     29.98,
+     1013.0
+    ]
+   ],
+   "cond": "Coss = Cds + Cgd; the figure states no bias or frequency; the EC rows are at VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 15 V the curve reads 1.45e+03 pF vs EC typ 1440"
+  },
+  "ciss_vs_vds": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     3116.0
+    ],
+    [
+     0.1879,
+     2991.0
+    ],
+    [
+     0.6048,
+     2879.0
+    ],
+    [
+     1.401,
+     2805.0
+    ],
+    [
+     3.789,
+     2718.0
+    ],
+    [
+     10.01,
+     2655.0
+    ],
+    [
+     29.98,
+     2581.0
+    ]
+   ],
+   "cond": "Ciss = Cgd + Cgs; the figure states no bias or frequency; the EC rows are at VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 15 V the curve reads 2.63e+03 pF vs EC typ 2630"
+  },
+  "crss_vs_vds": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     602.3
+    ],
+    [
+     0.1879,
+     477.9
+    ],
+    [
+     0.6048,
+     353.6
+    ],
+    [
+     1.401,
+     266.4
+    ],
+    [
+     2.993,
+     191.7
+    ],
+    [
+     15.01,
+     92.31
+    ],
+    [
+     29.98,
+     79.7
+    ]
+   ],
+   "cond": "Crss = Cgd; the figure states no bias or frequency; the EC rows are at VGS 0 V, f 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 5, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 15 V the curve reads 92.4 pF vs EC typ 83 (+11%: the figure and the table disagree)"
+  },
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.007301,
+     0.007785
+    ],
+    [
+     5.579,
+     2.297
+    ],
+    [
+     9.602,
+     2.297
+    ],
+    [
+     31.53,
+     7.998
+    ]
+   ],
+   "cond": "VDS 15 V, ID 25 A, TA 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 4, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "18.1 nC at 4.5 V (EC 18 typ)"
+  },
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.275,
+     6.012
+    ],
+    [
+     2.302,
+     5.327
+    ],
+    [
+     2.403,
+     4.313
+    ],
+    [
+     2.504,
+     3.759
+    ],
+    [
+     2.795,
+     2.948
+    ],
+    [
+     3.098,
+     2.607
+    ],
+    [
+     3.401,
+     2.372
+    ],
+    [
+     3.704,
+     2.244
+    ],
+    [
+     4.499,
+     2.031
+    ],
+    [
+     6.002,
+     1.871
+    ],
+    [
+     7.998,
+     1.764
+    ],
+    [
+     9.993,
+     1.711
+    ]
+   ],
+   "cond": "ID 25 A, TC 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "4.5 V reads 2.03 mohm vs EC typ 2; 3 V reads 2.72 mohm vs EC typ 2.7; 8 V reads 1.76 mohm vs EC typ 1.7"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.265,
+     6.012
+    ],
+    [
+     2.302,
+     5.679
+    ],
+    [
+     2.403,
+     5.103
+    ],
+    [
+     2.504,
+     4.719
+    ],
+    [
+     2.795,
+     4.025
+    ],
+    [
+     3.098,
+     3.674
+    ],
+    [
+     3.401,
+     3.428
+    ],
+    [
+     3.704,
+     3.258
+    ],
+    [
+     3.994,
+     3.129
+    ],
+    [
+     4.499,
+     2.98
+    ],
+    [
+     6.002,
+     2.714
+    ],
+    [
+     7.998,
+     2.532
+    ],
+    [
+     9.993,
+     2.468
+    ]
+   ],
+   "cond": "ID 25 A, TC 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 7, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "threshold_vs_temperature": {
+   "x": "temperature_C",
+   "y": "vgs_th_V",
+   "points": [
+    [
+     -55.01,
+     1.349
+    ],
+    [
+     24.85,
+     1.099
+    ],
+    [
+     75.04,
+     0.9172
+    ],
+    [
+     124.9,
+     0.7125
+    ],
+    [
+     149.9,
+     0.5988
+    ]
+   ],
+   "cond": "ID 250 uA; x = case temperature TC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 6, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.4297,
+     0.000101
+    ],
+    [
+     0.441,
+     0.0001568
+    ],
+    [
+     0.4551,
+     0.0002717
+    ],
+    [
+     0.4664,
+     0.0004217
+    ],
+    [
+     0.4806,
+     0.0007306
+    ],
+    [
+     0.4919,
+     0.001133
+    ],
+    [
+     0.506,
+     0.001951
+    ],
+    [
+     0.5173,
+     0.003015
+    ],
+    [
+     0.5314,
+     0.005194
+    ],
+    [
+     0.5427,
+     0.008026
+    ],
+    [
+     0.5484,
+     0.009977
+    ],
+    [
+     0.5587,
+     0.01466
+    ],
+    [
+     0.5705,
+     0.02275
+    ],
+    [
+     0.5852,
+     0.03942
+    ],
+    [
+     0.597,
+     0.06119
+    ],
+    [
+     0.6103,
+     0.1004
+    ],
+    [
+     0.6134,
+     0.112
+    ],
+    [
+     0.6259,
+     0.174
+    ],
+    [
+     0.6416,
+     0.3018
+    ],
+    [
+     0.6541,
+     0.4689
+    ],
+    [
+     0.6697,
+     0.8111
+    ],
+    [
+     0.6759,
+     1.01
+    ],
+    [
+     0.6855,
+     1.33
+    ],
+    [
+     0.7027,
+     2.182
+    ],
+    [
+     0.7161,
+     3.208
+    ],
+    [
+     0.7315,
+     4.984
+    ],
+    [
+     0.7376,
+     5.841
+    ],
+    [
+     0.7539,
+     8.92
+    ],
+    [
+     0.7744,
+     15.05
+    ],
+    [
+     0.7853,
+     18.32
+    ],
+    [
+     0.7979,
+     23.42
+    ],
+    [
+     0.8245,
+     38.27
+    ],
+    [
+     0.8401,
+     51.39
+    ],
+    [
+     0.864,
+     79.98
+    ],
+    [
+     0.883,
+     99.74
+    ]
+   ],
+   "cond": "TC 25 C (typical)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 5",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 25 A the curve reads 0.80 V vs EC typ 0.8"
+  },
+  "body_diode_125C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.2075,
+     0.000101
+    ],
+    [
+     0.2224,
+     0.0001568
+    ],
+    [
+     0.241,
+     0.0002717
+    ],
+    [
+     0.256,
+     0.0004217
+    ],
+    [
+     0.2746,
+     0.0007306
+    ],
+    [
+     0.2895,
+     0.001133
+    ],
+    [
+     0.3081,
+     0.001951
+    ],
+    [
+     0.3231,
+     0.003015
+    ],
+    [
+     0.3417,
+     0.005194
+    ],
+    [
+     0.3566,
+     0.008026
+    ],
+    [
+     0.3754,
+     0.01387
+    ],
+    [
+     0.3906,
+     0.02154
+    ],
+    [
+     0.4095,
+     0.03731
+    ],
+    [
+     0.4247,
+     0.05792
+    ],
+    [
+     0.4436,
+     0.1004
+    ],
+    [
+     0.4456,
+     0.106
+    ],
+    [
+     0.4612,
+     0.1647
+    ],
+    [
+     0.4808,
+     0.2857
+    ],
+    [
+     0.4965,
+     0.4438
+    ],
+    [
+     0.516,
+     0.7679
+    ],
+    [
+     0.5257,
+     1.01
+    ],
+    [
+     0.5322,
+     1.191
+    ],
+    [
+     0.554,
+     2.066
+    ],
+    [
+     0.5692,
+     3.037
+    ],
+    [
+     0.5888,
+     4.984
+    ],
+    [
+     0.5935,
+     5.54
+    ],
+    [
+     0.6075,
+     7.61
+    ],
+    [
+     0.6286,
+     12.22
+    ],
+    [
+     0.6519,
+     20.21
+    ],
+    [
+     0.6797,
+     29.94
+    ],
+    [
+     0.7135,
+     51.39
+    ],
+    [
+     0.7454,
+     79.98
+    ],
+    [
+     0.7694,
+     99.74
+    ]
+   ],
+   "cond": "TC 125 C (typical)",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 9, p. 5",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; logarithmic y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "transfer_25C": {
+   "x": "vgs_V",
+   "y": "id_A",
+   "points": [
+    [
+     1.5,
+     0.07984
+    ],
+    [
+     1.7,
+     0.7885
+    ],
+    [
+     1.8,
+     2.352
+    ],
+    [
+     1.901,
+     6.049
+    ],
+    [
+     2.0,
+     13.44
+    ],
+    [
+     2.099,
+     25.1
+    ],
+    [
+     2.2,
+     41.03
+    ],
+    [
+     2.299,
+     60.36
+    ],
+    [
+     2.392,
+     80.17
+    ]
+   ],
+   "cond": "VDS 5 V, TC 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 3, p. 4",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "drain_current_vs_case_temperature": {
+   "x": "case_temperature_C",
+   "y": "id_max_A",
+   "points": [
+    [
+     -50.37,
+     99.92
+    ],
+    [
+     109.8,
+     99.92
+    ],
+    [
+     120.1,
+     99.07
+    ],
+    [
+     124.9,
+     97.15
+    ],
+    [
+     149.9,
+     0.08168
+    ]
+   ],
+   "cond": "maximum continuous drain current",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "Figure 12, p. 5",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x; linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "rds_on_vs_vgs_model_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.5,
+     3.792
+    ],
+    [
+     3.0,
+     2.692
+    ],
+    [
+     3.5,
+     2.303
+    ],
+    [
+     4.0,
+     2.105
+    ],
+    [
+     4.5,
+     1.985
+    ],
+    [
+     5.0,
+     1.906
+    ],
+    [
+     5.5,
+     1.851
+    ],
+    [
+     6.0,
+     1.811
+    ],
+    [
+     6.5,
+     1.78
+    ],
+    [
+     7.0,
+     1.757
+    ],
+    [
+     7.5,
+     1.739
+    ],
+    [
+     8.0,
+     1.725
+    ],
+    [
+     8.5,
+     1.714
+    ],
+    [
+     9.0,
+     1.706
+    ],
+    [
+     9.5,
+     1.699
+    ],
+    [
+     10.0,
+     1.694
+    ]
+   ],
+   "cond": "ID 25 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "rds_on_mohm",
+     "rds_on_3V_mohm",
+     "rds_on_8V_mohm"
+    ]
+   }
+  },
+  "rds_on_vs_vgs_model_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.0,
+     27.05
+    ],
+    [
+     2.5,
+     4.73
+    ],
+    [
+     3.0,
+     3.613
+    ],
+    [
+     3.5,
+     3.148
+    ],
+    [
+     4.0,
+     2.893
+    ],
+    [
+     4.5,
+     2.734
+    ],
+    [
+     5.0,
+     2.625
+    ],
+    [
+     5.5,
+     2.548
+    ],
+    [
+     6.0,
+     2.491
+    ],
+    [
+     6.5,
+     2.448
+    ],
+    [
+     7.0,
+     2.414
+    ],
+    [
+     7.5,
+     2.388
+    ],
+    [
+     8.0,
+     2.368
+    ],
+    [
+     8.5,
+     2.352
+    ],
+    [
+     9.0,
+     2.339
+    ],
+    [
+     9.5,
+     2.329
+    ],
+    [
+     10.0,
+     2.322
+    ]
+   ],
+   "cond": "ID 25 A, 125 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "rds_on_vs_temperature_model": {
+   "x": "tj_C",
+   "y": "rds_on_ratio",
+   "points": [
+    [
+     -50.0,
+     0.7798
+    ],
+    [
+     -25.0,
+     0.8495
+    ],
+    [
+     0.0,
+     0.923
+    ],
+    [
+     25.0,
+     1.0
+    ],
+    [
+     50.0,
+     1.081
+    ],
+    [
+     75.0,
+     1.164
+    ],
+    [
+     100.0,
+     1.252
+    ],
+    [
+     125.0,
+     1.342
+    ],
+    [
+     150.0,
+     1.436
+    ]
+   ],
+   "cond": "VGS 3 V, ID 25 A, relative to 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "body_diode_vf_model_25C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.25,
+     0.6461
+    ],
+    [
+     0.4446,
+     0.6614
+    ],
+    [
+     0.7906,
+     0.6769
+    ],
+    [
+     1.406,
+     0.6928
+    ],
+    [
+     2.5,
+     0.7094
+    ],
+    [
+     4.446,
+     0.7275
+    ],
+    [
+     7.906,
+     0.7479
+    ],
+    [
+     14.06,
+     0.7725
+    ],
+    [
+     25.0,
+     0.8048
+    ]
+   ],
+   "cond": "VGS 0 V, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "body_diode_vf_V"
+    ]
+   }
+  },
+  "body_diode_vf_model_125C": {
+   "x": "if_A",
+   "y": "vsd_V",
+   "points": [
+    [
+     0.25,
+     0.4568
+    ],
+    [
+     0.4446,
+     0.4771
+    ],
+    [
+     0.7906,
+     0.4978
+    ],
+    [
+     1.406,
+     0.519
+    ],
+    [
+     2.5,
+     0.5412
+    ],
+    [
+     4.446,
+     0.5652
+    ],
+    [
+     7.906,
+     0.5922
+    ],
+    [
+     14.06,
+     0.6248
+    ],
+    [
+     25.0,
+     0.6672
+    ]
+   ],
+   "cond": "VGS 0 V, 125 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)"
+  },
+  "ciss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "ciss_pF",
+   "points": [
+    [
+     0.0,
+     3349.0
+    ],
+    [
+     0.25,
+     3079.0
+    ],
+    [
+     0.5,
+     3015.0
+    ],
+    [
+     1.0,
+     2929.0
+    ],
+    [
+     1.5,
+     2878.0
+    ],
+    [
+     2.0,
+     2843.0
+    ],
+    [
+     3.0,
+     2800.0
+    ],
+    [
+     4.0,
+     2773.0
+    ],
+    [
+     5.0,
+     2755.0
+    ],
+    [
+     6.0,
+     2741.0
+    ],
+    [
+     8.0,
+     2723.0
+    ],
+    [
+     10.0,
+     2710.0
+    ],
+    [
+     11.68,
+     2703.0
+    ],
+    [
+     13.36,
+     2697.0
+    ],
+    [
+     15.05,
+     2692.0
+    ],
+    [
+     16.73,
+     2688.0
+    ],
+    [
+     18.41,
+     2685.0
+    ],
+    [
+     20.09,
+     2682.0
+    ],
+    [
+     21.77,
+     2679.0
+    ],
+    [
+     23.45,
+     2677.0
+    ],
+    [
+     25.14,
+     2675.0
+    ],
+    [
+     26.82,
+     2673.0
+    ],
+    [
+     28.5,
+     2672.0
+    ]
+   ],
+   "cond": "VGS 0 V, 100 kHz, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "ciss_pF"
+    ]
+   }
+  },
+  "coss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "coss_pF",
+   "points": [
+    [
+     0.0,
+     6320.0
+    ],
+    [
+     0.25,
+     5542.0
+    ],
+    [
+     0.5,
+     4974.0
+    ],
+    [
+     1.0,
+     4207.0
+    ],
+    [
+     1.5,
+     3708.0
+    ],
+    [
+     2.0,
+     3352.0
+    ],
+    [
+     3.0,
+     2870.0
+    ],
+    [
+     4.0,
+     2551.0
+    ],
+    [
+     5.0,
+     2321.0
+    ],
+    [
+     6.0,
+     2146.0
+    ],
+    [
+     8.0,
+     1894.0
+    ],
+    [
+     10.0,
+     1718.0
+    ],
+    [
+     11.68,
+     1605.0
+    ],
+    [
+     13.36,
+     1514.0
+    ],
+    [
+     15.05,
+     1438.0
+    ],
+    [
+     16.73,
+     1374.0
+    ],
+    [
+     18.41,
+     1319.0
+    ],
+    [
+     20.09,
+     1271.0
+    ],
+    [
+     21.77,
+     1229.0
+    ],
+    [
+     23.45,
+     1191.0
+    ],
+    [
+     25.14,
+     1158.0
+    ],
+    [
+     26.82,
+     1127.0
+    ],
+    [
+     28.5,
+     1099.0
+    ]
+   ],
+   "cond": "VGS 0 V, 100 kHz, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "coss_pF"
+    ]
+   }
+  },
+  "crss_vs_vds_model": {
+   "x": "vds_V",
+   "y": "crss_pF",
+   "points": [
+    [
+     0.0,
+     536.0
+    ],
+    [
+     0.25,
+     470.6
+    ],
+    [
+     0.5,
+     407.1
+    ],
+    [
+     1.0,
+     320.5
+    ],
+    [
+     1.5,
+     269.3
+    ],
+    [
+     2.0,
+     235.0
+    ],
+    [
+     3.0,
+     191.5
+    ],
+    [
+     4.0,
+     164.7
+    ],
+    [
+     5.0,
+     146.4
+    ],
+    [
+     6.0,
+     132.9
+    ],
+    [
+     8.0,
+     114.4
+    ],
+    [
+     10.0,
+     102.1
+    ],
+    [
+     11.68,
+     94.54
+    ],
+    [
+     13.36,
+     88.58
+    ],
+    [
+     15.05,
+     83.75
+    ],
+    [
+     16.73,
+     79.75
+    ],
+    [
+     18.41,
+     76.38
+    ],
+    [
+     20.09,
+     73.48
+    ],
+    [
+     21.77,
+     70.97
+    ],
+    [
+     23.45,
+     68.77
+    ],
+    [
+     25.14,
+     66.82
+    ],
+    [
+     26.82,
+     65.08
+    ],
+    [
+     28.5,
+     63.52
+    ]
+   ],
+   "cond": "VGS 0 V, 100 kHz, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)",
+   "uncertainty": "the simulated value depends on the gmin of the simulation, here 1e-12: by up to +1.5% with 1e-11 and +17.6% with 1e-13; more than 2 % between 1 and 15.05 V",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "crss_pF"
+    ]
+   }
+  },
+  "gate_charge_model": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.0,
+     1.582e-12
+    ],
+    [
+     0.7095,
+     0.2535
+    ],
+    [
+     1.358,
+     0.5108
+    ],
+    [
+     1.97,
+     0.7631
+    ],
+    [
+     2.546,
+     1.008
+    ],
+    [
+     3.122,
+     1.26
+    ],
+    [
+     3.662,
+     1.502
+    ],
+    [
+     4.202,
+     1.752
+    ],
+    [
+     5.21,
+     2.0
+    ],
+    [
+     10.79,
+     2.254
+    ],
+    [
+     11.83,
+     2.503
+    ],
+    [
+     12.84,
+     2.754
+    ],
+    [
+     13.85,
+     3.009
+    ],
+    [
+     14.82,
+     3.256
+    ],
+    [
+     15.79,
+     3.504
+    ],
+    [
+     16.77,
+     3.753
+    ],
+    [
+     17.74,
+     4.002
+    ],
+    [
+     18.71,
+     4.251
+    ],
+    [
+     19.68,
+     4.5
+    ],
+    [
+     20.65,
+     4.75
+    ],
+    [
+     21.66,
+     5.009
+    ],
+    [
+     22.63,
+     5.259
+    ],
+    [
+     23.61,
+     5.509
+    ],
+    [
+     24.58,
+     5.759
+    ],
+    [
+     25.51,
+     6.0
+    ],
+    [
+     26.49,
+     6.251
+    ],
+    [
+     27.46,
+     6.501
+    ],
+    [
+     28.43,
+     6.752
+    ],
+    [
+     29.4,
+     7.002
+    ],
+    [
+     30.37,
+     7.253
+    ],
+    [
+     31.35,
+     7.504
+    ],
+    [
+     32.32,
+     7.755
+    ],
+    [
+     33.29,
+     8.006
+    ],
+    [
+     34.26,
+     8.257
+    ],
+    [
+     35.23,
+     8.508
+    ],
+    [
+     36.21,
+     8.759
+    ],
+    [
+     37.14,
+     9.001
+    ],
+    [
+     38.11,
+     9.252
+    ],
+    [
+     39.09,
+     9.503
+    ],
+    [
+     40.06,
+     9.755
+    ],
+    [
+     41.03,
+     10.01
+    ]
+   ],
+   "cond": "VDS 15 V, ID 25 A, 25 C",
+   "method": "model",
+   "src": "model",
+   "loc": "CSD17303Q5.lib run in ngspice (spicefet.py)",
+   "uncertainty": "the simulated value depends on the gmin of the simulation, here 1e-12: by up to -0.5% with 1e-11 and +8.6% with 1e-13; more than 2 % between 2.5 and 10 V",
+   "table_check": {
+    "result": "agrees",
+    "rows": [
+     "qg_nC"
+    ]
+   }
+  }
+ },
+ "loss_model": {
+  "expr": "P_cond_W = I_rms_A^2 * 1e-3*r25_mohm*(1 + a1*(Tj_C - 25) + a2*(Tj_C - 25)^2)",
+  "coefficients": {
+   "r25_mohm": 2.0,
+   "a1": 0.002956,
+   "a2": 5.698e-06
+  },
+  "valid": "VGS 4.5 V, Tj -55 to 150 C; r25 is the EC typ at ID 25 A (max 2.6 mohm); a1, a2 fit to Figure 8 (VGS 8 V, ID 25 A), max residual 0.0065 of the normalized value",
+  "method": "fit",
+  "src": "ds",
+  "loc": "Electrical Characteristics RDS(on) row and Figure 8, p. 5",
+  "note": "Switching, gate and recovery terms: equations.switching_loss."
+ },
+ "equations": {
+  "switching_loss": {
+   "expr": "First-order hard-switching terms: P_SW = V_IN*I*f_SW*(t_r + t_f)/2 with t_r ~ Q_gd*(R_up + R_G)/(V_DR - V_pl), t_f ~ Q_gd*(R_dn + R_G)/V_pl; P_GATE = Q_g*V_DR*f_SW; P_RR = Q_rr*V_IN*f_SW; P_D = V_SD*I*t_dead*f_SW",
+   "src": "ds",
+   "loc": "Electrical Characteristics (Qgd, Qg, RG, Qrr, VSD) and Figure 4 (plateau)",
+   "method": "computed",
+   "check": "V_DR 4.5 V, V_pl 2.30 V, Qgd 4 nC, RG 1.4 ohm, assumed driver 1.5 ohm up and down: t_r ~ 5.3 ns, t_f ~ 5 ns; P_RR at 13.7 V, 500 kHz = 342 mW",
+   "note": "Estimate only: excludes Coss and loop inductance. Data sheet switching times are at VDS 15 V, VGS 4.5 V, ID 25 A, RG 2 ohm."
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLLM117",
+   "kind": "spice",
+   "note": "CSD17303Q5 PSpice model, SLLM117B.ZIP on the product page; no version line, dated 12/08/2010. Subckt csd17303q5, nodes 1=D 2=G 3=S, BSIM3 (LEVEL 7) channel. TI as-is disclaimer. Not committed."
+  }
+ ],
+ "gaps": [
+  {
+   "key": "transient_thermal_impedance",
+   "reason": "Figure 1 (normalized Zth vs pulse width) not digitized."
+  },
+  {
+   "key": "saturation_characteristics",
+   "reason": "Figure 2 (ID vs VDS) not recorded; the 25 C transfer curve is."
+  },
+  {
+   "key": "safe_operating_area",
+   "reason": "Figure 10 (SOA) not digitized."
+  },
+  {
+   "key": "qrr_vs_di_dt",
+   "reason": "Qrr and trr only at VDS 13.7 V, IF 25 A, di/dt 300 A/us; no curve versus current, di/dt or temperature."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "qrr_nC"
+   ],
+   "says": "The PSpice body diode has TT 7 ns, i.e. about 175 nC of stored charge at 25 A, against the EC Qrr of 50 nC: the model and the data sheet disagree, and a simulation with this model does not reproduce the rated reverse recovery. Add the recovery loss from qrr_nC.",
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "crss_vs_vds"
+   ],
+   "says": "crss_vs_vds: at 15 V the curve reads 92.4 pF vs EC typ 83 (+11%: the figure and the table disagree)",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Avalanche energy recorded as eas_J because mJ is not a schema unit token."
+ ]
+}

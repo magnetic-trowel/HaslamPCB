@@ -1,0 +1,454 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CJU50P06",
+ "manufacturer": "JSCJ",
+ "class": "mosfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "60 V P-channel MOSFET in TO-252; 25 / 30 mohm typ/max at VGS 10 V, Qg 72 nC at 10 V, VGS max 20 V, 50 A continuous.",
+ "family": "JSCJ CJU series trench MOSFET",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.jscj-elec.com/uploads/20250820/30700b34bfcdae2f13dbc2cfb5e95168.pdf",
+   "revision": "1.3, as shown on the pages (the text layer also holds the number before it)",
+   "retrieved": "2026-12-25",
+   "sha256": "4b676ad8cb5f7db4a77d2b05b52f7826c8801ce6db66c31647cc447088b50197"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (DPAK, TO-252-2L, JSCJ)",
+  "body_mm": [
+   6.6,
+   6.1,
+   2.4
+  ],
+  "pins": {
+   "1": "G",
+   "2": "D",
+   "3": "S",
+   "4": "D (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.285,
+    4.275,
+    1.2,
+    2.0
+   ],
+   [
+    3,
+    2.285,
+    4.275,
+    1.2,
+    2.0
+   ],
+   [
+    4,
+    0,
+    -2.35,
+    5.8,
+    5.85
+   ]
+  ],
+  "loc": "p. 5 \"TO-252-2L Suggested Pad Layout\": tab 5.80 x 5.85 mm, leads 1.20 x 2.00 mm, 4.57 apart, their centres 3.70 below the tab. Lead 2 is cut short and has no land. Body: middles of D 6.50-6.70, E 6.00-6.20, height is the 2.40 maximum; pins named on p. 1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 60.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 50.0,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 200.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "eas_J": {
+   "max": 0.196,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_tc25_W": {
+   "max": 75.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 1.66,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 60.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.0,
+   "typ": 2.2,
+   "max": 3.0,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 20 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 48 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_125C_uA": {
+   "max": 100.0,
+   "cond": "VDS 48 V, VGS 0 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "VGS 10 V, ID 20 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "IS 20 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 4500.0,
+   "max": 7500.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 705.0,
+   "max": 980.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 515.0,
+   "cond": "VDS 25 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 72.0,
+   "max": 130.0,
+   "cond": "VDS 30 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 15.0,
+   "max": 29.0,
+   "cond": "VDS 30 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 17.0,
+   "max": 32.0,
+   "cond": "VDS 30 V, ID 20 A, VGS 10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 16.0,
+   "max": 30.0,
+   "cond": "VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 18.0,
+   "max": 35.0,
+   "cond": "VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 39.0,
+   "max": 78.0,
+   "cond": "VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 44.0,
+   "max": 87.0,
+   "cond": "VDS 30 V, VGS 10 V, RL 1.5 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rg_ohm": {
+   "typ": 5.7,
+   "cond": "f 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "is_A": {
+   "max": 50.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vgs_25C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     4.219,
+     100.2
+    ],
+    [
+     4.229,
+     91.64
+    ],
+    [
+     4.243,
+     82.78
+    ],
+    [
+     4.267,
+     73.93
+    ],
+    [
+     4.303,
+     65.1
+    ],
+    [
+     4.359,
+     55.34
+    ],
+    [
+     4.386,
+     52.63
+    ],
+    [
+     4.42,
+     49.94
+    ],
+    [
+     4.464,
+     47.26
+    ],
+    [
+     4.522,
+     44.59
+    ],
+    [
+     4.601,
+     42.03
+    ],
+    [
+     4.691,
+     39.85
+    ],
+    [
+     4.908,
+     36.32
+    ],
+    [
+     5.178,
+     33.72
+    ],
+    [
+     5.662,
+     31.02
+    ],
+    [
+     6.221,
+     29.2
+    ],
+    [
+     7.053,
+     27.49
+    ],
+    [
+     8.063,
+     26.24
+    ],
+    [
+     10.91,
+     24.46
+    ],
+    [
+     15.0,
+     23.4
+    ]
+   ],
+   "cond": "ID 20 A, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"RDS(ON) —— VGS\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 10 V reads 24.9 against 25 typ in the table (table at ID 20 A)"
+  },
+  "rds_on_vs_vgs_125C": {
+   "x": "vgs_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     2.349,
+     100.2
+    ],
+    [
+     2.501,
+     91.7
+    ],
+    [
+     2.652,
+     84.97
+    ],
+    [
+     2.742,
+     81.63
+    ],
+    [
+     2.844,
+     78.3
+    ],
+    [
+     3.019,
+     73.43
+    ],
+    [
+     3.217,
+     69.34
+    ],
+    [
+     3.469,
+     65.48
+    ],
+    [
+     3.866,
+     61.47
+    ],
+    [
+     4.332,
+     58.22
+    ],
+    [
+     4.955,
+     54.93
+    ],
+    [
+     5.867,
+     51.5
+    ],
+    [
+     6.891,
+     48.56
+    ],
+    [
+     7.798,
+     46.47
+    ],
+    [
+     8.896,
+     44.72
+    ],
+    [
+     10.58,
+     43.46
+    ],
+    [
+     15.0,
+     43.31
+    ]
+   ],
+   "cond": "ID 20 A, 125 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"RDS(ON) —— VGS\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet has no RDS(on) against temperature figure that could be read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The sheet has no capacitance figure that could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The sheet has no capacitance figure that could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The sheet has no gate-charge figure that could be read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The body-diode figure could not be read curve by curve."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "P-channel: every VDS, VGS, ID, threshold and charge here is a magnitude; polarity carries the sign."
+ ]
+}

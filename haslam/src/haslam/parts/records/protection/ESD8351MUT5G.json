@@ -1,0 +1,373 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD8351MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD8351MUT5G: one-line 0.25 pF 3.3 V snapback ESD protection diode in 0201; stand-off 3.3 V, clamps at 11.2 V typical at 16 A (100 ns transmission line pulse), 0.25 pF.",
+ "family": "onsemi ESD8351, low capacitance snapback ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd8351-d.pdf",
+   "revision": "ESD8351/D, November 2025, Rev. 13",
+   "retrieved": "2026-12-24",
+   "sha256": "d767690b94d224c9f16b8ff10d38603d4058bb38c32f714439b0c2a4e3cb17f4"
+  }
+ ],
+ "package": {
+  "name": "X3DFN-2 (onsemi CASE 152AF)",
+  "body_mm": [
+   0.62,
+   0.32,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.215,
+    0,
+    0.31,
+    0.3
+   ],
+   [
+    2,
+    0.215,
+    0,
+    0.31,
+    0.3
+   ]
+  ],
+  "loc": "case outline 152AF \"Recommended mounting footprint\": pads 0.31 x 0.30 mm, 0.74 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "typ": 7.0,
+   "max": 7.8,
+   "cond": "1 mA, before the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vhold_V": {
+   "typ": 1.15,
+   "cond": "after the snapback",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ihold_A": {
+   "typ": 0.02,
+   "cond": "holding current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.5,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.62,
+   "cond": "pin 1 to pin 2, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 0.59,
+   "cond": "pin 2 to pin 1, TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "typ": 8.2,
+   "cond": "5 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.25,
+   "max": 0.55,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 5.0,
+   "cond": "8/20 us, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 6.5,
+   "cond": "8 A, 100 ns transmission line pulse, cathode to anode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 11.2,
+   "cond": "100 ns transmission line pulse, cathode to anode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     1.439
+    ],
+    [
+     1,
+     1.883
+    ],
+    [
+     2,
+     2.639
+    ],
+    [
+     3,
+     3.349
+    ],
+    [
+     4,
+     3.964
+    ],
+    [
+     5,
+     4.623
+    ],
+    [
+     6,
+     5.219
+    ],
+    [
+     8,
+     6.435
+    ],
+    [
+     10,
+     7.557
+    ],
+    [
+     12,
+     9.109
+    ],
+    [
+     14,
+     10.27
+    ],
+    [
+     16,
+     11.5
+    ],
+    [
+     18,
+     12.61
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, cathode to anode, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     0.8065
+    ],
+    [
+     1,
+     1.593
+    ],
+    [
+     2,
+     2.465
+    ],
+    [
+     3,
+     2.901
+    ],
+    [
+     4,
+     3.399
+    ],
+    [
+     5,
+     4.027
+    ],
+    [
+     6,
+     4.374
+    ],
+    [
+     8,
+     5.475
+    ],
+    [
+     10,
+     6.597
+    ],
+    [
+     12,
+     7.869
+    ],
+    [
+     14,
+     9.039
+    ],
+    [
+     16,
+     10.26
+    ],
+    [
+     18,
+     11.57
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, anode to cathode, typical, magnitudes",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.279
+    ],
+    [
+     0.07083,
+     0.2814
+    ],
+    [
+     0.2152,
+     0.2945
+    ],
+    [
+     0.4388,
+     0.2814
+    ],
+    [
+     0.7064,
+     0.2556
+    ],
+    [
+     0.8536,
+     0.2538
+    ],
+    [
+     0.9834,
+     0.262
+    ],
+    [
+     1.472,
+     0.3068
+    ],
+    [
+     2.025,
+     0.3383
+    ],
+    [
+     2.588,
+     0.3569
+    ],
+    [
+     3.485,
+     0.3679
+    ]
+   ],
+   "cond": "typical, Figure 1; the figure names no package",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "notes": [
+  "The part snaps back from VBR to 1.15 V (holding voltage, 20 mA) once it triggers: a line whose driver can hold more than that current above 1.15 V stays shorted."
+ ]
+}

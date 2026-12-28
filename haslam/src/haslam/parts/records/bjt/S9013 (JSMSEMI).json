@@ -1,0 +1,497 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S9013 (JSMSEMI)",
+ "manufacturer": "JSMSEMI",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "S9013 (JSMSEMI): 25 V 500 mA NPN transistor in TO-92; hFE 64-300 (IC 50 mA), VCE(sat) 0.6 V max (IC 500 mA, IB 50 mA), no SPICE model.",
+ "family": "JSMSEMI S9013 (JSMSEMI)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/231c178b964ef0353401c2f9b15ee81b.pdf?productCode=C2931497",
+   "revision": "undated; copy of LCSC part page C2931497",
+   "retrieved": "2026-12-25",
+   "sha256": "6a37121cedb674c1d00b2ffee7b056ff6b8002504bc75ba25d8a1cb021334c93"
+  }
+ ],
+ "package": {
+  "name": "TO-92 (JSMSEMI)",
+  "body_mm": [
+   4.55,
+   3.5,
+   4.7
+  ],
+  "pins": {
+   "1": "E",
+   "2": "B",
+   "3": "C"
+  },
+  "loc": "p. 1 outline and pin list; the height is the nominal value plus its tolerance",
+  "note": "Through-hole; pitch 1.27.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 25.0,
+   "cond": "collector to emitter, base open (breakdown voltage at IC 1 mA)",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base (breakdown voltage at IE 100 uA)",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 40.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "collector current (ICM)",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 64.0,
+   "max": 300.0,
+   "cond": "IC 50 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.05,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_500mA_ratio": {
+   "min": 40.0,
+   "cond": "IC 500 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.6,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.5,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.2,
+   "cond": "IC 500 mA, IB 50 mA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 150.0,
+   "cond": "IC 20 mA, VCE 6 V, f 30 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 40 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.001,
+     74.98
+    ],
+    [
+     0.002429,
+     90.01
+    ],
+    [
+     0.004579,
+     102.4
+    ],
+    [
+     0.005976,
+     107.4
+    ],
+    [
+     0.008047,
+     112.3
+    ],
+    [
+     0.01203,
+     116.8
+    ],
+    [
+     0.0134,
+     117.5
+    ],
+    [
+     0.04472,
+     120.5
+    ],
+    [
+     0.06703,
+     119.8
+    ],
+    [
+     0.1202,
+     116.7
+    ],
+    [
+     0.2003,
+     108.9
+    ],
+    [
+     0.2778,
+     99.72
+    ],
+    [
+     0.3795,
+     87.18
+    ],
+    [
+     0.406,
+     84.29
+    ],
+    [
+     0.4642,
+     78.7
+    ],
+    [
+     0.5671,
+     68.58
+    ],
+    [
+     0.6703,
+     59.8
+    ],
+    [
+     0.809,
+     48.53
+    ],
+    [
+     0.9118,
+     40.16
+    ],
+    [
+     0.9362,
+     38.25
+    ],
+    [
+     1.056,
+     29.84
+    ],
+    [
+     1.091,
+     27.65
+    ],
+    [
+     1.195,
+     21.93
+    ]
+   ],
+   "cond": "VCE 1 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 2",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vce_sat_vs_ic": {
+   "x": "ic_A",
+   "y": "vce_V",
+   "points": [
+    [
+     0.001,
+     0.01988
+    ],
+    [
+     0.00579,
+     0.01988
+    ],
+    [
+     0.007504,
+     0.02015
+    ],
+    [
+     0.008142,
+     0.02041
+    ],
+    [
+     0.01506,
+     0.02468
+    ],
+    [
+     0.02665,
+     0.02948
+    ],
+    [
+     0.03063,
+     0.03094
+    ],
+    [
+     0.06284,
+     0.04197
+    ],
+    [
+     0.08294,
+     0.04858
+    ],
+    [
+     0.1408,
+     0.06753
+    ],
+    [
+     0.2318,
+     0.0974
+    ],
+    [
+     0.3726,
+     0.1437
+    ],
+    [
+     0.4581,
+     0.1719
+    ],
+    [
+     0.5583,
+     0.2071
+    ],
+    [
+     0.811,
+     0.3054
+    ],
+    [
+     1.15,
+     0.4583
+    ],
+    [
+     1.604,
+     0.6961
+    ]
+   ],
+   "cond": "IC/IB 10, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 3",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.2% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "ft_vs_ic": {
+   "x": "ic_A",
+   "y": "ft_MHz",
+   "points": [
+    [
+     0.001,
+     59.95
+    ],
+    [
+     0.001822,
+     78.92
+    ],
+    [
+     0.003098,
+     100.7
+    ],
+    [
+     0.004421,
+     117.9
+    ],
+    [
+     0.005287,
+     127.2
+    ],
+    [
+     0.008642,
+     155.3
+    ],
+    [
+     0.01028,
+     164.9
+    ],
+    [
+     0.01227,
+     173.9
+    ],
+    [
+     0.0147,
+     181.9
+    ],
+    [
+     0.01764,
+     188.6
+    ],
+    [
+     0.02118,
+     193.7
+    ],
+    [
+     0.02541,
+     197.0
+    ],
+    [
+     0.03671,
+     199.7
+    ],
+    [
+     0.04017,
+     198.3
+    ],
+    [
+     0.06711,
+     183.8
+    ],
+    [
+     0.08893,
+     169.6
+    ],
+    [
+     0.1267,
+     145.3
+    ],
+    [
+     0.155,
+     128.9
+    ],
+    [
+     0.2148,
+     104.7
+    ],
+    [
+     0.2217,
+     102.4
+    ],
+    [
+     0.2934,
+     83.57
+    ],
+    [
+     0.3118,
+     79.72
+    ],
+    [
+     0.3636,
+     70.35
+    ],
+    [
+     0.4487,
+     57.93
+    ],
+    [
+     0.5084,
+     50.43
+    ],
+    [
+     0.5765,
+     43.09
+    ],
+    [
+     0.7013,
+     30.03
+    ]
+   ],
+   "cond": "VCE 6 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 4",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power rating only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws the base voltage in saturation only."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no capacitances."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Through-hole part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": [
+  "Sold in the gain groups D (64 to 91), E (78 to 112), F (96 to 135), G (112 to 166), H (144 to 202) and I (190 to 300) at 50 mA."
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N6467US",
+ "manufacturer": "Microchip (Microsemi)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "1N6467US: 40.3 V 500 W unidirectional TVS diode in B SQ-MELF; stand-off 40.3 V, clamps at 63.5 V max at 8 A (10/1000 us pulse).",
+ "family": "Microchip (Microsemi) 1N6461US to 1N6468US, TVS diode, 500 W 10/1000 us",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4df3e5bba7263d24545dac0ad1f72e14.pdf?productCode=C2628464",
+   "revision": "1N6461US - 1N6468US, T4-LDS-0286-1, Rev. 1 (4/24/13)",
+   "retrieved": "2026-12-25",
+   "sha256": "f8441142fa4798fc019d561884d37d078d66c03bb2b22b7542b594aca4fd3abe"
+  }
+ ],
+ "package": {
+  "name": "B SQ-MELF (Microsemi)",
+  "body_mm": [
+   5.4,
+   3.62,
+   3.76
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.77,
+    0,
+    1.78,
+    3.94
+   ],
+   [
+    2,
+    2.77,
+    0,
+    1.78,
+    3.94
+   ]
+  ],
+  "loc": "p. 6 \"Pad layout\": pads 1.78 x 3.94 mm, 7.32 mm over both; body middles, height maximum",
+  "note": "Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 40.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 43.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 2.0,
+   "cond": "40.3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 8.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_8_20us_A": {
+   "max": 45.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 500.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 175.0,
+   "cond": "junction and storage temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "ifsm_A": {
+   "max": 80.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.5,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 63.5,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     43.7
+    ],
+    [
+     8.0,
+     63.5
+    ]
+   ],
+   "cond": "10/1000 us pulse, maxima; the first point is the lowest VBR at its test current",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating in its tables."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only the resistance from junction to end cap, 20 K/W."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet gives no capacitance."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "JAN, JANTX and JANTXV before the number mark the military levels of the same type."
+ ]
+}

@@ -1,0 +1,296 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DTC143ZET1G",
+ "manufacturer": "onsemi",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "DTC143ZET1G: 50 V 100 mA NPN transistor with built-in 4.7 k ohm series and 47 k ohm base-emitter resistor in SC-75; hFE 80 min (IC 5 mA), VCE(sat) 0.25 V max, input on at 1.3 V.",
+ "family": "onsemi digital transistors (BRT), DTC143Z: R1 4.7 k ohm, R2 47 k ohm",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/dtc143z-d.pdf",
+   "revision": "DTC143Z/D, October, 2026, Rev. 8",
+   "retrieved": "2026-12-24",
+   "sha256": "c10f605f472ef83abe31c617ea013bab847ea471ea9e42871e1eb9f0b8c2b082"
+  }
+ ],
+ "package": {
+  "name": "SC-75 (SOT-416, onsemi CASE 463)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.5,
+    0.6475,
+    0.356,
+    0.508
+   ],
+   [
+    2,
+    0.5,
+    0.6475,
+    0.356,
+    0.508
+   ],
+   [
+    3,
+    0,
+    -0.6475,
+    0.356,
+    0.508
+   ]
+  ],
+  "pins": {
+   "1": "B (input, through R1)",
+   "2": "E",
+   "3": "C"
+  },
+  "src": "ds",
+  "loc": "p. 12 case outline 463 issue H: recommended mounting footprint: pads 0.356 x 0.508, columns 1.000 apart, 1.803 over both rows. Body D x E1 nominal, height A maximum. Pin functions from p. 1",
+  "note": "Top view, y down, origin at the pattern centre."
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "collector to emitter",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 50.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings"
+  },
+  "vi_fwd_max_V": {
+   "max": 30.0,
+   "cond": "input, forward: across R1 and the base",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings"
+  },
+  "vi_rev_max_V": {
+   "max": 5.0,
+   "cond": "input, reverse: across R1 and R2 or the emitter junction",
+   "src": "ds",
+   "loc": "p. 1 maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 80.0,
+   "typ": 200.0,
+   "cond": "IC 5.0 mA, VCE 10 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.25,
+   "cond": "IC 10 mA, IB 1.0 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vi_off_V": {
+   "max": 0.5,
+   "cond": "VCE 5.0 V, IC 100 uA; the part is off at or below this",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vi_off_typ_V": {
+   "typ": 0.6,
+   "cond": "VCE 5.0 V, IC 100 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vi_on_V": {
+   "min": 1.3,
+   "cond": "VCE 0.3 V, IC 5 mA; the part is on at or above this",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vi_on_typ_V": {
+   "typ": 0.9,
+   "cond": "VCE 0.3 V, IC 5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vol_V": {
+   "max": 0.2,
+   "cond": "VCC 5.0 V, VB 2.5 V, RL 1.0 k ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "voh_V": {
+   "min": 4.9,
+   "cond": "VCC 5.0 V, VB 0.5 V, RL 1.0 k ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 50 V, IE 0",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iceo_nA": {
+   "max": 500.0,
+   "cond": "VCE 50 V, IB 0",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 0.18,
+   "cond": "VEB 6.0 V, IC 0",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "r1_kohm": {
+   "min": 3.3,
+   "typ": 4.7,
+   "max": 6.1,
+   "cond": "built in, from the input pin to the base",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "r1_r2_ratio": {
+   "min": 0.08,
+   "typ": 0.1,
+   "max": 0.12,
+   "cond": "R1 divided by R2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "r2_kohm": {
+   "typ": 47.0,
+   "cond": "built in, from the base to the emitter; nominal, its spread is that of r1_kohm and r1_r2_ratio",
+   "src": "ds",
+   "loc": "p. 1 title"
+  },
+  "hfe_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "FR-4 board, minimum pad, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics, SC-75"
+  },
+  "theta_ja_K_W": {
+   "max": 600.0,
+   "cond": "FR-4 board, minimum pad",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics, SC-75"
+  },
+  "pd_1in_pad_W": {
+   "max": 0.3,
+   "cond": "FR-4 board, 1.0 x 1.0 inch pad, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics, SC-75"
+  },
+  "theta_ja_1in_pad_K_W": {
+   "max": 400.0,
+   "cond": "FR-4 board, 1.0 x 1.0 inch pad",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics, SC-75"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics, SC-75"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The gain figure could not be read as three curves."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The capacitance figure could not be read."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Not in the table; the figure could not be read."
+  },
+  {
+   "key": "vebo_max_V",
+   "reason": "The base is not a pin; the reverse limit of the input is vi_rev_max_V."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The base is behind R1; the input voltages are vi_off_V and vi_on_V."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The base is behind R1; the input voltage against current is drawn, but was not read."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The curves of the three temperatures lie on each other in the figure and were not told apart."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives no transition frequency."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives no input capacitance."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no model; none was looked up."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "hFE, the saturation voltage and the input voltages are those of the whole part, its resistors included."
+ ]
+}

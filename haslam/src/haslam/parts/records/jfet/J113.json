@@ -1,0 +1,195 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "J113",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "J113: N-channel JFET switch, 35 V, TO-92-3 (onsemi CASE 135AN).",
+ "family": "onsemi MMBFJ111 to 113 and J111 to 113, N-channel JFET switch",
+ "variants": [
+  {
+   "mpn": "MMBFJ111",
+   "note": "own record"
+  },
+  {
+   "mpn": "MMBFJ112",
+   "note": "own record"
+  },
+  {
+   "mpn": "MMBFJ113",
+   "note": "own record"
+  },
+  {
+   "mpn": "J113",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbfj113-d.pdf",
+   "revision": "March, 2023 − Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "75e75d0af58d59f8d0dfa8e0b8db6071400c0b5162a4d4ca5d83080be1eb8233"
+  }
+ ],
+ "package": {
+  "name": "TO-92-3 (onsemi CASE 135AN)",
+  "body_mm": [
+   4.76,
+   3.62,
+   5.33
+  ],
+  "pins": {
+   "1": "D",
+   "2": "S",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 7 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 35.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.5,
+   "max": 3.0,
+   "cond": "VDS 5 V, ID 1 µA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 2.0,
+   "cond": "VDS 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 15 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "max": 100.0,
+   "cond": "VGS 0, VDS up to 0.1 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "max": 5.0,
+   "cond": "drain-gate off capacitance, VDS 0, VGS -10 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     21.0
+    ],
+    [
+     0.1208,
+     17.64
+    ],
+    [
+     0.2626,
+     14.35
+    ],
+    [
+     0.4327,
+     10.9
+    ],
+    [
+     0.6103,
+     8.197
+    ],
+    [
+     0.7805,
+     5.958
+    ],
+    [
+     0.9371,
+     4.063
+    ],
+    [
+     1.133,
+     1.924
+    ],
+    [
+     1.379,
+     0.0
+    ]
+   ],
+   "cond": "VDS 15 V, 25 C, a part with VGS(off) 2.0 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "gfs_S",
+   "reason": "The sheet gives the transconductance only in figures."
+  },
+  {
+   "key": "ciss_pF",
+   "reason": "The sheet gives the drain-gate and source-gate capacitances, 28 pF together on and 5 pF each off, all maxima."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "Only in Figure 12."
+  },
+  {
+   "key": "id_vs_vds",
+   "reason": "Figure 1 is cut at 10 mA, below the curve at VGS 0."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

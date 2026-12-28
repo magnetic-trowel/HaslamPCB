@@ -1,0 +1,1596 @@
+# defaults
+maker: Diodes Incorporated
+
+# 2N7002DW-7-F
+file: lcsc/C83571
+polarity: N
+package: DI_SOT363_DUAL
+pkg_page: 5
+revision: DS30120 Rev. 22 - 2, October 2021
+family: Diodes Incorporated 2N7002 series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ribbons': 'centre', 'temp': '10/0.5 5/0.05', 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 4 has a normalized axis and a curve for each drain current; it was not digitized.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'figures': {'rds_t': (4, 2, 'Figure 3 On-Resistance vs. Junction Temperature')}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|continuous, TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|60/70/|1|VGS 0 V, ID 10 uA
+vgs_th_V|3|1.0//2.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//10|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1.0|1|VDS 60 V, VGS 0 V, TJ 25 C
+idss_125C_uA|3|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|3|/3.2/7.5|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_10V_125C_mohm|3|/4.4/13.5|1000|VGS 10 V, ID 0.5 A, TJ 125 C
+gfs_S|3|80//|0.001|VDS 10 V, ID 0.2 A
+body_diode_vf_V|3|/0.78/1.5|1|IS 0.115 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/22/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/11/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/2.0/5.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|3|/7.0/20|1|VDS 30 V, VGS 10 V, ID 0.2 A, RL 150 ohm, RG 25 ohm
+td_off_ns|3|/11.0/20|1|VDS 30 V, VGS 10 V, ID 0.2 A, RL 150 ohm, RG 25 ohm
+vgs_max_transient_V|2|//±40|1|pulsed
+id_A|2|//0.23|1|continuous, TA 25 C, VGS 5 V, 1 in square of 2 oz Cu
+id_70C_A|2|//0.18|1|continuous, TA 70 C, VGS 5 V, 1 in square of 2 oz Cu
+id_100C_A|2|//0.14|1|continuous, TA 100 C, VGS 5 V, 1 in square of 2 oz Cu
+is_A|2|//0.23|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//0.8|1|pulsed
+pd_W|2|//0.4|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//0.25|1|TA 70 C, 1 in square of 2 oz Cu
+pd_100C_W|2|//0.15|1|TA 100 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.31|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.2|1|TA 70 C, minimum pads
+pd_min_pad_100C_W|2|//0.12|1|TA 100 C, minimum pads
+theta_ja_K_W|2|//318|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//410|1|junction to ambient, minimum pads
+theta_jc_K_W|2|//135|1|junction to case
+
+# 2N7002W-7-F
+file: lcsc/C139444
+polarity: N
+package: DI_SOT323
+pkg_page: 4
+revision: DS30099 Rev. 17 - 2, August 2021
+family: Diodes Incorporated 2N7002 series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|continuous, TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60/70/|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 60 V, VGS 0 V, TJ 25 C
+idss_125C_uA|2|//500|1|VDS 60 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/1.8/7.5|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_10V_125C_mohm|2|/2.6/13.5|1000|VGS 10 V, ID 0.5 A, TJ 125 C
+gfs_S|2|80//|0.001|VDS 10 V, ID 0.2 A
+ciss_pF|2|/22/50|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/11/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.0/5.0|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/7.0/20|1|VDS 30 V, VGS 10 V, ID 0.2 A, RL 150 ohm, RG 25 ohm
+td_off_ns|2|/11/20|1|VDS 30 V, VGS 10 V, ID 0.2 A, RL 150 ohm, RG 25 ohm
+vgs_max_transient_V|2|//±40|1|pulsed
+id_A|2|//115|0.001|continuous, TA 25 C, 1.0 in x 0.75 in FR-4 board
+id_100C_A|2|//73|0.001|continuous, TA 100 C, 1.0 in x 0.75 in FR-4 board
+idm_A|2|//800|0.001|pulsed
+pd_W|2|//200|0.001|TA 25 C, 1.0 in x 0.75 in FR-4 board
+theta_ja_K_W|2|//625|1|junction to ambient, 1.0 in x 0.75 in FR-4 board
+
+# BSS127S-7
+file: lcsc/C154890
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 6
+revision: DS35476 Rev. 8 - 2, October 2019
+family: Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'ribbons': 'centre', 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 125, 85, 25, -55), 'temp': '10/0.016', 'figures': {'rds_t': (4, 3, 'Figure 4 On-Resistance Variation with Temperature'), 'cap': (5, 2, 'Figure 9 Typical Junction Capacitance')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 4 could not be read curve by curve.', 'cap': 'The capacitance figure on p. 5 and the table disagree (coss_pF: figure 3.197, table 2.2); the curve is left out.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.', 'diode': 'The current axis of the figure on p. 4 is printed "A" from 1 to 100, for a part rated 0.16 A pulsed; no other number of the sheet proves the scale, so the curves are left out.'}}
+ambiguity: figure|body_diode_vf_V|p. 4, Figure 6: source current axis 1 to 100 "A"; p. 2: 0.16 A pulsed, VSD 1.5 V max at 16 mA; the transfer figure beside it has mA|the curves are left out
+vds_max_V|2|//600|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|3//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//0.1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|3|/80/160|1000|VGS 10 V, ID 16 mA, TJ 25 C
+rds_on_5V_mohm|3|/95/190|1000|VGS 5 V, ID 16 mA, TJ 25 C
+gfs_S|3|/76/|0.001|VDS 10 V, ID 16 mA
+body_diode_vf_V|3|//1.5|1|IS 16 mA, VGS 0 V, TJ 25 C
+ciss_pF|3|/21.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|3|/2.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|3|/0.3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|3|/1.08/|1|VDS 300 V, ID 10 mA, VGS 10 V
+qgs_nC|3|/0.08/|1|VDS 300 V, ID 10 mA, VGS 10 V
+qgd_nC|3|/0.50/|1|VDS 300 V, ID 10 mA, VGS 10 V
+td_on_ns|3|/5.0/|1|VDS 300 V, VGS 10 V, ID 10 mA, RG 6 ohm
+tr_ns|3|/7.2/|1|VDS 300 V, VGS 10 V, ID 10 mA, RG 6 ohm
+td_off_ns|3|/28.7/|1|VDS 300 V, VGS 10 V, ID 10 mA, RG 6 ohm
+tf_ns|3|/168/|1|VDS 300 V, VGS 10 V, ID 10 mA, RG 6 ohm
+trr_ns|3|/131/|1|IF 16 mA, di/dt 100 A/us, VR 300 V
+qrr_nC|3|/32/|1|IF 16 mA, di/dt 100 A/us, VR 300 V
+id_A|2|//70|0.001|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//55|0.001|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_min_pad_A|2|//50|0.001|continuous, TA 25 C, VGS 10 V, minimum pads
+id_min_pad_70C_A|2|//40|0.001|continuous, TA 70 C, VGS 10 V, minimum pads
+idm_A|2|//0.16|1|pulsed
+pd_W|2|//1.25|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.61|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//100|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//204|1|junction to ambient, minimum pads
+
+# BSS138DW-7-F
+file: lcsc/C154900
+polarity: N
+package: DI_SOT363_DUAL
+pkg_page: 5
+revision: DS30203 Rev. 16 - 2, September 2021
+family: Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'tol': 0.02, 'ribbons': 'centre', 'temp': '10/0.5 4.5/0.075', 'diode_t': (None,), 'figures': {'rds_t': (3, 2, 'Fig. 3 Drain-Source On Resistance vs. Junction Temperature'), 'diode': (4, 2, 'Fig. 9 Body Diode Current vs. Body Diode Voltage'), 'cap': (4, 3, 'Fig. 10 Capacitance vs. Drain-Source Voltage')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//50|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50/75/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5/1.2/1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//0.5|1|VDS 50 V, VGS 0 V
+rds_on_mohm|2|/1.4/3.5|1000|VGS 10 V, ID 0.22 A, TJ 25 C
+gfs_S|2|100//|0.001|VDS 25 V, ID 0.2 A
+ciss_pF|2|//50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|//8.0|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//20|1|VDS 30 V, ID 0.2 A, RG 50 ohm
+td_off_ns|2|//20|1|VDS 30 V, ID 0.2 A, RG 50 ohm
+id_A|2|//200|0.001|continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+pd_W|2|//200|0.001|TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+theta_ja_K_W|2|//625|1|junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads
+
+# BSS84-7-F
+file: lcsc/C85202
+polarity: P
+package: DI_SOT23
+pkg_page: 5
+revision: DS30149 Rev. 26 - 2, July 2024
+family: Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'vgs_t': (25, 125), 'temp': '10/0.13', 'gate_at': 'VDS 10 V, ID 0.1 A', 'figures': {'rds_v': (3, 3, 'Fig. 4 On-Resistance vs. Gate-Source Voltage'), 'rds_t': (3, 4, 'Fig. 5 On-Resistance vs. Junction Temperature'), 'cap': (4, 0, 'Fig. 7 Typical Junction Capacitance'), 'gate': (4, 1, 'Fig. 8 Gate Charge')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.'}}
+vds_max_V|2|//50|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8//2.0|1|VDS = VGS, ID 1 mA
+igss_nA|2|//10|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 50 V, VGS 0 V, TJ 25 C
+idss_125C_uA|2|//2|1|VDS 50 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/3.2/10|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|2|0.05//|1|VDS 25 V, ID 0.1 A
+ciss_pF|2|/24.6/45|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/4.7/25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.8/12|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.28/|1|VDS 10 V, ID 0.1 A, VGS 4.5 V
+qg_10V_nC|2|/0.59/|1|VDS 10 V, ID 0.1 A, VGS 10 V
+qgs_nC|2|/0.09/|1|VDS 10 V, ID 0.1 A, VGS 10 V
+qgd_nC|2|/0.08/|1|VDS 10 V, ID 0.1 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm
+td_off_ns|2|/18/|1|VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm
+rg_ohm|2|/916/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//130|0.001|continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+idm_A|2|//1.2|1|pulsed
+pd_W|2|//300|0.001|TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+theta_ja_K_W|2|//417|1|junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads
+
+# BSS84DW-7-F
+file: lcsc/C161617
+polarity: P
+package: DI_SOT363_DUAL
+pkg_page: 4
+revision: DS30204 Rev. 20 - 2, September 2021
+family: Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|2|//50|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50/75/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8/1.6/2.0|1|VDS = VGS, ID 1 mA
+igss_nA|2|//10|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 50 V, VGS 0 V, TJ 25 C
+idss_125C_uA|2|//2|1|VDS 50 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/6/10|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|2|0.05//|1|VDS 25 V, ID 0.1 A
+ciss_pF|2|//45|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|//12|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm
+td_off_ns|2|/18/|1|VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm
+id_A|2|//130|0.001|continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+pd_W|2|//300|0.001|TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+theta_ja_K_W|2|//417|1|junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads
+
+# BSS84W-7-F
+file: lcsc/C110490
+polarity: P
+package: DI_SOT323
+pkg_page: 4
+revision: DS30205 Rev. 21 - 2, September 2021
+family: Diodes Incorporated BSS series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|2|//50|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|50/75/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8/1.6/2.0|1|VDS = VGS, ID 1 mA
+igss_nA|2|//10|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 50 V, VGS 0 V, TJ 25 C
+idss_125C_uA|2|//2|1|VDS 50 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/6/10|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|2|0.05//|1|VDS 25 V, ID 0.1 A
+ciss_pF|2|//45|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|//25|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|//12|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm
+td_off_ns|2|/18/|1|VDS 30 V, VGS 10 V, ID 0.27 A, RG 50 ohm
+id_A|2|//130|0.001|continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+idm_A|2|//1|1|pulsed
+pd_W|2|//200|0.001|TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+theta_ja_K_W|2|//625|1|junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads
+
+# DMG1012UW-7
+file: lcsc/C156390
+polarity: N
+package: DI_SOT323
+pkg_page: 5
+revision: DS31859 Rev. 6 - 2, July 2021
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'ribbons': 'centre', 'temp': '2.5/0.5 4.5/1.0', 'diode_t': (25,), 'figures': {'rds_t': (3, 4, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (4, 1, 'Fig. 8 Diode Forward Voltage vs. Current'), 'cap': (4, 2, 'Fig. 9 Typical Capacitance')}, 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The sheet has no gate-charge figure.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±6|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//1.0|1000|VGS 4.5 V, VDS 0 V
+idss_uA|2|//100|0.001|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/0.3/0.45|1000|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.4/0.6|1000|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.5/0.75|1000|VGS 1.8 V, ID 0.35 A, TJ 25 C
+gfs_S|2|/1.4/|1|VDS 10 V, ID 0.4 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/60.67/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/9.68/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5.37/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/736.6/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgs_nC|2|/93.6/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgd_nC|2|/116.6/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|2|/5.1/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tr_ns|2|/7.4/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+td_off_ns|2|/26.7/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tf_ns|2|/12.3/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+id_A|2|//1.0|1|continuous, TA 25 C, minimum pads
+id_85C_A|2|//0.64|1|continuous, TA 85 C, minimum pads
+idm_A|2|//6|1|pulsed
+pd_W|2|//0.29|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//425|1|junction to ambient, minimum pads
+
+# DMG1013T-7
+file: lcsc/C96676
+polarity: P
+package: DI_SOT523
+pkg_page: 7
+revision: DS31784 Rev. 7 - 2, June 2024
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'cold': (4.5, 2.5), 'ribbons': 'centre', 'temp': '2.5/0.5 4.5/1', 'diode_t': (None,), 'figures': {'rds_t': (4, 4, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (5, 1, 'Fig. 8 Diode Forward Voltage vs. Current'), 'cap': (5, 2, 'Fig. 9 Typical Total Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±6|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.5//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|3|//2.0|1000|VGS 4.5 V, VDS 0 V
+idss_uA|3|//100|0.001|VDS 20 V, VGS 0 V
+rds_on_mohm|3|/0.5/0.7|1000|VGS 4.5 V, ID 0.35 A, TJ 25 C
+rds_on_2V5_mohm|3|/0.7/0.9|1000|VGS 2.5 V, ID 0.3 A, TJ 25 C
+rds_on_1V8_mohm|3|/1.0/1.3|1000|VGS 1.8 V, ID 0.15 A, TJ 25 C
+gfs_S|3|/0.9/|1|VDS 10 V, ID 0.25 A
+body_diode_vf_V|3|/0.8/1.2|1|IS 0.15 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/59.76/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|3|/12.07/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|3|/6.36/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|3|/580/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgs_nC|3|/104/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qgd_nC|3|/125/|0.001|VDS 10 V, ID 0.25 A, VGS 4.5 V
+td_on_ns|3|/5.1/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tr_ns|3|/8.1/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+td_off_ns|3|/28.4/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+tf_ns|3|/20.7/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RL 47 ohm, RG 10 ohm
+id_A|2|//0.46|1|continuous, TA 25 C, minimum pads
+id_85C_A|2|//0.33|1|continuous, TA 85 C, minimum pads
+idm_A|2|//6|1|pulsed
+pd_W|2|//0.27|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//461|1|junction to ambient, minimum pads
+
+# DMG2302U-7
+file: lcsc/C96613
+note_status: The sheet carries the mark "NOT RECOMMENDED FOR NEW DESIGN, USE DMN2056U".
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 5
+revision: DS31838 Rev. 5 - 3, October 2017
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'cold': (2.5, 4.5), 'ribbons': 'centre', 'temp': '2.5/5 4.5/10', 'diode_t': (25,), 'ends': {(4, 197.5, 408): (('linear', 0, 20), ('log', 10, 1000))}, 'figures': {'rds_t': (3, 4, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (4, 1, 'Fig. 8 Diode Forward Voltage vs. Current'), 'cap': (4, 2, 'Fig. 9 Typical Capacitance')}, 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The sheet has no gate-charge figure.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±8|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.4//1.0|1|VDS = VGS, ID 50 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//100|0.001|VDS 16 V, VGS 0 V
+rds_on_mohm|2|//90|1|VGS 4.5 V, ID 3.6 A, TJ 25 C
+rds_on_2V5_mohm|2|//120|1|VGS 2.5 V, ID 3.1 A, TJ 25 C
+gfs_S|2|/13/|1|VDS 5 V, ID 3.6 A
+body_diode_vf_V|2|/0.75/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/594.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/64.5/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/57.7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.0/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgs_nC|2|/0.9/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgd_nC|2|/1.4/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+td_on_ns|2|/7.4/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+tr_ns|2|/9.8/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+td_off_ns|2|/28.1/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+tf_ns|2|/6.7/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+rg_ohm|2|/1.5/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//4.2|1|continuous, TA 25 C, minimum pads
+id_70C_A|2|//3.4|1|continuous, TA 70 C, minimum pads
+idm_A|2|//27|1|pulsed
+pd_W|2|//1.4|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.8|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//91|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//156|1|junction to ambient, minimum pads
+
+# DMG2302UK-7
+file: lcsc/C460977
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 6
+revision: DS38439 Rev. 2 - 2, January 2016
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/3.6 2.5/3.1', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 10 V, ID 3.6 A', 'figures': {'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Junction Temperature'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_v': 'Figure 4 draws RDS(on) against VGS for two drain currents whose curves run into one another; not read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±12|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.3/0.6/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 10 V, VDS 0 V
+idss_uA|2|//10|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/61/90|1|VGS 4.5 V, ID 3.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/80/120|1|VGS 2.5 V, ID 3.1 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/130/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/26/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/18/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.4/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qg_10V_nC|2|/2.8/|1|VDS 10 V, ID 3.6 A, VGS 10 V
+qgs_nC|2|/0.1/|1|VDS 10 V, ID 3.6 A, VGS 10 V
+qgd_nC|2|/0.5/|1|VDS 10 V, ID 3.6 A, VGS 10 V
+td_on_ns|2|/0.6/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+tr_ns|2|/2.7/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+td_off_ns|2|/4.2/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+tf_ns|2|/1.7/|1|VDS 10 V, VGS 4.5 V, RL 2.78 ohm, RG 1 ohm
+trr_ns|2|/5.3/|1|IF 3.6 A, di/dt 100 A/us
+qrr_nC|2|/0.5/|1|IF 3.6 A, di/dt 100 A/us
+rg_ohm|2|/2.7/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//2.8|1|continuous, TA 25 C, VGS 4.5 V, 1 in square of 2 oz Cu
+id_70C_A|2|//2.2|1|continuous, TA 70 C, VGS 4.5 V, 1 in square of 2 oz Cu
+is_A|2|//1.1|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//12|1|pulsed
+pd_W|2|//1.1|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.66|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//115|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//192|1|junction to ambient, minimum pads
+
+# DMG3406L-7
+file: lcsc/C460978
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 5
+revision: DS37639 Rev. 2 - 2, January 2015
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'temp': '10/5 4.5/3', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 15 V, ID 3.6 A', 'figures': {'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Temperature'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_v': 'Figure 4 draws RDS(on) against VGS for two drain currents whose curves run into one another; not read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/25/50|1|VGS 10 V, ID 3.6 A, TJ 25 C
+rds_on_mohm|2|/31/70|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+body_diode_vf_V|2|/0.75/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/495/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/43/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.3/|1|VDS 15 V, ID 3.6 A, VGS 4.5 V
+qg_10V_nC|2|/11.2/|1|VDS 15 V, ID 3.6 A, VGS 10 V
+qgs_nC|2|/1.2/|1|VDS 15 V, ID 3.6 A, VGS 10 V
+qgd_nC|2|/1.9/|1|VDS 15 V, ID 3.6 A, VGS 10 V
+td_on_ns|2|/2.3/|1|VDS 15 V, VGS 10 V, RL 2.2 ohm, RG 3 ohm
+tr_ns|2|/3.3/|1|VDS 15 V, VGS 10 V, RL 2.2 ohm, RG 3 ohm
+td_off_ns|2|/10.3/|1|VDS 15 V, VGS 10 V, RL 2.2 ohm, RG 3 ohm
+tf_ns|2|/2.3/|1|VDS 15 V, VGS 10 V, RL 2.2 ohm, RG 3 ohm
+rg_ohm|2|/2.0/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//3.6|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//2.9|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+is_A|2|//1.4|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//30|1|pulsed
+pd_W|2|//1.4|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.77|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//90|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//164|1|junction to ambient, minimum pads
+
+# DMG4800LSD-13
+file: lcsc/C116642
+polarity: N
+package: DI_SO8B_DUAL
+pkg_page: 7
+revision: DS31858 Rev. 8 - 2, August 2022
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ribbons': 'centre', 'temp': '4.5/10&10/11.6', 'diode_t': (None,), 'figures': {'rds_t': (4, 4, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (5, 1, 'Fig. 8 Diode Forward Voltage vs. Current'), 'gate': (5, 3, 'Fig. 10 Total Gate Charge')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.8//1.6|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1.0|1|VDS 30 V, VGS 0 V
+rds_on_mohm|3|/12/16|1|VGS 10 V, ID 9 A, TJ 25 C
+rds_on_4V5_mohm|3|/16/22|1|VGS 4.5 V, ID 7 A, TJ 25 C
+gfs_S|3|/8/|1|VDS 10 V, ID 9 A
+body_diode_vf_V|3|/0.72/0.94|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/798/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|3|/128/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|3|/122/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|3|/8.56/|1|VDS 15 V, ID 9 A, VGS 5 V
+qgs_nC|3|/1.8/|1|VDS 15 V, ID 9 A, VGS 5 V
+qgd_nC|3|/2.5/|1|VDS 15 V, ID 9 A, VGS 5 V
+td_on_ns|3|/5.03/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|3|/4.50/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|3|/26.33/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|3|/8.55/|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+rg_ohm|3|/1.37/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//7.5|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//6|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_10s_A|2|//9.8|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//7.7|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+is_A|2|//2|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//42|1|pulsed
+pd_W|2|//1.5|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//1.17|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//83|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//49|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//107|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//61|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//14.5|1|junction to case
+
+# DMG4822SSD-13
+file: lcsc/C212299
+polarity: N
+package: DI_SO8B_DUAL
+pkg_page: 6
+revision: DS35403 Rev. 3 - 2, May 2019
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'tol': 0.02, 'ribbons': 'centre', 'temp': '10/10 4.5/5', 'diode_t': (None,), 'gate_at': 'VDS 15 V, ID 10 A', 'figures': {'rds_t': (3, 3, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (4, 1, 'Fig.8 Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Fig. 10 Typical Junction Capacitance'), 'gate': (4, 4, 'Fig. 11 Gate Charge')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/13.4/20|1|VGS 10 V, ID 8.5 A, TJ 25 C
+rds_on_mohm|2|/19.5/31|1|VGS 4.5 V, ID 6 A, TJ 25 C
+gfs_S|2|/20/|0.001|VDS 5 V, ID 8.5 A
+body_diode_vf_V|2|/0.4/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/478.9/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/96.7/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/61.4/|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5/|1|VDS 15 V, ID 8.5 A, VGS 4.5 V
+qg_10V_nC|2|/10.5/|1|VDS 15 V, ID 8.5 A, VGS 10 V
+qgs_nC|2|/1.8/|1|VDS 15 V, ID 8.5 A, VGS 10 V
+qgd_nC|2|/1.6/|1|VDS 15 V, ID 8.5 A, VGS 10 V
+td_on_ns|2|/2.9/|1|VDS 15 V, VGS 10 V, RL 1.8 ohm, RG 3 ohm
+tr_ns|2|/7.9/|1|VDS 15 V, VGS 10 V, RL 1.8 ohm, RG 3 ohm
+td_off_ns|2|/14.6/|1|VDS 15 V, VGS 10 V, RL 1.8 ohm, RG 3 ohm
+tf_ns|2|/3.1/|1|VDS 15 V, VGS 10 V, RL 1.8 ohm, RG 3 ohm
+rg_ohm|2|/1.1/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//10|1|continuous, TA 25 C, VGS 10 V, minimum pads
+id_85C_A|2|//6.6|1|continuous, TA 85 C, VGS 10 V, minimum pads
+idm_A|2|//60|1|pulsed
+pd_W|2|//1.42|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//88.4|1|junction to ambient, minimum pads
+
+# DMG7430LFG-7
+file: lcsc/C212330
+polarity: N
+package: DI_PDI3333
+pkg_page: 7
+revision: DS35497 Rev. 9 - 2, November 2023
+family: Diodes Incorporated DMG series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'cold': (4.5, 10), 'ribbons': 'centre', 'ends': {(5, 459.8, 615.2): (('linear', -50.0, 150.0), ('linear', 0.6, 1.8))}, 'temp': '10/20 4.5/10', 'diode_t': (None,), 'figures': {'rds_t': (5, 5, 'Fig. 9 On-Resistance Variation with Temperature'), 'diode': (6, 2, 'Fig.12 Diode Forward Voltage vs. Current'), 'cap': (6, 3, 'Fig. 13 Typical Junction Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|1.4//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|4|/7/11|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_mohm|4|/11/15|1|VGS 4.5 V, ID 20 A, TJ 25 C
+gfs_S|4|/74/|1|VDS 5 V, ID 20 A
+body_diode_vf_V|4|/0.75/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/1281/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|4|/145/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|4|/125/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|4|/12.5/|1|VDS 15 V, ID 12 A, VGS 4.5 V
+qg_10V_nC|4|/26.7/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgs_nC|4|/3.6/|1|VDS 15 V, ID 12 A, VGS 10 V
+qgd_nC|4|/4.4/|1|VDS 15 V, ID 12 A, VGS 10 V
+td_on_ns|4|/5.2/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tr_ns|4|/21.2/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+td_off_ns|4|/22.3/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+tf_ns|4|/5.1/|1|VDS 15 V, VGS 10 V, RL 1.25 ohm, RG 3 ohm
+trr_ns|4|/8.5/|1|IF 12 A, di/dt 500 A/us
+qrr_nC|4|/7.0/|1|IF 12 A, di/dt 500 A/us
+rg_ohm|4|/1.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//10.5|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//8.5|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_10s_A|2|//14|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//11|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+is_A|2|//3|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//90|1|pulsed
+pd_W|2|//2.2|1|TA 25 C, 1 in square of 2 oz Cu
+pd_10s_W|2|//3.5|1|TA 25 C, 1 in square of 2 oz Cu, t < 10 s
+pd_min_pad_W|2|//0.9|1|TA 25 C, minimum pads
+pd_min_pad_10s_W|2|//1.5|1|TA 25 C, minimum pads, t < 10 s
+theta_ja_K_W|2|//59|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//33|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//142|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//78|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//11|1|junction to case
+
+# DMN1019USN-7
+file: lcsc/C145103
+polarity: N
+package: DI_SC59
+pkg_page: 5
+revision: DS36999 Rev. 2 - 2, May 2014
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'cold': (1.5, 4.5, 2.5), 'ribbons': 'centre', 'crossing': 'vertices', 'temp': '2.5/9 4.5/9.7 1.5/4.5', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 4 V, ID 10 A', 'figures': {'rds_t': (3, 5, 'Figure 6 On-Resistance Variation with Temperature'), 'cap': (4, 3, 'Figure 10 Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11 Gate Charge')}, 'skip': {'diode': 'Figure 9 on p. 4 draws five curves as short pieces that run together near the foot; they could not be told apart.', 'rds_v': 'Figure 4 draws RDS(on) against VGS for three drain currents whose curves run into one another; not read.'}}
+vds_max_V|2|//12|1|TA 25 C
+vgs_max_V|2|//±8|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.35/0.53/0.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//2|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 12 V, VGS 0 V
+rds_on_mohm|2|/7/10|1|VGS 4.5 V, ID 9.7 A, TJ 25 C
+rds_on_2V5_mohm|2|/8/12|1|VGS 2.5 V, ID 9 A, TJ 25 C
+rds_on_1V8_mohm|2|/10/14|1|VGS 1.8 V, ID 8.1 A, TJ 25 C
+rds_on_1V5_mohm|2|/14/18|1|VGS 1.5 V, ID 4.5 A, TJ 25 C
+rds_on_1V2_mohm|2|/28/41|1|VGS 1.2 V, ID 2.4 A, TJ 25 C
+gfs_S|2|/28/|1|VDS 4 V, ID 9.7 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2426/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/396/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/375/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_8V_nC|2|/50.6/|1|VDS 4 V, ID 10 A, VGS 8 V
+qg_nC|2|/27.3/|1|VDS 4 V, ID 10 A, VGS 4.5 V
+qgs_nC|2|/3.4/|1|VDS 4 V, ID 10 A
+qgd_nC|2|/5.2/|1|VDS 4 V, ID 10 A
+td_on_ns|2|/7.6/|1|VDS 4 V, VGS 5 V, ID 10 A, RL 0.4 ohm, RG 1 ohm
+td_off_ns|2|/22.2/|1|VDS 4 V, VGS 5 V, ID 10 A, RL 0.4 ohm, RG 1 ohm
+tr_ns|2|/57.6/|1|VDS 4 V, VGS 5 V, ID 10 A, RL 0.4 ohm, RG 1 ohm
+tf_ns|2|/16.8/|1|VDS 4 V, VGS 5 V, ID 10 A, RL 0.4 ohm, RG 1 ohm
+rg_ohm|2|/1.1/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//9.3|1|continuous, TA 25 C, VGS 4.5 V, 1 in square of 2 oz Cu
+id_70C_A|2|//7.4|1|continuous, TA 70 C, VGS 4.5 V, 1 in square of 2 oz Cu
+id_10s_A|2|//11|1|continuous, TA 25 C, VGS 4.5 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//8.8|1|continuous, TA 70 C, VGS 4.5 V, 1 in square of 2 oz Cu, t < 10 s
+is_A|2|//2|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//70|1|pulsed
+pd_10s_W|2|//1.2|1|TA 25 C, 1 in square of 2 oz Cu, t < 10 s
+pd_10s_70C_W|2|//0.83|1|TA 70 C, 1 in square of 2 oz Cu, t < 10 s
+pd_min_pad_10s_W|2|//0.68|1|TA 25 C, minimum pads, t < 10 s
+pd_min_pad_10s_70C_W|2|//0.4|1|TA 70 C, minimum pads, t < 10 s
+theta_ja_K_W|2|//96|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//68|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//160|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//115|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//18|1|junction to case
+
+# DMN2004DWK-7
+file: lcsc/C156343
+polarity: N
+package: DI_SOT363_DUAL
+pkg_page: 6
+revision: DS30935 Rev. 8 - 2, October 2020
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'diode_t': (None,), 'temp': '4.5/1 2.5/0.5', 'gate_at': 'VDS 10 V, ID 0.25 A', 'figures': {'rds_t': (4, 1, 'Fig. 8 On-Resistance Variation with Temperature'), 'cap': (4, 5, 'Figure 12 Typical Junction Capacitance'), 'gate': (5, 0, 'Figure 13 Gate Charge')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±8|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.5//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//1|1000|VGS 4.5 V, VDS 0 V
+idss_uA|2|//1|1|VDS 16 V, VGS 0 V
+rds_on_mohm|2|/0.4/0.55|1000|VGS 4.5 V, ID 0.54 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.5/0.70|1000|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/0.7/0.9|1000|VGS 1.8 V, ID 0.35 A, TJ 25 C
+gfs_S|2|200//|0.001|VDS 10 V, ID 0.2 A
+body_diode_vf_V|2|0.5//1.4|1|IS 0.115 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/36/150|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/5.7/25|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/4.2/20|1|VDS 16 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.53/|1|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qg_8V_nC|2|/0.95/|1|VDS 10 V, ID 0.25 A, VGS 8 V
+qgs_nC|2|/0.08/|1|VDS 10 V, ID 0.25 A, VGS 8 V
+qgd_nC|2|/0.07/|1|VDS 10 V, ID 0.25 A, VGS 8 V
+td_on_ns|2|/4.1/|1|VDS 10 V, VGS 4.5 V, RL 47 ohm, RG 10 ohm
+tr_ns|2|/7.3/|1|VDS 10 V, VGS 4.5 V, RL 47 ohm, RG 10 ohm
+td_off_ns|2|/13.8/|1|VDS 10 V, VGS 4.5 V, RL 47 ohm, RG 10 ohm
+tf_ns|2|/10.5/|1|VDS 10 V, VGS 4.5 V, RL 47 ohm, RG 10 ohm
+id_A|2|//540|0.001|continuous, TA 25 C, FR-4 board
+id_85C_A|2|//390|0.001|continuous, TA 85 C, FR-4 board
+idm_A|2|//1.5|1|pulsed
+pd_W|2|//200|0.001|TA 25 C, FR-4 board
+theta_ja_K_W|2|//625|1|junction to ambient, FR-4 board
+
+# DMN2005DLP4K-7
+file: lcsc/C177031
+polarity: N
+package: DI_DFN1310_DUAL
+pkg_page: 4
+revision: DS30801 Rev. 11 - 2, January 2019
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+dual: The current ratings are per transistor; the sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ribbons': 'centre', 'temp': '4.5/1 2.5/0.5', 'diode_t': (None,), 'figures': {'rds_t': (3, 2, 'Figure 5 On-Resistance Variation with Temperature'), 'diode': (3, 5, 'Figure 8 Diode Forward Voltage vs. Current'), 'cap': (4, 0, 'Figure 9 Typical Capacitance')}, 'skip': {'diode': 'The body-diode figure on p. 3 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±10|1|TA 25 C
+tj_max_C|2|-65//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 100 uA
+vgs_th_V|2|0.53//0.9|1|VDS = VGS, ID 100 uA
+igss_nA|2|//5|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//10|1|VDS 17 V, VGS 0 V
+rds_on_mohm|2|/0.35/1.5|1000|VGS 4 V, ID 10 mA, TJ 25 C
+rds_on_2V7_mohm|2|/0.4/1.7|1000|VGS 2.7 V, ID 0.2 A, TJ 25 C
+rds_on_2V5_mohm|2|/0.45/1.7|1000|VGS 2.5 V, ID 10 mA, TJ 25 C
+rds_on_1V8_mohm|2|/0.55/3.5|1000|VGS 1.8 V, ID 0.2 A, TJ 25 C
+rds_on_1V5_mohm|2|/0.65/3.5|1000|VGS 1.5 V, ID 1 mA, TJ 25 C
+gfs_S|2|40//|0.001|VDS 3 V, ID 10 mA
+id_A|2|//300|0.001|continuous, TA 25 C, FR-4 board
+idm_A|2|//0.35|1|pulsed
+pd_W|2|//0.4|1|TA 25 C, FR-4 board
+theta_ja_K_W|2|//231|1|junction to ambient, FR-4 board
+
+# DMN2050L-7
+file: lcsc/C154871
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 5
+revision: DS31502 Rev. 4 - 2, October 2013
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'cold': (4.5, 10), 'ribbons': 'centre', 'crossing': 'vertices', 'temp': '10/10 4.5/5', 'diode_t': (25,), 'ends': {(4, 456, 166): (('linear', 0, 20), ('log', 10, 1000))}, 'figures': {'rds_t': (3, 4, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (4, 0, 'Fig. 7 Diode Forward Voltage vs. Current'), 'cap': (4, 1, 'Fig. 8 Typical Total Capacitance')}, 'skip': {'rds_v': 'The sheet has no RDS(on) against VGS figure.', 'gate': 'The sheet has no gate-charge figure.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±12|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45//1.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/24/29|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/42/50|1|VGS 2.5 V, ID 3.1 A, TJ 25 C
+rds_on_2V_mohm|2|/68/100|1|VGS 2 V, ID 1.5 A, TJ 25 C
+gfs_S|2|/8/|1|VDS 5 V, ID 2.1 A
+body_diode_vf_V|2|/0.9/1.4|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/532/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/144/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/117/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.7/|1|VDS 10 V, ID 5 A, VGS 4.5 V
+qgs_nC|2|/0.8/|1|VDS 10 V, ID 5 A, VGS 4.5 V
+qgd_nC|2|/3.0/|1|VDS 10 V, ID 5 A, VGS 4.5 V
+rg_ohm|2|/1.3/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//5.9|1|continuous, TA 25 C, FR-4 board with 2 oz Cu
+idm_A|2|//21|1|pulsed
+pd_W|2|//1.4|1|TA 25 C, FR-4 board with 2 oz Cu
+theta_ja_K_W|2|//90|1|junction to ambient, FR-4 board with 2 oz Cu
+
+# DMN26D0UT-7
+file: lcsc/C211407
+polarity: N
+package: DI_SOT523
+pkg_page: 5
+revision: DS31854 Rev. 2 - 2, September 2009
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'ribbons': 'centre', 'temp': '4.5/0.5 2.5/0.15', 'diode_t': (25,), 'figures': {'rds_t': (3, 2, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (3, 5, 'Fig. 8 Diode Forward Voltage vs. Current'), 'cap': (4, 0, 'Fig. 9 Typical Total Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±10|1|TA 25 C
+tj_max_C|1|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 100 uA
+vgs_th_V|2|0.5//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//1|1000|VGS 10 V, VDS 0 V
+idss_uA|2|//500|0.001|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/1.8/3.0|1000|VGS 4.5 V, ID 0.1 A, TJ 25 C
+rds_on_2V5_mohm|2|/2.4/4.0|1000|VGS 2.5 V, ID 50 mA, TJ 25 C
+rds_on_1V8_mohm|2|/2.9/6.0|1000|VGS 1.8 V, ID 20 mA, TJ 25 C
+rds_on_1V5_mohm|2|/3.7/10.0|1000|VGS 1.5 V, ID 10 mA, TJ 25 C
+rds_on_1V2_mohm|2|/5.4/15.0|1000|VGS 1.2 V, ID 1 mA, TJ 25 C
+gfs_S|2|/242/|0.001|VDS 10 V, ID 0.1 A
+body_diode_vf_V|2|0.5//1.0|1|IS 0.115 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/14.1/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2.9/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.6/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/3.8/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 2 ohm
+tr_ns|2|/7.9/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 2 ohm
+td_off_ns|2|/13.4/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 2 ohm
+tf_ns|2|/15.2/|1|VDS 10 V, VGS 4.5 V, ID 0.2 A, RG 2 ohm
+id_A|1|//230|0.001|continuous, TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+idm_A|1|//805|0.001|pulsed
+pd_W|1|//300|0.001|TA 25 C, 1 in x 0.85 in FR-4 board, suggested pads
+theta_ja_K_W|1|//417|1|junction to ambient, 1 in x 0.85 in FR-4 board, suggested pads
+
+# DMN3008SFG-7
+file: lcsc/C384563
+polarity: N
+package: DI_PDI3333
+pkg_page: 6
+revision: DS36748 Rev. 7 - 2, June 2018
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'ribbons': 'centre', 'temp': '4.5/13.5 10/13.5', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 24 V, ID 27 A', 'figures': {'rds_t': (3, 5, 'Figure 6 On-Resistance Variation with Temperature'), 'diode': (4, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'gate': (4, 4, 'Figure 11 Gate Charge'), 'cap': (5, 0, 'Figure 12 Typical Junction Capacitance')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//10|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/3.9/4.4|1|VGS 10 V, ID 13.5 A, TJ 25 C
+rds_on_mohm|2|/4.6/5.5|1|VGS 4.5 V, ID 13.5 A, TJ 25 C
+body_diode_vf_V|2|/0.75/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3,690/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/530/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/459/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/41/|1|VDS 24 V, ID 27 A, VGS 4.5 V
+qg_10V_nC|2|/86/|1|VDS 24 V, ID 27 A, VGS 10 V
+qgs_nC|2|/9.2/|1|VDS 24 V, ID 27 A, VGS 10 V
+qgd_nC|2|/18.6/|1|VDS 24 V, ID 27 A, VGS 10 V
+td_on_ns|2|/5.7/|1|VDS 15 V, VGS 10 V, ID 13.5 A, RL 1.11 ohm, RG 4.7 ohm
+tr_ns|2|/14.0/|1|VDS 15 V, VGS 10 V, ID 13.5 A, RL 1.11 ohm, RG 4.7 ohm
+td_off_ns|2|/63.7/|1|VDS 15 V, VGS 10 V, ID 13.5 A, RL 1.11 ohm, RG 4.7 ohm
+tf_ns|2|/28.4/|1|VDS 15 V, VGS 10 V, ID 13.5 A, RL 1.11 ohm, RG 4.7 ohm
+trr_ns|2|/19.3/|1|IF 13.5 A, di/dt 100 A/us
+qrr_nC|2|/10.7/|1|IF 13.5 A, di/dt 100 A/us
+rg_ohm|2|/0.9/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//62|1|continuous, TC 25 C, VGS 10 V
+id_tc70_A|2|//50|1|continuous, TC 70 C, VGS 10 V
+idsm_A|2|//17.6|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+idsm_70C_A|2|//14.1|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+idsm_10s_A|2|//23.0|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+idsm_10s_70C_A|2|//18.4|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+is_A|2|//2|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//150|1|pulsed
+ias_A|2|//45|1|single pulse, L 0.1 mH
+eas_J|2|//101|0.001|single pulse, L 0.1 mH
+pd_W|2|//2.1|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//1.3|1|TA 70 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.9|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.6|1|TA 70 C, minimum pads
+theta_ja_K_W|2|//58|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//34|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//134|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//79|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//4.8|1|junction to case
+
+# DMN3023L-7
+file: lcsc/C443825
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 6
+revision: DS37248 Rev. 2 - 2, August 2015
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/3.5 10/4', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 15 V, ID 4 A', 'figures': {'rds_t': (3, 5, 'Figure 6 On-Resistance Variation with Temperature'), 'diode': (4, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'gate': (4, 4, 'Figure 12 Gate Charge'), 'cap': (4, 5, 'Figure 11 Typical Junction Capacitance')}, 'skip': {'rds_v': 'Figure 4 draws RDS(on) against VGS for two drain currents whose curves run into one another; not read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8//1.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 16 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_10V_mohm|2|//25|1|VGS 10 V, ID 4 A, TJ 25 C
+rds_on_mohm|2|//28|1|VGS 4.5 V, ID 3.5 A, TJ 25 C
+rds_on_2V5_mohm|2|//68|1|VGS 2.5 V, ID 2.5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/873/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/121/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/67/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/18.4/|1|VDS 15 V, ID 4 A, VGS 10 V
+qg_nC|2|/8.3/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/2.2/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/2.5/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/17/|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+tr_ns|2|/18/|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+td_off_ns|2|/231/|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+tf_ns|2|/70/|1|VDS 15 V, VGS 10 V, RL 15 ohm, RG 6 ohm
+rg_ohm|2|/77/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//6.2|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//4.9|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+is_A|2|//1.5|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//44|1|pulsed
+ias_A|2|//17.5|1|single pulse, L 0.1 mH
+eas_J|2|//15.2|0.001|single pulse, L 0.1 mH
+pd_W|2|//1.3|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//0.8|1|TA 70 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.9|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.6|1|TA 70 C, minimum pads
+theta_ja_K_W|2|//97|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//70|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//144|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//103|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//24|1|junction to case
+
+# DMN3190LDW-7
+file: lcsc/C154750
+polarity: N
+package: DI_SOT363_DUAL
+pkg_page: 5
+revision: DS36192 Rev. 5 - 2, October 2019
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ribbons': 'centre', 'temp': '10/0.5 4.5/0.25', 'diode_t': (25,), 'figures': {'rds_t': (3, 4, 'Figure 5 On-Resistance Variation with Temperature'), 'cap': (4, 0, 'CAPACITANCE'), 'diode': (4, 1, 'Figure 8 Diode Forward Voltage vs. Current'), 'gate': (4, 3, 'Figure 10 Gate Charge')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'cap': 'The capacitance figure on p. 4 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|1.5//2.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/122/190|1|VGS 10 V, ID 1.3 A, TJ 25 C
+rds_on_mohm|2|/181/335|1|VGS 4.5 V, ID 0.29 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 0.25 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/87/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|2|/17/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|2|/12/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|2|/0.9/|1|VDS 10 V, ID 0.25 A, VGS 4.5 V
+qg_10V_nC|2|/2.0/|1|VDS 10 V, ID 0.25 A, VGS 10 V
+qgs_nC|2|/0.3/|1|VDS 10 V, ID 0.25 A, VGS 10 V
+qgd_nC|2|/0.3/|1|VDS 10 V, ID 0.25 A, VGS 10 V
+td_on_ns|2|/4.5/|1|VDS 30 V, VGS 10 V, ID 0.1 A, RG 10 ohm
+tr_ns|2|/8.9/|1|VDS 30 V, VGS 10 V, ID 0.1 A, RG 10 ohm
+td_off_ns|2|/30.3/|1|VDS 30 V, VGS 10 V, ID 0.1 A, RG 10 ohm
+tf_ns|2|/15.6/|1|VDS 30 V, VGS 10 V, ID 0.1 A, RG 10 ohm
+rg_ohm|2|/69.8/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//1|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//0.9|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_5s_A|2|//1300|0.001|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 5 s
+id_5s_70C_A|2|//1|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 5 s
+is_min_pad_A|2|//0.5|1|continuous body diode current, minimum pads
+idm_A|2|//9.6|1|pulsed
+pd_W|2|//0.4|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.32|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//320|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//395|1|junction to ambient, minimum pads
+theta_jc_K_W|2|//143|1|junction to case
+
+# DMN6040SSDQ-13
+file: lcsc/C461035
+polarity: N
+package: DI_SO8B_DUAL
+pkg_page: 6
+revision: DS38509 Rev. 2 - 2, November 2016
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//100|0.001|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/30/40|1|VGS 10 V, ID 4.5 A, TJ 25 C
+rds_on_mohm|2|/35/55|1|VGS 4.5 V, ID 3.5 A, TJ 25 C
+gfs_S|2|/4.5/|1|VDS 10 V, ID 4.3 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1,287/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/57/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/44/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/22.4/|1|VDS 30 V, ID 4.3 A, VGS 10 V
+qg_nC|2|/10.4/|1|VDS 30 V, ID 4.3 A, VGS 4.5 V
+qgs_nC|2|/4.9/|1|VDS 30 V, ID 4.3 A, VGS 4.5 V
+qgd_nC|2|/3.0/|1|VDS 30 V, ID 4.3 A, VGS 4.5 V
+td_on_ns|2|/6.6/|1|VDS 30 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+tr_ns|2|/8.1/|1|VDS 30 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+td_off_ns|2|/20.1/|1|VDS 30 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+tf_ns|2|/4.0/|1|VDS 30 V, VGS 10 V, ID 4.3 A, RG 6 ohm
+trr_ns|2|/18/|1|IF 4.3 A, di/dt 100 A/us
+qrr_nC|2|/11.9/|1|IF 4.3 A, di/dt 100 A/us
+rg_ohm|2|/1.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//5.0|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//4.1|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_10s_A|2|//6.6|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//5.3|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+is_A|2|//2.5|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//30|1|pulsed
+ism_A|2|//30|1|pulsed body diode current
+ias_A|2|//14.2|1|single pulse, L 0.1 mH
+eas_J|2|//10|0.001|single pulse, L 0.1 mH
+pd_W|2|//1.7|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//1.1|1|TA 70 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//1.3|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.8|1|TA 70 C, minimum pads
+theta_ja_K_W|2|//75|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//50|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//102|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//61|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//14.5|1|junction to case
+
+# DMN6140L-7
+file: lcsc/C156306
+polarity: N
+package: DI_SOT23_OLD
+pkg_page: 5
+revision: DS35621 Rev. 4 - 2, December 2014
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'cold': (4.5, 10), 'ribbons': 'centre', 'temp': '10/5 4.5/2.5', 'diode_t': (25,), 'gate_at': 'VDS 30 V, ID 1.8 A', 'figures': {'rds_v': (3, 3, 'Figure 4 Typical Drain-Source On Resistance vs. Gate-Source Voltage'), 'rds_t': (3, 5, 'Figure 6 On-Resistance Variation with Temperature'), 'cap': (4, 1, 'CAPACITANCE'), 'diode': (4, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'gate': (4, 4, 'Figure 11 Gate Charge')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure has a curve for each drain current; the curves were not told apart.', 'cap': 'The capacitance figure on p. 4 could not be read curve by curve.'}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/92/140|1|VGS 10 V, ID 1.8 A, TJ 25 C
+rds_on_4V5_mohm|2|/115/170|1|VGS 4.5 V, ID 1.3 A, TJ 25 C
+gfs_S|2|/2.2/|1|VDS 15 V, ID 1.8 A
+body_diode_vf_V|2|/0.75/1.0|1|IS 0.45 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/315/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/18/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/16/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/8.6/|1|VDS 30 V, ID 1.8 A, VGS 10 V
+qg_5V_nC|2|/4.1/|1|VDS 30 V, ID 1.8 A, VGS 5 V
+qgs_nC|2|/1.0/|1|VDS 30 V, ID 1.8 A, VGS 5 V
+qgd_nC|2|/1.7/|1|VDS 30 V, ID 1.8 A, VGS 5 V
+td_on_ns|2|/2.6/|1|VDS 30 V, VGS 10 V, ID 1.8 A, RG 6 ohm
+tr_ns|2|/3.6/|1|VDS 30 V, VGS 10 V, ID 1.8 A, RG 6 ohm
+td_off_ns|2|/16.3/|1|VDS 30 V, VGS 10 V, ID 1.8 A, RG 6 ohm
+tf_ns|2|/2.7/|1|VDS 30 V, VGS 10 V, ID 1.8 A, RG 6 ohm
+trr_ns|2|/16.8/|1|IF 1.8 A, di/dt 100 A/us
+qrr_nC|2|/9.0/|1|IF 1.8 A, di/dt 100 A/us
+rg_ohm|2|/0.65/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//2.3|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//1.8|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_10s_A|2|//2.9|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//2.3|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_min_pad_A|2|//1.6|1|continuous, TA 25 C, VGS 10 V, minimum pads
+id_min_pad_70C_A|2|//1.2|1|continuous, TA 70 C, VGS 10 V, minimum pads
+is_A|2|//1.5|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//10|1|pulsed
+pd_W|2|//1.3|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//0.8|1|TA 70 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.7|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.4|1|TA 70 C, minimum pads
+theta_ja_K_W|2|//94|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//61|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//183|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//115|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//39|1|junction to case
+
+# DMN63D8LDW-7
+file: lcsc/C211422
+polarity: N
+package: DI_SOT363_DUAL
+pkg_page: 5
+revision: DS36021 Rev. 5 - 2, June 2021
+family: Diodes Incorporated DMN series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8//1.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10.0|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|//2.8|1000|VGS 10 V, ID 0.25 A, TJ 25 C
+rds_on_5V_mohm|2|//3.8|1000|VGS 5 V, ID 0.25 A, TJ 25 C
+rds_on_mohm|2|//4.2|1000|VGS 4.5 V, ID 0.25 A, TJ 25 C
+rds_on_4V_mohm|2|//4.5|1000|VGS 4 V, ID 0.25 A, TJ 25 C
+rds_on_2V5_mohm|2|//13|1000|VGS 2.5 V, ID 10 mA, TJ 25 C
+gfs_S|2|80//|0.001|VDS 10 V, ID 0.115 A
+body_diode_vf_V|2|/0.8/1.2|1|IS 0.115 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/22.0/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.0/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_10V_nC|2|/0.87/|1|VDS 30 V, ID 0.15 A, VGS 10 V
+qg_nC|2|/0.43/|1|VDS 30 V, ID 0.15 A, VGS 4.5 V
+qgs_nC|2|/0.11/|1|VDS 30 V, ID 0.15 A, VGS 4.5 V
+qgd_nC|2|/0.11/|1|VDS 30 V, ID 0.15 A, VGS 4.5 V
+td_on_ns|2|/3.3/|1|VDS 30 V, VGS 10 V, ID 0.115 A, RG 25 ohm
+tr_ns|2|/3.2/|1|VDS 30 V, VGS 10 V, ID 0.115 A, RG 25 ohm
+td_off_ns|2|/12.0/|1|VDS 30 V, VGS 10 V, ID 0.115 A, RG 25 ohm
+tf_ns|2|/6.3/|1|VDS 30 V, VGS 10 V, ID 0.115 A, RG 25 ohm
+rg_ohm|2|/79.9/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//260|0.001|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//210|0.001|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_min_pad_A|2|//220|0.001|continuous, TA 25 C, VGS 10 V, minimum pads
+id_min_pad_70C_A|2|//170|0.001|continuous, TA 70 C, VGS 10 V, minimum pads
+idm_A|2|//0.8|1|pulsed
+pd_W|2|//400|0.001|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//300|0.001|TA 25 C, minimum pads
+theta_ja_K_W|2|//330|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//435|1|junction to ambient, minimum pads
+theta_jc_K_W|2|//139|1|junction to case
+
+# DMP2035U-7
+file: lcsc/C110499
+polarity: P
+package: DI_SOT23_K
+pkg_page: 6
+revision: DS31830 Rev. 4 - 2, October 2013
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'ribbons': 'centre', 'temp': '2.5/5 4.5/10', 'diode_t': (150, 125, 85, 25, -55), 'figures': {'rds_t': (4, 0, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (4, 3, 'Fig. 8 Diode Forward Voltage vs. Current')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±8|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4/0.7/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/23/35|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|/30/45|1|VGS 2.5 V, ID 4 A, TJ 25 C
+rds_on_1V8_mohm|2|/41/62|1|VGS 1.8 V, ID 2 A, TJ 25 C
+gfs_S|2|/14/|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|/0.7/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1610/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/157/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/145/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15.4/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/2.5/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/3.3/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/16.8/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 6 ohm
+tr_ns|2|/12.4/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 6 ohm
+td_off_ns|2|/94.1/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 6 ohm
+tf_ns|2|/42.4/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RL 10 ohm, RG 6 ohm
+rg_ohm|2|/9.45/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//3.6|1|continuous, TA 25 C, FR-4 board with 2 oz Cu, t < 10 s
+id_70C_A|2|//2.9|1|continuous, TA 70 C, FR-4 board with 2 oz Cu, t < 10 s
+idm_A|2|//24|1|pulsed
+pd_W|2|//0.81|1|TA 25 C, FR-4 board with 2 oz Cu, t < 10 s
+theta_ja_K_W|2|//153.5|1|junction to ambient, FR-4 board with 2 oz Cu, t < 10 s
+
+# DMP2045U-7
+file: lcsc/C459541
+polarity: P
+ambiguity: document|trr_ns qrr_nC|a reverse recovery time of 1.8 ns and a charge of 9.4 nC at 1 A and 100 A/us, which cannot belong together: a triangle of 1.8 ns at that slope is 0.16 nC|the two values exchanged: 9.4 ns and 1.8 nC, which a recovery at that slope can have
+package: DI_SOT23
+pkg_page: 6
+revision: DS40478 Rev. 4 - 2, July 2021
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/4 2.5/3.5 1.8/2', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 10 V, ID 4 A', 'figures': {'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Junction Temperature'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_v': 'Figure 4 draws RDS(on) against VGS for two drain currents whose curves run into one another; not read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±8|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.3//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/32/45|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|/42/58|1|VGS 2.5 V, ID 3.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/54/90|1|VGS 1.8 V, ID 1 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/634/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/81/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/66/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6.8/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgs_nC|2|/0.7/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+qgd_nC|2|/1.6/|1|VDS 10 V, ID 4 A, VGS 4.5 V
+td_on_ns|2|/4.2/|1|VDS 10 V, VGS 4.5 V, RL 3.3 ohm, RG 1 ohm
+tr_ns|2|/3.4/|1|VDS 10 V, VGS 4.5 V, RL 3.3 ohm, RG 1 ohm
+td_off_ns|2|/23/|1|VDS 10 V, VGS 4.5 V, RL 3.3 ohm, RG 1 ohm
+tf_ns|2|/9.6/|1|VDS 10 V, VGS 4.5 V, RL 3.3 ohm, RG 1 ohm
+trr_ns|2|/9.4/|1|IF 1 A, di/dt 100 A/us
+qrr_nC|2|/1.8/|1|IF 1 A, di/dt 100 A/us
+rg_ohm|2|/20/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//4.3|1|continuous, TA 25 C, VGS 4.5 V, 1 in square of 2 oz Cu
+id_70C_A|2|//3.5|1|continuous, TA 70 C, VGS 4.5 V, 1 in square of 2 oz Cu
+is_A|2|//1.2|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//25|1|pulsed
+pd_W|2|//1.2|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.8|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//98|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//154|1|junction to ambient, minimum pads
+
+# DMP2165UW-7
+file: lcsc/C388477
+polarity: P
+package: DI_SOT323
+pkg_page: 6
+revision: DS40439 Rev. 2 - 2, February 2018
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'diode_t': (None,), 'gate_at': 'VDS 4 V, ID 3.5 A', 'temp': '4.5/1.5 2.5/1.2 1.8/1.2', 'figures': {'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//±12|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/63/90|1|VGS 4.5 V, ID 1.5 A, TJ 25 C
+rds_on_2V5_mohm|2|/83/120|1|VGS 2.5 V, ID 1.2 A, TJ 25 C
+rds_on_1V8_mohm|2|/160/180|1|VGS 1.8 V, ID 1.2 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/335/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/72/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/32/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/3.5/|1|VDS 4 V, ID 3.5 A, VGS 4.5 V
+qgs_nC|2|/0.4/|1|VDS 4 V, ID 3.5 A, VGS 4.5 V
+qgd_nC|2|/1.1/|1|VDS 4 V, ID 3.5 A, VGS 4.5 V
+td_on_ns|2|/3.7/|1|VDS 4 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|/8.7/|1|VDS 4 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/17.8/|1|VDS 4 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|/8/|1|VDS 4 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+trr_ns|2|/9/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/1.5/|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|/15.5/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//2.5|1|continuous, TA 25 C, VGS 4.5 V, 1 in square of 2 oz Cu
+id_70C_A|2|//2|1|continuous, TA 70 C, VGS 4.5 V, 1 in square of 2 oz Cu
+is_A|2|//1.0|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//15|1|pulsed
+pd_W|2|//0.7|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.5|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//175|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//259|1|junction to ambient, minimum pads
+
+# DMP2240UDM-7
+file: lcsc/C397948
+polarity: P
+package: DI_SOT26_DUAL
+pkg_page: 5
+revision: DS31197 Rev. 5 - 2, April 2010
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'raster': 'No figure of the sheet could be read curve by curve.'}
+vds_max_V|1|//20|1|TA 25 C
+vgs_max_V|1|//±12|1|TA 25 C
+tj_max_C|1|-65//150|1|operating junction and storage temperature
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.45//1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 20 V, VGS 0 V
+idss_125C_uA|2|//5.0|1|VDS 20 V, VGS 0 V, TJ 125 C
+rds_on_mohm|2|/92/150|1|VGS 4.5 V, ID 2 A, TJ 25 C
+rds_on_2V5_mohm|2|/134/200|1|VGS 2.5 V, ID 1.5 A, TJ 25 C
+rds_on_1V8_mohm|2|/180/240|1|VGS 1.8 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/3.1/|1|VDS 10 V, ID 0.81 A
+body_diode_vf_V|2|//0.9|1|IS 0.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/320/|1|VDS 16 V, VGS 0 V, f 1 MHz
+coss_pF|2|/80/|1|VDS 16 V, VGS 0 V, f 1 MHz
+crss_pF|2|/60/|1|VDS 16 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/11.51/|1|VDS 10 V, VGS 4.5 V, RL 10 ohm, RG 6 ohm
+tr_ns|2|/12.09/|1|VDS 10 V, VGS 4.5 V, RL 10 ohm, RG 6 ohm
+td_off_ns|2|/55.34/|1|VDS 10 V, VGS 4.5 V, RL 10 ohm, RG 6 ohm
+tf_ns|2|/27.54/|1|VDS 10 V, VGS 4.5 V, RL 10 ohm, RG 6 ohm
+id_A|1|//2|1|continuous, TA 25 C, FR-4 board
+id_70C_A|1|//1.5|1|continuous, TA 70 C, FR-4 board
+idm_A|1|//7|1|pulsed
+pd_W|1|//600|0.001|TA 25 C, FR-4 board
+theta_ja_K_W|1|//208|1|junction to ambient, FR-4 board
+
+# DMP3013SFV-7
+file: lcsc/C264098
+polarity: P
+package: DI_PDI3333
+pkg_page: 6
+revision: DS40141 Rev. 5 - 2, June 2019
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 15 V, ID 11.5 A', 'temp': '10/11.5 4.5/8.5', 'figures': {'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Junction Temperature'), 'diode': (4, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_v': 'Figure 4 draws RDS(on) against VGS for two drain currents whose curves run into one another; not read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/8/9.5|1|VGS 10 V, ID 11.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/11/17|1|VGS 4.5 V, ID 8.5 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1674/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/302/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/230/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_5V_nC|2|/16.2/|1|VDS 15 V, ID 11.5 A, VGS 5 V
+qg_nC|2|/33.7/|1|VDS 15 V, ID 11.5 A, VGS 10 V
+qgs_nC|2|/3.5/|1|VDS 15 V, ID 11.5 A, VGS 10 V
+qgd_nC|2|/6.7/|1|VDS 15 V, ID 11.5 A, VGS 10 V
+td_on_ns|2|/4.0/|1|VDS 15 V, VGS 10 V, ID 11.5 A, RG 6 ohm
+tr_ns|2|/4.5/|1|VDS 15 V, VGS 10 V, ID 11.5 A, RG 6 ohm
+td_off_ns|2|/96/|1|VDS 15 V, VGS 10 V, ID 11.5 A, RG 6 ohm
+tf_ns|2|/106.5/|1|VDS 15 V, VGS 10 V, ID 11.5 A, RG 6 ohm
+trr_ns|2|/46/|1|IF 11.5 A, di/dt 100 A/us
+qrr_nC|2|/25.5/|1|IF 11.5 A, di/dt 100 A/us
+rg_ohm|2|/15.2/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//35|1|continuous, TC 25 C, VGS 10 V
+id_tc70_A|2|//25|1|continuous, TC 70 C, VGS 10 V
+idsm_A|2|//12|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+idsm_70C_A|2|//10|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+is_A|2|//35|1|continuous body diode current, TC 25 C
+idm_A|2|//80|1|pulsed
+ism_A|2|//80|1|pulsed body diode current
+ias_A|2|//14|1|single pulse, L 1 mH
+eas_J|2|//100|0.001|single pulse, L 1 mH
+pd_tc25_W|2|//31|1|TC 25 C
+pd_W|2|//1.94|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.94|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//65|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|2|//134|1|junction to ambient, minimum pads
+theta_jc_K_W|2|//4.0|1|junction to case
+
+# DMP3036SSD-13
+file: lcsc/C397950
+polarity: P
+package: DI_SO8_DUAL
+pkg_page: 5
+revision: DS37349 Rev.1 - 2, November 2014
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'strokes': 0.9, 'temp': '20/10 10/5 5/3', 'diode_t': (150, 125, 85, 25, -55), 'skip': {'rds_t': 'The lines of the RDS(on) against temperature figure on p. 3 nearly coincide and could not be matched to their gate voltages.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'figures': {'diode': (4, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'cap': (4, 4, 'Figure 11 Typical Junction Capacitance')}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 1 mA
+vgs_th_V|2|1.0/1.7/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/16/20|1|VGS 10 V, ID 9 A, TJ 25 C
+rds_on_5V_mohm|2|/22/29|1|VGS 5 V, ID 7 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1931/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/226/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/168/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_5V_nC|2|/8.8/|1|VDS 15 V, ID 10 A, VGS 5 V
+qg_nC|2|/16.5/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgs_nC|2|/2.6/|1|VDS 15 V, ID 10 A, VGS 10 V
+qgd_nC|2|/3.6/|1|VDS 15 V, ID 10 A, VGS 10 V
+td_on_ns|2|/8.2/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/14/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/65/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/31.6/|1|VDS 15 V, VGS 10 V, ID 10 A, RG 3 ohm
+rg_ohm|2|/10.9/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//18.0|1|continuous, TC 25 C, VGS 10 V
+id_tc70_A|2|//14.3|1|continuous, TC 70 C, VGS 10 V
+idsm_A|2|//10.6|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+idsm_70C_A|2|//8.5|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+idm_A|2|//80|1|pulsed
+is_A|2|//3.6|1|continuous body diode current, 1 in square of 2 oz Cu
+ias_A|2|//17.5|1|single pulse, L 0.3 mH
+eas_J|2|//64|0.001|single pulse, L 0.3 mH
+pd_W|2|//1.7|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//1.1|1|TA 70 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//1.2|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.9|1|TA 70 C, minimum pads
+theta_ja_K_W|2|//72|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//37|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//104|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//45|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//13|1|junction to case
+
+# DMP3056L-7
+file: lcsc/C150724
+polarity: P
+package: DI_SOT23
+pkg_page: 6
+revision: DS37386 Rev. 6 - 2, June 2021
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'temp': '10/4.3 4.5/3.7', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 15 V, ID 6 A', 'figures': {'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Temperature'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±25|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//2.1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/35/50|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_mohm|2|/50/70|1|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 1.7 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/642/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/65/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/48/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.8/|1|VDS 15 V, ID 6 A, VGS 4.5 V
+qg_10V_nC|2|/11.8/|1|VDS 15 V, ID 6 A, VGS 10 V
+qgs_nC|2|/2.0/|1|VDS 15 V, ID 6 A, VGS 10 V
+qgd_nC|2|/2.4/|1|VDS 15 V, ID 6 A, VGS 10 V
+td_on_ns|2|/4.9/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/4.7/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/35.2/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/18.2/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+rg_ohm|2|/15/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//4.3|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//3.4|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+idm_A|2|//20|1|pulsed
+pd_W|2|//1.38|1|TA 25 C, 1 in square of 2 oz Cu
+theta_ja_K_W|2|//91|1|junction to ambient, 1 in square of 2 oz Cu
+
+# DMP3068L-7
+file: lcsc/C151010
+polarity: P
+package: DI_SOT23
+pkg_page: 7
+revision: DS37536 Rev. 3 - 2, July 2021
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+curves: {'strokes': 0.9, 'temp': '4.5/4 2.5/2', 'diode_t': (150, 125, 85, 25, -55), 'figures': {'rds_v': (4, 3, 'Figure 4 Typical Drain-Source On-Resistance vs. Gate-Source Voltage'), 'rds_t': (4, 5, 'Figure 6 On-Resistance Variation with Temperature'), 'diode': (5, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'cap': (5, 3, 'Figure 10 Typical Junction Capacitance')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure has a curve for each drain current; the curves were not told apart.', 'cap': 'The capacitance figure on p. 5 and the table disagree (coss_pF: figure 246.8, table 57); the curve is left out.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±12|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|0.5//1.3|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 12 V, VDS 0 V
+idss_uA|3|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|3|/57/72|1|VGS 10 V, ID 4.2 A, TJ 25 C
+rds_on_mohm|3|/64/85|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|3|/80/120|1|VGS 2.5 V, ID 2 A, TJ 25 C
+rds_on_1V8_mohm|3|/107/165|1|VGS 1.8 V, ID 1 A, TJ 25 C
+body_diode_vf_V|3|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/708/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/57/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/47/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|3|/7.3/|1|VDS 15 V, ID 4 A, VGS 4.5 V
+qg_10V_nC|3|/15.9/|1|VDS 15 V, ID 4 A, VGS 10 V
+qgs_nC|3|/1.2/|1|VDS 15 V, ID 4 A, VGS 10 V
+qgd_nC|3|/1.7/|1|VDS 15 V, ID 4 A, VGS 10 V
+td_on_ns|3|/3.5/|1|VDS 15 V, VGS 10 V, ID 4 A, RG 6 ohm
+tr_ns|3|/15.8/|1|VDS 15 V, VGS 10 V, ID 4 A, RG 6 ohm
+td_off_ns|3|/70.3/|1|VDS 15 V, VGS 10 V, ID 4 A, RG 6 ohm
+tf_ns|3|/33.9/|1|VDS 15 V, VGS 10 V, ID 4 A, RG 6 ohm
+rg_ohm|3|/14/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//3.3|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//2.6|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_10s_A|2|//3.9|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//3.2|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+idm_A|2|//18|1|pulsed
+pd_W|2|//1.2|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//0.7|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//103|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//75|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//182|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//133|1|junction to ambient, minimum pads, t < 10 s
+
+# DMP3085LSD-13
+file: lcsc/C155216
+polarity: P
+package: DI_SO8B_DUAL
+pkg_page: 6
+revision: DS36194 Rev. 3 - 2, July 2019
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ribbons': 'centre', 'temp': '10/5.3 4.5/4.2', 'diode_t': (None,), 'figures': {'rds_t': (3, 4, 'Figure 5 On-Resistance Variation with Temperature'), 'diode': (4, 1, 'Figure 8 Diode Forward Voltage vs. Current'), 'cap': (4, 2, 'Figure 9 Typical Junction Capacitance')}, 'skip': {'rds_t': 'The RDS(on) against temperature figure on p. 3 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//30|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_10V_mohm|2|/50/70|1|VGS 10 V, ID 5.3 A, TJ 25 C
+rds_on_mohm|2|/75/95|1|VGS 4.5 V, ID 4.2 A, TJ 25 C
+gfs_S|2|/5.8/|1|VDS 5 V, ID 5.3 A
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/563/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/48/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/41/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.2/|1|VDS 15 V, ID 3.8 A, VGS 4.5 V
+qg_10V_nC|2|/11/|1|VDS 15 V, ID 3.8 A, VGS 10 V
+qgs_nC|2|/1.7/|1|VDS 15 V, ID 3.8 A, VGS 10 V
+qgd_nC|2|/1.9/|1|VDS 15 V, ID 3.8 A, VGS 10 V
+td_on_ns|2|/4.8/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tr_ns|2|/5/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/31/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+tf_ns|2|/14.6/|1|VDS 15 V, VGS 10 V, ID 1 A, RG 6 ohm
+rg_ohm|2|/10.3/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//3.9|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_70C_A|2|//3.1|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu
+id_10s_A|2|//4.9|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+id_10s_70C_A|2|//3.9|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, t < 10 s
+is_A|2|//2.5|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|2|//20|1|pulsed
+pd_W|2|//1.7|1|TA 25 C, 1 in square of 2 oz Cu
+pd_70C_W|2|//1.1|1|TA 70 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//1.1|1|TA 25 C, minimum pads
+pd_min_pad_70C_W|2|//0.7|1|TA 70 C, minimum pads
+theta_ja_K_W|2|//75|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//50|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//107|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//70|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//14.5|1|junction to case
+
+# DMP4025LSD-13
+file: lcsc/C150763
+note_status: The sheet carries the mark "NOT RECOMMENDED FOR NEW DESIGN".
+polarity: P
+package: DI_SO8B_DUAL
+pkg_page: 7
+revision: DS35937 Rev. 4 - 3, January 2023
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+dual: The power, current and thermal ratings are for one active transistor, as their conditions say.
+curves: {'ribbons': 'centre', 'temp': '10/20 4.5/10', 'diode_t': (25,), 'figures': {'rds_t': (5, 4, 'Fig. 5 On-Resistance Variation with Temperature'), 'diode': (6, 1, 'Fig. 8 Diode Forward Voltage vs. Current')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//40|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|4|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|4|0.8/1.3/1.8|1|VDS = VGS, ID 250 uA
+igss_nA|4|//100|1|VGS 20 V, VDS 0 V
+idss_uA|4|//1.0|1|VDS 40 V, VGS 0 V
+rds_on_10V_mohm|4|/18/25|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_mohm|4|/30/45|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|4|/16.6/|1|VDS 5 V, ID 3 A
+body_diode_vf_V|4|/0.7/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|4|/1640/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|4|/179/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|4|/128/|1|VDS 20 V, VGS 0 V, f 1 MHz
+qg_nC|4|/14.0/|1|VDS 20 V, ID 3 A, VGS 4.5 V
+qg_10V_nC|4|/33.7/|1|VDS 20 V, ID 3 A, VGS 10 V
+qgs_nC|4|/5.5/|1|VDS 20 V, ID 3 A, VGS 10 V
+qgd_nC|4|/7.3/|1|VDS 20 V, ID 3 A, VGS 10 V
+td_on_ns|4|/6.9/|1|VDS 20 V, VGS 10 V, ID 3 A
+tr_ns|4|/14.7/|1|VDS 20 V, VGS 10 V, ID 3 A
+td_off_ns|4|/53.7/|1|VDS 20 V, VGS 10 V, ID 3 A
+tf_ns|4|/30.9/|1|VDS 20 V, VGS 10 V, ID 3 A
+rg_ohm|4|/6.43/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//5.8|1|continuous, TA 25 C, VGS 10 V, 25 mm x 25 mm of 1 oz Cu, one transistor active
+id_10s_A|2|//7.6|1|continuous, TA 25 C, VGS 10 V, 25 mm x 25 mm of 1 oz Cu, t < 10 s, one transistor active
+id_10s_70C_A|2|//6.1|1|continuous, TA 70 C, VGS 10 V, 25 mm x 25 mm of 1 oz Cu, t < 10 s, one transistor active
+idm_A|2|//28.0|1|pulsed
+is_10s_A|2|//7.6|1|continuous body diode current, 25 mm x 25 mm of 1 oz Cu, t < 10 s, one transistor active
+ism_A|2|//28.0|1|pulsed body diode current
+ias_A|2|//23|1|single pulse, L 0.3 mH
+eas_J|2|//79|0.001|single pulse, L 0.3 mH
+pd_W|2|//1.25|1|TA 25 C, 25 mm x 25 mm of 1 oz Cu, one transistor active
+pd_10s_W|2|//2.14|1|TA 25 C, 25 mm x 25 mm of 1 oz Cu, t < 10 s, one transistor active
+theta_ja_K_W|2|//100|1|junction to ambient, steady state, 25 mm x 25 mm of 1 oz Cu, one transistor active
+theta_ja_10s_K_W|2|//58|1|junction to ambient, 25 mm x 25 mm of 1 oz Cu, t < 10 s, one transistor active
+theta_jl_K_W|2|//51|1|junction to the drain lead, solder point, one transistor active
+
+# DMP6110SSD-13
+file: lcsc/C461097
+polarity: P
+package: DI_SO8_DUAL
+pkg_page: 7
+revision: DS37798 Rev. 4 - 2, June 2016
+family: Diodes Incorporated DMP series enhancement mode MOSFET; the sheet names no cell technology
+dual: The power, current and thermal ratings are for one active transistor, as their conditions say.
+curves: {'temp': '10/4.5 4.5/3.5', 'diode_t': (150, 125, 85, 25, -55), 'gate_at': 'VDS 30 V, ID 12 A', 'figures': {'rds_t': (4, 5, 'Figure 6 On-Resistance Variation with Temperature of 8 June 2016'), 'diode': (5, 2, 'Figure 9 Diode Forward Voltage vs. Current'), 'cap': (5, 4, 'Figure 11 Typical Junction Capacitance'), 'gate': (5, 5, 'Figure 12 Gate Charge')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//150|1|operating junction and storage temperature
+bvdss_V|3|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1//3|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 16 V, VDS 0 V
+idss_uA|3|//1|1|VDS 48 V, VGS 0 V
+rds_on_10V_mohm|3|//105|1|VGS 10 V, ID 4.5 A, TJ 25 C
+rds_on_mohm|3|//130|1|VGS 4.5 V, ID 3.5 A, TJ 25 C
+body_diode_vf_V|3|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/969/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|3|/57/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|3|/44/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|3|/8.2/|1|VDS 30 V, ID 12 A, VGS 4.5 V
+qg_10V_nC|3|/17.2/|1|VDS 30 V, ID 12 A, VGS 10 V
+qgs_nC|3|/3.0/|1|VDS 30 V, ID 12 A, VGS 10 V
+qgd_nC|3|/3.1/|1|VDS 30 V, ID 12 A, VGS 10 V
+td_on_ns|3|/4.4/|1|VDS 30 V, VGS 10 V, ID 12 A
+tr_ns|3|/23/|1|VDS 30 V, VGS 10 V, ID 12 A
+td_off_ns|3|/34/|1|VDS 30 V, VGS 10 V, ID 12 A
+tf_ns|3|/42/|1|VDS 30 V, VGS 10 V, ID 12 A
+trr_ns|3|/13.2/|1|IF 12 A, di/dt 100 A/us
+qrr_nC|3|/6.18/|1|IF 12 A, di/dt 100 A/us
+rg_ohm|3|/13.7/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//7.8|1|continuous, TC 25 C, VGS 10 V, one transistor active
+id_tc70_A|2|//6.3|1|continuous, TC 70 C, VGS 10 V, one transistor active
+idsm_A|2|//3.3|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu, one transistor active
+idsm_70C_A|2|//2.7|1|continuous, TA 70 C, VGS 10 V, 1 in square of 2 oz Cu, one transistor active
+idm_A|2|//24|1|pulsed
+is_A|2|//1.8|1|continuous body diode current, 1 in square of 2 oz Cu, one transistor active
+ias_A|2|//19|1|single pulse, L 0.1 mH
+eas_J|2|//18|0.001|single pulse, L 0.1 mH
+pd_W|2|//1.7|1|TA 25 C, 1 in square of 2 oz Cu, one transistor active
+pd_70C_W|2|//1.1|1|TA 70 C, 1 in square of 2 oz Cu, one transistor active
+pd_min_pad_W|2|//1.2|1|TA 25 C, minimum pads, one transistor active
+pd_min_pad_70C_W|2|//0.9|1|TA 70 C, minimum pads, one transistor active
+theta_ja_K_W|2|//74|1|junction to ambient, steady state, 1 in square of 2 oz Cu, one transistor active
+theta_ja_10s_K_W|2|//37|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s, one transistor active
+theta_ja_min_pad_K_W|2|//104|1|junction to ambient, steady state, minimum pads, one transistor active
+theta_ja_min_pad_10s_K_W|2|//45|1|junction to ambient, minimum pads, t < 10 s, one transistor active
+theta_jc_K_W|2|//15|1|junction to case, one transistor active
+
+# DMPH6050SSDQ-13
+file: lcsc/C5273044
+polarity: P
+package: DI_SO8B_DUAL
+pkg_page: 6
+revision: DS38774 Rev.1 - 2, September 2016
+family: Diodes Incorporated DMPH series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'temp': '10/7 4.5/7', 'diode_t': (175,), 'gate_at': 'VDS 30 V, ID 5 A', 'figures': {'rds_t': (3, 5, 'Figure 6. On-Resistance Variation with Temperature'), 'diode': (4, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (4, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (4, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//±20|1|TA 25 C
+tj_max_C|2|-55//175|1|operating junction and storage temperature
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0//3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|/34/48|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_mohm|2|/44/60|1|VGS 4.5 V, ID 4 A, TJ 25 C
+body_diode_vf_V|2|/0.7/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1525/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/90/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/70/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14.5/|1|VDS 30 V, ID 5 A, VGS 4.5 V
+qg_10V_nC|2|/30.6/|1|VDS 30 V, ID 5 A, VGS 10 V
+qgs_nC|2|/4.9/|1|VDS 30 V, ID 5 A, VGS 10 V
+qgd_nC|2|/5.2/|1|VDS 30 V, ID 5 A, VGS 10 V
+td_on_ns|2|/5.3/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 3 ohm
+tr_ns|2|/15.4/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 3 ohm
+td_off_ns|2|/79.2/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 3 ohm
+tf_ns|2|/45.3/|1|VDS 30 V, VGS 10 V, ID 5 A, RG 3 ohm
+trr_ns|2|/15.2/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/9.3/|1|IF 5 A, di/dt 100 A/us
+rg_ohm|2|/16/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|2|//5.2|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_100C_A|2|//3.7|1|continuous, TA 100 C, VGS 10 V, 1 in square of 2 oz Cu
+idm_A|2|//35|1|pulsed
+is_A|2|//2|1|continuous body diode current, 1 in square of 2 oz Cu
+ias_A|2|//25|1|single pulse, L 0.1 mH
+eas_J|2|//33|0.001|single pulse, L 0.1 mH
+pd_W|2|//2|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|2|//1.5|1|TA 25 C, minimum pads
+theta_ja_K_W|2|//75|1|junction to ambient, steady state, 1 in square of 2 oz Cu
+theta_ja_10s_K_W|2|//47|1|junction to ambient, 1 in square of 2 oz Cu, t < 10 s
+theta_ja_min_pad_K_W|2|//103|1|junction to ambient, steady state, minimum pads
+theta_ja_min_pad_10s_K_W|2|//64|1|junction to ambient, minimum pads, t < 10 s
+theta_jc_K_W|2|//13|1|junction to case
+
+# DMT3020LFDB-7
+file: lcsc/C154736
+polarity: N
+package: DI_DFN2020_DUAL
+pkg_page: 7
+revision: DS38407 Rev. 4 - 2, December 2018
+family: Diodes Incorporated DMT series enhancement mode MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'diode_t': (85,), 'gate_at': 'VDS 15 V, ID 9 A', 'temp': '10/9 4.5/7', 'figures': {'diode': (5, 2, 'Figure 9. Diode Forward Voltage vs. Current'), 'cap': (5, 3, 'Figure 10. Typical Junction Capacitance'), 'gate': (5, 4, 'Figure 11. Gate Charge')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|3|//30|1|TA 25 C
+vgs_max_V|3|//±20|1|TA 25 C
+tj_max_C|3|-55//150|1|operating junction and storage temperature
+bvdss_V|3|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|3|1.0//2.5|1|VDS = VGS, ID 250 uA
+igss_nA|3|//100|1|VGS 20 V, VDS 0 V
+idss_uA|3|//1|1|VDS 24 V, VGS 0 V
+rds_on_10V_mohm|3|//20|1|VGS 10 V, ID 9 A, TJ 25 C
+rds_on_mohm|3|//32|1|VGS 4.5 V, ID 7 A, TJ 25 C
+body_diode_vf_V|3|//1.0|1|IS 2 A, VGS 0 V, TJ 25 C
+ciss_pF|3|/393/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|3|/173/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|3|/27/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_10V_nC|3|/7.0/|1|VDS 15 V, ID 9 A, VGS 10 V
+qg_nC|3|/3.6/|1|VDS 15 V, ID 9 A, VGS 4.5 V
+qgs_nC|3|/0.9/|1|VDS 15 V, ID 9 A, VGS 4.5 V
+qgd_nC|3|/1.5/|1|VDS 15 V, ID 9 A, VGS 4.5 V
+td_on_ns|3|/1.8/|1|VDS 15 V, VGS 10 V, ID 9 A, RG 6 ohm
+tr_ns|3|/1.9/|1|VDS 15 V, VGS 10 V, ID 9 A, RG 6 ohm
+td_off_ns|3|/7.5/|1|VDS 15 V, VGS 10 V, ID 9 A, RG 6 ohm
+tf_ns|3|/2.4/|1|VDS 15 V, VGS 10 V, ID 9 A, RG 6 ohm
+trr_ns|3|/10/|1|IF 9 A, di/dt 100 A/us
+qrr_nC|3|/2.6/|1|IF 9 A, di/dt 100 A/us
+rg_ohm|3|/1.1/|1|VGS 0 V, VDS 0 V, f 1 MHz
+id_A|3|//7.7|1|continuous, TA 25 C, VGS 10 V, 1 in square of 2 oz Cu
+id_75C_A|3|//6.2|1|continuous, TA 75 C, VGS 10 V, 1 in square of 2 oz Cu
+is_A|3|//2|1|continuous body diode current, 1 in square of 2 oz Cu
+idm_A|3|//50|1|pulsed
+pd_W|3|//1.8|1|TA 25 C, 1 in square of 2 oz Cu
+pd_min_pad_W|3|//0.7|1|TA 25 C, minimum pads
+theta_ja_K_W|3|//70|1|junction to ambient, 1 in square of 2 oz Cu
+theta_ja_min_pad_K_W|3|//170|1|junction to ambient, minimum pads

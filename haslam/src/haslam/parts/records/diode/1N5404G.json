@@ -1,0 +1,349 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N5404G",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "diode",
+ "status": "research record",
+ "summary": "1N5404G: 400 V 3 A standard rectifier in DO-201AD axial; VF 1 V max (IF 3 A), IR 5 uA max at 25 C, CJ 25 pF, no SPICE model.",
+ "family": "Taiwan Semiconductor 1N5400G to 1N5408G, standard rectifier, glass passivated chip junction",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/1N5400G%20SERIES_K2105.pdf",
+   "revision": "Version K2105",
+   "retrieved": "2026-12-25",
+   "sha256": "310cbcc8f5cf5193a4bf30f7d0f2aada4ba73535a5149ca6735adb32597523cb"
+  }
+ ],
+ "package": {
+  "name": "DO-201AD axial (Taiwan Semiconductor)",
+  "body_mm": [
+   9.5,
+   5.6,
+   5.6
+  ],
+  "pins": {
+   "1": "K (cathode band)",
+   "2": "A (anode)"
+  },
+  "loc": "p. 4 package outline DO-201AD",
+  "note": "Axial leads: no land pattern is given; the hole spacing is the designer's choice. Lead diameter 1.20-1.30 mm. body_mm is length x diameter x diameter, maxima. Pin numbers assigned here (cathode = 1); the sheet marks the cathode by a band only.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 400.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 3.0,
+   "cond": "forward current; derated with the ambient temperature in Fig. 1",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 125.0,
+   "cond": "8.3 ms half sine on rated load",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 15.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "vf_V": {
+   "max": 1.0,
+   "cond": "IF 3 A, 25 C, pulse 0.3 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "1N5408G"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "VR 400 V, 25 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "1N5408G"
+  },
+  "ir_125C_uA": {
+   "max": 100.0,
+   "cond": "VR 400 V, 125 C, pulse 30 ms",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "1N5408G"
+  },
+  "cj_pF": {
+   "typ": 25.0,
+   "cond": "VR 4.0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.985,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 50.1 V, held constant below 1.001 V",
+   "src": "ds",
+   "loc": "p. 3 Fig.2 Typical Junction Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.8271,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 40.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 0.06415,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 40.3 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.3-3 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.09904,
+     0.7193
+    ],
+    [
+     0.1391,
+     0.7452
+    ],
+    [
+     0.1902,
+     0.7694
+    ],
+    [
+     0.306,
+     0.8081
+    ],
+    [
+     0.4742,
+     0.8443
+    ],
+    [
+     0.6952,
+     0.8764
+    ],
+    [
+     0.9827,
+     0.9056
+    ],
+    [
+     1.315,
+     0.9305
+    ],
+    [
+     2.229,
+     0.9756
+    ],
+    [
+     3.514,
+     1.015
+    ],
+    [
+     5.247,
+     1.05
+    ],
+    [
+     7.42,
+     1.08
+    ],
+    [
+     10.1,
+     1.106
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4 Typical Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "1N5408G"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     39.98,
+     0.001003
+    ],
+    [
+     72.08,
+     0.001876
+    ],
+    [
+     218.7,
+     0.003906
+    ],
+    [
+     399.9,
+     0.008025
+    ]
+   ],
+   "cond": "TJ 25 C, typical; x converted from percent of rated VRRM, 400 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_75C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     39.98,
+     0.04711
+    ],
+    [
+     79.98,
+     0.0752
+    ],
+    [
+     400.6,
+     0.1405
+    ]
+   ],
+   "cond": "TJ 75 C, typical; x converted from percent of rated VRRM, 400 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     39.98,
+     2.005
+    ],
+    [
+     400.6,
+     3.008
+    ]
+   ],
+   "cond": "TJ 125 C, typical; x converted from percent of rated VRRM, 400 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3 Typical Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.001,
+     59.98
+    ],
+    [
+     1.548,
+     50.13
+    ],
+    [
+     2.176,
+     43.57
+    ],
+    [
+     3.667,
+     35.15
+    ],
+    [
+     5.479,
+     29.8
+    ],
+    [
+     7.478,
+     26.22
+    ],
+    [
+     12.48,
+     21.24
+    ],
+    [
+     18.22,
+     18.17
+    ],
+    [
+     24.73,
+     16.03
+    ],
+    [
+     32.37,
+     14.35
+    ],
+    [
+     50.06,
+     11.99
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.2 Typical Junction Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "1N5408G"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; the maker's model pages were not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "No reverse-recovery data published; qc_nC is the junction charge from the capacitance curve."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "Axial part: the data sheet gives no hole pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "cj_pF"
+   ],
+   "says": "cj_pF: the typical curve reads 34.2, the table 25 typical (+37%): figure and table disagree, both are kept.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The forward figure draws 25 C only, one curve for each group of voltages, grouped as in the table: 1N5400G and 1N5401G, 1N5402G to 1N5408G."
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SMBJ3V3-E3/52",
+ "manufacturer": "Vishay",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SMBJ3V3-E3/52: 3.3 V, 600 W unidirectional TVS diode in SMB; stand-off 3.3 V, clamps at 7.3 V max at 50 A (10/1000 us pulse), 5200 pF.",
+ "family": "Vishay SMBJ3V3",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5e9b8c821b8f47ecba2e4977546cba2b.pdf?productCode=C82082",
+   "revision": "SMBJ3V3, Revision: 13-Dec-13, Document Number 88940",
+   "retrieved": "2026-12-25",
+   "sha256": "e76c3f311d65d30061bdf686ccba454eac3b1a157d3aaf5f6acb1cd52c042b4b"
+  }
+ ],
+ "package": {
+  "name": "SMB (DO-214AA), Vishay outline",
+  "body_mm": [
+   4.57,
+   3.94,
+   2.44
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.935,
+    0,
+    1.72,
+    2.18
+   ],
+   [
+    2,
+    1.935,
+    0,
+    1.72,
+    2.18
+   ]
+  ],
+  "loc": "p. 4 \"Mounting Pad Layout\": pad length 1.52 mm MIN, height 2.18 mm MIN, gap 2.159 mm MAX, 5.59 mm REF over both; body maxima",
+  "note": "The layout gives only limits: gap 2.159 mm and 5.59 mm over both give 1.72 mm long pads. Pin 1 is the cathode band; bidirectional types have no band.",
+  "pins": {
+   "1": "K (cathode)",
+   "2": "A (anode)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 5.0,
+   "cond": "infinite heatsink at 75 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vbr_V": {
+   "min": 4.1,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 200.0,
+   "cond": "3.3 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 50.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 10.3,
+   "cond": "200 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_8_20us_A": {
+   "max": 200.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 5200.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 600.0,
+   "cond": "10/1000 us pulse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 60.0,
+   "cond": "8.3 ms half sine wave",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 175.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "recommended pad layout",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vclamp_V": {
+   "max": 7.3,
+   "cond": "10/1000 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.1,
+     6.26
+    ],
+    [
+     1.0,
+     6.43
+    ],
+    [
+     15.0,
+     6.8
+    ],
+    [
+     50.0,
+     7.3
+    ]
+   ],
+   "cond": "10/1000 us pulse, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     5200
+    ],
+    [
+     0.5,
+     4240
+    ],
+    [
+     1.0,
+     3680
+    ],
+    [
+     1.5,
+     3340
+    ],
+    [
+     2.0,
+     3100
+    ],
+    [
+     2.5,
+     2930
+    ],
+    [
+     3.3,
+     2710
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vf_V",
+   "reason": "The sheet gives no forward voltage in its tables."
+  },
+  {
+   "key": "esd_contact_kV",
+   "reason": "The sheet gives no ESD rating."
+  },
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

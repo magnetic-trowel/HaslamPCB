@@ -1,0 +1,1973 @@
+# defaults
+maker: Nexperia
+
+# 2N7002,215
+file: lcsc/C65189
+polarity: N
+package: NX_SOT23
+pkg_page: 9
+revision: Rev. 7 — 8 September 2011
+family: Nexperia 2N7002 series Trench MOSFET
+note: The sheet is for type 2N7002; 2N7002,215 is the ordering code.
+curves: {'ends': {(7, 421.2, 219.9): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (7, 420.6, 455.5): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (25,), 'figures': {'rds_t': (6, 3, 'Fig 8. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'diode': (7, 2, 'Fig 11. Source current as a function of source-drain voltage; typical values'), 'cap': (7, 3, 'Fig 12. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//60|1|TJ 25 to 150 C
+vgs_max_V|2|-30//30|1|gate-source voltage
+id_tsp25_A|2|//300|0.001|continuous, TSP 25 C, VGS 10 V
+id_tsp100_A|2|//190|0.001|continuous, TSP 100 C, VGS 10 V
+idm_A|2|//1.2|1|pulsed, TSP 25 C, up to 10 us
+pd_tsp25_W|2|//0.83|1|TSP 25 C
+tj_abs_max_C|2|-65//150|1|junction temperature, under "Limiting values"
+is_A|2|//300|0.001|continuous body diode current, TSP 25 C
+ism_A|2|//1.2|1|pulsed body diode current, TSP 25 C
+theta_ja_K_W|4|//350|1|junction to ambient, minimum footprint
+theta_jl_K_W|4|//150|1|junction to solder point
+bvdss_V|5|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|5|1/2/2.5|1|VDS = VGS, ID 250 uA
+idss_uA|5|/0.01/1|1|VDS 48 V, VGS 0 V
+idss_150C_uA|5|//10|1|VDS 48 V, VGS 0 V, TJ 150 C
+igss_nA|5|/10/100|1|VGS 15 V, VDS 0 V
+rds_on_mohm|5|/2.8/5|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_150C_mohm|5|//9.25|1000|VGS 10 V, ID 0.5 A, TJ 150 C
+rds_on_4V5_mohm|5|/3.8/5.3|1000|VGS 4.5 V, ID 75 mA, TJ 25 C
+ciss_pF|5|/31/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|5|/6.8/30|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|5|/3.5/10|1|VDS 10 V, VGS 0 V, f 1 MHz
+body_diode_vf_V|5|/0.85/1.5|1|IS 0.3 A, VGS 0 V, TJ 25 C
+qrr_nC|5|/30/|1|IF 0.3 A, di/dt 100 A/us, VGS 0 V
+trr_ns|5|/30/|1|IF 0.3 A, di/dt 100 A/us, VGS 0 V
+vgs_max_transient_V|2|-40//40|1|pulsed, tp < 50 us, duty 0.25
+
+# 2N7002BK,215
+file: lcsc/C282405
+polarity: N
+package: NX_SOT23
+pkg_page: 12
+revision: Rev. 1 — 17 June 2010
+family: Nexperia 2N7002 series Trench MOSFET
+note: The sheet is for type 2N7002BK; 2N7002BK,215 is the ordering code.
+curves: {'strokes': 0.9, 'ends': {(7, 420.8, 221.7): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (8, 420.8, 510.4): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.5 A', 'temp_drive': 'the figure states no VGS or ID', 'vgs_t': (25, 150), 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//350|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|2|//245|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|2|//1.2|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//370|0.001|TA 25 C, standard footprint
+pd_board_W|3|//440|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1.2|1|TSP 25 C
+tj_abs_max_C|3|//150|1|junction temperature, under "Limiting values"
+is_A|3|//350|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/295/340|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/250/285|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|//105|1|junction to solder point
+bvdss_V|6|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_5V_mohm|6|/1.3/2|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_mohm|6|/1/1.6|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|6|/550/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.5/0.6|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgs_nC|6|/0.2/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgd_nC|6|/0.1/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+ciss_pF|6|/33/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/5/10|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/6/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/12/24|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/7/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.75/1.1|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# 2N7002BKS,115
+file: lcsc/C68181
+polarity: N
+package: NX_SOT363_DUAL
+pkg_page: 12
+revision: Rev. 2 — 23 September 2010
+family: Nexperia 2N7002 series Trench MOSFET
+note: The sheet is for type 2N7002BKS; 2N7002BKS,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'vgs_t': (25, 150), 'strokes': 0.9, 'ends': {(7, 420.8, 221.7): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (8, 420.8, 510.4): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.5 A', 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//300|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad, per transistor
+id_100C_A|2|//215|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad, per transistor
+idm_A|3|//1.2|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//295|0.001|TA 25 C, standard footprint
+pd_board_W|3|//340|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1040|0.001|TSP 25 C
+is_A|3|//300|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+pd_device_min_pad_W|3|//445|0.001|TA 25 C, standard footprint, per device
+tj_abs_max_C|3|//150|1|junction temperature, under "Limiting values"
+theta_ja_K_W|4|/370/425|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/320/370|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|4|//120|1|junction to solder point, per transistor
+theta_ja_device_min_pad_K_W|4|//275|1|junction to ambient, standard footprint, per device
+bvdss_V|6|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_5V_mohm|6|/1.3/2|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_mohm|6|/1/1.6|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|6|/550/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.5/0.6|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgs_nC|6|/0.2/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgd_nC|6|/0.1/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+ciss_pF|6|/33/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/5/10|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/6/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/12/24|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/7/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.75/1.1|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# 2N7002BKV,115
+file: lcsc/C551414
+polarity: N
+package: NX_SOT666_DUAL
+pkg_page: 11
+revision: 28 December 2022
+family: Nexperia 2N7002 series Trench MOSFET
+note: The sheet is for type 2N7002BKV; 2N7002BKV,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'strokes': 0.9, 'ends': {(7, 420.9, 172.8): (('linear', 0.0, 3.0), ('log!', 1000000.0, 1000.0))}, 'vgs_current': 'ID 0.5 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.'}}
+vds_max_V|3|//60|1|TA 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//340|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad, per transistor
+id_100C_A|3|//240|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad, per transistor
+idm_A|3|//1.2|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//350|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//410|0.001|TA 25 C, 1 cm2 drain pad, per transistor
+pd_tsp25_W|3|//1140|0.001|TSP 25 C, per transistor
+pd_device_min_pad_W|3|//525|0.001|TA 25 C, standard footprint, per device
+tj_abs_max_C|3|//150|1|junction temperature, under "Limiting values"
+is_A|3|//340|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad, per device
+theta_ja_device_K_W|5|//240|1|junction to ambient, standard footprint, per device
+theta_ja_K_W|5|/315/360|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|5|/265/305|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|5|//110|1|junction to solder point, per transistor
+bvdss_V|6|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_5V_mohm|6|/1.3/2|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_mohm|6|/1/1.6|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|6|/550/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.5/0.6|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgs_nC|6|/0.2/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgd_nC|6|/0.1/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+ciss_pF|6|/33/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/5/10|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/6/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/12/24|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/7/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.75/1.1|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# 2N7002NXAKR
+file: lcsc/C551416
+polarity: N
+package: NX_SOT23
+pkg_page: 11
+revision: 1 July 2019
+family: Nexperia 2N7002 series Trench MOSFET
+note: The sheet is for type 2N7002NXAK; 2N7002NXAKR is the ordering code.
+curves: {'ends': {(7, 421.0, 172.8): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 0.1, 100.0))}, 'vgs_current': 'ID 0.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.2 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'cap': 'The capacitance figure on p. 8 and the table disagree (ciss_pF: figure 6.26, table 15); the curve is left out.'}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}, 'strokes': 0.5}
+vds_max_V|3|//60|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_tsp25_A|3|//300|0.001|continuous, TSP 25 C, VGS 10 V
+id_A|3|//190|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|3|//120|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|3|//760|0.001|pulsed, TA 25 C, up to 10 us
+pd_W|3|//265|0.001|TA 25 C, standard footprint
+pd_board_W|3|//325|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1330|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//190|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/410/470|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/330/380|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|//95|1|junction to solder point
+bvdss_V|6|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//2|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/3/4.5|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+rds_on_150C_mohm|6|/6.2/9.2|1000|VGS 10 V, ID 0.1 A, TJ 150 C
+rds_on_5V_mohm|6|/3.7/5.2|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|6|/500/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.33/0.43|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|6|/0.12/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|6|/0.09/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|6|/15/20|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/3.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/12|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/7/|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/11/20|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/5/|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.8/1.2|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# 2N7002P,215
+file: lcsc/C81488
+polarity: N
+package: NX_SOT23
+pkg_page: 11
+revision: Rev. 02 — 29 July 2010
+family: Nexperia 2N7002 series Trench MOSFET
+note: The sheet is for type 2N7002P; 2N7002P,215 is the ordering code.
+curves: {'strokes': 0.9, 'ends': {(6, 421.3, 194.9): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (7, 421.3, 480.0): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.5 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.3 A', 'figures': {'rds_v': (6, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (7, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'cap': (7, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (8, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|-20//20|1|gate-source voltage
+id_A|2|//360|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|2|//280|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|2|//1.2|1|pulsed, TA 25 C, up to 10 us
+pd_W|2|//350|0.001|TA 25 C, standard footprint
+pd_board_W|2|//420|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|2|//1140|0.001|TSP 25 C
+tj_abs_max_C|2|//150|1|junction temperature, under "Limiting values"
+is_A|2|//360|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/310/370|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/260/300|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|//115|1|junction to solder point
+bvdss_V|5|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|5|1.1/1.75/2.4|1|VDS = VGS, ID 250 uA
+idss_uA|5|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|5|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|5|//100|1|VGS 20 V, VDS 0 V
+rds_on_5V_mohm|5|/1.3/2|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_mohm|5|/1/1.6|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|5|/400/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|5|/0.6/0.8|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgs_nC|5|/0.2/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgd_nC|5|/0.2/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+ciss_pF|5|/30/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|5|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|5|/4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|5|/3/6|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|5|/4/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|5|/10/20|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|5|/5/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|5|0.47/0.75/1.1|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# BSN20BKR
+file: lcsc/C118033
+polarity: N
+package: NX_SOT23
+pkg_page: 12
+revision: 18 December 2014
+family: Nexperia BSN series Trench MOSFET
+note: The sheet is for type BSN20BK; BSN20BKR is the ordering code.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, 2.0), ('log!', 1e-06, 0.001)), (8, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.2 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_t': 'The normalized curve of Fig. 11 on p. 8 is drawn at 0.96 for 25 C instead of 1; not stored.'}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}}
+vds_max_V|3|//60|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//265|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|3|//170|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+id_tsp25_A|3|//330|0.001|continuous, TSP 25 C, VGS 10 V
+idm_A|3|//0.9|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//310|0.001|TA 25 C, standard footprint
+pd_board_W|3|//402|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1672|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//200|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/351/404|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/271/311|1|junction to ambient, 1 cm2 drain pad
+theta_ja_5s_K_W|4|/210/241|1|junction to ambient, t < 5 s, 1 cm2 drain pad
+theta_jl_K_W|4|/65/75|1|junction to solder point
+bvdss_V|6|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.6/1/1.4|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/2.1/2.8|1000|VGS 10 V, ID 0.2 A, TJ 25 C
+rds_on_150C_mohm|6|/4.3/5.7|1000|VGS 10 V, ID 0.2 A, TJ 150 C
+rds_on_5V_mohm|6|/2.2/3.2|1000|VGS 5 V, ID 0.2 A, TJ 25 C
+rds_on_2V5_mohm|6|/2.6/4|1000|VGS 2.5 V, ID 75 mA, TJ 25 C
+gfs_S|6|/0.71/|1|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.49/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|6|/0.12/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|6|/0.12/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|6|/20.2/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|6|/3.1/10|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2/7|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/7.9/|1|VDS 30 V, VGS 4.5 V, ID 0.2 A, RG 6 ohm
+tr_ns|6|/8.4/|1|VDS 30 V, VGS 4.5 V, ID 0.2 A, RG 6 ohm
+td_off_ns|6|/12.5/|1|VDS 30 V, VGS 4.5 V, ID 0.2 A, RG 6 ohm
+tf_ns|6|/5.1/|1|VDS 30 V, VGS 4.5 V, ID 0.2 A, RG 6 ohm
+body_diode_vf_V|6|/0.86/1.2|1|IS 0.2 A, VGS 0 V, TJ 25 C
+
+# BSS138P,215
+file: lcsc/C75547
+polarity: N
+package: NX_SOT23
+pkg_page: 12
+revision: Rev. 1 — 2 November 2010
+family: Nexperia BSS series Trench MOSFET
+note: The sheet is for type BSS138P; BSS138P,215 is the ordering code.
+curves: {'strokes': 0.9, 'ends': {(7, 420.8, 221.7): (('linear', 0.0, 2.0), ('log!', 1e-06, 0.001)), (8, 420.8, 510.4): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.3 A', 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.3 A', 'vgs_t': (25, 150), 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//360|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|2|//230|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|2|//1.2|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//350|0.001|TA 25 C, standard footprint
+pd_board_W|3|//420|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1140|0.001|TSP 25 C
+tj_abs_max_C|3|//150|1|junction temperature, under "Limiting values"
+is_A|3|//360|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/310/370|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/260/300|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|//115|1|junction to solder point
+bvdss_V|6|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|6|0.9/1.2/1.5|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//100|1|VGS 20 V, VDS 0 V
+rds_on_5V_mohm|6|/1/2|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_mohm|6|/0.9/1.6|1000|VGS 10 V, ID 0.3 A, TJ 25 C
+gfs_S|6|/700/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.72/0.8|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgs_nC|6|/0.14/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgd_nC|6|/0.24/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+ciss_pF|6|/38/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/2/6|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/3/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/9/20|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/4/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.75/1.1|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# BSS138PS,115
+file: lcsc/C193381
+polarity: N
+package: NX_SOT363_DUAL
+pkg_page: 12
+revision: Rev. 1 — 2 November 2010
+family: Nexperia BSS series Trench MOSFET
+note: The sheet is for type BSS138PS; BSS138PS,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'strokes': 0.9, 'ends': {(8, 420.8, 510.4): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.3 A', 'diode_t': (None,), 'figures': {'rds_t': (8, 1, 'Fig 11. Per transistor: Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'cap': (8, 3, 'Fig 13. Per transistor: Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Per transistor: Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'current as a function of source-drain voltage; typical')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//60|1|TA 25 C
+vgs_max_V|2|//20|1|TA 25 C
+id_A|2|//320|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad, per transistor
+id_100C_A|2|//200|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad, per transistor
+idm_A|2|//1.2|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//280|0.001|TA 25 C, standard footprint
+pd_board_W|3|//320|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//960|0.001|TSP 25 C
+is_A|3|//290|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+pd_device_min_pad_W|3|//420|0.001|TA 25 C, standard footprint, per device
+tj_abs_max_C|3|//150|1|junction temperature, under "Limiting values"
+theta_ja_K_W|4|/390/445|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/340/390|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|4|//130|1|junction to solder point, per transistor
+theta_ja_device_min_pad_K_W|4|//300|1|junction to ambient, standard footprint, per device
+bvdss_V|6|60//|1|VGS 0 V, ID 10 uA
+vgs_th_V|6|0.9/1.2/1.5|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//100|1|VGS 20 V, VDS 0 V
+rds_on_5V_mohm|6|/1/2|1000|VGS 5 V, ID 50 mA, TJ 25 C
+rds_on_mohm|6|/0.9/1.6|1000|VGS 10 V, ID 0.3 A, TJ 25 C
+gfs_S|6|/700/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.72/0.8|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgs_nC|6|/0.14/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+qgd_nC|6|/0.24/|1|VDS 30 V, ID 0.3 A, VGS 4.5 V
+ciss_pF|6|/38/50|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/7/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/2/6|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/3/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/9/20|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/4/|1|VDS 50 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.75/1.1|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# BSS84AK,215
+file: lcsc/C127273
+polarity: P
+package: NX_SOT23
+pkg_page: 12
+revision: Rev. 1 — 23 May 2011
+family: Nexperia BSS series Trench MOSFET
+note: The sheet is for type BSS84AK; BSS84AK,215 is the ordering code.
+curves: {'ends': {(7, 420.8, 221.7): (('linear', 0.0, -2.5), ('log!', 1e-06, 0.001)), (8, 420.8, 504.4): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 25 V, ID 0.2 A', 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}}
+vds_max_V|3|//50|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//180|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|3|//120|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|3|//0.7|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//350|0.001|TA 25 C, standard footprint
+pd_board_W|3|//420|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1140|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//180|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|5|/310/370|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/260/300|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|5|//115|1|junction to solder point
+bvdss_V|6|50//|1|VGS 0 V, ID 10 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 50 V, VGS 0 V
+idss_150C_uA|6|//2|1|VDS 50 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/4.5/7.5|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+rds_on_150C_mohm|6|/8/13.5|1000|VGS 10 V, ID 0.1 A, TJ 150 C
+rds_on_5V_mohm|6|/5.7/8.5|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|6|/150/|0.001|VDS 10 V, ID 0.1 A
+qg_nC|6|/0.26/0.35|1|VDS 25 V, ID 0.2 A, VGS 5 V
+qgs_nC|6|/0.12/|1|VDS 25 V, ID 0.2 A, VGS 5 V
+qgd_nC|6|/0.09/|1|VDS 25 V, ID 0.2 A, VGS 5 V
+ciss_pF|6|/24/36|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|6|/4.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|6|/1.3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/13/26|1|VDS 30 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/11/|1|VDS 30 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/48/96|1|VDS 30 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/25/|1|VDS 30 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.48/0.85/1.2|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# BUK9Y12-40E,115
+file: lcsc/C550035
+polarity: N
+package: NX_SOT669_OUTLINE
+pkg_page: 10
+revision: 7 May 2013
+family: Nexperia BUK9Y series TrenchMOS MOSFET
+note: The sheet is for type BUK9Y12-40E; BUK9Y12-40E,115 is the ordering code.
+curves: {'strokes': 0.9, 'ends': {(8, 420.5, 468.2): (('log!', 0.1, 100.0), ('log!', 10.0, 10000.0))}, 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (6, 2, 'Fig. 7. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'gate': (8, 2, 'Fig. 13. Gate-source voltage as a function of gate charge; typical values'), 'cap': (8, 3, 'Fig. 15. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}, 'vgs_t': (25,), 'vgs_current': 'ID 15 A', 'labels': {'rds_v': 'Tj = 25 C; ID = 15 A below the caption, printed as a formula'}}
+vds_max_V|2|//40|1|TJ 25 to 175 C
+vgs_max_V|2|-10//10|1|DC, TJ up to 175 C
+id_A|2|//52|1|continuous, TC 25 C, VGS 5 V
+id_tc100_A|2|//36.7|1|continuous, TC 100 C, VGS 5 V
+idm_A|2|//208|1|pulsed, TC 25 C, up to 10 us
+pd_tc25_W|2|//65|1|TC 25 C
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//52|1|continuous body diode current, TC 25 C
+ism_A|3|//208|1|pulsed body diode current, TC 25 C
+eas_J|3|//23|0.001|single pulse, ID 52 A
+theta_jc_K_W|4|//2.31|1|junction to mounting base
+bvdss_V|5|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.4/1.7/2.1|1|VDS = VGS, ID 1 mA
+idss_uA|5|/0.03/1|1|VDS 40 V, VGS 0 V
+idss_175C_uA|5|//500|1|VDS 40 V, VGS 0 V, TJ 175 C
+igss_nA|5|/2/100|1|VGS 10 V, VDS 0 V
+rds_on_5V_mohm|5|/11.2/12|1|VGS 5 V, ID 15 A, TJ 25 C
+rds_on_mohm|5|/8.8/10|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_5V_175C_mohm|5|//24.1|1|VGS 5 V, ID 15 A, TJ 175 C
+qg_nC|5|/9.8/|1|VDS 32 V, ID 15 A, VGS 5 V
+qgs_nC|5|/3.2/|1|VDS 32 V, ID 15 A, VGS 5 V
+qgd_nC|6|/3.4/|1|VDS 32 V, ID 15 A, VGS 5 V
+ciss_pF|6|/1067/1423|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|6|/169/203|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|6|/88/120|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/9/|1|VDS 30 V, VGS 5 V, RL 2 ohm, RG 5 ohm
+tr_ns|6|/13/|1|VDS 30 V, VGS 5 V, RL 2 ohm, RG 5 ohm
+td_off_ns|6|/13/|1|VDS 30 V, VGS 5 V, RL 2 ohm, RG 5 ohm
+tf_ns|6|/9/|1|VDS 30 V, VGS 5 V, RL 2 ohm, RG 5 ohm
+body_diode_vf_V|6|/0.86/1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+trr_ns|6|/15/|1|IF 15 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+qrr_nC|6|/6/|1|IF 15 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+vgs_max_transient_V|2|-15//15|1|pulsed, TJ up to 175 C
+
+# BUK9Y22-100E,115
+file: lcsc/C125993
+polarity: N
+package: NX_SOT669_OUTLINE
+pkg_page: 10
+revision: 7 November 2016
+family: Nexperia BUK9Y series TrenchMOS MOSFET
+note: The sheet is for type BUK9Y22-100E; BUK9Y22-100E,115 is the ordering code.
+curves: {'ends': {(8, 431.5, 467.7): (('log!', 0.1, 100.0), ('log!', 10.0, 10000.0))}, 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 80 V, ID 15 A', 'diode_t': (25,), 'figures': {'rds_t': (8, 1, 'Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'gate': (8, 2, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 0, 'current as a function of source-drain (diode forward)')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//100|1|TJ 25 to 175 C
+vgs_max_V|2|-10//10|1|DC, TJ up to 175 C
+pd_tc25_W|2|//147|1|TC 25 C
+id_A|2|//49|1|continuous, TC 25 C, VGS 5 V
+id_tc100_A|2|//35|1|continuous, TC 100 C, VGS 5 V
+idm_A|2|//197|1|pulsed, TC 25 C, up to 10 us
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//49|1|continuous body diode current, TC 25 C
+ism_A|3|//197|1|pulsed body diode current, TC 25 C
+eas_J|3|//80.8|0.001|single pulse, ID 49 A
+theta_jc_K_W|4|//1.02|1|junction to mounting base
+bvdss_V|5|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.4/1.7/2.1|1|VDS = VGS, ID 1 mA
+idss_uA|5|/0.04/10|1|VDS 100 V, VGS 0 V
+idss_175C_uA|5|//500|1|VDS 100 V, VGS 0 V, TJ 175 C
+igss_nA|5|/2/100|1|VGS 10 V, VDS 0 V
+rds_on_5V_mohm|5|/17.4/22|1|VGS 5 V, ID 15 A, TJ 25 C
+rds_on_mohm|5|/16.8/21.5|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_5V_175C_mohm|5|//60.7|1|VGS 5 V, ID 15 A, TJ 175 C
+qg_nC|5|/35.8/|1|VDS 80 V, ID 15 A, VGS 5 V
+qgs_nC|5|/6.2/|1|VDS 80 V, ID 15 A, VGS 5 V
+qgd_nC|5|/13.3/|1|VDS 80 V, ID 15 A, VGS 5 V
+ciss_pF|6|/3480/4640|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|6|/212/254|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|6|/130/178|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/15.8/|1|VDS 80 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+tr_ns|6|/32.3/|1|VDS 80 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+td_off_ns|6|/53.4/|1|VDS 80 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+tf_ns|6|/31.1/|1|VDS 80 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+body_diode_vf_V|6|/0.82/1.2|1|IS 15 A, VGS 0 V, TJ 25 C
+trr_ns|6|/37/|1|IF 15 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+qrr_nC|6|/52/|1|IF 15 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+vgs_max_transient_V|2|-15//15|1|pulsed, TJ up to 175 C
+
+# BUK9Y25-80E,115
+file: lcsc/C458189
+polarity: N
+package: NX_SOT669_OUTLINE
+pkg_page: 10
+revision: 8 May 2013
+family: Nexperia BUK9Y series TrenchMOS MOSFET
+note: The sheet is for type BUK9Y25-80E; BUK9Y25-80E,115 is the ordering code.
+curves: {'ends': {(8, 431.4, 468.3): (('log!', 0.1, 100.0), ('log!', 10.0, 10000.0))}, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (25,), 'figures': {'rds_t': (8, 1, 'Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'diode': (9, 0, 'current as a function of source-drain (diode forward)')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//80|1|TJ 25 to 175 C
+vgs_max_V|2|-10//10|1|DC, TJ up to 175 C
+id_A|2|//37|1|continuous, TC 25 C, VGS 5 V
+id_tc100_A|2|//26.5|1|continuous, TC 100 C, VGS 5 V
+idm_A|2|//150|1|pulsed, TC 25 C, up to 10 us
+pd_tc25_W|2|//95|1|TC 25 C
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//37|1|continuous body diode current, TC 25 C
+ism_A|3|//150|1|pulsed body diode current, TC 25 C
+eas_J|3|//45.4|0.001|single pulse, ID 37 A
+theta_jc_K_W|4|//1.58|1|junction to mounting base
+bvdss_V|5|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.4/1.7/2.1|1|VDS = VGS, ID 1 mA
+idss_uA|5|/0.1/1|1|VDS 80 V, VGS 0 V
+idss_175C_uA|5|//500|1|VDS 80 V, VGS 0 V, TJ 175 C
+igss_nA|5|/2/100|1|VGS 10 V, VDS 0 V
+rds_on_5V_mohm|5|/22.2/27|1|VGS 5 V, ID 10 A, TJ 25 C
+rds_on_mohm|5|/20.5/25|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_5V_175C_mohm|5|//67.8|1|VGS 5 V, ID 10 A, TJ 175 C
+qg_nC|6|/17.1/|1|VDS 64 V, ID 10 A, VGS 5 V
+qgs_nC|6|/5.2/|1|VDS 64 V, ID 10 A, VGS 5 V
+qgd_nC|6|/5.8/|1|VDS 64 V, ID 10 A, VGS 5 V
+ciss_pF|6|/2032/2703|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|6|/147/176|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|6|/75/103|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/11.6/|1|VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm
+tr_ns|6|/17.2/|1|VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm
+td_off_ns|6|/23.9/|1|VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm
+tf_ns|6|/15.3/|1|VDS 60 V, VGS 5 V, RL 4.98 ohm, RG 5 ohm
+body_diode_vf_V|6|/0.81/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+trr_ns|6|/23.8/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+qrr_nC|6|/27/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+vgs_max_transient_V|2|-15//15|1|pulsed, TJ up to 175 C
+
+# BUK9Y59-60E,115
+file: lcsc/C461193
+polarity: N
+package: NX_SOT669_OUTLINE
+pkg_page: 10
+revision: 8 May 2013
+family: Nexperia BUK9Y series TrenchMOS MOSFET
+note: The sheet is for type BUK9Y59-60E; BUK9Y59-60E,115 is the ordering code.
+curves: {'strokes': 0.9, 'ends': {(8, 420.5, 468.1): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (25,), 'figures': {'rds_t': (8, 1, 'Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'gate': (8, 2, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'cap': (8, 3, 'Fig. 15. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'diode': (9, 0, 'current as a function of source-drain (diode forward)')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|2|//60|1|TJ 25 to 175 C
+vgs_max_V|2|-10//10|1|DC, TJ up to 175 C
+id_A|2|//16.7|1|continuous, TC 25 C, VGS 5 V
+id_tc100_A|2|//11.8|1|continuous, TC 100 C, VGS 5 V
+idm_A|2|//67|1|pulsed, TC 25 C, up to 10 us
+pd_tc25_W|2|//37|1|TC 25 C
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//16.7|1|continuous body diode current, TC 25 C
+ism_A|3|//67|1|pulsed body diode current, TC 25 C
+eas_J|3|//8.84|0.001|single pulse, ID 16.7 A
+theta_jc_K_W|4|//4.03|1|junction to mounting base
+bvdss_V|5|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.4/1.7/2.1|1|VDS = VGS, ID 1 mA
+idss_uA|5|/0.01/1|1|VDS 60 V, VGS 0 V
+idss_175C_uA|5|//500|1|VDS 60 V, VGS 0 V, TJ 175 C
+igss_nA|5|/2/100|1|VGS 10 V, VDS 0 V
+rds_on_5V_mohm|5|/51/59|1|VGS 5 V, ID 5 A, TJ 25 C
+rds_on_mohm|5|/44/52|1|VGS 10 V, ID 5 A, TJ 25 C
+rds_on_5V_175C_mohm|5|//133|1|VGS 5 V, ID 5 A, TJ 175 C
+qg_nC|5|/6.1/|1|VDS 48 V, ID 5 A, VGS 5 V
+qgs_nC|5|/1.5/|1|VDS 48 V, ID 5 A, VGS 5 V
+qgd_nC|5|/2.5/|1|VDS 48 V, ID 5 A, VGS 5 V
+ciss_pF|6|/536/715|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|6|/66/80|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|6|/41/56|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6.1/|1|VDS 45 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+tr_ns|6|/9.9/|1|VDS 45 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+td_off_ns|6|/8.6/|1|VDS 45 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+tf_ns|6|/7.3/|1|VDS 45 V, VGS 5 V, RL 5 ohm, RG 5 ohm
+body_diode_vf_V|6|/0.85/1.2|1|IS 5 A, VGS 0 V, TJ 25 C
+trr_ns|6|/16.6/|1|IF 5 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+qrr_nC|6|/13/|1|IF 5 A, di/dt 100 A/us, VGS 0 V, VDS 25 V
+vgs_max_transient_V|2|-15//15|1|pulsed, TJ up to 175 C
+
+# NX138AKSX
+file: lcsc/C478179
+polarity: N
+package: NX_SOT363_DUAL
+pkg_page: 11
+revision: 2 February 2024
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX138AKS; NX138AKSX is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ribbons': 'centre', 'ends': {(7, 421.0, 172.8): (('linear', 0.0, 2.0), ('log!', 1e-06, 0.001)), (8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.9 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values')}, 'skip': {'diode': 'Fig. 16 on p. 9 draws the two curves as filled outlines whose sides could not be joined.'}}
+vds_max_V|3|//60|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//170|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad, per transistor
+id_100C_A|3|//110|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad, per transistor
+idm_A|3|//680|0.001|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//265|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//325|0.001|TA 25 C, 1 cm2 drain pad, per transistor
+pd_tsp25_W|3|//1.33|1|TSP 25 C, per transistor
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//170|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad, per device
+theta_ja_K_W|5|/500/560|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|5|/450/480|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|5|/100/115|1|junction to solder point, per transistor
+bvdss_V|6|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.8/1.1/1.5|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+igss_nA|6|//2|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/3/4.5|1000|VGS 10 V, ID 0.17 A, TJ 25 C
+rds_on_150C_mohm|6|/6/9|1000|VGS 10 V, ID 0.17 A, TJ 150 C
+rds_on_5V_mohm|6|/3.7/5.2|1000|VGS 5 V, ID 0.15 A, TJ 25 C
+rds_on_4V_mohm|6|/4/6.3|1000|VGS 4 V, ID 0.13 A, TJ 25 C
+rds_on_2V5_mohm|6|/5/10|1000|VGS 2.5 V, ID 0.1 A, TJ 25 C
+gfs_S|6|/3.5/|1|VDS 10 V, ID 0.17 A
+qg_nC|6|/0.9/1.4|1|VDS 30 V, ID 0.17 A, VGS 10 V
+qgs_nC|6|/0.1/|1|VDS 30 V, ID 0.17 A, VGS 10 V
+qgd_nC|6|/0.2/|1|VDS 30 V, ID 0.17 A, VGS 10 V
+ciss_pF|6|/15/20|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|6|/2.3/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|6|/1.5/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/8/12|1|VDS 30 V, VGS 10 V, ID 0.17 A, RG 75 ohm
+tr_ns|6|/10/|1|VDS 30 V, VGS 10 V, ID 0.17 A, RG 75 ohm
+td_off_ns|6|/8/20|1|VDS 30 V, VGS 10 V, ID 0.17 A, RG 75 ohm
+tf_ns|6|/5/|1|VDS 30 V, VGS 10 V, ID 0.17 A, RG 75 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 0.17 A, VGS 0 V, TJ 25 C
+
+# NX138BKMYL
+file: lcsc/C5355984
+polarity: N
+package: NX_SOT883
+pkg_page: 11
+revision: 1 September 2020
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX138BKM; NX138BKMYL is the ordering code.
+curves: {'vgs_t': (25, 150), 'ends': {(7, 421.0, 172.8): (('linear', 0.0, 2.0), ('log!', 1e-06, 0.001)), (8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.3 A', 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.2 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values')}, 'skip': {'gate': 'The gate-charge figure on p. 9 and the table disagree (gate charge: figure 0.9934, table 0.5); the curve is left out.', 'diode': 'The body-diode figure on p. 9 and the table disagree (body diode: figure 0.894 V, table 0.7 V typical); the curve is left out.'}}
+vds_max_V|3|//60|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//380|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|3|//240|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|3|//1.5|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//380|0.001|TA 25 C, standard footprint
+pd_board_W|3|//710|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//2.8|1|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//380|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|5|/285/330|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/150/175|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|5|/40/45|1|junction to solder point
+bvdss_V|6|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.5/1/1.5|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/1.8/2.3|1000|VGS 10 V, ID 0.38 A, TJ 25 C
+rds_on_150C_mohm|6|/3.9/4.9|1000|VGS 10 V, ID 0.38 A, TJ 150 C
+rds_on_5V_mohm|6|/2.2/2.9|1000|VGS 5 V, ID 0.33 A, TJ 25 C
+rds_on_2V5_mohm|6|/2.4/4.8|1000|VGS 2.5 V, ID 0.26 A, TJ 25 C
+gfs_S|6|/0.7/|1|VDS 5 V, ID 0.38 A
+qg_nC|6|/0.5/0.7|1|VDS 30 V, ID 0.38 A, VGS 10 V
+qgs_nC|6|/0.1/|1|VDS 30 V, ID 0.38 A, VGS 10 V
+qgd_nC|6|/0.1/|1|VDS 30 V, ID 0.38 A, VGS 10 V
+ciss_pF|6|/20/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|6|/3.1/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2/|1|VDS 30 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/7.9/|1|VDS 30 V, VGS 10 V, ID 0.38 A, RG 6 ohm
+tr_ns|6|/8.4/|1|VDS 30 V, VGS 10 V, ID 0.38 A, RG 6 ohm
+td_off_ns|6|/12.5/|1|VDS 30 V, VGS 10 V, ID 0.38 A, RG 6 ohm
+tf_ns|6|/5.1/|1|VDS 30 V, VGS 10 V, ID 0.38 A, RG 6 ohm
+body_diode_vf_V|6|/0.7/1.2|1|IS 0.38 A, VGS 0 V, TJ 25 C
+
+# NX2301P,215
+file: lcsc/C191273
+polarity: P
+package: NX_SOT23
+pkg_page: 12
+revision: Rev. 1 — 26 October 2010
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX2301P; NX2301P,215 is the ordering code.
+curves: {'strokes': 0.9, 'ends': {(7, 420.8, 221.7): (('linear', 0.0, -1.5), ('log!', 1e-06, 0.001)), (8, 420.8, 510.4): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'vgs_current': 'ID 2 A', 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 6 V, ID 2 A', 'vgs_t': (25, 125), 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of ambient temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|2|//20|1|TA 25 C
+vgs_max_V|2|//8|1|TA 25 C
+id_A|2|//2|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|2|//1.2|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|2|//6|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//400|0.001|TA 25 C, standard footprint
+pd_board_W|3|//710|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//2.8|1|TSP 25 C
+tj_abs_max_C|3|//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.7|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+theta_ja_K_W|4|//315|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|//175|1|junction to ambient, 6 cm2 drain pad
+theta_jl_K_W|4|//45|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.5/0.75/1.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+igss_nA|6|//100|1|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/100/120|1|VGS 4.5 V, ID 1 A, TJ 25 C
+rds_on_150C_mohm|6|//180|1|VGS 4.5 V, ID 1 A, TJ 150 C
+rds_on_2V5_mohm|6|/155/190|1|VGS 2.5 V, ID 1 A, TJ 25 C
+rds_on_1V8_mohm|6|/210/270|1|VGS 1.8 V, ID 0.2 A, TJ 25 C
+gfs_S|6|/4.7/|1|VDS 5 V, ID 2 A
+qg_nC|6|/4.5/6|1|VDS 6 V, ID 2.2 A, VGS 4.5 V
+qgs_nC|6|/1.1/|1|VDS 6 V, ID 2.2 A, VGS 4.5 V
+qgd_nC|6|/0.9/|1|VDS 6 V, ID 2.2 A, VGS 4.5 V
+ciss_pF|6|/380/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|6|/135/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|6|/115/|1|VDS 6 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/7/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+tr_ns|6|/15/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+td_off_ns|6|/50/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+tf_ns|6|/25/|1|VDS 6 V, VGS 4.5 V, RL 6 ohm, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+
+# NX3008NBK,215
+file: lcsc/C179399
+polarity: N
+package: NX_SOT23
+pkg_page: 12
+revision: 5 November 2022
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX3008NBK; NX3008NBK,215 is the ordering code.
+curves: {'ends': {(8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.4 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 15 V, ID 0.4 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 7 could not be read curve by curve.'}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}}
+vds_max_V|3|//30|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//400|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad
+id_100C_A|3|//250|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad
+idm_A|3|//1.6|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//350|0.001|TA 25 C, standard footprint
+pd_board_W|3|//420|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1140|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//400|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|5|/310/370|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/260/300|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|5|//115|1|junction to solder point
+bvdss_V|6|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.6/0.9/1.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 30 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 30 V, VGS 0 V, TJ 150 C
+igss_nA|6|/0.2/1|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/1/1.4|1000|VGS 4.5 V, ID 0.35 A, TJ 25 C
+rds_on_150C_mohm|6|/1.8/2.5|1000|VGS 4.5 V, ID 0.35 A, TJ 150 C
+rds_on_2V5_mohm|6|/1.4/2.1|1000|VGS 2.5 V, ID 0.2 A, TJ 25 C
+rds_on_1V8_mohm|6|/2/2.8|1000|VGS 1.8 V, ID 10 mA, TJ 25 C
+gfs_S|6|/310/|0.001|VDS 10 V, ID 0.35 A
+qg_nC|6|/0.52/0.68|1|VDS 15 V, ID 0.4 A, VGS 4.5 V
+qgs_nC|6|/0.17/|1|VDS 15 V, ID 0.4 A, VGS 4.5 V
+qgd_nC|6|/0.08/|1|VDS 15 V, ID 0.4 A, VGS 4.5 V
+ciss_pF|6|/34/50|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|6|/6.5/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2.2/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/15/30|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/11/|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/69/138|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/19/|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.85/1.2|1|IS 0.35 A, VGS 0 V, TJ 25 C
+
+# NX3008NBKS,115
+file: lcsc/C396098
+polarity: N
+package: NX_SOT363_DUAL
+pkg_page: 12
+revision: 5 November 2022
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX3008NBKS; NX3008NBKS,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.35 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 15 V, ID 0.35 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 7 could not be read curve by curve.'}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}}
+vds_max_V|3|//30|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//350|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad, per transistor
+id_100C_A|3|//230|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad, per transistor
+idm_A|3|//1.4|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//280|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//320|0.001|TA 25 C, 1 cm2 drain pad, per transistor
+pd_tsp25_W|3|//990|0.001|TSP 25 C, per transistor
+pd_device_min_pad_W|3|//445|0.001|TA 25 C, standard footprint, per device
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//300|0.001|continuous body diode current, TA 25 C, per device
+theta_ja_device_K_W|5|//300|1|junction to ambient, standard footprint, per device
+theta_ja_K_W|5|/390/445|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|5|/340/390|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|5|//130|1|junction to solder point, per transistor
+bvdss_V|6|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.6/0.9/1.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 30 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 30 V, VGS 0 V, TJ 150 C
+igss_nA|6|/0.2/1|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/1/1.4|1000|VGS 4.5 V, ID 0.35 A, TJ 25 C
+rds_on_150C_mohm|6|/1.8/2.5|1000|VGS 4.5 V, ID 0.35 A, TJ 150 C
+rds_on_2V5_mohm|6|/1.4/2.1|1000|VGS 2.5 V, ID 0.2 A, TJ 25 C
+rds_on_1V8_mohm|6|/2/2.8|1000|VGS 1.8 V, ID 10 mA, TJ 25 C
+gfs_S|6|/310/|0.001|VDS 10 V, ID 0.35 A
+qg_nC|6|/0.52/0.68|1|VDS 15 V, ID 0.35 A, VGS 4.5 V
+qgs_nC|6|/0.17/|1|VDS 15 V, ID 0.35 A, VGS 4.5 V
+qgd_nC|6|/0.08/|1|VDS 15 V, ID 0.35 A, VGS 4.5 V
+ciss_pF|6|/34/50|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|6|/6.5/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2.2/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/15/30|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/11/|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/69/138|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/19/|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.85/1.2|1|IS 0.35 A, VGS 0 V, TJ 25 C
+
+# NX3008PBK,215
+file: lcsc/C131670
+polarity: P
+package: NX_SOT23
+pkg_page: 12
+revision: Rev. 1 — 1 August 2011
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX3008PBK; NX3008PBK,215 is the ordering code.
+curves: {'ends': {(8, 420.8, 504.9): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 15 V, ID 0.2 A', 'figures': {'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}}
+vds_max_V|3|//30|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//230|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad
+id_100C_A|3|//145|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad
+idm_A|3|//1|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//350|0.001|TA 25 C, standard footprint
+pd_board_W|3|//420|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1140|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//230|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|5|/310/370|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/260/300|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|5|//115|1|junction to solder point
+bvdss_V|6|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.6/0.9/1.1|1|VDS = VGS, ID 250 uA
+idss_150C_uA|6|//10|1|VDS 30 V, VGS 0 V, TJ 150 C
+idss_uA|6|//1|1|VDS 30 V, VGS 0 V
+igss_nA|6|/0.2/1|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/2.8/4.1|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+rds_on_150C_mohm|6|/5.3/7.8|1000|VGS 4.5 V, ID 0.2 A, TJ 150 C
+rds_on_2V5_mohm|6|/5.3/6.5|1000|VGS 2.5 V, ID 10 mA, TJ 25 C
+gfs_S|6|/160/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.55/0.72|1|VDS 15 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|6|/0.23/|1|VDS 15 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|6|/0.09/|1|VDS 15 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|6|/31/46|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|6|/6.5/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2.3/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/19/38|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/30/|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/65/130|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/38/|1|VDS 20 V, VGS 4.5 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.88/1.2|1|IS 0.2 A, VGS 0 V, TJ 25 C
+
+# NX7002AK,215
+file: lcsc/C255584
+polarity: N
+package: NX_SOT23
+pkg_page: 12
+revision: 6 August 2015
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX7002AK; NX7002AK,215 is the ordering code.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (8, 420.9, 480.8): (('log!', 0.1, 100.0), ('log!', 0.1, 100.0))}, 'vgs_current': 'ID 0.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.2 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'cap': 'The capacitance figure on p. 8 and the table disagree (ciss_pF: figure 6.259, table 15); the curve is left out.'}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}, 'strokes': 0.5}
+vds_max_V|3|//60|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_tsp25_A|3|//300|0.001|continuous, TSP 25 C, VGS 10 V
+id_A|3|//190|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad
+id_100C_A|3|//120|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad
+idm_A|3|//760|0.001|pulsed, TA 25 C, up to 10 us
+pd_W|3|//265|0.001|TA 25 C, standard footprint
+pd_board_W|3|//325|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1330|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//190|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/410/470|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/330/380|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|//95|1|junction to solder point
+bvdss_V|6|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//2|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/3/4.5|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+rds_on_150C_mohm|6|/6.2/9.2|1000|VGS 10 V, ID 0.1 A, TJ 150 C
+rds_on_5V_mohm|6|/3.7/5.2|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|6|/500/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.33/0.43|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|6|/0.12/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|6|/0.09/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|6|/15/20|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/3.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/12|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/7/|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/11/20|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/5/|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.8/1.2|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# NX7002AKS,115
+file: lcsc/C426837
+polarity: N
+package: NX_SOT363_DUAL
+pkg_page: 11
+revision: Rev. 1 — 1 March 2012
+family: Nexperia NX series Trench MOSFET
+note: The sheet is for type NX7002AKS; NX7002AKS,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(7, 420.8, 219.7): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (8, 420.8, 504.9): (('log!', 0.1, 100.0), ('log!', 0.1, 100.0))}, 'vgs_current': 'ID 0.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 30 V, ID 0.2 A', 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'labels': {'diode': '(1) Tj = 150 C and (2) Tj = 25 C in the legend below the figure'}, 'strokes': 0.5}
+vds_max_V|3|//60|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//170|0.001|continuous, TA 25 C, VGS 10 V, 1 cm2 drain pad, per transistor
+id_100C_A|3|//100|0.001|continuous, TA 100 C, VGS 10 V, 1 cm2 drain pad, per transistor
+idm_A|3|//680|0.001|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//220|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//255|0.001|TA 25 C, 1 cm2 drain pad, per transistor
+pd_tsp25_W|3|//1060|0.001|TSP 25 C, per transistor
+is_A|3|//170|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad, per transistor
+pd_device_min_pad_W|3|//330|0.001|TA 25 C, standard footprint, per device
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+theta_ja_K_W|4|/500/560|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/450/480|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|4|//115|1|junction to solder point, per transistor
+bvdss_V|6|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|1.1/1.6/2.1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 60 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 60 V, VGS 0 V, TJ 150 C
+igss_nA|6|//2|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/3/4.5|1000|VGS 10 V, ID 0.1 A, TJ 25 C
+rds_on_150C_mohm|6|/6.2/9.2|1000|VGS 10 V, ID 0.1 A, TJ 150 C
+rds_on_5V_mohm|6|/3.7/5.2|1000|VGS 5 V, ID 0.1 A, TJ 25 C
+gfs_S|6|/230/|0.001|VDS 10 V, ID 0.2 A
+qg_nC|6|/0.33/0.43|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgs_nC|6|/0.12/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+qgd_nC|6|/0.09/|1|VDS 30 V, ID 0.2 A, VGS 4.5 V
+ciss_pF|6|/11/17|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/3.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/1.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/12|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tr_ns|6|/7/|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+td_off_ns|6|/20/40|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+tf_ns|6|/14/|1|VDS 40 V, VGS 10 V, RL 250 ohm, RG 6 ohm
+body_diode_vf_V|6|0.47/0.7/1.2|1|IS 0.115 A, VGS 0 V, TJ 25 C
+
+# PMDPB30XN,115
+file: lcsc/C478009
+polarity: N
+package: NX_SOT1118_DUAL
+pkg_page: 10
+revision: 6 July 2012
+family: Nexperia PMDPB series Trench MOSFET
+note: The sheet is for type PMDPB30XN; PMDPB30XN,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(8, 420.9, 208.4): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 3 A', 'figures': {'rds_v': (7, 1, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (7, 4, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 2, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (8, 3, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 0, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'gate': 'The gate-charge figure on p. 8 and the table disagree (gate charge: figure 6.414, table 14.4); the curve is left out.'}, 'diode_t': (150, 25)}
+vds_max_V|2|//20|1|TJ 25 C
+vgs_max_V|2|-12//12|1|gate-source voltage
+id_5s_A|2|//5.3|1|continuous, TA 25 C, VGS 4.5 V, t < 5 s, 6 cm2 drain pad, per transistor
+id_A|2|//4|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad, per transistor
+id_100C_A|2|//2.6|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad, per transistor
+idm_A|2|//12|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//490|0.001|TA 25 C, standard footprint
+pd_board_W|3|//1170|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//8330|0.001|TSP 25 C
+is_A|3|//1.2|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+theta_ja_K_W|4|/223/256|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/93/107|1|junction to ambient, 6 cm2 drain pad, per transistor
+theta_ja_5s_K_W|4|/55/63|1|junction to ambient, t < 5 s, 6 cm2 drain pad, per transistor
+theta_jl_K_W|4|/10/15|1|junction to solder point, per transistor
+bvdss_V|5|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|0.4/0.65/0.9|1|VDS = VGS, ID 250 uA
+idss_uA|5|//1|1|VDS 20 V, VGS 0 V
+idss_150C_uA|5|//11|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|6|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|6|/32/40|1|VGS 4.5 V, ID 3 A, TJ 25 C
+rds_on_150C_mohm|6|/55/69|1|VGS 4.5 V, ID 3 A, TJ 150 C
+rds_on_2V5_mohm|6|/40/53|1|VGS 2.5 V, ID 1.4 A, TJ 25 C
+rds_on_1V8_mohm|6|/60/75|1|VGS 1.8 V, ID 1.4 A, TJ 25 C
+gfs_S|6|/12/|1|VDS 5 V, ID 3 A
+qg_nC|6|/14.4/21.7|1|VDS 10 V, ID 3 A, VGS 4.5 V
+qgs_nC|6|/1.1/|1|VDS 10 V, ID 3 A, VGS 4.5 V
+qgd_nC|6|/1.5/|1|VDS 10 V, ID 3 A, VGS 4.5 V
+ciss_pF|6|/660/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/87/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/74/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/4/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+tr_ns|6|/15/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+td_off_ns|6|/40/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+tf_ns|6|/16/|1|VDS 10 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 1.2 A, VGS 0 V, TJ 25 C
+
+# PMDPB80XP,115
+file: lcsc/C552756
+polarity: P
+package: NX_SOT1118_DUAL
+pkg_page: 11
+revision: Rev. 1 — 30 May 2012
+family: Nexperia PMDPB series Trench MOSFET
+note: The sheet is for type PMDPB80XP; PMDPB80XP,115 is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(7, 420.8, 219.7): (('linear', 0.0, -1.0), ('log!', 1e-05, 0.001)), (8, 420.8, 498.9): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'vgs_current': 'ID 3 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 3 A', 'figures': {'rds_v': (7, 3, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 3, 'Fig 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 0, 'Fig 14. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-12//12|1|gate-source voltage
+id_5s_A|3|//3.7|1|continuous, TA 25 C, VGS 4.5 V, t < 5 s, 6 cm2 drain pad, per transistor
+id_A|3|//2.7|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad, per transistor
+id_100C_A|3|//1.7|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad, per transistor
+idm_A|3|//11|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//485|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//1100|0.001|TA 25 C, 6 cm2 drain pad, per transistor
+pd_tsp25_W|3|//6250|0.001|TSP 25 C, per transistor
+is_A|3|//1.1|1|continuous body diode current, TA 25 C, 6 cm2 drain pad, per transistor
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+theta_ja_K_W|4|/225/260|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/99/115|1|junction to ambient, 6 cm2 drain pad, per transistor
+theta_ja_5s_K_W|4|/54/62|1|junction to ambient, t < 5 s, 6 cm2 drain pad, per transistor
+theta_jl_K_W|4|/16/20|1|junction to solder point, per transistor
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.4/0.6/1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|6|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|6|/80/102|1|VGS 4.5 V, ID 2.7 A, TJ 25 C
+rds_on_150C_mohm|6|/116/148|1|VGS 4.5 V, ID 2.7 A, TJ 150 C
+rds_on_2V5_mohm|6|/95/125|1|VGS 2.5 V, ID 2.5 A, TJ 25 C
+rds_on_1V8_mohm|6|/120/156|1|VGS 1.8 V, ID 1.1 A, TJ 25 C
+gfs_S|6|/15/|1|VDS 10 V, ID 2.7 A
+qg_nC|6|/5.7/8.6|1|VDS 10 V, ID 2.7 A, VGS 4.5 V
+qgs_nC|6|/0.7/|1|VDS 10 V, ID 2.7 A, VGS 4.5 V
+qgd_nC|6|/0.96/|1|VDS 10 V, ID 2.7 A, VGS 4.5 V
+ciss_pF|6|/550/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/63/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/53/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/|1|VDS 10 V, VGS 4.5 V, ID 2.7 A, RG 6 ohm
+tr_ns|6|/14/|1|VDS 10 V, VGS 4.5 V, ID 2.7 A, RG 6 ohm
+td_off_ns|6|/120/|1|VDS 10 V, VGS 4.5 V, ID 2.7 A, RG 6 ohm
+tf_ns|6|/50/|1|VDS 10 V, VGS 4.5 V, ID 2.7 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 1.1 A, VGS 0 V, TJ 25 C
+
+# PMDPB95XNE2X
+file: lcsc/C552758
+polarity: N
+package: NX_SOT1118_DUAL
+pkg_page: 11
+revision: 14 June 2016
+family: Nexperia PMDPB series Trench MOSFET
+note: The sheet is for type PMDPB95XNE2; PMDPB95XNE2X is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, 1.5), ('log!', 1e-06, 0.001)), (8, 420.9, 480.9): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'vgs_current': 'ID 2.9 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 15 V, ID 2.8 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'strokes': 0.5}
+vds_max_V|3|//30|1|TJ 25 C
+vgs_max_V|3|-12//12|1|gate-source voltage
+id_5s_A|3|//3|1|continuous, TA 25 C, VGS 4.5 V, t < 5 s, 6 cm2 drain pad, per transistor
+id_A|3|//2.7|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad, per transistor
+id_100C_A|3|//1.7|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad, per transistor
+idm_A|3|//11|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//510|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//1.165|1|TA 25 C, 6 cm2 drain pad, per transistor
+pd_tsp25_W|3|//8.33|1|TSP 25 C, per transistor
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//1.1|1|continuous body diode current, TA 25 C, 6 cm2 drain pad, per device
+theta_ja_K_W|4|/224/257|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/95/109|1|junction to ambient, 6 cm2 drain pad, per transistor
+theta_ja_5s_K_W|4|/55/64|1|junction to ambient, t < 5 s, 6 cm2 drain pad, per transistor
+theta_jl_K_W|5|/12/15|1|junction to solder point
+bvdss_V|6|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.75/1/1.25|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 30 V, VGS 0 V
+igss_nA|6|//10|1000|VGS 12 V, VDS 0 V
+rds_on_mohm|6|/77/99|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_150C_mohm|6|/126/170|1|VGS 4.5 V, ID 2.8 A, TJ 150 C
+rds_on_2V5_mohm|6|/92/117|1|VGS 2.5 V, ID 2.5 A, TJ 25 C
+gfs_S|6|/8.6/|1|VDS 10 V, ID 2.8 A
+rg_ohm|6|/9.2/|1|f 1 MHz
+qg_nC|6|/2.9/4.5|1|VDS 15 V, ID 3 A, VGS 4.5 V
+qgs_nC|6|/0.4/|1|VDS 15 V, ID 3 A, VGS 4.5 V
+qgd_nC|6|/0.8/|1|VDS 15 V, ID 3 A, VGS 4.5 V
+ciss_pF|6|/258/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|6|/31/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|6|/23/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/9/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+tr_ns|6|/10/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+td_off_ns|6|/20/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+tf_ns|6|/8/|1|VDS 15 V, VGS 4.5 V, ID 3 A, RG 6 ohm
+body_diode_vf_V|6|/0.7/1.2|1|IS 1.1 A, VGS 0 V, TJ 25 C
+
+# PMDXB290UNEZ
+file: lcsc/C20235822
+polarity: N
+package: NX_SOT1216_DUAL
+pkg_page: 11
+revision: 19 January 2023
+family: Nexperia PMDXB series Trench MOSFET
+note: The sheet is for type PMDXB290UNE; PMDXB290UNEZ is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(7, 420.9, 173.3): (('linear', 0.0, 1.5), ('log!', 1e-06, 0.001)), (8, 420.9, 433.9): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 0.87 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 1.2 A', 'figures': {'rds_v': (7, 4, 'Fig. 10. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 12. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 15. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 17. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25)}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//930|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad
+id_tsp25_A|3|//3.5|1|continuous, TSP 25 C, VGS 4.5 V
+id_100C_A|3|//590|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad
+id_tsp100_A|3|//2.2|1|continuous, TSP 100 C, VGS 4.5 V
+idm_A|3|//14|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//280|0.001|TA 25 C, standard footprint
+pd_board_W|3|//370|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//6|1|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.3|1|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|5|/386/444|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/297/342|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|5|/18/21|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.5/0.7/1|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+idss_150C_uA|6|//20|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/270/320|1|VGS 4.5 V, ID 1.2 A, TJ 25 C
+rds_on_150C_mohm|6|/400/480|1|VGS 4.5 V, ID 1.2 A, TJ 150 C
+rds_on_2V5_mohm|6|/360/480|1|VGS 2.5 V, ID 1 A, TJ 25 C
+rds_on_1V8_mohm|6|/470/680|1|VGS 1.8 V, ID 0.12 A, TJ 25 C
+rds_on_1V5_mohm|6|/600/1190|1|VGS 1.5 V, ID 10 mA, TJ 25 C
+gfs_S|6|/1.9/|1|VDS 5 V, ID 1.2 A
+qg_nC|6|/0.6/0.9|1|VDS 10 V, ID 1.2 A, VGS 4.5 V
+qgs_nC|6|/0.1/|1|VDS 10 V, ID 1.2 A, VGS 4.5 V
+qgd_nC|6|/0.2/|1|VDS 10 V, ID 1.2 A, VGS 4.5 V
+ciss_pF|6|/43.6/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/10.1/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/8.2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/1/|1|VDS 10 V, VGS 4.5 V, ID 1.2 A, RG 6 ohm
+tr_ns|6|/3/|1|VDS 10 V, VGS 4.5 V, ID 1.2 A, RG 6 ohm
+td_off_ns|6|/5/|1|VDS 10 V, VGS 4.5 V, ID 1.2 A, RG 6 ohm
+tf_ns|6|/3/|1|VDS 10 V, VGS 4.5 V, ID 1.2 A, RG 6 ohm
+body_diode_vf_V|6|/0.9/1.2|1|IS 0.7 A, VGS 0 V, TJ 25 C
+
+# PMDXB600UNELZ
+file: lcsc/C478119
+polarity: N
+package: NX_SOT1216_DUAL
+pkg_page: 12
+revision: 28 June 2016
+family: Nexperia PMDXB series Trench MOSFET
+note: The sheet is for type PMDXB600UNEL; PMDXB600UNELZ is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(9, 420.9, 480.9): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.6 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (8, 4, 'Fig. 10. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (9, 2, 'Fig. 12. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (9, 4, 'Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 8 could not be read curve by curve.', 'gate': 'No gate-charge figure of the sheet could be read.', 'diode': 'Fig. 17 on p. 10 was not digitized.'}}
+vds_max_V|4|//20|1|TJ 25 C
+vgs_max_V|4|-8//8|1|gate-source voltage
+id_A|4|//600|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad, per transistor
+id_100C_A|4|//400|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad, per transistor
+idm_A|4|//2.5|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|4|//265|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|4|//380|0.001|TA 25 C, 1 cm2 drain pad, per transistor
+pd_tsp25_W|4|//4025|0.001|TSP 25 C, per transistor
+tj_abs_max_C|4|-55//150|1|junction temperature, under "Limiting values"
+is_A|4|//0.4|1|continuous body diode current, TA 25 C, 1 cm2 drain pad, per device
+theta_ja_K_W|5|/410/475|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|5|/285/330|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|6|/27/31|1|junction to solder point
+bvdss_V|7|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|7|0.45/0.7/0.95|1|VDS = VGS, ID 250 uA
+idss_uA|7|//1|1|VDS 20 V, VGS 0 V
+igss_nA|7|//10|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|7|/470/620|1|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_150C_mohm|7|/760/1000|1|VGS 4.5 V, ID 0.6 A, TJ 150 C
+rds_on_2V5_mohm|7|/620/850|1|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|7|/845/1300|1|VGS 1.8 V, ID 0.1 A, TJ 25 C
+rds_on_1V5_mohm|7|/1125/3000|1|VGS 1.5 V, ID 10 mA, TJ 25 C
+rds_on_1V2_mohm|7|/2210/|1|VGS 1.2 V, ID 1 mA, TJ 25 C
+gfs_S|7|/1/|1|VDS 5 V, ID 0.6 A
+qg_nC|7|/0.4/0.7|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+qgs_nC|7|/0.1/|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+qgd_nC|7|/0.1/|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+ciss_pF|7|/21.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|7|/5.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|7|/4.2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|7|/5.6/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+tr_ns|7|/9.2/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+td_off_ns|7|/19/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+tf_ns|7|/51/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+body_diode_vf_V|8|/0.8/1.2|1|IS 0.36 A, VGS 0 V, TJ 25 C
+
+# PMDXB600UNEZ
+file: lcsc/C552764
+polarity: N
+package: NX_SOT1216_DUAL
+pkg_page: 11
+revision: 1 July 2015
+family: Nexperia PMDXB series Trench MOSFET
+note: The sheet is for type PMDXB600UNE; PMDXB600UNEZ is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(8, 420.9, 480.8): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.6 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 0.6 A', 'figures': {'rds_v': (7, 4, 'Fig. 10. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 12. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 15. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 17. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 7 could not be read curve by curve.'}, 'diode_t': (150, 25)}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//600|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad, per transistor
+id_100C_A|3|//400|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad, per transistor
+idm_A|3|//2.5|1|pulsed, TA 25 C, up to 10 us, per transistor
+pd_W|3|//265|0.001|TA 25 C, standard footprint, per transistor
+pd_board_W|3|//380|0.001|TA 25 C, 1 cm2 drain pad, per transistor
+pd_tsp25_W|3|//4025|0.001|TSP 25 C, per transistor
+is_A|3|//0.4|1|continuous body diode current, TA 25 C, 1 cm2 drain pad, per transistor
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+theta_ja_K_W|4|/410/475|1|junction to ambient, standard footprint, per transistor
+theta_ja_board_K_W|4|/285/330|1|junction to ambient, 1 cm2 drain pad, per transistor
+theta_jl_K_W|5|/27/31|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.45/0.7/0.95|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+igss_nA|6|//10|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/470/620|1|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_150C_mohm|6|/760/1000|1|VGS 4.5 V, ID 0.6 A, TJ 150 C
+rds_on_2V5_mohm|6|/620/850|1|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|6|/845/1300|1|VGS 1.8 V, ID 0.1 A, TJ 25 C
+rds_on_1V5_mohm|6|/1125/3000|1|VGS 1.5 V, ID 10 mA, TJ 25 C
+rds_on_1V2_mohm|6|/2210/|1|VGS 1.2 V, ID 1 mA, TJ 25 C
+gfs_S|6|/1/|1|VDS 5 V, ID 0.6 A
+qg_nC|6|/0.4/0.7|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+qgs_nC|6|/0.1/|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+qgd_nC|6|/0.1/|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+ciss_pF|6|/21.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/5.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4.2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/5.6/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+tr_ns|6|/9.2/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+td_off_ns|6|/19/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+tf_ns|6|/51/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 0.36 A, VGS 0 V, TJ 25 C
+
+# PMV130ENEAR
+file: lcsc/C458143
+polarity: N
+package: NX_SOT23
+pkg_page: 12
+revision: 10 April 2019
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV130ENEA; PMV130ENEAR is the ordering code.
+curves: {'ends': {(7, 421.0, 172.8): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.001)), (8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 2.3 A', 'vgs_t': (25, 175), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 20 V, ID 1.5 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (175, 25), 'strokes': 0.5}
+vds_max_V|3|//40|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//2.1|1|continuous, TA 25 C, VGS 10 V, 6 cm2 drain pad
+id_100C_A|3|//1.5|1|continuous, TA 100 C, VGS 10 V, 6 cm2 drain pad
+idm_A|3|//8|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//556|0.001|TA 25 C, standard footprint
+pd_board_W|3|//1|1|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//6|1|TSP 25 C
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//1|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+eas_J|3|//5.8|0.001|single pulse, ID 0.26 A
+theta_ja_K_W|5|/235/270|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/125/150|1|junction to ambient, 6 cm2 drain pad
+theta_jl_K_W|5|/20/25|1|junction to solder point
+bvdss_V|6|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|1/1.6/2.5|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 40 V, VGS 0 V
+idss_150C_uA|6|//20|1|VDS 40 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/95/120|1|VGS 10 V, ID 1.5 A, TJ 25 C
+rds_on_175C_mohm|6|/184/233|1|VGS 10 V, ID 1.5 A, TJ 175 C
+rds_on_4V5_mohm|6|/120/160|1|VGS 4.5 V, ID 1 A, TJ 25 C
+gfs_S|6|/4.5/|1|VDS 10 V, ID 2 A
+rg_ohm|6|/28/|1|f 1 MHz
+qg_nC|6|/2.4/3.6|1|VDS 20 V, ID 1.5 A, VGS 10 V
+qgs_nC|6|/0.3/|1|VDS 20 V, ID 1.5 A, VGS 10 V
+qgd_nC|6|/0.4/|1|VDS 20 V, ID 1.5 A, VGS 10 V
+ciss_pF|6|/113/170|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|6|/27/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|6|/14/|1|VDS 20 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/9|1|VDS 20 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+tr_ns|6|/8/|1|VDS 20 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+td_off_ns|6|/11/17|1|VDS 20 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+tf_ns|6|/3/|1|VDS 20 V, VGS 10 V, ID 1.5 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+trr_ns|6|/7.3/|1|IF 1 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+qrr_nC|6|/2/|1|IF 1 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+
+# PMV250EPEAR
+file: lcsc/C477997
+polarity: P
+package: NX_SOT23
+pkg_page: 12
+revision: 20 June 2014
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV250EPEA; PMV250EPEAR is the ordering code.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, -3.0), ('log!', 1e-06, 0.001)), (8, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 1.3 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 20 V, ID 1.3 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'strokes': 0.5}
+vds_max_V|3|//40|1|TJ 25 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_A|3|//1.5|1|continuous, TA 25 C, VGS 10 V, 6 cm2 drain pad
+id_100C_A|3|//1|1|continuous, TA 100 C, VGS 10 V, 6 cm2 drain pad
+idm_A|3|//6|1|pulsed, TA 25 C, up to 10 us
+eas_J|3|//5.5|0.001|single pulse, ID 0.26 A
+pd_W|3|//480|0.001|TA 25 C, standard footprint
+pd_board_W|3|//890|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//6250|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.9|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+theta_ja_K_W|4|/230/260|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/120/140|1|junction to ambient, 6 cm2 drain pad
+theta_jl_K_W|5|/15/20|1|junction to solder point
+bvdss_V|6|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|1/1.7/2.5|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 40 V, VGS 0 V
+idss_150C_uA|6|//20|1|VDS 40 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 20 V, VDS 0 V
+rds_on_mohm|6|/180/240|1|VGS 10 V, ID 1.3 A, TJ 25 C
+rds_on_150C_mohm|6|/300/400|1|VGS 10 V, ID 1.3 A, TJ 150 C
+rds_on_4V5_mohm|6|/220/300|1|VGS 4.5 V, ID 0.8 A, TJ 25 C
+gfs_S|6|/4.5/|1|VDS 5 V, ID 2 A
+rg_ohm|6|/19/|1|f 1 MHz
+qg_nC|6|/4.7/6|1|VDS 20 V, ID 1.3 A, VGS 10 V
+qgs_nC|6|/0.8/|1|VDS 20 V, ID 1.3 A, VGS 10 V
+qgd_nC|6|/0.7/|1|VDS 20 V, ID 1.3 A, VGS 10 V
+ciss_pF|6|/293/450|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|6|/35/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|6|/20/|1|VDS 20 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/4/6|1|VDS 20 V, VGS 10 V, ID 1.3 A, RG 15 ohm
+tr_ns|6|/6/|1|VDS 20 V, VGS 10 V, ID 1.3 A, RG 15 ohm
+td_off_ns|6|/26/39|1|VDS 20 V, VGS 10 V, ID 1.3 A, RG 15 ohm
+tf_ns|6|/14/|1|VDS 20 V, VGS 10 V, ID 1.3 A, RG 15 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 0.86 A, VGS 0 V, TJ 25 C
+
+# PMV28XPEAR
+file: lcsc/C6736673
+polarity: P
+package: NX_SOT23
+pkg_page: 12
+revision: 7 July 2020
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV28XPEA; PMV28XPEAR is the ordering code.
+curves: {'ends': {(7, 421.0, 172.8): (('linear', 0.0, -2.0), ('log!', 1e-06, 0.001)), (8, 421.0, 432.2): (('log!', 0.1, 100.0), ('log!', 10.0, 10000.0))}, 'vgs_current': 'ID 5.8 A', 'vgs_t': (25, 175), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 5.8 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (175, 25)}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-12//12|1|gate-source voltage
+id_A|3|//5|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|3|//3.2|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|3|//20|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//610|0.001|TA 25 C, standard footprint
+pd_board_W|3|//1.4|1|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//8.3|1|TSP 25 C
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//1.4|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+eas_J|3|//15|0.001|single pulse, ID 1.5 A
+theta_ja_K_W|5|/208/245|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/88/104|1|junction to ambient, 6 cm2 drain pad
+theta_jl_K_W|5|/13/18|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.6/0.95/1.3|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+igss_nA|6|//10|1000|VGS 12 V, VDS 0 V
+rds_on_8V_mohm|6|/26/33|1|VGS 8 V, ID 5 A, TJ 25 C
+rds_on_8V_175C_mohm|6|/40/50|1|VGS 8 V, ID 5 A, TJ 175 C
+rds_on_mohm|6|/30/38|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|6|/46/64|1|VGS 2.5 V, ID 2 A, TJ 25 C
+gfs_S|6|/20/|1|VDS 10 V, ID 6 A
+rg_ohm|6|/21/|1|f 1 MHz
+qg_nC|6|/10.6/16|1|VDS 10 V, ID 5.8 A, VGS 4.5 V
+qgs_nC|6|/2.1/|1|VDS 10 V, ID 5.8 A, VGS 4.5 V
+qgd_nC|6|/3.6/|1|VDS 10 V, ID 5.8 A, VGS 4.5 V
+ciss_pF|6|/1025/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/137/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/113/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/|1|VDS 10 V, VGS 4.5 V, ID 5.8 A, RG 6 ohm
+tr_ns|6|/17/|1|VDS 10 V, VGS 4.5 V, ID 5.8 A, RG 6 ohm
+td_off_ns|6|/23/|1|VDS 10 V, VGS 4.5 V, ID 5.8 A, RG 6 ohm
+tf_ns|6|/19/|1|VDS 10 V, VGS 4.5 V, ID 5.8 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 1.4 A, VGS 0 V, TJ 25 C
+trr_ns|6|/17/|1|IF 2 A, di/dt 100 A/us, VGS 0 V, VDS 10 V
+qrr_nC|6|/5/|1|IF 2 A, di/dt 100 A/us, VGS 0 V, VDS 10 V
+
+# PMV30UN2R
+file: lcsc/C112654
+polarity: N
+package: NX_SOT23
+pkg_page: 11
+revision: 24 April 2014
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV30UN2; PMV30UN2R is the ordering code.
+curves: {'ends': {(8, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'vgs_current': 'ID 4.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 7 could not be read curve by curve.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'diode_t': (150, 25)}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-12//12|1|gate-source voltage
+id_5s_A|3|//5.4|1|continuous, TA 25 C, VGS 4.5 V, t < 5 s, 6 cm2 drain pad
+id_A|3|//4.2|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|3|//2.7|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|3|//18|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//490|0.001|TA 25 C, standard footprint
+pd_board_W|3|//1000|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//5000|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.9|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+theta_ja_K_W|4|/217/255|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/105/124|1|junction to ambient, 6 cm2 drain pad
+theta_ja_5s_K_W|4|/73/86|1|junction to ambient, t < 5 s, 6 cm2 drain pad
+theta_jl_K_W|5|/20/25|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.4/0.65/0.9|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+igss_nA|6|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|6|/24/32|1|VGS 4.5 V, ID 4.2 A, TJ 25 C
+rds_on_150C_mohm|6|/37/50|1|VGS 4.5 V, ID 4.2 A, TJ 150 C
+rds_on_2V5_mohm|6|/30/43|1|VGS 2.5 V, ID 3.7 A, TJ 25 C
+rds_on_1V8_mohm|6|/40/59|1|VGS 1.8 V, ID 1 A, TJ 25 C
+rds_on_1V5_mohm|6|/56/100|1|VGS 1.5 V, ID 0.1 A, TJ 25 C
+rds_on_1V2_mohm|6|/160/|1|VGS 1.2 V, ID 10 mA, TJ 25 C
+gfs_S|6|/15.8/|1|VDS 10 V, ID 2 A
+rg_ohm|6|/7.6/|1|f 1 MHz
+qg_nC|6|/6.2/11|1|VDS 10 V, ID 4.2 A, VGS 4.5 V
+qgs_nC|6|/0.8/|1|VDS 10 V, ID 4.2 A, VGS 4.5 V
+qgd_nC|6|/1.4/|1|VDS 10 V, ID 4.2 A, VGS 4.5 V
+ciss_pF|6|/655/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/70/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/62/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/7/|1|VDS 10 V, VGS 4.5 V, ID 4.2 A, RG 6 ohm
+tr_ns|6|/26/|1|VDS 10 V, VGS 4.5 V, ID 4.2 A, RG 6 ohm
+td_off_ns|6|/35/|1|VDS 10 V, VGS 4.5 V, ID 4.2 A, RG 6 ohm
+tf_ns|6|/10/|1|VDS 10 V, VGS 4.5 V, ID 4.2 A, RG 6 ohm
+body_diode_vf_V|6|/0.7/1.2|1|IS 0.9 A, VGS 0 V, TJ 25 C
+
+# PMV40UN2R
+file: lcsc/C179442
+polarity: N
+package: NX_SOT23
+pkg_page: 11
+revision: 24 April 2014
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV40UN2; PMV40UN2R is the ordering code.
+curves: {'ends': {(7, 420.9, 208.3): (('linear', 0.0, 1.5), ('log!', 1e-06, 0.001)), (8, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 3.7 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 15 V, ID 3.7 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'strokes': 0.5}
+vds_max_V|3|//30|1|TJ 25 C
+vgs_max_V|3|-12//12|1|gate-source voltage
+id_5s_A|3|//4.4|1|continuous, TA 25 C, VGS 4.5 V, t < 5 s, 6 cm2 drain pad
+id_A|3|//3.7|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|3|//2.3|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|3|//16|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//490|0.001|TA 25 C, standard footprint
+pd_board_W|3|//1000|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//5000|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.9|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+theta_ja_K_W|4|/217/255|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/105/124|1|junction to ambient, 6 cm2 drain pad
+theta_ja_5s_K_W|4|/73/86|1|junction to ambient, t < 5 s, 6 cm2 drain pad
+theta_jl_K_W|5|/20/25|1|junction to solder point
+bvdss_V|6|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.4/0.65/0.9|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 30 V, VGS 0 V
+igss_nA|6|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|6|/36/44|1|VGS 4.5 V, ID 3.7 A, TJ 25 C
+rds_on_150C_mohm|6|/62/75|1|VGS 4.5 V, ID 3.7 A, TJ 150 C
+rds_on_2V5_mohm|6|/43/53|1|VGS 2.5 V, ID 3.4 A, TJ 25 C
+rds_on_1V8_mohm|6|/56/78|1|VGS 1.8 V, ID 0.5 A, TJ 25 C
+gfs_S|6|/10.9/|1|VDS 10 V, ID 2 A
+rg_ohm|6|/8.7/|1|f 1 MHz
+qg_nC|6|/7/12|1|VDS 15 V, ID 3.7 A, VGS 4.5 V
+qgs_nC|6|/0.9/|1|VDS 15 V, ID 3.7 A, VGS 4.5 V
+qgd_nC|6|/1.7/|1|VDS 15 V, ID 3.7 A, VGS 4.5 V
+ciss_pF|6|/635/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|6|/40/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|6|/35/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/9/|1|VDS 15 V, VGS 4.5 V, ID 3.7 A, RG 6 ohm
+tr_ns|6|/23/|1|VDS 15 V, VGS 4.5 V, ID 3.7 A, RG 6 ohm
+td_off_ns|6|/34/|1|VDS 15 V, VGS 4.5 V, ID 3.7 A, RG 6 ohm
+tf_ns|6|/12/|1|VDS 15 V, VGS 4.5 V, ID 3.7 A, RG 6 ohm
+body_diode_vf_V|6|/0.7/1.2|1|IS 0.9 A, VGS 0 V, TJ 25 C
+
+# PMV65XP,215
+file: lcsc/C75561
+polarity: P
+package: NX_SOT23
+pkg_page: 10
+revision: 12 February 2013
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV65XP; PMV65XP,215 is the ordering code.
+curves: {'ends': {(8, 420.9, 208.4): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'vgs_current': 'ID 2.8 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 6 V, ID 2.8 A', 'figures': {'rds_v': (7, 1, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (7, 4, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 2, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (8, 3, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 0, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'strokes': 0.5}
+vds_max_V|2|//20|1|TJ 25 C
+vgs_max_V|2|-12//12|1|gate-source voltage
+id_tsp25_A|2|//4.3|1|continuous, TSP 25 C, VGS 4.5 V
+id_A|2|//2.8|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|2|//1.8|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|2|//16|1|pulsed, TA 25 C, up to 10 us
+pd_W|2|//480|0.001|TA 25 C, standard footprint
+pd_board_W|2|//833|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|2|//4165|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//1.6|1|continuous body diode current, TSP 25 C
+theta_ja_K_W|4|/230/260|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/125/150|1|junction to ambient, 6 cm2 drain pad
+theta_jl_K_W|4|/25/30|1|junction to solder point
+bvdss_V|5|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|0.47/0.65/0.9|1|VDS = VGS, ID 250 uA
+idss_uA|5|//1|1|VDS 20 V, VGS 0 V
+idss_150C_uA|5|//100|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|6|//100|1|VGS 12 V, VDS 0 V
+rds_on_mohm|6|/58/74|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_150C_mohm|6|/82/105|1|VGS 4.5 V, ID 2.8 A, TJ 150 C
+rds_on_2V5_mohm|6|/67/92|1|VGS 2.5 V, ID 2.3 A, TJ 25 C
+rds_on_1V8_mohm|6|/87/135|1|VGS 1.8 V, ID 1 A, TJ 25 C
+gfs_S|6|/15/|1|VDS 10 V, ID 2.8 A
+qg_nC|6|/7.7/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgs_nC|6|/1/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgd_nC|6|/1.65/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+ciss_pF|6|/744/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|6|/65/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|6|/53/|1|VDS 20 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/7/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|6|/18/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|6|/135/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|6|/68/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 0.9 A, VGS 0 V, TJ 25 C
+
+# PMV65XPEAR
+file: lcsc/C2889116
+polarity: P
+package: NX_SOT23
+pkg_page: 12
+revision: 27 November 2014
+family: Nexperia PMV series Trench MOSFET
+note: The sheet is for type PMV65XPEA; PMV65XPEAR is the ordering code.
+curves: {'ends': {(9, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 2.8 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (8, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (9, 2, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (9, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values')}, 'skip': {'gate': 'No gate-charge figure of the sheet could be read.', 'diode': 'Fig. 16 on p. 10 was not digitized.'}}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-12//12|1|gate-source voltage
+id_5s_A|3|//3.3|1|continuous, TA 25 C, VGS 4.5 V, t < 5 s, 6 cm2 drain pad
+id_A|3|//2.8|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|3|//1.8|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|3|//12|1|pulsed, TA 25 C, up to 10 us
+eas_J|3|//5.4|0.001|single pulse, ID 0.52 A
+pd_W|3|//480|0.001|TA 25 C, standard footprint
+pd_board_W|3|//890|0.001|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//6250|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.9|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+theta_ja_K_W|5|/230/260|1|junction to ambient, standard footprint
+theta_ja_board_K_W|5|/120/140|1|junction to ambient, 6 cm2 drain pad
+theta_ja_5s_K_W|5|/85/100|1|junction to ambient, t < 5 s, 6 cm2 drain pad
+theta_jl_K_W|5|/15/20|1|junction to solder point
+bvdss_V|7|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|7|0.75/1/1.25|1|VDS = VGS, ID 250 uA
+idss_uA|7|//1|1|VDS 20 V, VGS 0 V
+igss_nA|7|//10|1000|VGS 12 V, VDS 0 V
+rds_on_mohm|7|/67/78|1|VGS 4.5 V, ID 2.8 A, TJ 25 C
+rds_on_150C_mohm|7|/98/114|1|VGS 4.5 V, ID 2.8 A, TJ 150 C
+rds_on_2V5_mohm|7|/99/125|1|VGS 2.5 V, ID 2.2 A, TJ 25 C
+gfs_S|7|/7.4/|1|VDS 10 V, ID 2 A
+rg_ohm|7|/11.6/|1|f 1 MHz
+qg_nC|7|/5/9|1|VDS 10 V, ID 2.8 A, VGS 4.5 V
+qgs_nC|7|/1.1/|1|VDS 10 V, ID 2.8 A, VGS 4.5 V
+qgd_nC|7|/1.1/|1|VDS 10 V, ID 2.8 A, VGS 4.5 V
+ciss_pF|7|/618/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|7|/80/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|7|/58/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|7|/7/|1|VDS 10 V, VGS 4.5 V, ID 2.8 A, RG 6 ohm
+tr_ns|7|/19/|1|VDS 10 V, VGS 4.5 V, ID 2.8 A, RG 6 ohm
+td_off_ns|7|/36/|1|VDS 10 V, VGS 4.5 V, ID 2.8 A, RG 6 ohm
+tf_ns|7|/17/|1|VDS 10 V, VGS 4.5 V, ID 2.8 A, RG 6 ohm
+body_diode_vf_V|7|/0.75/1.2|1|IS 0.85 A, VGS 0 V, TJ 25 C
+
+# PMXB40UNEZ
+file: lcsc/C547272
+polarity: N
+package: NX_SOT1215
+pkg_page: 11
+revision: 27 September 2013
+family: Nexperia PMXB series Trench MOSFET
+note: The sheet is for type PMXB40UNE; PMXB40UNEZ is the ordering code.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, 1.5), ('log!', 1e-06, 0.01)), (8, 420.9, 480.8): (('log!', 0.1, 100.0), ('log!', 10.0, 1000.0))}, 'vgs_current': 'ID 3.2 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 3.2 A', 'figures': {'rds_v': (7, 4, 'Fig. 10. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 12. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 15. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 17. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25), 'strokes': 0.5}
+vds_max_V|3|//12|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//3.2|1|continuous, TA 25 C, VGS 4.5 V, 6 cm2 drain pad
+id_100C_A|3|//2.5|1|continuous, TA 100 C, VGS 4.5 V, 6 cm2 drain pad
+idm_A|3|//15|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//0.4|1|TA 25 C, standard footprint
+pd_board_W|3|//1.07|1|TA 25 C, 6 cm2 drain pad
+pd_tsp25_W|3|//8.33|1|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//1|1|continuous body diode current, TA 25 C, 6 cm2 drain pad
+theta_ja_K_W|4|/271/311|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/102/117|1|junction to ambient, 6 cm2 drain pad
+theta_jl_K_W|4|/10/15|1|junction to solder point
+bvdss_V|6|12//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.4/0.65/0.9|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 12 V, VGS 0 V
+igss_nA|6|//10|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/34/45|1|VGS 4.5 V, ID 3.2 A, TJ 25 C
+rds_on_150C_mohm|6|/49/67|1|VGS 4.5 V, ID 3.2 A, TJ 150 C
+rds_on_2V5_mohm|6|/39/64|1|VGS 2.5 V, ID 3.2 A, TJ 25 C
+rds_on_1V8_mohm|6|/46/85|1|VGS 1.8 V, ID 1 A, TJ 25 C
+rds_on_1V5_mohm|6|/50/100|1|VGS 1.5 V, ID 0.1 A, TJ 25 C
+rds_on_1V2_mohm|6|/121/|1|VGS 1.2 V, ID 1 mA, TJ 25 C
+gfs_S|6|/1.2/|1|VDS 10 V, ID 2 A
+rg_ohm|6|/1/|1|f 1 MHz
+qg_nC|6|/6.6/11.6|1|VDS 10 V, ID 3.2 A, VGS 4.5 V
+qgs_nC|6|/0.6/|1|VDS 10 V, ID 3.2 A, VGS 4.5 V
+qgd_nC|6|/1.7/|1|VDS 10 V, ID 3.2 A, VGS 4.5 V
+ciss_pF|6|/556/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/107/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/94/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6/|1|VDS 10 V, VGS 4.5 V, ID 3.2 A, RG 6 ohm
+tr_ns|6|/21/|1|VDS 10 V, VGS 4.5 V, ID 3.2 A, RG 6 ohm
+td_off_ns|6|/18/|1|VDS 10 V, VGS 4.5 V, ID 3.2 A, RG 6 ohm
+tf_ns|6|/9/|1|VDS 10 V, VGS 4.5 V, ID 3.2 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+
+# PMZ130UNEYL
+file: lcsc/C547280
+polarity: N
+package: NX_SOT883
+pkg_page: 10
+revision: 12 March 2015
+family: Nexperia PMZ series Trench MOSFET
+note: The sheet is for type PMZ130UNE; PMZ130UNEYL is the ordering code.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, 1.5), ('log!', 1e-06, 0.001)), (8, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 1.0, 1000.0))}, 'vgs_current': 'ID 1.9 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 1.6 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25)}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//1.8|1|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad
+id_100C_A|3|//1.2|1|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad
+idm_A|3|//8|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//350|0.001|TA 25 C, standard footprint
+pd_board_W|3|//760|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//6250|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.7|1|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/315/360|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/145/165|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|/17/20|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.45/0.7/0.95|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+igss_nA|6|//5|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/120/150|1|VGS 4.5 V, ID 1.8 A, TJ 25 C
+rds_on_150C_mohm|6|/178/220|1|VGS 4.5 V, ID 1.8 A, TJ 150 C
+rds_on_2V5_mohm|6|/160/220|1|VGS 2.5 V, ID 1.5 A, TJ 25 C
+rds_on_1V8_mohm|6|/210/310|1|VGS 1.8 V, ID 0.25 A, TJ 25 C
+rds_on_1V5_mohm|6|/270/530|1|VGS 1.5 V, ID 10 mA, TJ 25 C
+gfs_S|6|/4.1/|1|VDS 10 V, ID 1.6 A
+qg_nC|6|/1.6/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+qgs_nC|6|/0.15/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+qgd_nC|6|/0.44/|1|VDS 10 V, ID 1.6 A, VGS 4.5 V
+ciss_pF|6|/93/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/18/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/16/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/5.3/|1|VDS 10 V, VGS 4.5 V, ID 1.6 A, RG 6 ohm
+tr_ns|6|/12/|1|VDS 10 V, VGS 4.5 V, ID 1.6 A, RG 6 ohm
+td_off_ns|6|/16/|1|VDS 10 V, VGS 4.5 V, ID 1.6 A, RG 6 ohm
+tf_ns|6|/5/|1|VDS 10 V, VGS 4.5 V, ID 1.6 A, RG 6 ohm
+body_diode_vf_V|6|/0.8/1.2|1|IS 0.7 A, VGS 0 V, TJ 25 C
+
+# PMZ550UNEYL
+file: lcsc/C547285
+polarity: N
+package: NX_SOT883
+pkg_page: 11
+revision: 25 March 2015
+family: Nexperia PMZ series Trench MOSFET
+note: The sheet is for type PMZ550UNE; PMZ550UNEYL is the ordering code.
+curves: {'ends': {(7, 420.9, 208.4): (('linear', 0.0, 1.5), ('log!', 1e-06, 0.001)), (8, 420.9, 482.3): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 1 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 15 V, ID 0.6 A', 'figures': {'rds_v': (7, 4, 'Fig. 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 1, 'Fig. 11. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 13. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 14. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 16. Source current as a function of source-drain voltage; typical values')}, 'diode_t': (150, 25)}
+vds_max_V|3|//30|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//590|0.001|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad
+id_100C_A|3|//370|0.001|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad
+idm_A|3|//2.3|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//310|0.001|TA 25 C, standard footprint
+pd_board_W|3|//400|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//1670|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//380|0.001|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/350/405|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/270/310|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|/65/75|1|junction to solder point
+bvdss_V|6|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.45/0.7/0.95|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 30 V, VGS 0 V
+igss_nA|6|//5|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/550/670|1|VGS 4.5 V, ID 0.59 A, TJ 25 C
+rds_on_150C_mohm|6|/960/1170|1|VGS 4.5 V, ID 0.59 A, TJ 150 C
+rds_on_2V5_mohm|6|/660/900|1|VGS 2.5 V, ID 0.59 A, TJ 25 C
+rds_on_1V8_mohm|6|/770/1120|1|VGS 1.8 V, ID 80 mA, TJ 25 C
+rds_on_1V5_mohm|6|/890/1500|1|VGS 1.5 V, ID 10 mA, TJ 25 C
+gfs_S|6|/600/|0.001|VDS 10 V, ID 0.59 A
+qg_nC|6|/0.6/1.1|1|VDS 15 V, ID 0.59 A, VGS 4.5 V
+qgs_nC|6|/0.1/|1|VDS 15 V, ID 0.59 A, VGS 4.5 V
+qgd_nC|6|/0.1/|1|VDS 15 V, ID 0.59 A, VGS 4.5 V
+ciss_pF|6|/30.3/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|6|/5.8/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4.2/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/4/|1|VDS 15 V, VGS 4.5 V, ID 0.59 A, RG 6 ohm
+tr_ns|6|/7/|1|VDS 15 V, VGS 4.5 V, ID 0.59 A, RG 6 ohm
+td_off_ns|6|/12/|1|VDS 15 V, VGS 4.5 V, ID 0.59 A, RG 6 ohm
+tf_ns|6|/3/|1|VDS 15 V, VGS 4.5 V, ID 0.59 A, RG 6 ohm
+body_diode_vf_V|6|/0.86/1.2|1|IS 0.38 A, VGS 0 V, TJ 25 C
+
+# PMZB600UNEYL
+file: lcsc/C547298
+polarity: N
+package: NX_SOT883B
+pkg_page: 10
+revision: 21 July 2014
+family: Nexperia PMZB series Trench MOSFET
+note: The sheet is for type PMZB600UNE; PMZB600UNEYL is the ordering code.
+curves: {'ends': {(8, 420.9, 480.8): (('log!', 0.1, 100.0), ('log!', 1.0, 100.0))}, 'vgs_current': 'ID 0.6 A', 'vgs_t': (25, 150), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V, ID 0.6 A', 'figures': {'rds_v': (7, 4, 'Fig. 10. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 2, 'Fig. 12. Normalized drain-source on-state resistance as a function of junction temperature; typical values'), 'cap': (8, 4, 'Fig. 14. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'gate': (9, 1, 'Fig. 15. Gate-source voltage as a function of gate charge; typical values'), 'diode': (9, 2, 'Fig. 17. Source current as a function of source-drain voltage; typical values')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 7 could not be read curve by curve.'}, 'diode_t': (150, 25)}
+vds_max_V|3|//20|1|TJ 25 C
+vgs_max_V|3|-8//8|1|gate-source voltage
+id_A|3|//0.6|1|continuous, TA 25 C, VGS 4.5 V, 1 cm2 drain pad
+id_100C_A|3|//0.4|1|continuous, TA 100 C, VGS 4.5 V, 1 cm2 drain pad
+idm_A|3|//2.5|1|pulsed, TA 25 C, up to 10 us
+pd_W|3|//360|0.001|TA 25 C, standard footprint
+pd_board_W|3|//715|0.001|TA 25 C, 1 cm2 drain pad
+pd_tsp25_W|3|//2700|0.001|TSP 25 C
+tj_abs_max_C|3|-55//150|1|junction temperature, under "Limiting values"
+is_A|3|//0.4|1|continuous body diode current, TA 25 C, 1 cm2 drain pad
+theta_ja_K_W|4|/305/360|1|junction to ambient, standard footprint
+theta_ja_board_K_W|4|/150/175|1|junction to ambient, 1 cm2 drain pad
+theta_jl_K_W|4|//40|1|junction to solder point
+bvdss_V|6|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|0.45/0.7/0.95|1|VDS = VGS, ID 250 uA
+idss_uA|6|//1|1|VDS 20 V, VGS 0 V
+idss_150C_uA|6|//10|1|VDS 20 V, VGS 0 V, TJ 150 C
+igss_nA|6|//10|1000|VGS 8 V, VDS 0 V
+rds_on_mohm|6|/470/620|1|VGS 4.5 V, ID 0.6 A, TJ 25 C
+rds_on_150C_mohm|6|/760/1000|1|VGS 4.5 V, ID 0.6 A, TJ 150 C
+rds_on_2V5_mohm|6|/620/850|1|VGS 2.5 V, ID 0.5 A, TJ 25 C
+rds_on_1V8_mohm|6|/845/1300|1|VGS 1.8 V, ID 0.1 A, TJ 25 C
+rds_on_1V5_mohm|6|/1125/3000|1|VGS 1.5 V, ID 10 mA, TJ 25 C
+rds_on_1V2_mohm|6|/2210/|1|VGS 1.2 V, ID 1 mA, TJ 25 C
+gfs_S|6|/1/|1|VDS 5 V, ID 0.6 A
+rg_ohm|6|/34/|1|f 1 MHz
+qg_nC|6|/0.4/0.7|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+qgs_nC|6|/0.1/|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+qgd_nC|6|/0.1/|1|VDS 10 V, ID 0.6 A, VGS 4.5 V
+ciss_pF|6|/21.3/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|6|/5.4/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|6|/4.2/|1|VDS 10 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/5.6/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+tr_ns|6|/9.2/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+td_off_ns|6|/19/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+tf_ns|6|/51/|1|VDS 10 V, VGS 4.5 V, ID 0.6 A, RG 6 ohm
+body_diode_vf_V|7|/0.8/1.2|1|IS 0.36 A, VGS 0 V, TJ 25 C
+
+# PSMN014-40HLDX
+file: lcsc/C7508947
+polarity: N
+package: NX_SOT1205_DUAL
+pkg_page: 10
+revision: 26 September 2022
+family: Nexperia PSMN series NextPower trench MOSFET
+note: The sheet is for type PSMN014-40HLD; PSMN014-40HLDX is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'ends': {(7, 420.9, 172.6): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.1)), (7, 420.9, 417.2): (('log!', 0.1, 100.0), ('log!', 10.0, 10000.0))}, 'vgs_current': 'ID 10 A', 'diode_t': (175, 25, -55), 'figures': {'rds_v': (6, 3, 'Fig. 7. Drain-source on-state resistance as a function of gate-source voltage; typical values. FET1 and'), 'cap': (7, 4, 'Fig. 11. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values, FET1 and FET2')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//40|1|TJ 25 to 175 C
+vgs_max_V|2|-20//20|1|DC; Tj = 25 C
+pd_tc25_W|2|//46|1|TC 25 C
+id_A|3|//42|1|continuous, TC 25 C, VGS 10 V
+id_tc100_A|3|//30|1|continuous, TC 100 C, VGS 10 V
+idm_A|3|//169|1|pulsed, TC 25 C, up to 10 us
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//42|1|continuous body diode current, TC 25 C
+ism_A|3|//169|1|pulsed body diode current, TC 25 C
+eas_J|3|//10.6|0.001|single pulse, ID 39.9 A
+ias_A|3|//39.9|1|single pulse
+theta_jc_K_W|4|/3/3.23|1|junction to mounting base
+bvdss_V|5|40/43/|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.5/1.85/2.2|1|VDS = VGS, ID 1 mA
+idss_uA|5|/0.01/5|1|VDS 40 V, VGS 0 V
+idss_125C_uA|5|/0.14/10|1|VDS 16 V, VGS 0 V, TJ 125 C
+idss_175C_uA|5|/26/500|1|VDS 40 V, VGS 0 V, TJ 175 C
+igss_nA|5|/2/100|1|VGS 10 V, VDS 0 V
+rds_on_mohm|5|7.9/11.4/13.6|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_105C_mohm|5|10.9/16/20.4|1|VGS 10 V, ID 10 A, TJ 105 C
+rds_on_125C_mohm|5|12/17.4/21.9|1|VGS 10 V, ID 10 A, TJ 125 C
+rds_on_175C_mohm|5|14.5/20.9/26.4|1|VGS 10 V, ID 10 A, TJ 175 C
+rds_on_4V5_mohm|5|9.8/14.1/16.9|1|VGS 4.5 V, ID 10 A, TJ 25 C
+rds_on_4V5_105C_mohm|5|13.5/20/25.4|1|VGS 4.5 V, ID 10 A, TJ 105 C
+rds_on_4V5_125C_mohm|5|14.8/21.6/27.2|1|VGS 4.5 V, ID 10 A, TJ 125 C
+rds_on_4V5_175C_mohm|5|18/26.6/32.8|1|VGS 4.5 V, ID 10 A, TJ 175 C
+rg_ohm|5|0.7/1.8/4.2|1|f 1 MHz
+qg_nC|6|/13/19.4|1|VDS 32 V, ID 10 A, VGS 10 V
+qg_5V_nC|6|/6.8/10.2|1|VDS 32 V, ID 10 A, VGS 5 V
+qgs_nC|6|/2.3/3.8|1|VDS 32 V, ID 10 A, VGS 5 V
+qgd_nC|6|/1.8/4.2|1|VDS 32 V, ID 10 A, VGS 5 V
+ciss_pF|6|/848/1160|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|6|/280/420|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|6|/39/84|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/6.5/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+tr_ns|6|/9.7/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+td_off_ns|6|/10.1/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+tf_ns|6|/7.8/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+body_diode_vf_V|6|/0.81/1|1|IS 10 A, VGS 0 V, TJ 25 C
+trr_ns|6|/21.5/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+qrr_nC|6|/16.2/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+
+# PSMN1R0-30YLC,115
+file: lcsc/C82742
+polarity: N
+package: NX_SOT669
+pkg_page: 11
+revision: 7 June 2024
+family: Nexperia PSMN series NextPower trench MOSFET
+note: The sheet is for type PSMN1R0-30YLC; PSMN1R0-30YLC,115 is the ordering code.
+curves: {'ends': {(7, 174.3, 172.7): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.1))}, 'temp': '4.5/? 10/?', 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 6 could not be read curve by curve.', 'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.', 'cap': 'No capacitance figure of the sheet could be read.'}, 'gate_at': 'VDS 15 V, ID 25 A (the middle one of three curves)', 'figures': {'rds_t': (7, 4, 'Fig. 13. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'gate': (8, 1, 'Fig. 15. Gate-source voltage as a function of gate charge; typical values')}}
+vds_max_V|2|//30|1|TJ 25 to 175 C
+vgs_max_V|2|-20//20|1|gate-source voltage
+pd_tc25_W|2|//272|1|TC 25 C
+id_A|2|//100|1|continuous, TC 25 C, VGS 10 V, package limited
+id_tc100_A|2|//100|1|continuous, TC 100 C, VGS 10 V, package limited
+idm_A|2|//1450|1|pulsed, TC 25 C, up to 10 us
+tj_abs_max_C|2|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//100|1|continuous body diode current, TC 25 C
+ism_A|3|//1450|1|pulsed body diode current, TC 25 C
+eas_J|3|//259|0.001|single pulse, ID 100 A
+theta_jc_K_W|4|/0.45/0.55|1|junction to mounting base
+bvdss_V|4|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.05/1.41/1.95|1|VDS = VGS, ID 1 mA
+idss_uA|5|//1|1|VDS 30 V, VGS 0 V
+idss_150C_uA|5|//100|1|VDS 30 V, VGS 0 V, TJ 150 C
+igss_nA|5|//100|1|VGS 16 V, VDS 0 V
+rds_on_mohm|5|/1.1/1.4|1|VGS 4.5 V, ID 25 A, TJ 25 C
+rds_on_150C_mohm|5|//2.4|1|VGS 4.5 V, ID 25 A, TJ 150 C
+rds_on_10V_mohm|5|/0.85/1.15|1|VGS 10 V, ID 25 A, TJ 25 C
+rds_on_10V_150C_mohm|5|//1.85|1|VGS 10 V, ID 25 A, TJ 150 C
+rg_ohm|5|/1.1/2.2|1|f 1 MHz
+qg_10V_nC|5|/103.5/145|1|VDS 15 V, ID 25 A, VGS 10 V
+qg_nC|5|/50/70|1|VDS 15 V, ID 25 A, VGS 4.5 V
+qgs_nC|5|/12.9/|1|VDS 15 V, ID 25 A, VGS 4.5 V
+qgd_nC|5|/14.6/26|1|VDS 15 V, ID 25 A, VGS 4.5 V
+vgs_plateau_V|5|/2.2/|1|VDS 15 V, ID 25 A
+ciss_pF|5|3322/6645/9968|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|5|605/1210/1815|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|5|240/481/842|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|5|/44/|1|VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm
+tr_ns|5|/77/|1|VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm
+td_off_ns|5|/108/|1|VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm
+tf_ns|5|/60/|1|VDS 15 V, VGS 4.5 V, RL 0.6 ohm, RG 4.7 ohm
+qoss_nC|5|/35.2/|1|VDS 15 V, VGS 0 V
+body_diode_vf_V|5|/0.8/1.1|1|IS 25 A, VGS 0 V, TJ 25 C
+trr_ns|5|/45/|1|IF 25 A, di/dt 100 A/us, VGS 0 V, VDS 15 V
+qrr_nC|5|/67/|1|IF 25 A, di/dt 100 A/us, VGS 0 V, VDS 15 V
+
+# PSMN4R0-40YS,115
+file: lcsc/C456157
+polarity: N
+package: NX_SOT669_OUTLINE
+pkg_page: 11
+revision: Rev. 02 — 12 July 2010
+family: Nexperia PSMN series TrenchMOS MOSFET
+note: The sheet is for type PSMN4R0-40YS; PSMN4R0-40YS,115 is the ordering code.
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 25 A', 'ends': {(8, 420.8, 219.7): (('linear', 0.0, 6.0), ('log!', 1e-06, 0.1)), (9, 420.8, 477.2): (('log!', 0.1, 100.0), ('log!', 100.0, 10000.0))}, 'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_v': (8, 1, 'Fig 9. Drain-source on-state resistance as a function of gate-source voltage; typical values'), 'rds_t': (8, 3, 'Fig 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'gate': (9, 2, 'Fig 15. Gate-source voltage as a function of gate charge; typical values'), 'cap': (9, 3, 'Fig 16. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values')}, 'skip': {'gate': 'The gate-charge figure has a curve for each drain voltage; the curves were not told apart.'}, 'labels': {'rds_v': 'Tj = 25 C; ID = 25 A below the figure, printed as a formula'}}
+vds_max_V|3|//40|1|TJ 25 to 175 C
+vgs_max_V|3|-20//20|1|gate-source voltage
+id_tc100_A|3|//83|1|continuous, TC 100 C, VGS 10 V
+id_A|3|//100|1|continuous, TC 25 C, VGS 10 V
+idm_A|3|//472|1|pulsed, TC 25 C, up to 10 us
+pd_tc25_W|3|//106|1|TC 25 C
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//100|1|continuous body diode current, TC 25 C
+ism_A|3|//472|1|pulsed body diode current, TC 25 C
+eas_J|3|//77|0.001|single pulse, ID 100 A
+theta_jc_K_W|5|/0.54/1.42|1|junction to mounting base
+bvdss_V|6|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|6|2/3/4|1|VDS = VGS, ID 1 mA
+idss_uA|6|//3|1|VDS 40 V, VGS 0 V
+idss_125C_uA|6|//40|1|VDS 40 V, VGS 0 V, TJ 125 C
+igss_nA|6|//100|1|VGS 20 V, VDS 0 V
+rds_on_100C_mohm|6|//5.6|1|VGS 10 V, ID 15 A, TJ 100 C
+rds_on_175C_mohm|6|//8|1|VGS 10 V, ID 15 A, TJ 175 C
+rds_on_mohm|6|/3.2/4.2|1|VGS 10 V, ID 15 A, TJ 25 C
+rg_ohm|6|/0.62/|1|f 1 MHz
+qg_nC|6|/38/|1|VDS 20 V, ID 25 A, VGS 10 V
+qgs_nC|6|/12/|1|VDS 20 V, ID 25 A, VGS 10 V
+qgd_nC|6|/7/|1|VDS 20 V, ID 25 A, VGS 10 V
+vgs_plateau_V|6|/4.8/|1|VDS 20 V, ID 25 A
+ciss_pF|6|/2410/|1|VDS 20 V, VGS 0 V, f 1 MHz
+coss_pF|6|/504/|1|VDS 20 V, VGS 0 V, f 1 MHz
+crss_pF|6|/266/|1|VDS 20 V, VGS 0 V, f 1 MHz
+td_on_ns|6|/18/|1|VDS 20 V, VGS 10 V, RL 0.8 ohm, RG 4.7 ohm
+tr_ns|6|/19/|1|VDS 20 V, VGS 10 V, RL 0.8 ohm, RG 4.7 ohm
+td_off_ns|6|/34/|1|VDS 20 V, VGS 10 V, RL 0.8 ohm, RG 4.7 ohm
+tf_ns|6|/12/|1|VDS 20 V, VGS 10 V, RL 0.8 ohm, RG 4.7 ohm
+body_diode_vf_V|7|/0.83/1.2|1|IS 25 A, VGS 0 V, TJ 25 C
+trr_ns|7|/42/|1|IF 50 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+qrr_nC|7|/45/|1|IF 50 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+
+# PSMN6R1-40HLX
+file: lcsc/C7508978
+polarity: N
+package: NX_SOT1205_DUAL
+pkg_page: 10
+revision: 30 September 2022
+family: Nexperia PSMN series TrenchMOS MOSFET
+note: The sheet is for type PSMN6R1-40HL; PSMN6R1-40HLX is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'ends': {(7, 173.8, 172.6): (('linear', 0.0, 3.0), ('log!', 1e-06, 0.1))}, 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (175, 25), 'gate_at': 'VDS 32 V, ID 10 A', 'figures': {'rds_t': (7, 3, 'Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'cap': (8, 1, 'Fig. 15. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'diode': (8, 2, 'Fig. 16. Source (diode forward) current as a function of source-drain (diode forward) voltage; typical values')}, 'skip': {'cap': 'The capacitance figure on p. 8 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//40|1|TJ 25 to 175 C
+vgs_max_V|2|-10//10|1|DC, TJ up to 175 C
+pd_tc25_W|2|//64|1|TC 25 C
+id_A|3|//40|1|continuous, TC 25 C, VGS 5 V, package limited
+id_tc100_A|3|//40|1|continuous, TC 100 C, VGS 5 V, package limited
+idm_A|3|//265|1|pulsed, TC 25 C, up to 10 us
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//40|1|continuous body diode current, TC 25 C
+ism_A|3|//265|1|pulsed body diode current, TC 25 C
+eas_J|3|//125|0.001|single pulse, ID 40 A
+theta_jc_K_W|4|//2.36|1|junction to mounting base
+theta_ja_K_W|4|/95/|1|junction to ambient, minimum footprint, on a printed circuit board
+bvdss_V|5|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|1.4/1.7/2.1|1|VDS = VGS, ID 1 mA
+idss_175C_uA|5|//500|1|VDS 40 V, VGS 0 V, TJ 175 C
+idss_uA|5|/0.02/1|1|VDS 40 V, VGS 0 V
+igss_nA|5|/2/100|1|VGS 10 V, VDS 0 V
+rds_on_5V_mohm|5|/6/7.2|1|VGS 5 V, ID 10 A, TJ 25 C
+rds_on_5V_175C_mohm|5|/12.1/14.5|1|VGS 5 V, ID 10 A, TJ 175 C
+rds_on_mohm|5|/5/6.1|1|VGS 10 V, ID 10 A, TJ 25 C
+qg_nC|5|/22.2/|1|VDS 32 V, ID 10 A, VGS 5 V
+qgs_nC|5|/5.2/|1|VDS 32 V, ID 10 A, VGS 5 V
+qgd_nC|5|/6.8/|1|VDS 32 V, ID 10 A, VGS 5 V
+ciss_pF|5|/2250/3000|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|5|/305/366|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|5|/148/202|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|5|/13/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+tr_ns|5|/22/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+td_off_ns|6|/27/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+tf_ns|6|/20/|1|VDS 32 V, VGS 5 V, RL 3.2 ohm, RG 5 ohm
+body_diode_vf_V|6|/0.78/1.2|1|IS 25 A, VGS 0 V, TJ 25 C
+trr_ns|6|/23/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+qrr_nC|6|/18/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 20 V
+vgs_max_transient_V|2|-15//15|1|pulsed, TJ up to 175 C
+
+# PSMN9R3-60HSX
+file: lcsc/C7508983
+polarity: N
+package: NX_SOT1205_DUAL
+pkg_page: 10
+revision: 26 September 2022
+family: Nexperia PSMN series TrenchMOS MOSFET
+note: The sheet is for type PSMN9R3-60HS; PSMN9R3-60HSX is the ordering code.
+dual: The conditions say which ratings are per transistor and which are per device.
+curves: {'temp_drive': 'the figure states no VGS or ID', 'diode_t': (175, 25), 'gate_at': 'VDS 48 V, ID 10 A', 'figures': {'rds_t': (7, 3, 'Fig. 12. Normalized drain-source on-state resistance factor as a function of junction temperature'), 'cap': (8, 1, 'Fig. 15. Input, output and reverse transfer capacitances as a function of drain-source voltage; typical values'), 'diode': (8, 2, 'Fig. 16. Source (diode forward) current as a function of source-drain (diode forward) voltage; typical values')}, 'skip': {'cap': 'The capacitance figure on p. 8 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|2|//60|1|TJ 25 to 175 C
+vgs_max_V|2|-20//20|1|DC; Tj < 175 C
+pd_tc25_W|2|//68|1|TC 25 C
+id_A|2|//40|1|continuous, TC 25 C, VGS 10 V, package limited
+id_tc100_A|2|//40|1|continuous, TC 100 C, VGS 10 V, package limited
+idm_A|3|//228|1|pulsed, TC 25 C, up to 10 us
+tj_abs_max_C|3|-55//175|1|junction temperature, under "Limiting values"
+is_A|3|//40|1|continuous body diode current, TC 25 C
+ism_A|3|//228|1|pulsed body diode current, TC 25 C
+eas_J|3|//103|0.001|single pulse, ID 40 A
+theta_jc_K_W|4|//2.21|1|junction to mounting base
+theta_ja_K_W|4|/95/|1|junction to ambient, minimum footprint, on a printed circuit board
+bvdss_V|5|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|5|2.4/3/4|1|VDS = VGS, ID 1 mA
+idss_uA|5|/0.02/1|1|VDS 60 V, VGS 0 V
+idss_175C_uA|5|//500|1|VDS 60 V, VGS 0 V, TJ 175 C
+igss_nA|5|/2/100|1|VGS 20 V, VDS 0 V
+rds_on_mohm|5|/7.64/9.3|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_175C_mohm|5|/17.1/20.8|1|VGS 10 V, ID 10 A, TJ 175 C
+qg_nC|5|/34.2/|1|VDS 48 V, ID 10 A, VGS 10 V
+qgs_nC|5|/6.7/|1|VDS 48 V, ID 10 A, VGS 10 V
+qgd_nC|5|/11/|1|VDS 48 V, ID 10 A, VGS 10 V
+ciss_pF|5|/1761/2348|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|5|/247/297|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|5|/155/213|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|5|/9.1/|1|VDS 48 V, VGS 10 V, RL 5 ohm, RG 5 ohm
+tr_ns|5|/12.5/|1|VDS 48 V, VGS 10 V, RL 5 ohm, RG 5 ohm
+td_off_ns|5|/23/|1|VDS 48 V, VGS 10 V, RL 5 ohm, RG 5 ohm
+tf_ns|5|/15/|1|VDS 48 V, VGS 10 V, RL 5 ohm, RG 5 ohm
+body_diode_vf_V|5|/0.78/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+trr_ns|5|/25/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 30 V
+qrr_nC|5|/24/|1|IF 10 A, di/dt 100 A/us, VGS 0 V, VDS 30 V

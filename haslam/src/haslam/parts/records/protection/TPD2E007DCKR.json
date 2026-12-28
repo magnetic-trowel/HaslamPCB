@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD2E007DCKR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD2E007DCKR: two-line 10 pF bidirectional 13 V ESD protector for RS-232 and audio lines; stand-off 13 V, clamping voltage not given, 10 pF.",
+ "family": "TI TPD2E007, two-line bidirectional ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd2e007.pdf",
+   "revision": "SLVS796I, September 2008, revised March 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "4d8f9fe9889e6fba1aead7e3313a7dc67f93f2d9960b2e1fd340ef42c78d2d97"
+  }
+ ],
+ "package": {
+  "name": "SC-70-3 (DCK0003A)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.1,
+    -0.65,
+    0.95,
+    0.4
+   ],
+   [
+    2,
+    -1.1,
+    0.65,
+    0.95,
+    0.4
+   ],
+   [
+    3,
+    1.1,
+    0,
+    0.95,
+    0.4
+   ]
+  ],
+  "loc": "example board layout DCK0003A: pads 0.95 x 0.4 mm, rows 2.2 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 13.0,
+   "cond": "either polarity, recommended operating voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "typ": 4.5,
+   "cond": "8/20 us, printed among the features",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 14.0,
+   "cond": "10 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.02,
+   "max": 0.05,
+   "cond": "voltage not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 3.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "2.5 V, 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "pd_W": {
+   "max": 0.218,
+   "cond": "continuous, 70 C ambient",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "esd_contact_kV": {
+   "min": 8.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 251.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     5.8
+    ],
+    [
+     0.5,
+     5.6
+    ],
+    [
+     1.0,
+     5.0
+    ],
+    [
+     1.25,
+     4.8
+    ],
+    [
+     2.0,
+     4.8
+    ],
+    [
+     3.0,
+     4.6
+    ],
+    [
+     4.0,
+     4.3
+    ],
+    [
+     5.0,
+     4.1
+    ]
+   ],
+   "cond": "device 1 of two drawn, 27 C, Figure 3",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.2 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vclamp_V",
+   "reason": "The sheet gives no clamping voltage at a stated current, only the waveform of an 8 kV discharge."
+  },
+  {
+   "key": "vclamp_at_A",
+   "reason": "No clamping voltage."
+  },
+  {
+   "key": "vclamp_vs_ipp",
+   "reason": "No clamping voltage at a stated current; dynamic resistance 3.5 ohm typical."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "cj_pF: the figure reads 4.7 pF at 2.5 V, the table 10 pF typical. Both are kept."
+ ]
+}

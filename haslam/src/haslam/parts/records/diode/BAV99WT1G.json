@@ -1,0 +1,603 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAV99WT1G",
+ "manufacturer": "onsemi",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAV99WT1G: 100 V 215 mA series pair of switching diodes in SOT-323; VF 1.25 V max (IF 150 mA), IR 1 uA max at 25 C, CJ 1.5 pF, no SPICE model.",
+ "family": "onsemi BAV99W, dual series switching diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/bav99wt1-d.pdf",
+   "revision": "Rev. 11, February 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "175b81d9140e32d3104a83828a3ba56530a5190e79fa9eaf632f7c04a1aae431"
+  }
+ ],
+ "package": {
+  "name": "SOT-323 (SC-70, onsemi CASE 419)",
+  "body_mm": [
+   2.0,
+   1.24,
+   1.0
+  ],
+  "pins": {
+   "1": "A1 (anode of diode 1)",
+   "2": "K2 (cathode of diode 2)",
+   "3": "K1 A2 (cathode of diode 1, anode of diode 2)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    0.95,
+    0.7,
+    0.9
+   ],
+   [
+    2,
+    0.65,
+    0.95,
+    0.7,
+    0.9
+   ],
+   [
+    3,
+    0,
+    -0.95,
+    0.7,
+    0.9
+   ]
+  ],
+  "loc": "case outline 419 \"Soldering footprint\": pads 0.70 x 0.90 mm, pins 1 and 2 at 0.65 mm each side of the middle, rows 1.90 mm apart. Body D x E nominal, height the maximum (nominal 0.90)",
+  "note": "Top view, y down, origin at the pattern centre. Two diodes: every rating and curve in this record is for one of them.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 100.0,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_dc_A": {
+   "max": 0.215,
+   "cond": "forward current",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.715,
+   "cond": "average rectified, averaged over any 20 ms, FR-5; the DC rating is 215 mA",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifrm_A": {
+   "max": 0.45,
+   "cond": "repetitive peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 2.0,
+   "cond": "t = 1.0 us",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_1ms_A": {
+   "max": 1.0,
+   "cond": "t = 1.0 ms",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_1s_A": {
+   "max": 0.5,
+   "cond": "t = 1.0 s",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "v_br_V": {
+   "min": 100.0,
+   "cond": "IR 100 uA",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vf_1mA_V": {
+   "max": 0.715,
+   "cond": "IF 1.0 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "vf_10mA_V": {
+   "max": 0.855,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "vf_50mA_V": {
+   "max": 1.0,
+   "cond": "IF 50 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "vf_V": {
+   "max": 1.25,
+   "cond": "IF 150 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "VR 100 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "ir_25V_150C_uA": {
+   "max": 30.0,
+   "cond": "VR 25 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "ir_70V_150C_uA": {
+   "max": 50.0,
+   "cond": "VR 70 V, TJ 150 C",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "same_as": "BAV99LT1G"
+  },
+  "cj_pF": {
+   "max": 1.5,
+   "cond": "VR 0 V, 1.0 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 6.0,
+   "cond": "IF = IR = 10 mA, iR(REC) 1.0 mA, RL 100 ohm",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vfr_V": {
+   "max": 1.75,
+   "cond": "forward recovery, IF 10 mA, tr 20 ns",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.2,
+   "cond": "25 C ambient, FR-5",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction and storage temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, FR-5; no junction-to-lead value",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 625.0,
+   "cond": "junction to ambient, FR-5",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.00439,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 7.98 V",
+   "src": "ds",
+   "loc": "p. 3 Figure 4. Capacitance",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.6822,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 24.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.005-0.05 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 3.009,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 25 C typical, max residual 24.8 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.005-0.05 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_150C_V": {
+   "typ": 0.4572,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, TA 150 C typical, max residual 28.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_150C over 0.005-0.05 A",
+   "method": "fit"
+  },
+  "rd_fit_150C_ohm": {
+   "typ": 3.644,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, TA 150 C typical, max residual 28.6 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_150C over 0.005-0.05 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_150C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.2
+    ],
+    [
+     0.0002282,
+     0.2511
+    ],
+    [
+     0.0004405,
+     0.2938
+    ],
+    [
+     0.0007348,
+     0.3269
+    ],
+    [
+     0.001162,
+     0.3557
+    ],
+    [
+     0.002489,
+     0.4036
+    ],
+    [
+     0.004649,
+     0.4432
+    ],
+    [
+     0.007906,
+     0.4774
+    ],
+    [
+     0.01279,
+     0.5106
+    ],
+    [
+     0.02694,
+     0.5696
+    ],
+    [
+     0.05357,
+     0.6346
+    ],
+    [
+     0.0822,
+     0.6861
+    ],
+    [
+     0.146,
+     0.7771
+    ],
+    [
+     0.2075,
+     0.8508
+    ]
+   ],
+   "cond": "TA 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.5
+    ],
+    [
+     0.0002547,
+     0.5359
+    ],
+    [
+     0.0005063,
+     0.5651
+    ],
+    [
+     0.0008632,
+     0.5882
+    ],
+    [
+     0.001389,
+     0.61
+    ],
+    [
+     0.002918,
+     0.6458
+    ],
+    [
+     0.005195,
+     0.6749
+    ],
+    [
+     0.009125,
+     0.7058
+    ],
+    [
+     0.01379,
+     0.7309
+    ],
+    [
+     0.02778,
+     0.7776
+    ],
+    [
+     0.05358,
+     0.8278
+    ],
+    [
+     0.08068,
+     0.8677
+    ],
+    [
+     0.2075,
+     1.014
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "vf_vs_if_m55C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.7636
+    ],
+    [
+     0.0002547,
+     0.7886
+    ],
+    [
+     0.0005063,
+     0.8083
+    ],
+    [
+     0.001425,
+     0.8418
+    ],
+    [
+     0.002948,
+     0.8659
+    ],
+    [
+     0.005465,
+     0.8877
+    ],
+    [
+     0.01547,
+     0.9349
+    ],
+    [
+     0.02975,
+     0.9707
+    ],
+    [
+     0.1043,
+     1.071
+    ],
+    [
+     0.1734,
+     1.144
+    ],
+    [
+     0.2075,
+     1.169
+    ]
+   ],
+   "cond": "TA -55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 2. Forward Voltage",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.27,
+     0.002944
+    ],
+    [
+     49.88,
+     0.004124
+    ]
+   ],
+   "cond": "TA 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_55C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.27,
+     0.03385
+    ],
+    [
+     49.82,
+     0.04191
+    ]
+   ],
+   "cond": "TA 55 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_85C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.27,
+     0.2377
+    ],
+    [
+     49.79,
+     0.287
+    ]
+   ],
+   "cond": "TA 85 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_125C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.27,
+     1.973
+    ],
+    [
+     49.82,
+     2.684
+    ]
+   ],
+   "cond": "TA 125 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "ir_vs_vr_150C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.27,
+     7.845
+    ],
+    [
+     49.82,
+     9.437
+    ]
+   ],
+   "cond": "TA 150 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 3. Leakage Current",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAS16HT1G"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.01324,
+     0.6195
+    ],
+    [
+     0.0773,
+     0.6097
+    ],
+    [
+     0.1644,
+     0.6003
+    ],
+    [
+     0.2964,
+     0.5923
+    ],
+    [
+     0.4527,
+     0.5854
+    ],
+    [
+     0.6345,
+     0.5803
+    ],
+    [
+     0.9409,
+     0.5739
+    ],
+    [
+     1.611,
+     0.5635
+    ],
+    [
+     2.188,
+     0.558
+    ],
+    [
+     3.234,
+     0.551
+    ],
+    [
+     6.519,
+     0.5321
+    ],
+    [
+     7.976,
+     0.5252
+    ]
+   ],
+   "cond": "TA 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Figure 4. Capacitance",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "BAS16HT1G"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; onsemi's library was not searched for it."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

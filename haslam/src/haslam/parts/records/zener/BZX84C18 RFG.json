@@ -1,0 +1,186 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX84C18 RFG",
+ "manufacturer": "Taiwan Semiconductor",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX84C18 RFG: 18 V, 16.8 to 19.1 V, 300 mW Zener diode, SOT-23, at most 45 ohm at 5 mA.",
+ "family": "Taiwan Semiconductor BZX84C series, Zener diode, 300 mW",
+ "variants": [
+  {
+   "mpn": "BZX84C18 RFG",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://services.taiwansemi.com/storage/resources/datasheet/BZX84C2V4%20SERIES_F2001.pdf",
+   "revision": "Version F2001",
+   "retrieved": "2026-12-25",
+   "sha256": "66cadbcb356134b59865eb5ed0eebd9dcd32e2315c7d1e1690d3d2dd149406b2",
+   "note": "data sheet of the series."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 16.8,
+   "typ": 18.0,
+   "max": 19.1,
+   "cond": "5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "vz_at_mA": {
+   "typ": 5.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "zz_ohm": {
+   "max": 45.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "zzk_ohm": {
+   "max": 225.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 12.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "ir_at_V": {
+   "typ": 12.6,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C18-7-F"
+  },
+  "tempco_mV_K": {
+   "min": 12.4,
+   "max": 16.0,
+   "cond": "at 5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 417.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -65.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "package": {
+  "name": "SOT-23 (Taiwan Semiconductor)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.12
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "not connected",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.05,
+    -0.98,
+    1.0,
+    0.85
+   ],
+   [
+    2,
+    -1.05,
+    0.98,
+    1.0,
+    0.85
+   ],
+   [
+    3,
+    1.05,
+    0.0,
+    1.0,
+    0.85
+   ]
+  ],
+  "note": "Pin numbers assigned here as usual for SOT-23; the sheet draws the diode from the left lead of the pair to the single lead and prints no numbers.",
+  "src": "ds",
+  "loc": "p. 5 package outline SOT-23, maxima; suggested pad layout: pads 1.00 x 0.85 mm, rows 2.10 mm apart, 0.98 mm to the centre line, 3.10 mm over both"
+ },
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "Fig. 4 draws capacitance over the nominal voltage as dashed and solid pieces that do not meet; it was not read"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "Fig. 2 and 3 name 16 types; this one is not among them or its line could not be separated from the test-current line"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Fig. 4 draws capacitance over the nominal voltage as dashed and solid pieces that do not meet; it was not read"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no SPICE model is named in the sheet; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

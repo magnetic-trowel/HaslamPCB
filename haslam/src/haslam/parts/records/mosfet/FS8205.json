@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FS8205",
+ "manufacturer": "Fortune Semiconductor",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "20 V N-channel MOSFET in SOT-23-6; 23 / 28 mohm typ/max at VGS 4.5 V, VGS max 12 V, 6 A continuous.",
+ "family": "FS8205",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9fd6f63a944a4af292aa16a1df46fb15.pdf?productCode=C32254",
+   "revision": "FS8205-DS-17_EN, Rev. 1.7, Nov 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "73b88824e7a65b233f1e5c9b5c226baa753aa4224bb12b5464a09f60c2c0e7e4"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (Fortune), dual with common drain",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "S1",
+   "2": "D1/D2",
+   "3": "S2",
+   "4": "G2",
+   "5": "D1/D2",
+   "6": "G1"
+  },
+  "loc": "p. 6 package drawing: D and E typical, height A maximum. Pin functions from the pin assignment on p. 3",
+  "note": "The sheet gives no land pattern. The two drains are joined inside.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "the sheet names no temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vgs_max_V": {
+   "max": 12.0,
+   "min": -12.0,
+   "cond": "gate-source voltage",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_A": {
+   "max": 6.0,
+   "cond": "continuous, TA 25 C, 1 in2 copper pad on FR-4",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "id_70C_A": {
+   "max": 5.0,
+   "cond": "continuous, TA 70 C, 1 in2 copper pad on FR-4",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 25.0,
+   "cond": "pulse width limited by the junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "TA 25 C; derate 0.008 W/C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 125.0,
+   "cond": "1 in2 copper pad on FR-4",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_ja_min_pad_K_W": {
+   "max": 208.0,
+   "cond": "minimum copper pad; note 3, which does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 250 uA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 23.0,
+   "max": 28.0,
+   "cond": "VGS 4.5 V, ID 4 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 30.0,
+   "max": 37.0,
+   "cond": "VGS 2.5 V, ID 3 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.45,
+   "max": 1.2,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 16 V, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_70C_uA": {
+   "max": 25.0,
+   "cond": "VDS 16 V, VGS 0 V, TJ 70 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 10 V, either sign",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "is_A": {
+   "max": 0.83,
+   "cond": "continuous body diode current, VS 1.2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "max": 1.2,
+   "cond": "VGS 0 V, IS 1.25 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "Drawn on p. 5 as a small picture (not vector lines); not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The sheet gives no dynamic characteristics."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The sheet has no gate-charge figure."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The sheet has no RDS(on) against VGS figure."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "Drawn on p. 5 as a small picture (not vector lines); not read."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "The sheet gives no dynamic characteristics."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "The sheet gives no dynamic characteristics."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "The sheet gives no dynamic characteristics."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no dynamic characteristics."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no dynamic characteristics."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "The sheet gives only the value to ambient."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  }
+ ],
+ "notes": [
+  "Two transistors with a common drain in one package, made for the protection switch of a lithium cell: every value is taken as that of one of them; the sheet does not say so for current and power. In the current path of a pack the two lie in series, so their resistances add.",
+  "Every page of the sheet carries the watermark \"For Reference Only\"."
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTST-S270KRKT",
+ "manufacturer": "Lite-On",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "LTST-S270KRKT: LED, red, AlInGaP, light to the side, 0602 side view, 1.65 x 1.15 mm.",
+ "family": "Lite-On LTST-S270, chip LED",
+ "variants": [
+  {
+   "mpn": "LTST-S270KRKT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e05dc8a2e2f43b7a3f7edba6dddbe1d.pdf?productCode=C125114",
+   "revision": "Revision: G",
+   "retrieved": "2026-12-25",
+   "sha256": "4234a2be5dd606d2cae6a19df90cf1be35a37c5246888a270bc37d91a1f25059",
+   "note": "copy of the maker's sheet kept by LCSC under C125114"
+  }
+ ],
+ "package": {
+  "name": "0602 side view, 1.65 x 1.15 mm",
+  "body_mm": [
+   1.65,
+   1.15,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.1,
+    1.1
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.1,
+    1.1
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A"
+  },
+  "src": "ds",
+  "loc": "p. 8 recommended pads, length, width and gap 1.10 1.10 0.90 mm; body p. 2, nominal, maximum height"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ifp_max_mA": {
+   "max": 80.0,
+   "cond": "1/10 duty, 0.1 ms pulses",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.075,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -30.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 631.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 639.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "intensity_mcd": {
+   "min": 18.0,
+   "typ": 54.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, at the mark."
+ ],
+ "gaps": [
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "if_max_vs_temperature",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

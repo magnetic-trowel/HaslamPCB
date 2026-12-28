@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMBT2369",
+ "manufacturer": "Nexperia",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "PMBT2369: 15 V 200 mA NPN fast switching transistor in SOT-23; hFE 40-120 (IC 10 mA), VCE(sat) 0.25 V max (IC 10 mA, IB 1 mA), no SPICE model.",
+ "family": "Nexperia PMBT2369",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4dba74cdcaa1258a85a9d583c303849.pdf?productCode=C133632",
+   "revision": "22 January 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "92e0d23ded2b6c14d009aa1a0e18629cd889a7407bc5d276a96bd6f3c0f75ef7"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Nexperia SOT23, TO-236AB)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C"
+  },
+  "loc": "p. 6 outline (middles); p. 3 pinning; the height is the largest value of the outline",
+  "note": "Pins 1 and 2 on the lower side, 3 above.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 15.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 40.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 5.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.2,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 0.3,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "TA 25 C, FR-4 board",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 500.0,
+   "cond": "junction to ambient, FR-4 board",
+   "src": "ds",
+   "loc": "p. 4 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 40.0,
+   "max": 120.0,
+   "cond": "IC 10 mA, VCE 1 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "hfe_100mA_ratio": {
+   "min": 20.0,
+   "cond": "IC 100 mA, VCE 2 V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.25,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "min": 0.7,
+   "max": 0.85,
+   "cond": "IC 10 mA, IB 1 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "cob_pF": {
+   "max": 4.0,
+   "cond": "VCB 5 V, IE 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 500.0,
+   "cond": "IC 10 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 400.0,
+   "cond": "VCB 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "t_on_ns": {
+   "max": 10.0,
+   "cond": "IC 10 mA, IB on 3 mA, off -1.5 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "t_off_ns": {
+   "max": 20.0,
+   "cond": "IC 10 mA, IB on 3 mA, off -1.5 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "delay_time_ns": {
+   "max": 4.0,
+   "cond": "IC 10 mA, IB on 3 mA, off -1.5 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 6.0,
+   "cond": "IC 10 mA, IB on 3 mA, off -1.5 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "storage_time_ns": {
+   "max": 10.0,
+   "cond": "IC 10 mA, IB on 3 mA, off -1.5 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 10.0,
+   "cond": "IC 10 mA, IB on 3 mA, off -1.5 mA",
+   "src": "ds",
+   "loc": "p. 4 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws no curves."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The table limits VBE(sat) only (vbe_sat_V)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

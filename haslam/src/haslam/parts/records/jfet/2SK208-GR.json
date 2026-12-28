@@ -1,0 +1,148 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2SK208-GR",
+ "manufacturer": "Toshiba",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "2SK208-GR: N-channel JFET, 50 V, SC-59 (TO-236MOD, Toshiba S-MINI).",
+ "family": "Toshiba 2SK208, N-channel JFET for audio and impedance conversion",
+ "variants": [
+  {
+   "mpn": "2SK208-Y",
+   "note": "own record"
+  },
+  {
+   "mpn": "2SK208-GR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/180f95586f41c8b3705dbc67c1410379.pdf?productCode=C2999170",
+   "revision": "2014-03-01",
+   "retrieved": "2026-12-25",
+   "sha256": "079af743b7d78decdf8a2b4671c9a08d56afa94ec401695128baedc5e8ef777c",
+   "note": "copy of the maker's sheet kept by LCSC under C2999170"
+  }
+ ],
+ "package": {
+  "name": "SC-59 (TO-236MOD, Toshiba S-MINI)",
+  "body_mm": [
+   2.9,
+   1.5,
+   1.3
+  ],
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 1 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 50.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.4,
+   "max": 5.0,
+   "cond": "VDS 10 V, ID 0.1 µA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 2.6,
+   "max": 6.5,
+   "cond": "VDS 10 V, group GR",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 30 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.0012,
+   "cond": "VDS 10 V, VGS 0, 1 kHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 8.2,
+   "cond": "VDS 10 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 2.6,
+   "cond": "VGD -10 V, ID 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "The sheet gives no on resistance."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives a noise figure in dB, no voltage density."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance to ambient."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The figures are pictures, not lines that can be read."
+  },
+  {
+   "key": "id_vs_vds",
+   "reason": "The figures are pictures, not lines that can be read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws the case without a land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

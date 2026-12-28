@@ -1,0 +1,443 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AO3400(Hottech)",
+ "manufacturer": "Hottech",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "30 V N-channel MOSFET in SOT-23; 19 / 33 mohm typ/max at VGS 4.5 V, Qg 6 nC at 4.5 V, VGS max 12 V, 5.8 A continuous.",
+ "family": "Hottech AO series MOSFET; the sheet names no cell technology",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6fe27ec32aa81281579fe8dd38ca6012.pdf?productCode=C181090",
+   "revision": "undated (the sheet prints no revision)",
+   "retrieved": "2026-12-25",
+   "sha256": "20da6818195bc3dbc1c6e039671901b88573c5096b86d17b1f4fe4f71797a55f"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (Hottech)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.15
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.01,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.95,
+    1.01,
+    0.6,
+    0.8
+   ],
+   [
+    3,
+    0,
+    -1.01,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 5 \"SOT-23 Suggested Pad Layout\": pads 0.6 x 0.8 mm, two at +/-0.95, rows 2.02 apart. Body: middles of the length and width of the outline table, height is its 1.15 maximum; pins from the view on p. 1; origin at the pattern centre, y down",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 30.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "max": 12.0,
+   "min": -12.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_A": {
+   "max": 5.8,
+   "cond": "continuous, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "id_70C_A": {
+   "max": 4.9,
+   "cond": "continuous, TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idm_A": {
+   "max": 30.0,
+   "cond": "pulsed",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 1.4,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_70C_W": {
+   "max": 0.9,
+   "cond": "TA 70 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 125.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "bvdss_V": {
+   "min": 30.0,
+   "cond": "VGS 0 V, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.65,
+   "typ": 1.05,
+   "max": 1.45,
+   "cond": "VDS = VGS, ID 250 uA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100.0,
+   "cond": "VGS 12 V, VDS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VDS 30 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_10V_mohm": {
+   "typ": 18.0,
+   "max": 28.0,
+   "cond": "VGS 10 V, ID 5.8 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 19.0,
+   "max": 33.0,
+   "cond": "VGS 4.5 V, ID 5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 24.0,
+   "max": 52.0,
+   "cond": "VGS 2.5 V, ID 4 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 33.0,
+   "cond": "VDS 5 V, ID 5.8 A",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.7,
+   "max": 1.0,
+   "cond": "IS 1 A, VGS 0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 630.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 75.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 50.0,
+   "cond": "VDS 15 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "VDS 15 V, ID 5.8 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 1.3,
+   "cond": "VDS 15 V, ID 5.8 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 1.8,
+   "cond": "VDS 15 V, ID 5.8 A, VGS 4.5 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 3.0,
+   "cond": "VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 2.5,
+   "cond": "VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 25.0,
+   "cond": "VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 4.0,
+   "cond": "VDS 15 V, VGS 10 V, RL 2.6 ohm, RG 3 ohm",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trr_ns": {
+   "typ": 8.5,
+   "cond": "IF 5.8 A, di/dt 100 A/ms as printed",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "qrr_nC": {
+   "typ": 2.6,
+   "cond": "IF 5.8 A, di/dt 100 A/ms as printed",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rg_ohm": {
+   "min": 1.5,
+   "typ": 3.0,
+   "max": 4.5,
+   "cond": "VGS 0 V, VDS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "is_A": {
+   "max": 2.0,
+   "cond": "continuous body diode current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_plateau_V": {
+   "typ": 2.06,
+   "cond": "VDS 15 V, ID 5.8 A; VGS at Qgs + Qgd/2 = 2.2 nC",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 7: Gate-Charge Characteristics\""
+  }
+ },
+ "curves": {
+  "gate_charge": {
+   "x": "gate_charge_nC",
+   "y": "vgs_V",
+   "points": [
+    [
+     0.006705,
+     0.0
+    ],
+    [
+     0.5533,
+     0.811
+    ],
+    [
+     0.6079,
+     0.9261
+    ],
+    [
+     0.8269,
+     1.254
+    ],
+    [
+     0.9903,
+     1.467
+    ],
+    [
+     1.2,
+     1.643
+    ],
+    [
+     1.75,
+     1.9
+    ],
+    [
+     2.18,
+     2.057
+    ],
+    [
+     2.858,
+     2.128
+    ],
+    [
+     3.087,
+     2.207
+    ],
+    [
+     3.397,
+     2.384
+    ],
+    [
+     3.924,
+     2.816
+    ],
+    [
+     4.326,
+     3.086
+    ],
+    [
+     4.474,
+     3.233
+    ],
+    [
+     4.65,
+     3.357
+    ],
+    [
+     4.73,
+     3.456
+    ],
+    [
+     5.086,
+     3.681
+    ],
+    [
+     5.619,
+     4.143
+    ],
+    [
+     5.914,
+     4.352
+    ],
+    [
+     6.047,
+     4.486
+    ],
+    [
+     6.225,
+     4.601
+    ],
+    [
+     6.475,
+     4.828
+    ],
+    [
+     6.755,
+     5.013
+    ]
+   ],
+   "cond": "VDS 15 V, ID 5.8 A",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 7: Gate-Charge Characteristics\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.4% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 4.5 V reads 6.07 against 6 typ in the table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The curves of p. 2 were not found among the lines of the drawing; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The curves of Figure 8 were not found among the lines of the drawing; not read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "The curves of Figure 8 were not found among the lines of the drawing; not read."
+  },
+  {
+   "key": "rds_on_vs_vgs",
+   "reason": "The curves of p. 2 were not found among the lines of the drawing; not read."
+  },
+  {
+   "key": "body_diode_25C",
+   "reason": "The curves of p. 2 were not found among the lines of the drawing; not read."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "No junction-to-case value; only junction to ambient."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was looked for."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "transfer_25C",
+   "reason": "The curves of the transfer figure on p. 2 were not found among the lines of the drawing; not read."
+  },
+  {
+   "key": "output",
+   "reason": "The output figure on p. 2 is not read: its curves could not be matched one to one to the gate voltages printed."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "pd_W",
+    "theta_ja_K_W"
+   ],
+   "says": "1.4 W and 125 K/W together mean a rise of 175 K, not the 125 K up to 150 C: the two were not stated for the same mounting or time",
+   "used": "the printed values"
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "trr_ns",
+    "qrr_nC"
+   ],
+   "says": "the current slope is printed as 100 A/ms, a thousand times slower than the 100 A/us of other sheets",
+   "used": "the printed values and condition"
+  }
+ ],
+ "notes": [
+  "The sheet prints the name AO3400 alone; the bracket keeps this part apart from those of other makers under the same name.",
+  "Read from a distributor's copy of the sheet (undated (the sheet prints no revision)); the maker may have issued a later one."
+ ]
+}

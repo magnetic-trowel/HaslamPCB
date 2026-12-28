@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MJD350 (ST)",
+ "manufacturer": "STMicroelectronics",
+ "class": "bjt",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "MJD350 (ST): 300 V 500 mA PNP high-voltage transistor in DPAK; hFE 30-240 (IC 50 mA), no saturation voltage in the sheet, no SPICE model.",
+ "family": "STMicroelectronics MJD350 (ST)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/91ecb82f3a3f4bc9a940759eb6114523.pdf?productCode=C67350",
+   "revision": "September 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "a6cc88d76e0c4d0594ec06f22d411624b0302ed024547e1b83cad41504891e66"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (ST DPAK)",
+  "body_mm": [
+   6.5,
+   6.1,
+   2.4
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C (tab)",
+   "3": "E"
+  },
+  "loc": "p. 1 internal schematic with pin numbers; p. 4 outline (middles of E 6.40-6.60, D 6.00-6.20 and A 2.20-2.40); the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 300.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 300.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 3.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 0.75,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 15.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_jc_K_W": {
+   "max": 8.33,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 30.0,
+   "max": 240.0,
+   "cond": "IC 50 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.05,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "icbo_mA": {
+   "max": 0.1,
+   "cond": "VCB 300 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iebo_mA": {
+   "max": 0.1,
+   "cond": "VEB 3 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "vce_sat_V",
+   "reason": "Not in the table; drawn on p. 3 only."
+  },
+  {
+   "key": "vce_sat_at_A",
+   "reason": "Not in the table; drawn on p. 3 only."
+  },
+  {
+   "key": "vce_sat_beta_ratio",
+   "reason": "Not in the table; drawn on p. 3 only."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "ft_MHz",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn (p. 3) as filled outlines from a scan; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn (p. 3) as filled outlines from a scan; not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The sheet draws none."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The data sheet gives no pad layout."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the case only (pd_case_W), not at an ambient temperature."
+  }
+ ],
+ "notes": []
+}

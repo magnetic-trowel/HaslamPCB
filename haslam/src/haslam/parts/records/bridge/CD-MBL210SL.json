@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD-MBL210SL",
+ "manufacturer": "Bourns",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "CD-MBL210SL: bridge rectifier, 2 A, 1000 V, CD-MBL chip carrier, 4 pads.",
+ "family": "Bourns CD-MBL2xxS(L), silicon bridge",
+ "variants": [
+  {
+   "mpn": "CD-MBL206S",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL208S",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL210S",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL206SL",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL208SL",
+   "note": "own record"
+  },
+  {
+   "mpn": "CD-MBL210SL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/cd-mbl2xxsl.pdf",
+   "revision": "REV. 08/19",
+   "retrieved": "2026-12-25",
+   "sha256": "981e3ba6e180b6345b557e174e0654b1477b20ecadd65d562ced4e7f9a902290"
+  }
+ ],
+ "package": {
+  "name": "CD-MBL chip carrier, 4 pads",
+  "body_mm": [
+   5.9,
+   5.4,
+   1.35
+  ],
+  "lands_mm": [
+   [
+    "1",
+    2.05,
+    -2.86,
+    1.1,
+    1.5
+   ],
+   [
+    "2",
+    2.05,
+    2.86,
+    1.1,
+    1.5
+   ],
+   [
+    "3",
+    -2.05,
+    2.86,
+    1.1,
+    1.5
+   ],
+   [
+    "4",
+    -2.05,
+    -2.86,
+    1.1,
+    1.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The long side lies along y.",
+  "pins": {
+   "1": "PLUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "MINUS"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended footprint"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1000.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 2.0,
+   "cond": "output of the bridge, TA 55 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 60.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "typ": 0.94,
+   "max": 0.96,
+   "cond": "2 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.08,
+   "max": 5.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 35.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 175.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 95.0,
+   "cond": "junction to ambient, 5 x 5 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "theta_jl_K_W": {
+   "typ": 15.0,
+   "cond": "junction to lead, 5 x 5 mm copper pads",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0102,
+     0.6857
+    ],
+    [
+     0.2486,
+     0.8013
+    ],
+    [
+     0.4247,
+     0.8229
+    ],
+    [
+     0.6104,
+     0.8392
+    ],
+    [
+     0.7701,
+     0.8516
+    ],
+    [
+     0.9961,
+     0.8674
+    ],
+    [
+     2.076,
+     0.9334
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Forward Characteristics (CD-MBL2xxS(L))",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale, and the axis labels stand up to 0.6% of the frame off its grid"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     193.2,
+     0.0144
+    ],
+    [
+     387.4,
+     0.02414
+    ],
+    [
+     607.1,
+     0.03858
+    ],
+    [
+     887.9,
+     0.06056
+    ],
+    [
+     950.4,
+     0.06639
+    ],
+    [
+     1008.0,
+     0.07433
+    ],
+    [
+     1061.0,
+     0.08584
+    ],
+    [
+     1107.0,
+     0.1033
+    ],
+    [
+     1147.0,
+     0.131
+    ],
+    [
+     1179.0,
+     0.1768
+    ],
+    [
+     1203.0,
+     0.2564
+    ],
+    [
+     1218.0,
+     0.4041
+    ],
+    [
+     1227.0,
+     0.682
+    ],
+    [
+     1234.0,
+     1.401
+    ],
+    [
+     1240.0,
+     3.254
+    ],
+    [
+     1246.0,
+     7.921
+    ],
+    [
+     1250.0,
+     18.76
+    ],
+    [
+     1254.0,
+     40.09
+    ],
+    [
+     1256.0,
+     71.74
+    ],
+    [
+     1257.0,
+     99.77
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Reverse Characteristics",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.09954,
+     65.67
+    ],
+    [
+     0.1977,
+     60.55
+    ],
+    [
+     0.3172,
+     56.2
+    ],
+    [
+     0.5538,
+     50.58
+    ],
+    [
+     1.028,
+     43.96
+    ],
+    [
+     1.985,
+     36.73
+    ],
+    [
+     3.895,
+     29.38
+    ],
+    [
+     8.202,
+     22.06
+    ],
+    [
+     15.74,
+     16.72
+    ],
+    [
+     27.46,
+     12.91
+    ],
+    [
+     43.51,
+     10.25
+    ],
+    [
+     62.44,
+     8.43
+    ],
+    [
+     81.01,
+     7.254
+    ],
+    [
+     100.0,
+     6.365
+    ]
+   ],
+   "cond": "25 C, 1 MHz, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Typical Junction Capacitance",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

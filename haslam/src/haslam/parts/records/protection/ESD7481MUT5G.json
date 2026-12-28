@@ -1,0 +1,337 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD7481MUT5G",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD7481MUT5G: one-line 0.25 pF 3.3 V bidirectional ESD protector for antennas in 0201; stand-off 3.3 V, clamps at 11.46 V typical at 5 A (100 ns transmission line pulse), 0.25 pF.",
+ "family": "onsemi ESD7481, bidirectional ultra low capacitance ESD protection diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd7481-d.pdf",
+   "revision": "ESD7481/D, February 2024, Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "b98e63dacc5d478f001e5fa1433b889e37bc6e81d593feedc274bbd82f02e919"
+  }
+ ],
+ "package": {
+  "name": "X3DFN-2 (onsemi CASE 152AF)",
+  "body_mm": [
+   0.62,
+   0.32,
+   0.33
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.215,
+    0,
+    0.31,
+    0.3
+   ],
+   [
+    2,
+    0.215,
+    0,
+    0.31,
+    0.3
+   ]
+  ],
+  "loc": "case outline 152AF \"Recommended mounting footprint\": pads 0.31 x 0.30 mm, 0.74 mm over both; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 3.3,
+   "cond": "either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "typ": 6.0,
+   "cond": "1 mA, either polarity",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.05,
+   "cond": "3.3 V; typical below 1 nA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.6,
+   "cond": "TLP",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "max": 10.0,
+   "cond": "1 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_8_20us_V": {
+   "max": 12.0,
+   "cond": "3 A, 8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.25,
+   "max": 0.4,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_1GHz_pF": {
+   "typ": 0.15,
+   "max": 0.3,
+   "cond": "0 V, below 1 GHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "FR-5 board 1.0 x 0.75 in, 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 400.0,
+   "cond": "FR-5 board 1.0 x 0.75 in",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, maximum ratings",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_V": {
+   "typ": 11.46,
+   "cond": "100 ns transmission line pulse, either polarity, typical",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table prints 10 V maximum (1 A, 8/20 us); 12 V maximum (3 A, 8/20 us)."
+  },
+  "vclamp_at_A": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     8.499
+    ],
+    [
+     1,
+     8.931
+    ],
+    [
+     2,
+     9.583
+    ],
+    [
+     3,
+     10.32
+    ],
+    [
+     4,
+     10.92
+    ],
+    [
+     5,
+     11.46
+    ],
+    [
+     6,
+     12.2
+    ],
+    [
+     8,
+     13.16
+    ],
+    [
+     10,
+     14.26
+    ],
+    [
+     12,
+     15.59
+    ],
+    [
+     14,
+     16.64
+    ],
+    [
+     16,
+     17.78
+    ],
+    [
+     18,
+     18.89
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, either polarity, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     -5.005,
+     0.2384
+    ],
+    [
+     -4.469,
+     0.2187
+    ],
+    [
+     -3.837,
+     0.2038
+    ],
+    [
+     -3.146,
+     0.1932
+    ],
+    [
+     -2.435,
+     0.186
+    ],
+    [
+     -1.742,
+     0.1816
+    ],
+    [
+     -1.107,
+     0.1792
+    ],
+    [
+     -0.5672,
+     0.1782
+    ],
+    [
+     -0.1617,
+     0.1779
+    ],
+    [
+     0.2728,
+     0.1771
+    ],
+    [
+     0.8264,
+     0.1765
+    ],
+    [
+     1.469,
+     0.1777
+    ],
+    [
+     2.171,
+     0.1825
+    ],
+    [
+     2.902,
+     0.1923
+    ],
+    [
+     3.633,
+     0.2089
+    ],
+    [
+     4.332,
+     0.234
+    ],
+    [
+     4.971,
+     0.2691
+    ]
+   ],
+   "cond": "typical, Figure 4",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given up to 3 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "cj_pF: the figure reads 0.178 pF at 0 V, the table 0.25 pF typical. Both are kept."
+ ]
+}

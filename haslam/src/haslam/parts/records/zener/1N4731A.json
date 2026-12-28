@@ -1,0 +1,142 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1N4731A",
+ "manufacturer": "onsemi",
+ "class": "zener",
+ "status": "research record",
+ "summary": "1N4731A: 4.3 V, 4.085 to 4.515 V, 1 W Zener diode, DO-41 axial, at most 9 ohm at 58 mA.",
+ "family": "onsemi (Fairchild) 1N4728A to 1N4758A, Zener diode, 1 W, DO-41 glass",
+ "variants": [
+  {
+   "mpn": "1N4731A",
+   "note": "this record; the series is one record per type"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e03b0f3955fc41dcbe1d640d5d9e5350.pdf?productCode=C140851",
+   "revision": "Fairchild 1N4728A - 1N4758A Rev. H3, April 2009, with an onsemi cover page",
+   "retrieved": "2026-12-25",
+   "sha256": "919858dd20e933ff1249daf30589aa64f42cabb1a249d6b1e1f331d4d6fd36d0",
+   "note": "copy of the maker's sheet kept by LCSC under C140851"
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 4.085,
+   "typ": 4.3,
+   "max": 4.515,
+   "cond": "58 mA, junction in thermal equilibrium, lead at 30 C, 3/8 inch lead length (note 1)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vz_at_mA": {
+   "typ": 58.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zz_ohm": {
+   "max": 9.0,
+   "cond": "58 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_ohm": {
+   "max": 400.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zzk_at_mA": {
+   "typ": 1.0,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "VR 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_at_V": {
+   "typ": 1.0,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "lead at 50 C, lead length 3/8 inch; derate 6.67 mW/K above",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_max_C": {
+   "min": -65.0,
+   "max": 200.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "izsm_A": {
+   "max": 1.07,
+   "cond": "square wave surge, 8.3 ms (note 2)",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "package": {
+  "name": "DO-41 axial (glass case)",
+  "pins": {
+   "1": "cathode",
+   "2": "anode"
+  },
+  "src": "ds",
+  "loc": "p. 2, case and the band that marks the cathode; pin numbers assigned here (cathode = 1). The sheet has no dimensioned drawing"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "the sheet gives no temperature coefficient"
+  },
+  {
+   "key": "vf_V",
+   "reason": "the sheet gives no forward voltage; without it no simulation model can be built from this record"
+  },
+  {
+   "key": "vf_at_mA",
+   "reason": "the sheet gives no forward voltage"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet gives only a derating of 6.67 mW/K against the lead temperature above 50 C"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no figures"
+  },
+  {
+   "key": "vz_vs_iz",
+   "reason": "the sheet has no figures"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "no model under these names was in the maker's files at hand; the sheet names none"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

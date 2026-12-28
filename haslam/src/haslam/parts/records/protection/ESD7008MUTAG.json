@@ -1,0 +1,440 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESD7008MUTAG",
+ "manufacturer": "onsemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESD7008MUTAG: eight-line 0.12 pF ESD protector for four high-speed pairs; stand-off 5 V, clamps at 18.2 V typical at 16 A (100 ns transmission line pulse), 0.12 pF.",
+ "family": "onsemi ESD7008, eight-line low capacitance ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/esd7008-d.pdf",
+   "revision": "ESD7008/D, February 2024, Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "1f3dae8faffc55ec207ca9365d474a29b302c7493225c66af65e50d1581c674b"
+  }
+ ],
+ "package": {
+  "name": "UDFN-18 5.5 x 1.5 (onsemi CASE 517BV)",
+  "body_mm": [
+   5.5,
+   1.5,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.65,
+    -2.5,
+    0.5,
+    0.3
+   ],
+   [
+    2,
+    -0.65,
+    -2.0,
+    0.5,
+    0.3
+   ],
+   [
+    3,
+    -0.65,
+    -1.5,
+    0.5,
+    0.3
+   ],
+   [
+    4,
+    -0.65,
+    -1.0,
+    0.5,
+    0.3
+   ],
+   [
+    5,
+    -0.65,
+    -0.5,
+    0.5,
+    0.3
+   ],
+   [
+    6,
+    -0.65,
+    0.0,
+    0.5,
+    0.3
+   ],
+   [
+    7,
+    -0.65,
+    0.5,
+    0.5,
+    0.3
+   ],
+   [
+    8,
+    -0.65,
+    1.0,
+    0.5,
+    0.3
+   ],
+   [
+    9,
+    -0.65,
+    1.5,
+    0.5,
+    0.3
+   ],
+   [
+    10,
+    -0.65,
+    2.0,
+    0.5,
+    0.3
+   ],
+   [
+    11,
+    -0.65,
+    2.5,
+    0.5,
+    0.3
+   ],
+   [
+    12,
+    0.65,
+    2.25,
+    0.5,
+    0.3
+   ],
+   [
+    13,
+    0.65,
+    1.5,
+    0.5,
+    0.3
+   ],
+   [
+    14,
+    0.65,
+    0.75,
+    0.5,
+    0.3
+   ],
+   [
+    15,
+    0.65,
+    0.0,
+    0.5,
+    0.3
+   ],
+   [
+    16,
+    0.65,
+    -0.75,
+    0.5,
+    0.3
+   ],
+   [
+    17,
+    0.65,
+    -1.5,
+    0.5,
+    0.3
+   ],
+   [
+    18,
+    0.65,
+    -2.25,
+    0.5,
+    0.3
+   ],
+   [
+    19,
+    0,
+    -1.5,
+    0.5,
+    0.6
+   ],
+   [
+    20,
+    0,
+    0.0,
+    0.5,
+    0.6
+   ],
+   [
+    21,
+    0,
+    1.5,
+    0.5,
+    0.6
+   ]
+  ],
+  "loc": "case outline 517BV \"Recommended soldering footprint\": 11 pads at pitch 0.50 facing 7 at pitch 0.75, all 0.50 x 0.30 mm, 1.80 mm over both rows; three middle pads 0.50 x 0.60 mm at pitch 1.50 (19 to 21 here, the drawing gives them no number); body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND",
+   "4": "I/O 3",
+   "5": "I/O 4",
+   "6": "GND",
+   "7": "I/O 5",
+   "8": "I/O 6",
+   "9": "GND",
+   "10": "I/O 7",
+   "11": "I/O 8",
+   "12": "not connected",
+   "13": "GND",
+   "14": "not connected",
+   "15": "GND",
+   "16": "not connected",
+   "17": "GND",
+   "18": "not connected",
+   "19": "not connected",
+   "20": "not connected",
+   "21": "not connected"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "4",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "5",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "7",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "8",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "10",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "11",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "4",
+   "5",
+   "7",
+   "8",
+   "10",
+   "11"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.5,
+   "typ": 6.7,
+   "cond": "1 mA, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5 V, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_8_20us_1A_V": {
+   "max": 10.0,
+   "cond": "1 A, 8/20 us, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.12,
+   "max": 0.15,
+   "cond": "I/O to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vclamp_8A_V": {
+   "typ": 13.2,
+   "cond": "8 A, 100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 18.2,
+   "cond": "100 ns transmission line pulse, I/O to GND",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.5,
+     8.445
+    ],
+    [
+     1,
+     8.871
+    ],
+    [
+     2,
+     9.603
+    ],
+    [
+     3,
+     10.28
+    ],
+    [
+     4,
+     10.82
+    ],
+    [
+     5,
+     11.53
+    ],
+    [
+     6,
+     12.39
+    ],
+    [
+     8,
+     13.29
+    ],
+    [
+     10,
+     14.52
+    ],
+    [
+     12,
+     15.85
+    ],
+    [
+     14,
+     17.21
+    ],
+    [
+     16,
+     18.28
+    ],
+    [
+     18,
+     19.53
+    ]
+   ],
+   "cond": "100 ns transmission line pulse, I/O to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "ipp_A",
+   "reason": "No surge rating; the clamping voltage is given at 1 A."
+  },
+  {
+   "key": "ppk_W",
+   "reason": "No pulse power rating."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no figure of capacitance against voltage."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi's model library path returned no file under this part's name."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "vclamp_vs_ipp"
+   ],
+   "says": "Figure 1 draws a diode from GND to each I/O, which would conduct at about 1 V, but the negative transmission line pulse curve (Figure 9) clamps at the same 8 to 19 V as the positive one (Figure 8).",
+   "used": "the measured curves: each line clamps alike in both directions"
+  }
+ ],
+ "notes": [
+  "Only one of the GND pins has to be connected; all are joined inside."
+ ]
+}

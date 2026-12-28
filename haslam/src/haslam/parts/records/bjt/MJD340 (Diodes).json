@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MJD340 (Diodes)",
+ "manufacturer": "Diodes Incorporated",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "MJD340 (Diodes): 300 V 500 mA NPN high-voltage transistor in DPAK; hFE 30-240 (IC 50 mA), VCE(sat) 0.5 V max (IC 100 mA, IB 10 mA), no SPICE model.",
+ "family": "Diodes Incorporated MJD340 (Diodes)",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e1f7760dd5de30e1e0b83a356defa464.pdf?productCode=C443830",
+   "revision": "DS31609 Rev. 3-2, May 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "e51423c3bc3d7070dd7a14fd9eccb0849982b2f3c295300b0c1684062cb15ec5"
+  }
+ ],
+ "package": {
+  "name": "TO-252 (Diodes DPAK)",
+  "body_mm": [
+   6.58,
+   6.1,
+   2.39
+  ],
+  "pins": {
+   "1": "B",
+   "2": "C",
+   "3": "E",
+   "4": "C (tab)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -2.286,
+    4.05,
+    1.06,
+    2.6
+   ],
+   [
+    3,
+    2.286,
+    4.05,
+    1.06,
+    2.6
+   ],
+   [
+    4,
+    0,
+    -2.5,
+    5.632,
+    5.7
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The middle lead is cropped and has no land. The sheet names the leads and does not number them; numbered here as usual for the case.",
+  "loc": "p. 6 suggested pad layout: leads 1.060 x 2.600 at 4.572 between centres, tab 5.632 x 5.700, 10.700 over all; p. 6 outline (typical E, D and A); p. 1 pin-out top view; the height is the largest value of the outline",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 300.0,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 300.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vebo_max_V": {
+   "max": 7.0,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.5,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "icm_A": {
+   "max": 0.75,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 1.56,
+   "cond": "TA 25 C, FR-4 board, minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_case_W": {
+   "max": 15.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 80.0,
+   "cond": "junction to ambient, FR-4 board, minimum recommended pads",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 8.33,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage temperature, TJ",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 30.0,
+   "max": 240.0,
+   "cond": "IC 50 mA, VCE 10 V, pulsed",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.05,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "max": 0.5,
+   "cond": "IC 100 mA, IB 10 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.1,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 10.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics",
+   "method": "computed"
+  },
+  "vbe_sat_V": {
+   "max": 1.0,
+   "cond": "IC 100 mA, IB 10 mA, pulsed",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "vbe_on_V": {
+   "max": 1.0,
+   "cond": "IC 100 mA, VCE 5 V, pulsed",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "min": 10.0,
+   "cond": "IC 50 mA, VCE 10 V, f 10 MHz",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 300 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  },
+  "iebo_nA": {
+   "max": 100.0,
+   "cond": "VEB 5.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "cob_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "hfe_vs_ic",
+   "reason": "Drawn (p. 3) as filled outlines, not as lines; not taken over."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn (p. 3) as filled outlines, not as lines; not taken over."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "Drawn (p. 3) as filled outlines, not as lines; not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "The sheet draws no capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

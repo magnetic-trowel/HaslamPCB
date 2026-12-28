@@ -1,0 +1,998 @@
+# defaults
+maker: IXYS
+
+# IXFH160N15T2
+file: lcsc/C499430
+polarity: N
+package: IX_TO247_B
+pkg_page: 2
+revision: DS100228A(04/10)
+family: IXYS IXFH series TrenchT2 HiPerFET Power MOSFET
+curves: {'ends': {(4, 172, 614): (('linear!', 0, 40), ('log!', 10, 100000.0))}, 'temp': '10/80', 'diode_t': (150, 25), 'gate_at': 'VDS 75 V, ID 80 A', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//150|1|TJ 25 C to 175 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//160|1|continuous, TC 25 C
+idm_A|1|//440|1|pulsed, TC 25 C
+ias_A|1|//80|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//880|1|TC 25 C
+tj_abs_max_C|1|//175|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//4.5|1|VDS = VGS, ID 1 mA
+igss_nA|1|//200|1|VGS 20 V, VDS 0 V
+idss_uA|1|//10|1|VDS 150 V (VDSS), VGS 0 V
+idss_150C_uA|1|//1|1000|VDS 150 V (VDSS), VGS 0 V, TJ 150 C
+rds_on_mohm|1|/7.7/9.0|1|VGS 10 V, ID 80 A (0.5 ID25), TJ 25 C
+gfs_S|2|80/130/|1|VDS 10 V, ID 60 A
+ciss_pF|2|/15/|1000|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1120/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/113/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/37/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 80 A (0.5 ID25), RG 2 ohm
+tr_ns|2|/15/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 80 A (0.5 ID25), RG 2 ohm
+td_off_ns|2|/50/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 80 A (0.5 ID25), RG 2 ohm
+tf_ns|2|/26/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 80 A (0.5 ID25), RG 2 ohm
+qg_nC|2|/253/|1|VDS 75 V (0.5 VDSS), ID 80 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/67/|1|VDS 75 V (0.5 VDSS), ID 80 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/73/|1|VDS 75 V (0.5 VDSS), ID 80 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.17|1|junction to case
+is_A|2|//160|1|continuous body diode current
+ism_A|2|//640|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 100 A, VGS 0 V, TJ 25 C
+trr_ns|2|//160|1|IF 80 A, di/dt 100 A/us, VR 75 V
+irrm_A|2|/7.00/|1|IF 80 A, di/dt 100 A/us, VR 75 V
+qrr_nC|2|/0.32/|1000|IF 80 A, di/dt 100 A/us, VR 75 V
+
+# IXFH22N65X2W
+file: lcsc/C7545763
+polarity: N
+package: IX_TO247
+pkg_page: 6
+revision: DS100682C(6/18)
+family: IXYS IXFH series X2W-Class HiPerFET Power MOSFET
+curves: {'temp': '10/11', 'diode_t': (125, 25), 'gate_at': 'VDS 325 V, ID 11 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//650|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//22|1|continuous, TC 25 C
+idm_A|1|//44|1|pulsed, TC 25 C
+ias_A|1|//5|1|TC 25 C
+eas_J|1|//1|1|single pulse, TC 25 C
+pd_tc25_W|1|//390|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|3.5//5.0|1|VDS = VGS, ID 1.5 mA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//10|1|VDS 650 V (VDSS), VGS 0 V
+idss_125C_uA|1|//1.5|1000|VDS 650 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//145|1|VGS 10 V, ID 11 A (0.5 ID25), TJ 25 C
+gfs_S|2|8/14/|1|VDS 10 V, ID 11 A (0.5 ID25)
+rg_ohm|2|/1.0/|1|gate input resistance
+ciss_pF|2|/2190/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1450/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/92/|1|constant capacitance with the same energy, VGS 0 V, VDS 520 V (0.8 VDSS)
+co_tr_pF|2|/330/|1|constant capacitance with the same charging time, VGS 0 V, VDS 520 V (0.8 VDSS)
+td_on_ns|2|/30/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 11 A (0.5 ID25), RG 10 ohm
+tr_ns|2|/37/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 11 A (0.5 ID25), RG 10 ohm
+td_off_ns|2|/42/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 11 A (0.5 ID25), RG 10 ohm
+tf_ns|2|/18/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 11 A (0.5 ID25), RG 10 ohm
+qg_nC|2|/37/|1|VDS 325 V (0.5 VDSS), ID 11 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/12/|1|VDS 325 V (0.5 VDSS), ID 11 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/14/|1|VDS 325 V (0.5 VDSS), ID 11 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.32|1|junction to case
+is_A|2|//22|1|continuous body diode current
+ism_A|2|//88|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 22 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/145/|1|IF 11 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/890/|1|IF 11 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/12/|1|IF 11 A, di/dt 100 A/us, VR 100 V
+
+# IXFH44N50Q3
+file: lcsc/C22443560
+polarity: N
+package: IX_TO247
+pkg_page: 6
+revision: DS100381B(12/19)
+family: IXYS IXFH series Q3-Class HiPerFET Power MOSFET
+curves: {'strokes': 0.9, 'ends': {(4, 173, 608): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/22', 'diode_t': (125, 25), 'gate_at': 'VDS 250 V, ID 22 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//500|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//44|1|continuous, TC 25 C
+idm_A|1|//130|1|pulsed, TC 25 C
+ias_A|1|//44|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//830|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|500//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.5//6.5|1|VDS = VGS, ID 4 mA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//25|1|VDS 500 V (VDSS), VGS 0 V
+idss_125C_uA|1|//1|1000|VDS 500 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//140|1|VGS 10 V, ID 22 A (0.5 ID25), TJ 25 C
+gfs_S|2|17/28/|1|VDS 20 V, ID 22 A (0.5 ID25)
+ciss_pF|2|/4800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/625/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/56/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.13/|1|gate input resistance
+td_on_ns|2|/30/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 22 A (0.5 ID25), RG 2 ohm
+tr_ns|2|/13/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 22 A (0.5 ID25), RG 2 ohm
+td_off_ns|2|/37/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 22 A (0.5 ID25), RG 2 ohm
+tf_ns|2|/9/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 22 A (0.5 ID25), RG 2 ohm
+qg_nC|2|/93/|1|VDS 250 V (0.5 VDSS), ID 22 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/34/|1|VDS 250 V (0.5 VDSS), ID 22 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/44/|1|VDS 250 V (0.5 VDSS), ID 22 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.15|1|junction to case
+is_A|2|//44|1|continuous body diode current
+ism_A|2|//176|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 44 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|//250|1|IF 22 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/13.2/|1|IF 22 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.4/|1000|IF 22 A, di/dt 100 A/us, VR 100 V
+
+# IXFH60N65X2
+file: lcsc/C440374
+polarity: N
+package: IX_TO247
+pkg_page: 2
+revision: DS100672C(03/16)
+family: IXYS IXFH series X2-Class HiPerFET Power MOSFET
+curves: {'temp': '10/30', 'diode_t': (125, 25), 'gate_at': 'VDS 325 V, ID 30 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//650|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//60|1|continuous, TC 25 C
+idm_A|1|//120|1|pulsed, TC 25 C
+ias_A|1|//15|1|TC 25 C
+eas_J|1|//2.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//780|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|650//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.5//5.0|1|VDS = VGS, ID 4 mA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//25|1|VDS 650 V (VDSS), VGS 0 V
+idss_125C_uA|1|//2.5|1000|VDS 650 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//52|1|VGS 10 V, ID 30 A (0.5 ID25), TJ 25 C
+gfs_S|2|23/38/|1|VDS 10 V, ID 30 A (0.5 ID25)
+rg_ohm|2|/0.8/|1|gate input resistance
+ciss_pF|2|/6300/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3540/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.7/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/207/|1|constant capacitance with the same energy, VGS 0 V, VDS 520 V (0.8 VDSS)
+co_tr_pF|2|/855/|1|constant capacitance with the same charging time, VGS 0 V, VDS 520 V (0.8 VDSS)
+td_on_ns|2|/30/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 30 A (0.5 ID25), RG 3 ohm
+tr_ns|2|/23/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 30 A (0.5 ID25), RG 3 ohm
+td_off_ns|2|/63/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 30 A (0.5 ID25), RG 3 ohm
+tf_ns|2|/12/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 30 A (0.5 ID25), RG 3 ohm
+qg_nC|2|/108/|1|VDS 325 V (0.5 VDSS), ID 30 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/40/|1|VDS 325 V (0.5 VDSS), ID 30 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/34/|1|VDS 325 V (0.5 VDSS), ID 30 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.16|1|junction to case
+is_A|2|//60|1|continuous body diode current
+ism_A|2|//240|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 60 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/180/|1|IF 30 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.4/|1000|IF 30 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/16.0/|1|IF 30 A, di/dt 100 A/us, VR 100 V
+
+# IXFH80N65X2
+file: lcsc/C440794
+polarity: N
+package: IX_TO247
+pkg_page: 2
+revision: DS100673D(03/16)
+family: IXYS IXFH series X2-Class HiPerFET Power MOSFET
+curves: {'temp': '10/40', 'diode_t': (125, 25), 'gate_at': 'VDS 325 V, ID 40 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//650|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//80|1|continuous, TC 25 C
+idm_A|1|//160|1|pulsed, TC 25 C
+ias_A|1|//20|1|TC 25 C
+eas_J|1|//3|1|single pulse, TC 25 C
+pd_tc25_W|1|//890|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|650//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.5//5.0|1|VDS = VGS, ID 4 mA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//50|1|VDS 650 V (VDSS), VGS 0 V
+idss_125C_uA|1|//3|1000|VDS 650 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//38|1|VGS 10 V, ID 40 A (0.5 ID25), TJ 25 C
+gfs_S|2|33/55/|1|VDS 10 V, ID 40 A (0.5 ID25)
+rg_ohm|2|/0.6/|1|gate input resistance
+ciss_pF|2|/8300/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/5010/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.6/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/280/|1|constant capacitance with the same energy, VGS 0 V, VDS 520 V (0.8 VDSS)
+co_tr_pF|2|/1160/|1|constant capacitance with the same charging time, VGS 0 V, VDS 520 V (0.8 VDSS)
+td_on_ns|2|/32/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 40 A (0.5 ID25), RG 3 ohm
+tr_ns|2|/24/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 40 A (0.5 ID25), RG 3 ohm
+td_off_ns|2|/70/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 40 A (0.5 ID25), RG 3 ohm
+tf_ns|2|/11/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 40 A (0.5 ID25), RG 3 ohm
+qg_nC|2|/140/|1|VDS 325 V (0.5 VDSS), ID 40 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/50/|1|VDS 325 V (0.5 VDSS), ID 40 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/40/|1|VDS 325 V (0.5 VDSS), ID 40 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.14|1|junction to case
+is_A|2|//80|1|continuous body diode current
+ism_A|2|//320|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 80 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/200/|1|IF 40 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.7/|1000|IF 40 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/16.7/|1|IF 40 A, di/dt 100 A/us, VR 100 V
+
+# IXFK50N85X
+file: lcsc/C3281723
+polarity: N
+package: IX_TO264
+pkg_page: 6
+revision: DS100704D(12/16)
+family: IXYS IXFK series X-Class High Voltage HiPerFET Power MOSFET
+curves: {'diode_t': (125, 25), 'gate_at': 'VDS 425 V, ID 25 A', 'temp': '10/25', 'figures': {'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'cap': 'The capacitance figure on p. 4 could not be read curve by curve.', 'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//850|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//50|1|continuous, TC 25 C
+idm_A|1|//125|1|pulsed, TC 25 C
+ias_A|1|//25|1|TC 25 C
+eas_J|1|//2|1|single pulse, TC 25 C
+pd_tc25_W|1|//890|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|850//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.5//5.5|1|VDS = VGS, ID 4 mA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//50|1|VDS 850 V (VDSS), VGS 0 V
+idss_125C_uA|1|//3|1000|VDS 850 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//105|1|VGS 10 V, ID 25 A (0.5 ID25), TJ 25 C
+gfs_S|2|19/32/|1|VDS 10 V, ID 25 A (0.5 ID25)
+rg_ohm|2|/0.6/|1|gate input resistance
+ciss_pF|2|/4480/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/4863/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/116/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/180/|1|constant capacitance with the same energy, VGS 0 V, VDS 680 V (0.8 VDSS)
+co_tr_pF|2|/750/|1|constant capacitance with the same charging time, VGS 0 V, VDS 680 V (0.8 VDSS)
+td_on_ns|2|/27/|1|VDS 425 V (0.5 VDSS), VGS 10 V, ID 25 A (0.5 ID25), RG 1 ohm
+tr_ns|2|/30/|1|VDS 425 V (0.5 VDSS), VGS 10 V, ID 25 A (0.5 ID25), RG 1 ohm
+td_off_ns|2|/69/|1|VDS 425 V (0.5 VDSS), VGS 10 V, ID 25 A (0.5 ID25), RG 1 ohm
+tf_ns|2|/14/|1|VDS 425 V (0.5 VDSS), VGS 10 V, ID 25 A (0.5 ID25), RG 1 ohm
+qg_nC|2|/152/|1|VDS 425 V (0.5 VDSS), ID 25 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/28/|1|VDS 425 V (0.5 VDSS), ID 25 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/88/|1|VDS 425 V (0.5 VDSS), ID 25 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.14|1|junction to case
+is_A|2|//50|1|continuous body diode current
+ism_A|2|//200|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 50 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/218/|1|IF 25 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.85/|1000|IF 25 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/17.0/|1|IF 25 A, di/dt 100 A/us, VR 100 V
+
+# IXFN170N65X2
+file: lcsc/C22397818
+polarity: N
+package: IX_SOT227
+pkg_page: 2
+revision: DS100692A(03/16)
+family: IXYS IXFN series X2-Class HiPerFET Power MOSFET
+curves: {'diode_t': (125, 25), 'gate_at': 'VDS 325 V, ID 85 A', 'temp': '10/85', 'figures': {'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//650|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//170|1|continuous, TC 25 C
+idm_A|1|//340|1|pulsed, TC 25 C
+ias_A|1|//15|1|TC 25 C
+eas_J|1|//5|1|single pulse, TC 25 C
+pd_tc25_W|1|//1170|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|650//|1|VGS 0 V, ID 3 mA
+vgs_th_V|1|3.5//5.0|1|VDS = VGS, ID 8 mA
+idss_uA|1|//50|1|VDS 650 V (VDSS), VGS 0 V
+idss_125C_uA|1|//5|1000|VDS 650 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//13|1|VGS 10 V, ID 85 A (0.5 ID25), TJ 25 C
+gfs_S|2|55/90/|1|VDS 10 V, ID 60 A
+rg_ohm|2|/0.56/|1|gate input resistance
+ciss_pF|2|/27.0/|1000|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/15.8/|1000|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/12.4/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/780/|1|constant capacitance with the same energy, VGS 0 V, VDS 520 V (0.8 VDSS)
+co_tr_pF|2|/3400/|1|constant capacitance with the same charging time, VGS 0 V, VDS 520 V (0.8 VDSS)
+td_on_ns|2|/60/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 85 A (0.5 ID25), RG 1 ohm
+tr_ns|2|/15/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 85 A (0.5 ID25), RG 1 ohm
+td_off_ns|2|/133/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 85 A (0.5 ID25), RG 1 ohm
+tf_ns|2|/6/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 85 A (0.5 ID25), RG 1 ohm
+qg_nC|2|/434/|1|VDS 325 V (0.5 VDSS), ID 85 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/166/|1|VDS 325 V (0.5 VDSS), ID 85 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/137/|1|VDS 325 V (0.5 VDSS), ID 85 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.107|1|junction to case
+is_A|2|//170|1|continuous body diode current
+ism_A|2|//680|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 100 A, VGS 0 V, TJ 25 C
+trr_ns|2|/270/|1|IF 85 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/3.1/|1000|IF 85 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/22.6/|1|IF 85 A, di/dt 100 A/us, VR 100 V
+igss_nA|1|//200|1|VGS 30 V, VDS 0 V
+
+# IXFN38N100Q2
+file: lcsc/C497192
+polarity: N
+package: IX_SOT227
+pkg_page: 2
+revision: DS99027A(06/03)
+family: IXYS IXFN series HiPerFET Power MOSFET
+note: The sheet prints 50 mA for the drain leakage at 25 C, above its own 3 mA at 125 C and clearly a misprint; the 25 C value was left out.
+curves: {'gate_at': 'VDS 500 V', 'temp': '10/19', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'cap': 'The capacitance figure on p. 4 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//1000|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//38|1|continuous, TC 25 C
+idm_A|1|//152|1|pulsed, TC 25 C
+ias_A|1|//38|1|TC 25 C
+pd_tc25_W|1|//890|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|1000//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|2.5//5.0|1|VDS = VGS, ID 8 mA
+igss_nA|1|//200|1|VGS 30 V, VDS 0 V
+rds_on_mohm|1|//0.25|1000|VGS 10 V, ID 19 A (0.5 ID25), TJ 25 C
+gfs_S|2|24/40/|1|VDS 20 V, ID 19 A (0.5 ID25)
+ciss_pF|2|/7200/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/950/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/170/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/25/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm
+tr_ns|2|/28/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm
+td_off_ns|2|/57/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm
+tf_ns|2|/15/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 19 A (0.5 ID25), RG 1 ohm
+qg_nC|2|/250/|1|VDS 500 V (0.5 VDSS), ID 19 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/60/|1|VDS 500 V (0.5 VDSS), ID 19 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/105/|1|VDS 500 V (0.5 VDSS), ID 19 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.14|1|junction to case
+is_A|2|//38|1|continuous body diode current
+ism_A|2|//152|1|pulsed body diode current
+body_diode_vf_V|2|//1.5|1|IS 38 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|//300|1|IF 25 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.4/|1000|IF 25 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/9/|1|IF 25 A, di/dt 100 A/us, VR 100 V
+eas_J|1|//5.0|1|single pulse, TC 25 C
+idss_125C_uA|1|//3|1000|VDS 1000 V (VDSS), VGS 0 V, TJ 125 C
+
+# IXFP72N30X3
+file: lcsc/C26015819
+polarity: N
+package: IX_TO220
+pkg_page: 6
+revision: DS100853C(11/19)
+family: IXYS IXFP series X3-Class HiPerFET Power MOSFET
+curves: {'diode_t': (125, 25), 'gate_at': 'VDS 150 V, ID 36 A', 'temp': '10/36', 'figures': {'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//300|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//72|1|continuous, TC 25 C
+idm_A|1|//150|1|pulsed, TC 25 C
+ias_A|1|//36|1|TC 25 C
+eas_J|1|//1|1|single pulse, TC 25 C
+pd_tc25_W|1|//390|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|300//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//4.5|1|VDS = VGS, ID 1.5 mA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//5|1|VDS 300 V (VDSS), VGS 0 V
+idss_125C_uA|1|//750|1|VDS 300 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|/15/19|1|VGS 10 V, ID 36 A (0.5 ID25), TJ 25 C
+gfs_S|2|36/60/|1|VDS 10 V, ID 36 A (0.5 ID25)
+rg_ohm|2|/1.7/|1|gate input resistance
+ciss_pF|2|/5400/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/310/|1|constant capacitance with the same energy, VGS 0 V, VDS 240 V (0.8 VDSS)
+co_tr_pF|2|/1200/|1|constant capacitance with the same charging time, VGS 0 V, VDS 240 V (0.8 VDSS)
+td_on_ns|2|/22/|1|VDS 150 V (0.5 VDSS), VGS 10 V, ID 36 A (0.5 ID25), RG 5 ohm
+tr_ns|2|/25/|1|VDS 150 V (0.5 VDSS), VGS 10 V, ID 36 A (0.5 ID25), RG 5 ohm
+td_off_ns|2|/86/|1|VDS 150 V (0.5 VDSS), VGS 10 V, ID 36 A (0.5 ID25), RG 5 ohm
+tf_ns|2|/11/|1|VDS 150 V (0.5 VDSS), VGS 10 V, ID 36 A (0.5 ID25), RG 5 ohm
+qg_nC|2|/82/|1|VDS 150 V (0.5 VDSS), ID 36 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/25/|1|VDS 150 V (0.5 VDSS), ID 36 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/25/|1|VDS 150 V (0.5 VDSS), ID 36 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.32|1|junction to case
+is_A|2|//72|1|continuous body diode current
+ism_A|2|//288|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 72 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/100/|1|IF 36 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/750/|1|IF 36 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/15/|1|IF 36 A, di/dt 100 A/us, VR 100 V
+
+# IXFP7N100P
+file: lcsc/C22670978
+polarity: N
+package: IX_TO220
+pkg_page: 6
+revision: DS99924D(11/18)
+family: IXYS IXFP series Polar HiPerFET Power MOSFET
+curves: {'ends': {(4, 170, 612): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/3.5', 'diode_t': (125, 25), 'gate_at': 'VDS 500 V, ID 3.5 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//1000|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//7|1|continuous, TC 25 C
+idm_A|1|//18|1|pulsed, TC 25 C
+ias_A|1|//7|1|TC 25 C
+eas_J|1|//300|0.001|single pulse, TC 25 C
+pd_tc25_W|1|//300|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|1000//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|3.0//6.0|1|VDS = VGS, ID 1 mA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//15|1|VDS 1000 V (VDSS), VGS 0 V
+idss_125C_uA|1|//1|1000|VDS 1000 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//1.9|1000|VGS 10 V, ID 3.5 A (0.5 ID25), TJ 25 C
+gfs_S|2|3.6/6.0/|1|VDS 20 V, ID 3.5 A (0.5 ID25)
+rg_ohm|2|/1.8/|1|gate input resistance
+ciss_pF|2|/2590/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/158/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/26/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/25/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 3.5 A (0.5 ID25), RG 10 ohm
+tr_ns|2|/49/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 3.5 A (0.5 ID25), RG 10 ohm
+td_off_ns|2|/42/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 3.5 A (0.5 ID25), RG 10 ohm
+tf_ns|2|/44/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 3.5 A (0.5 ID25), RG 10 ohm
+qg_nC|2|/47/|1|VDS 500 V (0.5 VDSS), ID 3.5 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/21/|1|VDS 500 V (0.5 VDSS), ID 3.5 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/21/|1|VDS 500 V (0.5 VDSS), ID 3.5 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.42|1|junction to case
+is_A|2|//7|1|continuous body diode current
+ism_A|2|//28|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|IS 7 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|//300|1|IF 3.5 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/0.4/|1000|IF 3.5 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/4.0/|1|IF 3.5 A, di/dt 100 A/us, VR 100 V
+
+# IXFX24N100Q3
+file: lcsc/C27531833
+polarity: N
+package: IX_PLUS247
+pkg_page: 6
+revision: DS100393A(1/20)
+family: IXYS IXFX series Q3-Class HiPerFET Power MOSFET
+curves: {'strokes': 0.9, 'ends': {(4, 190, 605): (('linear!', 0, 40), ('log!', 10, 100000.0))}, 'temp': '10/12', 'diode_t': (125, 25), 'gate_at': 'VDS 500 V, ID 12 A', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//1000|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//24|1|continuous, TC 25 C
+idm_A|1|//60|1|pulsed, TC 25 C
+ias_A|1|//24|1|TC 25 C
+eas_J|1|//2|1|single pulse, TC 25 C
+pd_tc25_W|1|//1000|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|1000//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.5//6.5|1|VDS = VGS, ID 4 mA
+igss_nA|1|//200|1|VGS 30 V, VDS 0 V
+idss_uA|1|//25|1|VDS 1000 V (VDSS), VGS 0 V
+idss_125C_uA|1|//1.5|1000|VDS 1000 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//440|1|VGS 10 V, ID 12 A (0.5 ID25), TJ 25 C
+gfs_S|2|14/24/|1|VDS 20 V, ID 12 A (0.5 ID25)
+ciss_pF|2|/7200/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/590/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/50/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.18/|1|gate input resistance
+td_on_ns|2|/38/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 1 ohm
+tr_ns|2|/24/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 1 ohm
+td_off_ns|2|/45/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 1 ohm
+tf_ns|2|/14/|1|VDS 500 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 1 ohm
+qg_nC|2|/140/|1|VDS 500 V (0.5 VDSS), ID 12 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/47/|1|VDS 500 V (0.5 VDSS), ID 12 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/60/|1|VDS 500 V (0.5 VDSS), ID 12 A (0.5 ID25), VGS 10 V
+is_A|2|//24|1|continuous body diode current
+ism_A|2|//96|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 24 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|//300|1|IF 12 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.9/|1000|IF 12 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/12.4/|1|IF 12 A, di/dt 100 A/us, VR 100 V
+theta_jc_K_W|2|//0.125|1|junction to case
+
+# IXFX94N50P2
+file: lcsc/C3290722
+polarity: N
+package: IX_PLUS247
+pkg_page: 2
+revision: DS100215B(9/11)
+family: IXYS IXFX series Polar2 HiPerFET Power MOSFET
+curves: {'ends': {(4, 172, 615): (('linear!', 0, 40), ('log!', 10, 100000.0))}, 'temp': '10/47', 'diode_t': (125, 25), 'gate_at': 'VDS 250 V, ID 47 A', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//500|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//94|1|continuous, TC 25 C
+idm_A|1|//240|1|pulsed, TC 25 C
+ias_A|1|//94|1|TC 25 C
+eas_J|1|//3.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//1300|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|500//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.0//5.0|1|VDS = VGS, ID 8 mA
+igss_nA|1|//200|1|VGS 30 V, VDS 0 V
+idss_uA|1|//10|1|VDS 500 V (VDSS), VGS 0 V
+idss_125C_uA|1|//2|1000|VDS 500 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//55|1|VGS 10 V, ID 47 A (0.5 ID25), TJ 25 C
+gfs_S|2|40/75/|1|VDS 10 V, ID 47 A (0.5 ID25)
+ciss_pF|2|/14.2/|1000|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1390/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/0.80/|1|gate input resistance
+td_on_ns|2|/35/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 47 A (0.5 ID25), RG 1 ohm
+tr_ns|2|/15/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 47 A (0.5 ID25), RG 1 ohm
+td_off_ns|2|/73/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 47 A (0.5 ID25), RG 1 ohm
+tf_ns|2|/12/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 47 A (0.5 ID25), RG 1 ohm
+qg_nC|2|/228/|1|VDS 250 V (0.5 VDSS), ID 47 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/63/|1|VDS 250 V (0.5 VDSS), ID 47 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/80/|1|VDS 250 V (0.5 VDSS), ID 47 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.096|1|junction to case
+is_A|2|//94|1|continuous body diode current
+ism_A|2|//375|1|pulsed body diode current
+body_diode_vf_V|2|//1.5|1|IS 94 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|//250|1|IF 47 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.5/|1000|IF 47 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/13/|1|IF 47 A, di/dt 100 A/us, VR 100 V
+
+# IXTA02N250HV
+file: lcsc/C17244702
+polarity: N
+package: IX_TO263HV
+pkg_page: 2
+revision: DS100535(04/13)
+family: IXYS IXTA series High Voltage Power MOSFET
+curves: {'temp': '10/0.1', 'diode_t': (125, 25), 'gate_at': 'VDS 1000 V, ID 0.1 A', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}, 'diode_scale': (1, 0.001)}
+vds_max_V|1|//2500|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//200|0.001|continuous, TC 25 C
+idm_A|1|//600|0.001|pulsed, TC 25 C
+pd_tc25_W|1|//83|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|2500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//5|1|VDS 2000 V (0.8 VDSS), VGS 0 V
+idss_125C_uA|1|//500|1|VDS 2000 V (0.8 VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//450|1000|VGS 10 V, ID 50 mA, TJ 25 C
+gfs_S|2|88/145/|0.001|VDS 100 V, ID 0.1 A (0.5 ID25)
+ciss_pF|2|/116/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/19/|1|VDS 1250 V (0.5 VDSS), VGS 10 V, ID 0.1 A (0.5 ID25), RG 100 ohm
+tr_ns|2|/19/|1|VDS 1250 V (0.5 VDSS), VGS 10 V, ID 0.1 A (0.5 ID25), RG 100 ohm
+td_off_ns|2|/32/|1|VDS 1250 V (0.5 VDSS), VGS 10 V, ID 0.1 A (0.5 ID25), RG 100 ohm
+tf_ns|2|/33/|1|VDS 1250 V (0.5 VDSS), VGS 10 V, ID 0.1 A (0.5 ID25), RG 100 ohm
+qg_nC|2|/7.4/|1|VDS 1250 V (0.5 VDSS), ID 0.1 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/0.7/|1|VDS 1250 V (0.5 VDSS), ID 0.1 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/5.3/|1|VDS 1250 V (0.5 VDSS), ID 0.1 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//1.5|1|junction to case
+is_A|2|//200|0.001|continuous body diode current
+ism_A|2|//800|0.001|pulsed body diode current
+body_diode_vf_V|2|//2.0|1|IS 100 mA, VGS 0 V, TJ 25 C
+trr_ns|2|/1.5/|1000|IF 200 mA, di/dt 50 A/us, VR 100 V
+crss_pF|2|/3/|1|VDS 25 V, VGS 0 V, f 1 MHz
+
+# IXTA24N65X2
+file: lcsc/C25093105
+polarity: N
+package: IX_TO263
+pkg_page: 6
+revision: DS100689D(6/19)
+family: IXYS IXTA series X2-Class Power MOSFET
+curves: {'temp': '10/12', 'diode_t': (125, 25), 'gate_at': 'VDS 325 V, ID 12 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 3, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 4, 'Gate Charge'), 'cap': (4, 5, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//650|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//24|1|continuous, TC 25 C
+idm_A|1|//48|1|pulsed, TC 25 C
+ias_A|1|//12|1|TC 25 C
+eas_J|1|//600|0.001|single pulse, TC 25 C
+pd_tc25_W|1|//390|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|3.0//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//5|1|VDS 650 V (VDSS), VGS 0 V
+idss_125C_uA|1|//100|1|VDS 650 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//145|1|VGS 10 V, ID 12 A (0.5 ID25), TJ 25 C
+gfs_S|2|13/22/|1|VDS 10 V, ID 12 A (0.5 ID25)
+rg_ohm|2|/1.1/|1|gate input resistance
+ciss_pF|2|/2060/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1470/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/1.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+co_er_pF|2|/83/|1|constant capacitance with the same energy, VGS 0 V, VDS 520 V (0.8 VDSS)
+co_tr_pF|2|/336/|1|constant capacitance with the same charging time, VGS 0 V, VDS 520 V (0.8 VDSS)
+td_on_ns|2|/20/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 10 ohm
+tr_ns|2|/25/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 10 ohm
+td_off_ns|2|/50/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 10 ohm
+tf_ns|2|/19/|1|VDS 325 V (0.5 VDSS), VGS 10 V, ID 12 A (0.5 ID25), RG 10 ohm
+qg_nC|2|/36/|1|VDS 325 V (0.5 VDSS), ID 12 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/9/|1|VDS 325 V (0.5 VDSS), ID 12 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/13/|1|VDS 325 V (0.5 VDSS), ID 12 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.32|1|junction to case
+is_A|2|//24|1|continuous body diode current
+ism_A|2|//96|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 24 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/390/|1|IF 12 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/3.3/|1000|IF 12 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/17/|1|IF 12 A, di/dt 100 A/us, VR 100 V
+
+# IXTA52P10P
+file: lcsc/C25950876
+polarity: P
+package: IX_TO263_A
+pkg_page: 3
+revision: DS99912C(01/13)
+family: IXYS IXTA series PolarP Power MOSFET
+curves: {'ends': {(5, 178.6, 184.9): (('linear', -3.0, -8.0), ('linear', 0.0, -70.0)), (5, 178.4, 400.1): (('linear', -0.5, -5.0), ('linear', 0.0, -160.0)), (5, 168, 616): (('linear!', 0, 40), ('log!', 100, 10000.0))}, 'temp': '10/26', 'diode_t': (125, 25), 'gate_at': 'VDS 50 V, ID 26 A', 'figures': {'rds_t': (4, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (5, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (5, 3, 'Gate Charge'), 'cap': (5, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//100|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//52|1|continuous, TC 25 C
+idm_A|1|//130|1|pulsed, TC 25 C
+ias_A|1|//52|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//300|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//10|1|VDS 100 V (VDSS), VGS 0 V
+idss_125C_uA|1|//150|1|VDS 100 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//50|1|VGS 10 V, ID 26 A (0.5 ID25), TJ 25 C
+gfs_S|2|12/20/|1|VDS 10 V, ID 26 A (0.5 ID25)
+ciss_pF|2|/2845/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1015/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/275/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/22/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 26 A (0.5 ID25), RG 3.3 ohm
+tr_ns|2|/29/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 26 A (0.5 ID25), RG 3.3 ohm
+td_off_ns|2|/38/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 26 A (0.5 ID25), RG 3.3 ohm
+tf_ns|2|/22/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 26 A (0.5 ID25), RG 3.3 ohm
+qg_nC|2|/60/|1|VDS 50 V (0.5 VDSS), ID 26 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/17/|1|VDS 50 V (0.5 VDSS), ID 26 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/23/|1|VDS 50 V (0.5 VDSS), ID 26 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.42|1|junction to case
+is_A|2|//52|1|continuous body diode current
+ism_A|2|//200|1|pulsed body diode current
+body_diode_vf_V|2|//3.5|1|IS 26 A, VGS 0 V, TJ 25 C
+trr_ns|2|/120/|1|IF 26 A, di/dt 100 A/us, VR 50 V
+qrr_nC|2|/0.53/|1000|IF 26 A, di/dt 100 A/us, VR 50 V
+irrm_A|2|/8.9/|1|IF 26 A, di/dt 100 A/us, VR 50 V
+
+# IXTH102N15T
+file: lcsc/C6884425
+polarity: N
+package: IX_TO247_B
+pkg_page: 3
+revision: DS99661C(04/09)
+family: IXYS IXTH series Trench Gate Power MOSFET
+curves: {'ends': {(5, 173, 618): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/51', 'diode_t': (150, 25), 'gate_at': 'VDS 75 V, ID 51 A', 'figures': {'rds_t': (4, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (5, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (5, 3, 'Gate Charge'), 'cap': (5, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//150|1|TJ 25 C to 175 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//102|1|continuous, TC 25 C
+idm_A|1|//300|1|pulsed, TC 25 C
+ias_A|1|//51|1|TC 25 C
+eas_J|1|//750|0.001|single pulse, TC 25 C
+pd_tc25_W|1|//455|1|TC 25 C
+tj_abs_max_C|1|//175|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//5.0|1|VDS = VGS, ID 1 mA
+igss_nA|1|//200|1|VGS 20 V, VDS 0 V
+idss_uA|1|//5|1|VDS 150 V (VDSS), VGS 0 V
+idss_150C_uA|1|//250|1|VDS 150 V (VDSS), VGS 0 V, TJ 150 C
+rds_on_mohm|1|//18|1|VGS 10 V, ID 51 A (0.5 ID25), TJ 25 C
+gfs_S|2|50/80/|1|VDS 10 V, ID 51 A (0.5 ID25)
+ciss_pF|2|/5220/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/685/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/95/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/20/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 51 A (0.5 ID25), RG 3.3 ohm
+tr_ns|2|/14/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 51 A (0.5 ID25), RG 3.3 ohm
+td_off_ns|2|/25/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 51 A (0.5 ID25), RG 3.3 ohm
+tf_ns|2|/22/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 51 A (0.5 ID25), RG 3.3 ohm
+qg_nC|2|/87/|1|VDS 75 V (0.5 VDSS), ID 25 A, VGS 10 V
+qgs_nC|2|/23/|1|VDS 75 V (0.5 VDSS), ID 25 A, VGS 10 V
+qgd_nC|2|/31/|1|VDS 75 V (0.5 VDSS), ID 25 A, VGS 10 V
+theta_jc_K_W|2|//0.33|1|junction to case
+is_A|2|//102|1|continuous body diode current
+ism_A|2|//400|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|IS 100 A, VGS 0 V, TJ 25 C
+trr_ns|2|/97/|1|IF 51 A, di/dt 100 A/us, VR 75 V
+irrm_A|2|/8.4/|1|IF 51 A, di/dt 100 A/us, VR 75 V
+qrr_nC|2|/409/|1|IF 51 A, di/dt 100 A/us, VR 75 V
+
+# IXTH10P50P
+file: lcsc/C497177
+polarity: P
+package: IX_TO247_B
+pkg_page: 6
+revision: DS99911D(2/15)
+family: IXYS IXTH series PolarP Power MOSFET
+curves: {'ends': {(4, 167, 610): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/5', 'diode_t': (125, 25), 'gate_at': 'VDS 250 V, ID 5 A', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//500|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//10|1|continuous, TC 25 C
+idm_A|1|//30|1|pulsed, TC 25 C
+ias_A|1|//10|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//300|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.0//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//10|1|VDS 500 V (VDSS), VGS 0 V
+idss_125C_uA|1|//250|1|VDS 500 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//1|1000|VGS 10 V, ID 5 A (0.5 ID25), TJ 25 C
+gfs_S|2|6.5/11/|1|VDS 10 V, ID 5 A (0.5 ID25)
+ciss_pF|2|/2840/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/275/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/42/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/20/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 5 A (0.5 ID25), RG 3.3 ohm
+tr_ns|2|/28/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 5 A (0.5 ID25), RG 3.3 ohm
+td_off_ns|2|/52/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 5 A (0.5 ID25), RG 3.3 ohm
+tf_ns|2|/44/|1|VDS 250 V (0.5 VDSS), VGS 10 V, ID 5 A (0.5 ID25), RG 3.3 ohm
+qg_nC|2|/50/|1|VDS 250 V (0.5 VDSS), ID 5 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/17/|1|VDS 250 V (0.5 VDSS), ID 5 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/18/|1|VDS 250 V (0.5 VDSS), ID 5 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.42|1|junction to case
+is_A|2|//10|1|continuous body diode current
+ism_A|2|//40|1|pulsed body diode current
+body_diode_vf_V|2|//3|1|IS 5 A, VGS 0 V, TJ 25 C
+trr_ns|2|/414/|1|IF 5 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/5.90/|1000|IF 5 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/28.6/|1|IF 5 A, di/dt 100 A/us, VR 100 V
+
+# IXTH1N200P3
+file: lcsc/C3281020
+polarity: N
+package: IX_TO247_A
+pkg_page: 2
+revision: DS100563B(2/17)
+family: IXYS IXTH series High Voltage Power MOSFET
+curves: {'temp': '10/0.5', 'diode_t': (125, 25), 'gate_at': 'VDS 1000 V, ID 0.5 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 1, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 2, 'Gate Charge'), 'cap': (4, 3, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//2000|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//1.0|1|continuous, TC 25 C
+idm_A|1|//3.0|1|pulsed, TC 25 C
+pd_tc25_W|1|//125|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|2000//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.0//4.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//5|1|VDS 2000 V (VDSS), VGS 0 V
+idss_125C_uA|1|//100|1|VDS 2000 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//40|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+gfs_S|2|0.4/0.7/|1|VDS 50 V, ID 0.5 A
+ciss_pF|2|/646/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/17/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/16/|1|VDS 1000 V, VGS 10 V, ID 0.5 A (0.5 ID25), RG 5 ohm
+tr_ns|2|/26/|1|VDS 1000 V, VGS 10 V, ID 0.5 A (0.5 ID25), RG 5 ohm
+td_off_ns|2|/37/|1|VDS 1000 V, VGS 10 V, ID 0.5 A (0.5 ID25), RG 5 ohm
+tf_ns|2|/80/|1|VDS 1000 V, VGS 10 V, ID 0.5 A (0.5 ID25), RG 5 ohm
+qg_nC|2|/23.5/|1|VDS 1000 V, ID 0.5 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/3.1/|1|VDS 1000 V, ID 0.5 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/13.3/|1|VDS 1000 V, ID 0.5 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//1.0|1|junction to case
+is_A|2|//1|1|continuous body diode current
+ism_A|2|//4|1|pulsed body diode current
+body_diode_vf_V|2|//1.5|1|IS 1 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/2.3/|1000|IF 1 A, di/dt 100 A/us, VR 100 V
+
+# IXTH2N150
+file: lcsc/C3281033
+polarity: N
+package: IX_TO247_A
+pkg_page: 2
+revision: DS100653(3/15)
+family: IXYS IXTH series High Voltage Power MOSFET
+curves: {'ends': {(4, 440, 391): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/1', 'diode_t': (125, 25), 'gate_at': 'VDS 750 V, ID 1 A', 'figures': {'rds_t': (3, 2, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 1, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 2, 'Gate Charge'), 'cap': (4, 3, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//1500|1|TJ 25 C to 150 C
+vgs_max_V|1|//30|1|continuous
+id_A|1|//2|1|continuous, TC 25 C
+idm_A|1|//6|1|pulsed, TC 25 C
+pd_tc25_W|1|//170|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|1500//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 30 V, VDS 0 V
+idss_uA|1|//10|1|VDS 1500 V (VDSS), VGS 0 V
+idss_125C_uA|1|//400|1|VDS 1500 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//9.2|1000|VGS 10 V, ID 1 A (0.5 ID25), TJ 25 C
+gfs_S|2|1.5/2.5/|1|VDS 20 V, ID 1 A (0.5 ID25)
+ciss_pF|2|/830/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/64/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/24/|1|VDS 25 V, VGS 0 V, f 1 MHz
+rg_ohm|2|/5.1/|1|gate input resistance
+td_on_ns|2|/16/|1|VDS 750 V (0.5 VDSS), VGS 10 V, ID 1 A (0.5 ID25), RG 10 ohm
+tr_ns|2|/26/|1|VDS 750 V (0.5 VDSS), VGS 10 V, ID 1 A (0.5 ID25), RG 10 ohm
+td_off_ns|2|/55/|1|VDS 750 V (0.5 VDSS), VGS 10 V, ID 1 A (0.5 ID25), RG 10 ohm
+tf_ns|2|/70/|1|VDS 750 V (0.5 VDSS), VGS 10 V, ID 1 A (0.5 ID25), RG 10 ohm
+qg_nC|2|/28/|1|VDS 750 V (0.5 VDSS), ID 1 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/4/|1|VDS 750 V (0.5 VDSS), ID 1 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/16/|1|VDS 750 V (0.5 VDSS), ID 1 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.73|1|junction to case
+is_A|2|//2|1|continuous body diode current
+ism_A|2|//8|1|pulsed body diode current
+body_diode_vf_V|2|//1.3|1|IS 2 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/377/|1|IF 1 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/1.7/|1000|IF 1 A, di/dt 100 A/us, VR 100 V
+irrm_A|2|/9.2/|1|IF 1 A, di/dt 100 A/us, VR 100 V
+
+# IXTK82N25P
+file: lcsc/C480638
+polarity: N
+package: IX_TO264AA
+pkg_page: 2
+revision: DS99121F(7/14)
+family: IXYS IXTK series Polar Power MOSFET
+curves: {'ends': {(4, 172, 606): (('linear!', 0, 40), ('log!', 100, 10000.0))}, 'diode_t': (125, 25), 'gate_at': 'VDS 125 V, ID 41 A', 'temp': '10/41', 'figures': {'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//250|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//82|1|continuous, TC 25 C
+idm_A|1|//200|1|pulsed, TC 25 C
+pd_tc25_W|1|//500|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|250//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//5.0|1|VDS = VGS, ID 250 uA
+idss_uA|1|//25|1|VDS 250 V (VDSS), VGS 0 V
+idss_125C_uA|1|//250|1|VDS 250 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//38|1|VGS 10 V, ID 41 A (0.5 ID25), TJ 25 C
+gfs_S|2|30/52/|1|VDS 10 V, ID 41 A (0.5 ID25)
+ciss_pF|2|/4800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/900/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/210/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/29/|1|VDS 125 V (0.5 VDSS), VGS 10 V, ID 41 A (0.5 ID25), RG 1 ohm
+tr_ns|2|/20/|1|VDS 125 V (0.5 VDSS), VGS 10 V, ID 41 A (0.5 ID25), RG 1 ohm
+td_off_ns|2|/78/|1|VDS 125 V (0.5 VDSS), VGS 10 V, ID 41 A (0.5 ID25), RG 1 ohm
+tf_ns|2|/22/|1|VDS 125 V (0.5 VDSS), VGS 10 V, ID 41 A (0.5 ID25), RG 1 ohm
+qg_nC|2|/142/|1|VDS 125 V (0.5 VDSS), ID 41 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/32/|1|VDS 125 V (0.5 VDSS), ID 41 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/74/|1|VDS 125 V (0.5 VDSS), ID 41 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.25|1|junction to case
+is_A|2|//82|1|continuous body diode current
+ism_A|2|//328|1|pulsed body diode current
+body_diode_vf_V|2|//1.4|1|IS 82 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/200/|1|IF 25 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/2/|1000|IF 25 A, di/dt 100 A/us, VR 100 V
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+
+# IXTQ170N10P
+file: lcsc/C461330
+polarity: N
+package: IX_TO3P
+pkg_page: 2
+revision: DS99176F(01/10)
+family: IXYS IXTQ series Polar Power MOSFET
+curves: {'ends': {(4, 172, 614): (('linear!', 0, 40), ('log!', 100, 100000.0))}, 'temp': '10/85', 'diode_t': (150, 25), 'gate_at': 'VDS 50 V, ID 85 A', 'figures': {'rds_t': (3, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (4, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//100|1|TJ 25 C to 175 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//170|1|continuous, TC 25 C
+idm_A|1|//350|1|pulsed, TC 25 C
+ias_A|1|//60|1|TC 25 C
+eas_J|1|//2|1|single pulse, TC 25 C
+pd_tc25_W|1|//715|1|TC 25 C
+bvdss_V|1|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//25|1|VDS 100 V (VDSS), VGS 0 V
+idss_150C_uA|1|//250|1|VDS 100 V (VDSS), VGS 0 V, TJ 150 C
+rds_on_mohm|1|//9|1|VGS 10 V, ID 85 A (0.5 ID25), TJ 25 C
+rds_on_15V_mohm|1|/7/|1|VGS 15 V, ID 350 A, TJ 25 C
+gfs_S|2|50/72/|1|VDS 10 V, ID 85 A (0.5 ID25)
+ciss_pF|2|/6000/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/2340/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/730/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/35/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 60 A, RG 3.3 ohm
+tr_ns|2|/50/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 60 A, RG 3.3 ohm
+td_off_ns|2|/90/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 60 A, RG 3.3 ohm
+tf_ns|2|/33/|1|VDS 50 V (0.5 VDSS), VGS 10 V, ID 60 A, RG 3.3 ohm
+qg_nC|2|/198/|1|VDS 50 V (0.5 VDSS), ID 85 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/39/|1|VDS 50 V (0.5 VDSS), ID 85 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/107/|1|VDS 50 V (0.5 VDSS), ID 85 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.21|1|junction to case
+is_A|2|//170|1|continuous body diode current
+ism_A|2|//350|1|pulsed body diode current
+body_diode_vf_V|2|//1.5|1|IS 170 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/120/|1|IF 25 A, di/dt 100 A/us, VR 50 V
+qrr_nC|2|/2.0/|1000|IF 25 A, di/dt 100 A/us, VR 50 V
+tj_abs_max_C|1|//175|1|junction temperature, under "Maximum Ratings"
+
+# IXTQ36P15P
+file: lcsc/C25580740
+polarity: P
+package: IX_TO3P_A
+pkg_page: 3
+revision: DS99791D(01/13)
+family: IXYS IXTQ series PolarP Power MOSFET
+curves: {'ends': {(5, 168, 616): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/18', 'diode_t': (125, 25), 'gate_at': 'VDS 75 V, ID 18 A', 'figures': {'rds_t': (4, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (5, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (5, 3, 'Gate Charge'), 'cap': (5, 5, 'Capacitance')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//150|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//36|1|continuous, TC 25 C
+idm_A|1|//90|1|pulsed, TC 25 C
+ias_A|1|//36|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//300|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|150//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//4.5|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//10|1|VDS 150 V (VDSS), VGS 0 V
+idss_125C_uA|1|//250|1|VDS 150 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//110|1|VGS 10 V, ID 18 A (0.5 ID25), TJ 25 C
+gfs_S|2|11/19/|1|VDS 10 V, ID 18 A (0.5 ID25)
+ciss_pF|2|/3100/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/610/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/100/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/21/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 18 A (0.5 ID25), RG 3.3 ohm
+tr_ns|2|/31/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 18 A (0.5 ID25), RG 3.3 ohm
+td_off_ns|2|/36/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 18 A (0.5 ID25), RG 3.3 ohm
+tf_ns|2|/15/|1|VDS 75 V (0.5 VDSS), VGS 10 V, ID 18 A (0.5 ID25), RG 3.3 ohm
+qg_nC|2|/55/|1|VDS 75 V (0.5 VDSS), ID 18 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/20/|1|VDS 75 V (0.5 VDSS), ID 18 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/18/|1|VDS 75 V (0.5 VDSS), ID 18 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.42|1|junction to case
+is_A|2|//36|1|continuous body diode current
+ism_A|2|//140|1|pulsed body diode current
+body_diode_vf_V|2|//3.3|1|IS 18 A, VGS 0 V, TJ 25 C
+trr_ns|2|/228/|1|IF 18 A, di/dt 100 A/us, VR 75 V
+qrr_nC|2|/2.0/|1000|IF 18 A, di/dt 100 A/us, VR 75 V
+irrm_A|2|/17.6/|1|IF 18 A, di/dt 100 A/us, VR 75 V
+
+# IXTQ50N25T
+file: lcsc/C426680
+polarity: N
+package: IX_TO3P
+pkg_page: 3
+revision: DS99346B(01/10)
+family: IXYS IXTQ series Trench Gate Power MOSFET
+curves: {'ends': {(5, 169, 613): (('linear!', 0, 40), ('log!', 10, 10000.0))}, 'temp': '10/25', 'diode_t': (125, 25), 'gate_at': 'VDS 125 V, ID 25 A', 'figures': {'rds_t': (4, 3, 'RDS(on) Normalized ... vs. Junction Temperature'), 'diode': (5, 2, 'Forward Voltage Drop of Intrinsic Diode'), 'gate': (5, 3, 'Gate Charge'), 'cap': (5, 4, 'Capacitance')}, 'skip': {'cap': 'The capacitance figure on p. 5 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//250|1|TJ 25 C to 150 C
+id_A|1|//50|1|continuous, TC 25 C
+idm_A|1|//130|1|pulsed, TC 25 C
+ias_A|1|//5|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//400|1|TC 25 C
+tj_abs_max_C|1|//150|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|250//|1|VGS 0 V, ID 1 mA
+vgs_th_V|1|3.0//5.0|1|VDS = VGS, ID 1 mA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//1|1|VDS 250 V (VDSS), VGS 0 V
+idss_125C_uA|1|//150|1|VDS 250 V (VDSS), VGS 0 V, TJ 125 C
+rds_on_mohm|1|//60|1|VGS 10 V, ID 25 A (0.5 ID25), TJ 25 C
+gfs_S|2|35/58/|1|VDS 10 V, ID 25 A (0.5 ID25)
+ciss_pF|2|/4000/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/410/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/60/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/14/|1|VDS 125 V (0.5 VDSS), VGS 15 V, ID 25 A (0.5 ID25), RG 3.3 ohm
+tr_ns|2|/25/|1|VDS 125 V (0.5 VDSS), VGS 15 V, ID 25 A (0.5 ID25), RG 3.3 ohm
+td_off_ns|2|/47/|1|VDS 125 V (0.5 VDSS), VGS 15 V, ID 25 A (0.5 ID25), RG 3.3 ohm
+tf_ns|2|/25/|1|VDS 125 V (0.5 VDSS), VGS 15 V, ID 25 A (0.5 ID25), RG 3.3 ohm
+qg_nC|2|/78/|1|VDS 125 V (0.5 VDSS), ID 25 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/19/|1|VDS 125 V (0.5 VDSS), ID 25 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/22/|1|VDS 125 V (0.5 VDSS), ID 25 A (0.5 ID25), VGS 10 V
+theta_jc_K_W|2|//0.31|1|junction to case
+is_A|2|//50|1|continuous body diode current
+ism_A|2|//200|1|pulsed body diode current
+body_diode_vf_V|2|//1.5|1|IS 50 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/166/|1|IF 25 A, di/dt 250 A/us, VR 100 V
+irrm_A|2|/23/|1|IF 25 A, di/dt 250 A/us, VR 100 V
+qrr_nC|2|/1.9/|1000|IF 25 A, di/dt 250 A/us, VR 100 V
+vgs_max_V|1|//30|1|transient; the sheet rates no continuous gate voltage
+
+# IXTQ96N20P
+file: lcsc/C426678
+polarity: N
+package: IX_TO3P
+pkg_page: 2
+revision: DS99117E(10/05)
+family: IXYS IXTQ series PolarHT Power MOSFET
+curves: {'gate_at': 'VDS 100 V, ID 48 A', 'temp': '10/48', 'figures': {'gate': (4, 3, 'Gate Charge'), 'cap': (4, 4, 'Capacitance')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//200|1|TJ 25 C to 150 C
+vgs_max_V|1|//20|1|continuous
+id_A|1|//96|1|continuous, TC 25 C
+idm_A|1|//225|1|pulsed, TC 25 C
+ias_A|1|//60|1|TC 25 C
+eas_J|1|//1.5|1|single pulse, TC 25 C
+pd_tc25_W|1|//600|1|TC 25 C
+tj_abs_max_C|1|//175|1|junction temperature, under "Maximum Ratings"
+bvdss_V|1|200//|1|VGS 0 V, ID 250 uA
+vgs_th_V|1|2.5//5.0|1|VDS = VGS, ID 250 uA
+igss_nA|1|//100|1|VGS 20 V, VDS 0 V
+idss_uA|1|//25|1|VDS 200 V (VDSS), VGS 0 V
+rds_on_mohm|1|//24|1|VGS 10 V, ID 48 A (0.5 ID25), TJ 25 C
+gfs_S|2|40/52/|1|VDS 10 V, ID 48 A (0.5 ID25)
+ciss_pF|2|/4800/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/1020/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/270/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/28/|1|VDS 100 V (0.5 VDSS), VGS 10 V, ID 96 A (ID25), RG 4 ohm
+tr_ns|2|/30/|1|VDS 100 V (0.5 VDSS), VGS 10 V, ID 96 A (ID25), RG 4 ohm
+td_off_ns|2|/75/|1|VDS 100 V (0.5 VDSS), VGS 10 V, ID 96 A (ID25), RG 4 ohm
+tf_ns|2|/30/|1|VDS 100 V (0.5 VDSS), VGS 10 V, ID 96 A (ID25), RG 4 ohm
+qg_nC|2|/145/|1|VDS 100 V (0.5 VDSS), ID 48 A (0.5 ID25), VGS 10 V
+qgs_nC|2|/30/|1|VDS 100 V (0.5 VDSS), ID 48 A (0.5 ID25), VGS 10 V
+qgd_nC|2|/80/|1|VDS 100 V (0.5 VDSS), ID 48 A (0.5 ID25), VGS 10 V
+is_A|2|//96|1|continuous body diode current
+ism_A|2|//240|1|pulsed body diode current
+body_diode_vf_V|2|//1.5|1|IS 96 A (rated IS), VGS 0 V, TJ 25 C
+trr_ns|2|/160/|1|IF 25 A, di/dt 100 A/us, VR 100 V
+qrr_nC|2|/3.0/|1000|IF 25 A, di/dt 100 A/us, VR 100 V
+theta_jc_K_W|2|//0.25|1|junction to case
+idss_150C_uA|1|//250|1|VDS 200 V (VDSS), VGS 0 V, TJ 150 C

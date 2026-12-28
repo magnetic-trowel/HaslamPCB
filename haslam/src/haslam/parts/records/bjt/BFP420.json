@@ -1,0 +1,501 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BFP420",
+ "manufacturer": "Infineon",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BFP420: 4.5 V 60 mA NPN radio-frequency transistor in SOT-343; hFE 60-130 (IC 20 mA), no saturation voltage in the sheet, no SPICE model.",
+ "family": "Infineon BFP420",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-bfp420-datasheet-en.pdf",
+   "revision": "Rev. 3.0, 2024-07-01",
+   "retrieved": "2026-12-25",
+   "sha256": "d8ef01d0f74643bfa942f1938fa2b42aeac4276b3847a8012b5dc1a5933e68cd"
+  }
+ ],
+ "package": {
+  "name": "SOT-343 (Infineon SOT343)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.0
+  ],
+  "pins": {
+   "1": "B",
+   "2": "E",
+   "3": "C",
+   "4": "E"
+  },
+  "loc": "p. 1 pin configuration; p. 16 outline; the height is the nominal value plus its tolerance",
+  "note": "Both emitter leads belong to the same transistor. The sheet refers to a web page for the footprint.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 4.5,
+   "cond": "collector to emitter, base open",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vcbo_max_V": {
+   "max": 15.0,
+   "cond": "collector to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "vces_max_V": {
+   "max": 15.0,
+   "cond": "collector to emitter, base shorted",
+   "src": "ds",
+   "loc": "p. 3 Electrical characteristics"
+  },
+  "vebo_max_V": {
+   "max": 1.5,
+   "cond": "emitter to base",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.06,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "ib_max_A": {
+   "max": 0.009,
+   "cond": "base current",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "pd_solder_W": {
+   "max": 0.21,
+   "cond": "TS 98 C, on the emitter lead at the soldering point",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction",
+   "src": "ds",
+   "loc": "p. 3 Maximum ratings"
+  },
+  "theta_js_K_W": {
+   "typ": 250.0,
+   "cond": "junction to soldering point",
+   "src": "ds",
+   "loc": "p. 4 Thermal characteristics"
+  },
+  "hfe_ratio": {
+   "min": 60.0,
+   "typ": 95.0,
+   "max": 130.0,
+   "cond": "IC 20 mA, VCE 4 V, pulsed",
+   "src": "ds",
+   "loc": "p. 6 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.02,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 6 Electrical characteristics",
+   "method": "text"
+  },
+  "ft_MHz": {
+   "min": 18000.0,
+   "typ": 25000.0,
+   "cond": "IC 30 mA, VCE 3 V, f 2 GHz",
+   "src": "ds",
+   "loc": "p. 6 Electrical characteristics"
+  },
+  "cob_pF": {
+   "typ": 0.15,
+   "max": 0.3,
+   "cond": "collector to base, VCB 2 V, VBE 0, 1 MHz, emitter grounded",
+   "src": "ds",
+   "loc": "p. 6 Electrical characteristics"
+  },
+  "cib_pF": {
+   "typ": 0.55,
+   "cond": "emitter to base, VEB 0.5 V, VCB 0, 1 MHz, collector grounded",
+   "src": "ds",
+   "loc": "p. 6 Electrical characteristics"
+  },
+  "nf_1800MHz_dB": {
+   "typ": 1.1,
+   "cond": "IC 5 mA, VCE 2 V, ZS for least noise, 1.8 GHz",
+   "src": "ds",
+   "loc": "p. 7 Electrical characteristics"
+  },
+  "icbo_nA": {
+   "max": 100.0,
+   "cond": "VCB 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Electrical characteristics"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.0001,
+     96.39
+    ],
+    [
+     0.0004994,
+     95.32
+    ],
+    [
+     0.001112,
+     93.72
+    ],
+    [
+     0.002,
+     92.48
+    ],
+    [
+     0.002168,
+     92.37
+    ],
+    [
+     0.004991,
+     91.27
+    ],
+    [
+     0.009986,
+     89.28
+    ],
+    [
+     0.01274,
+     88.45
+    ],
+    [
+     0.01998,
+     86.59
+    ],
+    [
+     0.02498,
+     85.77
+    ],
+    [
+     0.04499,
+     82.09
+    ],
+    [
+     0.06002,
+     79.35
+    ]
+   ],
+   "cond": "VCE 3 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 8 Figure 6",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.1% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "vbe_on_vs_ic": {
+   "x": "ic_A",
+   "y": "vbe_V",
+   "points": [
+    [
+     1.059e-08,
+     0.5
+    ],
+    [
+     1.364e-08,
+     0.5066
+    ],
+    [
+     1.762e-08,
+     0.5132
+    ],
+    [
+     2.593e-08,
+     0.5233
+    ],
+    [
+     3.816e-08,
+     0.5333
+    ],
+    [
+     5.266e-08,
+     0.5416
+    ],
+    [
+     7.267e-08,
+     0.5499
+    ],
+    [
+     9.383e-08,
+     0.5566
+    ],
+    [
+     1.212e-07,
+     0.5633
+    ],
+    [
+     1.565e-07,
+     0.57
+    ],
+    [
+     2.296e-07,
+     0.58
+    ],
+    [
+     3.369e-07,
+     0.59
+    ],
+    [
+     4.648e-07,
+     0.5983
+    ],
+    [
+     6.414e-07,
+     0.6066
+    ],
+    [
+     8.838e-07,
+     0.6149
+    ],
+    [
+     1.141e-06,
+     0.6216
+    ],
+    [
+     1.474e-06,
+     0.6283
+    ],
+    [
+     1.785e-06,
+     0.6333
+    ],
+    [
+     2.62e-06,
+     0.6433
+    ],
+    [
+     3.844e-06,
+     0.6532
+    ],
+    [
+     5.292e-06,
+     0.6616
+    ],
+    [
+     7.284e-06,
+     0.67
+    ],
+    [
+     9.424e-06,
+     0.6766
+    ],
+    [
+     1.219e-05,
+     0.6833
+    ],
+    [
+     1.578e-05,
+     0.6899
+    ],
+    [
+     2.037e-05,
+     0.6966
+    ],
+    [
+     2.989e-05,
+     0.7066
+    ],
+    [
+     4.377e-05,
+     0.7166
+    ],
+    [
+     6.405e-05,
+     0.7266
+    ],
+    [
+     8.821e-05,
+     0.7349
+    ],
+    [
+     0.0001141,
+     0.7416
+    ],
+    [
+     0.0001477,
+     0.7483
+    ],
+    [
+     0.0001908,
+     0.755
+    ],
+    [
+     0.0002464,
+     0.7616
+    ],
+    [
+     0.0002984,
+     0.7666
+    ],
+    [
+     0.0003854,
+     0.7733
+    ],
+    [
+     0.0004668,
+     0.7782
+    ],
+    [
+     0.000685,
+     0.7882
+    ],
+    [
+     0.001005,
+     0.7982
+    ],
+    [
+     0.001383,
+     0.8066
+    ],
+    [
+     0.001904,
+     0.8149
+    ],
+    [
+     0.002459,
+     0.8216
+    ],
+    [
+     0.003175,
+     0.8283
+    ],
+    [
+     0.003385,
+     0.8299
+    ],
+    [
+     0.003843,
+     0.8333
+    ],
+    [
+     0.004952,
+     0.84
+    ],
+    [
+     0.006383,
+     0.8467
+    ],
+    [
+     0.00821,
+     0.8533
+    ],
+    [
+     0.009901,
+     0.8583
+    ],
+    [
+     0.0144,
+     0.8683
+    ],
+    [
+     0.01533,
+     0.8699
+    ],
+    [
+     0.02071,
+     0.8783
+    ],
+    [
+     0.02798,
+     0.8867
+    ],
+    [
+     0.03155,
+     0.89
+    ],
+    [
+     0.03762,
+     0.8954
+    ],
+    [
+     0.04758,
+     0.9027
+    ],
+    [
+     0.06017,
+     0.9099
+    ]
+   ],
+   "cond": "VCE 3 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 7",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.1% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance to the soldering point only (theta_js_K_W) and refers to an application note for the rest."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "lands_mm",
+   "reason": "The sheet gives the outline only, no footprint."
+  },
+  {
+   "key": "vce_sat_V",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vce_sat_at_A",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vce_sat_beta_ratio",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "The sheet of this radio-frequency transistor gives no saturation voltage."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "Not in the table; the typical curve is in vbe_on_vs_ic."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "Not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet rates the power at the soldering point only (pd_solder_W), not at an ambient temperature."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the junction limit as a rating only, not as an operating limit (tj_abs_max_C)."
+  }
+ ],
+ "notes": []
+}

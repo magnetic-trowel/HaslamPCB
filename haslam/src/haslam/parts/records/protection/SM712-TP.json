@@ -1,0 +1,235 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM712-TP",
+ "manufacturer": "MCC (Micro Commercial Components)",
+ "class": "protection",
+ "status": "research record",
+ "summary": "SM712-TP: two-line RS-485 surge protector, +12 V and -7 V; stand-off 12 V, clamps at 25 V max at 13 A (8/20 us pulse), 45 pF.",
+ "family": "MCC (Micro Commercial Components) SM712",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mccsemi.com/pdf/Products/SM712(SOT-23).pdf",
+   "revision": "SM712, Rev.3-6-12012020",
+   "retrieved": "2026-12-25",
+   "sha256": "7be1c5266cf70ab1d19ad2add8a1e32732dda4f84f3162d2db6e03e97917f102"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (MCC)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.15
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    3,
+    1.0,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "loc": "\"Suggested Solder Pad Layout\": pads 0.80 x 0.90 mm, 0.95 mm to the centre line, rows 2.00 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "3"
+   ],
+   [
+    "bidirectional",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 13.3,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 45.0,
+   "cond": "line to GND, 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 13.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 400.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "printed as operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vrwm_negative_V": {
+   "max": 7.0,
+   "cond": "line below GND; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_negative_V": {
+   "min": 7.5,
+   "cond": "1 mA, line below GND; magnitude",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_negative_uA": {
+   "max": 20.0,
+   "cond": "7 V, line below GND",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_5A_V": {
+   "max": 21.0,
+   "cond": "5 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "max": 25.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     5.0,
+     21.0
+    ],
+    [
+     13.0,
+     25.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_negative_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     5.0,
+     10.5
+    ],
+    [
+     13.0,
+     16.0
+    ]
+   ],
+   "cond": "8/20 us pulse, line below GND, maxima, magnitudes",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

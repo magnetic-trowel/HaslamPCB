@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDA14V2L",
+ "manufacturer": "ST",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDA14V2L: two-line 14.2 V, 90 pF unidirectional ESD protection array in SOT-23; stand-off 12 V, clamps at 18.89 V typical at 6 A (2.5 us rectangular pulse), 90 pF.",
+ "family": "ST ESDAxxL, two-line unidirectional ESD protection arrays",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/640bd70f36e5458a85079d98214b066d.pdf?productCode=C10653",
+   "revision": "ESDAxxL, March 2000, Ed: 4A",
+   "retrieved": "2026-12-25",
+   "sha256": "fd63294c3ddc56e656f59c88d1f44a47756f965ed59b91c87e4dc0858788fb06"
+  }
+ ],
+ "package": {
+  "name": "SOT23 (ST, ESDAxxL)",
+  "body_mm": [
+   2.895,
+   1.4,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.175,
+    -0.95,
+    1.1,
+    0.9
+   ],
+   [
+    2,
+    -1.175,
+    0.95,
+    1.1,
+    0.9
+   ],
+   [
+    3,
+    1.175,
+    0,
+    1.1,
+    0.9
+   ]
+  ],
+  "loc": "p. 6 \"Foot print\": pads 1.1 x 0.9 mm, 0.95 mm to the centre line, rows 2.35 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O 1",
+   "2": "I/O 2",
+   "3": "GND"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "3"
+   ],
+   [
+    "avalanche",
+    "2",
+    "3"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2"
+  ],
+  "reference": "3"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 14.2,
+   "max": 15.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "12 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 0.65,
+   "cond": "15 A, 2.5 us rectangular pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 90.0,
+   "cond": "0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.25,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 300.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 9.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 16.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "typ": 18.89,
+   "cond": "2.5 us rectangular pulse, 25 C",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     2.0,
+     16.29
+    ],
+    [
+     6.0,
+     18.89
+    ],
+    [
+     10.0,
+     21.49
+    ],
+    [
+     40.0,
+     40.99
+    ]
+   ],
+   "cond": "2.5 us rectangular pulse, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     1.0,
+     63.0
+    ],
+    [
+     12.0,
+     34.7
+    ]
+   ],
+   "cond": "1 MHz, 30 mV, 25 C, typical; the ends of a straight line in log-log",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "read by eye from the rendered page, about 4 %"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "ipp_A",
+   "reason": "The ratings have a pulse power and no pulse current."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": [
+  "The sheet prints no clamping voltage in the table; the curve is Figure 3, up to 40 A in 2.5 us.",
+  "Pins 1 and 2 with pin 3 open make one bidirectional protector (p. 1)."
+ ]
+}

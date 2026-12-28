@@ -1,0 +1,441 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DTC123JSA (JSCJ)",
+ "manufacturer": "JSCJ",
+ "class": "bjt",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "DTC123JSA (JSCJ): 50 V 100 mA NPN transistor with built-in 2.2 k ohm series and 47 k ohm base-emitter resistor in TO-92S; hFE 80 or more (IC 10 mA), VCE(sat) 0.3 V max (IC 5 mA, IB 0.25 mA into the input pin), no SPICE model.",
+ "family": "JSCJ digital transistors, DTC123J: R1 2.2 k ohm, R2 47 k ohm",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4b8b775f1a7a45bc57c534895a10bc2a.pdf?productCode=C2961240",
+   "revision": "Rev. 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "87b8e288c3b9084b52cd2c296172ddd35404d2e1c2488b164914a069e6884a11"
+  }
+ ],
+ "package": {
+  "name": "TO-92S (JSCJ)",
+  "body_mm": [
+   4.0,
+   1.52,
+   3.25
+  ],
+  "pins": {
+   "1": "E",
+   "2": "C",
+   "3": "B (input, through R1)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.27,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    0,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    3,
+    1.27,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "loc": "p. 14 suggested pad layout and outline (body middles, height maximum); p. 1 pin lists: IN, GND, OUT; body: middles of D, A and E; the height is the largest value of the outline",
+  "note": "Through-hole; pin 1 is the ground lead, pin 2 the output, pin 3 the input.",
+  "src": "ds"
+ },
+ "params": {
+  "vceo_max_V": {
+   "max": 50.0,
+   "cond": "supply voltage VCC: collector to emitter",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "ic_max_A": {
+   "max": 0.1,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vi_fwd_max_V": {
+   "max": 12.0,
+   "cond": "input, forward: across R1 and the base",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "vi_rev_max_V": {
+   "max": 5.0,
+   "cond": "input, reverse: across R1 and R2 or the emitter junction",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "TA 25 C, the sheet states no board",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 2 Maximum ratings"
+  },
+  "hfe_ratio": {
+   "min": 80.0,
+   "cond": "IC 10 mA, VCE 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "hfe_at_A": {
+   "typ": 0.01,
+   "cond": "collector current of hfe_ratio",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_V": {
+   "typ": 0.1,
+   "max": 0.3,
+   "cond": "IC 5 mA, IB 0.25 mA into the input pin",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vce_sat_at_A": {
+   "typ": 0.005,
+   "cond": "collector current of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "text"
+  },
+  "vce_sat_beta_ratio": {
+   "typ": 20.0,
+   "cond": "IC/IB of vce_sat_V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  },
+  "vi_off_V": {
+   "max": 0.5,
+   "cond": "VCE 5 V, IC 100 uA; the part is off at or below this; printed as a smallest value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "vi_on_V": {
+   "min": 1.1,
+   "cond": "VCE 0.3 V, IC 5 mA; the part is on at or above this; printed as a largest value",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ii_mA": {
+   "max": 3.6,
+   "cond": "input current, input 5 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "iceo_uA": {
+   "max": 0.5,
+   "cond": "VCE 50 V, input at 0 V",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_kohm": {
+   "min": 1.54,
+   "typ": 2.2,
+   "max": 2.86,
+   "cond": "built in, from the input pin to the base",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r1_r2_ratio": {
+   "min": 0.03846,
+   "typ": 0.04762,
+   "max": 0.05882,
+   "cond": "R1 divided by R2; the sheet prints R2/R1 17, 21, 26",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "ft_MHz": {
+   "typ": 250.0,
+   "cond": "IC 5 mA, VCE 10 V, f 100 MHz",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics"
+  },
+  "r2_kohm": {
+   "typ": 46.2,
+   "cond": "built in, from the base to the emitter; calculated from the typical values: R1 / (R1/R2) = 2.2 / 0.04762",
+   "src": "ds",
+   "loc": "p. 2 Electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "hfe_vs_ic_100C": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.0001,
+     7.787
+    ],
+    [
+     0.0002516,
+     18.17
+    ],
+    [
+     0.0006399,
+     41.71
+    ],
+    [
+     0.0006846,
+     44.08
+    ],
+    [
+     0.001335,
+     73.67
+    ],
+    [
+     0.002066,
+     104.1
+    ],
+    [
+     0.003139,
+     142.4
+    ],
+    [
+     0.003302,
+     147.5
+    ],
+    [
+     0.004707,
+     189.6
+    ],
+    [
+     0.005799,
+     215.9
+    ],
+    [
+     0.006462,
+     228.3
+    ],
+    [
+     0.007225,
+     239.4
+    ],
+    [
+     0.009845,
+     264.8
+    ],
+    [
+     0.01846,
+     315.9
+    ],
+    [
+     0.02526,
+     344.5
+    ],
+    [
+     0.03385,
+     371.5
+    ],
+    [
+     0.04256,
+     389.2
+    ],
+    [
+     0.05093,
+     393.3
+    ],
+    [
+     0.05888,
+     380.4
+    ],
+    [
+     0.06673,
+     349.5
+    ],
+    [
+     0.07525,
+     302.6
+    ],
+    [
+     0.08938,
+     226.9
+    ],
+    [
+     0.1,
+     184.4
+    ]
+   ],
+   "cond": "VCE 5 V, 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 GI - IO",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "DTC123JCA (JSCJ)"
+  },
+  "hfe_vs_ic": {
+   "x": "ic_A",
+   "y": "hfe_ratio",
+   "points": [
+    [
+     0.0001,
+     6.835
+    ],
+    [
+     0.0002516,
+     16.15
+    ],
+    [
+     0.0006399,
+     37.52
+    ],
+    [
+     0.0006852,
+     39.7
+    ],
+    [
+     0.001859,
+     87.8
+    ],
+    [
+     0.00275,
+     117.7
+    ],
+    [
+     0.003139,
+     129.4
+    ],
+    [
+     0.004713,
+     170.9
+    ],
+    [
+     0.005236,
+     182.7
+    ],
+    [
+     0.006484,
+     205.0
+    ],
+    [
+     0.008424,
+     225.8
+    ],
+    [
+     0.01347,
+     258.6
+    ],
+    [
+     0.01497,
+     265.8
+    ],
+    [
+     0.03285,
+     327.1
+    ],
+    [
+     0.03943,
+     342.7
+    ],
+    [
+     0.04957,
+     354.7
+    ],
+    [
+     0.06174,
+     348.0
+    ],
+    [
+     0.06618,
+     336.9
+    ],
+    [
+     0.0708,
+     321.5
+    ],
+    [
+     0.08043,
+     283.9
+    ],
+    [
+     0.1,
+     214.8
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 GI - IO",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; read to 0.3% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "same_as": "DTC123JCA (JSCJ)"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "vebo_max_V",
+   "reason": "The base is not a pin; the reverse limit of the input is vi_rev_max_V."
+  },
+  {
+   "key": "vbe_on_V",
+   "reason": "The base is behind R1; the input voltages are vi_off_V and vi_on_V."
+  },
+  {
+   "key": "vbe_on_vs_ic",
+   "reason": "The base is behind R1; the input voltage against current is a figure of the sheet."
+  },
+  {
+   "key": "cob_pF",
+   "reason": "Not in the table; the output capacitance is drawn on p. 3."
+  },
+  {
+   "key": "cib_pF",
+   "reason": "Not in the table; the output capacitance is drawn on p. 3."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives power ratings only."
+  },
+  {
+   "key": "storage_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "fall_time_ns",
+   "reason": "The sheet gives no switching times."
+  },
+  {
+   "key": "vce_sat_vs_ic",
+   "reason": "Drawn (p. 3); not taken over."
+  },
+  {
+   "key": "cob_vs_vcb",
+   "reason": "Drawn (p. 3); not taken over."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model and none was fetched."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": [
+  "hFE, the saturation voltage and the input voltages are those of the whole part, its resistors included."
+ ]
+}

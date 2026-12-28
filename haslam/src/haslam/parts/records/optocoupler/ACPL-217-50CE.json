@@ -1,0 +1,362 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACPL-217-50CE",
+ "manufacturer": "Broadcom",
+ "class": "optocoupler",
+ "status": "research record",
+ "summary": "ACPL-217-50CE: optocoupler with phototransistor, 3.75 kV, 80 V, half-pitch package, current transfer ratio 200 to 400 %, SO-4 (1.27 mm pitch).",
+ "family": "Broadcom ACPL-217, phototransistor optocoupler",
+ "variants": [
+  {
+   "mpn": "ACPL-217-500E",
+   "note": "own record"
+  },
+  {
+   "mpn": "ACPL-217-50AE",
+   "note": "own record"
+  },
+  {
+   "mpn": "ACPL-217-50BE",
+   "note": "own record"
+  },
+  {
+   "mpn": "ACPL-217-50CE",
+   "note": "this record"
+  },
+  {
+   "mpn": "ACPL-217-50DE",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4f77fbdc5654aca5a727d339ad63c4c.pdf?productCode=C2939626",
+   "revision": "AV02-0470EN-DS104",
+   "retrieved": "2026-12-25",
+   "sha256": "5a5d50bd0fd875d66bf1beb0f65458b86de251331229dac3c323226ef952d296"
+  }
+ ],
+ "package": {
+  "name": "SO-4 (1.27 mm pitch)",
+  "body_mm": [
+   4.4,
+   2.6,
+   2.2
+  ],
+  "pins": {
+   "1": "ANODE",
+   "2": "CATHODE",
+   "3": "EMITTER",
+   "4": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 2 package outline"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one channel",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "input_vf_V": {
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "IF 20 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_abs_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum, continuous",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, one minute",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 0.6,
+   "max": 1.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -55.0,
+   "max": 110.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_reverse_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 80.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 30.0,
+   "cond": "1 MHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE 48 V, no input current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ctr_at_mA": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ctr_sat_pct": {
+   "typ": 100.0,
+   "cond": "IF 1 mA, VCE 0.4 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "IF 8 mA, IC 2.4 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "bandwidth_kHz": {
+   "typ": 80.0,
+   "cond": "VCC 5 V, IC 2 mA, 100 ohm, -3 dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 2.0,
+   "cond": "VCC 10 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_us": {
+   "typ": 3.0,
+   "cond": "VCC 10 V, IC 2 mA, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_ohm": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 40.0,
+   "cond": "saturated: 1.9 kohm, VCC 5 V, IF 16 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "typ": 10.0,
+   "cond": "1.5 kV peak, 470 ohm, no input current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ctr_pct": {
+   "min": 200.0,
+   "max": 400.0,
+   "cond": "IF 5 mA, VCE 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ctr_vs_current": {
+   "x": "input_mA",
+   "y": "ctr_pct",
+   "points": [
+    [
+     0.5004,
+     88.32
+    ],
+    [
+     0.7704,
+     112.5
+    ],
+    [
+     1.1,
+     136.0
+    ],
+    [
+     1.689,
+     164.4
+    ],
+    [
+     2.437,
+     189.0
+    ],
+    [
+     4.002,
+     224.0
+    ],
+    [
+     5.503,
+     245.7
+    ],
+    [
+     7.748,
+     268.2
+    ],
+    [
+     11.25,
+     290.3
+    ],
+    [
+     15.51,
+     304.3
+    ],
+    [
+     18.0,
+     300.2
+    ],
+    [
+     26.74,
+     261.0
+    ],
+    [
+     37.5,
+     215.1
+    ],
+    [
+     50.03,
+     174.2
+    ]
+   ],
+   "cond": "VCE 5 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 13",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 1.0% of the value; reading error about 0.5 % of full scale"
+  },
+  "ctr_vs_temperature": {
+   "x": "temperature_C",
+   "y": "ctr_pct",
+   "points": [
+    [
+     -25.0,
+     86.91
+    ],
+    [
+     0.0003473,
+     116.4
+    ],
+    [
+     12.49,
+     124.4
+    ],
+    [
+     21.87,
+     125.7
+    ],
+    [
+     31.24,
+     120.8
+    ],
+    [
+     43.76,
+     107.4
+    ],
+    [
+     50.0,
+     103.0
+    ],
+    [
+     75.0,
+     101.9
+    ],
+    [
+     100.0,
+     86.03
+    ]
+   ],
+   "cond": "collector current at IF 5 mA over 5 mA, one typical part",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 7 Figure 15",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 1.0% of the value; reading error about 0.5 % of full scale"
+  },
+  "input_vf_vs_current": {
+   "x": "input_mA",
+   "y": "input_vf_V",
+   "points": [
+    [
+     1.0,
+     1.067
+    ],
+    [
+     3.085,
+     1.105
+    ],
+    [
+     4.998,
+     1.127
+    ],
+    [
+     8.498,
+     1.152
+    ],
+    [
+     13.49,
+     1.177
+    ],
+    [
+     30.51,
+     1.23
+    ],
+    [
+     49.98,
+     1.273
+    ]
+   ],
+   "cond": "25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 5 Figure 6",
+   "uncertainty": "read from the vector drawing through its grid, straight lines between the points, x linear or logarithmic, stay within 0.4% of the value; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "creepage_mm",
+   "reason": "The sheet gives no creepage distance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

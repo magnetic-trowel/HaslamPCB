@@ -1,0 +1,423 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTA4001NT1G",
+ "manufacturer": "onsemi",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "20 V N-channel MOSFET in SC-75; 1500 / 3000 mohm typ/max at VGS 4.5 V, VGS max 10 V, 0.238 A continuous.",
+ "family": "onsemi 20 V N-channel MOSFETs",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nta4001n-d.pdf",
+   "revision": "NTA4001N/D, June, 2025, Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "01e45a5220af5beb81aba8b0b3d87dd60dcf49ebdb8e68b10e229cc99dee7240"
+  }
+ ],
+ "package": {
+  "name": "SC-75 (SOT-416, onsemi CASE 463)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.5,
+    0.6475,
+    0.356,
+    0.508
+   ],
+   [
+    2,
+    0.5,
+    0.6475,
+    0.356,
+    0.508
+   ],
+   [
+    3,
+    0,
+    -0.6475,
+    0.356,
+    0.508
+   ]
+  ],
+  "pins": {
+   "1": "G",
+   "2": "S",
+   "3": "D"
+  },
+  "src": "ds",
+  "loc": "p. 6 case outline 463 issue H: recommended mounting footprint: pads 0.356 x 0.508, columns 1.000 apart, 1.803 over both rows. Body D x E1 nominal, height A maximum. Pin functions from p. 1"
+ },
+ "params": {
+  "bvdss_V": {
+   "min": 20.0,
+   "cond": "VGS 0 V, ID 100 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_uA": {
+   "max": 1.0,
+   "cond": "VGS 0 V, VDS 20 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 100000.0,
+   "cond": "VDS 0 V, VGS ±10 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "VDS 3 V, ID 100 uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gfs_S": {
+   "typ": 0.08,
+   "cond": "VDS 3 V, ID 0.01 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 11.5,
+   "max": 20.0,
+   "cond": "VDS 5 V, f 1 MHz, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "VDS 5 V, f 1 MHz, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 3.5,
+   "max": 6.0,
+   "cond": "VDS 5 V, f 1 MHz, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 13.0,
+   "cond": "VGS 4.5 V, VDS 5 V, ID 0.01 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 15.0,
+   "cond": "VGS 4.5 V, VDS 5 V, ID 0.01 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 98.0,
+   "cond": "VGS 4.5 V, VDS 5 V, ID 0.01 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 60.0,
+   "cond": "VGS 4.5 V, VDS 5 V, ID 0.01 A, RG 10 ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 0.66,
+   "max": 0.8,
+   "cond": "VGS 0 V, IS 0.01 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "VGS 4.5 V, ID 0.01 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "typ": 2200.0,
+   "max": 3500.0,
+   "cond": "VGS 2.5 V, ID 0.01 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vds_max_V": {
+   "max": 20.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "vgs_max_V": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "idm_A": {
+   "max": 0.714,
+   "cond": "Pulsed Drain Current, tP < 10 us",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction and storage temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 416.0,
+   "cond": "Junction-to-Ambient - Steady State (note 1); note 1: Surface-mounted on FR4 board using 1 in sq. pad size (Cu area = 1.127 in sq. [1 oz] including traces).",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "id_A": {
+   "max": 0.238,
+   "cond": "continuous, Steady State 25 C (note 1)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "pd_W": {
+   "max": 0.3,
+   "cond": "Steady State 25 C (note 1)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_normalized_ratio",
+   "points": [
+    [
+     -50.16,
+     0.6995
+    ],
+    [
+     -45.3,
+     0.7301
+    ],
+    [
+     3.661,
+     0.9047
+    ],
+    [
+     30.76,
+     1.033
+    ],
+    [
+     64.27,
+     1.226
+    ],
+    [
+     149.8,
+     1.763
+    ]
+   ],
+   "cond": "VGS 4.5 V, ID 0.01 A; normalized to 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3, \"Figure 5. On-resistance Variation with Temperature\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that"
+  },
+  "body_diode_25C": {
+   "x": "vsd_V",
+   "y": "source_current_A",
+   "points": [
+    [
+     0.5016,
+     0.001269
+    ],
+    [
+     0.5654,
+     0.001819
+    ],
+    [
+     0.617,
+     0.005323
+    ],
+    [
+     0.6521,
+     0.009928
+    ],
+    [
+     0.6652,
+     0.01237
+    ],
+    [
+     0.6849,
+     0.01729
+    ],
+    [
+     0.6991,
+     0.02233
+    ],
+    [
+     0.7088,
+     0.02693
+    ],
+    [
+     0.7219,
+     0.0352
+    ],
+    [
+     0.7305,
+     0.04287
+    ],
+    [
+     0.7357,
+     0.04854
+    ],
+    [
+     0.7406,
+     0.05499
+    ],
+    [
+     0.7413,
+     0.0568
+    ],
+    [
+     0.745,
+     0.06219
+    ],
+    [
+     0.7465,
+     0.06586
+    ],
+    [
+     0.7477,
+     0.06692
+    ],
+    [
+     0.7488,
+     0.06983
+    ],
+    [
+     0.7492,
+     0.06999
+    ],
+    [
+     0.7495,
+     0.07136
+    ],
+    [
+     0.7511,
+     0.07369
+    ],
+    [
+     0.7521,
+     0.07735
+    ],
+    [
+     0.7526,
+     0.07782
+    ],
+    [
+     0.7544,
+     0.08333
+    ],
+    [
+     0.7548,
+     0.08376
+    ],
+    [
+     0.7559,
+     0.08667
+    ],
+    [
+     0.7566,
+     0.08931
+    ],
+    [
+     0.7578,
+     0.09175
+    ],
+    [
+     0.7581,
+     0.09419
+    ],
+    [
+     0.7593,
+     0.0971
+    ],
+    [
+     0.7596,
+     0.09911
+    ],
+    [
+     0.76,
+     0.0997
+    ]
+   ],
+   "cond": "TJ 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4, \"Figure 9. Diode Forward Voltage versus Current\"",
+   "uncertainty": "vector path vertices read from the PDF figure (tools/parts/figvec.py), axes fitted to the grid lines; linear x, linear y; read to 0.5% of the frame height (half the line's own width, or the fit of the axis labels if that is worse); straight lines between the points, in the values or along the axes as drawn, stay within that",
+   "note": "at 0.01 A reads 0.653 against 0.66 typ in the table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "No capacitance figure could be read."
+  },
+  {
+   "key": "qoss_nC",
+   "reason": "No capacitance figure could be read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "No gate-charge table; see qg_nC."
+  },
+  {
+   "key": "qg_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgs_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "qgd_nC",
+   "reason": "No gate charge in the table."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no reverse-recovery charge."
+  },
+  {
+   "key": "theta_jc_K_W",
+   "reason": "The sheet gives no junction-to-case value."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "onsemi serves no PSpice library under the name of the part."
+  }
+ ],
+ "notes": []
+}

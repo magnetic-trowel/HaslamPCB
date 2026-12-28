@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMBFJ177LT1G",
+ "manufacturer": "onsemi",
+ "class": "jfet",
+ "polarity": "P",
+ "status": "research record",
+ "summary": "MMBFJ177LT1G: P-channel JFET switch, 25 V, SOT-23-3 (TO-236-3, onsemi CASE 318).",
+ "family": "onsemi MMBFJ177, P-channel JFET switch",
+ "variants": [
+  {
+   "mpn": "MMBFJ177LT1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mmbfj177lt1-d.pdf",
+   "revision": "October, 2024 − Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "74a47fd6edeeba41abe8c21d2a4b4ac63cce7d4e16f0cbeda648dbc900a20263"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236-3, onsemi CASE 318)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.11
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    2,
+    0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    3,
+    0,
+    -0.975,
+    0.56,
+    0.95
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "D",
+   "2": "S",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 3 case outline 318 \"Recommended mounting footprint\": pads 0.56 x 0.95 mm, pitch 0.95, 2.90 mm over the pad rows. Body nominal, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 25.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.8,
+   "max": 2.5,
+   "cond": "VDS 15 V, ID 10 nA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 1.5,
+   "max": 20.0,
+   "cond": "VDS 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "igss_nA": {
+   "max": 1.0,
+   "cond": "VGS 20 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_ohm": {
+   "max": 300.0,
+   "cond": "ID 500 µA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ciss_pF": {
+   "max": 11.0,
+   "cond": "VDS 0, VGS 10 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "crss_pF": {
+   "max": 5.5,
+   "cond": "VDS 0, VGS 10 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "ambient 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 556.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.07564,
+     0.4496
+    ],
+    [
+     0.2281,
+     1.67
+    ],
+    [
+     0.4105,
+     2.989
+    ],
+    [
+     0.4852,
+     3.48
+    ],
+    [
+     0.5588,
+     3.884
+    ],
+    [
+     0.7025,
+     4.611
+    ],
+    [
+     0.8704,
+     5.357
+    ],
+    [
+     0.9365,
+     5.604
+    ],
+    [
+     1.019,
+     5.855
+    ],
+    [
+     1.158,
+     6.13
+    ],
+    [
+     1.352,
+     6.389
+    ],
+    [
+     1.696,
+     6.729
+    ],
+    [
+     1.978,
+     6.875
+    ],
+    [
+     2.443,
+     7.042
+    ],
+    [
+     2.934,
+     7.147
+    ],
+    [
+     3.424,
+     7.203
+    ],
+    [
+     4.399,
+     7.274
+    ],
+    [
+     7.895,
+     7.451
+    ],
+    [
+     10.01,
+     7.502
+    ]
+   ],
+   "cond": "VGS 0, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Figure 1",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "ig_max_mA",
+   "reason": "The sheet gives no limit of the gate current."
+  },
+  {
+   "key": "gfs_S",
+   "reason": "The sheet gives no transconductance at 1 kHz."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "The sheet gives no noise voltage density."
+  },
+  {
+   "key": "id_vs_vgs",
+   "reason": "The sheet has no such figure."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

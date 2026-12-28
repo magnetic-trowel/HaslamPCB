@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TP65H300G4LSG",
+ "manufacturer": "Renesas",
+ "class": "mosfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "TP65H300G4LSG: 650 V N-channel gallium nitride cascode (GaN transistor over a silicon MOSFET), 240 / 312 mohm typ/max at VGS 8 V, Qg 9.6 nC typ, no reverse recovery, gate limits -18 to 18 V, PQFN 8 x 8 mm.",
+ "family": "Renesas (Transphorm) SuperGaN 650 V gallium nitride (GaN) cascode transistors",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/tp65h300g4lsg-datasheet",
+   "revision": "R07DS1668EU0301 Rev.3.01",
+   "retrieved": "2026-12-25",
+   "sha256": "e61fbf8b1479f5a96a055d6ad6b544441121167bbd89be75e25c0b5cd0d86daa"
+  }
+ ],
+ "package": {
+  "name": "PQFN 8 x 8 mm (Transphorm outline 200119)",
+  "body_mm": [
+   8.0,
+   8.0,
+   1.1
+  ],
+  "pins": {
+   "G": "G",
+   "D": "D",
+   "S": "S (large pad)"
+  },
+  "loc": "outline drawing: D and E nominal, A maximum; two leads 2.25 x 0.80 at 4.75 mm, source pad 7.00 x 4.18; it prints letters, no pin numbers",
+  "note": "The sheet gives no land pattern, so none is stored.",
+  "src": "ds"
+ },
+ "params": {
+  "vds_max_V": {
+   "max": 650.0,
+   "cond": "absolute maximum, TJ -55 to 150 C",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vds_transient_V": {
+   "max": 800.0,
+   "cond": "off state, spikes under 30 us, not repetitive",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vgs_max_V": {
+   "min": -18.0,
+   "max": 18.0,
+   "cond": "absolute maximum, both signs",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "id_A": {
+   "max": 6.5,
+   "cond": "continuous, TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "id_tc100_A": {
+   "max": 4.1,
+   "cond": "continuous, TC 100 C",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "idm_A": {
+   "max": 30.0,
+   "cond": "10 us pulse",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "pd_W": {
+   "max": 21.0,
+   "cond": "TC 25 C",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature, TJ, printed in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "junction to ambient; see the sheet for the board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "bvdss_V": {
+   "min": 650.0,
+   "cond": "VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vgs_th_V": {
+   "min": 1.6,
+   "typ": 2.1,
+   "max": 2.8,
+   "cond": "VDS = VGS, ID 0.5 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 240.0,
+   "max": 312.0,
+   "cond": "VGS 8 V, ID 5 A, 25 C; dynamic on-resistance, tested after high drain voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_150C_mohm": {
+   "typ": 492.0,
+   "cond": "VGS 8 V, ID 5 A, 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "idss_uA": {
+   "typ": 1.2,
+   "max": 12.0,
+   "cond": "VDS 650 V, VGS 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "igss_uA": {
+   "max": 0.1,
+   "cond": "VGS 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 760.0,
+   "cond": "VDS 400 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "coss_pF": {
+   "typ": 16.0,
+   "cond": "VDS 400 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 2.0,
+   "cond": "VDS 400 V, VGS 0 V, f 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "co_er_pF": {
+   "typ": 24.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "co_tr_pF": {
+   "typ": 47.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qg_nC": {
+   "typ": 9.6,
+   "cond": "VDS 400 V, ID 4 A, VGS 0 to 8 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qgs_nC": {
+   "typ": 2.6,
+   "cond": "VDS 400 V, ID 4 A, VGS 0 to 8 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qgd_nC": {
+   "typ": 2.6,
+   "cond": "VDS 400 V, ID 4 A, VGS 0 to 8 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "qoss_nC": {
+   "typ": 19.0,
+   "cond": "VDS 0 to 400 V, VGS 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "td_on_ns": {
+   "typ": 19.4,
+   "cond": "VDS 400 V, ID 4 A, gate drive 0 to 8 V, RG 30 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tr_ns": {
+   "typ": 3.4,
+   "cond": "VDS 400 V, ID 4 A, gate drive 0 to 8 V, RG 30 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "td_off_ns": {
+   "typ": 53.0,
+   "cond": "VDS 400 V, ID 4 A, gate drive 0 to 8 V, RG 30 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tf_ns": {
+   "typ": 10.0,
+   "cond": "VDS 400 V, ID 4 A, gate drive 0 to 8 V, RG 30 ohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "body_diode_vf_V": {
+   "typ": 1.7,
+   "cond": "IS 5 A, VGS 0 V, 25 C; the GaN channel and the silicon MOSFET in series, there is no body diode of the 650 V switch",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "qrr_nC",
+   "reason": "The sheet gives no number: it calls the recovery charge negligible, because only the low-voltage silicon MOSFET has a body diode. The output charge qoss_nC still has to be moved."
+  },
+  {
+   "key": "rg_ohm",
+   "reason": "The sheet gives no gate resistance."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figure of the sheet is a picture without vectors; not read."
+  },
+  {
+   "key": "capacitance_vs_vds",
+   "reason": "The figure of the sheet is a picture without vectors; not read. The output charge from 0 to 400 V is in the table."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet links a page of models; none was read."
+  },
+  {
+   "key": "gate_charge",
+   "reason": "The figure of the sheet is a picture without vectors; not read."
+  }
+ ],
+ "notes": [
+  "A cascode: the gate drives a low-voltage silicon MOSFET, so threshold and gate limits are those of a silicon part, and the gate resistor controls the drain edge only weakly.",
+  "There is no body diode of the 650 V switch itself: reverse current flows through the GaN channel and the body diode or channel of the silicon MOSFET.",
+  "The table prints the gate limit with a plus sign only; the leakage rows are specified at both signs, so the limit is taken for both."
+ ]
+}

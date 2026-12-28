@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KBP206",
+ "manufacturer": "MDD (Microdiode)",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "KBP206: bridge rectifier, 2 A, 600 V, KBP.",
+ "family": "MDD KBP2005 to KBP210, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "KBP204",
+   "note": "own record"
+  },
+  {
+   "mpn": "KBP206",
+   "note": "this record"
+  },
+  {
+   "mpn": "KBP210",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cec65a2537b91e84b6f0f9437259c980.pdf?productCode=C3081",
+   "revision": "Rev:2024A3",
+   "retrieved": "2026-12-25",
+   "sha256": "5cd52df2def43b3dda4ed781f9a858671cfb12ee02ca6e402e1a3faa7fc0466f",
+   "note": "copy of the maker's sheet kept by LCSC under C3081"
+  }
+ ],
+ "package": {
+  "name": "KBP",
+  "body_mm": [
+   14.2,
+   3.4,
+   10.8
+  ],
+  "pins": {
+   "1": "PLUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "MINUS"
+  },
+  "src": "ds",
+  "loc": "p. 1 package outline"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 600.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 2.0,
+   "cond": "output of the bridge, case at 50 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 35.0,
+   "cond": "one half sine wave of 8.3 ms, superimposed on rated load",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.1,
+   "cond": "2.0 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 10.0,
+   "cond": "rated VRRM, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 25.0,
+   "cond": "junction to ambient, glass epoxy board",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 1000.0,
+   "cond": "rated VRRM, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.00996,
+     0.6725
+    ],
+    [
+     0.04147,
+     0.7014
+    ],
+    [
+     0.1768,
+     0.7417
+    ],
+    [
+     0.7313,
+     0.7925
+    ],
+    [
+     2.782,
+     0.853
+    ],
+    [
+     9.227,
+     0.9224
+    ],
+    [
+     25.27,
+     0.9999
+    ],
+    [
+     86.18,
+     1.176
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale, and the axis labels stand up to 0.5% of the frame off its grid"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     21.94,
+     0.0114
+    ],
+    [
+     252.5,
+     0.02465
+    ],
+    [
+     319.4,
+     0.02785
+    ],
+    [
+     377.4,
+     0.03006
+    ],
+    [
+     476.5,
+     0.03261
+    ],
+    [
+     591.8,
+     0.03738
+    ],
+    [
+     620.1,
+     0.0401
+    ],
+    [
+     643.0,
+     0.04528
+    ],
+    [
+     660.2,
+     0.0551
+    ],
+    [
+     671.4,
+     0.07396
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Fig. 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "i2t_A2s",
+   "reason": "The sheet gives none."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "Figure 5 (p. 2) only."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "Figure 5 (p. 2) could not be read from the page."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "ir_vs_vr"
+   ],
+   "says": "Fig. 4 (p. 2) prints its current axis in amperes; the table allows 10 µA at the rated voltage and 25 C, and in the printed unit the curve would lie far above that.",
+   "used": "the figures of the axis as µA"
+  }
+ ],
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here from left to right, seen from the marked side."
+ ]
+}

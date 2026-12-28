@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCLAMP0521P-N",
+ "manufacturer": "Born Semiconductor",
+ "class": "protection",
+ "status": "research record",
+ "summary": "RCLAMP0521P-N: one-line 5 V, 0.3 pF bidirectional ESD protector in DFN1006; stand-off 5 V, clamps at 16 V typical at 4 A (8/20 us pulse), 0.3 pF.",
+ "family": "Born Semiconductor RCLAMP0521P-N",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/73ba24166b0ab581915d0367fb864513.pdf?productCode=C316043",
+   "revision": "RCLAMP0521P-N, 2022-Jan-1-A",
+   "retrieved": "2026-12-24",
+   "sha256": "76bb52994037739173fc3741fc5a88fe041c149da0782894446c46e247eba6a3"
+  }
+ ],
+ "package": {
+  "name": "DFN1006 (Born)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.4,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "loc": "p. 4 outline drawing with pads 0.5 x 0.6 mm, 0.3 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 7.8,
+   "max": 9.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.3,
+   "max": 0.5,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 15.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 20.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 80.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_tlp_16A_V": {
+   "typ": 30.0,
+   "cond": "16 A, 0.2/100 ns transmission line pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 16.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.3356,
+     8.847
+    ],
+    [
+     0.407,
+     9.053
+    ],
+    [
+     0.4881,
+     9.247
+    ],
+    [
+     0.6075,
+     9.574
+    ],
+    [
+     0.7426,
+     9.912
+    ],
+    [
+     0.8009,
+     10.05
+    ],
+    [
+     0.8802,
+     10.22
+    ],
+    [
+     1.109,
+     10.75
+    ],
+    [
+     1.398,
+     11.41
+    ],
+    [
+     1.612,
+     11.85
+    ],
+    [
+     1.792,
+     12.21
+    ],
+    [
+     1.987,
+     12.59
+    ],
+    [
+     2.188,
+     13.05
+    ],
+    [
+     2.394,
+     13.47
+    ],
+    [
+     2.567,
+     13.83
+    ],
+    [
+     2.696,
+     14.07
+    ],
+    [
+     2.819,
+     14.29
+    ],
+    [
+     2.989,
+     14.64
+    ],
+    [
+     3.185,
+     15.05
+    ],
+    [
+     3.386,
+     15.51
+    ],
+    [
+     3.542,
+     15.82
+    ],
+    [
+     3.779,
+     16.33
+    ],
+    [
+     4.003,
+     16.76
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; current levels interpolated along the drawn line, about 0.2 V"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BZX84C36-TP",
+ "manufacturer": "Micro Commercial Components",
+ "class": "zener",
+ "status": "research record",
+ "summary": "BZX84C36-TP: 36 V, 34 to 38 V, 350 mW Zener diode, SOT-23, at most 90 ohm at 2 mA.",
+ "family": "Micro Commercial BZX84C series, planar die construction Zener diode, 350 mW",
+ "variants": [
+  {
+   "mpn": "BZX84C36-TP",
+   "note": "this record; the sheet covers the whole series, of which the library holds a few voltages"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2040badc0ab092683d88e745141ca8f9.pdf?productCode=C668903",
+   "revision": "Rev.3-3-09202019",
+   "retrieved": "2026-12-25",
+   "sha256": "1efe3e00c68b7755b3d8f160ad98a1dfcfc504ba90d9f18f602f200db0c640f4",
+   "note": "data sheet of the series. It is a copy kept by LCSC."
+  }
+ ],
+ "params": {
+  "vz_V": {
+   "min": 34.0,
+   "typ": 36.0,
+   "max": 38.0,
+   "cond": "2 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "vz_at_mA": {
+   "typ": 2.0,
+   "cond": "test current of vz_V and zz_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "zz_ohm": {
+   "max": 90.0,
+   "cond": "2 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "zzk_ohm": {
+   "max": 350.0,
+   "cond": "0.5 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "zzk_at_mA": {
+   "typ": 0.5,
+   "cond": "test current of zzk_ohm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "VR 25.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "ir_at_V": {
+   "typ": 25.2,
+   "cond": "test voltage of ir_uA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "same_as": "BZT52C36-7-F"
+  },
+  "vf_V": {
+   "max": 0.9,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "max": 10.0,
+   "cond": "test current of vf_V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.35,
+   "cond": "mounted on 5.0 mm2 land areas of 0.013 mm copper (note 1)",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 357.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 1 ratings"
+  }
+ },
+ "curves": {
+  "vz_vs_iz": {
+   "x": "iz_mA",
+   "y": "vz_V",
+   "points": [
+    [
+     1,
+     35.62
+    ],
+    [
+     2,
+     35.77
+    ],
+    [
+     5,
+     35.99
+    ],
+    [
+     8,
+     36.18
+    ]
+   ],
+   "cond": "25 C, typical, the curve labelled with this voltage",
+   "src": "ds",
+   "loc": "p. 4 Fig. 3",
+   "method": "digitized",
+   "uncertainty": "about 0.2 V, half the width of the drawn line or 0.5 % of the axis",
+   "note": "At the test current of 2 mA the figure reads 35.77 V, -0.6 % from the nominal 36 V."
+  }
+ },
+ "package": {
+  "name": "SOT-23 (Micro Commercial)",
+  "body_mm": [
+   3.04,
+   1.4,
+   1.1
+  ],
+  "pins": {
+   "1": "anode",
+   "2": "not connected",
+   "3": "cathode"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    2,
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    3,
+    1.0,
+    0.0,
+    0.9,
+    0.8
+   ]
+  ],
+  "note": "Pin numbers assigned here as usual for SOT-23; the sheet draws the diode from the left lead of the pair to the single lead and prints no numbers.",
+  "src": "ds",
+  "loc": "p. 1 dimensions, maxima, and internal structure; suggested solder pad layout: pads 0.900 x 0.800 mm, rows 2.000 mm apart, 0.950 mm to the centre line"
+ },
+ "gaps": [
+  {
+   "key": "tempco_mV_K",
+   "reason": "neither the table nor a figure of the sheet gives a temperature coefficient"
+  },
+  {
+   "key": "cj_pF",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "zz_vs_iz",
+   "reason": "the sheet gives maxima at two currents and no impedance figure"
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "the sheet gives no capacitance"
+  },
+  {
+   "key": "spice_model",
+   "reason": "the sheet names no SPICE model; the maker's model pages were not searched"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

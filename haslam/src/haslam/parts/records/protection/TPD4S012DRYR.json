@@ -1,0 +1,355 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD4S012DRYR",
+ "manufacturer": "TI",
+ "class": "protection",
+ "status": "research record",
+ "summary": "TPD4S012DRYR: USB port ESD protector: three 0.8 pF lines and a 15 V tolerant VBUS clamp; stand-off 5.5 V, clamps at 9.35 V typical at 1.9 A (current pulse of an ESD event as the figure calls it), 0.8 pF.",
+ "family": "TI TPD4S012, USB charger port ESD protection array",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd4s012.pdf",
+   "revision": "SLVS928B, March 2009, revised August 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "d0d30ab9dd382055afebbcbd650bb9f4912820578a85cae1cf6a542773a14b82"
+  }
+ ],
+ "package": {
+  "name": "USON-6 (DRY0006A)",
+  "body_mm": [
+   1.45,
+   1.0,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.275,
+    -0.5,
+    0.35,
+    0.2
+   ],
+   [
+    2,
+    -0.3,
+    0.0,
+    0.3,
+    0.2
+   ],
+   [
+    3,
+    -0.3,
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    4,
+    0.3,
+    0.5,
+    0.3,
+    0.2
+   ],
+   [
+    5,
+    0.3,
+    0.0,
+    0.3,
+    0.2
+   ],
+   [
+    6,
+    0.3,
+    -0.5,
+    0.3,
+    0.2
+   ]
+  ],
+  "loc": "example board layout DRY0006A: pads 0.3 x 0.2 mm (pin 1 0.35 mm), pitch 0.5, rows 0.6 mm apart; body nominal, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "D+",
+   "2": "D-",
+   "3": "ID",
+   "4": "GND",
+   "5": "not connected",
+   "6": "VBUS"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "avalanche",
+    "1",
+    "4"
+   ],
+   [
+    "avalanche",
+    "2",
+    "4"
+   ],
+   [
+    "avalanche",
+    "3",
+    "4"
+   ]
+  ],
+  "lines": [
+   "1",
+   "2",
+   "3"
+  ],
+  "reference": "4"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.5,
+   "cond": "D+, D- and ID pins; the VBUS pin takes 15 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 6.0,
+   "typ": 9.0,
+   "cond": "1 mA, D+, D- and ID pins",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ir_uA": {
+   "typ": 0.1,
+   "max": 0.5,
+   "cond": "2.5 V, VBUS at 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_V": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "8 mA, lower clamp diode of D+, D- and ID",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 0.008,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_ohm": {
+   "typ": 1.2,
+   "cond": "1.5 A, positive pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rdyn_negative_ohm": {
+   "typ": 1.0,
+   "cond": "1 A, negative pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "2.5 V, D+, D- and ID pins",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_at_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vrwm_vbus_V": {
+   "max": 15.0,
+   "cond": "VBUS pin",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbr_vbus_V": {
+   "min": 20.0,
+   "typ": 24.0,
+   "cond": "1 mA, VBUS pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "cj_vbus_pF": {
+   "typ": 11.0,
+   "max": 15.0,
+   "cond": "5 V, VBUS pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 461.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 10.0,
+   "cond": "IEC 61000-4-2 contact discharge, all pins",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 9.0,
+   "cond": "IEC 61000-4-2 air discharge, VBUS pin; 10 kV on D+, D- and ID",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 3.0,
+   "cond": "8/20 us, all pins",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 60.0,
+   "cond": "8/20 us, all pins",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vclamp_V": {
+   "typ": 9.35,
+   "cond": "current pulse of an ESD event as the figure calls it, shape not stated, D+, D- or ID to GND, typical",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "method": "digitized",
+   "note": "Read from the figure; the table has no value."
+  },
+  "vclamp_at_A": {
+   "typ": 1.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 figure"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.2,
+     7.6
+    ],
+    [
+     0.4,
+     7.9
+    ],
+    [
+     0.8,
+     8.0
+    ],
+    [
+     1.0,
+     8.2
+    ],
+    [
+     1.2,
+     8.45
+    ],
+    [
+     1.4,
+     8.8
+    ],
+    [
+     1.6,
+     9.0
+    ],
+    [
+     1.8,
+     9.2
+    ],
+    [
+     1.9,
+     9.35
+    ]
+   ],
+   "cond": "current pulse of an ESD event as the figure calls it, shape not stated, D+, D- or ID to GND, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "read by eye from the rendered page, current levels interpolated along the drawn line, about 0.2 V"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     0.85
+    ],
+    [
+     0.5,
+     0.87
+    ],
+    [
+     1.0,
+     0.855
+    ],
+    [
+     2.0,
+     0.835
+    ],
+    [
+     3.0,
+     0.82
+    ],
+    [
+     4.0,
+     0.815
+    ],
+    [
+     5.0,
+     0.81
+    ]
+   ],
+   "cond": "D+, D- or ID to GND, 27 C, typical, Figure 5",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 figure",
+   "uncertainty": "read by eye from the rendered page, about 0.01 pF"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient temperature range is given (-40 to 85 C)."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No model was looked up: TI offers IBIS or S-parameter files for some of these parts on the product pages."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "vclamp_vs_ipp"
+   ],
+   "says": "p. 6 Figure 3: the voltage axis prints 10 twice, for two successive grid lines.",
+   "used": "the first one, which continues the equal steps from 0; all points read lie below it."
+  }
+ ],
+ "notes": [
+  "The topology and the curves are those of D+, D- and ID. The VBUS pin (6) has its own clamp, whose figures are in vrwm_vbus_V, vbr_vbus_V and cj_vbus_pF; Figure 4 has it at about 15 V from 1.6 A, below its breakdown voltage: it snaps back."
+ ]
+}

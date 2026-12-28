@@ -1,0 +1,236 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XPGDFR-LS-0000-00F01",
+ "manufacturer": "Cree LED",
+ "class": "led",
+ "chips": {
+  "red": [
+   "2",
+   "1"
+  ]
+ },
+ "status": "research record",
+ "summary": "XPGDFR-LS-0000-00F01: power LED, far red, 720 to 740 nm, XP, 3.45 mm square, 3 pads.",
+ "family": "Cree XLamp XP-G3",
+ "variants": [
+  {
+   "mpn": "XPGDWT-01-0000-00LE1",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPGDWT-BS-0000-00PE5",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPGDRY-L1-0000-00601",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPGDPR-LS-0000-00H01",
+   "note": "own record"
+  },
+  {
+   "mpn": "XPGDFR-LS-0000-00F01",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XPG3.pdf",
+   "revision": "REV 21B",
+   "retrieved": "2026-12-25",
+   "sha256": "c5df502089a2e445e3f8cdd878f3741921ed5d01a3597aa1eda305d31423ceb8"
+  }
+ ],
+ "package": {
+  "name": "XP, 3.45 mm square, 3 pads",
+  "body_mm": [
+   3.45,
+   3.45,
+   2.39
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    0,
+    0.5,
+    3.3
+   ],
+   [
+    2,
+    1.4,
+    0,
+    0.5,
+    3.3
+   ],
+   [
+    3,
+    0,
+    0,
+    1.3,
+    3.3
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "K",
+   "2": "A",
+   "3": "PAD"
+  },
+  "src": "ds",
+  "loc": "p. 45 recommended pads; nominal body, maximum height with the dome, p. 44"
+ },
+ "params": {
+  "vf_V": {
+   "typ": 1.8,
+   "max": 2.2,
+   "cond": "350 mA, junction at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 350.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 1500.0,
+   "cond": "no temperature stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vr_max_V": {
+   "max": 1.0,
+   "cond": "no temperature stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vf_tempco_mV_K": {
+   "typ": -1.4,
+   "cond": "no current stated",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "LED junction temperature, characteristics table; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "viewing_angle_deg": {
+   "typ": 130.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_js_K_W": {
+   "typ": 1.4,
+   "cond": "junction to solder point",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "radiant_power_mW": {
+   "min": 500.0,
+   "cond": "350 mA, junction at 25 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "min": 720.0,
+   "max": 740.0,
+   "cond": "350 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     0.0,
+     1500.0
+    ],
+    [
+     70.0,
+     1497.0
+    ],
+    [
+     90.0,
+     1138.0
+    ],
+    [
+     111.0,
+     750.1
+    ],
+    [
+     131.0,
+     370.3
+    ],
+    [
+     149.8,
+     0.0
+    ],
+    [
+     150.3,
+     0.0
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature, junction to ambient 25 K/W",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 26 Thermal Design",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the cathode, 2 the anode. 3 is the centre pad, isolated from both."
+ ],
+ "gaps": [
+  {
+   "key": "ir_uA",
+   "reason": "The sheet prints no reverse current."
+  },
+  {
+   "key": "cj_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "ifp_max_mA",
+   "reason": "The sheet gives no pulse rating."
+  },
+  {
+   "key": "pd_W",
+   "reason": "The sheet prints no power rating: the junction temperature limits it."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "A matter of the board; the sheet gives junction to solder point."
+  },
+  {
+   "key": "temperature_min_C",
+   "reason": "The sheet prints no operating range, only the largest junction temperature."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The sheet prints no operating range, only the largest junction temperature."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "Figure not read: its axes could not be told from the drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

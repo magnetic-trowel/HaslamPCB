@@ -1,0 +1,191 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LESD5D5.0CT1G-ES",
+ "manufacturer": "ElecSuper",
+ "class": "protection",
+ "status": "research record",
+ "summary": "LESD5D5.0CT1G-ES: one-line 5 V, 15 pF bidirectional ESD protector in SOD-523; stand-off 5 V, clamps at 8.5 V typical at 8 A (8/20 us pulse), 15 pF.",
+ "family": "ElecSuper LESD5D5.0CT1G-ES",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/93780bc4af4122f80fd35e78257c691f.pdf?productCode=C5199159",
+   "revision": "LESD5D5.0CT1G-ES, Rev-1.3",
+   "retrieved": "2026-12-25",
+   "sha256": "edabff9b9c5f7cb0b49393cae4ed3ce277838bdf12dd0d3f68a9f4dd8adfad13"
+  }
+ ],
+ "package": {
+  "name": "SOD-523 (ElecSuper)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.73
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.5,
+    0.6
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.5,
+    0.6
+   ]
+  ],
+  "loc": "p. 7 \"Recommended Soldering Footprint\": pads 0.5 x 0.6 mm, centres 1.4 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.8,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 8.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 80.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_1A_V": {
+   "max": 8.0,
+   "cond": "1 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "typ": 7.0
+  },
+  "vclamp_V": {
+   "max": 10.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "typ": 8.5
+  },
+  "vclamp_at_A": {
+   "typ": 8.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     1.0,
+     8.0
+    ],
+    [
+     8.0,
+     10.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maxima",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "cj_vs_vr",
+   "reason": "The sheet has no capacitance figure."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ],
+ "notes": []
+}

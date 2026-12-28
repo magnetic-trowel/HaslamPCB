@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESDBL5V0Y1",
+ "manufacturer": "JCET",
+ "class": "protection",
+ "status": "research record",
+ "summary": "ESDBL5V0Y1: one-line 5 V, 12 pF bidirectional ESD protection diode in 1.0 x 0.6 mm; stand-off 5 V, clamps at 10 V max at 4 A (8/20 us pulse), 12 pF.",
+ "family": "JCET ESDBL5V0Y1",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c79930295bb328715797a7fb9efc955.pdf?productCode=C192163",
+   "revision": "ESDBL5V0Y1, B,Aug,2017",
+   "retrieved": "2026-12-25",
+   "sha256": "a17e3d5b2f687ad6db752b21d715329c03b87021214d97a2bf444c31e55064d4"
+  }
+ ],
+ "package": {
+  "name": "WBFBP-02C-A (JCET)",
+  "body_mm": [
+   1.0,
+   0.6,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.315,
+    0,
+    0.52,
+    0.55
+   ],
+   [
+    2,
+    0.315,
+    0,
+    0.52,
+    0.55
+   ]
+  ],
+  "loc": "p. 5 \"WBFBP-02C-A Suggested Pad Layout\": pads 0.520 x 0.550 mm, centres 0.630 mm apart; body middles, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 5.8,
+   "max": 8.3,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 0.1,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 12.0,
+   "max": 15.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ipp_A": {
+   "max": 4.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 40.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 contact model",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 25.0,
+   "cond": "IEC 61000-4-2 air model",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature, maximum ratings; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vclamp_V": {
+   "max": 10.0,
+   "cond": "8/20 us pulse, maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vclamp_at_A": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     0.001,
+     7.05
+    ],
+    [
+     4.0,
+     10.0
+    ]
+   ],
+   "cond": "8/20 us pulse, maximum; the first point is the middle of the breakdown voltage limits at its test current, not a pulse",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     11.74
+    ],
+    [
+     0.0877,
+     11.35
+    ],
+    [
+     0.1701,
+     11.08
+    ],
+    [
+     0.285,
+     10.76
+    ],
+    [
+     0.4197,
+     10.45
+    ],
+    [
+     0.6183,
+     10.15
+    ],
+    [
+     0.8265,
+     9.968
+    ],
+    [
+     1.98,
+     9.321
+    ],
+    [
+     3.267,
+     8.728
+    ],
+    [
+     3.917,
+     8.494
+    ],
+    [
+     6.0,
+     7.869
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": [
+  "The clamping figure is lower: 6.6 V at 1 A and 7.5 V at 4 A."
+ ]
+}

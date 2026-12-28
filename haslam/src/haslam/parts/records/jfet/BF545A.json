@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BF545A",
+ "manufacturer": "NXP",
+ "class": "jfet",
+ "polarity": "N",
+ "status": "research record",
+ "summary": "BF545A: N-channel JFET, 30 V, SOT-23-3 (TO-236AB, NXP SOT23).",
+ "family": "NXP BF545, N-channel JFET",
+ "variants": [
+  {
+   "mpn": "BF545A",
+   "note": "this record"
+  },
+  {
+   "mpn": "BF545B",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/BF545A_BF545B_BF545C.pdf",
+   "revision": "Rev. 4 — 15 September 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "3cc7ce396b6156620e9170b42bf4f35183247eecc994dd9e6e4adfe73cc04f18"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (TO-236AB, NXP SOT23)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.1
+  ],
+  "pins": {
+   "1": "S",
+   "2": "D",
+   "3": "G"
+  },
+  "src": "ds",
+  "loc": "p. 12 package outline, body the middle of the limits, height maximum"
+ },
+ "params": {
+  "vgd_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum, gate to drain and source, reverse",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ig_max_mA": {
+   "max": 10.0,
+   "cond": "absolute maximum, forward gate current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vgs_off_V": {
+   "min": 0.4,
+   "max": 2.2,
+   "cond": "VDS 15 V, ID 200 µA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "idss_mA": {
+   "min": 2.0,
+   "max": 6.5,
+   "cond": "VDS 15 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "igss_nA": {
+   "typ": 0.0005,
+   "max": 1.0,
+   "cond": "VGS 20 V reverse, VDS 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gfs_S": {
+   "min": 0.003,
+   "max": 0.0065,
+   "cond": "VDS 15 V, VGS 0",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ciss_pF": {
+   "typ": 3.0,
+   "cond": "VDS 15 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "crss_pF": {
+   "typ": 0.9,
+   "cond": "VDS 15 V, VGS 0, 1 MHz",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.25,
+   "cond": "ambient up to 25 C, on a printed board",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 500.0,
+   "cond": "junction to ambient, on a printed board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "curves": {
+  "id_vs_vgs": {
+   "x": "vgs_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     4.496
+    ],
+    [
+     0.1818,
+     3.784
+    ],
+    [
+     0.3485,
+     3.144
+    ],
+    [
+     0.5039,
+     2.576
+    ],
+    [
+     0.6481,
+     2.081
+    ],
+    [
+     0.7811,
+     1.657
+    ],
+    [
+     0.9028,
+     1.305
+    ],
+    [
+     1.013,
+     1.026
+    ],
+    [
+     1.113,
+     0.8185
+    ],
+    [
+     1.205,
+     0.656
+    ],
+    [
+     1.383,
+     0.3833
+    ],
+    [
+     1.551,
+     0.1808
+    ],
+    [
+     1.631,
+     0.1058
+    ],
+    [
+     1.784,
+     0.0
+    ]
+   ],
+   "cond": "VDS 15 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig 7",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "id_vs_vds": {
+   "x": "vds_V",
+   "y": "id_mA",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2219,
+     0.8767
+    ],
+    [
+     0.5023,
+     1.64
+    ],
+    [
+     0.8309,
+     2.297
+    ],
+    [
+     1.208,
+     2.849
+    ],
+    [
+     1.632,
+     3.296
+    ],
+    [
+     2.106,
+     3.638
+    ],
+    [
+     2.627,
+     3.874
+    ],
+    [
+     3.196,
+     4.005
+    ],
+    [
+     3.899,
+     4.082
+    ],
+    [
+     5.966,
+     4.23
+    ],
+    [
+     8.912,
+     4.37
+    ],
+    [
+     14.98,
+     4.566
+    ]
+   ],
+   "cond": "VGS 0, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Fig 6",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_ohm",
+   "reason": "Only over the cut-off voltage, in Fig 5."
+  },
+  {
+   "key": "noise_nV_rtHz",
+   "reason": "Only in a figure."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws the case without a land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

@@ -1,0 +1,1124 @@
+# defaults
+maker: Micro Commercial
+
+# 2N7002DW-TP
+file: lcsc/C194045
+polarity: N
+package: MCC_SOT363_DUAL
+pkg_page: 1
+revision: Rev.4-2-02272024
+family: Micro Commercial 2N7002 series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'tol': 0.02, 'crossing': 'vertices', 'ends': {(4, 59, 367): (('linear!', 0, 60), ('log!', 1, 100))}, 'vgs_current': 'ID 0.5 A', 'vgs_t': (25, 125), 'diode_t': (100, 25), 'temp': '10/0.3', 'gate_at': 'VDS 25 V, ID 0.5 A', 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-Source Voltage (Fig. 4)'), 'diode': (3, 4, 'Diode Forward Voltage (Fig. 5)'), 'rds_t': (4, 0, 'On-Resistance vs. Temperature (Fig.7)'), 'gate': (4, 1, 'Gate Charge (Fig. 8)'), 'cap': (4, 2, 'Capacitance (Fig. 9)')}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//340|0.001|continuous, TA 25 C
+id_100C_A|1|//215|0.001|continuous, TA 100 C
+idm_A|1|//1.36|1|pulsed
+pd_W|1|//300|0.001|TA 25 C, from the junction-to-ambient resistance
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1|VGS 20 V, VDS 0 V
+idss_uA|2|//80|0.001|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/1.1/2.5|1000|VGS 10 V, ID 0.3 A, TJ 25 C
+rds_on_4V5_mohm|2|/1.3/3|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+body_diode_vf_V|2|0.55//1.2|1|IS 0.115 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/25.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.2/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/1.1/|1|VDS 25 V, ID 0.5 A, VGS 10 V
+qgs_nC|2|/0.19/|1|VDS 25 V, ID 0.5 A, VGS 10 V
+qgd_nC|2|/0.25/|1|VDS 25 V, ID 0.5 A, VGS 10 V
+td_on_ns|2|/2.3/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+tr_ns|2|/2.7/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+td_off_ns|2|/6.3/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+tf_ns|2|/3/|1|VDS 25 V, VGS 10 V, ID 0.5 A, RG 25 ohm
+trr_ns|2|/9.4/|1|IF 0.5 A, di/dt 100 A/us
+qrr_nC|2|/3.1/|1|IF 0.5 A, di/dt 100 A/us
+rg_ohm|2|/4.1/|1|f 1 MHz
+is_A|2|//115|0.001|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//415|1|junction to ambient, steady state, 1 in square of 2 oz Cu, FR-4
+
+# BSS138AKDW-TP
+file: lcsc/C779245
+polarity: N
+package: MCC_SOT363_DUAL_21
+pkg_page: 1
+revision: Rev.3-2-08012020
+family: Micro Commercial BSS138 series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_current': 'ID 0.5 A', 'vgs_t': (25, 100), 'diode_t': (100, 25), 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 3 and the table disagree (at 10 V and 0.5 A: figure 895 mohm, table 1.9 ohm typical); the curves are left out.', 'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}, 'figures': {'diode': (3, 4, 'Diode Forward Voltage (Fig. 5)')}}
+vds_max_V|1|//50|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//0.22|1|continuous, temperature not stated
+pd_W|1|//0.35|1|temperature not stated
+bvdss_V|2|50//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.8/1.0/1.45|1|VDS = VGS, ID 250 uA
+igss_nA|2|//10|1000|VGS 20 V, VDS 0 V
+idss_uA|2|//1.0|1|VDS 48 V, VGS 0 V
+rds_on_mohm|2|/1.9/3|1000|VGS 10 V, ID 0.5 A, TJ 25 C
+rds_on_4V5_mohm|2|/2.4/4|1000|VGS 4.5 V, ID 0.2 A, TJ 25 C
+gfs_S|2|100//|0.001|VDS 10 V, ID 0.2 A
+body_diode_vf_V|2|0.5//1.3|1|IS 0.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/22.8/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/3.5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/2.9/|1|VDS 25 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/3.8/|1|VDS 30 V, VGS 10 V, ID 0.5 A, RL 60 ohm, RG 25 ohm
+td_off_ns|2|/19/|1|VDS 30 V, VGS 10 V, ID 0.5 A, RL 60 ohm, RG 25 ohm
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//357|1|junction to ambient
+
+# MCAC100N08Y-TP
+file: lcsc/C3288281
+polarity: N
+package: MCC_DFN5060
+pkg_page: 1
+revision: Rev.4-1-11162023
+family: Micro Commercial MCAC series Split Gate Trench MOSFET
+curves: {'ends': {(3, 86, 603): (('linear!', 0, 80), ('log!', 10, 10000))}, 'gate_at': 'VDS 40 V, ID 50 A', 'temp': '10/20', 'diode_t': (125, 25), 'figures': {'cap': (3, 4, 'Capacitance (Fig.5)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//80|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//100|1|continuous, TC 25 C
+id_tc100_A|1|//63|1|continuous, TC 100 C
+idm_A|1|//400|1|pulsed
+pd_tc25_W|1|//152|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//600|0.001|single pulse, L 3 mH
+bvdss_V|2|80//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/3/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 80 V, VGS 0 V
+rds_on_mohm|2|/3.6/4.5|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|/0.8/1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5492/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/834/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/57/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/75/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgs_nC|2|/25/|1|VDS 40 V, ID 50 A, VGS 10 V
+qgd_nC|2|/15/|1|VDS 40 V, ID 50 A, VGS 10 V
+td_on_ns|2|/20/|1|VDS 40 V, VGS 10 V, RG 3 ohm
+tr_ns|2|/41/|1|VDS 40 V, VGS 10 V, RG 3 ohm
+td_off_ns|2|/41/|1|VDS 40 V, VGS 10 V, RG 3 ohm
+tf_ns|2|/18.6/|1|VDS 40 V, VGS 10 V, RG 3 ohm
+trr_ns|2|/55/|1|IF 50 A, di/dt 100 A/us
+qrr_nC|2|/75/|1|IF 50 A, di/dt 100 A/us
+rg_ohm|2|/2/|1|f 1 MHz
+is_A|2|//100|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//40.7|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//0.82|1|junction to case
+
+# MCAC25P10YHE3-TP
+file: lcsc/C6666237
+polarity: P
+package: MCC_DFN5060
+pkg_page: 1
+revision: Rev.3-3-04092022
+family: Micro Commercial MCAC series Split Gate Trench MOSFET
+curves: {'ends': {(3, 355, 590): (('linear!', 0, 50), ('linear!', 0, 10))}, 'temp': '10/?', 'figures': {'rds_t': (3, 3, 'On-Resistance vs. Temperature (Fig.4)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)')}, 'skip': {'cap': 'The capacitance figure on p. 3 could not be read curve by curve.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//25|1|continuous, temperature not stated
+idm_A|1|//80|1|pulsed
+pd_tc25_W|1|//70|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//162|0.001|single pulse, L 1 mH
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/42/55|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/45/60|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|/0.9/1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2200/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/220/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/20/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/40/|1|VDS 50 V, ID 12.5 A, VGS 10 V
+qgs_nC|2|/8/|1|VDS 50 V, ID 12.5 A, VGS 10 V
+qgd_nC|2|/9/|1|VDS 50 V, ID 12.5 A, VGS 10 V
+td_on_ns|2|/15/|1|VDS 50 V, VGS 10 V, ID 12.5 A, RG 6 ohm
+tr_ns|2|/40/|1|VDS 50 V, VGS 10 V, ID 12.5 A, RG 6 ohm
+td_off_ns|2|/105/|1|VDS 50 V, VGS 10 V, ID 12.5 A, RG 6 ohm
+tf_ns|2|/110/|1|VDS 50 V, VGS 10 V, ID 12.5 A, RG 6 ohm
+trr_ns|2|/100/|1|IF 12.5 A, di/dt 100 A/us
+qrr_nC|2|/280/|1|IF 12.5 A, di/dt 100 A/us
+is_A|2|//25|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_10s_K_W|1|//20|1|junction to ambient, t < 10 s, 1 in square of 2 oz Cu, FR-4
+theta_ja_K_W|1|//50|1|junction to ambient, steady state, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.8|1|junction to case
+
+# MCAC60N10Y-TP
+file: lcsc/C3277744
+polarity: N
+package: MCC_DFN5060
+pkg_page: 1
+revision: Rev.4-1-07092023
+family: Micro Commercial MCAC series Split Gate Trench MOSFET
+curves: {'ends': {(3, 89, 597): (('linear!', 0, 100), ('log!', 1, 10000))}, 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 50 V, ID 25 A', 'temp': '10/20', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig. 3)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//60|1|continuous, TC 25 C
+idm_A|1|//240|1|pulsed
+pd_tc25_W|1|//88|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//200|0.001|single pulse, L 1 mH
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.2/2.8/3.4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/7.2/8.6|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2346/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/832/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/13/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/31/|1|VDS 50 V, ID 25 A, VGS 10 V
+qgs_nC|2|/9.6/|1|VDS 50 V, ID 25 A, VGS 10 V
+qgd_nC|2|/4.2/|1|VDS 50 V, ID 25 A, VGS 10 V
+td_on_ns|2|/13/|1|VDS 50 V, VGS 10 V, ID 25 A, RG 2.2 ohm
+tr_ns|2|/4/|1|VDS 50 V, VGS 10 V, ID 25 A, RG 2.2 ohm
+td_off_ns|2|/22/|1|VDS 50 V, VGS 10 V, ID 25 A, RG 2.2 ohm
+tf_ns|2|/4/|1|VDS 50 V, VGS 10 V, ID 25 A, RG 2.2 ohm
+trr_ns|2|/51.8/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/84/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/0.68/|1|f 1 MHz
+is_A|2|//60|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, steady state, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.42|1|junction to case
+id_tc100_A|1|//38|1|continuous, TC 100 C
+
+# MCAC80N10Y-TP
+file: lcsc/C3288284
+polarity: N
+package: MCC_DFN5060
+pkg_page: 1
+revision: Rev.4-1-12282023
+family: Micro Commercial MCAC series Split Gate Trench MOSFET
+curves: {'vgs_current': 'ID 40 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 50 V, ID 40 A', 'temp': '10/40', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig.3)'), 'cap': (3, 4, 'Capacitance (Fig.5)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//80|1|continuous, TC 25 C
+id_tc100_A|1|//50.6|1|continuous, TC 100 C
+idm_A|1|//320|1|pulsed
+pd_tc25_W|1|//89|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//64|0.001|single pulse, L 0.5 mH
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/2/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/3.7/4.3|1|VGS 10 V, ID 40 A, TJ 25 C
+rds_on_4V5_mohm|2|/4.9/6.3|1|VGS 4.5 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 40 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3375/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/636/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/8.5/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/70/|1|VDS 50 V, ID 40 A, VGS 10 V
+qgs_nC|2|/12/|1|VDS 50 V, ID 40 A, VGS 10 V
+qgd_nC|2|/25/|1|VDS 50 V, ID 40 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 40 A, RG 2.2 ohm
+tr_ns|2|/102/|1|VDS 50 V, VGS 10 V, ID 40 A, RG 2.2 ohm
+td_off_ns|2|/44/|1|VDS 50 V, VGS 10 V, ID 40 A, RG 2.2 ohm
+tf_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 40 A, RG 2.2 ohm
+trr_ns|2|/40/|1|IF 40 A, di/dt 450 A/us
+qrr_nC|2|/230/|1|IF 40 A, di/dt 450 A/us
+rg_ohm|2|/1.3/|1|f 1 MHz
+is_A|2|//80|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.4|1|junction to case
+
+# MCAC80P06YHE3-TP
+file: lcsc/C22415617
+polarity: P
+package: MCC_DFN5060
+pkg_page: 1
+revision: Rev.4-2-12192023
+family: Micro Commercial MCAC series Split Gate Trench MOSFET
+curves: {'vgs_current': 'ID 40 A', 'gate_at': 'VDS 30 V, ID 20 A', 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (150, 25), 'figures': {'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig. 8)')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 3 states no temperature; it was left out.'}}
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/2.6/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 18 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/6.1/8.0|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5300/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/960/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/36/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/81/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/19/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/18/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/13.2/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+tr_ns|2|/26/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+td_off_ns|2|/134.1/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+tf_ns|2|/58.9/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+trr_ns|2|/57/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/82/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/8/|1|f 1 MHz
+is_A|2|//80|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.04|1|junction to case
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±18|1|temperature not stated
+id_A|1|//80|1|continuous, TC 25 C
+id_tc100_A|1|//50|1|continuous, TC 100 C
+idm_A|1|//320|1|pulsed
+pd_tc25_W|1|//120|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//400|0.001|single pulse, L 2 mH
+
+# MCAC95N06Y-TP
+file: lcsc/C3288282
+polarity: N
+package: MCC_DFN5060
+pkg_page: 1
+revision: Rev.3-5-04092022
+family: Micro Commercial MCAC series Split Gate Trench MOSFET
+curves: {'diode_t': (25,), 'gate_at': 'VDS 50 V, ID 50 A', 'skip': {'rds_t': 'The figure on p. 3 that shows RDS(on) against temperature, in milliohm, was not digitized.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}, 'figures': {'diode': (3, 1, 'Diode Forward Voltage (Fig. 2)'), 'cap': (3, 3, 'Capacitance (Fig. 4)'), 'gate': (3, 4, 'Gate Charge (Fig. 5)')}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//95|1|continuous, TC 25 C
+id_tc100_A|1|//60|1|continuous, TC 100 C
+idm_A|1|//390|1|pulsed
+eas_J|1|//500|0.001|single pulse, L 0.5 mH
+pd_tc25_W|1|//120|1|TC 25 C, from the junction-to-case resistance
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.8/2.2|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/2.1/2.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/2.7/3.4|1|VGS 4.5 V, ID 15 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5950/|1|VDS 25 V, VGS 0 V, f 0.1 MHz
+coss_pF|2|/1250/|1|VDS 25 V, VGS 0 V, f 0.1 MHz
+crss_pF|2|/85/|1|VDS 25 V, VGS 0 V, f 0.1 MHz
+qg_nC|2|/93/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgs_nC|2|/17/|1|VDS 50 V, ID 50 A, VGS 10 V
+qgd_nC|2|/14/|1|VDS 50 V, ID 50 A, VGS 10 V
+td_on_ns|2|/22.5/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+tr_ns|2|/6.7/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+td_off_ns|2|/80.3/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+tf_ns|2|/26.9/|1|VDS 30 V, VGS 10 V, ID 25 A, RG 2 ohm
+trr_ns|2|/68/|1|IF 25 A, di/dt 100 A/us
+qrr_nC|2|/73/|1|IF 25 A, di/dt 100 A/us
+is_A|2|//95|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//20|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.04|1|junction to case
+
+# MCACD20N10Y-TP
+file: lcsc/C19988006
+polarity: N
+package: MCC_DFN5060_DUAL
+pkg_page: 1
+revision: Rev.4-2-12262023
+family: Micro Commercial MCACD series Split Gate Trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'ends': {(3, 79, 591): (('linear!', 0, 100), ('log!', 0.1, 10000))}, 'vgs_current': 'ID 15 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 50 V, ID 20 A', 'temp': '10/20', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig. 3)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//20|1|continuous, TC 25 C
+id_tc100_A|1|//12.6|1|continuous, TC 100 C
+idm_A|1|//80|1|pulsed
+pd_tc25_W|1|//31|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//64|0.001|single pulse, L 0.5 mH
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/17.6/22|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_4V5_mohm|2|/21/27|1|VGS 4.5 V, ID 7 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1202/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/632/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/15/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgs_nC|2|/4.2/|1|VDS 50 V, ID 10 A, VGS 10 V
+qgd_nC|2|/2.5/|1|VDS 50 V, ID 10 A, VGS 10 V
+td_on_ns|2|/27/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/14/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/25/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/12.8/|1|VDS 50 V, VGS 10 V, ID 10 A, RG 3 ohm
+trr_ns|2|/27/|1|IF 10 A, di/dt 100 A/us
+qrr_nC|2|/32/|1|IF 10 A, di/dt 100 A/us
+rg_ohm|2|/2.0/|1|f 1 MHz
+is_A|2|//20|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//45|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//4|1|junction to case
+
+# MCG50P03-TP
+file: lcsc/C3277708
+polarity: P
+package: MCC_DFN3333
+pkg_page: 1
+revision: Rev.3-4-12262022
+family: Micro Commercial MCG series Trench Power LV MOSFET
+curves: {'temp': '10/?', 'figures': {'rds_t': (3, 3, 'On-Resistance vs. Temperature (Fig. 4)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//30|1|temperature not stated
+vgs_max_V|1|//±25|1|temperature not stated
+id_A|1|//50|1|continuous, temperature not stated
+idm_A|1|//200|1|pulsed
+eas_J|1|//73|0.001|single pulse
+pd_tc25_W|1|//83|1|case: 83 W x 1.5 K/W + 25 C is the 150 C limit; temperature not stated
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.8/2.8|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 25 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/5.0/6.2|1|VGS 10 V, ID 15 A, TJ 25 C
+rds_on_4V5_mohm|2|/6.9/11|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/6464/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/779/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/477/|1|VDS 15 V, VGS 0 V, f 1 MHz
+qg_nC|2|/111.7/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgs_nC|2|/21.1/|1|VDS 15 V, ID 20 A, VGS 10 V
+qgd_nC|2|/22.9/|1|VDS 15 V, ID 20 A, VGS 10 V
+td_on_ns|2|/15/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/79/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/136/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/80/|1|VDS 15 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|2|/24/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/8.5/|1|IF 20 A, di/dt 100 A/us
+is_A|2|//50|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_jc_K_W|1|//1.5|1|junction to case
+
+# MCG60N06YHE3-TP
+file: lcsc/C26691506
+polarity: N
+package: MCC_DFN3333
+pkg_page: 1
+revision: Rev.4-1-07032023
+family: Micro Commercial MCG series Split Gate Trench MOSFET
+curves: {'ends': {(3, 77, 595): (('linear!', 0, 60), ('log!', 1, 10000))}, 'vgs_current': 'ID 20 A', 'vgs_t': (25, 175), 'gate_at': 'VDS 30 V, ID 20 A', 'temp': '10/20', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig. 3)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//60|1|continuous, TC 25 C
+id_tc100_A|1|//42|1|continuous, TC 100 C
+idm_A|1|//240|1|pulsed
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.6/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 48 V, VGS 0 V
+rds_on_mohm|2|/4.6/6.0|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/6.4/8.3|1|VGS 4.5 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1666/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/500/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/18/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/34.5/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/4.6/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/9.2/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/8.9/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 3 ohm
+tr_ns|2|/10.6/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 3 ohm
+td_off_ns|2|/29.5/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 3 ohm
+tf_ns|2|/12.4/|1|VDS 30 V, VGS 10 V, ID 10 A, RG 3 ohm
+trr_ns|2|/37/|1|IF 20 A, di/dt 100 A/us
+qrr_nC|2|/32/|1|IF 20 A, di/dt 100 A/us
+rg_ohm|2|/1.6/|1|f 1 MHz
+is_A|2|//60|1|continuous body diode current
+tj_max_C|1|-55//175|1|operating junction temperature
+theta_ja_K_W|1|//60|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//2.5|1|junction to case
+pd_tc25_W|1|//60|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//144|0.001|single pulse, L 1 mH
+
+# MCM2301-TP
+file: lcsc/C3288247
+polarity: P
+package: MCC_DFN2020_DUAL
+pkg_page: 1
+revision: Rev.4-1-12192023
+family: Micro Commercial MCM series Trench Power LV MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'tol': 0.02, 'crossing': 'vertices', 'ends': {(3, 94, 593): (('linear!', 0, 20), ('log!', 10, 1000))}, 'vgs_current': 'ID 1.9 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 6 V, ID 2.8 A', 'temp': '4.5/1.9', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig.3)'), 'cap': (3, 4, 'Capacitance (Fig.5)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)')}, 'skip': {'gate': 'The gate-charge figure on p. 3 and the table disagree (gate charge: figure 3.385, table 5.8); the curve is left out.'}}
+vds_max_V|1|//20|1|temperature not stated
+vgs_max_V|1|//±10|1|temperature not stated
+id_A|1|//3.8|1|continuous, TA 25 C
+id_70C_A|1|//3|1|continuous, TA 70 C
+idm_A|1|//15.2|1|pulsed
+pd_W|1|//1.4|1|TA 25 C, from the junction-to-ambient resistance
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5/0.7/0.9|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/44/55|1|VGS 4.5 V, ID 1.9 A, TJ 25 C
+rds_on_2V5_mohm|2|/59/75|1|VGS 2.5 V, ID 1.9 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 1.9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/492/|1|VDS 6 V, VGS 0 V, f 1 MHz
+coss_pF|2|/83/|1|VDS 6 V, VGS 0 V, f 1 MHz
+crss_pF|2|/70/|1|VDS 6 V, VGS 0 V, f 1 MHz
+qg_nC|2|/5.8/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgs_nC|2|/0.8/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+qgd_nC|2|/1.2/|1|VDS 6 V, ID 2.8 A, VGS 4.5 V
+td_on_ns|2|/8/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tr_ns|2|/8/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+td_off_ns|2|/54/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+tf_ns|2|/21/|1|VDS 6 V, VGS 4.5 V, ID 1 A, RG 6 ohm
+trr_ns|2|/27/|1|IF 1.9 A, di/dt 100 A/us
+qrr_nC|2|/12/|1|IF 1.9 A, di/dt 100 A/us
+rg_ohm|2|/14/|1|f 1 MHz
+is_A|2|//3.8|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//89|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+
+# MCQ05P10Y-TP
+file: lcsc/C3289860
+polarity: P
+package: MCC_SO8
+pkg_page: 1
+revision: Rev.4-1-05252023
+family: Micro Commercial MCQ series Split Gate Trench MOSFET
+curves: {'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 3 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 50 V, ID 5 A', 'temp_drive': 'the figure states no VGS or ID', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig. 3)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig. 8)')}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//4.5|1|continuous, TA 25 C
+id_100C_A|1|//2.8|1|continuous, TA 100 C
+idm_A|1|//18|1|pulsed
+pd_W|1|//1.6|1|TA 25 C, from the junction-to-ambient resistance
+eas_J|1|//56|0.001|single pulse, L 0.5 mH
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/83/110|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|/95/120|1|VGS 4.5 V, ID 2 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1062/|1|VDS 50 V, VGS 0 V, f 1 MHz
+coss_pF|2|/112/|1|VDS 50 V, VGS 0 V, f 1 MHz
+crss_pF|2|/8.7/|1|VDS 50 V, VGS 0 V, f 1 MHz
+qg_nC|2|/19/|1|VDS 50 V, ID 5 A, VGS 10 V
+qgs_nC|2|/3/|1|VDS 50 V, ID 5 A, VGS 10 V
+qgd_nC|2|/3.5/|1|VDS 50 V, ID 5 A, VGS 10 V
+td_on_ns|2|/7.4/|1|VDS 50 V, VGS 10 V, ID 5 A, RG 6 ohm
+tr_ns|2|/9.3/|1|VDS 50 V, VGS 10 V, ID 5 A, RG 6 ohm
+td_off_ns|2|/58/|1|VDS 50 V, VGS 10 V, ID 5 A, RG 6 ohm
+tf_ns|2|/19/|1|VDS 50 V, VGS 10 V, ID 5 A, RG 6 ohm
+trr_ns|2|/40/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/80/|1|IF 5 A, di/dt 100 A/us
+rg_ohm|2|/9.8/|1|f 1 MHz
+is_A|2|//4.5|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//75|1|junction to ambient, steady state, 1 in square of 2 oz Cu, FR-4
+theta_jl_K_W|1|//24|1|junction to lead
+
+# MCQ07P06Y-TP
+file: lcsc/C19988017
+polarity: P
+package: MCC_SO8
+pkg_page: 1
+revision: Rev.4-1-11252023
+family: Micro Commercial MCQ series Split Gate Trench MOSFET
+curves: {'vgs_current': 'ID 6 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 30 V', 'temp': '10/6', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig.3)'), 'cap': (3, 4, 'Capacitance (Fig.5)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)')}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//7|1|continuous, TA 25 C
+id_100C_A|1|//4.4|1|continuous, TA 100 C
+idm_A|1|//28|1|pulsed
+pd_W|1|//2.2|1|TA 25 C, from the junction-to-ambient resistance
+eas_J|1|//90|0.001|single pulse, L 0.5 mH
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.3/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/35/47|1|VGS 10 V, ID 6 A, TJ 25 C
+rds_on_4V5_mohm|2|/45/60|1|VGS 4.5 V, ID 3 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 6 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1052/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/353/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/10/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/18/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgs_nC|2|/3.4/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgd_nC|2|/2.8/|1|VDS 30 V, ID 3 A, VGS 10 V
+td_on_ns|2|/9/|1|VDS 30 V, VGS 10 V, ID 3.5 A, RG 6 ohm
+tr_ns|2|/4.7/|1|VDS 30 V, VGS 10 V, ID 3.5 A, RG 6 ohm
+td_off_ns|2|/58/|1|VDS 30 V, VGS 10 V, ID 3.5 A, RG 6 ohm
+tf_ns|2|/20/|1|VDS 30 V, VGS 10 V, ID 3.5 A, RG 6 ohm
+trr_ns|2|/24.8/|1|IF 3 A, di/dt 100 A/us
+qrr_nC|2|/16.7/|1|IF 3 A, di/dt 100 A/us
+rg_ohm|2|/12/|1|f 1 MHz
+is_A|2|//7|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//56|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+
+# MCQ12N06-TP
+file: lcsc/C5353396
+polarity: N
+package: MCC_SO8
+pkg_page: 1
+revision: Rev.3-5-11152022
+family: Micro Commercial MCQ series Split Gate Trench Power MV MOSFET
+curves: {'diode_t': (125, 25), 'temp': '10/12 4.5/12', 'gate_at': 'VDS 30 V, ID 12 A', 'figures': {'diode': (3, 3, 'Diode Forward Voltage (Fig. 4)'), 'rds_t': (3, 4, 'On-Resistance vs. Temperature (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//12|1|continuous, temperature not stated
+pd_W|1|//3.1|1|temperature not stated
+bvdss_V|2|60/65/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.1/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 60 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/8.2/9.0|1|VGS 10 V, ID 12 A, TJ 25 C
+rds_on_4V5_mohm|2|/10.5/13|1|VGS 4.5 V, ID 12 A, TJ 25 C
+gfs_S|2|30//|1|VDS 5 V, ID 12 A
+body_diode_vf_V|2|/0.83/0.99|1|IS 12 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1988/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/470/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/14/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/31/|1|VDS 30 V, ID 12 A, VGS 10 V
+qg_4V5_nC|2|/16/|1|VDS 30 V, ID 12 A, VGS 4.5 V
+qgd_nC|2|/5.0/|1|VDS 30 V, ID 12 A, VGS 10 V
+td_on_ns|2|/10.5/|1|VDS 15 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+tr_ns|2|/4.5/|1|VDS 15 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+td_off_ns|2|/29.5/|1|VDS 15 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+tf_ns|2|/8.0/|1|VDS 15 V, VGS 10 V, RL 2.5 ohm, RG 3 ohm
+trr_ns|2|/17/|1|IF 12 A, di/dt 500 A/us
+qrr_nC|2|/58/|1|IF 12 A, di/dt 500 A/us
+rg_ohm|2|/1.6/|1|VGS 0 V, VDS 0 V, f 1 MHz
+is_A|2|//12|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//40|1|junction to ambient
+idm_A|1|//48|1|pulsed
+qgs_nC|2|/6.0/|1|VDS 30 V, ID 12 A, VGS 10 V
+
+# MCQ4953-TP
+file: lcsc/C668960
+polarity: P
+package: MCC_SO8_DUAL
+pkg_page: 1
+revision: Rev.3-3-07192019
+family: Micro Commercial MCQ series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 4.3 A', 'diode_t': (25,), 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-Source Voltage (Fig. 4)')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//30|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//5.0|1|continuous, temperature not stated
+pd_W|1|//2.5|1|temperature not stated
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 30 V, VGS 0 V
+rds_on_mohm|2|/50/60|1|VGS 10 V, ID 4.9 A, TJ 25 C
+rds_on_4V5_mohm|2|/66/90|1|VGS 4.5 V, ID 3.7 A, TJ 25 C
+gfs_S|2|6//|1|VDS 10 V, ID 4.9 A
+body_diode_vf_V|2|//1.2|1|IS 1.7 A, VGS 0 V, TJ 25 C
+qg_nC|2|//25|1|VDS 15 V, ID 4.9 A, VGS 10 V
+qgs_nC|2|/4/|1|VDS 15 V, ID 4.9 A, VGS 10 V
+qgd_nC|2|/2/|1|VDS 15 V, ID 4.9 A, VGS 10 V
+td_on_ns|2|//15|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tr_ns|2|//20|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+td_off_ns|2|//80|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tf_ns|2|//40|1|VDS 15 V, VGS 10 V, ID 1 A, RL 15 ohm, RG 6 ohm
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, FR4 board, t < 10 s
+
+# MCU05N60A-TP
+file: lcsc/C779007
+polarity: N
+package: MCC_DPAK_CODED
+pkg_page: 1
+revision: Rev.4-1-08092023
+family: Micro Commercial MCU series Planar Power MOSFET
+curves: {'strokes': 0.9, 'vgs_current': 'ID 2.25 A', 'vgs_t': (25, 100), 'gate_at': 'VDS 300 V, ID 4.5 A', 'temp': '10/2.25', 'diode_t': (100, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig. 3)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}}
+bvdss_V|2|600//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2.0/3.3/4.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 600 V, VGS 0 V
+rds_on_mohm|2|/1.8/2.5|1000|VGS 10 V, ID 2.25 A, TJ 25 C
+body_diode_vf_V|2|//1.4|1|IS 4.5 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/555/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/54/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/5/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/14/|1|VDS 300 V, ID 4.5 A, VGS 10 V
+qgs_nC|2|/2.8/|1|VDS 300 V, ID 4.5 A, VGS 10 V
+qgd_nC|2|/5.3/|1|VDS 300 V, ID 4.5 A, VGS 10 V
+td_on_ns|2|/24/|1|VDS 300 V, VGS 10 V, ID 4.5 A, RG 2.2 ohm
+tr_ns|2|/13/|1|VDS 300 V, VGS 10 V, ID 4.5 A, RG 2.2 ohm
+td_off_ns|2|/18/|1|VDS 300 V, VGS 10 V, ID 4.5 A, RG 2.2 ohm
+tf_ns|2|/22/|1|VDS 300 V, VGS 10 V, ID 4.5 A, RG 2.2 ohm
+trr_ns|2|/224/|1|IF 2.25 A, di/dt 100 A/us
+qrr_nC|2|/1313/|1|IF 2.25 A, di/dt 100 A/us
+rg_ohm|2|/3.2/|1|f 1 MHz
+is_A|2|//4.5|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.3|1|junction to case
+vds_max_V|1|//600|1|temperature not stated
+vgs_max_V|1|//±30|1|temperature not stated
+id_A|1|//4.5|1|continuous, TC 25 C
+id_tc100_A|1|//2.8|1|continuous, TC 100 C
+idm_A|1|//18|1|pulsed
+pd_tc25_W|1|//96|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//210|0.001|single pulse, L 20 mH
+
+# MCU18P10Y-TP
+file: lcsc/C5185851
+polarity: P
+package: MCC_DPAK
+pkg_page: 1
+revision: Rev.3-2-12012020
+family: Micro Commercial MCU series Split Gate Trench MOSFET
+curves: {'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 50 V, ID 5 A', 'figures': {'rds_t': (3, 3, 'On-Resistance vs. Temperature (Fig. 4)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 3 states no temperature; it was left out.'}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//18|1|continuous, TC 25 C
+id_tc100_A|1|//12|1|continuous, TC 100 C
+idm_A|1|//72|1|pulsed
+eas_J|1|//100|0.001|single pulse, L 0.5 mH
+pd_tc25_W|1|//70|1|case: 70 W x 1.75 K/W + 25 C is the 150 C limit; temperature not stated
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.8/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+idss_55C_uA|2|//5|1|VDS 100 V, VGS 0 V, TJ 55 C
+rds_on_mohm|2|/90/110|1|VGS 10 V, ID 10 A, TJ 25 C
+rds_on_4V5_mohm|2|/100/130|1|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|//1.5|1|IS 10 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1050/|1|VDS 80 V, VGS 0 V, f 1 MHz
+coss_pF|2|/97/|1|VDS 80 V, VGS 0 V, f 1 MHz
+crss_pF|2|/18/|1|VDS 80 V, VGS 0 V, f 1 MHz
+qg_nC|2|/20/|1|VDS 50 V, ID 5 A, VGS 10 V
+qgs_nC|2|/3.9/|1|VDS 50 V, ID 5 A, VGS 10 V
+qgd_nC|2|/4.3/|1|VDS 50 V, ID 5 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+tr_ns|2|/30/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+td_off_ns|2|/77/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+tf_ns|2|/81/|1|VDS 50 V, VGS 10 V, RL 2.5 ohm, RG 6 ohm
+trr_ns|2|/70/|1|IF 5 A, di/dt 100 A/us
+qrr_nC|2|/140/|1|IF 5 A, di/dt 100 A/us
+is_A|2|//18|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//105|1|junction to ambient
+theta_jc_K_W|1|//1.75|1|junction to case
+
+# MCU80N06AHE3-TP
+file: lcsc/C24510296
+polarity: N
+package: MCC_DPAK
+pkg_page: 1
+revision: Rev.4-1-02022023
+family: Micro Commercial MCU series Split Gate Trench MOSFET
+curves: {'vgs_t': (25,), 'tol': 0.02, 'crossing': 'vertices', 'ends': {(3, 87, 594): (('linear!', 0, 60), ('log!', 1, 10000))}, 'vgs_current': 'ID 20 A', 'gate_at': 'VDS 30 V, ID 20 A', 'temp': '10/20', 'diode_t': (150, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig. 3)'), 'cap': (3, 4, 'Capacitance (Fig. 5)'), 'gate': (3, 5, 'Gate Charge (Fig. 6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig. 9)')}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//80|1|continuous, TC 25 C
+id_tc100_A|1|//51|1|continuous, TC 100 C
+idm_A|1|//240|1|pulsed
+pd_tc25_W|1|//78|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//144|0.001|single pulse, L 0.5 mH
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.2/1.7/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/5.5/7.5|1|VGS 10 V, ID 20 A, TJ 25 C
+rds_on_4V5_mohm|2|/6.5/10|1|VGS 4.5 V, ID 10 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/2100/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/670/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/30/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/31/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/6/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/5/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+tr_ns|2|/34/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+td_off_ns|2|/26.2/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+tf_ns|2|/45/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 3 ohm
+trr_ns|2|/30/|1|IF 20 A, di/dt 500 A/us
+qrr_nC|2|/18/|1|IF 20 A, di/dt 500 A/us
+rg_ohm|2|/1.5/|1|f 1 MHz
+is_A|2|//80|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, steady state, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.6|1|junction to case
+
+# MCU80P06Y-TP
+file: lcsc/C3277917
+polarity: P
+package: MCC_DPAK
+pkg_page: 1
+revision: Rev.4-1-12202023
+family: Micro Commercial MCU series Split Gate Trench MOSFET
+curves: {'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 20 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 30 V, ID 20 A', 'temp': '10/20', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig.3)'), 'cap': (3, 4, 'Capacitance (Fig.5)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)')}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//80|1|continuous, TC 25 C
+id_tc100_A|1|//50|1|continuous, TC 100 C
+idm_A|1|//320|1|pulsed
+pd_tc25_W|1|//125|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//400|0.001|single pulse, L 2 mH
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/2.6/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|/7/8.4|1|VGS 10 V, ID 20 A, TJ 25 C
+body_diode_vf_V|2|//1.3|1|IS 20 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/5332/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/996/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/40/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/82/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgs_nC|2|/19/|1|VDS 30 V, ID 20 A, VGS 10 V
+qgd_nC|2|/17/|1|VDS 30 V, ID 20 A, VGS 10 V
+td_on_ns|2|/14/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+tr_ns|2|/26/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+td_off_ns|2|/139/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+tf_ns|2|/59/|1|VDS 30 V, VGS 10 V, ID 20 A, RG 1.6 ohm
+trr_ns|2|/46/|1|IF 20 A, di/dt 500 A/us
+qrr_nC|2|/153/|1|IF 20 A, di/dt 500 A/us
+rg_ohm|2|/8/|1|f 1 MHz
+is_A|2|//80|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//50|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1|1|junction to case
+
+# MSJU11N65A-TP
+file: lcsc/C3288409
+polarity: N
+package: MCC_DPAK
+pkg_page: 1
+revision: Rev.4-1-12232023
+family: Micro Commercial MSJU series Super-Junction MOSFET
+curves: {'vgs_current': 'ID 3.2 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 520 V, ID 11 A', 'temp': '10/3.2', 'diode_t': (125, 25), 'skip': {'cap': 'The Ciss and Coss curves of the capacitance figure on p. 3 cross near 25 V; they were not told apart.'}, 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig.3)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)'), 'diode': (4, 2, 'Diode Forward Voltage (Fig.9)')}}
+vds_max_V|1|//650|1|temperature not stated
+vgs_max_V|1|//±30|1|temperature not stated
+id_A|1|//11|1|continuous, TC 25 C
+id_tc100_A|1|//7|1|continuous, TC 100 C
+idm_A|1|//44|1|pulsed
+pd_tc25_W|1|//83|1|TC 25 C, from the junction-to-case resistance
+eas_J|1|//142|0.001|single pulse, L 79 mH
+bvdss_V|2|650//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|2/3.4/4|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 30 V, VDS 0 V
+idss_uA|2|//1|1|VDS 650 V, VGS 0 V
+rds_on_mohm|2|/0.33/0.38|1000|VGS 10 V, ID 3.2 A, TJ 25 C
+body_diode_vf_V|2|//1.4|1|IS 11 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/774/|1|VDS 25 V, VGS 0 V, f 1 MHz
+coss_pF|2|/890/|1|VDS 25 V, VGS 0 V, f 1 MHz
+crss_pF|2|/26/|1|VDS 25 V, VGS 0 V, f 1 MHz
+qg_nC|2|/23/|1|VDS 520 V, ID 11 A, VGS 10 V
+qgs_nC|2|/4.9/|1|VDS 520 V, ID 11 A, VGS 10 V
+qgd_nC|2|/11.7/|1|VDS 520 V, ID 11 A, VGS 10 V
+td_on_ns|2|/46/|1|VDS 325 V, VGS 10 V, ID 11 A, RG 2.2 ohm
+tr_ns|2|/17/|1|VDS 325 V, VGS 10 V, ID 11 A, RG 2.2 ohm
+td_off_ns|2|/50/|1|VDS 325 V, VGS 10 V, ID 11 A, RG 2.2 ohm
+tf_ns|2|/11/|1|VDS 325 V, VGS 10 V, ID 11 A, RG 2.2 ohm
+trr_ns|2|/171/|1|IF 11 A, di/dt 550 A/us
+qrr_nC|2|/4.4/|1000|IF 11 A, di/dt 550 A/us
+rg_ohm|2|/22/|1|f 1 MHz
+is_A|2|//11|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//62.5|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+theta_jc_K_W|1|//1.5|1|junction to case
+
+# SI01P10-TP
+file: lcsc/C5917586
+polarity: P
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.4-1-01242024
+family: Micro Commercial SI01 series Trench MV MOSFET
+curves: {'ends': {(3, 181.4, 409.0): (('linear', -2.0, -10.0), ('linear', 0.0, 4000.0))}, 'vgs_current': 'ID 1 A', 'vgs_t': (25,), 'gate_at': 'VDS 10 V, ID 1 A', 'temp': '10/1', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'On-Resistance vs. Gate-Source Voltage (Fig.3)'), 'cap': (3, 4, 'Capacitance (Fig.5)'), 'gate': (3, 5, 'Gate Charge (Fig.6)'), 'rds_t': (4, 1, 'On-Resistance vs. Temperature (Fig.8)')}}
+vds_max_V|1|//100|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//1|1|continuous, TA 25 C
+id_100C_A|1|//0.63|1|continuous, TA 100 C
+idm_A|1|//4|1|pulsed
+pd_W|1|//0.77|1|TA 25 C, from the junction-to-ambient resistance
+bvdss_V|2|100//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.5/2.2/3.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 100 V, VGS 0 V
+rds_on_mohm|2|/560/800|1|VGS 10 V, ID 1 A, TJ 25 C
+rds_on_4V5_mohm|2|/620/1000|1|VGS 4.5 V, ID 0.5 A, TJ 25 C
+gfs_S|2|/5/|1|VDS 5 V, ID 1 A
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/342/|1|VDS 40 V, VGS 0 V, f 1 MHz
+coss_pF|2|/18.3/|1|VDS 40 V, VGS 0 V, f 1 MHz
+crss_pF|2|/14.3/|1|VDS 40 V, VGS 0 V, f 1 MHz
+qg_nC|2|/7.8/|1|VDS 10 V, ID 1 A, VGS 10 V
+qgs_nC|2|/1.5/|1|VDS 10 V, ID 1 A, VGS 10 V
+qgd_nC|2|/0.98/|1|VDS 10 V, ID 1 A, VGS 10 V
+td_on_ns|2|/6.1/|1|VDS 10 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+tr_ns|2|/2.7/|1|VDS 10 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+td_off_ns|2|/12/|1|VDS 10 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+tf_ns|2|/3.8/|1|VDS 10 V, VGS 10 V, ID 1 A, RG 2.5 ohm
+trr_ns|2|/28/|1|IF 1 A, di/dt 100 A/us
+qrr_nC|2|/40/|1|IF 1 A, di/dt 100 A/us
+rg_ohm|2|/4.6/|1|f 1 MHz
+is_A|2|//1|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//162|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+
+# SI2129DW-TP
+file: lcsc/C17282529
+polarity: P
+package: MCC_SOT363_DUAL
+pkg_page: 1
+revision: Rev.3-2-07192022
+family: Micro Commercial SI2129 series MOSFET; the sheet names no cell technology
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+curves: {'vgs_current': 'ID 1 A', 'diode_t': (150, 25), 'temp_drive': 'the figure states no VGS or ID', 'gate_at': 'VDS 10 V', 'figures': {'rds_t': (3, 5, 'On-Resistance vs. Temperature (Fig. 6)'), 'cap': (4, 0, 'Capacitance (Fig. 7)'), 'gate': (4, 1, 'Gate Charge (Fig. 8)')}, 'skip': {'rds_v': 'The RDS(on) against VGS figure on p. 3 states no temperature; it was left out.'}}
+vds_max_V|1|//20|1|temperature not stated
+vgs_max_V|1|//±10|1|temperature not stated
+id_A|1|//1|1|continuous, temperature not stated
+idm_A|1|//4|1|pulsed
+pd_W|1|//243|0.001|temperature not stated
+bvdss_V|2|20//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.4/0.62/1|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/119/140|1|VGS 4.5 V, ID 1 A, TJ 25 C
+rds_on_2V5_mohm|2|/150/165|1|VGS 2.5 V, ID 0.6 A, TJ 25 C
+rds_on_1V8_mohm|2|/193/250|1|VGS 1.8 V, ID 0.3 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/327/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/62/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/55/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/4.5/|1|VDS 10 V, ID 1 A, VGS 4.5 V
+qgs_nC|2|/0.85/|1|VDS 10 V, ID 1 A, VGS 4.5 V
+qgd_nC|2|/1.4/|1|VDS 10 V, ID 1 A, VGS 4.5 V
+td_on_ns|2|/6/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.5 ohm
+tr_ns|2|/30/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.5 ohm
+td_off_ns|2|/45/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.5 ohm
+tf_ns|2|/46/|1|VDS 10 V, VGS 4.5 V, ID 1 A, RG 2.5 ohm
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//513|1|junction to ambient
+
+# SI2302A-TP
+file: lcsc/C668996
+polarity: N
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.3-1-01012019
+family: Micro Commercial SI2302 series MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/3.6', 'diode_t': (25,), 'figures': {'cap': (3, 2, 'Capacitance (Fig. 3)'), 'rds_t': (3, 3, 'On-Resistance vs. Temperature (Fig. 4)'), 'diode': (3, 5, 'Diode Forward Voltage (Fig. 6)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//20|1|temperature not stated
+vgs_max_V|1|//±8|1|temperature not stated
+id_A|1|//3.0|1|continuous, temperature not stated
+pd_W|1|//1.25|1|temperature not stated
+bvdss_V|2|20//|1|VGS 0 V, ID 10 uA
+vgs_th_V|2|0.65//1.2|1|VDS = VGS, ID 50 uA
+igss_nA|2|//100|1|VGS 8 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/55/72|1|VGS 4.5 V, ID 3.6 A, TJ 25 C
+rds_on_2V5_mohm|2|/82/110|1|VGS 2.5 V, ID 3.1 A, TJ 25 C
+gfs_S|2|/8.5/|1|VDS 5 V, ID 3.6 A
+body_diode_vf_V|2|//1.2|1|IS 0.94 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/237/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/45/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6/10|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgs_nC|2|/1.4/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+qgd_nC|2|/1.8/|1|VDS 10 V, ID 3.6 A, VGS 4.5 V
+td_on_ns|2|/23/45|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RG 6 ohm
+tr_ns|2|/11/30|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RG 6 ohm
+td_off_ns|2|/34/70|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RG 6 ohm
+tf_ns|2|/36/70|1|VDS 10 V, VGS 4.5 V, ID 3.6 A, RG 6 ohm
+is_A|2|//0.94|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//100|1|junction to ambient
+idm_A|1|//10|1|pulsed
+
+# SI2310AHE3-TP
+file: lcsc/C5243799
+polarity: N
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.3-3-08132022
+family: Micro Commercial SI2310 series MOSFET; the sheet names no cell technology
+curves: {'temp_drive': 'the figure states no VGS or ID', 'figures': {'rds_t': (3, 3, 'On-Resistance vs. Temperature (Fig. 4)'), 'gate': (3, 4, 'Gate Charge (Fig. 5)'), 'cap': (3, 5, 'Capacitance (Fig. 6)')}, 'skip': {'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.'}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//3.0|1|continuous, temperature not stated
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.2|1|temperature not stated
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.90//2.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_mohm|2|//100|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_4V5_mohm|2|//120|1|VGS 4.5 V, ID 2 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/409/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/50/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/41/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/10.27/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgs_nC|2|/1.65/|1|VDS 30 V, ID 3 A, VGS 10 V
+qgd_nC|2|/2.11/|1|VDS 30 V, ID 3 A, VGS 10 V
+td_on_ns|2|/3.6/|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 3 ohm
+tr_ns|2|/17.6/|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 3 ohm
+td_off_ns|2|/13/|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 3 ohm
+tf_ns|2|/23/|1|VDS 30 V, VGS 10 V, RL 20 ohm, RG 3 ohm
+qrr_nC|2|/6.99/|1|IF 3 A, di/dt 100 A/us
+trr_ns|2|/32.6/|1|IF 3 A, di/dt 100 A/us
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//105|1|junction to ambient, 1 in square of 2 oz Cu, FR-4
+
+# SI2310B-TP
+file: lcsc/C668999
+polarity: N
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.3-2-10162019
+family: Micro Commercial SI2310 series MOSFET; the sheet names no cell technology
+curves: {'vgs_current': 'ID 3 A', 'diode_t': (25,), 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-Source Voltage (Fig. 4)'), 'diode': (3, 4, 'Diode Forward Voltage (Fig. 5)')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//60|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//3.0|1|continuous, temperature not stated
+idm_A|1|//10|1|pulsed
+pd_W|1|//1.2|1|temperature not stated
+bvdss_V|2|60//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5//1.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 60 V, VGS 0 V
+rds_on_10V_mohm|2|//105|1|VGS 10 V, ID 3 A, TJ 25 C
+rds_on_mohm|2|//125|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|1.4//|1|VDS 15 V, ID 2 A
+body_diode_vf_V|2|//1.2|1|IS 3 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/247/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/34/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/19.5/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/6/|1|VDS 30 V, ID 3 A, VGS 4.5 V
+qgs_nC|2|/1/|1|VDS 30 V, ID 3 A, VGS 4.5 V
+qgd_nC|2|/1.3/|1|VDS 30 V, ID 3 A, VGS 4.5 V
+td_on_ns|2|/6/|1|VDS 30 V, VGS 10 V, ID 1.5 A, RG 1 ohm
+tr_ns|2|/15/|1|VDS 30 V, VGS 10 V, ID 1.5 A, RG 1 ohm
+td_off_ns|2|/15/|1|VDS 30 V, VGS 10 V, ID 1.5 A, RG 1 ohm
+tf_ns|2|/10/|1|VDS 30 V, VGS 10 V, ID 1.5 A, RG 1 ohm
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//105|1|junction to ambient, 1 in x 0.85 in FR-4 board
+
+# SI3401AHE3-TP
+file: lcsc/C3289971
+polarity: P
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.3-5-07252022
+family: Micro Commercial SI3401 series MOSFET; the sheet names no cell technology
+curves: {'tol': 0.02, 'crossing': 'vertices', 'vgs_current': 'ID 4.2 A', 'vgs_t': (25, 100), 'diode_t': (100, 75, 25), 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-Source Voltage (Fig. 4)')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//30|1|temperature not stated
+vgs_max_V|1|//±12|1|temperature not stated
+id_A|1|//4.4|1|continuous, temperature not stated
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.2|1|temperature not stated
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.7//1.3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 12 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/41/60|1|VGS 10 V, ID 4.2 A, TJ 25 C
+rds_on_4V5_mohm|2|/47/70|1|VGS 4.5 V, ID 4 A, TJ 25 C
+rds_on_2V5_mohm|2|/61/85|1|VGS 2.5 V, ID 1 A, TJ 25 C
+gfs_S|2|7//|1|VDS 5 V, ID 5 A
+body_diode_vf_V|2|//1|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/1050/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/127/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/85/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|//6.5|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tr_ns|2|//3.5|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+td_off_ns|2|//40|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tf_ns|2|//13|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 6 ohm
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//104|1|junction to ambient
+
+# SI3407-TP
+file: lcsc/C669006
+polarity: P
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.3-2-03032020
+family: Micro Commercial SI3407 series MOSFET; the sheet names no cell technology
+curves: {'vgs_t': (25,), 'vgs_current': 'ID 4.1 A', 'diode_t': (25,), 'figures': {'rds_v': (3, 3, 'On-Resistance vs. Gate-Source Voltage (Fig. 4)'), 'diode': (3, 4, 'Diode Forward Voltage (Fig. 5)')}, 'skip': {'rds_t': 'No RDS(on) against temperature figure of the sheet could be read.', 'cap': 'No capacitance figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//30|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//4.1|1|continuous, temperature not stated
+pd_W|1|//1.3|1|temperature not stated
+bvdss_V|2|30//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1/1.4/3|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 24 V, VGS 0 V
+rds_on_mohm|2|/50/60|1|VGS 10 V, ID 4.1 A, TJ 25 C
+rds_on_4V5_mohm|2|/68/87|1|VGS 4.5 V, ID 3 A, TJ 25 C
+gfs_S|2|5.5//|1|VDS 5 V, ID 4 A
+body_diode_vf_V|2|//1.0|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/700/|1|VDS 15 V, VGS 0 V, f 1 MHz
+coss_pF|2|/120/|1|VDS 15 V, VGS 0 V, f 1 MHz
+crss_pF|2|/75/|1|VDS 15 V, VGS 0 V, f 1 MHz
+td_on_ns|2|/8.6/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tr_ns|2|/5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+td_off_ns|2|/28.2/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tf_ns|2|/13.5/|1|VDS 15 V, VGS 10 V, RL 3.6 ohm, RG 3 ohm
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//96|1|junction to ambient
+
+# SI3420A-TP
+file: lcsc/C669008
+polarity: N
+package: MCC_SOT23
+pkg_page: 1
+revision: Rev.3-1-03192019
+family: Micro Commercial SI3420 series MOSFET; the sheet names no cell technology
+curves: {'temp': '4.5/5', 'figures': {'rds_t': (3, 3, 'On-Resistance vs. Temperature (Fig. 4)')}, 'skip': {'cap': 'No capacitance figure of the sheet could be read.', 'rds_v': 'No RDS(on) against VGS figure of the sheet could be read.', 'gate': 'No gate-charge figure of the sheet could be read.'}}
+vds_max_V|1|//20|1|temperature not stated
+vgs_max_V|1|//±10|1|temperature not stated
+id_A|1|//6|1|continuous, temperature not stated
+idm_A|1|//30|1|pulsed
+pd_W|1|//1.25|1|temperature not stated
+bvdss_V|2|20/22/|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|0.5/0.7/1.0|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 10 V, VDS 0 V
+idss_uA|2|//1|1|VDS 20 V, VGS 0 V
+rds_on_mohm|2|/20/28|1|VGS 4.5 V, ID 5 A, TJ 25 C
+rds_on_2V5_mohm|2|/27/35|1|VGS 2.5 V, ID 4 A, TJ 25 C
+gfs_S|2|/25/|1|VDS 5 V, ID 6 A
+body_diode_vf_V|2|//1.2|1|IS 1 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/515/|1|VDS 10 V, VGS 0 V, f 1 MHz
+coss_pF|2|/90/|1|VDS 10 V, VGS 0 V, f 1 MHz
+crss_pF|2|/72/|1|VDS 10 V, VGS 0 V, f 1 MHz
+qg_nC|2|/12/|1|VDS 10 V, ID 6 A, VGS 10 V
+qgs_nC|2|/1/|1|VDS 10 V, ID 6 A, VGS 10 V
+qgd_nC|2|/2/|1|VDS 10 V, ID 6 A, VGS 10 V
+td_on_ns|2|/3/|1|VDS 10 V, VGS 10 V, RL 1.7 ohm, RG 3 ohm
+tr_ns|2|/7.5/|1|VDS 10 V, VGS 10 V, RL 1.7 ohm, RG 3 ohm
+td_off_ns|2|/20/|1|VDS 10 V, VGS 10 V, RL 1.7 ohm, RG 3 ohm
+tf_ns|2|/6/|1|VDS 10 V, VGS 10 V, RL 1.7 ohm, RG 3 ohm
+is_A|2|//6|1|continuous body diode current
+tj_max_C|1|-55//150|1|operating junction temperature
+theta_ja_K_W|1|//100|1|junction to ambient, FR4 board, t < 10 s
+
+# MCQD09P04-TP
+file: lcsc/C19988021
+polarity: P
+package: MCC_SO8_DUAL
+pkg_page: 1
+revision: Rev.4-2-04012023
+family: Micro Commercial MCQD series Trench MOSFET
+dual: The sheet does not say whether power dissipation and thermal resistance are for one transistor or for both.
+drawn: tj_max_C|1|-55//150|1|operating junction temperature
+curves: {'tol': 0.02, 'crossing': 'vertices', 'ends': {(4, 173, 428): (('linear!', 0.2, 1.2), ('log!', 0.1, 10))}, 'vgs_current': 'ID 9 A', 'vgs_t': (25, 125), 'gate_at': 'VDS 20 V, ID 4 A', 'temp': '10/?', 'diode_t': (125, 25), 'figures': {'rds_v': (3, 2, 'RDS(ON) - VGS (Fig. 3)'), 'rds_t': (3, 4, 'Normalized On Resistance Characteristics (Fig. 5)'), 'cap': (4, 0, 'Capacitance Characteristics (Fig. 7)'), 'gate': (4, 1, 'Gate Charge (Fig. 8)'), 'diode': (4, 2, 'IS - VSD (Fig. 9)')}}
+vds_max_V|1|//40|1|temperature not stated
+vgs_max_V|1|//±20|1|temperature not stated
+id_A|1|//9|1|continuous, TC 25 C
+id_tc100_A|1|//5.7|1|continuous, TC 100 C
+idm_A|1|//36|1|pulsed, 300 us or shorter, duty 2 % or less
+pd_W|1|//1.7|1|TA 25 C, from the junction-to-ambient resistance
+eas_J|1|//64|0.001|single pulse, TJ 25 C, VDD 25 V, L 0.5 mH
+theta_ja_10s_K_W|1|//73|1|junction to ambient, 1 in square of 2 oz Cu, FR-4, t < 10 s
+bvdss_V|2|40//|1|VGS 0 V, ID 250 uA
+vgs_th_V|2|1.0/1.5/2.5|1|VDS = VGS, ID 250 uA
+igss_nA|2|//100|1|VGS 20 V, VDS 0 V
+idss_uA|2|//1|1|VDS 40 V, VGS 0 V
+rds_on_mohm|2|/17/23|1|VGS 10 V, ID 9 A, TJ 25 C
+rds_on_4V5_mohm|2|/21/28|1|VGS 4.5 V, ID 5 A, TJ 25 C
+body_diode_vf_V|2|//1.2|1|IS 9 A, VGS 0 V, TJ 25 C
+ciss_pF|2|/3302/|1|VDS 30 V, VGS 0 V, f 1 MHz
+coss_pF|2|/224/|1|VDS 30 V, VGS 0 V, f 1 MHz
+crss_pF|2|/198/|1|VDS 30 V, VGS 0 V, f 1 MHz
+qg_nC|2|/75/|1|VDS 20 V, ID 4 A, VGS 10 V
+qgs_nC|2|/8/|1|VDS 20 V, ID 4 A, VGS 10 V
+qgd_nC|2|/15/|1|VDS 20 V, ID 4 A, VGS 10 V
+td_on_ns|2|/7.5/|1|VDS 20 V, VGS 10 V, ID 4 A, RG 3 ohm
+tr_ns|2|/4.2/|1|VDS 20 V, VGS 10 V, ID 4 A, RG 3 ohm
+td_off_ns|2|/200/|1|VDS 20 V, VGS 10 V, ID 4 A, RG 3 ohm
+tf_ns|2|/70/|1|VDS 20 V, VGS 10 V, ID 4 A, RG 3 ohm
+trr_ns|2|/51/|1|IF 4 A, di/dt 100 A/us
+qrr_nC|2|/41/|1|IF 4 A, di/dt 100 A/us
+rg_ohm|2|/10/|1|f 1 MHz, open drain
+is_A|2|//9|1|continuous body diode current

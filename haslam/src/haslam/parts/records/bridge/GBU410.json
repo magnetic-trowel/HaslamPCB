@@ -1,0 +1,397 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GBU410",
+ "manufacturer": "Panjit",
+ "class": "bridge",
+ "status": "research record",
+ "summary": "GBU410: bridge rectifier, 4 A with a heat sink, 1000 V, GBU-2.",
+ "family": "Panjit GBU410, glass passivated silicon bridge",
+ "variants": [
+  {
+   "mpn": "GBU410",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.panjit.com.tw/upload/datasheet/GBU410.pdf",
+   "revision": "GBU410-REV.00",
+   "retrieved": "2026-12-25",
+   "sha256": "3513f1cdbf0c2cbbe7c56f0311d04aaa3397b3528cb5a3017cf9a4e7c6f40365"
+  }
+ ],
+ "package": {
+  "name": "GBU-2",
+  "body_mm": [
+   22.3,
+   3.5,
+   18.8
+  ],
+  "pins": {
+   "1": "MINUS",
+   "2": "AC1",
+   "3": "AC2",
+   "4": "PLUS"
+  },
+  "src": "ds",
+  "loc": "p. 4 package outline"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 1000.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "io_avg_A": {
+   "max": 4.0,
+   "cond": "output of the bridge, with a heat sink",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ifsm_A": {
+   "max": 160.0,
+   "cond": "one half sine wave of 8.3 ms, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "max": 106.2,
+   "cond": "t = 8.3 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.05,
+   "cond": "2 A, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vf_at_A": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 5.0,
+   "cond": "1000 V, 25 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 50.0,
+   "cond": "4 V, 1 MHz, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_K_W": {
+   "typ": 8.0,
+   "cond": "junction to ambient, on a fin type heat sink of 10 x 9.4 x 2.6 cm",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "io_avg_free_air_A": {
+   "max": 3.1,
+   "cond": "output of the bridge, without a heat sink",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_125C_uA": {
+   "max": 100.0,
+   "cond": "1000 V, 125 C, per diode",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "junction to case, on the same heat sink; face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.009993,
+     0.6412
+    ],
+    [
+     0.01232,
+     0.6504
+    ],
+    [
+     0.01537,
+     0.6602
+    ],
+    [
+     0.01927,
+     0.6702
+    ],
+    [
+     0.02409,
+     0.6801
+    ],
+    [
+     0.02984,
+     0.6896
+    ],
+    [
+     0.04329,
+     0.706
+    ],
+    [
+     0.05741,
+     0.7183
+    ],
+    [
+     0.07658,
+     0.7304
+    ],
+    [
+     0.1156,
+     0.7477
+    ],
+    [
+     0.14,
+     0.7559
+    ],
+    [
+     0.1748,
+     0.7654
+    ],
+    [
+     0.2218,
+     0.7756
+    ],
+    [
+     0.2815,
+     0.7858
+    ],
+    [
+     0.3525,
+     0.7954
+    ],
+    [
+     0.4289,
+     0.8039
+    ],
+    [
+     0.5746,
+     0.8168
+    ],
+    [
+     0.7762,
+     0.8314
+    ],
+    [
+     1.071,
+     0.848
+    ],
+    [
+     1.402,
+     0.8632
+    ],
+    [
+     1.998,
+     0.8841
+    ],
+    [
+     3.252,
+     0.9187
+    ],
+    [
+     4.497,
+     0.9464
+    ],
+    [
+     6.618,
+     0.9863
+    ],
+    [
+     10.86,
+     1.049
+    ],
+    [
+     19.98,
+     1.167
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     100.0,
+     0.02653
+    ],
+    [
+     225.0,
+     0.03409
+    ],
+    [
+     700.0,
+     0.05762
+    ],
+    [
+     1000.0,
+     0.07547
+    ]
+   ],
+   "cond": "25 C, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     -0.01109,
+     85.11
+    ],
+    [
+     0.03261,
+     81.61
+    ],
+    [
+     0.09023,
+     78.73
+    ],
+    [
+     0.2631,
+     72.07
+    ],
+    [
+     0.4358,
+     66.67
+    ],
+    [
+     0.6018,
+     62.76
+    ],
+    [
+     0.7081,
+     60.76
+    ],
+    [
+     0.9072,
+     57.97
+    ],
+    [
+     1.093,
+     55.9
+    ],
+    [
+     1.732,
+     50.37
+    ],
+    [
+     2.121,
+     47.73
+    ],
+    [
+     2.369,
+     46.39
+    ],
+    [
+     3.241,
+     42.82
+    ],
+    [
+     4.304,
+     39.5
+    ],
+    [
+     4.747,
+     38.54
+    ],
+    [
+     7.574,
+     34.06
+    ],
+    [
+     9.993,
+     31.43
+    ],
+    [
+     14.68,
+     28.35
+    ],
+    [
+     21.25,
+     25.26
+    ],
+    [
+     31.24,
+     22.61
+    ],
+    [
+     42.49,
+     20.68
+    ],
+    [
+     56.24,
+     19.05
+    ],
+    [
+     75.0,
+     17.51
+    ],
+    [
+     98.75,
+     16.16
+    ],
+    [
+     127.5,
+     14.99
+    ],
+    [
+     200.0,
+     13.15
+    ]
+   ],
+   "cond": "25 C, 1 MHz, per diode",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Fig.2",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The sheet marks the leads with signs only; numbered here from left to right, seen from the marked side."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Through hole: the sheet gives no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

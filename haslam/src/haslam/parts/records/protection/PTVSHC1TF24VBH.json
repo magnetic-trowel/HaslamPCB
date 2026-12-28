@@ -1,0 +1,235 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTVSHC1TF24VBH",
+ "manufacturer": "Prisemi",
+ "class": "protection",
+ "status": "research record",
+ "summary": "PTVSHC1TF24VBH: one-line 24 V, 315 pF, 6500 W bidirectional surge protection diode in SOD-123FL; stand-off 24 V, clamps at 35 V typical at 185 A (8/20 us pulse), 315 pF.",
+ "family": "Prisemi PTVSHC1TF24VBH",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a7e60e09b78e595431632bc185dc38f5.pdf?productCode=C312240",
+   "revision": "PTVSHC1TF24VBH, Rev.06.1",
+   "retrieved": "2026-12-25",
+   "sha256": "403fd363bee1cc4560b07bea6a4bb6db5978b0b4b275c359c9457ac713cd01bd"
+  }
+ ],
+ "package": {
+  "name": "SOD-123FL (Prisemi, PTVSHC1TF24VBH)",
+  "body_mm": [
+   2.9,
+   1.8,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.6,
+    0,
+    1.2,
+    1.4
+   ],
+   [
+    2,
+    1.6,
+    0,
+    1.2,
+    1.4
+   ]
+  ],
+  "loc": "p. 5 pads 1.2 x 1.4 mm, gap 2.0 mm; body typical, height maximum",
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "I/O (either way round)",
+   "2": "I/O (either way round)"
+  },
+  "src": "ds"
+ },
+ "topology": {
+  "elements": [
+   [
+    "bidirectional",
+    "1",
+    "2"
+   ]
+  ],
+  "lines": [
+   "1"
+  ],
+  "reference": "2"
+ },
+ "params": {
+  "vrwm_V": {
+   "max": 24.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_V": {
+   "min": 26.0,
+   "max": 30.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vbr_at_mA": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ir_uA": {
+   "max": 1.0,
+   "cond": "24 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_pF": {
+   "typ": 315.0,
+   "cond": "0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "ppk_W": {
+   "max": 6500.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esd_contact_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 contact discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esd_air_kV": {
+   "min": 30.0,
+   "cond": "IEC 61000-4-2 air discharge",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature, symbol TJ",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "ipp_A": {
+   "max": 185.0,
+   "cond": "8/20 us",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vclamp_140A_V": {
+   "typ": 33.0,
+   "cond": "140 A, 8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 34.0
+  },
+  "vclamp_V": {
+   "typ": 35.0,
+   "cond": "8/20 us pulse",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "max": 38.0
+  },
+  "vclamp_at_A": {
+   "typ": 185.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "vclamp_vs_ipp": {
+   "x": "ipp_A",
+   "y": "vclamp_V",
+   "points": [
+    [
+     140.0,
+     33.0
+    ],
+    [
+     185.0,
+     35.0
+    ]
+   ],
+   "cond": "8/20 us pulse, typical",
+   "method": "table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     315
+    ],
+    [
+     0.8,
+     285
+    ],
+    [
+     2.0,
+     250
+    ],
+    [
+     4.0,
+     223
+    ],
+    [
+     5.5,
+     201
+    ],
+    [
+     8.0,
+     186
+    ],
+    [
+     12.0,
+     168
+    ],
+    [
+     16.0,
+     157
+    ],
+    [
+     20.0,
+     147
+    ],
+    [
+     24.0,
+     142
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure",
+   "uncertainty": "read by eye from the rendered page, about 1 % of full scale"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "rdyn_ohm",
+   "reason": "Not given; the slope of vclamp_vs_ipp gives it."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  },
+  {
+   "key": "spice_model",
+   "reason": "None found."
+  }
+ ],
+ "notes": []
+}

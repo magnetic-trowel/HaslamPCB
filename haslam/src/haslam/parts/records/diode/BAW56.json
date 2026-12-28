@@ -1,0 +1,482 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BAW56",
+ "manufacturer": "JSCJ",
+ "class": "diode",
+ "status": "research record",
+ "summary": "BAW56: 70 V 200 mA dual switching diode, common anode, in SOT-23; VF 1.25 V max (IF 150 mA), IR 2.5 uA max at 25 C, CJ 1.5 pF, no SPICE model.",
+ "family": "JSCJ BAW56, BAV70 and BAV99, switching diode",
+ "variants": [],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6e2e0793b76aba6348e571f5e0d12d7d.pdf?productCode=C68978",
+   "revision": "Rev. 2.1",
+   "retrieved": "2026-12-24",
+   "sha256": "2688a2ac8f7576e7ffa8b58c76f9ff025cd61a80053774b2a07b9cbee540b07d"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (JSCJ)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.15
+  ],
+  "pins": {
+   "1": "K1 (cathode 1)",
+   "2": "K2 (cathode 2)",
+   "3": "A (common anode)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    1.01,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.95,
+    1.01,
+    0.6,
+    0.8
+   ],
+   [
+    3,
+    0,
+    -1.01,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 3 \"SOT-23 Suggested Pad Layout\": pads 0.60 x 0.80 mm, 1.90 between pins 1 and 2, 2.02 between the rows; body D, E middles, height A the maximum (0.90-1.15)",
+  "note": "Top view, y down, origin at the pattern centre. The sheet does not say whether its ratings are for one diode or both.",
+  "src": "ds"
+ },
+ "params": {
+  "vrrm_V": {
+   "max": 70.0,
+   "cond": "reverse voltage; the sheet gives no separate repetitive rating",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "if_avg_A": {
+   "max": 0.2,
+   "cond": "forward current; no average rectified rating is given",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "ifsm_A": {
+   "max": 2.0,
+   "cond": "non-repetitive peak, 8.3 ms",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "pd_W": {
+   "max": 0.225,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "theta_K_W": {
+   "typ": 26.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 556.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 1 Thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating and storage",
+   "src": "ds",
+   "loc": "p. 1 Maximum ratings"
+  },
+  "v_br_V": {
+   "min": 70.0,
+   "cond": "IR 100 uA",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "vf_V": {
+   "max": 1.25,
+   "cond": "IF 150 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAV70"
+  },
+  "vf_50mA_V": {
+   "max": 1.0,
+   "cond": "IF 50 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAV70"
+  },
+  "vf_10mA_V": {
+   "max": 0.855,
+   "cond": "IF 10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAV70"
+  },
+  "vf_1mA_V": {
+   "max": 0.715,
+   "cond": "IF 1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAV70"
+  },
+  "ir_uA": {
+   "max": 2.5,
+   "cond": "VR 70 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics",
+   "same_as": "BAV70"
+  },
+  "cj_pF": {
+   "max": 1.5,
+   "cond": "VR 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "trr_ns": {
+   "max": 6.0,
+   "cond": "IF = IR = 10 mA, to 0.1 IR, 100 ohm",
+   "src": "ds",
+   "loc": "p. 1 Electrical characteristics"
+  },
+  "qc_nC": {
+   "typ": 0.0231,
+   "cond": "junction charge, integral of the typical capacitance curve from 0 to 20 V",
+   "src": "ds",
+   "loc": "p. 2 Capacitance Characteristics",
+   "method": "computed"
+  },
+  "vf_knee_fit_V": {
+   "typ": 0.7368,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Ta 25 C typical, max residual 45.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.01-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_ohm": {
+   "typ": 1.646,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Ta 25 C typical, max residual 45.0 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if over 0.01-0.2 A",
+   "method": "fit"
+  },
+  "vf_knee_fit_100C_V": {
+   "typ": 0.6773,
+   "cond": "V0 of the least-squares line VF = V0 + Rd*IF, Ta 100 C typical, max residual 49.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.01-0.2 A",
+   "method": "fit"
+  },
+  "rd_fit_100C_ohm": {
+   "typ": 1.758,
+   "cond": "Rd of the least-squares line VF = V0 + Rd*IF, Ta 100 C typical, max residual 49.5 mV",
+   "src": "ds",
+   "loc": "fit to curves.vf_vs_if_100C over 0.01-0.2 A",
+   "method": "fit"
+  }
+ },
+ "curves": {
+  "vf_vs_if_100C": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.404
+    ],
+    [
+     0.0001702,
+     0.4298
+    ],
+    [
+     0.0002643,
+     0.4511
+    ],
+    [
+     0.0005626,
+     0.488
+    ],
+    [
+     0.001023,
+     0.5179
+    ],
+    [
+     0.001689,
+     0.5439
+    ],
+    [
+     0.002697,
+     0.5691
+    ],
+    [
+     0.003794,
+     0.5881
+    ],
+    [
+     0.007237,
+     0.6263
+    ],
+    [
+     0.01286,
+     0.6651
+    ],
+    [
+     0.01957,
+     0.6968
+    ],
+    [
+     0.02954,
+     0.7313
+    ],
+    [
+     0.04057,
+     0.7604
+    ],
+    [
+     0.09194,
+     0.8579
+    ],
+    [
+     0.1441,
+     0.9381
+    ],
+    [
+     0.2095,
+     1.017
+    ],
+    [
+     0.3,
+     1.11
+    ]
+   ],
+   "cond": "Ta 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAV70"
+  },
+  "vf_vs_if": {
+   "x": "if_A",
+   "y": "vf_V",
+   "points": [
+    [
+     0.0001,
+     0.4868
+    ],
+    [
+     0.0001707,
+     0.51
+    ],
+    [
+     0.0002737,
+     0.5306
+    ],
+    [
+     0.0005814,
+     0.5641
+    ],
+    [
+     0.001054,
+     0.5916
+    ],
+    [
+     0.001738,
+     0.6155
+    ],
+    [
+     0.003901,
+     0.6564
+    ],
+    [
+     0.007459,
+     0.692
+    ],
+    [
+     0.01284,
+     0.7265
+    ],
+    [
+     0.01948,
+     0.7556
+    ],
+    [
+     0.02938,
+     0.7872
+    ],
+    [
+     0.04038,
+     0.8141
+    ],
+    [
+     0.0973,
+     0.9137
+    ],
+    [
+     0.1482,
+     0.9861
+    ],
+    [
+     0.2146,
+     1.061
+    ],
+    [
+     0.3,
+     1.143
+    ]
+   ],
+   "cond": "Ta 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Forward Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 mV",
+   "same_as": "BAV70"
+  },
+  "ir_vs_vr": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.012,
+     0.009606
+    ],
+    [
+     11.39,
+     0.01161
+    ],
+    [
+     22.33,
+     0.01421
+    ],
+    [
+     36.5,
+     0.01672
+    ],
+    [
+     70.0,
+     0.02158
+    ]
+   ],
+   "cond": "Ta 25 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAV70"
+  },
+  "ir_vs_vr_100C": {
+   "x": "vr_V",
+   "y": "ir_uA",
+   "points": [
+    [
+     5.012,
+     0.1598
+    ],
+    [
+     11.39,
+     0.191
+    ],
+    [
+     22.33,
+     0.2261
+    ],
+    [
+     33.66,
+     0.2495
+    ],
+    [
+     70.0,
+     0.3031
+    ]
+   ],
+   "cond": "Ta 100 C, typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Reverse Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 5 %",
+   "same_as": "BAV70"
+  },
+  "cj_vs_vr": {
+   "x": "vr_V",
+   "y": "cj_pF",
+   "points": [
+    [
+     0.0,
+     1.23
+    ],
+    [
+     0.3135,
+     1.22
+    ],
+    [
+     0.6438,
+     1.211
+    ],
+    [
+     1.251,
+     1.201
+    ],
+    [
+     2.157,
+     1.191
+    ],
+    [
+     3.734,
+     1.18
+    ],
+    [
+     6.391,
+     1.166
+    ],
+    [
+     11.44,
+     1.143
+    ],
+    [
+     16.08,
+     1.125
+    ],
+    [
+     20.03,
+     1.112
+    ]
+   ],
+   "cond": "Ta 25 C, typical, 1 MHz",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Capacitance Characteristics",
+   "uncertainty": "line vertices read from the PDF vectors, axes from the grid; about +/- 2 %",
+   "same_as": "BAV70"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet names no SPICE model; none was looked for elsewhere."
+  },
+  {
+   "key": "qrr_nC",
+   "reason": "Only a recovery time in a small-signal test is published, no charge."
+  },
+  {
+   "key": "stock",
+   "reason": "No distributor listing looked up."
+  }
+ ],
+ "notes": []
+}

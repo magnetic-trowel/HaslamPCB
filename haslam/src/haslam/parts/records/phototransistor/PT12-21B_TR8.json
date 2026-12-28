@@ -1,0 +1,153 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PT12-21B/TR8",
+ "manufacturer": "Everlight",
+ "class": "phototransistor",
+ "status": "research record",
+ "summary": "PT12-21B/TR8: phototransistor, light from the side, black, near infrared, 1208 side view, 3.0 x 2.0 mm.",
+ "family": "Everlight PT12-21B",
+ "variants": [
+  {
+   "mpn": "PT12-21B/TR8",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.everlight.com.cn/wp-content/plugins/ItemRelationship/product_files/pdf/PT12-21B-TR8.pdf",
+   "revision": "DPT-0000044. Rev:6",
+   "retrieved": "2026-12-25",
+   "sha256": "26f5e03a43b042c806b48ba2cfc56c7a8299eb20e2b6590bd0ecf8b70be1d876"
+  }
+ ],
+ "package": {
+  "name": "1208 side view, 3.0 x 2.0 mm",
+  "body_mm": [
+   3.0,
+   2.0,
+   1.1
+  ],
+  "pins": {
+   "1": "EMITTER",
+   "2": "COLLECTOR"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimensions; nominal over the lens, maximum height"
+ },
+ "params": {
+  "dark_current_nA": {
+   "max": 100.0,
+   "cond": "VCE = 20 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vceo_V": {
+   "max": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "veco_V": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "collector_max_mA": {
+   "max": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vce_sat_V": {
+   "max": 0.4,
+   "cond": "2 mA, 1 mW/cm2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 940.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.075,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_min_C": {
+   "min": -25.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "photocurrent_uA": {
+   "min": 300.0,
+   "cond": "VCE = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "photocurrent_at_mW_cm2": {
+   "typ": 1.0,
+   "cond": "of photocurrent_uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "cce_pF",
+   "reason": "The sheet prints no capacitance."
+  },
+  {
+   "key": "half_angle_deg",
+   "reason": "The sheet prints no angle."
+  },
+  {
+   "key": "dark_current_vs_temperature",
+   "reason": "The sheet has no figure of the dark current."
+  },
+  {
+   "key": "photocurrent_at_nm",
+   "reason": "The sheet does not name the wavelength of its test."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The sheet prints no switching time."
+  },
+  {
+   "key": "sensitivity_vs_wavelength",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet proposes three pads for the part on its side and does not say which side is up, so the end that is the collector is open."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

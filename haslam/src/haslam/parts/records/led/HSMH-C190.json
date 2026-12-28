@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HSMH-C190",
+ "manufacturer": "Broadcom",
+ "class": "led",
+ "chips": {
+  "red": [
+   "1",
+   "2"
+  ]
+ },
+ "status": "research record",
+ "summary": "HSMH-C190: LED, red, AlGaAs, 0603 (1608 metric).",
+ "family": "Broadcom HSMx-C190, 0603 chip LED",
+ "variants": [
+  {
+   "mpn": "HSMS-C190",
+   "note": "own record"
+  },
+  {
+   "mpn": "HSMD-C190",
+   "note": "own record"
+  },
+  {
+   "mpn": "HSMY-C190",
+   "note": "own record"
+  },
+  {
+   "mpn": "HSMG-C190",
+   "note": "own record"
+  },
+  {
+   "mpn": "HSMH-C190",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.broadcom.com/doc/AV02-0551EN",
+   "revision": "AV02-0551EN",
+   "retrieved": "2026-12-25",
+   "sha256": "49de75288ea6b43ef73b500995fa1a9711ed1237d0210fb896f229b24554312e"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.9
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.75,
+    0,
+    0.8,
+    0.8
+   ],
+   [
+    2,
+    0.75,
+    0,
+    0.8,
+    0.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. 1 is the end with the mark.",
+  "pins": {
+   "1": "A",
+   "2": "K"
+  },
+  "src": "ds",
+  "loc": "p. 11 recommended pads, length, width and gap 0.8 0.8 0.7 mm; body p. 3, nominal, height maximum"
+ },
+ "params": {
+  "vf_V": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.6,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vf_at_mA": {
+   "typ": 20.0,
+   "cond": "of the values of vf_V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "if_max_mA": {
+   "max": 25.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "vr_max_V": {
+   "max": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "cj_pF": {
+   "typ": 18.0,
+   "cond": "VF = 0 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.065,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "viewing_angle_deg": {
+   "typ": 170.0,
+   "cond": "full angle between the directions of half intensity",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_js_K_W": {
+   "typ": 300.0,
+   "cond": "junction to solder point (to the pin)",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "intensity_mcd": {
+   "min": 7.2,
+   "typ": 17.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "wavelength_peak_nm": {
+   "typ": 660.0,
+   "cond": "20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "wavelength_nm": {
+   "typ": 639.0,
+   "cond": "dominant, 20 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 95.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  }
+ },
+ "curves": {
+  "if_max_vs_temperature": {
+   "x": "T_C",
+   "y": "if_max_mA",
+   "points": [
+    [
+     -0.09795,
+     25.03
+    ],
+    [
+     56.34,
+     25.03
+    ],
+    [
+     85.0,
+     6.958
+    ]
+   ],
+   "cond": "continuous current against the ambient temperature, junction to ambient 600 K/W",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "The pads carry no numbers in the sheet: 1 is the end with the mark, the anode on the AlGaAs parts."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet rates only the absolute maximum: tj_abs_max_C."
+  },
+  {
+   "key": "vf_vs_if",
+   "reason": "The figure of the sheet is a picture, not a drawing: it was not read."
+  },
+  {
+   "key": "ir_uA",
+   "reason": "The sheet only states a reverse voltage of at least 5 V at 100 uA."
+  },
+  {
+   "key": "ifp_max_mA",
+   "reason": "The sheet gives no pulse rating."
+  },
+  {
+   "key": "vf_tempco_mV_K",
+   "reason": "The sheet prints no temperature coefficient."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet draws its derating for 600 and 800 K/W, a matter of the board, and rates none."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
