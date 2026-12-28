@@ -336,7 +336,8 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
             c = f["cell"]
             v = cv.get(c["src"]) or {}
             # the cell's ledger corner (haslam.excite.params); a corner without V_V reads the fed rail's brief volts
-            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V", DC.rail_mag(dcp, r))
+            IL, D, V = v.get("I_A", 1.0), min(max(v.get("D", 0.5), 0.02), 0.98), v.get("V_V")
+            V = DC.rail_mag(dcp, r) if V is None else V      # a floating output has no volts of its own to ground
             if "I_q_A" in v:
                 # its rail has no load (heat.evaluate): the converter idles; its controller draws its quiescent
                 # current from the input and turns all of it into heat (it delivers nothing)
