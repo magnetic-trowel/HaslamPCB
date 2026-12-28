@@ -64,7 +64,7 @@ def pairs(board,intent=None,components=None):
     pinfacts.apply(board,(intent or {}).get("pins"))
     board.stackup,_,_=e.assume_stackup(board)
     brief,intent=e.S.resolved_legs(B.build(board,facts=intent or None),intent or {})
-    bd=e.M.build(board,brief)
+    bd=e.M.build(board,brief,intent)
     bd.controller_evidence=components or {}
     src=e.S.add_all(bd,brief,intent=intent)
     P,_=e.ledger_for(bd,brief,src,intent)

@@ -44,8 +44,8 @@ def test_the_quote_takes_the_evaluators_l_and_r_through_a_cap_resonance(tmp_path
     from haslam.excite.evaluate import evaluate
     build = M.build
 
-    def with_cap(b, brief):
-        bd = build(b, brief)
+    def with_cap(b, brief, intent=None):
+        bd = build(b, brief, intent)
         bd.circuit.z("Cx", "GND", "VIN", M._rlc(0.005, 0.3e-9, 150e-9), pa="U1.4", pb="U1.3", kind="C")
         return bd
     monkeypatch.setattr(M, "build", with_cap)

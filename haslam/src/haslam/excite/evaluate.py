@@ -282,7 +282,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     from haslam.circuit.roles import cells_inverting
     brief = brief or B.build(b, facts=intent or None, inverting=cells_inverting(True))   # the same facts as the physics
     brief, intent = S.resolved_legs(brief, intent)
-    bd = M.build(b, brief)
+    bd = M.build(b, brief, intent)
     passives = passive_evidence(bd)
     bd.radios = dict((intent or {}).get("radios") or {})        # the operating facts' radios
     added = [apply_edit(bd, b, e) for e in [f"add:{a}" for a in add_parts] + [f"remove:{r}" for r in remove_parts]
@@ -996,6 +996,8 @@ def apply_edit(bd, b, spec):
             raise ValueError(f"series {spec}: resistance '{f[1]}' unread")
         z0 = e.z
         e.z = (lambda z0, R: (lambda w: z0(w) + R + 1j * w * 0.5e-9))(z0, R)
+        if e.par.get("R"):                  # a new dict: a what-if's copy of the element shares the old one (haslam.intent.advise)
+            e.par = dict(e.par, R=tuple(x + R for x in e.par["R"]), R_basis=f"{e.par['R_basis']}; {R:g} ohm in series by the edit {spec}")
         return dict(series=f[0], ohm=R, edit=spec)
     if op == "value":
         if e.kind == "C":
@@ -1009,7 +1011,10 @@ def apply_edit(bd, b, spec):
         R = V.resistance(f[1])
         if R is None:
             raise ValueError(f"value {spec}: '{f[1]}' unread for {e.kind or 'part'} {f[0]}")
-        e.z = M._rl(max(R, 1e-4), 0.5e-9)
+        R = max(R, M.R_MIN)
+        e.z = M._rl(R, 0.5e-9)
+        if e.par.get("R"):
+            e.par = dict(e.par, R=(R,) * 3, R_source="intent", R_basis=f"the edit {spec}")
         return dict(value=f[0], ohm=R, edit=spec)
     if op == "move":
         pa, pb = f[1], f[2]
