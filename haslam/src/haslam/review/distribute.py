@@ -278,6 +278,21 @@ def _halo(g, width):
     return g.buffer((width+2*_GRID)/math.cos(math.pi/20), quad_segs=5)
 
 
+def movable_ids(snapshot, movable):
+    """Identify saved fills and their surviving clipped pieces in a trial.
+
+    Never release a new pour, an uncertain outline or a protected net.
+    Shapes from a projected cut must be shared by the sheet and clearance
+    views. An unchanged polygon retains its original identity.
+    """
+    ids = {id(g) for row in snapshot.saved.layers if row.net in movable
+           and row.status=="saved_unverified" for g in row.polygons}
+    for net,source,parts in getattr(snapshot,"_clipped_planes",()):
+        if net in movable and id(source) in ids:
+            ids.update(id(g) for g in parts)
+    return ids
+
+
 class _Room:
     """Per-board obstacle index. Reserve protected and unmodeled planes."""
     def __init__(self, snapshot, movable, *, board_clearance=False):
@@ -303,12 +318,11 @@ class _Room:
             # These trials emit per-net rule clearances instead of a
             # generic zone default. Keep pad/mask/plane overrides.
             self.gap = dict(self.track_gap)
-        movable_ids = {id(g) for row in snapshot.saved.layers if row.net in movable
-                       and row.status=="saved_unverified" for g in row.polygons}
+        flexible = movable_ids(snapshot,movable)
         self.shapes = {}
         self.trees = {}
         for layer in snapshot.z:
-            items = [(n, g, id(g) in movable_ids) for n,g,_ in snapshot._shapes.get(layer, ())]
+            items = [(n, g, id(g) in flexible) for n,g,_ in snapshot._shapes.get(layer, ())]
             items += [("", g, False) for g in snapshot._holes]
             items += [("", k.outline, False) for k in board.keepouts if layer in k.layers and k.copperpour]
             items += [("", g, False) for g in board.netless.get(layer,())]

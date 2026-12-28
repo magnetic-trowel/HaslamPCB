@@ -171,14 +171,13 @@ def _access(view, net, row, blocked):
             return best[1:]
 
 
-def _released_widths(snapshot, report, allowed, fixed, compact):
+def _released_widths(snapshot, report, allowed, fixed, compact, *, extra_watts=None):
     """Let a wide stroke reclaim part of an editable, still connected fill."""
-    movable = {id(g) for row in snapshot.saved.layers if row.net in allowed and
-               row.status == "saved_unverified" for g in row.polygons}
+    movable = D.movable_ids(snapshot,allowed)
     shadow = _view(snapshot)
     for l, shapes in shadow._shapes.items():
         shadow._shapes[l] = [r for r in shapes if id(r[1]) not in movable]
-    widths = grow(shadow,report,fixed=fixed,compact=compact)["alternative"].get("tracks",{})
+    widths = grow(shadow,report,fixed=fixed,compact=compact,extra_watts=extra_watts)["alternative"].get("tracks",{})
     room = D._Room(snapshot, allowed)
     cuts = {}
     for t in snapshot.board.tracks:

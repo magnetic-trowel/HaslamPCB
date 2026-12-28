@@ -92,12 +92,16 @@ def proposed(snapshot,report,policy):
             continue
         sensitive = set(controls["followers"]+controls["victims"])
         planes = editable - compact - sensitive
-        seeds = [r for r in branch_width.propose(snapshot,report,policy,priced=False)
+        # Keep the original bare or terminal-width array. Also try the
+        # loss-priced stroke widths on tapped nodes before allocating
+        # vias. Their conductors and apertures compete for the same room.
+        widths = [r for r in branch_width.propose(snapshot,report,policy)
                  if r["branch"]["net"]==net and set(r["exposed_planes"])<=planes]
+        seeds = [r for r in widths if "basis" not in r["branch"]]
         if not seeds:
             seeds = [dict(branch=dict(net=net,pins=sorted(report["results"][net]["injection_A"])),
                           request=dict(tracks={}),exposed_planes=[],pending=[])]
-        for base in seeds:
+        for base in [*seeds, *(r for r in widths if "basis" in r["branch"])]:
             yield from _arrays(snapshot,base,targets,planes)
 
 

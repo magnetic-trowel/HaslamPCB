@@ -40,6 +40,13 @@ the saved pour paths. A track may share copper with the only remaining
 spoke. Inspect `explicit_tracks` without adding the counts. A track
 touching a poured island provides no proof of a complete return.
 
+Version 0.6.5 allocates width on supply and return traces from both
+mean and commutation losses. A switching trial can now combine a
+loss-priced width, parallel switch vias and a new bypass corridor.
+When a leading trial would cover a fragile thermal connection, the
+planner can spend a slot on a separate layout around those reliefs.
+Keep the original until refill and verification.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)

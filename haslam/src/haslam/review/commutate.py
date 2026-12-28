@@ -30,6 +30,28 @@ def _drive(snapshot, observations, editable, pitch):
     return pulses
 
 
+def _pulse_costs(snapshot, powers, pulses, rails):
+    """Route a bypass conductor even when its DC probe reads zero.
+
+    Apportion each measured leg's incremental AC dissipation according
+    to its *own* unit sheet solution. No AC load is injected into the
+    simultaneous mean solve. Only identifiable track metal gets credit.
+    """
+    from .edits import _ranked
+    costs = defaultdict(float)
+    for leg in powers["legs"]:
+        net = leg["net"]
+        row = pulses.get(net)
+        if (net not in rails or not row or not row.get("attribution") or not row.get("loss_W")
+                or any("error" in part for part in row["attribution"].values())):
+            continue
+        scale = leg["ac_W"] / row["loss_W"]
+        for value,t in _ranked(snapshot,row,net):
+            if t.uuid and not t.mid and not t.locked and value>0:
+                costs[t.uuid] += value*scale
+    return dict(costs)
+
+
 def _corridors(snapshot, report, loads, pulses, order, compact, pitch):
     """Collect contacting metal, including vias actually used by the bypass."""
     wants = {}
@@ -200,20 +222,23 @@ def _reserve_branch(snapshot, branch):
             gap = max(_clearance(view.board,net),_clearance(view.board,other),
                       *(z.clearance for z in view.board.zones if z.net==other and layer in z.layers))
             hole = D._halo(moved,gap)
-            changed = {id(p):p.difference(hole) for p in existing if p.intersects(hole)}
+            changed = {id(p):list(_areas(p.difference(hole))) for p in existing if p.intersects(hole)}
             if changed:
-                view.fills[other][layer] = [g for p in existing for g in _areas(changed.get(id(p),p))]
-                view._shapes[layer] = [(n,changed.get(id(g),g),node)
-                                       for n,g,node in view._shapes[layer]]
+                view.fills[other][layer] = [g for p in existing for g in changed.get(id(p),(p,))]
+                view._shapes[layer] = [(n,p,node) for n,g,node in view._shapes[layer]
+                                       for p in changed.get(id(g),(g,))]
+                view._clipped_planes = (*getattr(view,"_clipped_planes",()),
+                                        *((other,g,changed[id(g)]) for g in existing if id(g) in changed))
     return view,added
 
 
-def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses, *, prepared=None):
+def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses, *, prepared=None,
+           extra_watts=None, exchange=False):
     """Pair a regenerated two-terminal power branch with only compatible other work."""
     reserved,area = prepared or _reserve_branch(snapshot,branch)
-    room = D._Room(reserved,set(),board_clearance=True)
-    donor = _donor(room,wants,rails)
-    widths,cuts = R._released_widths(reserved,report,set(rails),fixed,compact)
+    room = D._Room(reserved,set(rails) if exchange else set(),board_clearance=True)
+    widths,cuts = R._released_widths(reserved,report,set(rails),fixed,compact,extra_watts=extra_watts)
+    donor = _donor(room,wants,rails,cuts if exchange else None)
     paired = R._compose(reserved,report,rails,widths,cuts,donor,set(),"paired",({},{}),pulsed=pulses)
     exposed = set(branch["exposed_planes"])
     active = {branch["branch"]["net"]}|exposed
@@ -364,6 +389,63 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
         p["board_clearance"] = True
     return trial
 
+def _relief_regions(snapshot):
+    """A spacing experiment around existing thermal mouths. No rule changes.
+
+    Reserve the actual land and the gap, plus one declared web of exit
+    copper. The outline, holes, missing side of a castellated contact and
+    already present traces stay where they are. An observation with one
+    surviving zone path is sensitive to refill even with no known minimum.
+    """
+    from ..board.transform import place_geom
+    from ..place.legalize import pad_shape
+    from .spokes import observe
+    info = observe(snapshot)
+    zones = {z.uuid:z for z in snapshot.board.zones}
+    contacts = {(f"{fp.ref}.{p.number}",p.uuid):(fp,p)
+                for fp in snapshot.board.footprints for p in fp.pads}
+    reserve = defaultdict(list)
+    for row in info["rows"]:
+        minimum = info["minimum_spokes"]
+        k = row["count"]
+        if k is None or k>max(1,minimum or 0):
+            continue
+        layer = row["layer"]
+        fp,pad = contacts[row["pin"],row["pad"]]
+        shape = place_geom(pad_shape(pad,layer),fp.x,fp.y,fp.rot,fp.side)
+        web = max(row["declared_width_mm"],zones[row["zone"]].min_thickness)
+        reserve[layer].append((row["pin"],shape.buffer(row["gap_mm"]+web)))
+    return dict(reserve)
+
+
+def _relief_trial(snapshot, best, report, fixed, compact, rails, order, wants, pulses, extra):
+    """Use the same clearance engine on a temporary, more constrained copy."""
+    from .access_guard import constrained
+    from .stage import access_conflicts
+    areas = _relief_regions(snapshot)
+    if not areas or not access_conflicts(snapshot,best[1]["edit"],areas):
+        return
+    local = constrained(snapshot,areas)
+    branch = best[4] if isinstance(best[4],dict) else None
+    if branch and not access_conflicts(snapshot,branch["request"],areas):
+        view,item,growth = _joint(local,branch,rails,wants,report,fixed,compact,pulses,extra_watts=extra)
+    else:
+        room = D._Room(local,set(rails),board_clearance=True)
+        widths,cuts = R._released_widths(local,report,set(rails),fixed,compact,extra_watts=extra)
+        donor = _donor(room,wants,order,cuts)
+        made = R._compose(local,report,rails,widths,cuts,donor,compact,"paired",({},{}),pulsed=pulses)
+        if not made:
+            return
+        view,item = made
+        item["kind"],growth = "pulse-relief",0.
+    if access_conflicts(snapshot,item["edit"],areas):
+        return
+    labels = sorted({name for rows in areas.values() for name,_ in rows})
+    item["thermal_reserve"] = dict(pads=len(labels),examples=labels[:3],
+        scope="Reallocated around saved reliefs. Confirm spoke count and connectivity after native refill.")
+    return view,item,growth
+
+
 def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=None):
     """Make a full envelope and a held-node alternative with a common input."""
     switched = report["checks"]["switching"]
@@ -392,6 +474,8 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=No
     widths, width_cuts = R._released_widths(snapshot,report,set(rails),fixed,compact)
     seen = set()
     best = leading_branch = None
+    families = {}
+    exchange_choices = []
     def screened(view,item,growth=0.,*,recipe=None):
         nonlocal best, leading_branch
         try:
@@ -400,6 +484,13 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=No
             key = digest(trial["edit"])
             if key not in seen:
                 seen.add(key)
+                if recipe is not None:
+                    family = ("array" if trial["kind"]=="branch-vias" else
+                              "branch" if isinstance(recipe,dict) else "plane")
+                    if family not in families or trial["estimated_layout_W"]<families[family][0]:
+                        families[family] = trial["estimated_layout_W"],recipe
+                    if family=="plane" and recipe[0] not in ("pulse-envelope","pulse-held"):
+                        exchange_choices.append((trial["estimated_pulse_W"],recipe))
                 if best is None or trial["estimated_layout_W"] < best[1]["estimated_layout_W"]:
                     best = view,trial,growth,states,recipe
                 if trial["kind"] in ("branch-width","branch-paired") and (
@@ -436,6 +527,42 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=No
         view, item = built
         item["kind"] = kind
         yield from screened(view,item,recipe=(kind,selected,regions))
+    # Preserve the original controls. Compare a second allocation on
+    # each leading topology, including a route whose width is set only
+    # by commutation current. Rebuild and reprice the whole joint edit.
+    extra = _pulse_costs(snapshot,powers,pulses,rails)
+    if extra:
+        for _,recipe in tuple(families.values()):
+            if isinstance(recipe,dict):
+                view,item,growth = _joint(snapshot,recipe,rails,wants,report,fixed,compact,pulses,
+                                          extra_watts=extra)
+            else:
+                kind,selected,regions = recipe
+                revised,openings = R._released_widths(snapshot,report,set(rails),fixed,compact,extra_watts=extra)
+                donor = _donor(room,regions,selected,openings if kind not in ("pulse-envelope","pulse-held") else None)
+                built = R._compose(snapshot,report,rails,revised,openings,donor,
+                                   compact.intersection(selected),"paired",({},{}),pulsed=pulses)
+                if not built:
+                    continue
+                view,item = built
+                item["kind"],growth = kind,0.
+            if digest(item["edit"]) not in seen:
+                item["pulse_allocation"] = True
+                yield from screened(view,item,growth,recipe=recipe)
+    # Carry the leading pulse corridor across the best switch geometries.
+    # A thermal or bypass route on the other face may need part of the
+    # same sheet as a new switch barrel. Test all resulting cuts together.
+    if extra and exchange_choices:
+        _,(tag,selected,regions) = min(exchange_choices,key=lambda e:e[0])
+        sequence = [rail for rail in selected if rail in rails]
+        for family in ("branch","array"):
+            if family not in families:
+                continue
+            _,recipe = families[family]
+            view,item,growth = _joint(snapshot,recipe,sequence,regions,report,fixed,compact,pulses,
+                                      extra_watts=extra,exchange=True)
+            item.update(pulse_allocation=True,pulse_corridor=tag)
+            yield from screened(view,item,growth,recipe=recipe)
     if best and rails:
         # Allocate barrels to measured crossings on the leading proposal.
         # Preserve its original edit and every independent alternative.
@@ -471,13 +598,22 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=No
         previous,trial,growth = leading_branch
         flared = _flare(previous,trial,wants)
         if flared:
-            view,item,extra = flared
-            yield from screened(view,item,growth+extra)
+            view,item,extra_area = flared
+            yield from screened(view,item,growth+extra_area)
     if best and proposal:
         view,item,growth,_,_ = best
         alternative = _combine(view,item,proposal,rails)
         if alternative:
             yield from screened(*alternative,growth)
+    if best and snapshot.saved.layers:
+        try:
+            safe = _relief_trial(snapshot,best,report,fixed,compact,rails,order,wants,pulses,extra)
+            if safe:
+                yield from screened(*safe)
+        except (ArithmeticError, ValueError, sh.errors.GEOSException) as exc:
+            if skipped is None:
+                raise
+            skipped["thermal_reserve"] = str(exc)
 
 
 def prioritize(variants):

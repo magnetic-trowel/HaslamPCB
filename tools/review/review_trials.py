@@ -150,6 +150,8 @@ def select(report, ids, count):
         return [by_id[k] for k in ids]
     if count<1:
         raise ValueError("provide a positive trial count or explicit IDs")
+    if any(t.get("thermal_reserve") for t in options[:3]):
+        return options[:count]
     if options[0]["kind"]=="projected" and any("corridors_from_edit" in t for t in options):
         return options[:count]
     if options[0]["kind"].startswith(("pulse-","branch-")):

@@ -180,6 +180,12 @@ can appear in both observations, so never add their counts.
 `touches_pour_beyond_gap` includes islands. Check continuity to the
 intended terminal. Neither the crossing nor its width establishes
 solderability or a manufacturer's minimum.
+The `thermal_reserve` trial leaves room around vulnerable lands. Compare
+its actual connections and loss with the leading proposal on separate
+copies. `pulse_allocation` includes heating from the declared alternating
+current when sharing width. Inspect bypass feeds even if their DC
+current is zero. Check both ends of a parallel via group and inspect
+the refilled paths from each land to the adjoining trace.
 For an edge pad, allow room inside the board for both copper clearance
 and the spoke width. Keep the real drill, anchor and assembly constraints.
 Confirm the effective spoke rule after refill. Never relax a design rule

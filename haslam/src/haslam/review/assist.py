@@ -309,6 +309,12 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
         if blend:
             response["variants"][1:1] = blend
         response["variants"][:0] = supplied
+        # Keep the ordinary control and the leading proposal. Spend a
+        # third slot avoiding a common-mode relief failure if available.
+        menu = response["variants"]
+        reserve = next((i for i,v in enumerate(menu) if v.get("thermal_reserve")),None)
+        if reserve is not None and reserve>2:
+            menu.insert(2,menu.pop(reserve))
     return response
 
 
@@ -359,6 +365,9 @@ def options(report):
         row = dict(id=item["id"],kind=item["kind"],counts=_counts(item["edit"]))
         if "transition_array" in item:
             row["additional_drills"] = item["transition_array"]
+        for key in ("thermal_reserve","pulse_allocation","pulse_corridor"):
+            if key in item:
+                row[key] = item[key]
         if "corridors_from_edit" in item:
             row["corridors_from_edit"] = item["corridors_from_edit"]
         additions = item["edit"].get("geometry",{})

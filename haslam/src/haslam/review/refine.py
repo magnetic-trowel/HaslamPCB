@@ -159,7 +159,7 @@ def _allocate(board, candidates, changes, *, added=False):
     return answer
 
 
-def _widths(snapshot,report,edit,allowed,compact,changes,space):
+def _widths(snapshot,report,edit,allowed,compact,changes,space,extra_watts=None):
     weight={t.uuid:w for n,r in report["results"].items()
             if n in allowed and "attribution" in r and all("error" not in d for d in r["attribution"].values())
             for w,t in _ranked(snapshot,r,n)}
@@ -171,7 +171,8 @@ def _widths(snapshot,report,edit,allowed,compact,changes,space):
             changes.append(dict(uuid=t.uuid,target_mm=width,alternative_mm=target,by=proposal.get("blocker"),
                                 reason=proposal.get("unavailable","width constrained by available space")))
         if target>t.width:
-            candidates[t.layer].append((t,target,weight.get(t.uuid,0.)))
+            paid = weight.get(t.uuid,0.) + (extra_watts or {}).get(t.uuid,0.)
+            candidates[t.layer].append((t,target,paid))
     return _allocate(snapshot.board,candidates,changes)
 
 
@@ -290,7 +291,7 @@ def _corners(ring):
     raise ValueError("degenerate pour polygon")
 
 
-def project(snapshot, report, edit, *, fixed=(), compact=()):
+def project(snapshot, report, edit, *, fixed=(), compact=(), extra_watts=None):
     """Return an explicit counterproposal to an approximate additive edit.
 
     Existing widths use full UUIDs, input also accepts unambiguous 8-character
@@ -306,7 +307,7 @@ def project(snapshot, report, edit, *, fixed=(), compact=()):
     allowed={k for k,v in results.items() if "error" not in v}-set(fixed)-locked
     space=Space(snapshot)
     changes=[]
-    widths=_widths(snapshot,report,edit,allowed,compact,changes,space)
+    widths=_widths(snapshot,report,edit,allowed,compact,changes,space,extra_watts)
     geom=_additions(snapshot,edit.get("geometry",{}),allowed,compact,widths,changes,space)
     proposal={}
     if widths:
@@ -321,7 +322,7 @@ def project(snapshot, report, edit, *, fixed=(), compact=()):
                 "check protected copper, heat, loop and victim metrics under the same loads"])
 
 
-def grow(snapshot,report,*,fixed=(),compact=(),scale=4.):
+def grow(snapshot,report,*,fixed=(),compact=(),scale=4.,extra_watts=None):
     """Try to allocate width jointly on active, editable strokes."""
     _size(scale)
     if scale<=1:
@@ -330,4 +331,9 @@ def grow(snapshot,report,*,fixed=(),compact=(),scale=4.):
             if net not in fixed and net not in compact and "attribution" in row and
             all("error" not in d for d in row["attribution"].values())
             for w,t in _ranked(snapshot,row,net) if w>0 and t.uuid and not t.mid and not t.locked}
-    return project(snapshot,report,{"tracks":widths},fixed=fixed,compact=compact)
+    if extra_watts:
+        for t in snapshot.board.tracks:
+            if (t.net in report["results"] and t.net not in fixed and t.net not in compact
+                    and t.uuid and not t.mid and not t.locked and extra_watts.get(t.uuid,0.)>0):
+                widths[t.uuid] = t.width*scale
+    return project(snapshot,report,{"tracks":widths},fixed=fixed,compact=compact,extra_watts=extra_watts)
