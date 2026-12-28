@@ -363,10 +363,10 @@ def connectivity_changes(before, after, *, limit=5):
 def preflight(snapshot, *, edit=None, before=None, loads=None, checks=None, intent_issues=(), limit=5):
     """Check an unmodified request or compare two saved files. Never call a field solve."""
     from .summary import digest
+    from .spokes import changes, observe
     board = dict(board_sha256=snapshot.saved.board_sha256, fill_inputs_sha256=digest(snapshot.saved.inputs))
     unavailable = sorted(n for n,v in snapshot.zones.items() if v-{"saved_unverified"})
     if before is not None:
-        from .spokes import changes, observe
         warnings = sorted(n for n,v in before.zones.items() if v-{"saved_unverified"})
         delta = connectivity_changes(before,snapshot,limit=limit)
         return dict(schema="haslam.review.terminals/1",**board,**delta,
@@ -384,6 +384,8 @@ def preflight(snapshot, *, edit=None, before=None, loads=None, checks=None, inte
     constraints = list(intent_issues) + [ref+": "+p["error"] for ref,p in parts.items() if "error" in p]
     screened = evaluate(snapshot,edit,editable=loads,protected=policy["preserve_nets"],
                         compact=policy["compact_nets"],limit=limit)
+    if snapshot.saved.layers:
+        board["input_thermal_relief"] = changes(observe(snapshot),limit=limit)
     return dict(schema="haslam.review.preflight/1",**board,**screened,edit_sha256=digest(edit),
                 policy=policy,blocked_by=constraints,unresolved_fill=dict(input=unavailable),
                 evidence="Geometry on named loaded nets only. No field, load feasibility or native rule solve.")

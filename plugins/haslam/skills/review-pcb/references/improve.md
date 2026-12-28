@@ -151,6 +151,14 @@ After refill, run
 to find newly split terminal groups and new suspected shorts without
 solving fields. A new split can matter even if a net was already split.
 Check unresolved fills, masks, thermal reliefs and native warnings.
+With 0.6.2, read `thermal_relief.unverified` on the original too. Zero or
+one observed zone path can merit inspection even with no change in net
+connectivity. It is an observation when the effective rule is unknown.
+For an edge pad, allow room inside the board for both copper clearance
+and the spoke width. Keep the real drill, anchor and assembly constraints.
+Confirm the effective spoke rule after refill. Never relax a design rule
+to clear an observation. The preflight field `input_thermal_relief` refers
+to the saved parent before applying the proposed edit.
 Also copy the `routes` object from `staged.json` into the baseline
 portfolio's `routes` map under the corresponding trial name. This compares
 route geometry, net names and multiplicity independently of regenerated

@@ -248,27 +248,40 @@ def changes(after, before=None, *, limit=5):
     previous = {identity(x):x for x in before["rows"]} if before else {}
     minimum = after["minimum_spokes"]
     warnings = []
+    unverified = []
+    observed = Counter()
     other_losses = 0
     states = Counter()
     for x in after["rows"]:
         states[x["state"]]+=1
         if x["count"] is None:
             continue
+        observed[str(x["count"])] += 1
         old = previous.get(identity(x))
         prior = old["count"] if old else None
         below = minimum is not None and x["count"]<minimum
         reduced = prior is not None and x["count"]<prior
         # Losing the final alternative path is topologically different from
         # retaining parallel paths. Neither sets a manufacturing requirement.
-        if below or (reduced and x["count"] in (0,1)):
+        lost = reduced and x["count"] in (0,1)
+        no_parallel = minimum is None and x["count"] in (0,1)
+        if below or lost or no_parallel:
             detail = {k:x[k] for k in ("pin","net","layer","xy_mm","count","widths_mm","overlay",
                                        "including_islands") if k in x}
+            if no_parallel and not lost:
+                # No numerical minimum follows from absence of a project
+                # override. Report the lack of redundancy on the first
+                # snapshot too, without marking a rule violation.
+                unverified.append(detail)
+                continue
             reason = "single remaining path" if x["count"] else "no remaining path"
             warnings.append(dict(detail,previous_count=prior,previous_widths_mm=old["widths_mm"] if old else None,
                                  kind="check project minimum" if below else reason))
         elif reduced:
             other_losses += 1
     return dict(advisory_count=len(warnings),advisories=warnings[:limit or None],
+                observed_counts=dict(observed),unverified_count=len(unverified),
+                unverified=unverified[:limit or None],
                 minimum_spokes=minimum,rule_source=after["rule_source"],
                 states=dict(states),other_reductions=other_losses,skipped=after["skipped"],
                 scope="Saved zone paths across the specified gap. Widths measure opposing sidewalls. "
@@ -288,8 +301,18 @@ def observe(snapshot):
 def notice(report, out, *, limit=1):
     """Keep compact results small. The full record includes unresolved cases."""
     info = report.get("thermal_relief")
-    if info and (info["advisory_count"] or info["other_reductions"] or info["skipped"]):
+    if info and (info["advisory_count"] or info["other_reductions"] or info["skipped"] or
+                 info.get("unverified_count") or any(k!="observed" for k in info.get("states",{}))):
         out["thermal_relief"] = dict(advisory_count=info["advisory_count"],
                                     advisories=info["advisories"][:limit or None],
                                     other_reductions=info["other_reductions"],
                                     skipped=info["skipped"],verify="Check thermal reliefs after native refill.")
+        row = out["thermal_relief"]
+        for key in ("minimum_spokes","rule_source","states","observed_counts"):
+            if key in info:
+                row[key] = info[key]
+        if info.get("unverified_count"):
+            row.update(unverified_count=info["unverified_count"],
+                       unverified=info["unverified"][:limit or None],
+                       reason="Zero or one saved relief path. Check the effective minimum in the editor. "
+                              "A trace can connect a pad electrically while its relief remains incomplete.")

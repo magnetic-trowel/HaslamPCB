@@ -243,6 +243,9 @@ def present(report, *, limit=5, evidence=None):
                                 unavailable=sum("unavailable" in t for t in trials),
                                 errors=sum("error" in t for t in trials),
                                 trials=trials[:limit] if limit else trials)
+    if "thermal_relief" in report:
+        from .spokes import notice
+        notice(report,header,limit=limit)
     if evidence is not None:
         if evidence not in index:
             raise ValueError("unknown evidence ID for this report")

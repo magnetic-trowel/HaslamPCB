@@ -114,6 +114,22 @@ class ThermalTest(unittest.TestCase):
         self.assertEqual(changes(saved(1),saved(2,pad="different"))["advisory_count"],0)
         self.assertEqual(changes(saved(2),saved(4))["other_reductions"],1)
         self.assertEqual(changes(saved(2,3))["advisories"][0]["kind"],"check project minimum")
+        from haslam.review.spokes import notice
+        baseline = saved(1)
+        baseline["rows"].extend(saved(0,pad="q")["rows"]+saved(4,pad="r")["rows"])
+        finding = changes(baseline,limit=0)
+        self.assertEqual(finding["observed_counts"],{"1":1,"0":1,"4":1})
+        self.assertEqual(finding["unverified_count"],2)
+        self.assertEqual(finding["advisory_count"],0)
+        for limit,size in ((0,2),(1,1)):
+            out = {}
+            notice({"thermal_relief":finding},out,limit=limit)
+            result = out["thermal_relief"]
+            self.assertEqual(result["unverified_count"],2)
+            self.assertIsNone(result["minimum_spokes"])
+            self.assertEqual(len(result["unverified"]),size)
+        self.assertEqual(changes(saved(1,1))["unverified_count"],0)
+        self.assertEqual(changes(saved(1),saved(3))["unverified_count"],0)
 
 
 if __name__ == "__main__":

@@ -22,6 +22,13 @@ default to one BLAS thread. Numeric library thread settings take precedence,
 followed by `OMP_NUM_THREADS`. Importing the review package leaves the
 host application's settings unchanged.
 
+Version 0.6.2 also flags thermal connections with no visible path or only
+one visible path on a saved input when the project does not establish
+a spoke minimum. Inspect `thermal_relief.unverified` on `--summary` and
+`--next` or `input_thermal_relief` on an edit preflight. A trace can
+connect the pad even if the relief is incomplete. Use the original
+editor and project to establish the actual manufacturing requirement.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)
