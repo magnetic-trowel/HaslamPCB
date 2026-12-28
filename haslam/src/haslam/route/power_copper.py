@@ -954,7 +954,7 @@ class PowerCopper:
         self.vector = []       # (net, layer, [(a, b, w, uuid)]) strips of the vector mode, one group each
         self.zones = []        # (net, layer, polygon, uuid) pieces of the vector mode written as zones
         self.optimized = set()
-        self.array_vias = []  # vias committed and rolled back with their supporting tracks
+        self.array_vias = []  # added vias, each rolled back with the widened tracks under it (copper_opt._bearers)
         self.replacements = {}  # original track/via UUID -> inseparable topology edit group
         self.edits = {}        # orig track uuid -> [(a, b, w)]
         self.vias = []         # (net, x, y, size, drill, uuid, kind)

@@ -21,6 +21,7 @@ from haslam import materials
 from . import arcs
 
 
+GAP = 0.1              # mm: raster of the search for single sites between obstacles
 LINK_VIAS = 4          # vias offered per junction when the current alone asks for fewer (more copper in parallel)
 
 
@@ -427,6 +428,15 @@ def _arrays(pc, own, pieces, vias, flows, spec):
         if p.mid is None:
             for a, b in ((p.start, p.end), (p.end, p.start)):
                 ends.setdefault(a, []).append(math.atan2(b[1] - a[1], b[0] - a[0]))
+
+    def site(v, joined, dx, dy):
+        """May a copy of v stand (dx, dy) off it: its land in the joined copper, nothing else in the way?"""
+        x, y = round(v.x + dx, 6), round(v.y + dy, 6)
+        land = Point(x, y).buffer(v.size / 2)
+        return (sum(g.covers(land) for g in joined) >= 2
+                and not pc.sp.via_violations(v.net, x, y, size=v.size, drill=v.drill, first=True)
+                and not held.blocks(v.net, x, y, v.size))
+
     parts = {l: list(getattr(g, "geoms", [g])) for l, g in own.items()}
     rows, steps = [], {}
     for v in sorted(vias, key=lambda v: (-flows.get((v.x, v.y), 0.0), v.x, v.y)):
@@ -457,19 +467,22 @@ def _arrays(pc, own, pieces, vias, flows, spec):
                 sites.sort(key=lambda s: (round(min(abs(math.cos(math.atan2(s[1], s[0]) - a)) for a in legs), 6),
                                           round(math.hypot(*s), 6), s))
                 for dx, dy in sites:
-                    x, y = round(v.x + dx, 6), round(v.y + dy, 6)
-                    land = Point(x, y).buffer(v.size / 2)
-                    if sum(g.covers(land) for g in joined) < 2:
+                    if not site(v, joined, dx, dy):
                         continue
-                    if pc.sp.via_violations(v.net, x, y, size=v.size, drill=v.drill, first=True):
-                        continue
-                    if held.blocks(v.net, x, y, v.size):
-                        continue
-                    row.append(replace(v, x=x, y=y, uuid=""))
+                    row.append(replace(v, x=round(v.x + dx, 6), y=round(v.y + dy, 6), uuid=""))
                     if len(row) == want:
                         break
             if len(row) > len(best):
                 best = row
+        # Where pads and foreign tracks break the lattice up, the gaps between them may still take a via.
+        reach = math.ceil(math.sqrt(4 * want / 3)) * step
+        near = [(math.hypot(dx, dy), dx, dy) for i in range(-int(reach / GAP), int(reach / GAP) + 1)
+                for j in range(-int(reach / GAP), int(reach / GAP) + 1) for dx, dy in [(i * GAP, j * GAP)]]
+        for r, dx, dy in sorted(q for q in near if step <= q[0] <= reach):
+            if len(best) >= want:
+                break
+            if all(math.hypot(v.x + dx - u.x, v.y + dy - u.y) >= step for u in best) and site(v, joined, dx, dy):
+                best.append(replace(v, x=round(v.x + dx, 6), y=round(v.y + dy, 6), uuid=""))
         if best:
             rows.append(best)
             steps.update((id(u), step) for u in best)
@@ -931,6 +944,35 @@ def auto_policy(pc):
     return dict(objective="efficiency", nets=nets, auto=True) if nets else None
 
 
+def _bearers(pc, net, plan, sites):
+    """What each added via stands on, so that a rolled back change takes along only what needs it:
+    ({track uuid: group}, [group of each site, or None]). A via whose land the board's own copper (pads, fills and
+    tracks as routed) covers on two layers stands alone (None); otherwise it shares a group with the widened tracks
+    under its land."""
+    changed = {t.uuid: group for t, group in plan if group and group != [t]}
+    before = _own(pc, net, [t for t in pc.board.tracks if t.net == net], _net_pads(pc, net))
+    wide = {u: [(p.layer, LineString(arcs.track_coords(p)).buffer(p.width / 2)) for p in g] for u, g in changed.items()}
+    root = {}
+
+    def find(u):
+        while root.setdefault(u, u) != u:
+            u = root[u]
+        return u
+
+    held = []
+    for x, y, size, _drill in sites:
+        land = Point(x, y).buffer(size / 2)
+        if sum(g.covers(land) for g in before.values()) >= 2:
+            held.append(None)
+            continue
+        under = sorted(u for u, gs in wide.items() if any(g.intersects(land) for _l, g in gs))
+        for u in under[1:]:
+            root[find(u)] = find(under[0])
+        held.append(under[0] if under else None)
+    joined = {find(u) for u in held if u}
+    return ({u: find(u) for u in list(root) if find(u) in joined}, [find(u) if u else None for u in held])
+
+
 def optimize(pc, config):
     from .power_copper import W
 
@@ -956,10 +998,12 @@ def optimize(pc, config):
             pc.replacements.update({v.uuid: anchor for v in removed})
             pc.sp.remove([it for it in pc.sp.existing if it.net == net and it.kind == "via"])
         if reports[net].get("via_sites"):
-            anchor = plan[0][0].uuid if plan else W.new_uuid()
-            pc.replacements.update({t.uuid: anchor for t, _ in plan})
-            for x, y, size, drill in reports[net]["via_sites"]:
+            sites = reports[net]["via_sites"]
+            parents, alone = _bearers(pc, net, plan or [], sites)
+            pc.replacements.update(parents)
+            for (x, y, size, drill), anchor in zip(sites, alone):
                 uid = W.new_uuid()
+                anchor = anchor or uid
                 pc.array_vias.append((net, x, y, size, drill, uid, anchor))
                 pc.sp.add_via(net, x, y, owner=("pc-array", anchor), size=size, drill=drill, uuid=uid)
         for t, group in plan or []:

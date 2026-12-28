@@ -317,7 +317,7 @@ def test_parallel_vias(board, tmp_path, mode):
     dst = tmp_path / "array.kicad_pcb"
     groups = obj.write(dst)
     b = load(dst)
-    assert len(b.vias) == len(flows) and len(set(groups.values())) == 1
+    assert len(b.vias) == len(flows) and len(set(groups.values())) == 1      # the vias stand on the widened tracks
     assert len(set(pc.journal_keys(obj, ("widen",)).values())) == 1
     obj.write(dst, skip=set(groups.values()))
     assert dst.read_bytes() == p.read_bytes()
@@ -389,6 +389,26 @@ def test_unquoted_layer_names_are_kept(board, tmp_path):
     assert {t.layer for t in load(dst).tracks if t.net == "VIN"} == {"F.Cu"}
 
 
+def test_a_rejected_via_leaves_the_rest_of_the_net_widened(board, tmp_path):
+    """Tracks away from the row keep their own groups: one rejected via took every widened track of the net along."""
+    tracks = [("F.Cu", .25, (104, 106), (110, 106)), ("F.Cu", 3., (110, 106), (119, 106)),
+              ("B.Cu", 3., (119, 106), (128, 106)), ("F.Cu", 3., (128, 106), (130, 106)),
+              ("F.Cu", .25, (130, 106), (134, 106))]
+    obj = planner(_relaid(board(), tracks, [(119, 106), (128, 106)]),
+                  dict(nets={"VIN": dict(LIMITS, amps=15.)}, budget=12))
+    obj.vector_or_widen()
+    assert obj.array_vias and len(obj.edits) >= 2
+    dst = tmp_path / "part.kicad_pcb"
+    groups = obj.write(dst)
+    assert len(set(groups.values())) == len(set(obj.replacements.get(u, u) for u in obj.edits)
+                                            | {v[6] for v in obj.array_vias})
+    drop = obj.array_vias[0]
+    after = obj.write(dst, skip={drop[6]})
+    assert len(load(dst).vias) == 2 + len(obj.array_vias) - sum(v[6] == drop[6] for v in obj.array_vias)
+    assert any(t.width > .25 for t in load(dst).tracks if t.net == "VIN" and min(t.start[0], t.end[0]) < 110)
+    assert after
+
+
 def test_doubling_offers_few_different_counts():
     assert [len(r) for r in opt.doubling([list(range(9))], lambda s, chosen: True)] == [1, 2, 4, 8, 9]
     assert [len(r) for r in opt.doubling([[1, 2], [1, 3]], lambda s, chosen: s not in chosen)] == [1, 3]
@@ -434,7 +454,7 @@ def test_plane_only_and_via_permission(board, tmp_path, inside):
     out = tmp_path / "links.kicad_pcb"
     groups = obj.write(out)
     vs = load(out).vias
-    assert len(vs) == 4 and len(set(groups.values())) == 1
+    assert len(vs) == 4 and len(set(groups.values())) == 4      # each stands on the board's own copper
     for v in vs:
         assert any(box(x-1, 105, x+1, 107).covers(Point(v.x, v.y)) for x in (104, 134)) == inside
     obj.write(out, skip=set(groups.values()))
