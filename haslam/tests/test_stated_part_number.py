@@ -426,3 +426,22 @@ def test_the_stage_library_keys_a_stated_controller():
     assert LB.part_key(fp, "LM2831ZMF") == "LM2831"
     F.name_parts(b, {"parts": {"U1": {"mpn": "LM2831ZMF"}}})
     assert LB.part_key(fp) == "LM2831" and LB.board_features(b) == was
+
+
+@pytest.mark.parametrize("text, mpn, exact", (("BSH103", "BSH103,215", True), ("BSH103,215", "BSH103,215", True), ("BAT85 30V", "BAT85,133", True),
+                                              ("Q BSH103 SOT-23", "BSH103,215", True), ("2N7002,215", "2N7002,215", True)))
+def test_a_number_is_found_without_the_ordering_code_behind_its_comma(text, mpn, exact):
+    from haslam.parts import board, identity
+    paths, whole, _ = board.full(text)
+    assert [p.stem for p in paths] == [mpn] and whole is exact
+    assert identity.same(text.split()[0], mpn) or not identity.names_a_part(text.split()[0])
+
+
+def test_the_ordering_code_is_not_read_into_other_texts():
+    """2N7002 is a record of its own; a text of one value and one rating names no part; a slash gives alternatives; a number is not cut short."""
+    from haslam.parts import board, identity
+    assert [p.stem for p in board.full("2N7002")[0]] != ["2N7002,215"]
+    assert not any(board.full(t)[0] for t in ("10uF,25V", "100nF,50V X7R", "120R,3A", "BSH10", "BSH1032"))
+    assert {p.stem for p in board.full("BAT85/BAT86")[0]} == {"BAT85,133", "BAT86,133"} and not board.full("BAT85/BAT86")[1]
+    assert [p.stem for p in identity.paths_of("TCR2EF25")] == ["TCR2EF25,LM(CT"]
+    assert not identity.paths_of("BSH10") and identity.paths_of("BSH103") == identity.paths_of("BSH103,215")

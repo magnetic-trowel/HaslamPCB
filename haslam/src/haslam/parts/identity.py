@@ -17,11 +17,12 @@ before anything is written over it:
 """
 from bisect import bisect_left
 from functools import lru_cache
+from pathlib import Path
 import re
 from typing import NamedTuple
 
 from . import library
-from .board import FAMILY_MIN, full, plain
+from .board import FAMILY_MIN, before_comma, full, plain
 
 UNIT = r'[\d.,]+[FPNUµμMKGT]?(?:FD|F|HZ|H|V(?:DC|AC)?|AH?|W|R|J|OHMS?|Ω|PPM|MM|%)|[XYZ]\d[A-Z]|C[0O]G|NP[0O]'                             # 25V, 0.1MFD, Z12V, X7R
 QUANTITY = rf'[A-Z]?(?:{UNIT})+|[\d.,]+[KMR][\d.]+%|[\d.,]+(?:N\d?|[FPUµμKMRVAHGTW]\d{{0,2}})?|R\d{{2,3}}'                                                               # 15pF50V, 10k1%, 4u7, 2R2, R005
@@ -41,8 +42,10 @@ WORD = re.compile(r'[^\s,;:()|/\\_]+')
 
 @lru_cache(maxsize=1)
 def _numbers():
-    """{plain part number: path} of all full records, of the classes too that the evaluator looks nothing up in (haslam.parts.board.full). File names only."""
-    return {plain(p.stem):p for p in sorted(library.ROOT.glob('*/*.json'))}
+    """{plain part number: path} of all full records, of the classes too that the evaluator looks nothing up in (haslam.parts.board.full), and of
+    the numbers without the ordering code behind their comma (before_comma). File names only."""
+    paths = sorted(library.ROOT.glob('*/*.json'))
+    return {plain(p.stem):p for p in paths}|before_comma(paths)
 
 
 @lru_cache(maxsize=1)
@@ -65,7 +68,7 @@ def paths_of(number):
             break
         if not (w[-1].isdigit() and n[len(w)].isdigit()):
             hits.append(at[n])
-    return tuple(hits) if len({p.parent.name for p in hits})==1 else ()
+    return tuple(dict.fromkeys(hits)) if len({p.parent.name for p in hits})==1 else ()
 
 
 @lru_cache(maxsize=65536)
@@ -175,7 +178,8 @@ def _variants(path):
     r = library.load(path)
     also = [v if isinstance(v,str) else v['mpn'] for v in r.get('variants') or ()
             if isinstance(v,str) or PACKING.search(v.get('note') or '') and not DIFFERS.search(v['note'])]
-    return {plain(x) for x in (r['mpn'],*also)}-_numbers().keys()|{plain(r['mpn'])}
+    base = plain(Path(path).stem.split(',')[0])                              # without the ordering code behind its comma
+    return {plain(x) for x in (r['mpn'],*also)}-_numbers().keys()|{plain(r['mpn'])}|({base} if _numbers().get(base)==path else set())
 
 
 @lru_cache(maxsize=65536)
