@@ -82,7 +82,10 @@ If authorized to edit, let the program construct exact geometry.
 Use [the edit loop](references/improve.md) to stage a separate copy, test
 the suggested ID, project a custom idea or branch to a different topology.
 For a rough edit, start with `--edit idea.json --preflight` and the same
-loads, checks and intent. Resolve shared limits together. Check saved
+loads, checks and intent. Resolve shared limits together. Keep unrelated
+edits unchanged. Check `fill_preview` for return paths at risk. For a
+refused width, inspect `width_fit` with `--limit 0`. Recheck the entire
+edit after any change. Check saved
 terminal groups with `--before original.kicad_pcb --preflight` after
 refill. Keep the staged route receipt to detect silent net reassignments.
 Already have another route for the same placement? Include that board

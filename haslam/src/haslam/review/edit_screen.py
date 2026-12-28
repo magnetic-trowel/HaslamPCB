@@ -60,8 +60,8 @@ class _Findings:
             self.rows[group].append(dict(kind=kind, item=ref, **details))
 
     def report(self):
-        return dict(conflict_count=self.counts["conflict"], conflicts=self.rows["conflict"],
-                    advisory_count=self.counts["advisory"], advisories=self.rows["advisory"],
+        return dict(conflict_count=self.counts["conflict"], conflicts=self.rows["conflict"][:self.limit or None],
+                    advisory_count=self.counts["advisory"], advisories=self.rows["advisory"][:self.limit or None],
                     displaced_fill_candidates=sorted(self.fills),
                     scope="Original request. Addition indices start at zero. Width limits apply together. "
                           "A nonpositive limit needs rerouting. "
@@ -298,9 +298,12 @@ def _layer(s, layer, items, space, old, saved, gaps, allowed, out):
             _pair(a,other,max(gaps[a.net],gaps[other.net]),r,layer,out)
 
 
-def evaluate(snapshot, edit, *, editable, compact=(), protected=(), limit=5):
+def evaluate(snapshot, edit, *, editable, compact=(), protected=(), limit=5, preview_fill=False, fit=False):
     """Screen a request without applying or projecting it. Zero limit shows all."""
     out = _Findings(limit)
+    if fit:
+        # Never allocate against just the first page of conflicts.
+        out.limit = 0
     if any(isinstance(nets, str) for nets in (editable, compact, protected)):
         raise ValueError("expected collections of net names")
     b = snapshot.board
@@ -308,6 +311,7 @@ def evaluate(snapshot, edit, *, editable, compact=(), protected=(), limit=5):
     allowed = (set(editable) & set(b.nets)) - set(protected) - locked
     items, replaced = _requests(snapshot, edit, allowed, set(compact), out)
     if not items:
+        out.limit = limit
         return out.report()
     space = Space(snapshot)
     if space.outline is None:
@@ -319,7 +323,34 @@ def evaluate(snapshot, edit, *, editable, compact=(), protected=(), limit=5):
     gaps = {net:_clearance(b,net) for net in set(b.nets) | set(snapshot.pads) | {""}}
     for layer, batch in items.items():
         _layer(snapshot,layer,batch,space,old,saved,gaps,allowed,out)
-    return out.report()
+    out.limit = limit
+    report = out.report()
+    if preview_fill and out.fills:
+        from .fill_preview import preview
+        try:
+            prediction = preview(snapshot,items,old,out.fills,gaps,space.outline,limit)
+        except (ArithmeticError, ValueError, sh.errors.GEOSException) as exc:
+            prediction = dict(affected=sorted(out.fills),unavailable=str(exc))
+        report["fill_preview"] = prediction
+    if fit and report["conflict_count"]:
+        from .width_fit import counterproposal
+        from .summary import digest
+        suggestion = counterproposal(snapshot,edit,items,out.rows["conflict"],set(compact))
+        if suggestion:
+            proposal,changes = suggestion
+            again = evaluate(snapshot,proposal,editable=editable,compact=compact,protected=protected,
+                             limit=limit,preview_fill=True)
+            if not again["conflict_count"]:
+                report["width_fit"] = candidate = dict(
+                    change_count=len(changes),changes=changes[:limit or None],
+                    edit_sha256=digest(proposal),conflict_count=0,advisory_count=again["advisory_count"],
+                    scope="Only conflicting widths changed. Check branch currents, permission, "
+                          "refill, native DRC and saved connectivity. Use --limit 0 for the complete proposal.")
+                if "fill_preview" in again:
+                    candidate["fill_preview"] = again["fill_preview"]
+                if not limit:
+                    candidate.update(edit=proposal,advisories=again["advisories"])
+    return report
 
 
 def connectivity_changes(before, after, *, limit=5):
@@ -383,7 +414,8 @@ def preflight(snapshot, *, edit=None, before=None, loads=None, checks=None, inte
     parts = _parts(snapshot,(checks or {}).get("parts",{}))
     constraints = list(intent_issues) + [ref+": "+p["error"] for ref,p in parts.items() if "error" in p]
     screened = evaluate(snapshot,edit,editable=loads,protected=policy["preserve_nets"],
-                        compact=policy["compact_nets"],limit=limit)
+                        compact=policy["compact_nets"],limit=limit,preview_fill=True,
+                        fit=not constraints and not unavailable)
     if snapshot.saved.layers:
         board["input_thermal_relief"] = changes(observe(snapshot),limit=limit)
     return dict(schema="haslam.review.preflight/1",**board,**screened,edit_sha256=digest(edit),

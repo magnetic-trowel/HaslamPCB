@@ -97,6 +97,26 @@ findings. Check displaced fill. Exit 1 means inspect the report and
 resolve conflicts or missing evidence. Exit 0 can include advisories.
 Custom rules, fill behavior and electrical performance need separate checks.
 
+From 0.6.3, keep the unaffected operations from your sketch intact.
+If `width_fit` is present, inspect its changes. Use `--limit 0` to get
+the complete alternative under `width_fit.edit`. The tool reduces just
+the conflicting width requests, shares space across pairs and screens
+the resulting sketch again. The exit code still describes the original.
+No topology, drill position, protected trace or compact branch is
+adjusted by this fit. No existing trace gets narrower to make room.
+Some edits require a different route. Verify minimum printable widths
+with the board manufacturer, including when project limits are absent.
+Check every complete revision, even if only one edge looked tight.
+
+Inspect `fill_preview` on the original and on the alternative.
+`splits` gives example terminal groups that may lose a connection.
+New copper can cut through a plane or leave a bridge too narrow for
+the declared web. Move the crossing, restore a return on another layer
+or keep the existing connection. The preview clips proposed pours and
+cuts back saved fills. Regrowth, thermals, islands and custom rules can
+change the outcome. A warning can be conservative and an empty list
+cannot certify connectivity. Verify actual copper after refill.
+
 ```sh
 haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --edit idea.json --assist > run.json
 haslam-review --report run.json --next

@@ -20,13 +20,20 @@ MODULES = {
     "em": "skin",
     "physics": "copper_sheet incremental kernels loop_kernel",
     "place": "legalize problem state",
-    "review": "__main__ access_guard actions archive assist branch_geometry branch_path branch_vias branch_width checks commutate copper dc distribute eddy edit_screen edits electric fills frontier guarded guide intent loops loss native_warnings neighbors neutral pad_edges placement portfolio probe pulse_array realization refine reinforce returns rule_inputs session settle spokes stage suggest summary switch_area switching trade witness",
+    "review": "__main__ access_guard actions archive assist branch_geometry branch_path branch_vias branch_width checks commutate copper dc distribute eddy edit_screen edits electric fill_preview fills frontier guarded guide intent loops loss native_warnings neighbors neutral pad_edges placement portfolio probe pulse_array realization refine reinforce returns rule_inputs session settle spokes stage suggest summary switch_area switching trade width_fit witness",
     "route": "arcs copper critical_write land_balance land_model tombstone",
 }
 
 
 def stage(dest):
     """Keep the wheel separate from a full haslam install on the same machine."""
+    # Lazy imports can evade a basic smoke test. Require an explicit
+    # packaging decision for every reviewer module. Never silently ship
+    # an unlisted local script or leave out a new runtime dependency.
+    declared = {"__init__", *MODULES["review"].split()}
+    found = {p.stem for p in (SOURCE/"review").glob("*.py")}
+    if declared != found:
+        raise ValueError(f"Update the review module list for {sorted(declared ^ found)}")
     shutil.copyfile(ROOT / "LICENSE", dest / "LICENSE")
     shutil.copyfile(Path(__file__).with_name("pyproject.toml"), dest / "pyproject.toml")
     package = dest / "src/haslam_review"

@@ -53,11 +53,11 @@ def smoke(root, cli):
         path.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
         return path
 
-    def run(*args):
+    def run(*args, expected=0):
         stream = StringIO()
         with redirect_stdout(stream):
             code = cli(list(map(str, args)))
-        assert code == 0, (code, stream.getvalue()[:500])
+        assert code == expected, (code, stream.getvalue()[:500])
         return json.loads(stream.getvalue())
 
     board = root / "input.kicad_pcb"
@@ -75,6 +75,22 @@ def smoke(root, cli):
     checks = save("checks.json", CHECKS)
     idea = save("idea.json", {"tracks": {VIN_ID: .4}})
     assert not run(board, "--loads", loads, "--checks", checks, "--edit", idea, "--preflight")["conflict_count"]
+    wide = save("wide.json", {"tracks": {VIN_ID: 8.}})
+    refused = run(board,"--loads",loads,"--edit",wide,"--preflight","--limit",0,expected=1)
+    fitted = refused["width_fit"]["edit"]
+    assert .2 <= fitted["tracks"][VIN_ID] < 8.
+    check = save("fitted.json",fitted)
+    assert not run(board,"--loads",loads,"--edit",check,"--preflight")["conflict_count"]
+    plane = root/"return.kicad_pcb"
+    fill = '''(zone (net "GND") (layer "F.Cu") (uuid "34263410-08c5-444d-8d85-d7542ef9e4d1")
+        (connect_pads yes (clearance 0.2)) (min_thickness 0.15)
+        (polygon (pts (xy 2 6)(xy 15 6)(xy 15 8)(xy 2 8)))
+        (filled_polygon (layer "F.Cu") (pts (xy 2 6)(xy 15 6)(xy 15 8)(xy 2 8))))'''
+    plane.write_text(BOARD.format(tracks=TRACKS.split("(segment (start 3 7)")[0]+fill),encoding="utf-8")
+    cut = dict(net="VIN",layer="F.Cu",start=[8,3],end=[8,8.5],width=.3)
+    edited = save("crossing.json",dict(geometry=dict(tracks=[cut])))
+    risk = run(plane,"--loads",loads,"--edit",edited,"--preflight")
+    assert risk["fill_preview"]["splits"][0]["net"]=="GND"
     report = run(board, "--loads", loads, "--checks", checks, "--pitch", ".25",
                  "--refine", "--edit", idea, "--assist")
     saved = save("run.json", report)

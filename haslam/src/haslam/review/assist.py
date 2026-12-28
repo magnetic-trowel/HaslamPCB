@@ -219,7 +219,8 @@ def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
         from .edit_screen import evaluate
         try:
             response["preflight"] = evaluate(snapshot,edit,editable=solved,
-                                             protected=options["fixed"],compact=options["compact"])
+                                             protected=options["fixed"],compact=options["compact"],
+                                             preview_fill=True)
         except (ValueError, ArithmeticError) as exc:
             response["warnings"].append("Original edit screen unavailable. "+str(exc))
         result = project(snapshot, report, edit, **options)

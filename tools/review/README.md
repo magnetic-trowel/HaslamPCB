@@ -29,6 +29,12 @@ a spoke minimum. Inspect `thermal_relief.unverified` on `--summary` and
 connect the pad even if the relief is incomplete. Use the original
 editor and project to establish the actual manufacturing requirement.
 
+Version 0.6.3 adds `width_fit` and `fill_preview` on edit preflight.
+See the [width and return checks](../../plugins/haslam/skills/review-pcb/references/improve.md#project-an-idea).
+Keep unaffected edits, recheck the complete sketch and confirm the
+actual connections after refill. The [R9 comparison](../../docs/research/physics/review-r9.md)
+reports separate results for each tested version.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)
