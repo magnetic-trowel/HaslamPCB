@@ -963,7 +963,7 @@ def read_rules(pcb_path, tree=None):
     d = None
     if pro.exists():
         try:
-            d = json.loads(pro.read_text(encoding="utf-8", errors="replace"))
+            d = json.loads(pro.read_text(encoding="utf-8-sig", errors="replace"))
         except (ValueError, OSError):
             d = None
     if d is not None:
@@ -1369,7 +1369,12 @@ def _load(path, *, arc_tol=geom.ARC_TOL, rules=True):
 
 
 def from_tree(tree, path, *, text_length, arc_tol=geom.ARC_TOL, rules=False, explicit_stack=False):
-    """Build from an already parsed, legacy-normalized board expression."""
+    """Build from an already parsed, legacy-normalized board expression.
+
+    A caller that already verified the rule sources may pass its newly
+    read Rules instead of asking to read the files again. The builder
+    consumes its temporary net-class assignments.
+    """
     if not tree or tree[0] not in ("kicad_pcb",):
         raise ValueError(f"{path}: not a KiCad board")
     rd = _Reader(tree, path, arc_tol, explicit_stack=explicit_stack)
@@ -1434,7 +1439,7 @@ def from_tree(tree, path, *, text_length, arc_tol=geom.ARC_TOL, rules=False, exp
     if not outline:
         rd.warnings.append("no closed Edge.Cuts outline")
 
-    rules_obj = read_rules(path, tree) if rules else Rules()
+    rules_obj = rules if isinstance(rules, Rules) else read_rules(path, tree) if rules else Rules()
     nets = {}
     for name in rd.netname.values():
         if name:

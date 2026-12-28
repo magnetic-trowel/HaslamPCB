@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .summary import compare_refinements, digest, present, read_json
 from . import __version__
+from .rule_inputs import RuleInputError
 
 
 def _design(board):
@@ -111,6 +112,14 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
 
 
 def main(argv=None, *, session=None):
+    try:
+        return _main(argv, session=session)
+    except RuleInputError as exc:
+        print(json.dumps(exc.report(), allow_nan=False))
+        return 1
+
+
+def _main(argv=None, *, session=None):
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     if session is None:
         parser.add_argument("--batch", type=Path, help="ordered JSON array of argument arrays, one report per line")
@@ -177,6 +186,8 @@ def main(argv=None, *, session=None):
         from .portfolio import load
         try:
             result = load(args.portfolio,refine=args.refine)
+        except RuleInputError:
+            raise
         except (OSError, KeyError, TypeError, ValueError) as exc:
             parser.error(str(exc))
         if result.get("schema")=="haslam.review.choices/1":
@@ -207,6 +218,10 @@ def main(argv=None, *, session=None):
             parser.error(str(exc))
     def output(report):
         try:
+            if isinstance(report,dict) and report.get("schema")=="haslam.review.blocked/1":
+                print(json.dumps({k:report[k] for k in ("schema","section","file_type","reason","step")
+                                  if isinstance(report.get(k),str)},allow_nan=False))
+                return 1
             if isinstance(report,dict) and report.get("schema")=="haslam.review.choices/1":
                 if not (args.summary or args.actions or args.next):
                     parser.error("use --next for the choice, --summary for a table or --actions for details")
@@ -250,6 +265,8 @@ def main(argv=None, *, session=None):
         from .stage import stage
         try:
             result=stage(Snapshot(args.board), read(args.report), args.variant, destination)
+        except RuleInputError:
+            raise
         except (KeyError, TypeError, ValueError, OSError) as exc:
             parser.error(str(exc))
         print(json.dumps(result,allow_nan=False))

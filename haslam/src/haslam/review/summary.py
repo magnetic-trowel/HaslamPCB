@@ -20,6 +20,11 @@ def _object(pairs):
 
 def read_json(path):
     """Use one strict reader for direct inputs, portfolios and report replay."""
+    return parse_json(path.read_text(encoding="utf-8-sig"))
+
+
+def parse_json(text):
+    """Reject ambiguous and non-finite input, including in project files."""
 
     def number(token):
         import math
@@ -27,7 +32,7 @@ def read_json(path):
         if not math.isfinite(value):
             raise ValueError("expected finite JSON numbers")
         return value
-    return json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=_object,
+    return json.loads(text, object_pairs_hook=_object,
                       parse_float=number, parse_constant=number)
 
 

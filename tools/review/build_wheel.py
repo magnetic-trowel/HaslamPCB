@@ -20,7 +20,7 @@ MODULES = {
     "em": "skin",
     "physics": "copper_sheet incremental kernels loop_kernel",
     "place": "legalize problem state",
-    "review": "__main__ access_guard actions archive assist checks copper dc distribute edits fills frontier guarded guide intent loops loss neutral pad_edges placement portfolio probe refine reinforce returns session settle stage suggest summary trade",
+    "review": "__main__ access_guard actions archive assist checks copper dc distribute edits fills frontier guarded guide intent loops loss neutral pad_edges placement portfolio probe refine reinforce returns rule_inputs session settle stage suggest summary trade",
     "route": "arcs copper critical_write land_balance land_model tombstone",
 }
 

@@ -6,7 +6,10 @@ For small signals sharing a return, [declare two sense pads](../../plugins/hasla
 to measure their signed DC offset and keep it on the trade-off frontier.
 Version 0.5.7 models current spreading through via lands to the drill rim.
 Regenerate both sides of a comparison after changing the solver version.
-Component pads remain ideal contacts.
+Component pads remain ideal contacts. Since 0.5.8 a malformed project or
+rejected custom rule file blocks review and staging. Inspect the
+`haslam.review.blocked/1` response, restore the files and repeat. Missing
+sidecars can still use defaults. Confirm that those defaults apply.
 It works on a saved layout without KiCad, Docker, a router or model access.
 A zone refill and native rule checks still require a suitable editor.
 Give an agent the [review skill](../../plugins/haslam/skills/review-pcb/SKILL.md)

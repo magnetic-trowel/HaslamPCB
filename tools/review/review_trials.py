@@ -19,6 +19,7 @@ from haslam_review.review import access_guard, assist, portfolio
 from haslam_review.review.__main__ import _design
 from haslam_review.review.actions import next_step
 from haslam_review.review.dc import Snapshot
+from haslam_review.review.rule_inputs import RuleInputError
 from haslam_review.review.stage import stage, _files, _write
 from haslam_review.review.summary import digest, read_json
 from haslam_review.review.trade import compact, decision, preserved, table
@@ -147,6 +148,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
         raise ValueError("provide an absolute path to a trusted kicad-cli executable")
     if not math.isfinite(timeout) or timeout<=0:
         raise ValueError("timeout must be positive and finite")
+    if report.get("schema")=="haslam.review.blocked/1":
+        raise ValueError("the review is blocked, resolve the reported issue and run again")
     if not loads or digest(loads)!=report["loads_sha256"] or digest(checks)!=report["assist"]["policy"]["checks_sha256"]:
         raise ValueError("supply the original loads and checks")
     source = Snapshot(board)
@@ -345,6 +348,9 @@ def main():
         result = run(args.board,read_json(args.report),read_json(args.loads),
                      read_json(args.checks) if args.checks else {},args.out,ids=args.variant,
                      count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout,jobs=args.jobs)
+    except RuleInputError as exc:
+        print(json.dumps(exc.report(),allow_nan=False))
+        return 1
     except (KeyError, TypeError, OSError, ValueError) as exc:
         p.error(str(exc))
     print(json.dumps(brief(result,short=args.next),allow_nan=False))

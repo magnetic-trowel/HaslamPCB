@@ -5,12 +5,11 @@ from hashlib import sha256
 from pathlib import Path
 
 from .dc import Snapshot
+from .rule_inputs import fingerprints
 
 
 def _key(path):
-    return (path, sha256(path.read_bytes()).digest(), *(
-        sha256(p.read_bytes()).digest() if p.is_file() else None
-        for p in (path.with_suffix(".kicad_pro"), path.with_suffix(".kicad_dru"))))
+    return (path, sha256(path.read_bytes()).digest(), tuple(fingerprints(path).items()))
 
 
 class Session:

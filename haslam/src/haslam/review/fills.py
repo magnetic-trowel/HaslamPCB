@@ -12,6 +12,7 @@ from shapely import Polygon, make_valid
 from haslam.board import geom, sexpr
 from haslam.board.kicad_file import _Reader, _netless_copper, _pts, legacy_names
 from haslam.board.sexpr import first, kids, value
+from . import rule_inputs
 
 
 @dataclass(frozen=True)
@@ -51,7 +52,7 @@ class SavedCopper:
         return replace(self, layers=layers)
 
 
-def _fill_inputs(tree, path, copper):
+def _fill_inputs(tree, sidecars, copper):
     """Fingerprint layer-specific strokes and global dependencies separately.
 
     A via, footprint or rule edit can affect copper on multiple layers.
@@ -69,11 +70,9 @@ def _fill_inputs(tree, path, copper):
         elif node[0] in ("segment", "arc"):
             h = strokes.get(value(node, "layer"), common)
         h.update(repr(node).encode())
-    for suffix in (".kicad_dru", ".kicad_pro") if path is not None else ():
-        rules = path.with_suffix(suffix)
-        if rules.is_file():
-            common.update(suffix.encode())
-            common.update(sha256(rules.read_bytes()).digest())
+    for suffix, stamp in sidecars.items():
+        common.update(suffix.encode())
+        common.update(stamp)
     return {l: common.hexdigest() + h.hexdigest() for l, h in strokes.items()}
 
 
@@ -197,12 +196,14 @@ def read_saved_copper(path, *, with_board=False):
     for fp in kids(tree, "footprint") + kids(tree, "module"):
         if any(first(z, "keepout") is None for z in kids(fp, "zone")):
             warnings.append("footprint zone requires native check")
+    sidecars = rule_inputs.fingerprints(path, validate=with_board)
     saved = SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork,
-                        _fill_inputs(tree, None if neutral else path, reader.cu),
+                        _fill_inputs(tree, sidecars, reader.cu),
                         _teardrops(tree, reader, generated))
     if with_board:
         from haslam.board.kicad_file import from_tree
-        board = from_tree(tree, path, text_length=len(text), rules=not neutral, explicit_stack=neutral)
+        rules = False if neutral else rule_inputs.checked(path, tree, sidecars)
+        board = from_tree(tree, path, text_length=len(text), rules=rules, explicit_stack=neutral)
         if neutral and board.stackup.source != "file":
             raise ValueError("could not resolve explicit stackup")
         return saved, board

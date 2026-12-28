@@ -47,7 +47,9 @@ haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.
 haslam-review --report run.json --next
 ```
 
-Handle exit 1 as incomplete evidence. Inspect its JSON. Resolve contact,
+Handle exit 1 as incomplete evidence. Inspect its JSON. If a project or
+custom rules file fails to load, restore it and repeat the review. Removing
+a broken file can hide actual rule violations. Resolve contact,
 split, fill or measurement issues before using a proposed edit or staging
 a copy. Check actual branch current, resistance, shared copper and the
 return. At 10 mA, saving 20 mΩ saves just 2 µW but shifts a reference by
