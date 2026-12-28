@@ -168,16 +168,21 @@ def test_ground_shield_requires_distinct_named_return_on_same_part_and_net():
 
 def test_repeated_undriven_lands_do_not_short_the_sheet():
     from haslam.physics import copper_sheet as sheet
-    def solve(tokens, inj):
+    def solve(tokens, inj, **kw):
         pads = [_pad(k, x, 0, .5, .5) for k, x in zip(tokens, [0, 2, 8, 10])]
         return sheet.evaluate("P", [_track((0, 0), (10, 0), .5)], [], pads, {}, inj,
-                              {}, 1.6, {"F.Cu": .0001}, electrical_only=True)
+                              {}, 1.6, {"F.Cu": .0001}, electrical_only=True, **kw)
     flow = {"A": 1, "B": -1}
     reference = solve(["A", "T1", "T2", "B"], flow)
     repeated = ["A", "T", "T", "B"]
     assert solve(repeated, flow) == reference
+    # The lands of a driven terminal are one node: from T the current takes the land next to B, and none flows
+    # between the two lands.
+    near = solve(["A", "T1", "T", "B"], {"T": 1, "B": -1})
+    both = solve(repeated, {"T": 1, "B": -1})
+    assert both["drop"] == pytest.approx(near["drop"]) and both["power"] == pytest.approx(near["power"])
     with pytest.raises(sheet.Unsupported, match="duplicate"):
-        solve(repeated, {"T": 1, "B": -1})
+        solve(repeated, {"T": 1, "B": -1}, loss_map=True)
 
 
 def test_derive_ground_mirrors_the_rails():
