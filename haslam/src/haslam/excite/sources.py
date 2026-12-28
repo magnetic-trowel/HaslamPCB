@@ -22,6 +22,7 @@ import math
 import re
 
 from haslam.circuit.resolve import need
+from haslam.intent.facts import facts_of, part_text
 
 from .models import C_MODULE, PKG_L, PKG_R, SW_FN, _rl, _rlc, nearest_ground, rail_v
 
@@ -43,7 +44,6 @@ HIGH_SIDE = ("buck", "inverting", "half_bridge", "motor_driver", "sepic", "flyba
 
 def no_core(intent):
     """Parts whose facts say they have no clocked core (parts.<ref>.core: false): no core source."""
-    from haslam.intent.facts import facts_of
     return {ref for ref, d in (facts_of(intent).get("parts") or {}).items() if isinstance(d, dict) and d.get("core") is False}
 
 
@@ -93,7 +93,7 @@ def add_all(bd, brief, nl=None, intent=None):
     # a module (an MCU or radio board of its own, haslam.excite.models' ports): its supply current changes reach the
     # carrier at its supply pins, returning at its nearest ground pin. Its own decoupling supplies its core edges,
     # so the carrier sees a slower step than an IC's die (MODULE_TR); a power or audio module is no clocked load
-    text = {p["ref"]: f"{p.get('value') or ''} {p.get('lib_id') or ''}" for p in brief["parts"].values()}
+    text = {p["ref"]: part_text(p, facts_of(intent)) for p in brief["parts"].values()}
     for net in sorted(bd.rails):
         seen = set()
         for tok in bd.pads_of.get(net, []):

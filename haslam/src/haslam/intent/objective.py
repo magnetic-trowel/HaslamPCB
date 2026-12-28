@@ -557,6 +557,56 @@ def _rests(ob, ev):
 EXPORT_QUESTIONS = 16      # connector-export questions listed by name in status (the rest summed in one)
 
 
+PRIOR_QUESTIONS = 8         # subjects on class values asked about one by one in status (the rest named in one line)
+
+
+def _nearness(subject, obs):
+    """The largest value over reference among the observations an assumption feeds: an aggressor's own, a part's or every temperature, a load's
+    drops."""
+    head, _, rest = subject.partition(":")
+
+    def fed(o):
+        sc = o.get("scope") or {}
+        if head == "heat":
+            return o["id"].startswith("temp.") and rest in ("", sc.get("part"))
+        if head == "victim":
+            return sc.get("observer") == subject
+        if head == "dc":
+            return o["id"] == "drop.rail"
+        return (sc.get("source") or "").endswith(subject)
+    return max((max(o["values"]) / o["reference"]["value"] for o in obs if (o.get("reference") or {}).get("value") and fed(o)), default=0.0)
+
+
+def _short(basis):
+    """A value's basis as a question tells it: without the address of a sheet, the count of the records, and what settles it, which the
+    question says itself. The whole basis stays with the evaluation's question."""
+    basis = re.sub(r"\s*https?://[^\s)]+", "", basis)
+    basis = re.sub(r" by \d+ records? of \d+ series(?:, \d+ near)?(?: \([^)]*\))?", "", basis)
+    return re.sub(r"[;,] its part number, or [^;]* settles it", "", basis)
+
+
+def _prior_question(subject, qs):
+    from .facts import fact_field
+    first = {}                                      # a basis that holds for several of them is told once
+    for q in qs:
+        first.setdefault(q["basis"], q["name"])
+    why_ = lambda q: _short(q["basis"]) if first[q["basis"]] == q["name"] else f"as {first[q['basis']]}"           # noqa: E731
+    said = [f"{q['name']} {q['lo']:.3g}" + (f" .. {q['hi']:.3g}" if q["hi"] > q["lo"] else "") + f" {q['unit']}".rstrip() + f" ({why_(q)})" for q in qs]
+    fields = {q["name"]: fact_field(subject, q["name"]) for q in qs}
+    part = list(dict.fromkeys(f for q in qs for f in q.get("settled_by") or []))
+    have, none = [f for f in fields.values() if f], [q["name"] for q in qs if not fields[q["name"]] and not q.get("settled_by")]
+    ask = f"{subject}: haslam ASSUMED, nobody stated: " + "; ".join(said) + "."
+    if have:
+        ask += " If you know " + ("it" if len(qs) == 1 else "any of them") + f", state {', '.join(have)}."
+    if part:
+        why = ["its semiconductor: \"silicon\", \"SiC\" or \"GaN\""] * any(f.endswith("technology") for f in part) + [
+            "its rated current in A: the package alone tells little"] * any(f.endswith("rated_A") for f in part)
+        ask += f" Which part it is settles {', '.join(q['name'] for q in qs if q.get('settled_by'))}: state {' or '.join(part)}" + (f" ({'; '.join(why)})." if why else ".")
+    if none:
+        ask += f" No fact states {', '.join(none)} by itself."
+    return dict(id=f"Q-{subject}", ask=ask, fields=have + part, assumed={q["name"]: [q["lo"], q["hi"], q["unit"]] for q in qs}, schema={"type": "object"})
+
+
 def _questions(ev, intent, obs, rows):
     qs = []
     env = intent.get("environment") or {}
@@ -614,15 +664,21 @@ def _questions(ev, intent, obs, rows):
                        ask=f"{len(ex) - EXPORT_QUESTIONS} more connector exports are assumed at 1 % of their rating "
                            f"(the evaluation's questions, kind export_current); state parts.<ref>.I_A for any that "
                            f"carry more."))
-    for q in [q for q in ev.get("questions", []) if q.get("kind") not in ("export_current", "assumed_load", "unstated_inductance", "unstated_value", "assumed_bus")][:8]:
-        if q.get("kind") == "series_current":
-            qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", kind=q["kind"], field=q["field"],
-                           ask=q["ask"], basis=q["basis"], band_A=[q["lo"], q["hi"]],
-                           schema={"type": "number", "minimum": 0, "maximum": q["hi"]}))
-            continue
-        qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", ask=f"{q['subject']} {q['name']}: is it known? "
-                       f"(assumed {q['lo']:.3g}..{q['hi']:.3g} {q['unit']}; {q['basis'][:80]})",
-                       schema={"type": "number"}))
+    # a series part's own current: its field and band are the question
+    for q in [q for q in ev.get("questions", []) if q.get("kind") == "series_current"]:
+        qs.append(dict(id=f"Q-{q['subject']}-{q['name']}", kind=q["kind"], field=q["field"], ask=q["ask"], basis=q["basis"], band_A=[q["lo"], q["hi"]],
+                       schema={"type": "number", "minimum": 0, "maximum": q["hi"]}))
+    # class values nobody replaced: one question a subject, the one behind the quantity nearest to (or farthest over) its reference first
+    by = {}
+    for q in ev.get("questions", []):
+        if q.get("kind") not in ("export_current", "assumed_load", "series_current", "unstated_inductance", "unstated_value", "assumed_bus"):
+            by.setdefault(q["subject"], []).append(q)
+    asked = [_prior_question(s, by[s]) for s in sorted(by, key=lambda s: -_nearness(s, obs))]
+    first = [q for q in asked if q["fields"]][:PRIOR_QUESTIONS]
+    qs += first
+    if rest := [q["id"][2:] for q in asked if q not in first]:
+        qs.append(dict(id="Q-more", schema={"type": "object"}, ask="haslam's class values also stand for " + ", ".join(rest)
+                       + ": farther from their limits than the above, or stated by no fact (the evaluation's questions)"))
     return qs
 
 

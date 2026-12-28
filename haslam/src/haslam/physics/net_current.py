@@ -165,11 +165,16 @@ def connector_rating(fp, text):
     return 1.0, "connector prior"
 
 
-def _text(fp):
+def _text(fp, part=None, facts=None):
+    """The words of a footprint that its ratings are read from: of a part that the facts state, the brief's (haslam.intent.facts), whatever the
+    board object at hand was told before."""
+    from haslam.intent.facts import part_number, part_text
+    if part and part_number(part, facts):
+        return part_text(part, facts)
     return f"{fp.value} {fp.lib_id} {' '.join(str(v) for k, v in (fp.fields or {}).items() if re.search('mpn|part|manuf', k, re.I))}"
 
 
-def part_ratings(board, brief, net):
+def part_ratings(board, brief, net, facts=None):
     """[(A, confidence, source text)] of the parts on `net` that bound or set its current (module table)."""
     parts = {p["ref"]: p for p in (brief.get("parts") or {}).values()}
     src_ref = ((brief.get("nets") or {}).get(net) or {}).get("source", {}).get("ref")
@@ -179,7 +184,7 @@ def part_ratings(board, brief, net):
         if not mine or "dnp" in (fp.attrs or []) or (parts.get(fp.ref) or {}).get("dnp"):
             continue
         bp = parts.get(fp.ref) or {}
-        kind, sub, text = bp.get("kind"), bp.get("subtype"), _text(fp)
+        kind, sub, text = bp.get("kind"), bp.get("subtype"), _text(fp, bp, facts)
         if kind == "fuse":
             r = fuse_rating(text)
             if r:   # a stated hold current is the designer's number; a chip-size prior is not
@@ -364,7 +369,8 @@ def estimate(board_path, declared=None, operating=None, margin=None, rise=10.0, 
     board = board or load(Path(board_path))
     if brief is None:
         brief = B.build(board, facts=None if operating is None else operating)
-    bnets = brief.get("nets") or {}
+    from haslam.intent.facts import facts_of
+    facts, bnets = facts_of(operating) if operating else None, brief.get("nets") or {}
     decl = dict(_declared_facts(operating)) if "declared" in tiers else {}
     if "declared" in tiers:
         decl.update({n: float(a) for n, a in (declared or {}).items() if a})
@@ -410,7 +416,7 @@ def estimate(board_path, declared=None, operating=None, margin=None, rise=10.0, 
                      confidence="high" if stated[n] else "medium",
                      i_max_src=f"dc plan x {margin:g}" + (" (stated load currents)" if stated[n] else " (class priors)"))
         elif "part_rating" in tiers and d["kind"] != "ground":
-            med, low = part_ratings(board, brief, n)
+            med, low = part_ratings(board, brief, n, facts)
             if med:
                 fz = [x for x in med if x[1].startswith("fuse")]
                 # fuses on one net are parallel branches (or the one feed): together they pass their sum

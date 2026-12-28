@@ -1,6 +1,7 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Structures (haslam.circuit.structures): commutation cells, decoupling, crystals, chains, victims, antennas."""
+import pytest
 from circuit_fixtures import C, D, IC, L, Q, R, board, buck_board, fp, mcu_parts
 
 from haslam.circuit.netlist import Netlist
@@ -372,6 +373,20 @@ def test_logic_strap_divider_is_no_victim_but_an_adc_divider_is():
     nl, r, st = structures(parts)
     ids = {v['id'] for v in st['victims']}
     assert 'victim:divider:ADC_VBAT' in ids and 'victim:divider:TOUCH_EN' not in ids
+
+
+@pytest.mark.parametrize('charger, pin', [('MCP73831T-2ACI/OT', 'VBAT'), ('MCP73831T-2ACI/OT', ''), ('TP4054', 'BAT')])
+def test_a_divider_from_a_cell_that_a_charger_feeds_measures_the_cell(charger, pin):
+    """The rail follows the cell, though its source is a charger: '/A0' from +BATT on an MCU pin whose name says nothing is no strap."""
+    parts = [IC('U1', 'ATSAMD21G18', 'Package_QFP:TQFP-48', [('3', 'PA02', '/A0', 'bidirectional'), ('1', 'VDD', '+3V3', 'power_in'), ('8', 'GND', 'GND', 'power_in')]),
+             IC('U5', charger, 'Package_TO_SOT_SMD:SOT-23-5', [('1', '', 'N1', 'passive'), ('2', '', 'GND', 'passive'), ('3', pin, '+BATT', 'power_out' if pin else 'passive'),
+                                                               ('4', '', 'VBUS', 'passive'), ('5', '', 'N2', 'passive')]),
+             C('C1', '4.7uF', '+BATT', 'GND'), C('C2', '1uF', '+3V3', 'GND'), C('C3', '1uF', 'VBUS', 'GND'),
+             R('R3', '100k', '+BATT', '/A0'), R('R4', '100k', '/A0', 'GND'),
+             fp('J4', 'JST', 'Connector_JST:JST_PH_S2B-PH-K_1x02', [('1', '+BATT', '', 'passive'), ('2', 'GND', '', 'passive')])]
+    nl, r, st = structures(parts)
+    assert r.nets['+BATT'].attrs['source']['kind'] == 'regulator'
+    assert [v['divider']['sense_net'] for v in st['victims'] if v.get('divider')] == ['+BATT']
 
 
 # ------------------------------------------------------------------------------- second-step cell members

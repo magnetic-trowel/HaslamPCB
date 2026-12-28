@@ -32,16 +32,18 @@ import math
 import re
 from collections import defaultdict
 
+from haslam.parts import identity
+
 from . import cellid
 from . import values as V
 from .evidence import MODERATE, STRONG, WEAK, confidence, ev
 from .netlist import Netlist, Part
-from .part_limits import MOTOR_TABLE, limits, table_row
-from .roles import (_rail_sources, by_record, cells_flag, control_pin, internal_supply, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter,
+from .part_limits import MOTOR_TABLE, limits, rated_output, table_row
+from .roles import (_rail_sources, by_record, cells_flag, control_pin, infer_roles, internal_supply, inverting_ic, inverting_output, inverting_rectifier, pin_read, switch_emitter,
                     unnamed)
 from .roles import diode_side as diode_side
 from .roles import (ANALOG_NET, ANALOG_PIN, BOOT_PIN, CP_PIN, EN_PIN, FB_PIN, IN_PIN, OUT_PIN, PWR_PIN, SW_PIN, SWITCHER_SUBS, Roles, belief,
-                    cap_class, part_number_text)
+                    cap_class, isolated, kind_words, part_number_text)
 
 CTRL_PIN = re.compile(r'^(N?PG|PGOOD|POK|MODE\w*|SYNC\w*|SS\w*|TR|TRK|RT\w*|ILIM\w*|COMP|SEL\w*|CFG\w*|PS|FSW|FREQ|CTRL|'
                       r'DIS|N?SLEEP|N?FAULT|STAT\w*)$', re.I)
@@ -159,7 +161,7 @@ def _hf_order(nl, refs):
         part = nl.parts[ref]
         cls, farads, _ = cap_class(part)
         pk = part.package
-        return (pk.polarized, pk.area_mm2 if pk.area_mm2 is not None else 50.0, farads if farads is not None else 1.0, _refkey(ref))
+        return (part.capacitor.polarized, pk.area_mm2 if pk.area_mm2 is not None else 50.0, farads if farads is not None else 1.0, _refkey(ref))
     return sorted(refs, key=key)
 
 
@@ -689,7 +691,10 @@ def _cell_ratings(b: _B, ctrl, L, kind, tab, text, vin_V, vout_V):
     if ctrl:
         row = table_row(text)
         io, name = None, None
-        if 'I_out_max_A' in tab:
+        rated = rated_output(part_number_text(b.nl.parts[ctrl]))
+        if rated:
+            io, name = rated[0], f"{b.nl.parts[ctrl].value or ctrl} ({rated[0]:.3g} A), {rated[3]}"
+        elif 'I_out_max_A' in tab:
             io, name = tab['I_out_max_A'][0], f"{b.nl.parts[ctrl].value or ctrl} ({tab['I_out_max_A'][0]:g} A), parts library"
         elif row and row[2]:
             io, name = row[2], f"{b.nl.parts[ctrl].value or ctrl} ({row[2]:g} A), {row[5]}"
@@ -987,8 +992,9 @@ def _converter(b: _B, L, lpart, swn, other):
         any(p.net == other and b.r.sem(p) == 'supply' and not SW_PIN.match(p.fn) for p in b.nl.parts[ctrl].active_pins())
     sb, eb, sbo, ebo = 0.0, [], 0.0, []
     # what the part is, by its data sheet's title in the parts library, else by its maker's number series
-    txt = b.nl.parts[ctrl].text() if ctrl else ''
-    tops = (limits(txt, part_number_text(b.nl.parts[ctrl])) if ctrl else {}).get('topologies') or frozenset()
+    txt = kind_words(b.nl.parts[ctrl]) if ctrl else ''
+    number = part_number_text(b.nl.parts[ctrl]) if ctrl else ''
+    tops = limits(number if b.nl.parts[ctrl].filed else txt, number).get('topologies', frozenset()) if ctrl else frozenset()
     by_sheet = bool(tops) and ('buck' in tops) != ('boost' in tops) and 'buck-boost' not in tops
     is_boost, is_buck = ('boost' in tops, 'buck' in tops) if by_sheet else (bool(BOOST_PART.search(txt)), bool(BUCK_PART.search(txt)))
     # a pin without a name is taken for the input, and a divider on one for the feedback, because of the nets they sit
@@ -1512,7 +1518,7 @@ def _buck_boost_ext(b: _B, L, swnets):
         text = part.text()
         by_fn = {p.net: p.fn for p in part.active_pins() if p.net in swnets}
         by_num = {p.net: p.number for p in part.active_pins() if p.net in swnets}
-        row = next((r for r in EXT_BB_LEGS if re.search(r[0], text, re.I)), None)
+        row = next((r for t in (text, part.symbol_text()) for r in EXT_BB_LEGS if re.search(r[0], t, re.I)), None)
         first = []
         if row:
             first = [n for n in swnets if (by_fn.get(n) or '').upper() == row[1]]
@@ -1668,8 +1674,9 @@ def _integrated_bridge(b: _B, ic, outs):
 
 def _module_cell(b: _B, ref):
     part = b.nl.parts[ref]
-    if re.search(r'A05|A12|B05|URB|MORNSUN|RAC|IRM|TMR|TEN|isolat', part.text(), re.I):
-        return None             # isolated module: no exposed commutation loop
+    known = identity.kind_of(part_number_text(part))
+    if isolated(part) or not known and re.search(r'A05|A12|B05|URB|MORNSUN|RAC|IRM|TMR|TEN|isolat', kind_words(part), re.I):
+        return None             # isolated module, by its record, else by name: no exposed commutation loop
     vin = _vin_pins(b, ref, set())
     if not vin:
         return None
@@ -1797,7 +1804,7 @@ def _decap_groups(b: _B, cells) -> list:
             far = c.get('vout') if c['class'] == 'buck' else c.get('vin') if c['class'] == 'boost' else None
             if not L or not far or far == c.get('cap_rail') or far not in b.r.rails:
                 continue
-            big = [x for x in b.caps_on(far) if (cap_class(b.nl.parts[x])[1] or 0) >= 9.9e-6 or b.nl.parts[x].package.polarized]
+            big = [x for x in b.caps_on(far) if (cap_class(b.nl.parts[x])[1] or 0) >= 9.9e-6 or b.nl.parts[x].capacitor.polarized]
             pins = b.pads(L, far)
             if big and pins:
                 # the converter's own filter is its first one or two bulk capacitors; more of them on the rail sit
@@ -1823,7 +1830,7 @@ def _decap_groups(b: _B, cells) -> list:
 def _entry_cap(b: _B, c) -> bool:
     part = b.nl.parts[c]
     far = cap_class(part)[1]
-    return part.package.polarized and (far is None or far >= 9.9e-6)
+    return part.capacitor.polarized and (far is None or far >= 9.9e-6)
 
 
 def allocate_caps(b: _B, cells, groups):
@@ -1879,7 +1886,7 @@ def allocate_caps(b: _B, cells, groups):
                     if f in ('regulator_output', 'regulator_input'):
                         v += 0.5 + 0.5 * big          # sources and inputs take the larger capacitors
                     elif f in ('converter_output', 'converter_input'):
-                        if not ((far[c] or 0) >= 9.9e-6 or b.nl.parts[c].package.polarized):
+                        if not ((far[c] or 0) >= 9.9e-6 or b.nl.parts[c].capacitor.polarized):
                             S[(c, j)] = None      # an exclusive owner: only its eligible capacitors, never a leftover
                             continue
                         v += 0.5 + 0.5 * big
@@ -2555,10 +2562,12 @@ def divider_victims(b: _B, taken: set) -> list:
         if not readers:
             continue
         src = (b.r.rails[top[1]].attrs.get('source') or {}) if top[1] in b.r.rails else {}
+        # a cell's rail follows its charge, also where a charger is its source: a divider from it measures the cell
+        cell = top[1] in b.r.nets and b.r.nets[top[1]].subrole == 'battery' or src.get('ref') in b.r.parts and b.sub(src['ref']) == 'charger'
         vtop = b.volts(top[1])
         analog_reader = any(ANALOG_PIN.match(p.fn) or any(ANALOG_PIN.match(x) for x in p.fn.split('/')) for p in readers
                             if b.k(p.ref) in ('ic', 'module'))
-        if src.get('kind') in ('regulator', 'converter', 'internal', 'module', 'derived') and vtop is not None and abs(vtop) <= 5.5 \
+        if not cell and src.get('kind') in ('regulator', 'converter', 'internal', 'module', 'derived') and vtop is not None and abs(vtop) <= 5.5 \
                 and not ANALOG_NET.search(b.short(m)) and not analog_reader:
             continue          # a strap or bias on a logic pin from a regulated rail, not a measurement
         rt, rb = V.resistance(b.nl.parts[top[0]].value), V.resistance(b.nl.parts[bot].value)
@@ -2872,8 +2881,8 @@ def thermal_victims(b: _B) -> list:
     for ref, pr in sorted(b.r.parts.items(), key=lambda t: _refkey(t[0])):
         part = b.nl.parts[ref]
         cls = None
-        if pr.kind == 'capacitor' and part.package.polarized and not re.search(r'Tantal|CP_Tantal', part.lib_id, re.I):
-            cls, why = 'electrolytic', f"aluminium electrolytic body '{part.package.text}'"
+        if pr.kind == 'capacitor' and (part.capacitor.tech or '').startswith('aluminium'):
+            cls, why = 'electrolytic', f"{part.capacitor.tech} body '{part.package.text}'"
         elif pr.kind in ('crystal', 'oscillator'):
             cls, why = 'crystal', f"{pr.kind} '{part.value}'"
         elif pr.kind == 'ic' and pr.subtype == 'reference':
@@ -3003,6 +3012,54 @@ def _pmid_feeds(b: _B, cells):
             c['rail_feed'] = feed
 
 
+# the cells that a converter of a topology (haslam.circuit.part_limits) makes: a buck on a floating ground inverts, a boost also drives a
+# SEPIC, Cuk or flyback stage, whose switch is the boost's
+MAKES = {'buck': ('buck', 'inverting'), 'boost': ('boost',), 'SEPIC': ('boost',), 'inverting': ('inverting',), 'buck-boost': ('buck', 'boost', 'inverting')}
+
+
+def _tell_topology(b: _B, cell):
+    """Add to what is told of a cell's controller whose part number the facts state (PartRole.told) that its record is no converter of the cell's kind.
+    The circuit around it decides the cell, and the cell stays."""
+    ref = cell.get('controller')
+    part = b.nl.parts.get(ref)
+    rec = identity.kind_of(part_number_text(part)) if part is not None and part.filed else None
+    if rec is None:
+        return
+    tops = [t for t in MAKES if t in limits(part_number_text(part)).get('topologies', ())]
+    if isolated(part):
+        what = 'an isolated converter, which switches nothing outside itself'
+    elif tops and not any(cell['class'] in MAKES[t] for t in tops):
+        what = f"a {' or '.join(tops)} converter"
+    elif rec.subtype not in (*SWITCHER_SUBS, 'regulator_module', 'mcu', 'rf', None):
+        what = rec.subtype
+    else:
+        return
+    r = b.r.parts[ref]
+    r.told = '; '.join(filter(None, (r.told, f"record {rec.who} says {what}, the board's circuit around it is a {cell['class']} cell ({cell['id']}): the "
+                                             f"cell is kept, so the number or the circuit is wrong")))
+
+
+def _tell_turned(b: _B, cells):
+    """Tell where a stated converter's number turns a cell round. What its record or its name says is a vote for the cell's class, so the cell agrees with
+    it by itself: the circuit is read again with the parts as the board file has them, and a cell of another class or direction is told of. The
+    stated number wins, and the cell stays."""
+    cells = [c for c in cells if c.get('controller') and b.nl.parts[c['controller']].filed]
+    if not cells:
+        return
+    nl = b.nl.as_filed()
+    own = {(c.get('controller'), c.get('sw')): c for c in commutation_cells(_B(nl, infer_roles(nl, b.r.inverting)))}
+
+    def way(c):
+        between = f" from {b.short(c['vin'])} to {b.short(c['vout'])}" if c.get('vin') and c.get('vout') else ''
+        return f"a {c['class']}{between}"
+    for c in cells:
+        o = own.get((c['controller'], c.get('sw')))
+        if o and o['class'] != c['class']:
+            r, part = b.r.parts[c['controller']], b.nl.parts[c['controller']]
+            r.told = '; '.join(filter(None, (r.told, f"with the stated {part_number_text(part)} its cell {c['id']} is {way(c)}; without it the "
+                                                     f"circuit reads as {way(o)}: the stated number is kept, so check it")))
+
+
 def find_structures(nl: Netlist, roles: Roles) -> dict:
     b = _B(nl, roles)
     cells = commutation_cells(b)
@@ -3011,6 +3068,9 @@ def find_structures(nl: Netlist, roles: Roles) -> dict:
               for c in cells if c['class'] == 'boost' and not c.get('topology') and c.get('inductor')}
     if boosts:
         _rail_sources(nl, roles, boosts)
+    for c in cells:
+        _tell_topology(b, c)
+    _tell_turned(b, cells)
     _pmid_feeds(b, cells)
     b.cell_parts = {x for c in cells for x in [c.get('inductor')] + list((c.get('switches') or {}).values()) if x and x != c.get('controller')}
     groups = _decap_groups(b, cells)

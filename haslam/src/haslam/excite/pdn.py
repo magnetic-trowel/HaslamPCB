@@ -427,7 +427,15 @@ def screen(board, brief=None, loops=None, bd=None, stage="placement", f_lo=F_LO,
                             "the plane's extent"))
     return dict(stage=stage, band_Hz=[f_lo, f_hi], ripple=RIPPLE, rails=out_rails, planes=planes, hazards=hz,
                 caps={k: dict(L_nH=round(v[0], 3), basis=v[1]) for k, v in caps.items()},
-                assumptions=notes + [a for a in bd.assumptions if "DC bias" in a or "unread" in a][:20])
+                assumptions=notes + _capacitor_assumptions(bd))
+
+
+def _capacitor_assumptions(bd):
+    """What the board model assumed of its capacitors: the ESR, ESL and bias loss of each value and body, once for all parts of it,
+    where a board's text contradicts its part number, and 20 at most of the unread values."""
+    caps = {r for r, k in bd.part_kind.items() if k[0] == "capacitor"}
+    mine = [a for a in bd.assumptions if a.split(":")[0].split(", ")[0] in caps and "unread" not in a]
+    return sorted(mine, key=lambda a: "AMBIGUOUS" not in a) + [a for a in bd.assumptions if "unread" in a][:20]
 
 
 def finding_class(ratio, damped, has_caps, shape):
@@ -464,8 +472,9 @@ def compact(rep, rails=12):
     """A screen's report sized for an LLM-facing report: the rails' worst points and peaks, the plane pairs, how
     many capacitors had a geometry loop, and the hazards."""
     caps = rep.get("caps") or {}
+    said = rep.get("assumptions") or []
     out = dict(rep, rails=[{k: v for k, v in r.items() if k != "caps"} for r in rep.get("rails", [])[:rails]],
                caps_with_loop=sum(1 for v in caps.values() if v.get("basis") == "loop"), caps_total=len(caps),
-               assumptions=(rep.get("assumptions") or [])[:8])
+               assumptions=said[:8] + [f"{len(said) - 8} more assumptions in the full report"] * (len(said) > 8))
     out.pop("caps", None)
     return out

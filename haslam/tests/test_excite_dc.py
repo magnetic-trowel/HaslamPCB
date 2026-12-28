@@ -1244,3 +1244,19 @@ def test_an_assumed_motor_current_takes_what_a_stages_other_loads_leave(stage, m
     assert u == pytest.approx(others) and m == pytest.approx(motor + own * others / 0.3)
     assert m * pl.loads[0]["own_share"] == pytest.approx(own * others / 0.3)
     assert any("assumed for the motor of U1" in n for n in pl.notes) == (motor < 1.5)
+
+
+@pytest.mark.parametrize("text, lo, hi", (("D Diode_SMD:D_SMA", .5, 1.), ("D_Schottky D_SMA", .5, 1.), ("NOPART99 Diode_SMD:D_SMA", .5, 1.)))
+def test_a_series_diode_that_nothing_describes_has_the_range_of_all_diodes(text, lo, hi):
+    """It was priced at a bare 0.4 V, with no range, no ledger row and no question."""
+    from types import SimpleNamespace as NS
+
+    from haslam.excite import heat as H
+    pl = DC.Plan()
+    pl.volts = {"IN": 5.0, "OUT": 4.6}
+    pl.feeds = {"OUT": dict(kind="linear", ref="D1", rin="IN", out=["D1.1"])}
+    pl.loads = []
+    bd = NS(part_kind={"D1": ("diode", None, "")}, net_of={"D1.1": "OUT", "D1.2": "IN"}, assumptions=[])
+    p = next(p for p in H.params(bd, pl, {}, {}, {"D1": text}) if p.name == "V_f_V")
+    assert p.source == "prior" and p.lo < lo < hi < p.hi and p.lo < p.typ < p.hi and "as its text tells no kind" in p.basis
+    assert H.part_heat(bd, pl, {}, {("heat:D1", "V_f_V"): p.typ}, {"D1.1": 0.5}) == {"D1": pytest.approx(p.typ * 0.5)}

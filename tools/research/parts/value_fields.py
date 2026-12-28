@@ -17,7 +17,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "haslam" / "src"))
-from haslam.circuit import values as V  # noqa: E402
+from haslam.circuit import capacitors, values as V  # noqa: E402
 
 TOKEN = r'(?:"((?:[^"\\]|\\.)*)"|([^\s()"]+))'
 FOOTPRINT = re.compile(r"\n\s*\((?:footprint|module)\s+" + TOKEN)
@@ -45,7 +45,7 @@ def fields(path):
 def body(kind, lib):
     p = V.package(lib)
     rows = V.CLASS_VALUES[KINDS[kind][0]]
-    key = "polar" if p.polarized else "tht" if p.through_hole else p.size or ""
+    key = "polar" if kind == "C" and capacitors.of("", lib).polarized else "tht" if p.through_hole else p.size or ""
     return key if key in rows else ""
 
 

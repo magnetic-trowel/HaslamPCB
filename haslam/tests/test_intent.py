@@ -571,5 +571,6 @@ def test_an_assumed_connector_export_is_asked_for_by_name_without_changing_the_s
     st, base = OB.evaluate(ev, None, BRIEF), OB.evaluate(WIDE, None, BRIEF)
     qs = [q for q in st["questions"] if q["id"] != "Q-cables"]
     assert qs[0]["id"] == "Q-export-J2-3V3" and qs[0]["field"] == "parts.J2.I_A" and qs[0]["assumed_A"] == 0.01
-    assert len(qs) == 9                                       # the export plus the usual 8 priors
+    assert len(qs) == 10 and qs[-1]["id"] == "Q-more"          # the export, 8 subjects on class values, the ninth named
+    assert "cell:c8" in qs[-1]["ask"]
     assert st["tiers"] == base["tiers"]

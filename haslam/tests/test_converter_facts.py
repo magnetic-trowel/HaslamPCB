@@ -37,12 +37,60 @@ def _buck(value, vin='VIN', vout='+3V3', lval='4.7uH', names=True, fb='FB'):
             R('R1', '100k', vout, 'FBN'), R('R2', '22k', 'FBN', 'GND'), _jack(vin)]
 
 
+# ----------------------------------------------------------------------------- what the records rate a converter for
+@pytest.mark.parametrize('text,key,most', [
+    ('AMS1117-3.3', 'iout', 1.0), ('MCP73831T-2ACI/OT', 'iout', 0.505), ('TPS62088', 'iout', 3.0), ('RFM-0505S', 'iin', 0.25)])
+def test_what_a_converter_gives_and_takes(text, key, most):
+    """A regulator's, a charger's (into its cell), a table row's rated output, and a module's full-load input current."""
+    assert PL.limits(text)[key][0] == pytest.approx(most)
+
+
+def test_a_family_name_has_a_range_and_the_part_itself_its_own_rating():
+    """PT4115 has a board record of its own (1.2 A), which the full record of the PT4115E (1.5 A) outvoted."""
+    assert PL.rated_output('PT4115')[:3] == (1.2,) * 3 and PL.rated_output('PT4115E')[:3] == (1.5,) * 3
+    assert PL.limits('PT4115')['iout'][0] == 1.5                            # the most any of the name gives: a ceiling
+    typ, lo, hi, src = PL.rated_output('AL8861')
+    assert (lo, hi) == (1.0, 1.5) and lo < typ < hi and src.startswith('AMBIGUOUS (variant)') and 'AL8861MP-13 1.5' in src
+    assert PL.rated_output('TPS54331')[:3] == (3.0,) * 3 and PL.rated_output('no such part') is None
+
+
+def test_a_fixed_output_is_its_output_range():
+    lo, hi, _ = PL.limits('TPS63031')['vout']
+    assert lo < 3.3 < hi < 3.4 and PL.limits('TPS63031')['vout_fixed'][0] == 3.3
+    assert 'vin' not in PL.limits('AMS1117-3.3')                # no bus to switch: only its currents
+
+
+def test_a_chargers_boost_out_of_the_battery_is_not_how_it_charges():
+    assert 'topologies' not in PL.limits('BQ24298RTWR') and PL.limits('BQ25505')['topologies'] == {'boost'}
+    m = _record_pins('BQ24298RTWR')[0][1]
+    net = {'VBUS': 'VSUPPLY', 'SW': 'N1', 'SYS': 'VSYS', 'BAT': 'VBAT', 'PGND': 'GND', 'GND': 'GND'}
+    parts = [IC('U1', 'BQ24298RTWR', 'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm', [(k, '', net.get(f, f'P{k}'), 'passive') for k, f in m.items()]),
+             L('L1', '1uH', 'N1', 'VSYS'), C('C1', '10uF', 'VSUPPLY', 'GND'), C('C2', '22uF', 'VSYS', 'GND'), _jack('VSUPPLY')]
+    c = _cells(parts)[1]['U1', 'L1']
+    assert (c['class'], c['rail']) == ('buck', 'VSUPPLY')
+
+
+@pytest.mark.parametrize('names', [('AC/L', 'AC/N', '-Vo', '+Vo'), ('',) * 4])
+def test_the_mains_is_no_dc_rail(names):
+    """A module's mains input (vin_ac_min_V in its record) has no DC volts, by its pins' names or by its record's."""
+    from circuit_fixtures import board, fp
+    b = board([fp('PS1', 'HLK-2M05', 'Converter_ACDC:X', [('1', 'AC1', names[0], 'power_in'), ('2', 'AC2', names[1], 'power_in'),
+                                                           ('3', 'GND', names[2], 'power_out'), ('4', '+5V', names[3], 'power_out')]),
+               fp('J1', 'Conn', 'TerminalBlock:TB_1x02', [('1', 'AC1', '', ''), ('2', 'AC2', '', '')]), C('C1', '10uF', '+5V', 'GND')])
+    from haslam.circuit import brief as B
+    brief = B.build(b, facts=False)
+    nets = brief['nets']
+    assert next(p['subtype'] for p in brief['parts'].values() if p['ref'] == 'J1') == 'power'
+    assert not any(nets[n].get('volts') or nets[n]['role'] == 'rail' for n in ('AC1', 'AC2'))
+    assert nets['+5V']['role'] == 'rail'
+
+
 # ----------------------------------------------------------------------------- current ratings in a part's text
 @pytest.mark.parametrize('texts,amps', [
     (['4.7uH', 'https://example.com/inductors/4A/swpa4030s4r7mt.pdf'], None),       # a link is no rating
     (['4.7uH', 'lcsc.com/product/ind-3a.html'], None),
     (['10uH 500mA'], 0.5), (['2.2uH/250mA'], 0.25), (['10uH', 'Irms 2.1A, Isat 3.2A'], 2.1), (['.5A'], 0.5),
-    (['1.0uH/4.2A/DCR=35mR/20%'], 4.2), (['10uH'], None), (['1210A 100uH'], None)])
+    (['1.0uH/4.2A/DCR=35mR/20%'], 4.2), (['10uH'], None), (['1210A 100uH'], None), (['L_1u_1.8A_0603'], 1.8), (['74479887310A'], None)])
 def test_current_rating_of_a_text(texts, amps):
     assert V.current_rating(*texts) == amps
 
