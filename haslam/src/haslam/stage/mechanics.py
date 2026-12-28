@@ -82,25 +82,16 @@ def access(f, bounds):
     """Reserve a straight approach to the nearest edge for likely side entries.
     A conservative 2-D screen only. Heights and cable bend radii remain unknown.
     """
-    name = f.lib_id+" "+f.value
-    if re.search(r"vertical|top.entry",name,re.I) or not re.search(
-            r"horizontal|terminalblock|right.angle|xt[0-9]+|fpc|ffc|connector|\bcon_",name,re.I):
-        return None
-    body = extents(f).get(f.side)
-    if body is None:
-        return None
-    a,b,c,d = bounds
-    x,y,X,Y = body.bounds
-    gap,coords = min([(x-a,(a,y,x,Y)),(y-b,(x,b,X,y)),(c-X,(X,y,c,Y)),(d-Y,(x,Y,X,d))])
-    return sh.box(*coords) if gap>0 else None
+    from haslam.review.intent import approach
+    return approach(f, extents(f).get(f.side), bounds)
 
 
 def inspect(board, anchors):
-    from shapely import STRtree
+    from haslam.review.intent import overlaps
     from math import dist
     parts = _parts(board)
     outline = sh.union_all(board.outline)
-    moved, conflicts, outside, missing = [], [], [], []
+    moved, outside, missing = [], [], []
     regions = []
     for ref,src in anchors.items():
         dst = parts.get(ref)
@@ -117,16 +108,7 @@ def inspect(board, anchors):
             if ref not in anchors and g.difference(outline).area>1e-5:
                 outside.append(ref)
             regions.append((ref,side,"body",g))
-    geoms = [r[-1] for r in regions]
-    if geoms:
-        for i,j in STRtree(geoms).query(geoms,predicate="intersects").T:
-            a,s,k,g = regions[i]
-            b,t,h,p = regions[j]
-            if i>=j or s!=t or a==b:
-                continue
-            area = g.intersection(p).area
-            if area>1e-5:
-                conflicts.append(dict(pair=[a,b],side=s,kind=[k,h],mm2=round(area,6)))
+    conflicts = [row for row, _ in overlaps(regions)]
     return dict(anchors=sorted(anchors),moved=moved,overlap=conflicts,outside=outside,
                 pad_only=missing,clear=not (moved or conflicts or outside or missing))
 

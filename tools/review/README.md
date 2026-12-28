@@ -1,0 +1,201 @@
+# Haslam Review wheel
+
+Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
+edits, placement refinement and comparisons with a chosen starting board.
+For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)
+to measure their signed DC offset and keep it on the trade-off frontier.
+Version 0.5.7 models current spreading through via lands to the drill rim.
+Regenerate both sides of a comparison after changing the solver version.
+Component pads remain ideal contacts. Since 0.5.8 a malformed project or
+rejected custom rule file blocks review and staging. Inspect the
+`haslam.review.blocked/1` response, restore the files and repeat. Missing
+sidecars can still use defaults. Confirm that those defaults apply.
+It works on a saved layout without KiCad, Docker, a router or model access.
+A zone refill and native rule checks still require a suitable editor.
+Give an agent the [review skill](../../plugins/haslam/skills/review-pcb/SKILL.md)
+and [edit workflow](../../plugins/haslam/skills/review-pcb/references/improve.md).
+See [the R8 comparison](../../docs/research/physics/review-r8.md) for the
+trade-offs, test cases and limits.
+
+Version 0.4 added intent and access checks, conflict-aware placement,
+copper proposals and replay of multiple layouts on matched meshes.
+Read the [skill workflow](../../plugins/haslam/skills/review-pcb/references/layout.md)
+and [R7 results](../../docs/research/physics/review-r7.md).
+The [benchmark harness](campaign/README.md) is optional and uses separate
+native dependencies and model access. It is excluded from the offline wheel.
+
+Version 0.3 added offline placement search and compact edit reports.
+See [the R6 experiment](../../docs/research/physics/review-r6.md) for
+the editor contract, comparisons and limits. The optional native routing
+and verification harness is separate from the wheel.
+
+Build from a trusted checkout with Python 3.11 or newer and setuptools 77+
+installed in the builder. The build stages selected shared modules in a
+temporary directory and uses a separate Python namespace so installing the
+wheel does not overwrite the full solver. No network calls during build.
+
+```sh
+python tools/review/build_wheel.py dist
+(cd dist && sha256sum -c haslam_review-*.whl.sha256)
+```
+
+For a target machine with compatible NumPy, SciPy (1.12+) and Shapely (2.1+)
+already available, only transfer the wheel and the review-pcb skill folder.
+Verify the checksum against a trusted build. From that Python environment use
+`python -m pip install --no-index dist/haslam_review-*.whl`. If dependencies
+are missing, prepare the wheelhouse on a matching OS, architecture and Python
+version with internet access. An offline installation then needs only the
+wheelhouse, the skill folder and Python with pip.
+
+```sh
+python -m pip download --only-binary=:all: -d wheelhouse dist/haslam_review-*.whl
+python -m venv review-env
+review-env/bin/python -m pip install --no-index --find-links wheelhouse haslam-review
+review-env/bin/python -m pip check
+review-env/bin/haslam-review board.kicad_pcb --two-pad
+```
+
+On Windows use the corresponding executables in `review-env\Scripts`. The
+examples use a POSIX shell. Use the exact wheel path where globbing is absent.
+No public package index release is assumed. The wheel includes GPL-3.0-or-later
+license text. Preserve applicable licenses when redistributing dependencies.
+
+## Start with one decision
+
+Compare the board with a separate netlist before editing when one is
+available. The optional [source checker](review_source.py) uses the same
+installed wheel and accepts KiCad XML and S-expression netlist exports
+or a reference board's `--netlist` JSON. See the
+[input guide](../../plugins/haslam/skills/review-pcb/references/checks.md).
+
+```sh
+python -I tools/review/review_source.py board.kicad_pcb source.xml
+```
+
+Keep the project and any custom rules next to the input board. Run
+`haslam-review board.kicad_pcb --netlist` to recover terminal names.
+Add known loads and [circuit intent](../../plugins/haslam/skills/review-pcb/references/checks.md).
+Use one simultaneous DC operating state at a time. If currents are unknown,
+start with `--two-pad --summary` to inspect resistance and connectivity.
+
+```sh
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --assist > run.json
+haslam-review --report run.json --next
+haslam-review --report run.json --variant all
+```
+
+Exit 1 calls for inspecting the report before editing. Reuse a saved report
+for alternatives and individual findings. A proposal predicts local effects.
+Refill and remeasure the separate revision before comparing it with its parent.
+Use fresh reports from version 0.5 or newer for protected-geometry comparisons.
+For a close decision, use `haslam-review --portfolio trials/portfolio.json --refine --next`
+to request a third mesh on all baseline portfolio entries. This keeps
+the earlier measurements in the sensitivity ranges and identifies
+repeated meshes and partially refined loops.
+
+The first step names blocked measurements and flags assumed copper data.
+An accidental reversal of a loop leg can make the estimated area vanish.
+Verify the leg order and declare any real links between components using
+[the loop request](../../plugins/haslam/skills/review-pcb/references/checks.md).
+In a comparison, `check_facing` identifies a new or increased facing area
+or plate estimate by opposing net. Review what that net does in the circuit.
+`check_neighbors` also shows which signal pads gained or lost overlap with
+a driven supply or return. Version 0.5.11 subtracts drill bores from the
+union of the saved copper for surface and reference projections. Check
+the receiver and return path even if those projections hardly changed.
+With 0.5.12, `--report comparison.json --summary --limit 0` includes
+`drive_area_mm2` and `drive_mohm` together for measured loops.
+If the sample ranges of a contrasting choice overlap the input, the short
+decision can show it as `withheld` with both ranges.
+
+## Optional native trial host
+
+The [copy-only driver](review_trials.py) is a separate script for an
+installed wheel. It can stage several IDs without starting an editor.
+Optionally supply a trusted absolute path to KiCad 10 to refill and check
+each copy, compare the survivors and produce a short decision. Use only
+trusted local projects and reports. Keep the original board.
+
+```sh
+python -I tools/review/review_trials.py board.kicad_pcb --report run.json --loads loads.json --checks checks.json --out trials --kicad-cli /absolute/path/to/kicad-cli --next
+```
+
+Omit `--kicad-cli` to stage only. Supply `--variant ID` once per selected
+edit to override the default two trials. Use `--count 3` for a third trial
+including an intermediate switch pour when offered. `--count 4` and
+`--count 5` prioritize remaining switch controls. Use a new output directory.
+If you already have a different copper layout for the **same placement**,
+append `--candidate alternative/board.kicad_pcb` to compare it alongside
+the proposals. Keep identical matching project and custom rule files with
+both boards. The host copies the candidate, checks assembly and protected
+copper, and gives it the same native checks and measurements. It never
+loads candidate paths from a report. Review undeclared nets separately.
+Use a portfolio for placement changes.
+
+With spare RAM and an editor that supports simultaneous jobs, add `--jobs 2`
+to check two copies at a time after the parent passes. The default
+is one native process. Staging stays serial. Reports preserve request
+order and include separate staging, native and comparison timings.
+Exit 1 signals a pending, failed or unresolved check. Inspect
+`trials/result.json`, the native DRC reports and `trials/comparison.json`
+when available. The short output includes counts by changed warning type,
+relative to the input. Read `haslam-review --report trials/comparison.json --next`
+for the saved choice and a measured alternative, `--summary --limit 0` for
+all trials or `--actions` for details. Compare newly generated teardrops and
+protected fills on the refilled parent and edits. Equal counts can still
+mean different copper. Warnings, ignored rules, configured exclusions, schematic
+parity, access constraints and assembly still need review. Each run uses
+one operating state. Remeasure the saved alternatives under every required
+state before selecting a layout.
+
+If known, include `--intent intent.json` when creating the proposal report.
+The driver rechecks declared access and orientation on refilled copies.
+For a manually prepared portfolio, include the same object in `intent`.
+Inspect inferred restrictions, unknown body heights and access separately.
+
+Use a saved comparison for follow-up questions without rerunning the solver.
+The table shows fine samples, two-mesh directions, worst rails, switch
+copper area, plate estimates, changes in land warnings and unresolved cases.
+Compare an automatic edit with alternatives that avoid new switch copper.
+
+```sh
+haslam-review --report trials/comparison.json --summary --limit 0
+haslam-review --report trials/comparison.json --actions
+```
+
+Without the driver, write a [portfolio](../../plugins/haslam/skills/review-pcb/references/improve.md)
+with a baseline. Save `haslam-review --portfolio portfolio.json` to
+`comparison.json`, or add `--actions --limit 0` for both compact views.
+
+## Verify an installation
+
+On an isolated installation with the three numerical dependencies and
+no checkout or CAD packages on the import path, run
+`review-env/bin/python -I tools/review/smoke_install.py`. This checks the
+entry point, proposals, copy-only staging, placement and comparison.
+
+See the [DC guide](../../docs/research/physics/review-dc.md) for commands,
+field meanings, coverage and benchmark generation. To compare an isolated
+installation with local standalone benchmark results, run the following on
+the same fixtures with matching numerical dependency versions.
+
+```sh
+review-env/bin/python -I tools/review/check_install.py native standalone --reference reference --tracks
+```
+
+The [review skill](../../plugins/haslam/skills/review-pcb/SKILL.md) operates
+independently from the design-pcb installation and the full KiCad toolchain.
+
+See [request examples](../../plugins/haslam/skills/review-pcb/references/checks.md)
+for the component, return, loop and edit requests, batch syntax and Pareto
+comparison. The [neutral JSON format](../../docs/research/physics/review-neutral.md)
+works without a KiCad board. The [acceptance report](../../docs/research/physics/review-acceptance.md)
+describes measurements and remaining model limitations.
+
+A trusted editor may supply an external JSON record with `--refill-record`.
+It must include `refilled` set to true, a nonempty `producer`, and the exact
+`board_sha256` and `fill_inputs_sha256` for the refilled output, including
+its applicable project sidecars. The tool checks binding only. It cannot
+authenticate a producer. The record bypasses the reused-island suspicion
+on a candidate. Missing or unsupported fills stay unresolved and saved
+geometry stays conditional.
