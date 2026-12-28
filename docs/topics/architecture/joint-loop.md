@@ -92,7 +92,7 @@ Because `route_open`'s cost grows with open connections (Freerouting ≈ 1–2 C
 
 | Order | Criterion | Rule |
 |---|---|---|
-| 1 | rank: `haslam.rank.board_rank` (illegal placement, then unconnected, then new errors) | a better rank is kept and a worse one dropped, whatever the routed physics; fewer open connections win at any DRC-error cost (7 open / 4 errors -> 5 open / 14 errors is kept) |
+| 1 | rank: `haslam.rank.board_rank` (illegal placement, then open connections: unconnected ones and those whose copper burns at its planned current, `haslam.physics.burnt`; then new errors) | a better rank is kept and a worse one dropped, whatever the routed physics; fewer open connections win at any DRC-error cost (7 open / 4 errors -> 5 open / 14 errors is kept) |
 | 2 | modules left open (no copper on a hop of the loop, or no value), then routed physics on the modules closed by copper on both boards: Σ_modules min(u, 5) | with an equal rank: no module open that was closed (one closing does not pay for another opening; a module missing from the new measurement is open), the sum never > 0.5 % higher, and one of the two better (a module closed, or the sum > 0.5 % lower) |
 
 Code: `scorecard.accept` (`haslam/src/haslam/joint/scorecard.py`), the rule since the user's decision of 2026-11-17. The earlier rule (legality, then unconnected + errors with a 10 % physics slack per item gained) remains as `scorecard.physics_guard`, which the loop no longer calls.

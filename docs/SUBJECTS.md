@@ -704,7 +704,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - bump assignment: [routing/cross-domain-routing-transplants#other-physical-design-domains](topics/routing/cross-domain-routing-transplants.md#other-physical-design-domains)
 - Bundle: [placement/llm-relations#physics-against-relations-who-keeps-full-weight](topics/placement/llm-relations.md#physics-against-relations-who-keeps-full-weight); [ideas/original/system-loop#s1-corridor-contract-between-placement-and-routing--novel-combination](ideas/original/system-loop.md#s1-corridor-contract-between-placement-and-routing--novel-combination)
 - buried HV: [physics/hv-and-manufacturing-physics](topics/physics/hv-and-manufacturing-physics.md); [ideas/physics-first/thermal-hv-mfg](ideas/physics-first/thermal-hv-mfg.md)
-- burnt: [code physics/burnt.py](../haslam/src/haslam/physics/burnt.py) Burnt connections of a routed board: copper that the current it is planned to carry heats past what the ...
+- burnt: [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12); [architecture/joint-loop#acceptance](topics/architecture/joint-loop.md#acceptance); [code physics/burnt.py](../haslam/src/haslam/physics/burnt.py) Burnt connections of a routed board: copper that the current it is planned to carry heats past what the ...
 - bury the victim: [ideas/physics-first/lens-sy#c-nodes-and-loops-once-the-plane-breaks-duality](ideas/physics-first/lens-sy.md#c-nodes-and-loops-once-the-plane-breaks-duality)
 - bus: [code stage/bus.py](../haslam/src/haslam/stage/bus.py) Joint signal escape selection over existing chains and alternative chords
 - bus detector: [research/routing/bus-yardstick-2611](research/routing/bus-yardstick-2611.md) (2026-11)
@@ -2812,7 +2812,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Heaviside projection: [physics/copper-shape-synthesis#methods-worth-borrowing](topics/physics/copper-shape-synthesis.md#methods-worth-borrowing)
 - heavy copper: [rules/power/high-current](topics/rules/power/high-current.md)
 - heavy-tailed routing time: [research/routing/haslam-restart-portfolio](research/routing/haslam-restart-portfolio.md) (worked, 2026-10)
-- heavy_first: [STATE#switches-loop](STATE.md#switches-loop); [code route/heavy_first.py](../haslam/src/haslam/route/heavy_first.py) Heavy copper first: lay the nets whose tracks burn again, before the light wiring that took their room
+- heavy_first: [STATE#switches-loop](STATE.md#switches-loop); [research/physics/external-fet-power-path#7-follow-ups](research/physics/external-fet-power-path.md#7-follow-ups) (2026-12); [routing/routing-stages#2-the-stages](topics/routing/routing-stages.md#2-the-stages); [code route/heavy_first.py](../haslam/src/haslam/route/heavy_first.py) Heavy copper first: lay the nets whose tracks burn again, before the light wiring that took their room
 - Heck: [rules/interfaces/usb3-usb4-typec#usb3usb4-rules-table](topics/rules/interfaces/usb3-usb4-typec.md#usb3usb4-rules-table)
 - height × squares: [physics/joint-place-route#6-physics-as-the-shared-objective](topics/physics/joint-place-route.md#6-physics-as-the-shared-objective); [ideas/physics-first/power#e-commutation-cells](ideas/physics-first/power.md#e-commutation-cells)
 - height × squares μ0·h·N□: [physics/pdn-and-commutation](topics/physics/pdn-and-commutation.md)
