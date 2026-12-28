@@ -1,0 +1,66 @@
+{
+ "slug": "henhouse-lamp-roosting-fade",
+ "title": "Henhouse lamp that dims slowly enough to roost",
+ "domain": "easy-power-split-isolated",
+ "summary": "12 V battery LED lamp controller for a henhouse with timed morning light and a 30-minute evening fade that stays smooth to below 0.1% of full brightness.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Poultry_farming",
+   "what": "light phase is lengthened to summer day length to keep hens laying"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92200.pdf",
+   "what": "typical buck LED driver: analog dimming specified only over 1% to 100%, so the last decade needs something more"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "led-high-power",
+  "harsh-environment",
+  "battery-ultra-low-power",
+  "long-cable"
+ ],
+ "distinct_because": "The LED current must be controlled smoothly over more than three decades with no turn-off step, where ordinary buck LED drivers stop at about 1%.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "10.5-14.8 V in; about 3 V LED at 1 A; 3.3 V logic",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide a defined way to dim continuously from 100% to below 0.1% (for example analog current plus high-resolution PWM, or a linear stage at the bottom) with overlap that shows no step",
+  "Give fine enough current resolution at the bottom, about 1% of the present value, i.e. roughly 1e-5 of full scale",
+  "Keep all light modulation at or above 1 kHz, including any dithering",
+  "About 80% or better from battery to LED, cable included, at 1 A from 12 V, and under 1 mA average when idle, including divider and driver leakage",
+  "Survive reversed battery, shorted or open lamp cable, and hot reconnection without a stored-charge surge into the LED",
+  "Keep the clock running through a battery swap with a cell or capacitor and a crystal of suitable accuracy",
+  "Hold the lamp off by hardware during reset and power-up",
+  "Specify conformal coating or enclosure sealing and keep high-impedance nodes tolerant of damp film"
+ ],
+ "traps": [
+  "8-bit PWM or a driver that shuts off at a low analog setting, giving a final snap to dark",
+  "Output capacitor charged to the open-circuit voltage dumps into the LED on reconnection",
+  "Light sensor sees the lamp and oscillates",
+  "Idle current of the converter and display larger than the lamp budget allows"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-power-split-isolated-19",
+ "left_open": [
+  "dimming method",
+  "converter and driver topology",
+  "MCU",
+  "user controls and display",
+  "clock backup",
+  "light sensor and thresholds",
+  "board outline"
+ ],
+ "arithmetic": [
+  "3 V x 1 A = 3 W; 4 h = 12 Wh; 1.3 Ah at 12 V is 15.6 Wh, so 77% overall is the floor; a converter at 85% feeding LED plus cable takes 15.0 Wh = 1.25 Ah",
+  "Idle 20 h x 1 mA = 0.02 Ah per day; week at most 7 x 1.32 = 9.2 Ah = 51% of 18 Ah",
+  "Loss in the box at 85%: 3.19/0.85 - 3.19 = 0.56 W, easy in a closed box",
+  "Fade 1000:1 is 10 halvings in 30 min, one per 3 min; 0.1% of 1 A = 1 mA average",
+  "Clock: 20 ppm is 52 s a month, inside two minutes",
+  "4 m of 0.75 mm2 two-core is about 0.19 ohm: 0.19 V and 0.19 W at 1 A, included in the 1.25 Ah above"
+ ]
+}

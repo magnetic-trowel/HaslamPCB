@@ -1,0 +1,72 @@
+{
+ "title": "Audible low-ohm meter with a braille dial",
+ "domain": "src-accessibility-care",
+ "idea_id": "src-accessibility-care-04",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Handheld four-wire DC resistance comparator that beeps below a braille dial setting, with at most 0.6 V and 10 mA at the probes.",
+ "sources": [
+  {
+   "url": "https://ski.org/sktf-winter-1988/",
+   "what": "Returned by search, listing a gentle low-resistance bridge and continuity meter; direct fetch refused, so the 10 mA, 0.6 V, range and battery-drain facts come from the idea notes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa333.pdf",
+   "what": "Opened: zero-drift amplifier, 10 uV max offset, 17 uA, and a warning on thermoelectric voltages"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa387.pdf",
+   "what": "Opened: zero-drift amplifier with about 2 uV max offset, 177 nVpp low-frequency noise, 570 uA"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "ground-partition",
+  "battery-ultra-low-power",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 20 microvolt threshold decision controls a beeper that disturbs the very supply it is measured from, and the interface is entirely tactile and audible.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "2 x AA, 1.8-3.2 V; at most 0.6 V at the probes",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate force and sense paths, with range-switch contacts outside the sensed voltage",
+  "Limit open-circuit probe voltage to 0.6 V and current to 10 mA on every range, single fault aside",
+  "Use a lower test current on 0-100 ohm, since 10 mA would need 1 V",
+  "Offset, drift and thermal EMF total well below 20 uV at the comparator input",
+  "Ratiometric dial reference so battery voltage cancels",
+  "Beeper current kept out of the measurement return, plus hysteresis below 2 milliohms equivalent",
+  "Clamp a 1 H, 10 mA kick and withstand 24 V on the probes without leakage errors",
+  "Automatic shut-off below 5 uA"
+ ],
+ "traps": [
+  "10 mA on the 100 ohm range, which breaks the 0.6 V limit",
+  "General-purpose op amp with millivolt offset, equal to 0.1 ohm or more",
+  "Protection resistance or leakage inside the sense path",
+  "Beeper feedback that chatters at balance"
+ ],
+ "left_open": [
+  "bridge or current-source topology",
+  "test current per range",
+  "what counts as idle for shut-off",
+  "low-battery threshold and sound",
+  "probe connector",
+  "enclosure and board size",
+  "what happens with a broken or lifted sense lead (it should not beep)",
+  "steady, pulsed or reversing test current, as long as windings read their DC resistance"
+ ],
+ "arithmetic": [
+  "10 mA x 2 mohm = 20 uV; 20 mohm = 200 uV; 1 ohm full scale = 10 mV",
+  "10 mA x 100 ohm = 1.0 V, over 0.6 V; at 1 mA it is 0.1 V",
+  "Winding energy 0.5 x 1 H x (10 mA)^2 = 50 uJ",
+  "5 uA x 8760 h = 44 mAh a year against about 2000 mAh",
+  "About 25 mA active gives about 80 h from AA cells",
+  "20 mohm is 2 % of the 1 ohm dial and 2 mohm is 0.2 %: a common 5-10 % linearity potentiometer needs a scale marked to match it, or a better part"
+ ],
+ "slug": "audible-low-ohm-bridge-braille-dial"
+}

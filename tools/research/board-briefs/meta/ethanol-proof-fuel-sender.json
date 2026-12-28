@@ -1,0 +1,77 @@
+{
+ "slug": "ethanol-proof-fuel-sender",
+ "title": "Capacitive fuel sender that drives an old dash gauge",
+ "domain": "automotive",
+ "idea_id": "automotive-23",
+ "length_band": "terse",
+ "summary": "Flange-top board that reads a coaxial capacitive fuel probe on any ethanol blend and emulates a float sender resistance to the original gauge.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/fdc1004.pdf",
+   "what": "Opened: +/-15 pF range, 100 pF offset, 25 kHz excitation; too small a range and too slow for a full probe in E85"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fuel_gauge",
+   "what": "Opened: alcohol raises corrosion failures of resistive senders, in-tank current hazard, 240-33 and 0-90 ohm standards"
+  },
+  {
+   "url": "https://patents.google.com/patent/US9810654B2/en",
+   "what": "Opened: level from an immersed/exposed electrode pair needs separately measured fuel permittivity"
+  },
+  {
+   "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7659731",
+   "what": "Search result, not opened: liquid-property sensing patent; search summary (not tied to a specific hit) gave permittivity about 2 vs 24.3 and conductivity sensitive to water"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "safety-interlock",
+  "automotive-transient",
+  "odd-outline",
+  "mixed-signal",
+  "harsh-environment"
+ ],
+ "distinct_because": "A 20:1 permittivity and conductivity spread on the input, an energy-limited tank side, and an output that must behave as a true resistance under a chopped feed.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "8-16 V vehicle with load dump and reversal; 3.3 or 5 V logic",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Excite the probe fast enough, or resolve phase, so fuel conductivity is not read as capacitance",
+  "Measure ratiometrically against the submerged reference, with a dry-capacitance calibration for both electrodes",
+  "Cover about 2 pF to several hundred pF without saturating",
+  "Series limiting (and blocking or clamping) on every probe conductor that holds under one component failure, with bounded stored energy",
+  "Output regulates V/I at the gauge terminal, not a constant current, and tracks a chopped feed",
+  "Low on-voltage at the 0 ohm end and heat path for roughly 0.6 W in the pass element",
+  "Load-dump, reverse-battery and crank ride-through on both supply and gauge wires",
+  "Loss of supply, probe or MCU gives the empty reading for each range"
+ ],
+ "traps": [
+  "Using a 25 kHz capacitance converter with +/-15 pF range directly",
+  "Constant-current sink that reads correctly only at one supply voltage",
+  "Forgetting that empty is high ohms on two ranges but 0 ohm on 0-90, so an unpowered open output reads full there",
+  "Single series resistor or single clamp as the only barrier to 12 V"
+ ],
+ "left_open": [
+  "capacitance or impedance measurement method and frequency",
+  "MCU",
+  "range selection means",
+  "calibration interface",
+  "barrier topology",
+  "how the 0-90 range fails to empty with no power",
+  "connector type"
+ ],
+ "arithmetic": [
+  "Coax C = 55.6/ln(D/d) pF/m; D/d about 1.75 gives 99 pF/m, 25 pF for 250 mm; reference 20 mm = 2 pF dry",
+  "Petrol (about 2x): 50 pF and 4 pF; E85 (about 20x, estimate): 500 pF and 40 pF",
+  "5 % level in petrol = 1.25 pF of a 25 pF span; matching error on the reference span of 2 pF is 0.1 pF",
+  "Fuel relaxation frequency sigma/(2 pi eps): 100 uS/m at permittivity 20 is about 90 kHz (conductivity is an estimate), above 25 kHz excitation",
+  "500 pF at 5 V stores 6 nJ; 10 uF at 3.3 V stores 54 uJ, so rail capacitance must sit behind the limiter",
+  "Bimetal gauge about 40 ohm on 10 V: worst sink dissipation (matched) 10^2/(4x40) = 0.63 W; 200 mA x 10 ohm = 2 V at full",
+  "Barrier: 14.4 V / 10 mA = 1.44 kohm (about 4 kohm if a 40 V load dump reaches it unclamped); into 500 pF that is a 220 kHz corner (80 kHz), near the fuel relaxation frequency, so the method must sense at the probe side, clamp ahead of a smaller resistor, or correct for the resistor"
+ ],
+ "notes": "Energy limit is a customer target well under the roughly 0.2 mJ ignition energy usually quoted for petrol vapour; not a certified intrinsically safe design. Blend figures are engineering estimates."
+}

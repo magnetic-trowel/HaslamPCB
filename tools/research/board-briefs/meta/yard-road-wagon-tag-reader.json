@@ -1,0 +1,82 @@
+{
+ "slug": "yard-road-wagon-tag-reader",
+ "title": "One tag reader for sixteen roads of an H0 yard",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-06",
+ "length_band": "medium",
+ "summary": "ISO 15693 reader multiplexed to sixteen under-track coils on coax, with idle-coil detuning, coil diagnostics and Ethernet reporting.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.bluegoldfishdesign.com/?p=165",
+   "what": "Opened: about 12 mm clear between H0 rails, 1.34 uH target, 12 x 25 mm three-turn wire coil (its calculator is optimistic, see arithmetic)"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/st25r3916b.pdf",
+   "what": "Opened: ISO 15693 reader mode, 2.4-5.5 V supply, 350 mA driver limit on the internal regulator"
+  },
+  {
+   "url": "https://www.st.com/resource/en/application_note/dm00755008-st25r-single-ended-antenna-matching-stmicroelectronics.pdf",
+   "what": "Opened: single-ended and single-ended-with-cable matching options for the reader family"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ISO/IEC_15693",
+   "what": "Opened: 26.48 kbit/s 1-of-4 coding and 26 kbit/s replies, used for scan timing"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/sloa138/sloa138.pdf",
+   "what": "Opened: 16-slot anticollision sequence"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "rf-hf",
+  "matrix-routing",
+  "long-cable",
+  "emi-sensitive",
+  "ethernet"
+ ],
+ "distinct_because": "One HF reader is shared among sixteen remote resonant coils, with idle coils forced off resonance beside rails carrying fast 5 A square waves.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "12 V in; 5 V, 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [
+  "ST25R3916B or similar"
+ ],
+ "good_design_must": [
+  "RF switching at a point and impedance where its voltage and current ratings hold, with low loss relative to the coil",
+  "Idle ports actively detuned or damped",
+  "Per-road trimming and a measurement path that tells open, short and off-tune coils apart",
+  "Consistent 50 ohm paths and comparable loss to all sixteen ports",
+  "Common-mode and surge protection on every coil port for contact with a DCC rail, with the fault current kept out of logic and USB",
+  "Reader supply quiet at the 424/484 kHz subcarrier offsets",
+  "Robust numbered coax connectors with finger spacing on the board edge"
+ ],
+ "traps": [
+  "Analogue switches at the resonant high-voltage node",
+  "Treating 1.5 m of coax as a plain wire although it adds about 150 pF and 35 degrees",
+  "Leaving unselected coils tuned",
+  "Grounding all coax shields straight to logic ground, so a rail short flows out through USB"
+ ],
+ "left_open": [
+  "switch technology (PIN diode, MOSFET, RF switch)",
+  "where matching sits",
+  "single-ended or differential drive",
+  "MCU",
+  "connector family",
+  "layer count",
+  "isolation scheme against rail contact"
+ ],
+ "arithmetic": [
+  "500 ms / 16 = 31 ms per road; field settle 1-2 ms + single-slot inventory about 1.5-2 ms request + about 4 ms reply = 7-8 ms, so a retry or second tag fits; a full 16-slot round is tighter",
+  "Coil: partial-inductance sum for 12 x 25 mm gives about 0.4 uH for three turns on one layer and about 1.3 uH for three turns on each of two layers in series",
+  "1.3 uH at 13.56 MHz = 111 ohm; Q about 20 gives 5.5 ohm; 0.5 W gives 0.30 A rms and 33 V rms = 47 V peak",
+  "At a matched 50 ohm point 0.5 W is only 5 V rms, 7 V peak",
+  "1.5 m coax at 0.7c: wavelength 15.5 m, 35 degrees; about 95 pF/m = 143 pF",
+  "Power: reader about 350 mA at 5 V + Ethernet and MCU 300 mA at 3.3 V + LEDs = about 3.5 W, 0.35 A at 12 V",
+  "Sixteen connectors on two edges of 200 mm: 25 mm pitch over 8, or about 12 mm on one edge"
+ ],
+ "notes": "ST25R3916B-AQWT showed 2401 in stock at JLCPCB. ISO tag start-up time and coax velocity are from general knowledge. Remote coils are separate boards."
+}

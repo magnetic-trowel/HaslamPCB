@@ -1,0 +1,72 @@
+{
+ "slug": "microsd-boot-card-swapper",
+ "title": "Remote microSD swapper that keeps up with fast boot cards",
+ "domain": "logic-debug",
+ "summary": "microSD-shaped plug board that hands a real card to either a target board or a USB host, aiming at SDR104 with SDR50 as the floor.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.linux-automation.com/en/products/usb-sd-mux.html",
+   "what": "existing card mux for test automation; not always reliable at DDR50 and SDR104"
+  },
+  {
+   "url": "https://www.linux-automation.com/en/products/usb-sd-mux-fast.html",
+   "what": "successor with high-bandwidth switch, 104 MB/s to the target, 35 MB/s to the PC, two open-drain outputs: shows it is achievable"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SD_card",
+   "what": "SDR104: 208 MHz at 1.8 V; SDR50 100 MHz; up to 2.88 W card power by mode"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1574.pdf",
+   "what": "four-channel 2:1 switch, 2 GHz, 7.5 pF, 2 ohm, powered-off protection: proves the class of part exists"
+  }
+ ],
+ "challenges": [
+  "usb-hs",
+  "mechanical-constraint",
+  "odd-outline",
+  "level-shifting",
+  "dense-connector-pinout",
+  "fine-pitch"
+ ],
+ "distinct_because": "A 208 MHz single-ended card bus runs through a card-shaped plug, a switch and a second socket on a thin board, with three supplies that must never back-feed each other.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V from target slot; 3.3 V and 1.8 V card signalling",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Tongue follows the microSD outline and contact positions, on 0.6 or 0.8 mm board, no parts or solder on the inserted area, hard gold or ENIG contacts",
+  "Clock, command and data lines matched and impedance-controlled through tongue, switch and socket over a continuous reference",
+  "Low-capacitance switches with powered-off protection; unselected branch adds little stub",
+  "Card supply actively discharged below 0.5 V for at least 1 ms at each handover, and following the target's slot supply",
+  "Card signal pull-ups tied to the switched card supply so they cannot half-power the card",
+  "Reverse blocking between USB-derived and target 3.3 V, with the target path working when USB is absent",
+  "USB-C sink resistors, 90 ohm USB pair and ESD protection; total draw within 500 mA"
+ ],
+ "traps": [
+  "Card kept alive through pull-ups or clamp diodes and stuck in 1.8 V signalling",
+  "Switch supply present only with USB, so standalone use fails or loads the bus",
+  "Choosing 1.6 mm board or placing parts on the tongue",
+  "Autodirection level shifters in the SD path"
+ ],
+ "length_band": "medium",
+ "idea_id": "logic-debug-12",
+ "left_open": [
+  "reader and hub or controller arrangement",
+  "switch parts",
+  "0.6 or 0.8 mm board",
+  "series damping",
+  "default owner of the card at power-up with both sides live"
+ ],
+ "arithmetic": [
+  "208 MHz x 4 bits / 8 = 104 MB/s; clock period 4.8 ns",
+  "100 MHz x 4 / 8 = 50 MB/s for SDR50",
+  "Six fast lines, so two four-channel switches",
+  "USB budget: reader about 135 mA, controller and hub about 60 mA, card 250 mA = 445 mA of 500 mA",
+  "microSD contact-area thickness 0.7 +/- 0.1 mm (from general knowledge of the card outline); 0.6 and 0.8 mm nominal boards sit at its limits",
+  "0.5 V for 1 ms power-cycle rule is from general knowledge of the SD physical layer specification, not fetched"
+ ]
+}

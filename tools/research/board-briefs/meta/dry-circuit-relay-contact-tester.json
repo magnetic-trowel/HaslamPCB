@@ -1,0 +1,83 @@
+{
+ "slug": "dry-circuit-relay-contact-tester",
+ "title": "Handheld tester for relay contacts, in the panel",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-19",
+ "length_band": "short",
+ "summary": "Battery handheld that measures relay contact resistance at dry-circuit level and times contact operation, surviving accidental connection to mains.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/214139",
+   "what": "minimum applicable load and why contacts that switch no load develop film (read through the Stack Exchange API)"
+  },
+  {
+   "url": "https://electronics.stackexchange.com/questions/763316",
+   "what": "request for a way to monitor relay contact health"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+   "what": "typical signal relay: 100 mohm max contact resistance, 3 ms operate and release, reference load 10 uA at 10 mV"
+  },
+  {
+   "url": "https://standards.iteh.ai/catalog/standards/clc/48e39c50-16a6-4229-ac0f-a7acabebd7a1/en-60512-2-1-2002",
+   "what": "search result: millivolt-level method limits, 20 mV and 100 mA maximum"
+  },
+  {
+   "url": "https://www.kekaoxing.com/d/uploads/standard/EIA/EIA-364-23C%20Final.pdf",
+   "what": "search result: 100 mA max, 20 mV open-circuit max, applies to relay contacts"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "high-voltage",
+  "creepage",
+  "isolation-signal",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "A 20 mV-limited microvolt ohmmeter has to share its terminals with mains-withstand protection and catch one unrepeatable contact closure.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "2 x AA (1.8-3.2 V); 3.3 V; up to 250 V AC on test leads, 400 V AC between coil and contact leads",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Source clamped below 20 mV open circuit under single faults of the current control, and below 100 mA short circuit",
+  "Current reversal or zero-current subtraction to cancel thermal EMF",
+  "Source path blocks both polarities of 354 V peak (250 V AC) indefinitely, stays off until the contact is checked dead, and opens if voltage appears mid-test",
+  "Sense inputs limited by impedance or blocking, with leakage and offset compatible with 20 uV total error",
+  "Coil channel isolated from the contact channel with reinforced spacing and rated isolator, for 400 V AC between phases and category III 300 V impulses (4 kV class)",
+  "Coil input that works from 5 V DC to 230 V AC without excessive dissipation",
+  "Fast open/closed detection at millivolt level alongside a slower precise reading",
+  "Pre-certified Bluetooth part with antenna clear of copper; microamp-level off current"
+ ],
+ "traps": [
+  "Clamp diodes or MOVs across the sense lines whose leakage or offset spoils the microvolt reading",
+  "A PTC or fuse as the only defence, which leaves the 100 mA source to absorb mains energy",
+  "Using a higher voltage to detect bounce, which breaks the film before the resistance is read",
+  "Sharing one ground between coil and contact circuits",
+  "Assuming 100 mA flows: at 20 mV that needs a loop under 0.2 ohm, which leads and mains-blocking switches exceed, so the real current and signal are lower",
+  "Looking for voltage only: a closed contact in a live circuit shows almost none until it opens mid-test"
+ ],
+ "left_open": [
+  "excitation waveform and reversal rate",
+  "blocking element type",
+  "isolation method and which side holds the MCU",
+  "display type and wireless part",
+  "lead connectors and their insulation class",
+  "off current for drawer storage"
+ ],
+ "arithmetic": [
+  "100 mA x 1 mohm = 100 uV; allowed error 2 % + 0.2 mohm = 0.22 mohm = 22 uV",
+  "20 mV open / 100 mA gives a 0.2 ohm minimum source resistance; near 1 mohm the current is about 99.5 mA",
+  "At 100 ohm the 20 mV cap allows under 0.2 mA; 2 % of a near 20 mV reading is 0.4 mV, easy",
+  "250 V AC = 354 V peak",
+  "About 60 mA average from the cells for 1 h x 22 days = 1.3 Ah, inside a 2-2.5 Ah AA pair",
+  "10 uA off current x 8760 h = 88 mAh per year, acceptable",
+  "0.1 ms resolution against a 3 ms operate time is 3 %",
+  "With a 2 ohm loop of leads and blocking switches, a plain 20 mV source gives 10 mA: 1 mohm is then 10 uV and the allowed error 2.2 uV, feasible with reversal and averaging",
+  "Two 230 V phases are 400 V RMS (566 V peak) apart"
+ ]
+}

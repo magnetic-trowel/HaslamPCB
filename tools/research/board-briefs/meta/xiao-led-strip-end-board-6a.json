@@ -1,0 +1,82 @@
+{
+ "slug": "xiao-led-strip-end-board-6a",
+ "title": "End board for 5 V pixel strip, with a XIAO on top",
+ "domain": "easy-small-hosts",
+ "summary": "Narrow XIAO ESP32C6 carrier that soft-switches 6 A to a 5 V addressable strip, drives 5 V data only when the strip is powered, and removes idle draw.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://wiki.seeedstudio.com/xiao_esp32c6_getting_started",
+   "what": "21 x 17.8 mm, 5V pin is USB VBUS, deep sleep 15 uA, light sleep 3.1 mA, modem sleep 30 mA"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",
+   "what": "data high threshold 0.7 VDD; data input limited to VDD + 0.5 V"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels",
+   "what": "500-1000 uF across the strip supply is common advice; up to 60 mA per pixel"
+  },
+  {
+   "url": "https://www.pjrc.com/store/octo28_adaptor.html",
+   "what": "5 V buffer with 100 ohm series resistors for strip data; warning about LED power feeding back into a computer"
+  },
+  {
+   "url": "https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/XIAO-ESP32-C6_v1.0_SCH_PDF_24028.pdf",
+   "what": "XIAO schematic: 5V header pin is the USB VBUS net, with a small on-board buck making 3.3 V"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "level-shifting",
+  "thermal",
+  "led-high-power",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Power to the strip is removed in standby, so data drive, inrush, USB back-feed and host brown-out all hinge on power sequencing.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "5 V in, 5 V switched out, 3.3 V logic",
+ "max_current_A": 6,
+ "named_parts": [
+  "Seeed XIAO ESP32C6",
+  "WS2812B-type strip"
+ ],
+ "good_design_must": [
+  "High-side switch with controlled rise into at least 1300 uF, within the FET's safe operating area",
+  "Total drop through reverse protection, fuse, switch, terminals and copper under 150 mV at 6 A",
+  "Data buffer powered from or gated by the switched strip rail in hardware, with 5 V output and 3.3 V-compatible input",
+  "Switch defaults off with the XIAO absent or in reset",
+  "USB never feeds the strip, and the supply never feeds the laptop: the XIAO 5V pin is USB VBUS, so a diode into it is not enough alone; feed the 3V3 pin, or cut the supply feed when USB is present",
+  "Reverse polarity protection that also covers the XIAO and buffer",
+  "Fuse sized to carry 6 A at 40 C in still air yet protect the strip wiring",
+  "Antenna end of the XIAO clear of copper and USB accessible"
+ ],
+ "traps": [
+  "Low-side switching leaves the strip ground lifted and data feeding it",
+  "Buffer on the always-on 5 V rail back-powers the first pixel",
+  "Schottky for reverse polarity drops far more than the 150 mV budget",
+  "XIAO supplied without hold-up browns out at switch-on",
+  "One diode from the supply to the XIAO 5V pin stops USB feeding the strip but still lets the supply push into the laptop through VBUS"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-small-hosts-07",
+ "left_open": [
+  "switch and gate drive",
+  "reverse protection method",
+  "fuse type",
+  "XIAO supply isolation and hold-up",
+  "data buffer",
+  "whether to discharge the strip when off"
+ ],
+ "arithmetic": [
+  "300 x 1 mA x 5 V = 1.5 W idle, about 13 kWh a year",
+  "6 A x 5 V = 30 W",
+  "150 mV / 6 A = 25 mohm total, 0.9 W worst case on the board",
+  "0.7 x 5 V = 3.5 V data threshold against 3.3 V logic",
+  "1000 uF plus 300 x 0.1 uF charged to 5 V in 10 ms: about 0.5 A",
+  "300 pixels x 60 mA = 18 A full white, so firmware must cap brightness",
+  "Dark-pixel current of 1 mA is an estimate"
+ ]
+}

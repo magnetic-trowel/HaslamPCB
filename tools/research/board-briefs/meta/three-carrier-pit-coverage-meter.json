@@ -1,0 +1,67 @@
+{
+ "slug": "three-carrier-pit-coverage-meter",
+ "title": "Three-carrier coverage meter for drain pits",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-21",
+ "audience": "hobbyist",
+ "length_band": "medium",
+ "summary": "Rope-lowered survey tool with three LPWA modems, matched antenna paths and per-modem energy metering from microamps to half an amp.",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2006.00880",
+   "what": "deep-indoor NB-IoT measurements: poor signal raises repetitions (up to 128 uplink) and energy; models mispredict by 2-12 dB"
+  },
+  {
+   "url": "https://en.simcom.com/product/SIM7080G.html",
+   "what": "SIM7080G supply 2.7-4.8 V, PSM 3.2 uA, sleep 0.6 mA, idle 10 mA"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "antenna-pcb",
+  "precision-adc",
+  "battery-charging",
+  "emi-sensitive",
+  "level-shifting"
+ ],
+ "distinct_because": "Three co-located cellular transmitters must be equal and separately energy-metered over five decades of current, unlike a single-modem node.",
+ "size_class": "L",
+ "est_parts": 160,
+ "est_layers": 4,
+ "voltages": "5 V USB-C in; 3.0-4.2 V Li-ion; 3.3 V, 1.8 V",
+ "max_current_A": 2.0,
+ "named_parts": [
+  "SIM7080G"
+ ],
+ "good_design_must": [
+  "Three electrically equivalent 50 ohm feeds with matching footprints and a conducted test point each",
+  "Antennas spaced or oriented for isolation, each with adequate clearance and ground, away from battery and display ribbon",
+  "Current sensing per modem that covers about 1 uA to 600 mA, with range change that never drops the modem supply below 2.7 V",
+  "Level translation to 1.8 V that isolates or goes high impedance when a modem sleeps, so no leakage bypasses or corrupts the measurement",
+  "Local bulk capacitance handled so its charge flow does not falsify burst energy or sleep current",
+  "Battery path and protection rated for three simultaneous bursts at low cell voltage",
+  "SIM lines with ESD protection, short of the RF feeds"
+ ],
+ "traps": [
+  "Treating three modules on one supply as independent: one burst sags the others and appears in their energy",
+  "Shunt sized for microamps that collapses the supply at 600 mA",
+  "Powering a sleeping modem through UART pins",
+  "Middle antenna detuned by its neighbours while the paths look identical in the schematic"
+ ],
+ "left_open": [
+  "antenna type and arrangement",
+  "current measurement scheme and ADC",
+  "MCU",
+  "charger",
+  "whether modem rails are regulated or direct from the cell",
+  "time-keeping"
+ ],
+ "arithmetic": [
+  "Three 0.6 A bursts = 1.8 A; plus about 0.1 A for the rest = 1.9 A from the cell; 0.6 A is a conservative allowance, not a datasheet value",
+  "Current range 600 mA / 1 uA = 600,000:1, so a single linear 16-bit range is not enough",
+  "Ten pits x 15 min = 2.5 h at an assumed 350 mA average = 0.9 Ah; overnight 12 h with an hourly attach per modem of 2 min at 120 mA: 3 x 12 x 0.033 h x 0.12 A = 0.14 Ah plus 12 h x 10 mA = 0.12 Ah; total about 1.2 Ah of 3 Ah",
+  "800 MHz half wavelength is 187 mm, comparable to the 180 mm board, so three antennas share the board as counterpoise and will couple",
+  "1 A charge of 3 Ah takes about 3.5-4 h",
+  "SIM7080G JLCPCB C2943992 stock 1573; 1.8 V I/O is from general knowledge, the hardware design guide could not be downloaded"
+ ]
+}

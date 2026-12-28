@@ -1,0 +1,75 @@
+{
+ "slug": "well-level-usb-stick-logger",
+ "title": "Village well level logger that writes to a USB stick",
+ "domain": "src-hackaday",
+ "summary": "Narrow 9 V powered logger that weighs a hanging pipe through a strain-gauge bridge hourly and appends daily to a USB flash drive.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hansgaensbauer.com/wellmonitor.html",
+   "what": "Buoyancy method, space limits on the well cap, why full-size USB sticks, 9 V battery with switched loads"
+  },
+  {
+   "url": "https://hackaday.com/2026/02/12/making-effective-affordable-water-level-monitors/",
+   "what": "Discussion: drift, installation test button and LED, cost of industrial sensors"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/522.pdf",
+   "what": "9 V alkaline size 26.5 x 17.5 x 48.5 mm and capacity falling with load current"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "microvolt",
+  "usb-fs",
+  "power-buckboost",
+  "odd-outline",
+  "harsh-environment"
+ ],
+ "distinct_because": "A USB host load of about 1 W must come from a high-resistance 9 V battery whose average budget is about 15 uA, with files that survive removal at any moment.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "9 V alkaline (about 9.5 down to 6 V); 5 V switched for USB; low-voltage logic; bridge excitation",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "USB-A receptacle",
+  "9 V battery"
+ ],
+ "good_design_must": [
+  "Always-on current of a few microamps, with bridge, amplifier and USB supply fully switched off",
+  "USB 5 V fed from stored energy or a current-limited converter so a weak battery is not pulled below logic reset",
+  "Readings kept in non-volatile memory and only marked sent after a verified write to the stick",
+  "Clock and data survive a battery change",
+  "Bridge measured ratiometrically with input drift of the order of 1 uV or auto-zeroing, resolving about 10 uV",
+  "USB host-capable MCU with 5 V VBUS switched, current limited and ESD protected",
+  "Board at most 30 mm wide with battery, USB stick and button arranged along the pipe",
+  "Reverse protection for fumbled battery snaps and moisture protection at the bridge input"
+ ],
+ "traps": [
+  "Writing the stick every hour, which uses up the battery",
+  "A general-purpose op-amp whose offset drift reads as centimetres of water",
+  "Quiescent current of a 9 V regulator dominating the two years",
+  "Assuming the stick is idle as soon as the write call returns"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-hackaday-20",
+ "left_open": [
+  "processor",
+  "supply topology and energy storage",
+  "buffer memory size and type",
+  "converter resolution",
+  "how time is set and kept",
+  "file format details",
+  "programming connector"
+ ],
+ "arithmetic": [
+  "Signal: 1 mV/V x 3 V = 3 mV over 6 m, on up to 6 mV full scale from the 2 mV/V cell; 2 cm = 10 uV; 5 cm drift = 25 uV over 50 C",
+  "Stick: 1 W x 5 s = 5 J, /0.8 = 6.3 J a day, x 730 = 4.6 kJ = 170 mAh at 7.5 V",
+  "Hourly writes would need 24 times that, about 4.1 Ah, impossible from a 9 V battery",
+  "Sleep at 5 uA x 17520 h = 88 mAh; bridge readings about 3 mAs x 17520 = 15 mAh; total about 273 mAh of roughly 500 mAh",
+  "Direct draw while writing: 1 W / 0.8 / 7.5 V = 170 mA from the 9 V",
+  "Battery diagonal: sqrt(26.5^2 + 17.5^2) = 31.8 mm, fits a 35 mm bore",
+  "Idea corrected: in the source only the load cell had one inch, the electronics sat in a separate box; the pipe housing here is this customer's own constraint"
+ ]
+}

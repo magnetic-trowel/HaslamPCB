@@ -1,0 +1,83 @@
+{
+ "slug": "mast-top-915-trans-receive-amplifier",
+ "title": "915 MHz mast-top amplifier fed over the coax",
+ "domain": "iot-longrange",
+ "summary": "Coax-powered, RF-sensed bidirectional 902-928 MHz amplifier with a 1 W class transmit path and filtered low-noise receive path.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.rakwireless.com/t/hardening-915mhz-gateways-against-5g-lte-out-of-band-blocking-signals/16977",
+   "what": "915 MHz receivers desensitised by nearby cellular transmitters because of wideband front ends"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/RG-58",
+   "what": "RG-58 loss of 70.5 dB per 100 m at 1 GHz"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.204",
+   "what": "restriction on external power amplifiers for Part 15 radios, reason the use is stated as amateur"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/15.247",
+   "what": "1 W and 6 dBi limits for unlicensed use, for comparison"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/47/97.303",
+   "what": "amateur use of the 33 cm band and its sharing conditions"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "thermal",
+  "emi-sensitive",
+  "surge-esd",
+  "harsh-environment",
+  "power-buck"
+ ],
+ "distinct_because": "One coax carries DC, drive and received signal, and the board must detect its own transmitter and change direction with no control line while its receive amplifier survives the first instant.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "10.5-14 V over coax; about 4.5-5 V PA rail; 3.3 V",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Bias tee that keeps DC off RF paths and antenna, handles the PA current and has low RF loss at 915 MHz",
+  "Band filter with adequate rejection near 850 MHz placed so the total noise figure stays within 4 dB",
+  "Transmit detector threshold well above the strongest amplified receive signal, with fast attack and slow release",
+  "Receive amplifier output and switch rated for +12 dBm or more arriving while still in receive",
+  "Sum of forward and reverse gain kept below switch and enclosure isolation in every state, including changeover",
+  "Harmonic filter after the PA rated for 1 W",
+  "Heat path from PA into the cast box, good for continuous key-down at 50 °C plus sun",
+  "Normally-through passive bypass when unpowered, and surge protection with low capacitance at both connectors"
+ ],
+ "traps": [
+  "Filter loss before the LNA ignored in the noise figure",
+  "Bypass relay or switch isolation too low, so the unit oscillates",
+  "Hang time too short, or detector triggered by the LNA itself",
+  "Buck harmonics or ripple modulating the PA and LNA through the shared coax"
+ ],
+ "length_band": "terse",
+ "idea_id": "iot-longrange-02",
+ "left_open": [
+  "integrated front-end module or discrete PA and LNA",
+  "receive gain",
+  "filter type and position",
+  "bypass by relay or solid-state switch",
+  "hang time",
+  "control of maximum output power",
+  "board dimensions and box model",
+  "status indication"
+ ],
+ "arithmetic": [
+  "RG-58 at 1 GHz 0.705 dB/m x 15 m = 10.6 dB, about 10 dB at 915 MHz",
+  "22 dBm - 10 dB = 12 dBm at the box; 16-18 dB net gain gives 28-30 dBm",
+  "Without box: 10 dB cable + about 6 dB radio = 16 dB noise figure",
+  "At the 4 dB box limit and 15 dB gain: F = 2.51 + (39.8-1)/31.6 = 3.74 = 5.7 dB, about 10 dB better",
+  "Filter 1.1-2 dB + switch 0.5 dB + LNA 1 dB = 2.6-3.5 dB, under 4 dB",
+  "PA about 31 dBm (1.26 W) at 35-40 % = 3.2-3.6 W in, 2.0-2.6 W heat; 0.35 A at 12 V with converter loss, higher at 10.5 V",
+  "LoRa preamble at SF7/125 kHz: 12.25 symbols x 1.024 ms = 12.5 ms, so 100 us costs under 1 %; at 500 kHz still 3 %",
+  "Blocker: free-space loss at 400 m and 860 MHz = 83 dB; 100 W ERP (52 dBm EIRP) into a 5-6 dBi antenna = -25 dBm per carrier, about -20 dBm for a few carriers"
+ ],
+ "notes": "SE2435L (30.5 dBm class front end, 860-930 MHz, integrated LNA) and 915 MHz SAW filters show JLC stock; N connectors are hand fitted."
+}

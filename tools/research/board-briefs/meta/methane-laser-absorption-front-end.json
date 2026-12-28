@@ -1,0 +1,90 @@
+{
+ "slug": "methane-laser-absorption-front-end",
+ "title": "Laser and detector electronics for an open-path methane sensor",
+ "domain": "security-safety",
+ "summary": "Butterfly DFB laser current source, TEC loop and dual lock-in receiver for ppm-metre open-path methane sensing.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Tunable_diode_laser_absorption_spectroscopy",
+   "what": "Opened: current versus temperature tuning ranges, Beer-Lambert principle, small change on a large background"
+  },
+  {
+   "url": "https://www.LaserDiodeSource.com/files/pdfs/laserdiodesource_com/10100/DL_DFB65310A_A_1_-1669600996.pdf",
+   "what": "Opened: 1653 nm butterfly DFB: 130 mA max operating, 140 mA absolute, 2 V reverse, 500 V HBM, TEC 1.2 A/2.6 V, abs max 1.8 A/3.0 V, 10 k thermistor, 0.1 nm/K"
+  },
+  {
+   "url": "https://www.LaserDiodeSource.com/files/manuals/laserdiodesource_com/10081/CH4_Gas_Detection_Collateral-1666876111.pdf",
+   "what": "Opened: 1652.05 to 1653.59 nm over 15 K, then 1653.7 nm by about 3 mA more current; 1f/2f detection"
+  },
+  {
+   "url": "https://www.mdpi.com/2304-6732/10/11/1281",
+   "what": "Read through a fetch summary: open-path 1653.7 nm sensor, 95-135 mA drive, 43 ppm-m limit"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7915438/fullTextXML",
+   "what": "Searched text: 3 kHz modulation of the methane R(3) line and residual amplitude modulation background"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "photodiode",
+  "precision-adc",
+  "thermal",
+  "mixed-signal",
+  "ground-partition"
+ ],
+ "distinct_because": "Coherent leakage from the laser modulation into a 130 pA second-harmonic signal, not random noise, limits accuracy, beside an ampere-class bidirectional cooler loop.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "12-16.8 V in; 5 V, 3.3 V, quiet analog rails, up to +/-2.6 V TEC",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Current source with hardware limit below 140 mA, slow start, reverse and ESD protection, and a defined off state on reset, brown-out and disconnect",
+  "Hardware interlock that removes laser current without firmware",
+  "TEC driver bidirectional with current and voltage limits below 1.8 A and 3.0 V",
+  "Ratiometric or very stable thermistor measurement good to a few millikelvin over the shift, set apart from TEC return current",
+  "Modulation source whose second harmonic and noise are budgeted against 2 ppm-metre (about -80 dBc and 2 uA rms are sensible targets)",
+  "Two simultaneously sampled receiver channels clocked coherently with the modulation",
+  "Receiver that tolerates 200 uA of background light at the weakest signal without saturating, with gain switching calibrated or continuous",
+  "Butterfly body opening with chassis heat path, leads matching the stated pinout; fibre and receiver ends opposite"
+ ],
+ "traps": [
+  "Shared return or supply between laser modulation and transimpedance stage makes a stable false gas offset",
+  "TEC switching ripple reaching the laser current or thermistor",
+  "High transimpedance gain chosen for 5 uA saturates on 200 uA of sunlight",
+  "DAC or driver distortion at twice the modulation frequency counted as methane"
+ ],
+ "length_band": "long",
+ "idea_id": "security-safety-03",
+ "left_open": [
+  "current source topology",
+  "linear or switching TEC drive",
+  "analog or digital sunlight cancellation",
+  "gain ranging scheme",
+  "converter types",
+  "processor",
+  "grounding and partitioning",
+  "isolation of RS-485 and USB",
+  "drive noise and distortion limits, to be derived from the 2 ppm-metre goal",
+  "raw sample rate and resolution"
+ ],
+ "arithmetic": [
+  "Peak absorption, engineer's calculation from remembered line data (not a retrieved source): blended R(3) S about 3.2e-21 cm/molecule, half width 0.062 cm-1: S N/(pi g) = 0.40 per cm per atm = 4e-5 per ppm-m",
+  "Line FWHM 0.124 cm-1 x 0.273 nm per cm-1 = 0.034 nm plus blending, about 0.04 nm",
+  "2 ppm-m: 8e-5 x 0.34 (2f factor) = 2.7e-5; x 5 uA = 136 pA",
+  "Shot noise at 5 uA: 1.3 pA/rtHz; with 200 uA sunlight 8.1 pA/rtHz, still below 130 pA in 1 Hz",
+  "Harmonic (designer derives it): 5 mA at -80 dBc = 0.5 uA over (130-16) mA = 4.4e-6, about 0.3 ppm-m, and only its drift matters after zeroing; 2 ppm-m floor leaves room",
+  "5 mK x 0.1 nm/K = 0.5 pm, about 1 % of line width",
+  "Modulation needed 2.2 x 0.017 nm = 0.037 nm: 1 to 4 mA at 0.04-0.01 nm/mA",
+  "Thermistor about 4.4 %/K: 1 mK = 4.4e-5",
+  "Power: TEC 3.1 W/0.85 = 3.7 W, laser 0.13 A x 5 V = 0.65 W, electronics 1.5-2 W: about 6.5 W worst case; x 8 h = 52 Wh of a 70 Wh pack",
+  "USB: second harmonic reaches 20 kHz; e.g. 2 x 3 B x 100 kS/s = 600 kB/s, fits full speed bulk",
+  "Normal air (about 2 ppm) over 10 m reads about 20 ppm-m; that is real gas, not offset",
+  "JLCPCB: ADN8834 3014 and MAX1968 498 in stock as possible TEC drivers",
+  "Ramp of 20 mA peak to peak at 0.01 nm/mA = 0.2 nm, about five line widths",
+  "Beam-blocked limit 1 ppm-m at 5 uA = 68 pA at twice the modulation frequency, half the 2 ppm-m floor"
+ ]
+}

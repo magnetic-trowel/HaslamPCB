@@ -1,0 +1,83 @@
+{
+ "slug": "n20-tail-servo-sixteen-on-a-cable",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-03",
+ "length_band": "short",
+ "summary": "12 x 18 mm board soldered behind an N20 gearmotor that makes it an addressable servo, sixteen to a four-wire cable.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.adafruit.com/product/4638",
+   "what": "N20 motor with magnetic encoder, sold without a driver"
+  },
+  {
+   "url": "https://www.pololu.com/product/3063",
+   "what": "6 V micro gearmotor versions: stall 0.36, 0.67, 1.5 and 1.6 A; 5:1 version 6100 rpm, so about 30,000 rpm at the motor"
+  },
+  {
+   "url": "https://www.pololu.com/product/4761",
+   "what": "add-on Hall encoder boards, six-pole disc, 12 counts per turn, needs extended motor shaft"
+  },
+  {
+   "url": "https://www.pololu.com/product/5075",
+   "what": "small single-motor I2C controller, 1.8 A, no current sensing or limiting"
+  },
+  {
+   "url": "https://wiki.dfrobot.com/DFR1114",
+   "what": "N20 with built-in driver on one PWM wire: speed and direction only"
+  },
+  {
+   "url": "https://www.pololu.com/file/0J1721/pololu-4760-4761-dimensions.pdf",
+   "what": "six-pole encoder disc is 7.65 mm across, 2.0 mm thick, 1.0 mm bore"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "sensor-placement",
+  "mechanical-constraint",
+  "emi-source",
+  "dense-connector-pinout",
+  "high-current"
+ ],
+ "distinct_because": "Encoder, bridge, controller and a feed-through for fifteen other motors' current share 12 x 18 mm on the back of a brushed motor.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 4,
+ "voltages": "5-7 V motor feed; 3.3 V logic",
+ "max_current_A": 5,
+ "named_parts": [
+  "N20 gearmotor with extended rear shaft (off-board)"
+ ],
+ "good_design_must": [
+  "Two Hall sensors placed for the disc's radius and pole pitch so the phases are near quadrature, on the face toward the disc (the disc sits behind the board, not between board and motor)",
+  "Motor terminal holes, shaft clearance and disc clearance match the motor",
+  "Through-path for 6 V and ground carries 3.2 A continuous and about 5 A briefly, with connectors or solder pads rated for it",
+  "Bridge handles 1 A stall with current sensing and a settable limit",
+  "Quadrature counted in hardware or fast enough for about 6,000 counts/s",
+  "Motor noise suppressed at the terminals and logic supply filtered from the bridge",
+  "Bus works with 16 loads over about 2.4 m, with idle state defined and unpowered or resetting nodes not blocking it",
+  "Address stored after assembly and programming pads reachable"
+ ],
+ "traps": [
+  "1 A cable connectors carrying the whole chain's current",
+  "Halls placed beside the motor magnets or bridge loop so counts are lost",
+  "Plain I2C at 400 kHz over 2.4 m with every node's pull-ups fitted",
+  "Regulator drops out when four motors start and the far-end supply dips, resetting nodes and losing position"
+ ],
+ "left_open": [
+  "microcontroller, bridge and sensors",
+  "bus type and protocol",
+  "address assignment",
+  "connector or solder pads for the heavy pair",
+  "firmware loading contacts"
+ ],
+ "arithmetic": [
+  "16 x 0.2 A = 3.2 A; 12 x 0.2 + 4 x 0.6 = 4.8 A with four starting at the default limit",
+  "30,000 rpm = 500 rev/s; x 12 counts = 6,000 counts/s",
+  "16 boards x (8 + 8 bytes) x 50/s = 12.8 kB/s, about 128 kbit/s before overhead",
+  "2.4 m of 22 AWG (0.053 ohm/m) both ways, average 1.6 A: about 0.4 V drop at the far end, 0.6 V when starting",
+  "Four layers assumed for the area; two may work",
+  "Shaft extends 4.5 mm from the motor; less a 1 mm board and a 2 mm disc leaves 1.5 mm for sensors under the disc, inside the 6 mm height"
+ ],
+ "title": "Servo board for the back of an N20 gearmotor"
+}

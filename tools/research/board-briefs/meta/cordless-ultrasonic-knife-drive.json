@@ -1,0 +1,76 @@
+{
+ "slug": "cordless-ultrasonic-knife-drive",
+ "title": "Drive board for a cordless ultrasonic knife",
+ "domain": "workshop-tools",
+ "summary": "Handle-shaped 2-cell drive for a 40 kHz bolted piezo transducer: constant motional current, resonance tracking under load and isolation from adjacent cells.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://mmech.com/transducers/transducer-cleaning/stc-4sh-3540",
+   "what": "Comparable 40 kHz, 50 W bolted transducer: 3800 pF, 20 ohm max at resonance, 400 Vpp and 2 App limits, 50 mm long"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ultrasonic_welding",
+   "what": "Stack elements tuned to one frequency such as 40 kHz"
+  },
+  {
+   "url": "https://hackaday.com/2025/03/21/high-frequency-food-better-cutting-with-ultrasonics/",
+   "what": "Why vibrating blades cut better"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "battery-charging",
+  "thermal",
+  "mechanical-constraint",
+  "creepage"
+ ],
+ "distinct_because": "The loop must hold mechanical-branch current constant while load resistance changes 15:1 behind a static capacitance, on a 28 mm board lying against the cells.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V pack; 5 V USB-C; 3.3 V; up to 400 V peak to peak output",
+ "max_current_A": 7,
+ "named_parts": [
+  "2 x 18650 cells"
+ ],
+ "good_design_must": [
+  "Motional current obtained by cancelling or subtracting the static-capacitance current, not by total-current phase alone",
+  "Frequency step of 5 Hz or finer (3 ns in 25 us) with low jitter",
+  "Output controlled from about 2 V rms (30 % amplitude in free air) to over 100 V rms, with a hardware voltage limit for an open transducer",
+  "Primary switches, magnetics and copper rated for over 6 A at 6 V input",
+  "Insulation distance and secondary-to-cell barrier suited to several hundred volts with dust, on both faces",
+  "Hardware gating of the bridge by grip and arm switches, independent of firmware",
+  "2S charging from 5 V USB with balancing, protection and run lockout while charging, plus a way to suspend charging for live USB logging",
+  "Bleed across the transducer",
+  "Parts within 14 mm outer and 2 mm inner heights, heat spread along the board"
+ ],
+ "traps": [
+  "Zero-phase tracking that loses its lock point when load resistance approaches half the static reactance",
+  "Timer PWM with 10 Hz or coarser steps",
+  "Square-wave drive straight into 3.8 nF, giving large harmonic current",
+  "Assuming resonance voltage collapses when the transducer is unplugged"
+ ],
+ "length_band": "long",
+ "idea_id": "workshop-tools-08",
+ "left_open": [
+  "bridge and boost topology",
+  "tuning out or measuring out the static capacitance",
+  "magnetics",
+  "controller",
+  "charger architecture",
+  "status indication"
+ ],
+ "arithmetic": [
+  "0.3 A rms x 20 ohm = 6 V, 1.8 W; x 333 ohm = 100 V rms (283 Vpp), 30 W; 0.85 App, within 2 App and 400 Vpp",
+  "3.8 nF at 40 kHz = 1047 ohm; 100 V gives 0.096 A, a third of 0.3 A; zero-phase point vanishes above about 520 ohm",
+  "30 W / 0.8 / 6.0 V = 6.3 A; 12 W / 0.8 / 7.2 V = 2.1 A",
+  "2 x 2.5 Ah x 3.6 V = 18 Wh; 15 W for 0.75 h = 11.3 Wh",
+  "12 W out at 80 % = 3 W loss",
+  "5 Hz in 40 kHz = 1 in 8000, 3.1 ns of 25 us",
+  "Two 18650 end to end = 130 mm",
+  "30 % amplitude in free air: 0.09 A x 20 ohm = 1.8 V rms",
+  "Body section about 28 mm wide by 37 mm deep: 18.5 mm cell + 2 + 1.6 + 14 mm"
+ ]
+}

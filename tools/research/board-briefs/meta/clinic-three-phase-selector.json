@@ -1,0 +1,72 @@
+{
+ "slug": "clinic-three-phase-selector",
+ "title": "Best-of-three phase selector for a rural clinic",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-21",
+ "length_band": "medium",
+ "summary": "Board that connects a 16 A single-phase circuit to the healthiest of three mains phases with a weld-proof interlock.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.fif.com.pl/en/automatic-phase-switches/138-automatic-phase-switch-pf-441.html",
+   "what": "commercial 16 A selector: 0.5-0.8 s switching, will not switch on if a contactor sticks closed, phase-to-phase fault warning"
+  },
+  {
+   "url": "https://fif.com.pl/en/automatic-phase-switches/577-automatic-phase-switch-pf-452.html",
+   "what": "thresholds 150-210 V and 230-270 V, supply rated 50-450 V, feedback input against stuck relay contacts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_quality",
+   "what": "definitions of sag and swell"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "high-voltage",
+  "high-current",
+  "creepage",
+  "safety-interlock",
+  "surge-esd"
+ ],
+ "distinct_because": "Three mutually hostile mains phases converge on one output, and contact-open must be proven electrically before any other contact may close.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 2,
+ "voltages": "3 x 230 V AC plus N, 400 V phase to phase and on lost neutral; 12 V, 3.3/5 V",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "Hardware one-of-three interlock on relay drive that does not depend on firmware",
+  "Output or per-contact sensing that proves the previous contact is open before enabling another, tolerant of motor run-down voltage",
+  "Relays rated for 16 A continuous at hot ambient, about 60 A inrush, with 400 V across open contacts",
+  "Creepage and clearance for 400 V, pollution degree 3, between all phases, output and neutral",
+  "Reinforced isolation between mains and lamps, delay switch and bell contact",
+  "Self-supply working from any single phase at 120 V and surviving 400 V rms (566 V peak) phase to neutral indefinitely",
+  "Surge parts with continuous rating above 400 V rms, and fused or thermally protected",
+  "16 A copper and terminals sized for modest rise at 45 C, away from sensing"
+ ],
+ "traps": [
+  "275 V varistors from phase to neutral that catch fire when neutral is lost",
+  "Snubber or varistor leakage across open contacts read as a welded contact",
+  "Interlock only in firmware",
+  "Diode-OR supply from three phases with a single part between phases and too little voltage rating",
+  "Trusting the relay's own pin pitch: phase and output pins 5 mm apart fall short of 400 V creepage at pollution degree 3 without a slot or a larger relay"
+ ],
+ "left_open": [
+  "MCU or pure logic",
+  "sensing and isolation method",
+  "supply topology",
+  "relay arrangement (independent or cascaded changeover)",
+  "extra means to disconnect when a contact has welded",
+  "whether the relay stays in or drops out if every phase dips at once",
+  "how the lamps are seen through the box"
+ ],
+ "arithmetic": [
+  "230 x 1.732 = 398 V rms, 563 V peak; use 400/566",
+  "16 A x 230 V = 3.7 kVA",
+  "16 A at an assumed 3 mOhm contact is 0.8 W, plus two terminals and copper, 2-3 W in the box; relay datasheet limits of up to 100 mOhm apply at small test current",
+  "Three 0.4 W coils with one energised plus logic and lamps: under 2 W supply",
+  "Thresholds: usable 200-250, release 190/260, 10 V hysteresis each side; measurement error of 2 % (5 V) fits",
+  "Three terminals side by side at 4 mm2 plus three relays about 29 x 13 mm fit 160 x 120 mm"
+ ]
+}

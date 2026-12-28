@@ -1,0 +1,60 @@
+{
+ "slug": "nurse-call-switch-cable-supervisor",
+ "title": "Supervised nurse-call adapter for special-needs switches",
+ "domain": "src-accessibility-care",
+ "summary": "Battery-powered inline supervisor that distinguishes switch states and cable faults and fails toward calling through a floating contact.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Nurse_call_button",
+   "what": "role of the call button, special pads for limited mobility, alarm fatigue from false calls"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/USB-Switch-Tester/main/README.md",
+   "what": "assistive switches use a 3.5 mm connection and need fault testing"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "isolation-signal",
+  "long-cable",
+  "surge-esd",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The output must fail to the calling state in both contact polarities with no power, on a 0.2 mA budget that excludes a held-in relay.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "1.8-3.2 V battery; 30 V floating contact",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "End-of-line network in the far adapter giving distinct loop values for rest, press, open and short",
+  "Plug removal sensed at the adapter, for example with a switched jack",
+  "Window thresholds with margin for 200 ohm contacts and 100 kohm leakage, ratiometric to the battery",
+  "Output that reaches the call state with the battery removed abruptly, in both contact settings (latching relay with stored trip energy or a micropower-held normally closed solid-state path)",
+  "Average current at or below about 0.2 mA including the loop and output",
+  "Floating bidirectional output rated 30 V and 100 mA with isolation from the patient side",
+  "ESD protection on the switch lead that fails to a detectable state"
+ ],
+ "traps": [
+  "Holding an ordinary relay energised",
+  "A latching relay with no stored energy, so battery removal leaves it silent",
+  "A short on the lead read as a normal press with no fault lamp",
+  "Loop resistors so high that damp or mains hum mimics a press"
+ ],
+ "length_band": "short",
+ "idea_id": "src-accessibility-care-21",
+ "left_open": [
+  "output element and how it is held",
+  "continuous or pulsed loop sensing",
+  "loop values",
+  "battery holder arrangement and connector choice"
+ ],
+ "arithmetic": [
+  "about 2000 mAh usable / 8760 h = 0.228 mA",
+  "a typical 100 mW signal relay at 3 V draws about 33 mA, 145 times the budget",
+  "two AA cells are about 50.5 x 29 x 14.5 mm, which fits 100 x 60 x 25 mm",
+  "a press reads as R plus up to 200 ohm; 100 kohm leakage across a loop of a few tens of kohm still leaves distinct windows"
+ ]
+}

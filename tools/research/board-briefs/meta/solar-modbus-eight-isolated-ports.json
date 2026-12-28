@@ -1,0 +1,70 @@
+{
+ "slug": "solar-modbus-eight-isolated-ports",
+ "title": "Eight-port isolated RS-485 to Ethernet gateway for solar sites",
+ "domain": "industrial-comms",
+ "idea_id": "industrial-comms-16",
+ "length_band": "long",
+ "audience": "industrial",
+ "summary": "DIN-rail gateway with eight mutually isolated, concurrently active RS-485 Modbus RTU masters behind one Modbus TCP Ethernet port.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1500.pdf",
+   "what": "isolated RS-485: 3 kVrms, 3.7 mm creepage, about 1 pF barrier, 52-80 mA bus-side current into 54 ohm, bus pins rated 18 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slla272d/slla272d.pdf",
+   "what": "RS-485 32 unit loads, -7 to +12 V common mode, termination and stubs"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Modbus",
+   "what": "Modbus RTU and TCP framing and addressing"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "emi-source",
+  "creepage",
+  "surge-esd",
+  "ethernet"
+ ],
+ "distinct_because": "Eight floating supplies must be made quiet with eight long bus cables attached as antennas, while nine mutually isolated regions fit a fixed DIN outline.",
+ "size_class": "XL",
+ "est_parts": 310,
+ "est_layers": 4,
+ "voltages": "18-32 V in; 5 V, 3.3 V; eight isolated 5 V",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight isolated bus supplies plus isolators, each port separated from every other, from 24 V and from Ethernet",
+  "At least about 3 mm creepage at 300 V rms, held between adjacent terminal blocks and under parts",
+  "Low interwinding capacitance, controlled edges or spread spectrum and a deliberate common-mode return, sized for 30-200 MHz emissions",
+  "Each isolated supply current-limited so a short does not collapse the shared drive",
+  "Eight true concurrent UARTs with hardware-timed driver enable released within about a character",
+  "Switchable termination and bias per port",
+  "Surge and sustained 24 V miswire protection coordinated with a transceiver whose pins may be rated only 18 V",
+  "Any earth-referenced surge path rated for the 300 V working and 2.5 kV test voltages"
+ ],
+ "traps": [
+  "Eight free-running converter modules beating and radiating",
+  "Clamping floating ports to DIN earth with low-voltage TVS parts, joining the isolated grounds",
+  "Ground copper or light pipes bridging the gap between neighbouring ports",
+  "Counting UARTs after the processor is chosen",
+  "Termination resistor left across the pair during the day-long 24 V miswire: 24 V across 120 ohm is 4.8 W"
+ ],
+ "left_open": [
+  "processor and how eight UARTs are obtained",
+  "shared transformer drive or individual converters",
+  "surge return",
+  "termination switch type",
+  "whether shields are earthed directly or through a component",
+  "placement of Ethernet, power and lights"
+ ],
+ "arithmetic": [
+  "8 x 80 mA x 5 V = 3.2 W on the bus side; at 70 % = 4.6 W; plus 1-1.5 W logic and Ethernet = about 6 W, below 8 W (0.34 A at 18 V)",
+  "Modbus read of 125 registers: 8 + 255 bytes x 10 bits / 9600 = 274 ms, or 301 ms with parity (11 bits)",
+  "Terminals: four 4-way 5.08 mm plugs about 21 mm each plus gaps = about 100 mm on a 155 mm edge",
+  "Nine DIN modules x 17.5 mm = 157.5 mm"
+ ],
+ "notes": "Set apart from eight-port Linux serial servers by concurrency, emissions and port-to-port isolation; site experience and prototype failure are the customer's story, not from a source."
+}

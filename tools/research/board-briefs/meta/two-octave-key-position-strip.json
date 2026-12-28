@@ -1,0 +1,70 @@
+{
+ "slug": "two-octave-key-position-strip",
+ "title": "Hall sensor strip to give an old keybed velocity and polyphonic aftertouch",
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-08",
+ "length_band": "short",
+ "summary": "Chainable third-of-a-metre strip of 24 + 1 linear Hall sensors that turns a keybed into a continuous-position USB MIDI controller.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.midibox.org/t/polyphonic-aftertouch-sensors-fsr-hall-capacitive-or-optical/12288",
+   "what": "wanted retrofit: 2-3 mm range, about 50 levels per mm, magnet glued to keys, per-key calibration"
+  },
+  {
+   "url": "https://waterpigs.co.uk/notes/4nHLKh/",
+   "what": "hand-soldered Hall sensors all in slightly different positions; range and multiplexing complaints"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv5055.pdf",
+   "what": "typical linear Hall sensor supply current (2-5 mA), noise density 130-215 nT/rtHz, 20 kHz bandwidth"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "odd-outline",
+  "mixed-signal",
+  "usb-fs"
+ ],
+ "distinct_because": "Sensor pitch, board tiling, magnet crosstalk and supply drop over a 330 mm strip set the accuracy, not the converter.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V or 5 V sensors",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensors at 164.5/12 = 13.71 mm pitch with pitch preserved across the joint between strips",
+  "Break-off 25th position whose removal leaves the circuit working and the end edge flush",
+  "ADC reference tracks the sensor supply for ratiometric parts, with low drop along the strip",
+  "Current per strip at or below 150 mA worst case, by sensor choice or duty cycling",
+  "Upstream and downstream connectors plus USB role detection without back-feeding a second USB port",
+  "Mounting holes slotted for wood movement and frequent enough to control bow"
+ ],
+ "traps": [
+  "Laying out 25 keys at fixed pitch so chained strips collide or skip a key",
+  "Sensor range that saturates at 3 mm gap",
+  "25 sensors at maximum current breaking the USB budget",
+  "Magnetic parts such as inductors near sensors",
+  "Sockets or parts taller than the 6 mm under a pressed key"
+ ],
+ "left_open": [
+  "sensor part and sensitivity",
+  "mux and ADC arrangement",
+  "MCU",
+  "chain bus and connector",
+  "crosstalk correction method",
+  "addressing of strips"
+ ],
+ "arithmetic": [
+  "24 keys x 13.71 mm = 329 mm; 3 x 24 + 1 = 73 keys (the idea's 25-key strips would not tile)",
+  "4x2 mm disc, Br 1.2 T: about 58 mT at 3 mm, 2.7 mT at 11 mm",
+  "slope about 0.7 mT/mm at top: 0.1 mm = 68 uT against 5-9 uT rms noise in 1 kHz; near the bottom 0.02 mm is about 0.8 mT",
+  "neighbour at 13.7 mm: up to about 0.6-0.7 mT, order of 1 mm equivalent at top of travel",
+  "25 keys x 2 kHz = 50 kS/s",
+  "25 x 4 mA = 100 mA plus about 30 mA logic = 130 mA per strip; 3 x 150 = 450 mA < 500 mA",
+  "24 keys x 16 bit x 1 kHz x 3 strips = 1.15 Mb/s if raw data is chained",
+  "key underside at rest on felt: about 1 mm sensor + 3 mm gap + 2 mm magnet = 6 mm above the board"
+ ]
+}

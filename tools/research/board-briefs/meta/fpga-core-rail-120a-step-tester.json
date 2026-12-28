@@ -1,0 +1,67 @@
+{
+ "slug": "fpga-core-rail-120a-step-tester",
+ "title": "0.8 V, 120 A core supply with a built-in load step",
+ "domain": "dcdc-converters",
+ "summary": "Multiphase 12 V to 0.8 V, 120 A core supply evaluation board with an on-board sub-microsecond 60 A load stepper and honest probing points.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps546d24a.pdf",
+   "what": "Opened: 40 A stackable PMBus buck, two to four phases up to 160 A, differential remote sense, 0.9 and 4.5 milliohm FETs, 0.8 V efficiency curves"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps53681.pdf",
+   "what": "Opened: PMBus multiphase controller for external power stages; the alternative route"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "power-buck",
+  "thermal",
+  "fast-pulse",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The regulator, capacitor bank, copper and a 60 A sub-microsecond load must be designed as one sub-0.4 milliohm impedance and then measured on the same board.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "10.8-13.2 V in; 0.72-0.88 V out; 5 V and 3.3 V housekeeping",
+ "max_current_A": 120,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide at least 3 or 4 interleaved phases with real current sharing and margin above 120 A plus ripple and transient",
+  "Size bulk capacitance for the 60 A load release, with polymer ESR/ESL and MLCC DC-bias derating shown in an impedance calculation",
+  "Sense differentially at the centre of the 45 x 45 mm load area, not at the inductors or lugs",
+  "Build the stepper from low-inductance parallel resistive or controlled legs inside the load area, with a hardware limit on pulse width or duty",
+  "Provide a low-inductance shunt or equivalent and coaxial, Kelvin-connected voltage and current outputs routed away from the step loop field",
+  "Use many paralleled plane layers and vias for 0.8 V and its return, with lugs placed so static current does not cross the sense region",
+  "Carry enough input bulk with damping for a 5 A input step on a 1 m cable, and reverse-lead protection rated above 10 A",
+  "Strap default output voltage and limits so it starts safely without PMBus, and include a loop injection point"
+ ],
+ "traps": [
+  "Counting on remote sense to fix plane resistance during the edge",
+  "Too much loop inductance in the stepper, so 60 A never develops from 0.8 V in 1 microsecond",
+  "Ground-clip style probe points that show magnetic pickup rather than rail deviation",
+  "Ignoring ceramic DC bias, tolerance and polymer ESR when claiming 0.3 milliohm"
+ ],
+ "length_band": "medium",
+ "idea_id": "dcdc-converters-06",
+ "left_open": [
+  "integrated converters versus controller plus power stages",
+  "phase count and switching frequency",
+  "capacitor mix",
+  "load line or none",
+  "stepper topology and current sensing",
+  "input protection method"
+ ],
+ "arithmetic": [
+  "0.8 V x 120 A = 96 W; at 85-89 % efficiency input is 108-113 W: 9.0-9.4 A at 12 V, 10.5 A at 10.8 V, 8.2 A at 13.2 V; loss 12-17 W",
+  "3 % of 0.8 V = 24 mV; 24 mV / 60 A = 0.40 milliohm; with 0.75 % (6 mV) DC and ripple allowance, 18 mV / 60 A = 0.30 milliohm",
+  "0.1 milliohm x 120 A = 12 mV and 1.44 W",
+  "Input step 60 A x 0.8 V / 0.88 / 12 V = 4.5 A; 5.2 A at 10.8 V and 85 %",
+  "Stepper: 60 A x 0.8 V = 48 W on; 50 us at 1 kHz = 5 % duty = 2.4 W",
+  "60 A in 1 us from 0.8 V: absolute ceiling L < 0.8 V x 1 us / 60 A = 13 nH with zero resistance; practical target a few nH",
+  "Load release, four phases at about 150 nH: 4 x 0.8/150n = 21 A/us, 2.8 us to shed 60 A, 85 uC excess, so more than about 5.6 mF for 15 mV before loop delay"
+ ]
+}

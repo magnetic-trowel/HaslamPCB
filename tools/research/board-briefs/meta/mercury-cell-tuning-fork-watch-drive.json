@@ -1,0 +1,76 @@
+{
+ "slug": "mercury-cell-tuning-fork-watch-drive",
+ "title": "Replacement drive for tuning-fork watches built for mercury cells",
+ "domain": "wearables",
+ "idea_id": "wearables-06",
+ "length_band": "terse",
+ "summary": "Tiny no-MCU micropower drive that keeps a vintage 360 Hz tuning-fork watch at its mercury-cell amplitude on a silver oxide cell.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Accutron",
+   "what": "360 Hz fork, two electromagnetic coils, one-transistor oscillator"
+  },
+  {
+   "url": "https://watchguy.co.uk/?p=915",
+   "what": "Original circuit is one transistor, one capacitor and one resistor; one coil bobbin holds two windings; coils are the usual electrical fault"
+  },
+  {
+   "url": "https://watchrepairtalk.com/topic/26616-accutron-700-meter",
+   "what": "Movements designed for 1.35 V; bench procedure tests index wheel at 1.75-1.85 V to qualify for silver oxide cells"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Mercury_battery",
+   "what": "Mercury cell holds 1.35 V flat until about the last 5 % of life"
+  },
+  {
+   "url": "https://everycircuit.com/circuit/4642804477460480/1961-bulova-accutron-214-circuit",
+   "what": "Phase-sensing winding is about 25 % of one coil and times pulses to the two drive coils"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "low-noise-analog",
+  "inductive-load",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A self-starting electromechanical oscillator must be amplitude-regulated with 100-250 mV of headroom and about 2 µA of overhead, protecting irreplaceable coils.",
+ "size_class": "S",
+ "est_parts": 14,
+ "est_layers": 2,
+ "voltages": "1.45-1.6 V cell; about 1.35 V equivalent drive",
+ "max_current_A": 0.001,
+ "named_parts": [],
+ "good_design_must": [
+  "Amplitude or drive voltage regulated against cell voltage from 1.45 to 1.6 V",
+  "Circuit overhead at or below about 2 µA including reference and divider",
+  "Guaranteed self-start with no stable dead state",
+  "AC-coupled or time-limited drive so a stalled fork cannot hold the coil on",
+  "Reverse-cell protection with drop compatible with 1.45 V to 1.35 V, such as a low-threshold FET",
+  "Sense input kept away from the drive node, with correct coil polarity marked",
+  "One trim or select-on-test adjustment",
+  "Every part rated to operate at 1.45 V and fitting the 1.8 mm height"
+ ],
+ "traps": [
+  "A series Schottky diode that consumes the whole headroom",
+  "A regulator whose minimum input voltage exceeds the cell voltage",
+  "A comparator oscillator that latches the coil on when the fork is jammed",
+  "High-value bias nodes upset by flux residue or moisture"
+ ],
+ "left_open": [
+  "Regulated rail with a classic oscillator, or true amplitude control from the sense coil",
+  "Reverse protection method",
+  "Trim method",
+  "Exact outline: size is an assumed target, to be checked against the movement",
+  "Which cell terminal is common to the movement plate"
+ ],
+ "arithmetic": [
+  "70 mAh / 8 µA = 8,750 h = 1.0 year",
+  "8 µA total - 6 µA fork = 2 µA for the circuit; the 6 µA fork figure is an unsourced estimate given as the customer's figure",
+  "Headroom 1.45 - 1.35 = 0.10 V end of life, 0.25 V fresh",
+  "A drive pair of 15 kohm left on draws 1.55 V / 15 kohm = 0.1 mA and empties 70 mAh in about 28 days",
+  "360 Hz period = 2.78 ms",
+  "Coil figures are unsourced estimates: about 1 V peak drive back-EMF leaves 0.35 V / 15 kohm = 23 uA peak, about 6 uA average at roughly 25 % conduction; sense winding is about a quarter of one coil, so about 0.2 V peak"
+ ]
+}

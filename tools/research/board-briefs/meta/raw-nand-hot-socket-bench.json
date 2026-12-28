@@ -1,0 +1,78 @@
+{
+ "slug": "raw-nand-hot-socket-bench",
+ "title": "Raw NAND bench with a heated socket and supply-current traces",
+ "domain": "gap-memory-compute",
+ "summary": "Artix-7 bench that exercises one socketed 152-ball raw NAND at up to 400 MT/s while recording both supply currents at 1 MS/s and heating the package to 85 C.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://cseweb.ucsd.edu/~swanson/papers/2012MingIITechReport.pdf",
+   "what": "Opened: earlier academic NAND platform, 1 MS/s 14-bit current capture at 47.5 uA resolution, per-channel over-current protection, daughter board for BGA, program trace 0-70 mA over about 300 us"
+  },
+  {
+   "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/791/Nand_5F00_flash_5F00_256Gb_5F00_latest.pdf",
+   "what": "Opened: Micron MLC NAND datasheet; array program current 29 mA typ, 50 mA max; synchronous I/O write burst 222 mA typ, 282 mA max at 200 MT/s and 1.8 V"
+  },
+  {
+   "url": "https://www.digikey.com/en/products/detail/micron-technology-inc/MT29F512G08CMCABH7-6-A-TR/4315155",
+   "what": "Search result only: Micron 512 Gb NAND in 152-TBGA, 14 x 18 mm"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "ddr",
+  "mixed-signal",
+  "low-noise-analog",
+  "thermal-isolation",
+  "precision-adc"
+ ],
+ "distinct_because": "Current must be measured at 200 kHz bandwidth on a package whose own bus runs at 400 MT/s, so decoupling, regulation and sensing conflict, with a deliberate hot zone beside them.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "12 V in; 1.0, 1.35, 1.8, 2.5/3.3 V system; 2.3-3.6 V and 1.2/1.8/3.3 V to socket",
+ "max_current_A": 5,
+ "named_parts": [
+  "Xilinx Artix-7 family",
+  "152-ball NAND package"
+ ],
+ "good_design_must": [
+  "Buffer memory (DDR3 is the natural choice) and NAND groups length-matched and on bank voltages that agree with their I/O standard; the NAND bank supply tracks the selected I/O rail",
+  "Sense resistance times socket-side capacitance on the core rail supports 200 kHz, or the sense point is arranged so bulk charge sits upstream",
+  "Regulation is taken at the socket so the sense drop does not eat the 3 % budget",
+  "Per-rail analog current trip acting without software, with FPGA pins tri-stated when socket rails are off",
+  "Two simultaneously sampled ADC channels of at least 14 effective bits range at 1 MS/s, sharing a time base with the NAND controller",
+  "Independent heater over-temperature cutout, and copper necking or slots between socket zone and analog/FPGA",
+  "Heater switching synchronised, slowed or linear so it does not appear in the traces",
+  "Selected I/O voltage interlocked so 3.3 V cannot be applied to a 1.2/1.8 V chip by default or at power-up"
+ ],
+ "traps": [
+  "Putting ordinary bulk decoupling at the socket, which averages the program pulses away",
+  "Using one fixed bank voltage or Vref for 1.2, 1.8 and 3.3 V I/O",
+  "Sharing solid copper planes between the 85 C zone and the sense amplifier",
+  "Back-powering an unpowered chip through its I/O pins"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-memory-compute-06",
+ "left_open": [
+  "FPGA size and package",
+  "buffer memory type",
+  "sense method and gain",
+  "adjustable rail topology",
+  "heater drive method",
+  "thermal separation",
+  "heater temperature sensor type",
+  "trip thresholds and trip speed"
+ ],
+ "arithmetic": [
+  "4 dies x 50 mA = 200 mA, inside 300 mA full scale",
+  "300 mA / 50 uA rms = 6000:1 = 75.6 dB, inside a 16-bit 1 MS/s SAR at about 93 dB",
+  "0.25 ohm x 50 uA = 12.5 uV rms in about 314 kHz noise bandwidth = 22 nV/rtHz, ordinary amplifier",
+  "0.25 ohm x 300 mA = 75 mV = 2.3 % of 3.3 V, so remote regulation needed for the 3 % budget",
+  "0.25 ohm x 1 uF = 0.25 us gives 637 kHz; 4.7 uF would give 135 kHz, below the 200 kHz goal",
+  "One 8-bit channel at 400 MT/s = 400 MB/s; two 16-bit ADCs at 1 MS/s = 4 MB/s; 16-bit DDR3-800 = 1600 MB/s peak",
+  "Power: heater 15 W + FPGA/DDR/PHY about 10 W + socket about 2 W = 27 W of 60 W",
+  "I/O rail: 500 mA full scale leaves room over the 282 mA maximum write burst at 200 MT/s; 1 mA in 500 mA is 9 bits"
+ ],
+ "notes": "Artix-7 (e.g. XC7A100T FGG484), 2 Gb DDR3L, gigabit PHY and 1 MS/s 16-bit ADCs all seen in stock at JLCPCB. Socket is hand-fitted. 1.2 V applies only to newer chips; the 1.2 V choice comes from the idea notes. NAND at 85 C can exceed a commercial part rating, deliberately."
+}

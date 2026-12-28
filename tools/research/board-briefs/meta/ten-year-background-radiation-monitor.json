@@ -1,0 +1,70 @@
+{
+ "slug": "ten-year-background-radiation-monitor",
+ "title": "Household background radiation monitor that runs ten years on one cell",
+ "domain": "energy-harvest",
+ "idea_id": "energy-harvest-05",
+ "length_band": "medium",
+ "summary": "Always-on SBM-20 Geiger counter with LCD, averaging 5 uA from one half-AA Li-MnO2 cell, with a 400 V supply regulated without a standing divider.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/187553/logs",
+   "what": "opened: 380 V minimum (for the M4011 tube), 7 V droop in 10 min on 100 nF, 3.3 nC per pulse, 65%/53% conversion efficiency, booster 0.55 uA, MCU+LCD 0.53 uA, cell self-discharge 1 uA, 950 mAh Li-MnO2 choice, 190 us dead time"
+  },
+  {
+   "url": "https://sites.google.com/site/diygeigercounter/technical/gm-tubes-supported",
+   "what": "opened: SBM-20 and STS-5 equivalence, 175 CPM per uSv/h, 5.1 M anode resistor, alpha not seen by this tube class"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "high-voltage",
+  "high-impedance",
+  "creepage",
+  "display-interface",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 400 V rail whose total load is about a nanoamp must be regulated and fault-checked without measuring it continuously, beside a high-impedance pulse input.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "2.0-3.2 V primary cell; about 400 V tube supply",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "SBM-20 / STS-5 Geiger tube",
+  "half-AA 3 V Li-MnO2 cell"
+ ],
+ "good_design_must": [
+  "Regulate HV with no resistive path of order 1 Gohm permanently across the output (primary-side or burst-time sensing, or equivalent)",
+  "Use low-leakage HV diodes and a film or otherwise low-leakage reservoir, with slots or generous creepage on 400 V nodes",
+  "Blank or otherwise reject converter coupling into the count input, with blanking limited to the burst",
+  "Limit peak cell current and buffer it with low-leakage capacitance",
+  "Use an MCU with an LCD controller in the low-microamp sleep range and segments matched to the glass",
+  "Detect loss of HV or of counts and show a fault",
+  "Place the 5 M anode resistor at the tube and provide a deliberate discharge path that does not load the rail"
+ ],
+ "traps": [
+  "Permanent HV divider or voltmeter pads that add leakage",
+  "Fixed top-up schedule that lets HV fall at high count rate or in humidity",
+  "X7R reservoir with too much leakage or voltage derating",
+  "Counting the converter's own switching edges"
+ ],
+ "left_open": [
+  "converter topology and voltage sensing",
+  "MCU and LCD glass",
+  "pulse pickup point",
+  "restart algorithm",
+  "transformer source",
+  "averaging method"
+ ],
+ "arithmetic": [
+  "400^2/1e9 = 160 uW; /3 V = 53 uA (100% efficiency), above 80 uA at 65%",
+  "5 uA x 87600 h = 438 mAh; 950 mAh less about 10% self-discharge and 10% unusable = about 760 mAh; 600 mAh assumed",
+  "Leakage 100 nF x 7 V/600 s = 1.2 nA; x400 V = 0.47 uW, /0.53/3 V = 0.29 uA",
+  "20 CPM x 3.3 nC = 1.1 nA, x400 V/0.53/3 V = 0.28 uA",
+  "200 uSv/h x 175/60 = 583 cps x 3.3 nC = 1.9 uA at 400 V = 0.77 mW, about 0.5 mA from the cell",
+  "100 nF at 400 V = 8 mJ",
+  "600 mAh / 87600 h = 6.8 uA, so 5 uA leaves 27% margin"
+ ],
+ "notes": "The original pitch aimed at radon hobbyists; dropped because the tube does not detect alpha. The 135 mm case length follows from the 108 mm tube. Tube and transformer are hand fitted. Published build used a different tube (M4011) for its final figures. The 380-430 V window is a customer limit inside the SBM-20 plateau, not a datasheet minimum."
+}

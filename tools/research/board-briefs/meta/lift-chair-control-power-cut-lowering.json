@@ -1,0 +1,68 @@
+{
+ "slug": "lift-chair-control-power-cut-lowering",
+ "title": "Lift-chair control box that still lowers the chair in a power cut",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Two-actuator lift recliner controller on a 29 V 2 A brick with wired handset, able to return the chair to sitting once from two 9 V alkaline blocks.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/gpn/drv8871",
+   "what": "example brushed bridge: 6.5-45 V, current limiting, about 10 uA sleep current, which alone exceeds the standby target"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/522.pdf",
+   "what": "9 V alkaline: capacity only plotted to 50 mA, falling with load; 5 year shelf life"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lift_chair",
+   "what": "lift chairs, battery backup as an option"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "redundancy",
+  "inductive-load",
+  "safety-interlock"
+ ],
+ "distinct_because": "The backup source is weak and high in resistance, idle for years and must start a motor without resetting its own controller, on hardware otherwise limited by a 2 A brick.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "29 V brick; 18 V backup falling to about 10 V under load; logic rail",
+ "max_current_A": 2.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Limit motor current between 1.5 A working load and the 2.3 A brick shutdown, and run one motor at a time",
+  "Soft start with a lower current limit on battery so the sagging source keeps the logic alive",
+  "Logic supply works well below 18 V and is held up separately from the motor rail",
+  "Block brick current from the alkaline blocks, and total battery drain including bridges, dividers and monitor under 5 uA while waiting",
+  "Changeover logic distinguishes a stalled-motor sag from loss of the brick",
+  "Handset wiring (coded, e.g. a resistor per button or changeover contacts) detects open and shorted wires as no-move and conflicts as stop; motion ends if the controller hangs",
+  "End of travel sensed as near-zero current after a start blanking time, jam sensed as over-current with brief reversal",
+  "Low-battery check applies a short load, not only an open-circuit reading; lifting inhibited on battery"
+ ],
+ "traps": [
+  "Bridge sleep current and a permanent battery divider flatten the blocks in the first year",
+  "Hard start draws 1.5 to 2 A from the blocks and drops them near 10 V",
+  "Running both motors together needs 3 A and trips the brick",
+  "Open-circuit voltage makes an aged block look healthy"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-motor-dc-servo-bldc-24",
+ "left_open": [
+  "bridge type",
+  "controller",
+  "connectors",
+  "changeover method",
+  "handset encoding",
+  "battery warning form",
+  "back-off distance"
+ ],
+ "arithmetic": [
+  "2 motors x 1.5 A = 3 A against 2 A brick, so sequential",
+  "0.4 A x 60 s = 6.7 mAh per descent; resistance rather than capacity limits",
+  "5 uA x 17520 h = 88 mAh in two years, out of a few hundred mAh",
+  "Winding about 29 V / 5 A = 5.8 ohm; with about 4 ohm in two blocks a hard start takes 18 / 9.8 = 1.8 A and leaves about 10.6 V",
+  "0.4 A x 4 ohm = 1.6 V sag in steady running; block resistance, brick trip and motor currents are engineering assumptions"
+ ]
+}

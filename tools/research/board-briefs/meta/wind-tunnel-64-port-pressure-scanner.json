@@ -1,0 +1,74 @@
+{
+ "domain": "src-dense-monsters",
+ "idea_id": "src-dense-monsters-07",
+ "length_band": "medium",
+ "summary": "In-model scanner reading 64 pressure taps plus 4 reference channels at 100 Hz with 2 Pa drift over a run.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf",
+   "what": "Opened: offset temperature coefficient +/-0.5 Pa/K, 0.08-0.78 Pa rms noise depending on oversampling, +/-30 Pa solder drift"
+  },
+  {
+   "url": "https://sensirion.com/media/documents/4D045D69/6375F34F/DP_DS_SDP3x_digital_D1.pdf",
+   "what": "Opened: low-range differential sensor with 0.1 Pa zero accuracy and selectable I2C address"
+  },
+  {
+   "url": "https://www.arxiv.org/pdf/2408.11458",
+   "what": "Opened: MEMS-based aerodynamic monitoring on wind turbine blades"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "thermal-isolation",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "matrix-routing",
+  "ethernet"
+ ],
+ "distinct_because": "Accuracy depends on temperature and strain uniformity across 68 sensors that also need individual pneumatic seals.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "10-13 V in; 3.3 V, sensor rail",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "STM32 with Ethernet MAC"
+ ],
+ "good_design_must": [
+  "Split the 68 sensors over enough buses or chip selects for 100 Hz with a 5 ms frame",
+  "Separate regulator and Ethernet heat from the sensor field and spread remaining heat evenly",
+  "Decouple mounting and manifold clamping strain from the sensors",
+  "Give a regular sensor grid with sealing area and clamp holes, or ported sensors that fit the board",
+  "Distribute the four reference channels across the array rather than together",
+  "Contain a stuck sensor so it cannot hang other groups",
+  "Protect the 12 V input against reversal and hot-plug on 8 m of wire",
+  "Filter the sensor supply from the converter"
+ ],
+ "traps": [
+  "Clustering warm parts at one end next to sensors",
+  "One shared bus that cannot carry 68 sensors at 100 Hz or that one fault kills",
+  "Choosing a +/-500 Pa sensor from the 15 m/s figure and clipping suction peaks",
+  "Using flow-through sensors, whose leakage flow through long tubes disturbs a shared reference"
+ ],
+ "left_open": [
+  "differential or absolute sensors",
+  "barbs or manifold",
+  "bus type and grouping",
+  "microcontroller part",
+  "converter arrangement",
+  "Ethernet and power connector types"
+ ],
+ "arithmetic": [
+  "q = 0.6 x 15^2 = 135 Pa; 0.6 x 25^2 = 375 Pa; three times that = 1125 Pa, inside -1500 Pa",
+  "0.5 Pa/K: the 2 Pa limit allows a 4 K relative change; the earlier 5 Pa drift matches about 10 K beside the regulator",
+  "68 x 100 Hz x about 80 bus bits = 544 kbit/s average; a 5 ms frame needs 68 x 80 / 5 ms = 1.1 Mbit/s, so several I2C buses or SPI",
+  "Payload 68 x 3 bytes x 100 Hz = 20 kB/s, trivial for 100 Mbit",
+  "160 x 100 mm / 68 = 235 mm2 per sensor, about 15 mm pitch before other circuitry",
+  "3 W at 10 V = 0.3 A",
+  "500 euro / 68 = 7.4 euro per channel before other parts; 68 x 25 = 1700 euro"
+ ],
+ "notes": "Dropped the auto-zero solenoid: a single valve cannot connect 64 separate ports to the reference. BMP581 showed 15441 in stock at JLCPCB; SDP31 only 21 and MPXV7002 only 7. The two commercial scanner datasheets could not be fetched and are not relied on. PHY and MCU heat are estimates.",
+ "slug": "wind-tunnel-64-port-pressure-scanner",
+ "title": "64-channel pressure scanner that rides inside a wind tunnel model"
+}

@@ -1,0 +1,79 @@
+{
+ "slug": "cubesat-panel-buried-torquer",
+ "title": "1U CubeSat side panel with a torquer coil in the copper",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-02",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "CubeSat side panel carrying two solar cells, a sun sensor and a fail-off driver for a magnetorquer coil formed in the board copper.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Magnetorquer",
+   "what": "Opened: embedded coils in solar panel boards and their limited dipole"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2101.07722",
+   "what": "Opened: Aalto-1 attitude module rebooted constantly because of the magnetorquer driver channel"
+  },
+  {
+   "url": "https://static1.squarespace.com/static/5418c831e4b0fa4ecac1bacd/t/62193b7fc9e72e0053f00910/1645820809779/CDS+REV14_1+2022-02-09.pdf",
+   "what": "Opened: 6.5 mm protrusion limit, 8.5 mm rails, outgassing limits"
+  },
+  {
+   "url": "https://www.azurspace.com/media/uploads/file_links/file/bdb_00010894-02-00_3g30-advanced_hp.pdf",
+   "what": "Opened: triple-junction Vmp 2.395 V, Imp 1.284 A for 77.55 cm2, -6.7 mV/C, bypass diode"
+  },
+  {
+   "url": "https://satsearch.co/products/lightfoundry-lf4080cictypea",
+   "what": "Search result: 80 x 40 mm is an industry standard cell format"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "double-sided",
+  "inductive-load",
+  "photodiode",
+  "thermal"
+ ],
+ "distinct_because": "The board copper itself is the actuator, so layers, copper weight and winding area are the performance budget.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 6,
+ "voltages": "5 V bus, 3.3 V I2C, solar string about 4.1-5.7 V at peak power",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil arithmetic shown: at least 0.02 A.m2 and under 0.3 W at 25 C from 5 V",
+  "All layers' turns add in the same direction, with the return lead not cancelling them",
+  "No closed planes or copper rings within the coil area",
+  "Bidirectional driver with current sense, supply current limiting and default-off",
+  "Independent timeout turning the coil off when I2C stops",
+  "I2C isolation or high-impedance when the panel is unpowered or faulty, and a settable address so six identical panels can share the bus",
+  "Solar string and return laid out for minimal net loop area, with a bypass diode per cell",
+  "Only cells, their pads and the sun sensor on the outside; vias insulated below cells"
+ ],
+ "traps": [
+  "A ground pour that forms a shorted turn",
+  "Spiral layers wound so their fields oppose",
+  "Cell backs shorting to exposed vias",
+  "Coil PWM edges coupling into the sun sensor and shared I2C"
+ ],
+ "left_open": [
+  "Four layers with heavy inner copper or six layers",
+  "driver type and PWM frequency",
+  "how the timeout is made",
+  "sun sensor type",
+  "connector",
+  "tolerated height outside, limited by the 6.5 mm rule",
+  "outgassing-suitable materials",
+  "how the panel address is set"
+ ],
+ "arithmetic": [
+  "Six layers, four winding: 104 turns, 70 mm mean side, 0.3 mm x 15.2 um copper = 110 ohm, 45 mA, 0.23 W, 0.023 A.m2",
+  "Four layers, two winding: 94 turns, 0.15 mm x 30.4 um = 99.5 ohm, 50 mA, 0.25 W, 0.023 A.m2",
+  "Copper resistance x0.74 at -40 C and x1.22 at +80 C against 25 C",
+  "30 cm2 / 77.55 x 1.284 A = 0.50 A; two cells 4.8 V at 28 C, about 4.1 V at 80 C",
+  "Two 80 x 40 mm cells cover 80 x 80 mm of 98 x 82 mm",
+  "The same coil on 5 V gives about 0.019 A.m2 at +80 C, so the dipole requirement is stated at 25 C"
+ ]
+}

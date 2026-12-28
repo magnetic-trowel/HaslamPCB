@@ -1,0 +1,72 @@
+{
+ "slug": "electric-paramotor-throttle-grip",
+ "title": "Throttle grip electronics for an electric paramotor",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-24",
+ "length_band": "terse",
+ "summary": "Hand-held paramotor throttle with two independent trigger measurements, fail-silent CAN over a 1.5 m cable, sunlight display, haptics and barometric height above take-off.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/openPPG/eppg-controller",
+   "what": "README: ESP32-S3 throttle with CAN to ESC and BMS, LCD, BLE, barometric altitude, cruise mode"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/openPPG/eppg-controller/master/inc/sp140/shared-config.h",
+   "what": "Trigger is a potentiometer on a 12-bit ADC, sampled at 50 Hz"
+  },
+  {
+   "url": "https://dronecan.github.io/Specification/8._Hardware_design_recommendations/",
+   "what": "CAN 500 kbit/s limits: 100 m bus, 0.3 m stub; bus-powered devices need input overcurrent protection"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "redundancy",
+  "display-interface",
+  "long-cable",
+  "surge-esd",
+  "odd-outline"
+ ],
+ "distinct_because": "The hard part is proving that no single sensor, reference, supply, cable or processor fault reads as more thrust, inside a 30 mm wide sealed hand grip.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "9-16 V in; 5 V, 3.3 V, separate sensor supplies",
+ "max_current_A": 0.35,
+ "named_parts": [
+  "ESP32-S3"
+ ],
+ "good_design_must": [
+  "Two trigger channels with separate sensing elements, supplies/filters and references, using dissimilar sensing or an arrangement that detects an external magnet",
+  "Open or shorted sensor wiring falls outside the valid range and is recognised as a fault",
+  "Hardware watchdog independent of the MCU core puts the CAN transceiver in silent/standby when firmware hangs; transceiver has TXD dominant timeout",
+  "CAN bus pins and logic supply tolerate a short to the 16 V supply wire; ESD and surge protection at the cable entry",
+  "120 ohm termination on the grip because it is a bus end",
+  "Input current limit and reverse protection; total draw under 3 W with radio, backlight, haptic and buzzer active",
+  "Barometer placed at the vent, thermally separated from regulators, module and backlight",
+  "ESP32-S3 antenna end kept clear of copper and away from battery-like metal, within the 30 mm outline"
+ ],
+ "traps": [
+  "Two identical Hall sensors side by side, both biased by the same stray magnet",
+  "Both sensors on the MCU's one ADC reference and rail, so a rail fault moves them together",
+  "MCU hang leaving the CAN peripheral repeating the last throttle value",
+  "Barometer reading its own sealed cavity instead of outside air"
+ ],
+ "left_open": [
+  "sensing technology for the trigger",
+  "display type and size",
+  "how the board is flashed and serviced once sealed",
+  "use of the ESP32-S3 radio",
+  "arming sequence",
+  "cable connector",
+  "how the two channels are cross-checked in hardware or firmware",
+  "how long a disagreement must persist before the ramp to zero"
+ ],
+ "arithmetic": [
+  "Power: ESP32-S3 with radio peaks ~1.2 W, display and backlight ~0.4 W, haptic ~0.5 W, buzzer ~0.2 W = 2.3 W; at 85% conversion 2.7 W, inside 3 W; 3 W/9 V = 0.33 A",
+  "CAN: 1.5 m of cable at 500 kbit/s is trivial against 100 m bus limit, but exceeds the 0.3 m stub limit, so the grip must be a terminated end, as stated",
+  "200 ms silence = 10 missed frames at 50 Hz; 3% of 25 mm = 0.75 mm, well above ADC resolution",
+  "Height is relative to take-off, so absolute sensor accuracy and sea-level pressure drop out; 1 m near sea level = about 12 Pa; barometers of the BMP390 class drift 0.6 Pa/K, i.e. 0.05 m/K, and squeezing an unvented sealed grip by 0.1% volume gives about 100 Pa = 8 m"
+ ]
+}

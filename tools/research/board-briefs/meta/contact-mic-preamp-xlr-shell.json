@@ -1,0 +1,62 @@
+{
+ "slug": "contact-mic-preamp-xlr-shell",
+ "title": "Contact microphone preamp inside an XLR plug",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-03",
+ "length_band": "terse",
+ "summary": "Phantom-powered balanced piezo preamp on an 11.5 x 18 mm board that fits inside a cable XLR plug.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://zachpoff.com/resources/alex-rice-piezo-preamplifier/",
+   "what": "Opened: 11.5 x 18 mm board in a Neutrik XX plug, about 20 dB gain, 5 nF disc model, 6.81 k feeds, cable oscillation, hum when touched, bang if the disc is earthed"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "Opened: 48 V fed through 6.81 k per leg, matching needs, 10 mA maximum"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "audio-analog",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "long-cable"
+ ],
+ "distinct_because": "Supply and balanced output share two wires while megohm inputs sit millimetres away on a hand-soldered board shaped by a plug shell.",
+ "size_class": "S",
+ "est_parts": 16,
+ "est_layers": 2,
+ "voltages": "48 V phantom through 6.81 k per leg",
+ "max_current_A": 0.001,
+ "named_parts": [
+  "Neutrik XX series male cable XLR"
+ ],
+ "good_design_must": [
+  "Differential input resistance comfortably above 1.1 Mohm, since that value alone uses the whole 3 dB at 30 Hz with a 5 nF disc",
+  "Balanced output with equal DC current and impedance in both legs",
+  "DC blocking so that an earthed disc causes no bias shift",
+  "Input clamping or series resistance that survives tens of volts without adding noise or leakage",
+  "Output damping for up to 30 m of cable",
+  "Input nodes kept away from output pins and guarded or screened; separate screen pad to pin 1",
+  "0805 and SOT-23 or larger, inside 11.5 x 18 mm, with voltage ratings suited to 48 V"
+ ],
+ "traps": [
+  "Capacitor or transistor ratings below the 52 V that appears unloaded",
+  "Leaky protection diodes on the megohm nodes",
+  "A design that only works with hand-matched JFETs",
+  "Tying the disc screen to one signal wire"
+ ],
+ "left_open": [
+  "JFET pair or low-power op-amp",
+  "gain-setting method",
+  "parts on one or both sides",
+  "how the board is held in the shell"
+ ],
+ "arithmetic": [
+  "30 Hz with 5 nF: R = 1/(2 pi x 30 x 5e-9) = 1.06 Mohm",
+  "0.5 mA per leg x 6.81 k = 3.4 V drop",
+  "30 m at about 100 pF/m = 3 nF; 13.6 k in parallel with 2 k = 1.74 k gives a 30 kHz corner even for an open-drain output",
+  "Noise: 10 nV/rtHz over 20 kHz = 1.4 uV per input device, about 2 uV for a pair; 1 Mohm on 5 nF gives kT/C noise 0.9 uV; under 5 uV is feasible"
+ ]
+}

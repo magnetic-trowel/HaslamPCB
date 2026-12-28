@@ -1,0 +1,67 @@
+{
+ "slug": "encoder-receiver-broken-wire-alarm",
+ "title": "Encoder receiver that notices a broken wire",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-14",
+ "length_band": "short",
+ "summary": "Two-channel differential encoder receiver that powers the encoders and latches a fail-safe fault when any wire breaks, shorts or is unplugged.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/am26lv32.pdf",
+   "what": "3.3 V quad receiver: high output on open, shorted or terminated inputs, +/-200 mV sensitivity, common-mode range only -0.3 to 5.5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/am26c31.pdf",
+   "what": "RS-422 driver of the kind inside encoders: at least 2 V differential into 100 ohm, 3.1 V typical, common mode up to 3 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/am26ls32ac.pdf",
+   "what": "receiver family with +/-7 V common-mode range"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "surge-esd",
+  "safety-interlock",
+  "emi-sensitive",
+  "industrial-24v"
+ ],
+ "distinct_because": "The receiver's fail-safe output hides exactly the fault to be found, so signal amplitude must be judged separately from signal polarity on six pairs, even at standstill.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "24 V in; 5 V encoder supply, 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Each pair terminated so that one open wire collapses the differential voltage",
+  "Loss detection on the magnitude of the differential signal, with a threshold between receiver sensitivity and 2 V, on all six pairs",
+  "Blanking longer than a normal zero crossing and shorter than 1 ms, working with a static signal",
+  "Fault latched per encoder, cleared by a button only when the signal is healthy",
+  "Fault output driven high only when powered and healthy",
+  "Separate current limiting for each encoder's 5 V",
+  "5 V set or compensated so 4.75 V remains at the encoder after about 0.2 V of cable drop",
+  "Receivers and detectors tolerate inverter common-mode noise beyond a 0 to 5 V range, with ESD protection at the terminals"
+ ],
+ "traps": [
+  "Relying on the receiver's fail-safe output as the fault signal",
+  "Detecting missing edges, which fails at standstill and on Z",
+  "Open-drain fault output that looks healthy when the board has no power",
+  "ESD clamps or bias resistors that hold a broken pair at a valid level"
+ ],
+ "left_open": [
+  "discrete comparators or receivers with built-in fault detection",
+  "termination style",
+  "supply compensation method",
+  "channel-disable switch or link",
+  "DIN carrier or screw mounting",
+  "24 V protection"
+ ],
+ "arithmetic": [
+  "0.25 mm2 copper is about 0.07 ohm/m; 20 m loop = 1.4 ohm; x 0.15 A = 0.21 V, so 5.0 V at the board leaves 4.79 V: only 40 mV margin",
+  "2 V minimum against 0.2 V receiver sensitivity: a loss threshold around 0.5-1 V fits",
+  "300 kHz gives 1.67 us per half cycle; crossings last well under 1 us, so blanking from a few us to 1 ms is easy",
+  "5 V load 0.3 A plus 6 terminations at 2-3 V / 120 ohm driven by the encoders and counted in their 150 mA; board total about 2 W from 24 V, 0.1 A; a linear drop from 24 V would burn 19 V x 0.3 A = 5.7 W, so a switching supply is needed"
+ ]
+}

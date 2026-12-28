@@ -1,0 +1,71 @@
+{
+ "slug": "one-knob-cool-quiet-supply",
+ "title": "One-knob quiet supply that never runs hot",
+ "domain": "easy-power-step",
+ "summary": "Bench supply block, 3-15 V at 0.5 A from 24 V, in which a switching stage tracks a linear output stage so the output is quiet and the board stays cool.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm317.pdf",
+   "what": "read: classic adjustable linear regulator; 3 V minimum recommended input-output difference and 3.5 mA typical, 10 mA maximum minimum load, so low headroom needs a low-dropout part"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a47.pdf",
+   "what": "read: 36 V, 1 A low-noise LDO with 307 mV dropout at 1 A, showing 1-2 V headroom at 1 A is practical; minimum output 1.4 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Linear_regulator",
+   "what": "retrieved: background on the voltage difference being dissipated as heat"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "low-noise-analog",
+  "thermal",
+  "ground-partition"
+ ],
+ "distinct_because": "The switching stage must follow a user-set linear output, and the linear stage must survive a short while the switching stage is still high.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "24 V in; about 4.5-17 V internal tracking rail; 3-15 V out",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Switching stage output tracks the linear output plus roughly 1-2 V over the whole range",
+  "Linear stage has enough dropout margin at 0.5 A and useful rejection at the switching frequency, helped by filtering between stages",
+  "Linear stage survives the full difference during a sudden short at 15 V",
+  "Indefinite short is safe and recovers by itself, by tracking down, foldback or hiccup, not by relying on repeated thermal shutdown",
+  "Bleed or active discharge brings an unloaded output down within about a second",
+  "Heat of both stages spread into copper",
+  "Switching currents do not share the output return or the sense path"
+ ],
+ "traps": [
+  "Tracking the knob voltage instead of the actual output, so a short leaves full voltage across the linear stage",
+  "A classic 3-terminal regulator that drops out with 1-2 V of headroom",
+  "Ripple re-entering through the ground of the feedback or potentiometer",
+  "Relying on a regulator whose datasheet says it must not sit in current limit"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-step-05",
+ "left_open": [
+  "regulator parts",
+  "tracking method",
+  "exact headroom",
+  "switching frequency",
+  "discharge method",
+  "short-circuit protection method and limit",
+  "input protection"
+ ],
+ "arithmetic": [
+  "Plain linear: (24-3) V x 0.5 A = 10.5 W",
+  "1.7 V headroom x 0.5 A = 0.85 W in the linear stage",
+  "15 V out: tracking rail 16.7 V x 0.5 A = 8.35 W, 90 % switcher draws 9.3 W and loses 0.93 W; total 1.8 W; input 0.39 A",
+  "3 V out: tracking rail 4.7 V x 0.5 A = 2.35 W, 85 % switcher loses 0.41 W; total 1.3 W",
+  "Short with tracking working and a 1.3 A limit: 1.7 V x 1.3 A = 2.2 W; without tracking 16.7 x 1.3 = 22 W",
+  "Short at 15 V with 47 uF at 16.7 V: 6.6 mJ stored energy",
+  "1.8 W on 100 x 60 mm, both faces at about 10 W/m2K = 0.12 W/K: average rise 15 K",
+  "Ripple: 10 mV at the linear stage input after filtering and 20 dB rejection at the switching frequency gives 1 mV, inside 2 mV",
+  "47 uF from 15 to 3 V with a 2 mA bleed takes 0.28 s"
+ ]
+}

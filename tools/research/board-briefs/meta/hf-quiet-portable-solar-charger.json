@@ -1,0 +1,80 @@
+{
+ "slug": "hf-quiet-portable-solar-charger",
+ "title": "Solar charger I don't have to unplug to hear anything",
+ "domain": "solar-power",
+ "summary": "10 A MPPT charger for a 4S LiFePO4 pack with a 22 A radio load output, built so all three cable pairs stay quiet from 1.8 to 30 MHz.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://oh8stn.org/blog/2022/08/21/victron-75-15-mppt-rfi-problem-on-hf-receiver/",
+   "what": "read: noise enters through the load port, worse on lower bands and with more current; a toroid on the panel lead did not help"
+  },
+  {
+   "url": "https://communityarchive.victronenergy.com/questions/46987/heavy-rfi-noise-on-victron-mppt-15070.html",
+   "what": "read: noise radiated mainly by panel wires, cured by a large common-mode choke"
+  },
+  {
+   "url": "https://www.icomamerica.com/lineup/products/IC-7300/",
+   "what": "read: typical 100 W transceiver, 13.8 V +/-15 %, 21 A transmit, 0.9 A receive standby"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snva886/snva886.pdf",
+   "what": "read: CISPR 25 class 5 table (33 dBuV average at 5.9-6.2 MHz) and value of a shield box on a buck"
+  },
+  {
+   "url": "https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.372-13-201609-S!!PDF-E.pdf",
+   "what": "read: rural man-made noise constants used to judge the target"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "battery-charging",
+  "emi-source",
+  "emi-sensitive",
+  "high-current",
+  "thermal"
+ ],
+ "distinct_because": "Conducted and common-mode emission on three cable pairs, down to 10 dBuV across HF, governs every choice in an otherwise ordinary 10 A charger.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "up to 25 V panel; 10-14.6 V battery and load; 5 V, 3.3 V",
+ "max_current_A": 22,
+ "named_parts": [],
+ "good_design_must": [
+  "Common-mode filtering on panel, battery and load pairs, each rated for its DC current",
+  "Differential filtering on both converter ports with damping",
+  "Fixed-frequency operation with no pulse skipping or spread spectrum, down to light load",
+  "Low switch-node area and slew, shielded magnetics, defined bonding of board to metal box at the cable entry",
+  "Load path resistance about 9 milliohm or less including switches, sense, filter chokes and terminals",
+  "Battery disconnect at 10 A handled: load output held under 15.5 V",
+  "Reverse polarity and any connection order survived; panel cannot be back-fed at night",
+  "Charge inhibited below 0 degC using a battery sensor"
+ ],
+ "traps": [
+  "Filtering only the input, or only differentially",
+  "Common-mode choke saturated by unbalanced current when negative returns share another path, such as radio chassis or USB",
+  "Quiet main converter spoiled by a small pulse-skipping housekeeping regulator",
+  "Filter chokes placed where the switching stage couples around them"
+ ],
+ "length_band": "medium",
+ "idea_id": "solar-power-01",
+ "left_open": [
+  "converter topology",
+  "switching frequency",
+  "filter structure and number of stages",
+  "shield and box bonding",
+  "MPPT algorithm and controller",
+  "connectors and fusing"
+ ],
+ "arithmetic": [
+  "150 W / 14.4 V = 10.4 A, so 10 A is matched to the largest panel",
+  "94 % at 144 W out = 9.2 W of loss, to the die-cast box; 18 V to 14.4 V is about 80 % duty",
+  "0.2 V at 22 A = 9 milliohm, 4.4 W on peaks: two switches 2, sense 0.3, two common-mode chokes in the path about 2.6 each (0.6 m of 4 mm2 wire round trip), terminals 0.8, total about 8.3 milliohm",
+  "15.5 V is below the radio limit of 13.8 x 1.15 = 15.87 V; 13.8 x 0.85 = 11.73 V sets the low side",
+  "10 dBuV on 50 ohm = 3.2 uV = 63 nA; 23 dB below CISPR 25 class 5 average (33 dBuV)",
+  "Free-space estimate: 0.4 uA on 5 m of wire at 14 MHz, 10 m away gives about 5 dBuV/m (up to 11 with ground reflection), about -95 to -89 dBm in a matched isotropic antenna, S5-S6, so 20 dBuV harmonics are audible birdies; ITU-R P.372 quiet rural noise at 14 MHz is about -12 dBuV/m in 9 kHz",
+  "1 mA over 14 h of darkness = 14 mAh, negligible against 20 Ah"
+ ],
+ "notes": "The 10/20 dBuV target is an ambitious design goal derived here, not a published limit. Voice changed from scientist to amateur operator because the buyer is one."
+}

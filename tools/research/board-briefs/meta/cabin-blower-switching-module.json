@@ -1,0 +1,67 @@
+{
+ "slug": "cabin-blower-switching-module",
+ "title": "Switch-mode replacement for a 1990s car heater fan module",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-09",
+ "length_band": "terse",
+ "summary": "20 A switching blower controller that imitates a linear module's analog control and motor-terminal feedback in a car duct.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/voltage-control-current-source-(cars-blower-motor-speed-controller)/",
+   "what": "opened: reverse-engineered linear module, 3.8-4.2 V control, 4 A seen on a limited supply, drain feedback to climate computer, 140 °C cutout near stall"
+  },
+  {
+   "url": "https://www.nexperia.com/applications/automotive/automatic-hvac-bldc-blower-motor",
+   "what": "search result only: brushed blowers are driven by a MOSFET in PWM or linear mode"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "motor-drive",
+  "automotive-transient",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "A 20 A switching stage must look like a linear one to somebody else's feedback loop and to the radio beside it.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "9-16 V in, automotive transients; 0-battery motor drive",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep motor positive at battery and regulate its low terminal, or otherwise reproduce that feedback voltage faithfully",
+  "Feed back a filtered motor voltage, not the raw switching node, with delay small enough for the external loop",
+  "Filter both the battery input and the motor output so long unshielded leads carry little ripple; input filter damped",
+  "Current limit that covers stall, plus thermal shutdown with automatic recovery",
+  "Independent last-resort protection (thermal fuse or equivalent) for a shorted switch",
+  "Reverse battery and load-dump tolerance with ratings to match, and a path for motor energy when the supply is cut",
+  "Copper, connectors and shunts sized for 20 A continuous without moving air",
+  "Match the control mapping: about 3.8 V start, 4.2 V full, high input impedance, low quiescent current"
+ ],
+ "traps": [
+  "Sending the climate computer a square wave as feedback",
+  "A slow output filter or soft start that makes the outer loop hunt",
+  "Counting on duct airflow during a stall",
+  "Filter inductor that saturates at the current limit"
+ ],
+ "left_open": [
+  "synchronous or diode freewheel",
+  "switching frequency relative to the AM band",
+  "controller IC, analog or MCU control",
+  "fault recovery timing",
+  "how heat leaves through the plate",
+  "supply and control connector type",
+  "exact stall limit (stall current unknown to customer)"
+ ],
+ "arithmetic": [
+  "Fan current rises roughly as voltage squared: linear loss 13.5 x 20 x v^2(1-v), peak at v = 2/3 is 40 W",
+  "Full power 13.5 x 20 = 270 W; 10 W loss is 96.3 % efficiency",
+  "Budget at 20 A: 5 mohm switch path 2 W, 5 mohm inductors 2 W, switching 1-2 W, shunt 0.5 mohm 0.2 W, copper and connectors 1-2 W: about 6-8 W",
+  "Control 0.4 V spans about 13 V: gain about 33, so ripple and offsets on control matter",
+  "20 A maximum and 30 A fuse are the customer's design assumptions; the source gives no maximum",
+  "9-16 V supply range is an ordinary 12 V car assumption, not from the source"
+ ]
+}

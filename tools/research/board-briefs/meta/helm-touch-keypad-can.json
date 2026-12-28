@@ -1,0 +1,71 @@
+{
+ "slug": "helm-touch-keypad-can",
+ "title": "Eight-key touch panel for an open, wet helm",
+ "domain": "input-devices",
+ "summary": "Capacitive eight-key CAN keypad behind 4 mm acrylic that rejects salt-water sheets yet works with wet neoprene gloves.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/snoa927a/snoa927a.pdf",
+   "what": "Water, snow and ice shift the offset and false-trigger a single sensor; reference electrode and driven shield as remedies; +/-15 pF range with up to 100 pF offset"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/fdc2214.pdf",
+   "what": "Resonant converter with 13.3 and 4.08 kSPS maximum channel rates and narrow-band EMI rejection, showing scan speed is ample"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Marine_VHF_radio",
+   "what": "25 W limit and 156.8 MHz calling channel"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "high-impedance",
+  "harsh-environment",
+  "rs485-can",
+  "automotive-transient",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A half-picofarad glove signal must be separated from a conductive seawater sheet, with LEDs, buck and CAN directly behind the electrodes.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "9-15 V in with inductive spikes and reverse polarity; 3.3 V",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "STM32 with CAN (family only)"
+ ],
+ "good_design_must": [
+  "Electrodes flush at the bonded face, with all LEDs, connector and parts on the rear and a light path through or around each electrode",
+  "Driven shield or equivalent behind and between keys; grounded metal kept away from the front face",
+  "A way to recognise a water sheet, such as neighbour comparison, a reference or guard electrode, or mutual and self measurements",
+  "Touch sampling can be synchronised with or separated from LED dimming and converter switching",
+  "RF filtering on every electrode line and on the cable entry for 156 MHz at tens of V/m",
+  "Reverse-polarity and inductive-transient protection on 12 V sized for the pump on the same supply",
+  "CAN termination for the last node, with bus protection",
+  "Sealed or coatable cable entry and rear parts under 14 mm"
+ ],
+ "traps": [
+  "Ground copper around or in front of the keys, which couples through the water film and looks like a finger",
+  "Automatic baseline tracking that absorbs a held key or a slowly spreading water film",
+  "Ferrite or RC filtering chosen without regard to electrode charge time",
+  "LED or bezel parts on the bonded face"
+ ],
+ "length_band": "medium",
+ "idea_id": "input-devices-21",
+ "left_open": [
+  "touch converter or MCU sensing",
+  "electrode shapes and shield",
+  "LED count and dimming method",
+  "regulator",
+  "connector or soldered pigtail"
+ ],
+ "arithmetic": [
+  "Bare finger, 1 cm2 through 4 mm acrylic (er 3): 8.85e-12*3*1e-4/4e-3 = 0.66 pF",
+  "Gloved, about 2 cm2: acrylic 1.33 pF in series with 3 mm foam (er 2) 1.18 pF = 0.63 pF, stated as about 0.5 pF",
+  "Four 25 mm keys at 35 mm pitch = 130 mm, two rows = 60 mm, inside 160 x 80 mm",
+  "25 W into a dipole at 1 m, far-field estimate: sqrt(30*25*1.64)/1 = 35 V/m",
+  "Backlight: 16 LEDs at 5 mA at 3.3 V = 0.26 W, about 26 mA at 12 V after conversion; logic about 100 mA at 3.3 V adds 32 mA; total under 150 mA",
+  "8 keys in 150 ms with 5 scans = 267 readings/s, far below available rates"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "slug": "sim900-pad-lte-tile",
+ "title": "LTE replacement tile for boards built around a SIM900",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-04",
+ "length_band": "short",
+ "summary": "Castellated tile that puts a small LTE Cat 1 bis modem on an old SIM900 land pattern with the original logic levels, SIM and RF pads.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://simcom.ee/documents/SIM900/SIM900_Hardware%20Design_V2.05.pdf",
+   "what": "SIM900 24x24x3 mm, 68 pads, 3.2-4.8 V, 2 A burst, 2.8 V I/O and VDD_EXT, power key pulled to 3 V, pin table"
+  },
+  {
+   "url": "https://developer.quectel.com/en/wp-content/uploads/sites/2/2025/06/Quectel_EC800KEG800K_Series_QuecOpenQuecPython_Hardware_Design_V1.0.pdf",
+   "what": "a 17.7 x 15.8 mm Cat 1 module: 3.4-4.3 V, 1.5 A source, 1.8 V I/O, about 0.45-0.55 A at full transmit power"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/389e221585849b18b8c442d885a7a4a1.pdf",
+   "what": "EG800K-EU covers B1/3/5/7/8/20/28 and is 2.4 mm tall"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "castellated-module",
+  "level-shifting",
+  "mechanical-constraint",
+  "fine-pitch"
+ ],
+ "distinct_because": "Pads of a dead module fix where power, SIM and RF enter, and a second modem footprint must be reached inside a strip a few millimetres wide on one populated side.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.9-4.4 V in; modem supply 3.4-4.3 V; 2.8 V and 1.8 V logic",
+ "max_current_A": 2,
+ "named_parts": [
+  "SIM900 (footprint being replaced)"
+ ],
+ "good_design_must": [
+  "Castellations match the SIM900 68-pad, 1 mm pitch land pattern and pinout; no parts on the underside",
+  "Modem supply stays inside 3.4-4.3 V with a 3.9-4.4 V host rail during transmit, including dropout of any series element",
+  "UART inputs tolerate 3.3 V drive and outputs reach 2.8 V levels; translation works both ways at 115200 baud",
+  "A 2.8 V output able to supply at least 10 mA is present on the old VDD_EXT pad and follows modem on/off state",
+  "50 ohm line from modem RF pin to pad 60, with reference copper and a matching option",
+  "SIM supply, data, clock and reset routed clear of RF and modem supply; ESD handled if not on host",
+  "Local bulk and RF-frequency bypass at the modem supply pins",
+  "Overhang only past the edge carrying pads 35-51"
+ ],
+ "traps": [
+  "Tying the modem supply straight to a 4.4 V host rail",
+  "Using the 24 x 24 mm LTE module, which leaves no room for castellations or translators",
+  "Driving modem 1.8 V pins from 2.8 V or 3.3 V hosts",
+  "Untented vias or exposed copper under the tile shorting to old host pads"
+ ],
+ "left_open": [
+  "modem model",
+  "how the supply is limited to 4.3 V",
+  "level translation method",
+  "whether to use the 6 mm overhang"
+ ],
+ "arithmetic": [
+  "Module 17.7 x 15.8 mm in 24 x 24 mm leaves 6.3 and 8.2 mm total, about 3.1 and 4.1 mm per side; 6 mm overhang gives a 24 x 30 mm tile",
+  "4.4 V host minus 4.3 V limit: at least 0.1 V must be dropped; 3.9 V host minus 3.4 V minimum: 0.5 V headroom including burst sag",
+  "0.55 A average at full power, 1.5 A source requirement, below the 2 A the host was designed for",
+  "68 pads / 4 = 17 per side, so 35-51 is one complete side"
+ ],
+ "notes": "Idea corrected: the suggested SIM7670G is itself 24 x 24 mm, so a smaller modem class is required. Matching modules were in stock at JLCPCB when checked (EG800K-EU, C44008839, 319 pcs). Host rail spread is a stated customer measurement."
+}

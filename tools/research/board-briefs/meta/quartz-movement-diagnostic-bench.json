@@ -1,0 +1,80 @@
+{
+ "slug": "quartz-movement-diagnostic-bench",
+ "title": "Diagnostic instrument for quartz watch movements",
+ "domain": "wearables",
+ "summary": "Cell simulator, nanoamp-to-milliamp consumption meter, coil ohmmeter and magnetic rate sensor for quartz watch movements.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.beco-technic.com/media/48/60/d8/1619813837/eta_802004_de_en_fr.pdf",
+   "what": "Opened, ETA 802.004 sheet: consumption < 1.30 uA at 1.55 V, runs down to < 1.30 V, coil 0.80-1.10 kohm, ohmmeter above 0.30 V unsuitable, 0.20 V recommended"
+  },
+  {
+   "url": "https://www.cousinsuk.com/pdf/products/9313_datasheet_702_complete_technical_documentation.pdf",
+   "what": "Opened, Ronda 702: 0.70-1.35 uA, 0.96 uA typical, coil 1.75-1.95 kohm, inductive rate sensor with 60 s gate"
+  },
+  {
+   "url": "https://www.witschi.com/en/products/quartz",
+   "what": "Opened: what a commercial quartz tester measures and its ranges"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Quartz_clock",
+   "what": "Opened: 32,768 Hz crystal, inhibition compensation at intervals such as 10 s or 1 minute"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "high-impedance",
+  "microvolt",
+  "emi-sensitive",
+  "clock-jitter"
+ ],
+ "distinct_because": "A stiff simulated cell must measure nanoamps and milliamps in one waveform while a magnetic pickup on the same small board listens for the same pulses.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V; quiet analog rails; 0.8-3.3 V cell output",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Current measurement spanning 20 nA to 2 mA without output sag above 10 mV, e.g. feedback ammeter, or integrating or dual-path sensing, with no charge lost",
+  "Output clean and stable into a movement with little capacitance, limited to a few milliamps",
+  "Guarded, low-leakage probe node with ESD protection of low leakage",
+  "Coil ohmmeter open-circuit voltage under 0.30 V",
+  "Reference stable to about 0.2 ppm over 18-28 C and three months after calibration, and a PPS capture input",
+  "Pickup coil centred under the holder with converter, display and processor currents kept from it",
+  "Pulse capture by hardware timer with repeatable threshold and hum rejection",
+  "Average taken over whole motor periods"
+ ],
+ "traps": [
+  "Series shunt chosen for nanoamps that starves the motor pulse",
+  "ESD diodes leaking more than the error budget",
+  "Ordinary crystal or uncalibrated TCXO for a 0.39 ppm rate claim",
+  "USB converter inductor next to the pickup"
+ ],
+ "arithmetic": [
+  "1 s in 30 days = 1/2,592,000 = 0.386 ppm; over 60 s = 23 us",
+  "Two edges at 10 us each: 14 us / 60 s = 0.24 ppm; with 0.2 ppm reference rss = 0.31 ppm, under 0.39",
+  "Reference share 0.2 ppm: a precision TCXO at +/-0.1 ppm over temperature leaves about 0.1-0.17 ppm for three months of ageing; a year (often up to 1 ppm for a TCXO) would not fit",
+  "Average check: 1 uA at one step per second is 1 uC per step, so a 1 mA pulse can carry current for under 1 ms in total; hence short or chopped pulses",
+  "Pulse peak: 1.55 V / 0.8 kohm = 1.9 mA; / 1.85 kohm = 0.84 mA",
+  "10 mV sag at 2 mA = 5 ohm source; 1 uA in 5 ohm is 5 uV, so a plain shunt fails",
+  "20 nA of leakage at 1.55 V = 78 Mohm",
+  "Coil at 0.20 V: 0.1-0.25 mA",
+  "Range 20 nA to 2 mA = 100,000:1",
+  "Sweep 1.55 to 0.8 V in 25 mV steps of 3 s = 90 s, plus 60 s rate and settling: under 5 minutes"
+ ],
+ "length_band": "medium",
+ "idea_id": "wearables-08",
+ "left_open": [
+  "ammeter principle",
+  "ADC",
+  "reference type",
+  "pickup coil: wound part or printed",
+  "processor and display",
+  "how measurements share time",
+  "enclosure"
+ ],
+ "notes": "The 0.1 ppm reference in the idea was relaxed; it is not needed for 1 s/month. Pulse width of a few milliseconds is general knowledge, not from a page opened."
+}

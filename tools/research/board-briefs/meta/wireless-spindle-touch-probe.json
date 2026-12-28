@@ -1,0 +1,77 @@
+{
+ "slug": "wireless-spindle-touch-probe",
+ "title": "Cordless touch probe board for a small milling machine",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-17",
+ "length_band": "medium",
+ "summary": "Round 34 mm coin-cell board that senses a normally closed kinematic probe contact and reports touches by 2.4 GHz with fixed latency and fail-safe heartbeat.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/168349-3d-touch-probe",
+   "what": "Opened. Home-built wired probe, status LEDs, aluminium body, cost complaint"
+  },
+  {
+   "url": "https://github.com/phil-barrett/tri-axial-probe",
+   "what": "Opened with its README. Pins lifting off sensing balls on a PCB, both contact polarities, accuracy goal"
+  },
+  {
+   "url": "https://www.renishaw.com/resourcecentre/en/download/data-sheet-rmp60-qe-radio-machine-probe--125839",
+   "what": "Opened. Commercial radio probe: 1 um repeatability, separate standby and continuous battery life"
+  },
+  {
+   "url": "https://oshpark.com/shared_projects/44DuKtXZ",
+   "what": "Search result from scouting, not opened: infrared transmitter board for a wireless probe"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "battery-ultra-low-power",
+  "rf-2g4",
+  "antenna-pcb",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Latency variation, not data or range, is the accuracy spec, on a tiny round board whose battery and metal body crowd the antenna.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 4,
+ "voltages": "CR2450, 3.0 V falling to about 2.0 V",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "Nordic nRF52 series",
+  "CR2450 cell"
+ ],
+ "good_design_must": [
+  "Contact edge captured in hardware (comparator or GPIO event to timer) so firmware load does not add jitter",
+  "Contact sense current low enough for the budget but impedance low and filtered enough for inverter noise, with a way to measure contact resistance",
+  "Any filter delay is fixed and small compared with 0.1 ms variation",
+  "Antenna at the board rim at ring height with clearance from cell, holder and screws, plus a matching network",
+  "Low-power motion wake (accelerometer or equivalent) with microamp sleep",
+  "Bulk capacitance to carry radio pulses from an aged cell, and LEDs that still light near 2.2 V (low forward voltage or a small boost)",
+  "Fits a 34 mm circle with three M2 holes and the stated heights, parts allotted to the correct sides",
+  "High-frequency crystal and programming pads provided"
+ ],
+ "traps": [
+  "Antenna under or beside the coin cell",
+  "Variable debounce or retry time turning into position error",
+  "Contact pull-up left on in sleep",
+  "LEDs using the whole 2 mA budget"
+ ],
+ "left_open": [
+  "exact nRF52 part",
+  "contact sensing circuit",
+  "motion sensor",
+  "antenna type",
+  "LED count and placement",
+  "programming connector"
+ ],
+ "arithmetic": [
+  "500 mm/min = 8.33 um/ms; 0.1 ms is 0.83 um; 10 ms fixed delay is 83 um of overtravel, calibrated out",
+  "Awake: 365 x 0.333 h x 2 mA = 243 mAh; asleep: 5 uA x 8760 h = 44 mAh; total 287 mAh against about 550-600 mAh nominal CR2450 (typical catalogue figure, general knowledge)",
+  "Heartbeat: 100 per second x about 0.4 ms x 6 mA = 0.24 mA; crystal and CPU overhead below 0.5 mA; leaves about 1 mA for LEDs",
+  "Fixed 10 ms output delay leaves room for several repeats of an under 0.5 ms packet, each carrying the elapsed time since the touch",
+  "34 mm circle = 908 mm2 per side; CR2450 disc covers 471 mm2"
+ ],
+ "notes": "Receiver excluded so that the brief is one PCB. The fixed-latency scheme (time-stamped repeats, delayed output) is firmware shared with the receiver; the board must provide timing hardware and a crystal. nRF52832 and nRF52810 are in stock at JLCPCB."
+}

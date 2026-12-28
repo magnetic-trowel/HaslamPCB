@@ -1,0 +1,67 @@
+{
+ "slug": "uno-dual-ntc-simulator-shield",
+ "title": "Two fake temperature sensors on an Arduino shield",
+ "domain": "easy-arduino-analog",
+ "summary": "Uno shield with two isolated software-set resistances, 100 ohm to 100 kohm, that imitate NTC sensors.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermistor",
+   "what": "NTC sensors feed engine controllers; self-heating"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Uno R3 headers, 5 V logic reference and 5 V rail"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Solid-state_relay",
+   "what": "bounceless solid-state switching without contact wear"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "mixed-signal",
+  "mechanical-constraint",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The output is a floating passive resistance over three decades, so switch resistance, switching order and isolation set the accuracy rather than a converter.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno; up to 5 V of either polarity across each floating channel",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Both channels isolated from the Uno and from each other, including connectors and spacing",
+  "Switches conduct both ways; no digital potentiometer tied to the Uno supply",
+  "Switch on-resistance and its spread kept within 1 ohm at the 100 ohm end, or measured and corrected",
+  "Weights and switching order that avoid momentary opens or shorts",
+  "Defined open state at reset and while pins float",
+  "Total drive current within a USB port's 500 mA together with the Uno",
+  "R3 header positions with stacking headers, I2C left free"
+ ],
+ "traps": [
+  "Series switches whose on-resistances add up to tens of ohms",
+  "Leakage of off switches at 100 kohm",
+  "All switch drives changing at once through an open state",
+  "A reset state that reads as a very cold sensor instead of a missing one"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-arduino-analog-18",
+ "left_open": [
+  "relay or solid-state switches",
+  "ladder arrangement and number of switches",
+  "how the sketch learns the true value",
+  "isolation voltage: only functional separation is asked",
+  "pin use"
+ ],
+ "arithmetic": [
+  "Range 1000:1; ln(1000)/ln(1.03) = 234 values, at least 8 switches a channel, 10-15 in practice",
+  "NTC slope about -4 %/K, so 3 % steps are under 1 K; the idea's 1 % steps would add switches for no benefit",
+  "1 % of 100 ohm = 1 ohm total error, switch resistance included",
+  "5 V across 100 ohm = 50 mA, 0.25 W worst case with no pull-up",
+  "30 solid-state switches at 5 mA = 150 mA; with the Uno at about 50 mA, 200 mA of the 500 mA USB budget"
+ ]
+}

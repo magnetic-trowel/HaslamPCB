@@ -1,0 +1,71 @@
+{
+ "slug": "buried-phone-pair-ethernet-power",
+ "title": "Ethernet and power down an old phone pair",
+ "domain": "ethernet-poe",
+ "summary": "One PCB with two build options that carries 10BASE-T1L data and a few watts over 600 m of old buried phone pair, from an 802.3af port to an RJ45 and 12 V at the far end.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dp83td510e.pdf",
+   "what": "10BASE-T1L PHY datasheet: strap-only media-converter mode to a 10BASE-Te PHY, 2.4 V and 1 V p-p modes, supply currents, cable diagnostics, claimed reach beyond 2000 m"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair",
+   "what": "10BASE-T1L: 7.5 MBd PAM-3, 1000 m nominal reach, balanced pair"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+   "what": "resistance of 0.51 mm copper, to check the loop resistance"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "poe",
+  "long-cable",
+  "surge-esd",
+  "power-isolated",
+  "mixed-signal"
+ ],
+ "distinct_because": "Power is limited by cable resistance near the maximum-power point, and must be injected through a network that is invisible to a 7.5 MBd signal on an uncharacterised line exposed to surges.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "802.3af 37-57 V in; about 48 V isolated line; 12 V out; 3.3 V and PHY core rails",
+ "max_current_A": 0.35,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolated PD supply at the house end, so the outdoor line is not tied to the switch's PoE pair",
+  "DC injection and extraction inductors (or coupled choke) rated above the line current with margin and high impedance over the T1L band, with DC-blocking capacitors in the data path rated for the line voltage",
+  "Input turn-on threshold at the barn converter comfortably above half the line voltage, with hysteresis and controlled inrush",
+  "Surge protection staged at the line terminals on both builds, with capacitance and balance compatible with T1L, and a deliberate path for the surge current",
+  "Line supply current-limited against a shorted cable, restarting by itself",
+  "Regulated line voltage kept near 48 V but inside 60 V",
+  "10 Mbit/s full-duplex set consistently on both PHYs, or handled by a small controller",
+  "Link-quality indication derived from the PHY's signal-quality registers, not just the link LED",
+  "Each build option listed clearly, with the unused circuitry not loading the line"
+ ],
+ "traps": [
+  "Barn converter behaves as constant power and latches the line at a low voltage during start",
+  "Chokes chosen on inductance alone saturate at the line current and close the eye",
+  "High-capacitance surge parts across the pair attenuate and unbalance the signal",
+  "Assuming a far-end load can exceed the matched-load limit of the wire"
+ ],
+ "length_band": "terse",
+ "left_open": [
+  "T1L and 10/100 PHY parts",
+  "whether a small microcontroller reads the PHY",
+  "coupling network form",
+  "PoE class advertised",
+  "isolation at the barn end",
+  "how link quality is shown",
+  "one or two sets of stuffing versus jumpers"
+ ],
+ "arithmetic": [
+  "0.5 mm copper, 1200 m of conductor: about 105 ohm loop",
+  "Matched-load limit 48^2/(4*105) = 5.5 W",
+  "Barn: 2.4 W load / 0.85 + 0.6 W electronics = 3.4 W; solves to 88 mA and 38.7 V at the barn, 0.8 W lost in wire",
+  "House: 48 V * 88 mA / 0.85 + 0.6 W = 5.6 W, inside the 12.95 W of 802.3af and even class 2 (6.49 W)",
+  "The original 800 m figure was cut to 600 m: 0.5 mm phone pair loses roughly 40 dB/km near 3.75 MHz (estimate from memory), so 600 m is about the 25 dB link budget of the standard while 800 m would rely on PHY margin"
+ ],
+ "idea_id": "ethernet-poe-03"
+}

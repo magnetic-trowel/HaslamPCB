@@ -1,0 +1,68 @@
+{
+ "slug": "hdmi-dual-dsi-panel-driver",
+ "title": "HDMI input board for dual-DSI 4K panels",
+ "domain": "gap-serdes-video",
+ "summary": "HDMI 1.4 to two four-lane DSI links with table-driven panel start-up, sequenced bias rails and backlight.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://static.chipdip.ru/lib/116/DOC048116332.pdf",
+   "what": "read: TC358870XBG datasheet: 297 MHz HDMI, 24 bpp, dual 4-lane 1 Gbps DSI, 2048 pixels per half, no scaler, 520 mW at 4K30, supplies 1.15/1.2/1.8/3.3 V, 7x7 mm 0.65 mm BGA80, warning of back-flow through TMDS ESD diodes when unpowered"
+  },
+  {
+   "url": "https://www.electronicdesign.com/technologies/embedded/digital-ics/article/21799911/4k-to-dual-dsi-converter-supports-head-mounted-displays",
+   "what": "read: modes and head-mounted display use"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "mipi",
+  "fpga-bga",
+  "display-interface",
+  "power-boost",
+  "flex-interface"
+ ],
+ "distinct_because": "Two DSI links must act as one picture from one BGA while bipolar panel rails sequence safely through HDMI and power loss, even with hung firmware.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 6,
+ "voltages": "5 V in; 1.15, 1.2, 1.8, 3.3 V; +/-4.5 to 6 V bias; up to 27 V backlight",
+ "max_current_A": 2,
+ "named_parts": [
+  "TC358870XBG"
+ ],
+ "good_design_must": [
+  "100 ohm differential HDMI and DSI pairs over continuous reference, with low-capacitance HDMI ESD parts",
+  "Length matching within pairs, among lanes of a link and reasonably between the links",
+  "Hardware discharge and ordering so both bias rails fall before 1.8 V on 5 V loss, independent of firmware",
+  "Hold-up on the logic rail for the collapse, isolated from input back-discharge",
+  "HDMI 5 V used only for detection/DDC, HPD controlled by the MCU, no backfeed",
+  "Correct bridge supplies, reference clock in 40-50 MHz range, reset and I2C control",
+  "USB-C sink with CC terminations; panel rails stay off, console alive, when the source cannot give 2 A",
+  "Backlight open-string protection"
+ ],
+ "traps": [
+  "Sending DCS shutdown on 5 V loss with no stored energy",
+  "TMDS termination and ESD diodes half-powering the bridge from a live source",
+  "Advertising a landscape 3840 x 2160 mode to a portrait panel although the bridge cannot rotate",
+  "Bias or backlight switch nodes beside DSI pairs"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-serdes-video-05",
+ "left_open": [
+  "bias and backlight converters",
+  "sequencer hardware",
+  "MCU",
+  "FPC pinout and pin count",
+  "layer count",
+  "bridge supply topology",
+  "how the board detects a source below 2 A and holds the panel rails off"
+ ],
+ "arithmetic": [
+  "2160 x 3840 x 30 x 24 = 5.97 Gbit/s active; 297 MHz x 24 = 7.13 Gbit/s with blanking; over 8 lanes = 891 Mbit/s per lane",
+  "TMDS 297 MHz x 10 = 2.97 Gbit/s per pair; 2560 x 1600 x 60 x 24 = 5.9 Gbit/s",
+  "Halves are 1080 or 1280 pixels, under the 2048 limit",
+  "Bias 2 x 6 V x 0.1 A = 1.2 W; backlight 27 x 0.08 = 2.2 W; panel logic 0.36 W; bridge 0.52 W: about 4.3 W at loads, 6 W with losses, within 10 W",
+  "JLCPCB stock of the bridge was 0 on 2026-12-25: customer consigns it"
+ ]
+}

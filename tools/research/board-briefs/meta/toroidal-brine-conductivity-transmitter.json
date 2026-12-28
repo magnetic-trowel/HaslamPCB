@@ -1,0 +1,75 @@
+{
+ "slug": "toroidal-brine-conductivity-transmitter",
+ "title": "Transmitter board for a no-contact brine conductivity probe",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-14",
+ "length_band": "medium",
+ "summary": "Inductive conductivity transmitter for hot geothermal brine: sine drive, nanoamp synchronous pickup, PT1000 correction and isolated 4-20 mA.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electrical_conductivity_meter",
+   "what": "Read: two-toroid inductive method and rejecting coupling not due to the fluid"
+  },
+  {
+   "url": "https://process.honeywell.com/us/en/products/process-instruments/analytical-instruments-and-sensors/conductivity/5000tc-toroidal-conductivity-sensor",
+   "what": "Read: commercial toroidal sensor covers 0.2 to 2000 mS/cm"
+  },
+  {
+   "url": "https://www.yokogawa.com/in/solutions/products-and-services/measurement/analyzers/liquid-analyzers/conductivity-sensors/high-conductivity-sensors-isc40-sc42/",
+   "what": "Search result: ISC40 inductive sensor range 0.05 to 2000 mS/cm, encapsulated coils, Pt1000 option"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "isolation-signal",
+  "long-cable",
+  "industrial-24v",
+  "harsh-environment"
+ ],
+ "distinct_because": "The signal is a transformer coupling through liquid, so on-board capacitance between drive and sense, not amplifier noise, sets the low-end error.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "18-30 V in; bipolar or mid-supply analog rails; isolated loop supply about 15-24 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Amplitude-stable or ratiometric low-distortion sine drive with low output impedance into the coil",
+  "Pickup coil read as a current into a virtual ground",
+  "Synchronous detection that rejects the quadrature capacitive component and variable-speed-drive interference",
+  "Drive and sense separated or screened through connector, board and supply, with separate cable screen terminals",
+  "Gain ranging or enough converter range for 1000:1 with 0.2 mS/cm error at the bottom",
+  "Two-wire PT1000 measurement that allows for 5 m of lead resistance (a calibration offset will do), excited so that it does not disturb pickup",
+  "Isolated loop supply and isolated data crossing with at least 11 V compliance at 22 mA into 500 ohms",
+  "Fault detection for open coils and temperature sensor that forces current below 3.6 mA",
+  "Surge and solenoid-kick protection on 24 V and loop terminals",
+  "Loop span settable from the buttons, since 0.2 mS/cm is only 0.02 % of a 1000 mS/cm span"
+ ],
+ "traps": [
+  "Drive and pickup on adjacent terminals or in one op-amp package",
+  "Magnitude-only detection that adds capacitive leakage to the reading",
+  "Isolated DC-DC ripple aliasing into the detection frequency",
+  "Saturating the drive coil at low frequency with residual DC"
+ ],
+ "left_open": [
+  "excitation frequency and amplitude",
+  "analog or digital demodulation",
+  "processor",
+  "gain ranging",
+  "isolation method",
+  "display type",
+  "isolation rating"
+ ],
+ "arithmetic": [
+  "Loop conductance at 1 mS/cm with K = 3/cm: 0.33 mS; loop EMF 2 V/100 = 20 mV; loop current 6.7 uA; pickup 6.7 uA/100 = 67 nA",
+  "At 1000 mS/cm pickup = 67 uA",
+  "1 pF with 2 V at 10 kHz: 2*pi*1e4*1e-12*2 = 126 nA, nearly 2 mS/cm equivalent in quadrature",
+  "0.2 mS/cm = 13 nA of pickup current",
+  "2 %/C x 0.5 C = 1 %",
+  "22 mA x 500 ohm = 11 V plus cable: 300 m of 0.5 mm2 pair about 21 ohm, 0.5 V",
+  "PT1000: 5 m of 0.25 mm2 out and back about 0.7 ohm = 0.18 C, a nearly fixed offset inside the half-degree target",
+  "0.2 mS/cm on a 0-1000 mS/cm span = 3.2 uA of loop current, so the low-end accuracy applies to the display"
+ ]
+}

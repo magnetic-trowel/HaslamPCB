@@ -1,0 +1,73 @@
+{
+ "slug": "bike-path-loop-counter",
+ "title": "Battery bike counter, two loops, one year unattended",
+ "domain": "bike-micromob",
+ "summary": "Two-loop inductive bicycle counter with direction and speed, LoRa daily report and USB, running a year from two D lithium cells.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://library.ctr.utexas.edu/digitized/TexasArchive/MS4102.pdf",
+   "what": "measured inductance shifts for bicycles over a five-turn deep loop near 230 uH: 0.017-0.074 %"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Induction_loop",
+   "what": "10-200 kHz tuned loop, bicycles often missed, bicycle counting use"
+  },
+  {
+   "url": "https://hackaday.com/2026/06/20/tricking-a-bike-counter/",
+   "what": "two-wheel signature and speed gate in municipal counters"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "surge-esd",
+  "long-cable",
+  "rf-subghz",
+  "emi-sensitive",
+  "harsh-environment"
+ ],
+ "distinct_because": "Must resolve 0.02 % inductance shifts on surge-exposed outdoor loops while duty-cycled to a 2.5 mA average from cells that hate pulses.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "3.6 V primary cells; 5 V USB; about 3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Resolve better than about 0.005 % of loop inductance per look, at roughly 50 looks/s per loop, within the energy budget",
+  "Prevent the loops from interacting, by time multiplexing or well separated frequencies",
+  "Block any charging or back-feed of the primary cells from USB, and between the two cells",
+  "Support the LoRa transmit pulse with a buffer or pulse-tolerant storage and a passivation strategy",
+  "Provide staged surge protection on every loop conductor with low, temperature-stable capacitance relative to the tank",
+  "Use temperature-stable tank capacitors and a stable timing reference",
+  "Keep hourly totals in non-volatile memory and use an RTC reference good to about 9 ppm over temperature, or correct for it",
+  "Give the module antenna clearance from cells, loops and board copper"
+ ],
+ "traps": [
+  "Large TVS or varistor capacitance directly across the tank, drifting with temperature",
+  "Free-running both oscillators at similar frequencies",
+  "USB 5 V reaching the lithium primary cells",
+  "Budgeting nameplate 19 Ah with no cold or self-discharge derating"
+ ],
+ "length_band": "short",
+ "idea_id": "bike-micromob-20",
+ "left_open": [
+  "excitation frequency and measurement method",
+  "processor and LoRa module",
+  "cells in parallel by diode or selected in turn",
+  "surge parts",
+  "board size",
+  "loop turns",
+  "USB access through the sealed box",
+  "surge level to design for",
+  "LoRaWAN or plain LoRa, and the message format"
+ ],
+ "arithmetic": [
+  "Two cells 38 Ah x 0.6 derating = 22.8 Ah; / 8760 h = 2.6 mA, stated as 2.5 mA",
+  "1 m at 8.33 m/s = 0.12 s; 50 looks/s gives 6 samples per wheel per loop",
+  "0.02 % of L = 0.01 % of f; 1 ms gate timed at 48 MHz = 48000 counts, 0.002 % of f per count",
+  "2 loops x 50 looks x 1 ms = 10 % duty; 10 mA active gives 1 mA average",
+  "5 min/year = 9.5 ppm",
+  "13 months x 730 h x 16 B = about 152 kB"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "observatory-roof-two-actuator-lifter",
+ "title": "Level lifting controller for our school observatory roof",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-04",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Dual 12 V, 7 A actuator controller that uses Hall counts to keep a hinged roof panel level and stops both sides on any fault.",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/product/3615",
+   "what": "12 V, 100 kgf actuator: 10.4 mm/s loaded, 14 A stall, end switches with diodes for reversing, holds position unpowered"
+  },
+  {
+   "url": "https://www.pololu.com/category/227/glideforce-medium-duty-md-linear-actuators",
+   "what": "Actuator range with feedback; motor and feedback wires run together in 3 m extension cable"
+  },
+  {
+   "url": "https://www.instructables.com/Hall-Effect-Sensors-2-Synchronizing-Motion",
+   "what": "Hobby synchronising of two actuators by Hall counts, slowing the one ahead"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "long-cable",
+  "emi-sensitive",
+  "safety-interlock",
+  "automotive-transient"
+ ],
+ "distinct_because": "Two motors are coupled by the load, so accuracy depends on never miscounting pulses that share a cable with PWM motor current, and on knowing when the stored position is stale.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "11-14.8 V battery; 5 V sensors; logic rail",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Two independent bidirectional PWM drives good for 7 A continuous each with hardware limiting at jam current",
+  "Current measured per actuator, with end-switch opening (current falls to zero near an end) told apart from lost pulses",
+  "Both Hall channels per actuator decoded in quadrature, filtered to the slow real rate (about 50 Hz per channel) and protected for cable transients",
+  "5 V sensor supply short-circuit protected so one damaged cable does not kill the logic",
+  "Position kept in non-volatile memory at rest, with enough write endurance for years of lifts",
+  "Position marked untrusted in non-volatile memory before motion starts and trusted again only after a clean stop and save, so a power loss in mid-travel is always caught",
+  "Reverse-battery and regenerative/load-dump-like transient protection sized for both motors",
+  "Drives default off in reset or with the MCU unprogrammed, and hold-to-run buttons that fail to stop on a broken wire"
+ ],
+ "traps": [
+  "Saving the count only at the end of a move with no moving flag, so a mid-travel power loss leaves a stale position that looks valid",
+  "Treating a motor stopped by its end switch as a lost-pulse fault",
+  "Fast Hall inputs with no filtering, counting PWM edges",
+  "Equal duty instead of position correction, or a tolerance band so tight that it hunts"
+ ],
+ "left_open": [
+  "integrated or discrete bridges",
+  "PWM frequency",
+  "microcontroller",
+  "where the count is stored",
+  "display of faults",
+  "motor braking method",
+  "fuse arrangement"
+ ],
+ "arithmetic": [
+  "2 x 7 = 14 A lifting; 2 x 20 = 40 A if both jam, before limiting",
+  "400 mm / 10 mm/s = 40 s; 5 pulses/mm x 10 mm/s = 50 Hz per channel; 400 mm = 2000 pulses",
+  "One false pulse a second for 40 s = 40 pulses = 8 mm",
+  "3 mm = 15 pulses, 6 mm = 30 pulses, so resolution is ample",
+  "Cable loop 8 m of 1.5 mm2 at 11.7 mohm/m = 94 mohm; 7 A drops 0.66 V",
+  "Bridge with 20 mohm path: 7^2 x 0.02 = 1 W per side plus switching",
+  "Pulse density, 7 A and 20 A figures are the customer's actuator data; a listed 100 kgf actuator stalls at 14 A"
+ ]
+}

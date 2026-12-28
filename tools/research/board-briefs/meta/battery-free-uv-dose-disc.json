@@ -1,0 +1,70 @@
+{
+ "slug": "battery-free-uv-dose-disc",
+ "title": "UV dose disc, no battery, read by phone",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-23",
+ "summary": "12 mm sealed battery-free UVA dosimeter that integrates photocurrent on a capacitor and is read and reset over NFC.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6361379",
+   "what": "Opened: 158 nA per mW/cm2, 21 mV per J/cm2, linear only to 200 mV, 33 nA leakage at 200 mV dominated by the supercapacitor; bare-die chip in an 8 mm device"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/rf430frl152h.pdf",
+   "what": "Opened: 13.56 MHz ISO 15693, 14-bit ADC with 0.9 V range, 35 pF input, 2.66 uH nominal coil, only ADC0 is a low-leakage pin and has 500 V HBM rating"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "antenna-pcb",
+  "energy-harvesting",
+  "photodiode",
+  "picoamp",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Photocurrent itself is the integrator with no powered electronics during the day, inside an antenna only 12 mm across.",
+ "size_class": "S",
+ "est_parts": 14,
+ "est_layers": 2,
+ "voltages": "Field-harvested 1.5 V; 0-0.9 V on the storage capacitor",
+ "max_current_A": 0.001,
+ "named_parts": [
+  "RF430FRL152H or similar"
+ ],
+ "good_design_must": [
+  "Scale diode current and capacitance so 100 J/cm2 stays inside the ADC range and the linear, low-leakage range of the capacitor",
+  "Choose a wide-bandgap UV diode with very low dark forward conduction at the stored voltage",
+  "Use the low-leakage ADC input and a low-leakage reset transistor held off when unpowered",
+  "Resonate the actual coil at 13.56 MHz with chip capacitance, tuning capacitor and nearby metal included",
+  "No copper pour or closed loops filling the coil; components placed with their effect on it considered",
+  "Provide bare pads for programming, calibration and tuning usable before sealing",
+  "Limit surface leakage at the storage node (cleaning, guarding, sealing)",
+  "Diode response confined to UVA, or its visible-light response shown to fit the 20 % error"
+ ],
+ "traps": [
+  "Copying the published 11 mF-class part and diode: a full day would drive it far past its linear 200 mV",
+  "Silicon photodiode with filter: discharges the capacitor through itself in the dark",
+  "Using a general I/O pin (100 nA leakage limit) on the storage node",
+  "Tuning the bare coil and ignoring detuning from chip, capacitor and silicone"
+ ],
+ "arithmetic": [
+  "Research diode: 158 nA per mW/cm2 = 158 uC per J/cm2; 100 J/cm2 = 15.8 mC, or 1.4 V on 11 mF: over range, so 79 mF at 200 mV or a smaller diode/attenuator is needed",
+  "Published slope 21 mV per J/cm2 implies about 7.5 mF effective",
+  "Leak at 200 mV: 33 nA x 8 h = 0.95 mC against 2.2 mC stored on 11 mF; time constant about 18 h, so uncorrected loss in a uniformly charged 8 h day is about 20 %, correctable with elapsed time",
+  "2 J/cm2 in 100 is 2 % of range; ADC offset 0.75 % and differencing against reset value fit",
+  "Coil: 11.6 mm outside, two layers of 6 turns at 0.2 mm pitch, about 2.9 uH ideal by the current-sheet formula: so the 2.66 uH nominal is reachable; fewer turns with an external tuning capacitor also works",
+  "4x4 mm chip (16 mm2) needs a face of 113 mm2; idea size of 9 mm (64 mm2) relaxed to 12 mm for a packaged chip",
+  "Halving the light or diode area on 11 mF gives 7.9 mC = 0.72 V at 100 J/cm2, inside the 0.9 V ADC range, at the price of proportionally more leakage error"
+ ],
+ "length_band": "terse",
+ "left_open": [
+  "Photodiode and its area or attenuation",
+  "Capacitor technology",
+  "Reset switch",
+  "Coil geometry and tuning",
+  "Programming method",
+  "RF430FRL152HCRGER showed 820 in stock at JLCPCB",
+  "Diode may be hand-placed: common UV types showed no JLCPCB stock"
+ ]
+}

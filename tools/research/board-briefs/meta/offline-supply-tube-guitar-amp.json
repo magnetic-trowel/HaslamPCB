@@ -1,0 +1,75 @@
+{
+ "slug": "offline-supply-tube-guitar-amp",
+ "title": "Offline supply to replace the mains transformer in a 25 W tube guitar amp",
+ "domain": "mains-offline",
+ "idea_id": "mains-offline-09",
+ "length_band": "long",
+ "summary": "Universal-input isolated supply giving 300 V B+, 6.3 V heaters and adjustable negative bias, sequenced and interlocked, quiet enough for a high-gain guitar amp.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/EL34",
+   "what": "6.3 V 1.5 A heater, class AB bias about -38 V at 375 V screens, plate current"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/12AX7",
+   "what": "300 mA heater current at 6.3 V"
+  },
+  {
+   "url": "https://groupdiy.com/threads/smps-for-tube-guitar-amp.81908",
+   "what": "search result: builders asking for a switching supply in a tube guitar amp"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/threads/smps-for-tube-amp.78727/",
+   "what": "search result: discussion of switching supplies for tube amps; the search reported switching noise coupling through heaters as a recurring complaint"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-voltage",
+  "mains-isolation",
+  "low-noise-analog",
+  "emi-source",
+  "safety-interlock"
+ ],
+ "distinct_because": "Two similar-power isolated rails with opposite load behaviour must stay independent and free of audible beats and mains-side common-mode current, with bias interlocking the high voltage.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 2,
+ "voltages": "90-264 VAC; about 375 V DC bus; 300 V, 6.3 V, -20 to -55 V out",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced insulation from mains to all outputs with correct creepage, including across optocouplers, transformers and any safety capacitor",
+  "Heater and B+ regulated independently, by separate converters or post-regulation, so B+ off does not disturb 6.3 V",
+  "Heater output that holds a current limit into cold heaters without hiccup latch-off",
+  "Common-mode current reduced at source by shielding or winding arrangement, safety capacitor choice and input choke while earth leakage stays under 0.5 mA",
+  "Switching frequencies synchronised or spaced so no beat is audible, and no burst mode in the operating load range",
+  "Hardware interlock of B+ on bias valid and warm-up time, with bias outlasting B+",
+  "B+ bleeder that reaches 50 V in 5 s, lamp fed from B+, and a discharge path for the mains reservoir",
+  "Fuse, inrush limit, surge protection and line filter rated for 264 V"
+ ],
+ "traps": [
+  "One flyback with two outputs and feedback on only one of them",
+  "Output filtering used to fix common-mode noise",
+  "Overcurrent hiccup that never gets cold heaters started",
+  "Standby switch wired in the high-voltage line"
+ ],
+ "left_open": [
+  "one converter or several and topology",
+  "how a short dip is told from a real power cut",
+  "shorted B+ retry or latch",
+  "magnetics",
+  "connector types",
+  "delivery of heater sense",
+  "which safety and emissions standards to design to, and the filter that follows from them"
+ ],
+ "arithmetic": [
+  "Heaters: 2 x 1.5 A + 5 x 0.3 A = 4.5 A; 6.3 V x 5 A = 31.5 W",
+  "300 V x 0.15 A = 45 W; total 76.5 W plus bias, about 77 W; at 85 % about 91 W in and 14 W of heat; about 1.0 A DC-equivalent from the line at 90 V, near 1.7 A rms at a power factor of 0.6",
+  "Full-wave half-sines: peak = pi/2 x 150 mA = 236 mA; low E 82.4 Hz x 2 = 165 Hz",
+  "For 100 uF on B+: 4.5 J at 300 V; 300 V to 50 V in 5 s needs a time constant of 2.8 s, 28 kohm, 3.2 W if fixed, so a switched bleeder or smaller reservoir is attractive",
+  "0.5 mA at 264 V 60 Hz allows about 5 nF total line-to-earth capacitance"
+ ],
+ "notes": "Transformers will be custom wound and hand fitted. sound-au.com, listed in the idea notes, refused the fetch and is not relied on."
+}

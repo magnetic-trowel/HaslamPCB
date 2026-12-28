@@ -1,0 +1,72 @@
+{
+ "slug": "eddy-current-conductivity-pen-meter",
+ "title": "Electronics for a handheld metal conductivity meter",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-12",
+ "length_band": "terse",
+ "summary": "Battery handheld two-frequency eddy-current front end resolving tenths of a milliradian of coil phase to read conductivity in % IACS independent of lift-off.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/International_Annealed_Copper_Standard",
+   "what": "Opened. 100 % IACS = 58 MS/m; 7075-T73 accepted at 38.0-43.0 % IACS; titanium grade near 1.2 %"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Eddy-current_testing",
+   "what": "Opened. Background on coil response to conductivity and lift-off"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "mixed-signal",
+  "emi-sensitive",
+  "battery-charging",
+  "long-cable"
+ ],
+ "distinct_because": "The measurand is phase stability of a tenth of a milliradian at two frequencies over hours, not amplitude noise, with the coil on a flexing cable.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell, 5 V USB; low-noise analog rails",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "18650 cell"
+ ],
+ "good_design_must": [
+  "Derive excitation, sampling and demodulation from one clock so phase is coherent",
+  "Measure drive current or the reference coil through a matched path so amplifier and cable phase drift cancel ratiometrically",
+  "Drive the coil from a controlled current at a level that does not warm the probe noticeably",
+  "Null or balance the large air signal so the ADC range is spent on the metal's contribution",
+  "Choose converter frequencies, or synchronise them, so no product lands near 10 or 60 kHz or their harmonics",
+  "Shield and guard the probe cable, with a keyed connector and ESD protection",
+  "Read the tip thermistor and correct for metal temperature",
+  "Charge the lithium cell with protection and avoid USB ground noise corrupting readings"
+ ],
+ "traps": [
+  "Independent clocks for excitation and ADC",
+  "Using low-tempco parts in only one of the two channels",
+  "Reporting conductivity without correcting for metal temperature",
+  "Letting charger or OLED boost ripple beat with the excitation"
+ ],
+ "left_open": [
+  "analog or digital synchronous detection",
+  "simultaneous or alternating frequencies",
+  "excitation level",
+  "bridge or ratiometric reference scheme",
+  "ADC and MCU",
+  "probe connector and pinout",
+  "rails and charger",
+  "display type and bus",
+  "cell holder"
+ ],
+ "arithmetic": [
+  "Half-space Dodd-Deeds integral, 12 mm OD, 6 mm ID, 3 mm tall coil, lossless winding, +0.5 % IACS: at 40 % IACS 0.25 / 0.19 mrad (10 kHz, 0.1 / 1 mm gap) and 0.41 / 0.18 mrad (60 kHz); over 25 to 60 % IACS the span is 0.11 to 0.66 mrad; air-relative impedance change 1.4e-4 to 1.7e-3",
+  "At a 1.5 mm gap 0.5 % IACS is 0.07-0.22 mrad, and 3 % IACS at 100 % is 0.21-0.35 mrad, hence the looser limit there",
+  "Skin depth in 70 % IACS gold: 0.79 mm at 10 kHz, 0.32 mm at 60 kHz",
+  "0.4 %/K x 40 % IACS x 10 K = 1.6 % IACS, three times the tolerance",
+  "18650 about 3000 mAh / 8 h = 375 mA average available",
+  "Winding: Wheeler gives about 7.6 nH x N^2, so 100 turns is about 80 uH; at half the window each, about 2-3 ohm; reactance 5 ohm at 10 kHz, 30 ohm at 60 kHz"
+ ],
+ "notes": "Gold (about 2.44e-8 ohm m) and tungsten (about 5.3e-8 ohm m) conductivities and copper-like tempco are from general knowledge. Mixed ferrous metals are out of range by nature."
+}

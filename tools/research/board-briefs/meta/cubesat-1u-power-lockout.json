@@ -1,0 +1,73 @@
+{
+ "slug": "cubesat-1u-power-lockout",
+ "title": "CubeSat power card that stays off until the battery has recovered",
+ "domain": "space-highalt",
+ "summary": "1U CubeSat power card with three peak-tracking solar chargers, 2S pack, four limited outputs and a firmware-free undervoltage lockout with recovery hysteresis.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2020/01/24/lessons-learned-from-a-cubesat-postmortem",
+   "what": "KRAKsat summary: slow energy deficit, no panel telemetry, up to 150 reboots per orbit because nothing held it off after undervoltage"
+  },
+  {
+   "url": "https://static1.squarespace.com/static/5418c831e4b0fa4ecac1bacd/t/62193b7fc9e72e0053f00910/1645820809779/CDS+REV14_1+2022-02-09.pdf",
+   "what": "CubeSat Design Specification 14.1: at least one deployment switch, remove-before-flight pin cutting all power, batteries and solar cells count as the power system, battery protection required"
+  },
+  {
+   "url": "https://www.spectrolab.com/DataSheets/cells/XTJ_Prime_Data_Sheet_7-28-2016.pdf",
+   "what": "triple-junction cell: Voc 2.715 V, Vmp 2.390 V, Jmp 17.4 mA/cm2, about -6.2 to -6.5 mV/C, 27 cm2 size"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "power-buck",
+  "battery-charging",
+  "redundancy",
+  "thermal"
+ ],
+ "distinct_because": "The whole problem is an autonomous state decision made on a cold, rebounding battery, with the chargers able to start when nothing on the bus is alive.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "0-6.5 V solar inputs; 6.0-8.4 V pack; 5 V and 3.3 V outputs",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Hardware-only lockout with about 1 V hysteresis (off 6.4 V, on 7.4 V) that defaults to off, monotonic through brownout",
+  "Lockout state drain under 100 uA including dividers, disabled converters and telemetry back-feed",
+  "Recovery judged so load removal rebound and charging lift cannot trigger it, for example filtering or margin",
+  "Three independent peak-power chargers that start from the panel alone, with no pack voltage present",
+  "Charging controlled when a cold panel's open-circuit voltage is above a flat pack's voltage",
+  "Charge end at 8.4 V and below 0 C inhibit in hardware",
+  "Current and voltage telemetry on all three panel inputs, pack and four outputs",
+  "Deployment switches and remove-before-flight pin each break both battery and solar paths"
+ ],
+ "traps": [
+  "Supervisor with a few hundred millivolts of hysteresis, which rebounds and loops",
+  "Flight computer or I2C pull-ups feeding power back into a shed rail",
+  "Boost converter passing current uncontrolled from a cold panel into a flat pack",
+  "Charger that needs the battery rail to start"
+ ],
+ "length_band": "short",
+ "idea_id": "space-highalt-01",
+ "left_open": [
+  "charger topology and tracking method",
+  "how recovery is judged beyond the voltage",
+  "per-output current limits and retry behaviour",
+  "telemetry by dedicated monitors or a small MCU outside the decision",
+  "battery, panel and switch connector types",
+  "ground charging before launch",
+  "stack connector pin allocation",
+  "how opposite faces are combined on one input without the dark face loading the lit one"
+ ],
+ "arithmetic": [
+  "Face: 2 x 2.39 = 4.8 V; 17.4 mA/cm2 x 27 cm2 = 0.47 A; 2.3-2.4 W at best",
+  "Cold Voc: 2 x 2.715 = 5.43 V at 28 C; plus 88 C x 2 x 6.2 mV = 1.09 V gives 6.5 V at -60 C, above a 6.0 V pack",
+  "Loads: 3.3 x 2 + 5 x 1.5 = 14.1 W; /0.9/6.4 V = 2.4 A from the pack",
+  "Rebound: 2.4 A x about 0.25 ohm cold pack resistance = 0.6 V",
+  "Pack 2.6 Ah x 7.2 V = 18.7 Wh; recovering about 40 % = 7.5 Wh at 2 W x 0.85 = 4.4 h, about 3 orbits",
+  "100 uA x 24 h = 2.4 mAh per day",
+  "Peak heat about 1.6 W at 90 % efficiency, through four standoffs"
+ ],
+ "notes": "2 W orbit average is a planning figure from the idea notes, not measured. SPV1040 is out of stock at JLCPCB, so no charger part is named. The 104-pin stack connector is usually hand fitted."
+}

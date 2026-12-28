@@ -1,0 +1,70 @@
+{
+ "slug": "joystick-drive-adapted-ride-on-car",
+ "title": "Joystick drive for an adapted ride-on car",
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-12",
+ "length_band": "terse",
+ "summary": "Two-motor 12 V brushed drive with joystick mixing, 20 A limits and an independent stop path for a disabled child's ride-on car.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/docs/0J44/all",
+   "what": "Opened: joystick disconnect detection through switched potentiometer supply pins, safe-start rule requiring neutral before restart, low supply shutdown"
+  },
+  {
+   "url": "https://www.pololu.com/product/5038",
+   "what": "Opened: dual 18 A shield, 6.5-30 V, discrete MOSFETs, current limiting, command timeout, reverse-voltage protection"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_Wheels",
+   "what": "Opened: 1991 recall because foot pedal contacts could weld and the vehicle could not be stopped; 1998 recall over battery fuses and overheating connectors"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "motor-drive",
+  "thermal",
+  "safety-interlock",
+  "gate-drive"
+ ],
+ "distinct_because": "The occupant cannot stop it himself, so a broken joystick wire, a hung processor and a shorted transistor must each still end in a stopped car.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "12 V lead-acid (8-14.5 V); 5 V or 3.3 V logic",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Each bridge good for 20 A and the shared supply path for both motors stalled (about 35 A), with full gate drive at 8 V battery",
+  "Current limit per motor by fast chopping, plus a stall time-out or temperature limit for the sealed box",
+  "Stop button acts through a series element separate from the bridge transistors and firmware, able to break 40 A DC, itself not prone to welding",
+  "Joystick readings outside a valid window on either axis give stop; an open ground, open supply, open wiper and adjacent-wire short are all detected",
+  "Logic supply rides through sag to 8 V and motor noise",
+  "Controlled ramp-down in normal use; motors not driven at power-up or after a fault until the stick is centred",
+  "Reverse-battery protection that carries 40 A without large loss",
+  "Regenerated energy from braking has a path when the stop element opens"
+ ],
+ "traps": [
+  "Pot wiper with an open ground reads full scale and drives at full speed",
+  "Stop button read only by the microcontroller",
+  "A relay chosen on AC rating, welding or arcing at 40 A DC",
+  "High-side gate drive that collapses at 8 V so the transistors overheat just when stalled",
+  "Two pot wipers shorted together still read as plausible positions: separate them with a supply or ground wire in the cable, or test for it"
+ ],
+ "left_open": [
+  "microcontroller",
+  "stop element: relay, contactor or transistor, and how it is checked",
+  "whether stop brakes or coasts",
+  "speed-knob range and ramp times",
+  "connectors",
+  "heat path into the box",
+  "battery low cut-off"
+ ],
+ "arithmetic": [
+  "2 x 8 = 16 A rolling: 12 Ah gives somewhat over half an hour of continuous driving at that load, longer in real stop-start play",
+  "25 A stall at 12 V = 0.48 ohm per motor, so at 8 V a motor draws only about 17 A: both stuck take about 33-35 A from the battery and the 20 A limit acts mainly on a fresh battery or a single stall. A 30 A blade fuse carries 35 A for minutes, so long stalls need a time-out",
+  "20 A through two 2 mohm devices = 1.6 W per motor cold, about 2.4 W hot at 1.5x; both motors under 5 W plus reverse protection (35 A at 2 mohm = 2.5 W)",
+  "8 A rolling: 0.26-0.4 W per motor",
+  "(12-8)/33 = 0.12 ohm of battery and wiring: sag to 8 V is plausible"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "linear-microstep-driver-microscope",
+ "title": "Silent focus motor driver for a microscope",
+ "domain": "motor-stepper-dc",
+ "idea_id": "motor-stepper-dc-15",
+ "length_band": "terse",
+ "summary": "Single-axis all-linear bipolar microstepping driver, 0.6 A peak per phase, with isolated step/direction and no switching activity at hold.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa564.pdf",
+   "what": "1.5 A power op-amp: +/-12 V maximum, 39 mA quiescent, inductive load and long-cable snubber advice, output clamp diodes, thermal data"
+  },
+  {
+   "url": "https://www.klipper3d.org/TMC_Drivers.html",
+   "what": "Changing hold current may itself move the motor"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "emi-sensitive",
+  "thermal",
+  "inductive-load",
+  "isolation-signal",
+  "mixed-signal"
+ ],
+ "distinct_because": "The driver must be electrically dead quiet at hold, so sine/cosine current is made by linear stages whose heat sits beside their own references.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "dual linear supply, up to +/-15 V in; quiet low-voltage rails",
+ "max_current_A": 0.9,
+ "named_parts": [],
+ "good_design_must": [
+  "Two bipolar linear current stages, 0.6 A peak, with accurate low-drift sensing and compensation that is stable with 6 mH plus 2 m of cable",
+  "No clock, PWM, switching converter, charge pump or refreshed isolator active at hold on either side (static or sleeping logic)",
+  "Isolated step, direction and enable accepting 3.3 and 5 V at 26 kHz or more, input side run from the 10 mA line drive or otherwise without a switching converter",
+  "Recommended rail voltage derived from motor and speed; every part rated for the full 15 V supply or protected from it",
+  "Power stages thermally coupled to the plate, with references and sense parts away from the gradient",
+  "Clamping for a live motor disconnect, and safe behaviour if a phase goes open",
+  "Smooth current ramp at enable and no automatic hold-current step",
+  "DAC glitch and update of both phases handled so microsteps stay monotonic"
+ ],
+ "traps": [
+  "Microcontroller or DAC clock left running at hold",
+  "Choosing a +/-12 V maximum amplifier with a supply that can be turned to +/-15 V",
+  "Isolated DC-DC or carrier-type digital isolator reintroducing switching noise",
+  "Loop tuned with a resistive load, oscillating with cable and motor"
+ ],
+ "left_open": [
+  "output stage topology and rail voltage",
+  "how sine/cosine codes are generated and quieted",
+  "isolation method and its supply",
+  "connectors, indicators and board size",
+  "fault reporting",
+  "thermal interface"
+ ],
+ "arithmetic": [
+  "Top speed: 2 rev/s x 200 x 64 = 25.6 k steps/s; electrical frequency 2 x 50 = 100 Hz",
+  "Rail draw: 0.6 A x (|sin|+|cos|) = 0.6 to 0.85 A total; at 12 V 7.2-10.2 W, minus 0.36 x 5 = 1.8 W in the motor gives 5.4-8.4 W, plus amplifier quiescent about 1.9 W (2 x 39 mA x 24 V): about 7-10 W",
+  "Voltage per phase at 2 rev/s: IR 3.3 V with cable; inductive 2 pi x 100 x 6 mH x 0.6 = 2.3 V; back-EMF roughly 2 V (estimate for a small motor): about 6 V peak, so +/-8 to 10 V rails are plausible",
+  "A 1/64 step is 1.4 deg electrical = 2.5 % of full scale at the steepest point, so a 1 % of full scale error (6 mA, at most about 0.6 deg electrical per phase) is under half a step; smooth code-to-code error keeps steps even and monotonic",
+  "The peak draw of both phases together, 0.85 A per rail, is inside 1.5 A. OPA564 stock at JLCPCB about 580, not named in the brief because of its +/-12 V limit"
+ ]
+}

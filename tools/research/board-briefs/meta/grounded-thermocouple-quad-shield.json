@@ -1,0 +1,82 @@
+{
+ "slug": "grounded-thermocouple-quad-shield",
+ "title": "Shield for four thermocouples bolted to the same engine",
+ "length_band": "medium",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-01",
+ "summary": "Uno R3/R4 shield that reads four grounded-junction type K probes on one engine through an isolated measuring side, with honest open-probe detection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/max31856-thermocouple-amplifier/",
+   "what": "read: complaints of common-mode noise from ungrounded adapters, faults with grounded probes, filters clashing with fault detection"
+  },
+  {
+   "url": "https://cdn-learn.adafruit.com/assets/assets/000/035/948/original/MAX31856.pdf",
+   "what": "read: example converter: 0.5-1.4 V input common-mode range, 0.735 V bias, open-circuit test time depends on input network"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+   "what": "read: UNO R4 Minima power tree, 8 mA per GPIO, 6-24 V VIN through a buck"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "read: Uno R3 barrel jack range 7-12 V"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-data-logger-shield/shield-overview",
+   "what": "read: SD chip select on digital 10 of a common logging shield"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "isolation-signal",
+  "power-isolated",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "All four sources are shorted together at the far end and tied to a noisy foreign ground, which drives the isolation, input biasing and open-wire detection.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "5 V from Uno; isolated 3.3 V or 5 V measuring side",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Arduino Uno R3 / R4 Minima",
+  "type K thermocouple"
+ ],
+ "good_design_must": [
+  "All four inputs and the converter on one isolated island with isolated supply and digital isolator; no copper bridging the gap",
+  "Input common-mode range that holds with 200 mV between sheaths and a defined bias to the island",
+  "Open detection that works with the other three probes joined through the engine, including a break in only the negative wire",
+  "Series resistance and filtering on both legs, matched, sized to be compatible with the open-circuit test",
+  "Cold-junction sensor thermally tied to the terminal group, away from the isolated supply and the Uno regulator",
+  "Isolator output releases MISO when not selected, and D10 left to the logging shield",
+  "Uno R3 outline with stacking headers, USB and barrel jack clear, reset button repeated on the shield",
+  "SPI levels valid for a 5 V host"
+ ],
+ "traps": [
+  "Four single-channel converters on Arduino ground, repeating the failure",
+  "Converter temperature used as the cold junction while it sits far from the terminals",
+  "Digital isolator that drives MISO permanently and blocks the SD card",
+  "Large input capacitors that make a good probe read open or an open probe read good"
+ ],
+ "left_open": [
+  "single multiplexed converter or four converters",
+  "isolated supply type",
+  "filter corner",
+  "bias scheme",
+  "open-detection method",
+  "cold-junction sensor and thermal layout"
+ ],
+ "arithmetic": [
+  "Type K at 1000 C is about 41.3 mV, average 41 uV/C",
+  "0.25 C is about 10 uV; 3 C is about 123 uV",
+  "Eight conversions per second in total for one multiplexed converter",
+  "200 mV between sheaths equals almost 5000 C of signal if it appeared differentially, so it must stay common mode",
+  "Uno R3 at 12 V: (12 - 5) V x about 80 mA = 0.56 W under the shield",
+  "Island load about 10 mA at 3.3 V = 33 mW; even at 30 % supply efficiency about 110 mW, 22 mA from 5 V",
+  "200 mV sheath difference, tens of volts of adapter ripple and 30 C error are engineering estimates"
+ ]
+}

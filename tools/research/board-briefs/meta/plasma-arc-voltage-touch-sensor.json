@@ -1,0 +1,68 @@
+{
+ "slug": "plasma-arc-voltage-touch-sensor",
+ "title": "Isolated arc-voltage and touch-off sensor for CNC plasma tables",
+ "domain": "workshop-tools",
+ "summary": "Board mounted in a plasma cutter that sends isolated arc voltage as a frequency and provides an interlocked floating touch-off circuit.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://linuxcnc.org/docs/html/plasma/plasma-cnc-primer.html",
+   "what": "Opened: 1 V per 0.1 mm rule, torch negative, touch-off isolation rules, frequency interface scaling"
+  },
+  {
+   "url": "http://www.mesanet.com/pdf/analog/thcad2man.pdf",
+   "what": "Opened: existing voltage-to-frequency interface, 100-900 kHz nominal, /32-/128 divider, 500 V input tolerance, resolution against gate time"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "isolation-signal",
+  "surge-esd",
+  "emi-sensitive",
+  "creepage",
+  "safety-interlock"
+ ],
+ "distinct_because": "Combines a kilovolt-burst-exposed arc measurement with a low-voltage touch circuit on the same torch that must be interlocked against arc voltage even with a welded contact.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "0-300 V arc (500 V survival, kV HF bursts); 24 V in; floating 24 V touch; isolated 5 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Series resistance split over several voltage-rated parts, with share in each input leg",
+  "Reinforced isolation barrier to controller side with creepage chosen for conductive pollution and 500 V",
+  "HF filter and clamps ahead of the active input that do not add leakage error at 200 V",
+  "Two-pole disconnection of the touch circuit, plus series blocking or resistance rated for full arc voltage behind it",
+  "Hardware arc-present inhibit on touch relay drive, defaulting to disconnected without power",
+  "Contact state or leakage check that detects a welded relay and drives the fault output",
+  "Differential line driver for 100-900 kHz over 10 m with cable-side surge protection",
+  "Touch threshold with hysteresis between 100 ohm and a few kilohms"
+ ],
+ "traps": [
+  "A single chip resistor carrying the whole 500 V plus HF burst",
+  "Sharing the arc sense and touch supply so the touch circuit is no longer floating",
+  "Isolated converter or barrier capacitance conducting the HF start into the controller cable",
+  "Interlock done only in software or from the controller enable",
+  "Taking an 8 mm wide-body isolator as reinforced without allowing for conductive dust"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-05",
+ "left_open": [
+  "isolation and conversion method",
+  "relay type and weld detection",
+  "whether to use a microcontroller",
+  "board size",
+  "how the creepage is achieved in conductive dust (distance, slots, coating or sealing)"
+ ],
+ "arithmetic": [
+  "(900-100) kHz / 300 V = 2.67 kHz per volt; 1 ms count gives 2.67 counts per volt = 0.375 V per count, inside 0.5 V",
+  "500 V across 2 Mohm total = 0.125 W, 0.25 mA",
+  "24 V limited to 20 mA = 0.48 W worst case in the touch supply",
+  "Supply 24 V x 0.2 A = 4.8 W, ample for about 1.5-2 W of isolated loads",
+  "Contact detection 5 ms at 10 mm/s approach = 0.05 mm",
+  "Creepage from memory of IEC 60664-1, material group IIIa, pollution degree 3: about 8 mm basic and 16 mm reinforced at 500 V, about 10 mm reinforced near 300 V; ordinary 8 mm isolator packages need coating, sealing or a wider part",
+  "Divided by 32 the output is 3.1-28 kHz, 83 Hz per volt: a 1 ms count gives only about 12 V, so the 0.5 V per millisecond figure applies to the undivided output; a slow input must count longer or time the period"
+ ],
+ "notes": "Primer states the 1 V/0.1 mm rule as a simplification; machine-specific slopes vary. HF burst amplitude is general practice, not a cited figure. Isolated amplifiers with integrated supply, digital isolators and voltage-to-frequency parts are stocked at JLCPCB."
+}

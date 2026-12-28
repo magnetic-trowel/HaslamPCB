@@ -1,0 +1,70 @@
+{
+ "slug": "pi-hat-alarm-battery-float-backup",
+ "title": "Pi backup HAT using an alarm-panel battery",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-04",
+ "length_band": "terse",
+ "summary": "Raspberry Pi backup board that floats a 12 V 7 Ah lead-acid battery from a 19 V brick, feeds 5.1 V at 3 A and disconnects at 10.8 V.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.power-sonic.com/product/ps-1270/",
+   "what": "Opened: 7 Ah, 84 Wh, float 13.5-13.8 V with -18 mV/C, 196 A short-circuit current, initial charge up to 2.1 A, 0.1C-0.3C recommended"
+  },
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "Opened: power HAT+ must source at least 3 A at 5.1 V, only source, tolerate USB-C; power classes do not connect to GPIO 2-27; ID pins reserved for the EEPROM; 15-16 mm spacing for the cooler"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "power-buck",
+  "high-current",
+  "thermal"
+ ],
+ "distinct_because": "A years-long temperature-tracked lead-acid float on a Pi board, with a reversible high-current battery and a restart that must not depend on timing.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "19 V in; 10.8-14.2 V battery; 5.1 V out; 3.3 V logic",
+ "max_current_A": 3.4,
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Float 13.5-13.8 V at 25 C with about -18 mV/C from a sensor on the battery lead, safe if the sensor is unplugged",
+  "Charge current limited below 1 A without several watts of linear heating",
+  "Seamless source selection between brick and battery, with no path from battery to brick",
+  "Buck giving 5.1 V at 3 A from 10.8 V up to 19 V and above",
+  "Reverse battery blocked in both the charge and discharge paths, including while the brick is live",
+  "Fuse at the battery input, and advice for one at the battery end of the lead",
+  "Latched disconnect with under 1 mA remaining drain, no chatter as the unloaded battery recovers",
+  "Pi 5 V is power-cycled if mains returns after a shutdown request",
+  "5 V output does not sink current from USB-C"
+ ],
+ "traps": [
+  "Linear charger: (19 - 11) V at 1 A is 8 W over a Pi",
+  "A P-MOSFET reverse block that the charger turns on into a reversed battery",
+  "Thermistor on the warm board, giving a low float",
+  "Mains back after shutdown but before disconnect: 5 V never drops and the Pi stays halted",
+  "Claiming the HAT+ power class while using GPIO 2-27"
+ ],
+ "left_open": [
+  "charger type",
+  "how the sources are combined",
+  "how temperature is sensed",
+  "warning threshold before 10.8 V",
+  "how the restart is forced",
+  "microcontroller or none",
+  "ID EEPROM",
+  "USB-C back-feed method"
+ ],
+ "arithmetic": [
+  "12 V x 7 Ah = 84 Wh; 8 W / 0.88 = 9.1 W; 60 % usable = 50 Wh = 5.5 h",
+  "5.1 V x 3 A = 15.3 W; at 90 % 17 W in = 1.57 A at 10.8 V; loss 1.7 W",
+  "Brick load: 17 W Pi + 0.9 A x 13.8 V / 0.88 = 14 W charge, 31 W of 65 W",
+  "Refill 5 Ah at 0.7-0.9 A = 6-7 h plus taper",
+  "Float at 5 C: 13.65 + 0.36 = 14.0 V; at 40 C: 13.65 - 0.27 = 13.4 V",
+  "1 mA drain = 0.17 Ah per week"
+ ]
+}

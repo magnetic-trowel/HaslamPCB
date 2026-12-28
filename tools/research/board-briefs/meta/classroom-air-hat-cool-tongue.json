@@ -1,0 +1,72 @@
+{
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-24",
+ "summary": "Raspberry Pi 4 HAT+ with CO2, humidity and a thermometer accurate to 0.5 C, thermally separated from the Pi by board shape and copper.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/pimoroni/enviroplus-python/main/examples/compensated-temperature.py",
+   "what": "Opened: example corrects air temperature from CPU temperature with a tuning factor of 2.25"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: 40-way header, at least one aligned hole, 16 mm spacers ideal, ID EEPROM on ID pins with 3.9k pull-ups, STANDBY with 5 V on and 3.3 V off, looser outline"
+  },
+  {
+   "url": "https://sensirion.com/media/documents/48C4B7FB/67FE0194/CD_DS_SCD4x_Datasheet_D1.pdf",
+   "what": "Opened: SCD4x peak 205 mA at 3.3 V, average 15 mA, 30 mV supply ripple limit, +/-0.8 C typical, SCD40 +/-(50 ppm + 5 %)"
+  },
+  {
+   "url": "https://www.pidramble.com/wiki/benchmarks/power-consumption",
+   "what": "Opened: Pi 4 B measured 2.7 W idle, 6.4 W at full CPU load"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "sensor-placement",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The heat source is a 3-6.5 W computer 16 mm behind the board and changes with use, so the outline and the copper crossing it decide the accuracy.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 2,
+ "voltages": "3.3 V and 5 V from the Pi header",
+ "max_current_A": 0.21,
+ "named_parts": [
+  "Raspberry Pi 4 (host)"
+ ],
+ "good_design_must": [
+  "Thermometer at the low end of a tongue in the 40 mm space, clear of the Pi and of rising warm air",
+  "Slots or a narrow neck, no planes across it, only the few thin conductors needed",
+  "Separate accurate temperature/humidity sensor (0.2 C class), apart from and not above the CO2 sensor",
+  "CO2 sensor supply handles 205 mA pulses with little ripple, without disturbing the thermometer supply",
+  "HAT+ ID EEPROM with 16-bit addressing, write protect and 3.9k pull-ups; nothing else on ID pins",
+  "No back-feeding of 3.3 V parts or GPIO when only 5 V is present",
+  "Neck strong enough for assembly, routed slots of manufacturable width, card access kept",
+  "Regulator, if any, and pull-ups kept on the Pi side"
+ ],
+ "traps": [
+  "Using the CO2 sensor's own +/-0.8 C thermometer",
+  "Ground pour carried across the neck to the sensor",
+  "Sensors placed at the top edge, in the Pi's warm plume",
+  "CO2 sensor next to or below the thermometer"
+ ],
+ "left_open": [
+  "sensor parts",
+  "tongue shape and slots",
+  "3.3 V from header or local regulator",
+  "sensor duty cycle",
+  "header type"
+ ],
+ "arithmetic": [
+  "1000 ppm: +/-(50 + 5 %) = +/-100 ppm, met by an SCD40-class part",
+  "Pulse 205 mA x 3.3 V = 0.68 W peak; average 15 mA = 50 mW, or 3.2 mA = 11 mW in the 30 s low-power mode",
+  "FR4 fin length sqrt(0.3 x 0.0016 / (2 x 10)) = 4.9 mm; 25 mm of bare FR4 attenuates a 20 C rise by about e^-5 = 0.13 C",
+  "A 35 um copper plane raises effective k t from 0.0005 to 0.014 W/K: fin length 26 mm, so 20 C attenuates only to about 7 C",
+  "0.2 C sensor + 0.13 C conduction leaves about 0.17 C for warm air and self-heating"
+ ],
+ "slug": "classroom-air-hat-cool-tongue",
+ "title": "Classroom air monitor HAT that doesn't take the Pi's temperature",
+ "length_band": "short"
+}

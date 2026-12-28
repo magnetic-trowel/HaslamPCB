@@ -1,0 +1,71 @@
+{
+ "slug": "tool-pack-12v-adapter-latched-cutoff",
+ "title": "12 V from a cordless tool battery, without killing the battery",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-02",
+ "length_band": "terse",
+ "summary": "Slide-on 5-cell tool-pack adapter giving 12 V at 5 A, with a latched 15 V cutoff that leaves under 20 uA of total drain.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/173963-battery-low-voltage-cutoff",
+   "what": "Opened: 18 V pack to 12 V adapter with 14.28 V comparator cutoff; notes a full pack exceeds the MOSFET 20 V gate rating; used for an inflator and an inverter"
+  },
+  {
+   "url": "https://hackaday.com/2020/02/20/diy-power-station-puts-ryobi-batteries-to-work",
+   "what": "Opened: comments on packs with and without internal deep-discharge protection, and on cutoff hysteresis"
+  },
+  {
+   "url": "https://www.slashgear.com/2342618/how-dewalt-battery-low-voltage-protection-works-explained/",
+   "what": "Opened: one major brand puts low-voltage protection in the tool, not the pack; another has it in the pack"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "battery-ultra-low-power",
+  "thermal",
+  "inductive-load",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The cutoff must latch and remove its own supply current, while telling a motor-start dip from an empty pack; the bidirectional USB-C pack dock has no such load or latch.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "15-21 V in; 12 V out",
+ "max_current_A": 15,
+ "named_parts": [],
+ "good_design_must": [
+  "Cutoff latches off and is re-armed only by the button or by a new pack, not by voltage recovery",
+  "Total off-state drain under 20 uA, including divider, reference, latch, converter input and output leakage paths",
+  "Cutoff ignores a dip lasting as long as a motor start but still acts within a few seconds on a really empty pack",
+  "Gate drive limited so a 21 V pack cannot exceed the gate-source rating of the disconnect switch",
+  "Converter still regulates 12 V at 5 A with 15 V or slightly less at its input, about 80 % duty",
+  "Pump start handled by current limiting or headroom without hiccup lockout; output short survivable, with a fuse or equivalent near the pack contacts",
+  "About 95 % efficiency or better at 5 A, protection and disconnect switches included, and copper area to spread about 3 W inside a closed shell",
+  "Clean start with bouncing contacts and high-energy pack when slid on"
+ ],
+ "traps": [
+  "Comparator with a volt of hysteresis that chatters as the unloaded pack rebounds",
+  "Disconnecting only the converter and leaving the divider and reference across the pack",
+  "20 V gate rating exceeded by a full pack",
+  "Hiccup overload protection that never lets the pump start"
+ ],
+ "left_open": [
+  "converter current limit versus riding the start surge",
+  "cutoff delay",
+  "latch as logic, discrete circuit or tiny MCU",
+  "whether fitting a pack turns it on or only allows the button to",
+  "use of the button as an off switch",
+  "pack current fuse type",
+  "meaning of the light",
+  "reverse-connection protection against mis-soldered leads"
+ ],
+ "arithmetic": [
+  "5 cells: 5 x 4.2 = 21 V full; 5 x 3.0 = 15 V cutoff",
+  "12 V x 5 A = 60 W; at 95 % input 63.2 W, 3.2 W heat; 3.0 A at 21 V, 4.2 A at 15 V",
+  "October to April about 180 days = 4320 h; x 20 uA = 86 mAh, inside the assumed 100 mAh left (5 % of 2 Ah)",
+  "15 A start at 12 V = 180 W if voltage is held, about 10-12 A from the pack; letting the output sag or limiting current lowers this",
+  "Duty 12/15 = 80 %, 12/21 = 57 %",
+  "3.2 W over 70 x 50 mm (35 cm2 per side): about 12 K/W board to shell air plus an assumed 8 K/W shell air to outside is about 64 K rise, near 100 C at 35 C ambient: feasible but tight, so each watt saved is worth 20 K"
+ ]
+}

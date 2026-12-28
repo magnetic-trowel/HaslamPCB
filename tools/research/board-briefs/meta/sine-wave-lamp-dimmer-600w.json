@@ -1,0 +1,77 @@
+{
+ "slug": "sine-wave-lamp-dimmer-600w",
+ "title": "Sine-wave dimmer, single channel, 600 W, 230 V tungsten",
+ "domain": "mains-offline",
+ "idea_id": "mains-offline-05",
+ "length_band": "long",
+ "summary": "Fanless 600 W 230 V sine-wave dimmer that chops the mains above 48 kHz and filters it so tungsten lamps neither sing nor disturb studio audio, with isolated DMX512.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Dimmer",
+   "what": "Opened: filament singing, choke buzz, audio interference, and sine-wave dimming as a switched-mode stage followed by a filter"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Incandescent_light_bulb",
+   "what": "Opened: cold tungsten resistance about 1/15 of hot"
+  },
+  {
+   "url": "https://sound-au.com/articles/inrush.htm",
+   "what": "Opened: filament inrush and the benefit of fading lamps up"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/DMX512",
+   "what": "Opened: 5-pin XLR requirement, 250 kbit/s, isolation and grounding of receivers"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "high-voltage",
+  "mains-isolation",
+  "emi-source",
+  "thermal",
+  "creepage"
+ ],
+ "distinct_because": "Bidirectional switches must commutate inductor current with ambiguous polarity at each zero crossing, and any error is audible.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "207-253 V AC in, 0-95+ % AC out; isolated gate rails, 5 V, 3.3 V, isolated DMX 5 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Four-quadrant series and shunt switches with a commutation sequence driven by sensed voltage or current polarity, safe by hardware as well as firmware",
+  "Defined zero-crossing behaviour under notched or noisy mains",
+  "Clamp that absorbs inductor energy on trip, open load or gate loss, for both polarities",
+  "Hardware overcurrent trip within microseconds, latched, with inductor not saturated below trip level",
+  "Output LC corner about a decade below chopping frequency, damped with the lamp disconnected",
+  "Differential and common-mode input filter sized against EN 55015 from 9 kHz, with X-capacitor discharge and surge protection",
+  "Reinforced isolation with matching creepage to DMX, knob, indicators and debug access; isolated gate supplies",
+  "Power devices on the finned wall edge and heavy magnetics mechanically retained"
+ ],
+ "traps": [
+  "Dead time copied from a DC half bridge, leaving no inductor current path",
+  "Assuming neutral is near earth when the plug can be reversed",
+  "Input filter designed only from 150 kHz",
+  "Local knob or debug header tied to mains-referenced logic"
+ ],
+ "left_open": [
+  "switch technology",
+  "commutation scheme",
+  "exact chopping frequency",
+  "inductor and filter values",
+  "gate supply architecture",
+  "MCU",
+  "where the isolation barrier runs",
+  "warm-up method",
+  "fault reset method",
+  "layer count"
+ ],
+ "arithmetic": [
+  "600 W / 230 V = 2.61 A rms, 3.69 A peak; lamp 88 ohm hot, about 5.9 ohm cold, so about 39 A rms if hit at full voltage",
+  "97 % at 600 W: 600/0.97 - 600 = 18.6 W; about 1.2-1.5 K/W case gives a 22-28 K rise",
+  "At 50 % duty the chopping fundamental is about 207 V peak at mains crest, about 100 V rms over the cycle; under 1 V rms needs 40 dB, one LC corner at fs/10, e.g. 1 mH with about 0.7 uF at 60 kHz",
+  "325 V / 1 mH = 0.33 A/us into a short, leaving tens of microseconds to trip",
+  "0.5 x 1 mH x (20 A)^2 = 0.2 J to absorb on a worst-case trip"
+ ]
+}

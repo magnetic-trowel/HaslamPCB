@@ -1,0 +1,65 @@
+{
+ "slug": "hamon-ratio-divider",
+ "title": "Self-checking 10:1 and 100:1 ratio divider",
+ "domain": "src-eevblog",
+ "summary": "Passive two-ratio Hamon divider with on-board bridge arms and trims for 2 ppm transfer from 10 V to 1 V and 100 mV.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/hamon-divider-on-pcb/",
+   "what": "Read: dual-stage Hamon divider concept to 30 V, binary-weighted switches plus 25-turn trim, LT5400 option, exposed copper for a soldered RF can"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "thermal",
+  "mechanical-constraint",
+  "through-hole"
+ ],
+ "distinct_because": "A fully passive board whose accuracy is set by contact milliohms, junction temperatures and unequal self-heating between its two configurations.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "10 V nominal, 30 V max input; no supply",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "LT5400 class network (example)"
+ ],
+ "good_design_must": [
+  "Series-parallel groups whose parallel value equals the leg they are compared with, so the check is a 1:1 comparison",
+  "The 100:1 output does not load the 10:1 ratio, or the loading is part of the calibrated design",
+  "Contact resistance made small or symmetric, with Kelvin-type junctions at the taps",
+  "Bridge arms interchangeable or reversible so their own error cancels",
+  "Trim elements that contribute little temperature coefficient, with about 0.2 ppm resolution",
+  "Unlike-metal junctions paired and kept isothermal; resistors thermally coupled under the can",
+  "Guard and clean spacing around high-impedance nodes to limit leakage",
+  "No heat source near the resistors, and reconfiguration by manual switches or links, since the box has no supply"
+ ],
+ "traps": [
+  "Cascading two 10:1 stages so the second loads the first",
+  "Putting switch contacts in series with only some of the paralleled resistors",
+  "Running the check at 10 V and heating the parallel group far more than in use",
+  "Comparing elements from different LT5400-class packages as if they matched: only the ratio inside one package is tight, absolute value is +/-7.5 to 15 %, beyond any fine trim"
+ ],
+ "length_band": "short",
+ "idea_id": "src-eevblog-12",
+ "left_open": [
+  "Network topology and total resistance",
+  "switch or link reconfiguration",
+  "resistor parts",
+  "trim circuit",
+  "calibration voltage",
+  "trim range"
+ ],
+ "arithmetic": [
+  "Three 3R resistors: parallel R, series 9R; ratio is exact to first order, residual equals variance of mismatch: 0.01 % gives 0.01 ppm, 0.1 % gives 1 ppm",
+  "10 mohm / 3 kohm = 3.3 ppm",
+  "1 ppm of 100 mV = 100 nV; copper to solder near 3 uV/K x 0.03 K = about 100 nV",
+  "Example string 90k + 9k + 1k = 100k: 10 V gives 100 uA, 1 mW total; 30 V gives 9 mW",
+  "30 pA x 9 kohm source = 0.27 uV on 1 V = 0.27 ppm; 30 pA x 0.99 kohm = 30 nV on 100 mV = 0.3 ppm; 9 kohm against 10 Gohm = 0.9 ppm",
+  "1:1 bridge at 10 V: 1 ppm imbalance gives 2.5 uV, readable; at 1 V only 0.25 uV",
+  "At 10 V check a 1 kohm parallel group sees 5 V = 25 mW, against 0.09 mW in series use",
+  "JLCPCB lookup: several LT5400 variants in small stock (tens)",
+  "LT5400 absolute tolerance +/-7.5 % (A) or +/-15 % (B), so a +/-100 ppm trim cannot bridge two packages; trim range left to the designer"
+ ]
+}

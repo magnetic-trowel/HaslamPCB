@@ -1,0 +1,74 @@
+{
+ "slug": "scope-check-avalanche-pulser",
+ "title": "Plug-on avalanche pulser to check a used scope's bandwidth",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-14",
+ "summary": "Thumb-size AAA-powered avalanche pulser giving a flat 3 ns pulse with 350 ps rise through a matched attenuator directly into a scope's 50 ohm input.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://eevblog.com/forum/projects/significant-ringing-with-the-jim-williams-2n2369a-pulse-generator-from-an47/msg5666337",
+   "what": "Ringing on pulsers plugged into a scope; lead inductance, 10-20 pF inputs; 2N3904 build limited to 1250 ps; attenuator into 50 ohm recommended"
+  },
+  {
+   "url": "https://www.radiolocman.com/shem/schematics.html?di=659077",
+   "what": "Classic 1.5 V circuit: 90 V boost, 2-4 pF storage, 10 V pulse, about 5 mA, 82 % of 50 transistors avalanched"
+  },
+  {
+   "url": "https://eevblog.com/forum/projects/transmission-line-avalanche-pulse-generator/msg345461",
+   "what": "Charge-line pulser with line on FR4: MMBT2369A about 60 ps claimed, serpentine and attenuator discontinuities caused ringing"
+  },
+  {
+   "url": "https://hackaday.io/project/169376-avalanche-breakdown-pulse-generator",
+   "what": "Coax-storage pulser, 700 ps rise, two-section attenuator needed for matching, rough falling edge"
+  },
+  {
+   "url": "https://uk.rs-online.com/web/p/coaxial-connectors/2295038",
+   "what": "Search result: board-mount male BNC plugs exist, but this one is 75 ohm"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "power-boost",
+  "high-voltage",
+  "odd-outline",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Needs a flat few-nanosecond top from an uncharacterised avalanche device, with over 200 mm of storage line or an equivalent network folded beside a 100 V converter.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 4,
+ "voltages": "1.0-1.6 V in; 50-110 V adjustable; 1-2.5 V pulse output",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "MMBT2369A"
+ ],
+ "good_design_must": [
+  "Store about 1.5 ns one-way of matched line, or an equivalent network, for a 3 ns flat pulse",
+  "Put a matched attenuator of roughly 20 dB before the connector, made to work at 1 GHz and above",
+  "Very low inductance loop through storage, transistor, output and return",
+  "Trim the bias over about 50-110 V, with parts rated above the maximum",
+  "Converter starts at 1.1 V and its ripple is filtered before the charging resistor",
+  "Keep the output within 5 V even into a high impedance",
+  "High-value buffered or divided test point usable with a 10 Mohm meter",
+  "Transistor accessible for rework; high-voltage copper covered or away from the grip",
+  "Reverse-cell protection that does not eat the 1.0 V supply"
+ ],
+ "traps": [
+  "Copying the few-picofarad capacitor version, whose spike is too short to read rise time on a 350 MHz scope",
+  "Tightly folded storage line with coupling between folds",
+  "No attenuator: overvoltage and re-reflections on the flat top",
+  "Fixed 90 V supply with a transistor that needs another value"
+ ],
+ "arithmetic": [
+  "350 MHz scope: 0.35/350 MHz = 1.0 ns rise; 500 MHz: 0.70 ns",
+  "sqrt(350^2 + 700^2) = 783 ps displayed",
+  "3 ns pulse = 1.5 ns one way; at 6.2-7 ps/mm this is 215-240 mm of line",
+  "Line capacitance 1.5 ns / 50 ohm = 30 pF; 30 pF x 90 V = 2.7 nC; at 20 kHz 54 uA, 4.9 mW at 90 V",
+  "At 40 % efficiency 12 mW, about 10 mA at 1.2 V; 1000 mAh gives about 100 h, 40 h needed even with an LED",
+  "25 V into 50 ohm = 0.5 A; 20 dB leaves 2.5 V, doubling to 5 V at an open input, so 2.5 V into 50 ohm is the ceiling",
+  "Free-running: recharge through about 1 Mohm x 30 pF = 30 us time constant, so firing at one to two time constants gives roughly 15 to 30 kHz"
+ ],
+ "grading_notes": "The idea implied a capacitor pulser; changed to a flat pulse because the spike cannot verify a few-hundred-MHz scope by rise time. MMBT2369ALT1G in stock at JLCPCB (C94404). Connector and cell holder hand-fitted."
+}

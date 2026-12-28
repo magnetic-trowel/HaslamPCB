@@ -1,0 +1,77 @@
+{
+ "slug": "clipper-duet-depth-speed-nmea2000-tap",
+ "title": "NMEA 2000 output for an old Clipper Duet depth and speed display",
+ "domain": "marine-rv",
+ "summary": "In-case tap that decodes LCD controller traffic of an old depth/log instrument and sends isolated NMEA 2000 depth and speed.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://open-boat-projects.org/en/nmea2000-fuer-nasa-clipper-duet-echolot-log/",
+   "what": "instrument internals, HT1621 tap, case size, shortcuts in the existing conversion"
+  },
+  {
+   "url": "https://github.com/speters/ClipperDuet2N2k",
+   "what": "open firmware and connections: data, clock, chip select, ground"
+  },
+  {
+   "url": "http://web.archive.org/web/20230130133611/https://www.nasamarine.com//wp-content/uploads/2015/12/Clipper-Duet.pdf",
+   "what": "manual: interference shows as random depths, vented cable entry, OUT on lost echo"
+  },
+  {
+   "url": "https://cxem.net/mc/files/mc466_HT1621_rev3_21_Holtek.pdf",
+   "what": "HT1621 datasheet (search result, not opened): serial clock limit 300 kHz at 5 V"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "isolation-signal",
+  "mechanical-constraint",
+  "emi-sensitive",
+  "rs485-can",
+  "harsh-environment"
+ ],
+ "distinct_because": "A parasitic listener on someone else's 5 V bus that must be harmless when unpowered, isolated from the network, and quiet beside a sonar receiver in a 6 mm space.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 4,
+ "voltages": "9-16 V network in; 3.3 V (and 5 V if CAN needs it); 5 V tapped logic",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "HT1621 (in the instrument)",
+  "NASA Clipper Duet (host instrument)"
+ ],
+ "good_design_must": [
+  "Tap inputs stay high impedance with either side unpowered; no back-feeding through input clamps",
+  "Series protection so a short on the board cannot stall the three lines",
+  "Isolation barrier crosses all signals between instrument ground and network ground, with a clear gap in copper",
+  "5 V logic properly translated, thresholds suitable for 5 V CMOS",
+  "Network-side supply handles 9-16 V, reverse connection and boat transients, drawing 50 mA or less",
+  "CAN interface at 250 kbit/s with no 120 ohm terminator fitted on a drop device",
+  "Converter noise filtered and kept away from the instrument side, or linear regulation where the heat allows",
+  "All parts and wiring within 6 mm total height; surface suited to coating"
+ ],
+ "traps": [
+  "Powering the MCU from the instrument 5 V regulator",
+  "Feeding 5 V lines straight into 3.3 V pins",
+  "An on-board CAN terminator",
+  "A non-isolated ground wire joining battery feed and network through the display case"
+ ],
+ "length_band": "terse",
+ "idea_id": "marine-rv-21",
+ "left_open": [
+  "where the isolation barrier sits: logic lines or CAN side with isolated power",
+  "MCU family",
+  "linear or switching supply",
+  "input buffer type",
+  "CAN protection",
+  "programming interface",
+  "how it is fixed in the case"
+ ],
+ "arithmetic": [
+  "three lines at 300 kHz maximum need only hundreds of kbit/s through isolators; NMEA 2000 is 250 kbit/s",
+  "50 mA x 9 V = 0.45 W worst-case input; MCU plus transceiver about 25-35 mA average at 3.3 V = about 0.1 W",
+  "linear from 16 V at 30 mA dissipates 0.38 W, marginal but possible; switching gives about 10 mA input",
+  "50 x 20 mm = 10 cm2, double-sided if needed, holds about 45 small parts",
+  "available space and tap wire length are assumed, not from a source"
+ ]
+}

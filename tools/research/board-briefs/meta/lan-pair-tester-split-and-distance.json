@@ -1,0 +1,74 @@
+{
+ "slug": "lan-pair-tester-split-and-distance",
+ "title": "Pocket cable tester that catches split pairs and tells me where the break is",
+ "domain": "ethernet-poe",
+ "idea_id": "ethernet-poe-16",
+ "length_band": "medium",
+ "summary": "AA-powered handheld that finds split pairs, opens, shorts and distance to fault from one end of a LAN cable and survives live PoE.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2018/10/10/build-your-own-lan-cable-tester/",
+   "what": "Comments: simple continuity testers miss split pairs; wish for crosstalk checks; short cables are hard to judge"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Time-domain_reflectometer",
+   "what": "Pulse and step TDR, rise time and pulse width versus resolution, attenuation of narrow pulses"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Category_5_cable",
+   "what": "Velocity 0.64 c, 5.30 ns/m, delay skew below 0.20 ns/m, 52 pF/m, 100 ohm"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "25 kohm signature, 2.7-10.1 V detection probing, polarity and pair modes"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "surge-esd",
+  "high-speed-adc",
+  "matrix-routing",
+  "battery-ultra-low-power",
+  "display-interface"
+ ],
+ "distinct_because": "One port must both withstand live PoE or ringing in any wire order and pass a clean nanosecond pulse and its weak echo through the same eight-wire switching.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "2.7-5.4 V battery; 3.3 V logic; up to 57 V DC, or 48 V plus 90 V RMS ringing (about 180 V peak), on the port",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Switches or relays that default to disconnected and block 57 V DC and about 180 V peak ringing between any two contacts, polarity independent",
+  "High-impedance voltage detector on all eight wires that watches long enough to catch PoE detection probes before connecting the front end",
+  "No resistance near 25 kohm presented across pairs, connected or idle",
+  "Pulse edge about 3-5 ns and sampling resolution of 2 ns or better (equivalent-time or fast ADC), with gain or pulse width adjusted for long cables",
+  "Low-capacitance limiting at the driver/sampler, with current limiting ahead of it, and matched paths for the four pairs",
+  "Source impedance matched to 100 ohm differential so echoes are not re-reflected",
+  "Supply works over 2.7-5.4 V (buck-boost or a boost/LDO scheme) with true off-state drain under 20 uA"
+ ],
+ "traps": [
+  "Standard surge TVS arrays whose capacitance swamps the first-metre echo",
+  "Checking for voltage only once and missing 1 s-spaced PoE probing",
+  "Differing stub lengths in the switch matrix read as crosstalk or impedance faults",
+  "Assuming one velocity for all pairs and claiming 1 m at 100 m"
+ ],
+ "left_open": [
+  "processor",
+  "pulse generator",
+  "equivalent-time or real-time sampling",
+  "relay or solid-state wire matrix",
+  "far-end plug contents",
+  "display",
+  "supply topology"
+ ],
+ "arithmetic": [
+  "5.30 ns/m one way: 10.6 ns per metre round trip, 1.06 us at 100 m",
+  "Skew 0.20/5.30 = 3.8 % worst case between pairs, so per-pair calibration is needed for 3 %; the idea of 1 m at 100 m was relaxed to 3 % beyond 30 m (30 m x 3 % = 0.9 m)",
+  "General knowledge, not from a source: cat 5e loss about 6.5 dB/100 m at 10 MHz, so about 13 dB round trip, echo about 22 % before mismatch",
+  "10 h x 150 mA = 1500 mAh, inside a typical AA at about 2000 mAh",
+  "20 uA x 8760 h = 175 mAh a year, under 10 % of a set",
+  "Phone line: 90 V RMS = 127 V peak, plus 48 V = 175 V, up to about 185 V with a 56 V battery"
+ ]
+}

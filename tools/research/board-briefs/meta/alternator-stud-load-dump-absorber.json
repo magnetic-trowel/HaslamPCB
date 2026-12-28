@@ -1,0 +1,80 @@
+{
+ "slug": "alternator-stud-load-dump-absorber",
+ "title": "Bolt-on load-dump absorber for a 12 V boat alternator",
+ "domain": "marine-rv",
+ "summary": "Self-powered potted module that absorbs or shorts 500-700 J alternator load dumps without ever shorting a live battery.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.victronenergy.com/blog/2019/10/07/careful-alternator-charging-lithium/",
+   "what": "Rectifier diodes failing from overvoltage after BMS disconnect"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Up to 120 V, up to 400 ms decay, mechanism"
+  },
+  {
+   "url": "https://www.sterling-power-usa.com/SterlingPower12voltalternatorprotectiondevice.aspx",
+   "what": "Commercial unit: acts above 16.5 V, can be damaged beyond repair by a rough spike"
+  },
+  {
+   "url": "https://marinehowto.com/automotive-alternators-vs-deep-cycle-batteries/",
+   "what": "Engine room 145 F (63 C)"
+  },
+  {
+   "url": "https://www.vishay.com/docs/88387/sm8s.pdf",
+   "what": "Load-dump TVS data: SM8S16A breakdown 17.8-19.7 V, 26 V at 254 A, 5200 W 10/10000 us, tempco 0.081 %/K, 175 C"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "automotive-transient",
+  "surge-esd",
+  "thermal",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Hundreds of joules per event on a node that may still be held up by a battery, so absorber, release behaviour and fail-short disconnection must be solved together without firmware.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "12 V system: inert to 15.5 V, below 32 V clamped",
+ "max_current_A": 120,
+ "named_parts": [],
+ "good_design_must": [
+  "Turn-on threshold above 15.5 V at the coldest corner and clamp below 32 V at the hottest",
+  "Energy per device calculated for the full 0.4 s event from a 100 C start, with sharing tolerance",
+  "Equal-resistance copper paths to paralleled devices; no reliance on one device",
+  "Per-device or per-group fusing able to interrupt battery fault current",
+  "If a crowbar is used: never fires or never stays on against a connected battery, with defined release and hysteresis",
+  "Sustained overvoltage with battery attached ends in a safe disconnection",
+  "Indicator reflects loss of protection, within the 1 mA standby limit",
+  "Heat path into copper mass, potting or the case"
+ ],
+ "traps": [
+  "Using the 10/1000 us TVS rating for a 400 ms event",
+  "A MOSFET crowbar that shorts the house bank",
+  "Regulator sensing the shorted stud demands full field, prolonging the event",
+  "Fail-short device bolted to an unfused battery cable",
+  "Clamp measured on the board rather than at the stud"
+ ],
+ "left_open": [
+  "absorb, short or combine",
+  "device type and count",
+  "fuse method",
+  "indicator form",
+  "copper weight",
+  "potting compound"
+ ],
+ "arithmetic": [
+  "0.5 x 120 A x 0.4 s x 20 V = 480 J; at 28 V = 672 J",
+  "SM8S data sheet marks the older suffix not for new designs, with the AHM3 suffix as replacement",
+  "10 load-dump TVS: 12 A and 48-67 J each; SM8S16A 10/10000 us pulse is about 5200 W x 10 ms x 1.44 = 75 J, so ten or so is plausible but must be checked with the thermal impedance curve hot",
+  "SM8S16A at -20 C: 17.8 x (1 - 0.00081 x 45) = 17.2 V, above 15.5; at 175 C: 19.7 x 1.12 = 22.1 V plus slope, below 32",
+  "5 events x 670 J = 3.4 kJ into about 250 g at 1 J/gK = 13 K average rise",
+  "1 mA x 8760 h = 8.8 Ah a year, acceptable on a house bank",
+  "JLC search 2026-12: SM8S16A about 1100 and SM8S18A about 3300 in stock"
+ ],
+ "length_band": "short",
+ "idea_id": "marine-rv-01"
+}

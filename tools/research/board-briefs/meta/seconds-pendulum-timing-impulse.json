@@ -1,0 +1,75 @@
+{
+ "slug": "seconds-pendulum-timing-impulse",
+ "title": "Timing and impulse board for a seconds pendulum",
+ "domain": "timing-sync",
+ "summary": "In-case board timing a seconds pendulum to 1 us from a slow optical shadow while a charge-controlled coil impulse fires during the same pass.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "http://www.leapsecond.com/pend/shortt/",
+   "what": "year of hourly free-pendulum data against caesium, showing what careful logging reveals"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Riefler_escapement",
+   "what": "10 ms per day regulators, invar rods and pressure tanks: the disturbances that matter"
+  },
+  {
+   "url": "https://hackaday.com/2023/01/28/an-atomic-pendulum-clock-accurate-enough-for-cern/",
+   "what": "builder tying a pendulum clock to an atomic reference; limits of invar alone"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "inductive-load",
+  "low-noise-analog",
+  "mixed-signal",
+  "sensor-placement",
+  "battery-charging"
+ ],
+ "distinct_because": "The timed edge is a multi-millisecond light ramp to be split to 1 part in several thousand while the coil pulse fires inside the same beam interval.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "12 V in; single lithium cell; 5 V and 3.3 V; isolated 24 V contact",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Optical trip point ratiometric to light level, or both flag edges used so common drift cancels",
+  "Rejects sunlight and 100 Hz light without adding microseconds of jitter",
+  "Coil driven by regulated current or measured charge, independent of 150 ohm copper drift, with defined turn-off",
+  "Coil and LED supplies separated so a 30 mA pulse does not move the comparator threshold; pulse and its decay end before the trailing edge ramp starts",
+  "10 MHz input accepts 1 Vpp sine to 3.3 V square and loss is detected",
+  "Isolated dial contact handles 24 V, 200 mA and the coil's turn-off energy",
+  "Air sensors thermally separated from board heat",
+  "Total in-case dissipation under 0.5 W, charging limited to under 1 W"
+ ],
+ "traps": [
+  "Linear regulation from 12 V and a linear charger heating the case",
+  "Fixed comparator threshold with an unregulated LED",
+  "Timing resolution confused with accuracy: a 100 ns count is easy, the ramp is not",
+  "Firing the coil with ground current through the photodiode amplifier",
+  "A short notch in the board that the flag cannot swing through"
+ ],
+ "left_open": [
+  "modulated or DC light and how the threshold is formed",
+  "microcontroller",
+  "coil drive topology",
+  "sensor choice",
+  "battery size and charger",
+  "10 MHz input termination",
+  "pushing on one swing direction or both",
+  "slot clearance and flag height"
+ ],
+ "arithmetic": [
+  "v = pi x 0.994 m x 0.02094 rad = 65 mm/s; 1 us = 65 nm",
+  "3 mm / 65 mm/s = 46 ms; 0.5 mm beam takes 7.7 ms, so 1 us is 1/7700 of the ramp",
+  "0.5 % of 46 ms = 230 us, easily resolved for amplitude",
+  "30 mA x 150 ohm = 4.5 V; L/R = 0.67 ms, short against 20 ms pulses",
+  "0.5 W x 12 h = 6 Wh, about one 18650 cell with margin",
+  "One 64-byte line per second: 2 GB per year",
+  "0.994 m x sin 1.2 deg = 20.8 mm either side, so the slot must be over 45 mm long",
+  "46 ms less one 7.7 ms ramp = 38 ms fully dark; a 35 ms pulse plus 0.67 ms decay just fits"
+ ],
+ "length_band": "medium",
+ "idea_id": "timing-sync-12"
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "two-motor-gantry-squaring-interposer",
+ "title": "Self-squaring for a router gantry with one Y output",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-15",
+ "length_band": "short",
+ "summary": "Interposer that fans one step/direction output to two drives and stops each side at its own limit switch so a gantry squares itself while homing.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://github.com/gnea/grbl/wiki/Wiring-Limit-Switches",
+   "what": "Opened: limit inputs very vulnerable to noise from stepper cables; normally closed wiring reveals a broken wire; filtering and optocoupler advice"
+  },
+  {
+   "url": "https://github.com/gnea/grbl/wiki/Grbl-v1.1-Configuration",
+   "what": "Opened: homing seek, slow feed and pull-off sequence, 5-25 ms debounce usually fine"
+  },
+  {
+   "url": "https://github.com/bdring/TMC2209_4x_DK",
+   "what": "Opened: four-driver controller that gangs an axis by spending a second driver channel"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "what": "Opened: example driver needs at least 1.9 us step high and low and 0.65 us direction setup, so clipped pulses are ambiguous"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "long-cable",
+  "level-shifting",
+  "safety-interlock"
+ ],
+ "distinct_because": "Asynchronous limit switches must gate two pulse streams without ever clipping a pulse, and noise on them silently causes the fault the board exists to cure.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "24 V in; 5 V drive outputs; 3.3/5 V logic inputs",
+ "max_current_A": 0.2,
+ "named_parts": [
+  "Grbl firmware"
+ ],
+ "good_design_must": [
+  "Gating changes only between step pulses, for example by latching the block state while step is inactive",
+  "Block applies per side and only for the direction towards the switch, with a way to match direction polarity to the machine",
+  "Home output is true only when both switches have operated, with a level suited to 3.3 V and 5 V controllers",
+  "Switch inputs filtered for milliseconds and wetted from a higher voltage or current, with clamps against cable transients",
+  "Normally closed logic so a broken wire reads as operated and lights its lamp",
+  "Outputs drive about 10 mA per opto input at 5 V with clean edges, both step paths matched",
+  "Logic inputs accept 3.3 V highs while running from 5 V, and have defined idle levels when unplugged",
+  "Bypass overrides the step blocking without hiding the lamps"
+ ],
+ "traps": [
+  "Simple AND gate on step that clips a pulse when the switch operates",
+  "Blocking both directions, so the gantry cannot leave its switches",
+  "OR of the switches to the controller, ending homing with the gantry still skewed",
+  "Filter so light that motor noise drops steps on one side during a job"
+ ],
+ "left_open": [
+  "logic gates or programmable part",
+  "direction polarity setting",
+  "filter time",
+  "whether bypass also affects the home signal",
+  "lamp for bypass active",
+  "whether to add a time limit if one switch never operates",
+  "connectors, outline and mounting"
+ ],
+ "arithmetic": [
+  "100 kHz = 10 us period; 5 us pulse leaves 5 us low, above the 1.9 us example minimum",
+  "100 mm/min = 1.67 mm/s; 0.05 mm takes 30 ms; a 5 ms filter costs 8 um and is mostly repeatable",
+  "Six opto inputs (step, direction, enable x 2) x 10 mA = 60 mA at 5 V; 0.3 W load",
+  "A linear 24-to-5 V supply at 60-80 mA would lose 1.1-1.5 W, so its heat or a small buck must be considered",
+  "Drive input current and skew figures are engineering estimates"
+ ]
+}

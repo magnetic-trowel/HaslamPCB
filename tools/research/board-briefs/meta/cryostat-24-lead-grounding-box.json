@@ -1,0 +1,71 @@
+{
+ "slug": "cryostat-24-lead-grounding-box",
+ "title": "24-lead grounding and filter box for a dilution refrigerator",
+ "domain": "backplanes-interconnect",
+ "summary": "Passive 24-line breakout between a cryostat plug and BNCs, with a never-open grounding switch and RF filter in every lead.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Dilution_refrigerator",
+   "what": "From the idea notes, not reopened: constraints on experimental wiring"
+  },
+  {
+   "url": "https://www.quantum-machines.co/products/qbox",
+   "what": "Search summary only (direct fetch refused): shielded 24-channel box, 24-pin Fischer to BNC, each channel grounded or bussed"
+  },
+  {
+   "url": "https://www.quantum-machines.co/products/qswitch",
+   "what": "Search summary only: 24 Fischer lines, 8 BNC, soft grounding through 1 Mohm, ground before open"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "high-impedance",
+  "dense-connector-pinout",
+  "ground-partition",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A passive board whose difficulty is switch transition order plus 24 filters whose isolation is set by coupling around them, in a box whose two sides must be shielded from each other.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "passive; signals up to +/-10 V",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "24-pin Fischer socket",
+  "BNC panel connectors"
+ ],
+ "good_design_must": [
+  "Switch contact sequence proven make-before-break between grounded and connected, both directions, with ground made before the instrument joins",
+  "Floating reachable only by a deliberate separate action or end position, not traversed between the other states",
+  "Filters sit at the shield boundary with input and output on opposite sides of a continuous, frequently bonded ground plane that contacts the box",
+  "Total shunt capacitance per lead under 1 nF including any protection part and cable-side pads",
+  "Protection parts chosen on leakage at 10 V, not only on clamp voltage",
+  "Switches and leads grouped to match the plug and BNC order with clear state legend",
+  "One low-impedance ground reference for all sample-side grounding contacts, so current from grounding one instrument does not shift the other leads"
+ ],
+ "traps": [
+  "Ordinary break-before-make toggles leave the lead open in mid-throw",
+  "Unfiltered and filtered traces sharing a layer or a slot in the plane, bypassing the filter",
+  "Low-voltage TVS arrays leaking or conducting at 10 V",
+  "Capacitors to a ground tied to the box through long wires, useless above 100 MHz"
+ ],
+ "length_band": "terse",
+ "idea_id": "backplanes-interconnect-18",
+ "left_open": [
+  "switch type and whether float is a third position or a second control",
+  "filter topology",
+  "ESD part or none, and any soft-ground bleed",
+  "BNC shells grounded or insulated",
+  "board size, panel arrangement, one side or two"
+ ],
+ "arithmetic": [
+  "Phase: 100 kohm x 1 nF at 200 Hz: omega RC = 0.126, about 7 degrees; about 1 degree at 30 Hz",
+  "Leakage 1 nA at 10 V = 10 Gohm; into 100 kohm it is 0.1 mV worst case",
+  "300 ohm against 100 kohm is 0.3 %; 10 mA x 300 ohm = 3 V drop at full current, only reached in low-ohm use",
+  "Two 470 pF shunts (0.94 nF): each is 3.4 ohm at 100 MHz; with 100 ohm between them about 47 dB ideal insertion loss in 50 ohm at 100 MHz, so 40 dB leaves 7 dB for parasitics there; 200-300 ohm in series gives more",
+  "24 switches at about 20 mm pitch in 4 x 6 is about 120 x 80 mm"
+ ],
+ "notes": "Panel switches, BNCs and Fischer socket are hand soldered. Shorting-type switch availability at JLCPCB was not checked. Sensitivity to about a volt of static is engineering knowledge. The original pitch asked that a lead never float yet offered a float position; resolved as float by deliberate choice only."
+}

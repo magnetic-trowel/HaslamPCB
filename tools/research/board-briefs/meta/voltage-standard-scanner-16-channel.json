@@ -1,0 +1,75 @@
+{
+ "slug": "voltage-standard-scanner-16-channel",
+ "title": "16-channel two-pole scanner for voltage and resistance standards",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-03",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "USB-controlled, isolated 16-input, two-bus low-thermal relay scanner that verifies contacts before connecting a standard.",
+ "sources": [
+  {
+   "url": "https://xdevs.com/review/dp160_scanner/",
+   "what": "Opened: commercial 16-channel scanner, +/-15-20 nV typical, isothermal foam-lined chamber, relay interlock, 200 ms between switching, shorted cells shift for weeks"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/metrology/relay-choice-for-scanner/",
+   "what": "Opened: latching relays preferred, FET leakage sums on the bus, both poles in one relay to cancel emf"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/metrology/low-thermal-emf-scanner-and-ordinary-non-latching-relays/",
+   "what": "Opened: single contact far worse than balanced pair, recovery time, equalising plate near relays"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/projects/diy-low-thermal-emf-switchscanner-for-comparisons-of-voltage-and-resistor-stand/",
+   "what": "Opened: home-built latching relay switch with under 5 nV average difference between shorted inputs"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "matrix-routing",
+  "isolation-signal",
+  "thermal-isolation",
+  "safety-interlock",
+  "high-impedance"
+ ],
+ "distinct_because": "Dozens of bistable relays share an isothermal, high-insulation field, with proof of contact opening needed before the next closure.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "USB 5 V; isolated 5 V/3.3 V as needed; signals to 30 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bistable relays, HI and LO of an input in one relay body, short pulses issued one at a time within the USB budget",
+  "Hardware interlock so two inputs on one bus cannot be closed even with firmware hung or during reset",
+  "Welded-contact detection before next closure, with the sense circuit disconnected or below 100 pA and no shift to the standard",
+  "Power-up sequence that opens everything and verifies before accepting commands",
+  "Matched HI/LO copper paths with symmetrical solder joints, coil traces and warm parts away from contacts",
+  "Leakage paths over 1e11 ohm: spacing or slots, no coil or logic copper beside signal conductors",
+  "Isolated USB data and power with low coupling capacitance to the signal side",
+  "32 bare-wire clamps along one long edge that fits within 240 mm"
+ ],
+ "traps": [
+  "Assuming bus reversal cancels input relay emf",
+  "Trusting stored relay state after a power cut",
+  "A power cut mid-pulse leaving two inputs closed because break is not confirmed before make",
+  "Contact sensing resistors left permanently on the bus"
+ ],
+ "left_open": [
+  "relay type",
+  "coil drive and interlock circuit",
+  "contact verification method",
+  "MCU and isolation parts",
+  "clamp type"
+ ],
+ "arithmetic": [
+  "16 inputs x 2 buses = 32 two-pole relays plus 2 or more for reversal",
+  "Relays 14 x 9 mm = 126 mm^2; 36 take 45 cm^2 of a 360 cm^2 board",
+  "0.01 ppm of 10 V = 100 nV",
+  "At about 3 uV/K, 100 nV needs HI/LO contacts within 33 mK",
+  "1e11 ohm across a 10 kohm resistor is 0.1 ppm, the limit the brief sets for resistors; a 10 V reference has a low source impedance, so 100 pA leakage is harmless there",
+  "5 V, 200 mW coil = 40 mA (general knowledge of this relay class); one at a time fits 500 mA; 10 ms pulse is 2 mJ",
+  "32 clamps on 220 mm = 6.9 mm pitch"
+ ],
+ "notes": "Dual-coil latching signal relay TQ2-L2-5V had about 6600 in stock at JLCPCB. Idea offered USB or Ethernet; USB chosen. Insulation over 1e11 depends on board cleanliness."
+}

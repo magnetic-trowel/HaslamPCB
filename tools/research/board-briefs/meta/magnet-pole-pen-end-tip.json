@@ -1,0 +1,69 @@
+{
+ "slug": "magnet-pole-pen-end-tip",
+ "title": "Magnet pole pen",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-17",
+ "length_band": "short",
+ "summary": "Coin-cell stick that shows a magnet pole in red or blue at its end tip and refuses to answer in weak fields.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/09/27/ways-to-empirically-identify-a-magnets-polarity/",
+   "what": "Opened: Hall tester gives the same light for one pole in front and the other behind; phone compass readings flip near strong magnets"
+  },
+  {
+   "url": "https://hackaday.com/2025/09/09/the-magic-of-the-hall-effect-sensor/",
+   "what": "Opened: two-LED tester from a salvaged fan sensor, no weak-field indication"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv5055.pdf",
+   "what": "Opened: linear Hall in SOT-23 and TO-92, positive for south at the marked side, needs 3-3.63 V or 4.5-5.5 V, so unsuitable straight from a sagging coin cell"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5253.pdf",
+   "what": "Opened: linear Hall working from 1.65 to 3.6 V, about 2 mA active, under 20 nA shutdown, ranges to 160 mT; shows the supply requirement is achievable"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "Correctness depends on sensor orientation and board shape, not on the circuit: the geometry must make a reversed reading impossible.",
+ "size_class": "S",
+ "est_parts": 18,
+ "est_layers": 2,
+ "voltages": "2.6-3.2 V coin cell",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensing axis along the length of the stick, through the end tip (upright or edge-mounted part, or an in-plane sensing one)",
+  "Sensing element within about 1.5-3 mm of the end",
+  "Hall sensor specified for operation at 2.6 V",
+  "Sign of the output checked against the datasheet: south toward the marked face is positive on common parts, and colours match",
+  "Blue LED driven so that it is bright at 2.6 V, through a boost, charge pump or low forward-voltage part",
+  "Local capacitance for the coin cell during LED drive",
+  "Awake time limited in hardware or firmware even with the button held",
+  "Coin cell, holder and any steel parts far from the tip; N and S lettering for colour-blind users"
+ ],
+ "traps": [
+  "SOT-23 lying flat at the tip, which senses through the board and reverses when flipped",
+  "A 3 V minimum sensor or a plain resistor-fed blue LED on a sagging cell",
+  "Latching or omnipolar Hall switch instead of a bipolar measurement",
+  "Sensor saturation treated as an error"
+ ],
+ "left_open": [
+  "sensor type and mounting",
+  "microcontroller or comparators",
+  "coin cell size",
+  "how the blue LED is driven",
+  "time-out length",
+  "programming access"
+ ],
+ "arithmetic": [
+  "On-axis field of a 3 x 1 mm disc with Br 1.2 T: 90 mT at 1.5 mm, 25 mT at 3 mm",
+  "20 readings a day x 2 s x 10 mA = 0.11 mAh a day = 41 mAh a year; suits a CR2032 (roughly 200 mAh), marginal for a CR1220 (roughly 35-40 mAh)",
+  "1 uA of standby = 8.8 mAh a year",
+  "Blue LED forward voltage is typically 2.8-3.2 V, above a cell sagging to 2.6 V"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "nfc-field-strength-card",
+ "title": "Battery-free NFC field checker, credit-card size",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-23",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Field-powered card with a printed 13.56 MHz coil and a five-step LED bar that shows magnetic field strength under a light or heavy load.",
+ "sources": [
+  {
+   "url": "https://www.st.com/resource/en/datasheet/st25ta02kb.pdf",
+   "what": "ISO operating field 1500 to 7500 mA/m for a real tag; 100 mW absorbed-power limit at 7.5 A/m"
+  },
+  {
+   "url": "https://www.st.com/resource/en/application_note/an5322-automatic-antenna-tuning-aat-for-st25r391616b-and-st25r392020b-devices-stmicroelectronics.pdf",
+   "what": "Metal and cards detune reader antennas, metal lowers Q and range"
+  },
+  {
+   "url": "https://www.st.com/resource/en/application_note/an2866-how-to-design-a-1356-mhz-customized-antenna-for-st25-nfc--rfid-tags-stmicroelectronics.pdf",
+   "what": "Printed rectangular coil inductance and tuning-capacitance method for tags"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "antenna-pcb",
+  "energy-harvesting",
+  "rf-hf"
+ ],
+ "distinct_because": "The indicator's own LED current and voltage limiter load the very coil being measured, and the reading has to stay valid above the clamping point and across two load settings.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "harvested from 13.56 MHz field, clamped rail about 3-5 V",
+ "max_current_A": 0.09,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil and tuning computed for the card area, with tolerance of the tuning capacitance considered",
+  "Field measurement that keeps rising after the supply rail is clamped",
+  "LED switching that does not feed back into the reading: constant total draw, hysteresis or both",
+  "Reference and comparators alive and valid at 1 A/m, below the second step",
+  "Shunt limiter rated for the heat at 12 A/m, with the heat spread away from the reference",
+  "Separate scaling for the two load settings so both agree in an undisturbed field",
+  "RF-rated fast rectifier diodes with low drop and capacitance",
+  "No copper plane or shorted ring inside the coil that would kill the field"
+ ],
+ "traps": [
+  "Reading the clamped rail, so the top steps never separate",
+  "LED chatter as each LED loads the coil",
+  "Filling the card interior with copper",
+  "Ignoring diode and comparator capacitance when tuning the coil"
+ ],
+ "left_open": [
+  "coil turns and resonance point",
+  "clamp type",
+  "comparator or discrete ladder",
+  "LED colour and current",
+  "how the load setting is selected"
+ ],
+ "arithmetic": [
+  "4 turns, mean area about 33 cm2: open-circuit EMF = 2*pi*13.56e6*4*3.3e-3*4*pi*1e-7*H = 1.41 V rms per A/m",
+  "at 1 A/m with about 4 ohm coil resistance, available power 1.41^2/(4*4) = 124 mW in an undisturbed field, so 20 mW is reachable",
+  "loop of about 2.3 uH = 196 ohm: clamped coil current near EMF/X = 54 mA rms at 7.5 A/m and 86 mA at 12 A/m, a few hundred mW in a 5 V limiter",
+  "light load: two LEDs near 0.5 mA at 3 V = 3 mW plus comparators, under 5 mW",
+  "step ratios 1.5, 1.67, 1.8, 1.67, all wider than two 15 % tolerances"
+ ],
+ "notes": "Coil figures are estimates for feasibility. 12 A/m is general ISO 14443 knowledge, not looked up. Calibration needs a known-field loop fixture, outside the board."
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "uno-shield-four-corner-scale-cells",
+ "title": "Uno shield for a bathroom-scale platform",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-03",
+ "length_band": "terse",
+ "summary": "Arduino Uno R3 shield that combines four salvaged three-wire 50 kg half-bridge cells into one 200 kg bridge and reads it steadily despite a moving 5 V rail.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.arduino.cc/t/building-a-precise-measuring-system-using-4-x-50kg-load-cell-with-hx711/1228169",
+   "what": "builder with four 50 kg cells sees readings wander by about 60 g with no load"
+  },
+  {
+   "url": "https://forum.arduino.cc/t/hx711-noise-free-resolution-tests/351959",
+   "what": "measured 14-15 noise-free bits, a module with a missing E- ground link and non-working regulator"
+  },
+  {
+   "url": "https://www.sparkfun.com/datasheets/Sensors/loadsensor.pdf",
+   "what": "50 kg cell: 1.0 mV/V, 1000 ohm, creep 0.03 % FS in 3 min, zero drift 0.03 % FS in 1 min, zero shift 1 % FS per 10 C"
+  },
+  {
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/ForceFlex/hx711_english.pdf",
+   "what": "example bridge ADC: 50 nV rms input noise at gain 128 and 10 SPS, common-mode limits, on-chip supply regulator"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Four separate half-bridges become one bridge through the board's own connectors, on a stacking shield whose 5 V supply is noisy; the wiring topology and excitation are the design.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno; quiet excitation below it",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Cells interconnected so all four add with the same sign and form one full bridge (about 2 k if chained in a ring, 500 ohm if paralleled)",
+  "Excitation regulated or filtered with headroom at 4.6 V input, and the ADC reference taken from the same excitation",
+  "ADC with about 50 nV rms noise at 10 readings/s and a common-mode range that suits a mid-supply bridge",
+  "Bridge input filtering with matched, low-drift parts",
+  "Uno R3 outline and header positions with stack-through headers, and side-entry plugs clear of the USB and barrel sockets",
+  "Digital lines and the 5 V feed-through kept from coupling into the bridge inputs",
+  "Silkscreen shows wire function per plug, since salvaged wire colours vary"
+ ],
+ "traps": [
+  "Two corners wired in opposite sense so their loads cancel",
+  "Regulator set too close to 4.6 V so it drops out on USB power",
+  "Separate reference and excitation, making supply movement look like weight",
+  "Tall plugs that foul the shield above"
+ ],
+ "left_open": [
+  "ADC and interface",
+  "excitation voltage",
+  "connector family",
+  "input protection",
+  "Uno pins used",
+  "optional gain or rate jumper"
+ ],
+ "arithmetic": [
+  "Four 50 kg cells at 1 mV/V give 1 mV/V at 200 kg; with 4.2 V excitation 4.2 mV full scale, 21 nV per gram",
+  "50 g band = 1.05 uV peak to peak; 50 nV rms x 6.6 = 0.33 uV or 16 g, so an ordinary 24-bit bridge ADC meets it with a factor of about 3",
+  "Bridge current with 1 k gauges: ring 4.2 V / 2 k = 2.1 mA; four half-bridges in parallel 4.2 V / 500 ohm = 8.4 mA",
+  "Cell zero drift 0.03 % of 200 kg = 60 g in a minute and up to 2 kg per 10 C, larger than the electronics; hence the dummy-bridge test instead of a figure for the whole platform"
+ ]
+}

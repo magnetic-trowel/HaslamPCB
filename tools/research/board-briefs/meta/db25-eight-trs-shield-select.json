@@ -1,0 +1,73 @@
+{
+ "slug": "db25-eight-trs-shield-select",
+ "title": "Passive DB-25 to eight TRS panel with selectable shields",
+ "domain": "backplanes-interconnect",
+ "summary": "Passive 1U breakout from an AES59 DB-25 to eight balanced TRS jacks, with a three-way shield choice on every channel.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Balanced_audio",
+   "what": "matched leg impedance is what rejects noise; role of the shield"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/D-subminiature",
+   "what": "TASCAM analogue DB-25 wiring standardised as AES59, and other uses of the same shell"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tascam_Digital_Interface",
+   "what": "incompatible digital interface on the same 25-pin shell"
+  },
+  {
+   "url": "https://www.ranecommercial.com/legacy/note110.html",
+   "what": "ground loops, shield to chassis at entry, lifting one end of a shield, chassis versus signal ground"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "long-cable",
+  "through-hole",
+  "mechanical-constraint",
+  "ground-partition"
+ ],
+ "distinct_because": "A board with no active parts whose whole value is pair symmetry, picofarad-level crosstalk and where shield current flows.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "line level, up to +24 dBu (12.3 V rms); no supply",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "AES59 (TASCAM analogue) DB-25 pinout"
+ ],
+ "good_design_must": [
+  "AES59 pinout exactly right for all eight channels as seen from the female board connector, contact 13 unused (hot/cold/shield: 1 = 24/12/25, 2 = 10/23/11, 3 = 21/9/22, 4 = 7/20/8, 5 = 18/6/19, 6 = 4/17/5, 7 = 15/3/16, 8 = 1/14/2)",
+  "Jacks with sleeves insulated from the panel",
+  "Each shield switched independently, with the centre or third position truly open",
+  "Tip and ring of each channel routed as a symmetric pair with neighbours separated or guarded, especially at the D-sub",
+  "Chassis copper and D-sub shell bonded to the panel by a short low-impedance path, separate from the audio pairs",
+  "Shield switches placed so shield current does not cross the pairs, and reachable and legible with the unit racked",
+  "Mechanical fixing at jacks, D-sub and board so solder joints carry no cable force"
+ ],
+ "traps": [
+  "Mirrored DB-25 pinout",
+  "Metal-bushing jacks that tie every sleeve to the panel",
+  "Tying all shields into one common ground plane so the switches do nothing",
+  "A guard or shield left floating in the open position coupling adjacent channels"
+ ],
+ "length_band": "short",
+ "idea_id": "backplanes-interconnect-17",
+ "left_open": [
+  "switch type and position",
+  "whether the multicore shield wire is left open or also bonded when its jack is set to chassis",
+  "board depth and single or folded mechanical arrangement",
+  "how the board fixes to the panel",
+  "chassis bond hardware",
+  "whether any guard copper is used between pairs and what it connects to"
+ ],
+ "arithmetic": [
+  "8 channels x 3 = 24 contacts of 25",
+  "-90 dB = 3.2e-5; 150 ohm in parallel with 10 kohm = 148 ohm; needs 4.7 Mohm at 10 kHz, so net unbalanced coupling under about 3.4 pF",
+  "+24 dBu = 12.3 V rms, 17.4 V peak",
+  "8 jacks at 22 mm = 154 mm between end centres, about 180 mm of a 19 inch panel; 1U = 44.45 mm",
+  "AES59 contact assignment is from engineering knowledge; the pages read confirm the standard, not the pin table. Quarter-inch TRS jacks may need sourcing outside JLCPCB and hand fitting"
+ ]
+}

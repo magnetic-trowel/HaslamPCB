@@ -1,0 +1,72 @@
+{
+ "slug": "body-coupled-40mhz-receiver-logger",
+ "title": "Body-worn receiver for 40 MHz power carried over the skin",
+ "domain": "wearables",
+ "idea_id": "wearables-12",
+ "length_band": "terse",
+ "summary": "Self-contained body-worn receiver that rectifies body-coupled 40 MHz power, sweeps a DC load, and logs microwatts without any wire attached.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.asme.org/topics-resources/content/powering-wearable-devices-via-skin",
+   "what": "1.53 mW wrist to finger, 5.3 µW wrist to opposite ankle, about 3 mW at short range; square-wave drive"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/kongmunist/Power-Over-Skin-Hardware/main/README.md",
+   "what": "published receiver uses a harvester chip and matching tuned for 40 MHz and skin impedance"
+  },
+  {
+   "url": "https://hackaday.com/2024/11/04/power-over-skin-makes-powering-wearables-easier/",
+   "what": "coupling mechanism and demonstrations"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "rf-hf",
+  "high-impedance",
+  "battery-ultra-low-power",
+  "low-noise-analog",
+  "antenna-pcb"
+ ],
+ "distinct_because": "The board itself is one terminal of the source, so the instrument, its cell and its copper all change the quantity being measured.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "harvested DC up to a few volts; separate small cell for the instrument",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Skin electrode on one side and floating plate on the other, with the area and capacitance between them considered",
+  "Rectifier chosen for low capacitance and usable conversion at microwatts; short high-impedance node",
+  "Measurement burden on the harvested side well below 5 % at 5 µW (tens of nanoamps at 1 V)",
+  "Load sweep covering 1 kΩ to 1 MΩ with voltage measurement ranged for 5 µW to 3 mW",
+  "No back-feed from the instrument cell through pins, protection diodes or load switches",
+  "DC blocking and fault-tolerant isolation between electrode and wearer",
+  "Matching adjustable without soldering",
+  "No conductive connection or radio activity during a run; optical or post-run readout"
+ ],
+ "traps": [
+  "Connecting USB or a probe during measurement",
+  "Large copper planes shorting the skin electrode capacitance to the floating plate",
+  "Microcontroller pin leakage or ESD diodes powering the harvested node",
+  "Assuming a harvester chip will cold-start at 5 µW"
+ ],
+ "left_open": [
+  "rectifier topology",
+  "tuning element",
+  "whether the instrument shares the floating plate reference",
+  "harvest converter",
+  "storage size",
+  "readout method",
+  "log memory",
+  "cell chemistry"
+ ],
+ "arithmetic": [
+  "5 µW into 1 MΩ = 2.2 V and into 200 kΩ = 1 V; 3 mW into 1 kΩ = 1.7 V",
+  "5 % of 5 µW = 250 nW total error, so burden near 50 nA at 1 V",
+  "1 pF at 40 MHz = 4 kΩ reactance",
+  "50 µW at 50 % conversion = 25 µW, enough for a 0.5 mJ blink every 20 s",
+  "One hour at a record every 5 s = 720 records, a few kB"
+ ],
+ "notes": "Separate instrument cell added because 5 µW cannot also run the logger. The published design is not a source of values in the brief."
+}

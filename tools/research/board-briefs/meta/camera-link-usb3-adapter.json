@@ -1,0 +1,68 @@
+{
+ "slug": "camera-link-usb3-adapter",
+ "title": "Camera Link to USB 3 box for older microscope cameras",
+ "domain": "fpga-boards",
+ "summary": "Pocket Camera Link Base to USB 3 frame grabber with buffering, camera serial/control and guarded 12 V camera power.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Camera_Link",
+   "what": "opened: lane structure, 85 MHz limit, 255 MB/s, MDR-26, control and serial pairs, PoCL introduced in rev 1.2"
+  },
+  {
+   "url": "https://www.vision-systems.com/cameras-accessories/article/16736682/powerovercameralink-products-emerge",
+   "what": "search result, not opened: power over Camera Link articles; the search summary gave 12 V 333 mA / 10 V 400 mA, 4 W, on pins 1 and 26, and compatibility with non-PoCL cameras"
+  },
+  {
+   "url": "https://documentation.euresys.com/Products/MULTICAM/MULTICAM/Content/MultiCam_6_7_HTML_Documentation/100670.htm",
+   "what": "search result, not opened: frame-grabber PoCL camera power distribution"
+  }
+ ],
+ "challenges": [
+  "lvds",
+  "usb-ss",
+  "sdram",
+  "fpga-bga",
+  "long-cable",
+  "surge-esd"
+ ],
+ "distinct_because": "Source-synchronous 7:1 LVDS from a long hot-plugged cable must be re-clocked and buffered on USB power, with 12 V placed on pins that are ground on ordinary cameras.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "5 V USB-C in; 12 V camera output; FPGA core, 2.5 V LVDS bank, RAM and 3.3 V rails",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "LVDS inputs on FPGA banks/pins that support 7:1 receive at 595 Mb/s, with the clock pair on a suitable clock input and 100 ohm termination at the receiver",
+  "Five receive pairs 100 ohm differential and matched as a group, with low-capacitance ESD parts at the connector",
+  "Frame memory bandwidth above 510 MB/s plus overhead for simultaneous write and read, and at least 26 MB capacity",
+  "12 V camera output is current limited, defaults off, and is enabled only after a low-energy load check distinguishes ground, open and a PoCL camera; unplug detection turns it off",
+  "USB-C CC advertisement is measured and gates camera power; SuperSpeed orientation is handled by a mux or a dual-lane bridge",
+  "USB SuperSpeed pairs 90 ohm with TX AC coupling, ESD at connector",
+  "Serial and four control pairs use LVDS drivers/receivers in the correct direction",
+  "Heat of FPGA, bridge and boost has a path to the case"
+ ],
+ "traps": [
+  "Hard-wiring 12 V to pins 1 and 26, which shorts it to ground through an ordinary camera",
+  "A single 16-bit SDR SDRAM cannot carry 255 MB/s in and out together",
+  "High-capacitance protection on the 595 Mb/s pairs",
+  "Assuming a USB 3 port can supply box plus camera"
+ ],
+ "length_band": "short",
+ "idea_id": "fpga-boards-09",
+ "left_open": [
+  "FPGA family, RAM type and USB bridge",
+  "camera-power detection method",
+  "boost topology",
+  "signal-ground versus case-ground treatment",
+  "layer count",
+  "MDR stock: JLCPCB lists 10226-55G3PC right-angle in small quantity (75 at lookup), so it may be hand fitted"
+ ],
+ "arithmetic": [
+  "85 MHz x 7 = 595 Mb/s per pair, unit interval 1.68 ns",
+  "85 MHz x 24 bit = 2.04 Gb/s = 255 MB/s; 32-bit x 100 MHz USB FIFO = 400 MB/s raw, so it fits",
+  "100 ms x 255 MB/s = 25.5 MB buffer",
+  "Estimate: box about 2.5 W; camera 4 W / 0.88 = 4.5 W; total 7 W = 1.4 A at 5 V, above the 0.9 A (4.5 W) of a basic USB 3 port and too close to 1.5 A with cable drop, hence 3 A"
+ ]
+}

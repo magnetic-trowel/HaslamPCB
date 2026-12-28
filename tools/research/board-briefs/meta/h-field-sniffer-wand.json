@@ -1,0 +1,80 @@
+{
+ "slug": "h-field-sniffer-wand",
+ "title": "H-field sniffer wand with built-in preamp",
+ "domain": "probes-adapters",
+ "summary": "One-piece PCB near-field wand with a 10 mm shielded magnetic loop, 30 dB switchable preamp, and cell or coax power for a low-cost spectrum analyser.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10458179/",
+   "what": "four-layer FR4 shielded near-field loops to 3 GHz; gap at the loop centre, size trades sensitivity against resolution"
+  },
+  {
+   "url": "https://www.tinysa.org/wiki/pmwiki.php?n=Main.Specification",
+   "what": "+10 dBm absolute maximum input; best results below -25 dBm"
+  },
+  {
+   "url": "https://www.tekbox.com/product/tekbox-tbps01-emc-near-field-probes/",
+   "what": "commercial 20, 10 and 5 mm magnetic probes sold with 20 or 40 dB preamplifiers"
+  },
+  {
+   "url": "https://www.minicircuits.com/pdfs/GALI-39+.pdf",
+   "what": "wideband gain block: 2.4 dB noise figure, +10.5 dBm compression, 35 mA"
+  },
+  {
+   "url": "https://eevblog.com/forum/testgear/emc-pre-compliance-testing-with-home-made-lisn",
+   "what": "near-field probes used to fix a radiated issue found in a chamber"
+  },
+  {
+   "url": "https://hackaday.com/tag/oscilloscope-probe/",
+   "what": "ground-clip and coil sniffing as the free alternative, low accuracy"
+  }
+ ],
+ "challenges": [
+  "antenna-pcb",
+  "rf-microwave",
+  "odd-outline",
+  "emi-sensitive",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The sensor is copper geometry inside the board, and a 30 dB amplifier a few centimetres away must stay stable while immersed in the field being measured.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3-5 V cells or 5 V over coax",
+ "max_current_A": 0.08,
+ "named_parts": [],
+ "good_design_must": [
+  "Loop conductor on an inner layer between two shield layers, with one symmetric shield gap opposite the feed",
+  "Controlled 50 ohm shielded line from loop to amplifier",
+  "Wideband gain chain with bias feeds that work from 1 MHz to 3 GHz",
+  "Gain setting that takes the amplifiers out or attenuates before they compress",
+  "Output limited to +10 dBm or less with the amplifiers saturated",
+  "Coax bias path separated from RF, with reverse blocking between it and the cells and no DC out on cells",
+  "Power filtering and input-output isolation adequate for 30 dB, with space for a shield can",
+  "No exposed copper, vias or plated edges at the tip and neck"
+ ],
+ "traps": [
+  "Closed shield with no gap shorts out the magnetic response",
+  "Off-centre gap or feed turns electric pickup into signal",
+  "Bias inductors that self-resonate in band leave a notch",
+  "Switching boost converter in the handle fills the display with its own harmonics"
+ ],
+ "length_band": "medium",
+ "idea_id": "probes-adapters-24",
+ "left_open": [
+  "shield construction",
+  "amplifier devices and number of stages",
+  "cell type and holder",
+  "gain switching method",
+  "shield can",
+  "low-battery detection"
+ ],
+ "arithmetic": [
+  "Loop area 7.85e-5 m2; 1 mA at 5 mm gives 31.8 mA/m; EMF at 1 MHz = 2 pi f mu0 H A = 20 uV open circuit",
+  "Overload: 100 mA at 30 MHz gives 59 mV open, about 30 mV into 50 ohm = -17.5 dBm; +30 dB = +12.5 dBm, above gain-block compression and the analyser limit",
+  "Circumference 31 mm against a wavelength in FR4 near 48 mm at 3 GHz: not electrically small, so 3 GHz is peak-finding only",
+  "Two gain blocks of about 35 mA = 70 mA, inside 80 mA; 8 h x 80 mA = 640 mAh, feasible from AAA alkaline cells",
+  "JLC check: GALI-39+, PSA4-5043+ (50 MHz up) and BGA2818 (to 2.2 GHz) stocked, none named"
+ ]
+}

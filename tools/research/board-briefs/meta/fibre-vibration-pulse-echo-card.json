@@ -1,0 +1,76 @@
+{
+ "slug": "fibre-vibration-pulse-echo-card",
+ "title": "Fibre vibration interrogator card: optical pulse out, echo in, phase over Ethernet",
+ "domain": "gap-converters-dsp",
+ "summary": "Coherent pulse-echo card that gates an 80 MHz acousto-optic drive, digitises two polarisation beat signals and streams optical phase over gigabit Ethernet.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12115373/",
+   "what": "Opened: heterodyne system with gated phase-coherent 80 MHz AOM drive, 250 MSa/s ADC, 100 ns pulse, FPGA with DDR4 on the processor side"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6749300/",
+   "what": "Opened: sampling-rate burden, 100 ns pulses, 8 kHz shots, analog I/Q alternative"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Distributed_acoustic_sensing",
+   "what": "Opened: 100 ns pulse gives about 10 m resolution"
+  },
+  {
+   "url": "https://arxiv.org/html/2408.03647v1",
+   "what": "Opened: FPGA real-time processing of distributed sensing data"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "fpga-bga",
+  "ddr",
+  "ethernet",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Transmit carrier and receive band are the same frequency on one board, and the result is phase between shots, so coherence and carrier leakage dominate rather than converter speed.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 6,
+ "voltages": "20-30 V in; 5 V, 3.3 V, 1.8 V, FPGA core and memory rails",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Derive 80 MHz, pulse gate, shot timer and ADC clock from one low-jitter reference with deterministic phase after restart",
+  "Make the shot period an integer number of cycles of both 80 MHz and the sample clock",
+  "Reach 70 dB on/off with cascaded gating or by also stopping the source, and give the amplifier gate a defined off state at power-up",
+  "Partition or shield RF transmit, analog receive and digital areas, with 50 ohm single-ended RF routing",
+  "Anti-alias filter both channels, passing 60-100 MHz with matched delay",
+  "Provide raw buffer bandwidth and capacity: about 1 GB/s for 250 ms at 250 MS/s",
+  "Choose switching frequencies, clocks and filtering that avoid the 60-100 MHz band",
+  "Protect the 24 V input and provide a wall-coupled thermal path"
+ ],
+ "traps": [
+  "Free-running separate oscillators for the DDS, FPGA and ADC",
+  "Leaving the 80 MHz source running into a single switch with limited isolation",
+  "Promising 1 m output at full shot rate, which exceeds gigabit Ethernet",
+  "Ethernet or DDR clock harmonics landing in the beat band"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-converters-dsp-04",
+ "left_open": [
+  "FPGA and module or chip-down",
+  "ADC type and rate",
+  "how the burst is generated and gated",
+  "memory",
+  "clock architecture",
+  "board size and layer count"
+ ],
+ "arithmetic": [
+  "Round trip 10 km: 2 x 10000 x 1.468 / 3e8 = 98 us, so 8 kHz (125 us) leaves margin while the idea's 10 kHz leaves about 2 us",
+  "Per receiver, two receivers: 5 m at 8 kHz = 2 x 2000 x 8000 x 16 bit = 512 Mbit/s; 1 m at 2 kHz = 2 x 10000 x 2000 x 16 = 640 Mbit/s; both fit gigabit Ethernet. 1 m at 8 kHz = 2.56 Gbit/s does not",
+  "Raw: 2 x 250 MS/s x 2 bytes = 1 GB/s; 0.25 s = 250 MB",
+  "CW leakage scatters from 10 km versus 10 m for a 100 ns pulse: 30 dB penalty, so 70 dB gate gives about -40 dB relative to signal",
+  "50 ns pulse null-to-null width 2/50 ns = 40 MHz, i.e. 60-100 MHz",
+  "5 mrad at 80 MHz = 10 ps; a 12-bit 70 dBFS ADC at 1 Vpp has 112 uV rms noise over 125 MHz, about 45 uV in 20 MHz, versus 35 mV rms signal = 1.3 mrad",
+  "100 uVpp into 50 ohm = -76 dBm, about 76 dB below a 0 dBm source",
+  "JLCPCB check: dual 250 MS/s ADCs (AD9643, ADS42LB49, ADS4229) show 0-1 in stock, so no part is named and the converter may need consignment"
+ ]
+}

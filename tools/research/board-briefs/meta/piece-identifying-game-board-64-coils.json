@@ -1,0 +1,83 @@
+{
+ "slug": "piece-identifying-game-board-64-coils",
+ "title": "Game board that knows which piece is on each of 64 squares",
+ "domain": "wireless-short",
+ "summary": "A 320 mm playing surface with 64 switched 13.56 MHz coils and 81 RGB corner lights that reports tagged pieces over USB.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://community.st.com/st25-nfc-rfid-tags-and-readers-54/large-nfc-reader-antenna-design-154967",
+   "what": "Opened: PCB coil inductance and the advice to keep self-resonance above 30 MHz, ideally 50 MHz"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/st25r3916b.pdf",
+   "what": "Opened: reader supports ISO 15693, 350 mA driver limit, card detection measurement needs only about 20 us of field"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ISO/IEC_15693",
+   "what": "Opened: symbol times and data rates used for the air-time sum"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/st25tv02kc.pdf",
+   "what": "Opened: tag start-up guard time, 1 ms in ISO 15693 and 5 ms in the NFC Forum specification"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "antenna-pcb",
+  "matrix-routing",
+  "led-matrix",
+  "rf-hf",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Sixty-four adjacent resonant coils share a surface with 81 powered LEDs, so idle-coil behaviour, equal feed loss and loop-free power distribution dominate.",
+ "size_class": "XL",
+ "est_parts": 680,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "ISO 15693 tags (off board)"
+ ],
+ "good_design_must": [
+  "64 equal coils with self-resonance well above 13.56 MHz and defined tuning, tolerant of the 8 mm offset",
+  "Coil switches that leave idle coils open or detuned, with capacitance and on resistance suited to 13.56 MHz and the RF voltage present",
+  "Feed arrangement giving similar drive to near and far squares (local tuning, several readers, or terminated feeds)",
+  "Change reported in 300 ms by a credible scheme with its time budget shown: a fast presence scan then identification where something changed, or enough readers in parallel",
+  "Power and ground distribution without closed loops or solid copper around coils, yet with acceptable voltage drop to 81 LEDs",
+  "Hardware current limit for the LED supply set from the USB-C advertised current, defaulting low at reset",
+  "LED updates or current changes kept out of tag reply windows",
+  "Top parts under 1.2 mm, central supports clear of coils and LEDs, USB-C mid-side"
+ ],
+ "traps": [
+  "A normal ground plane under the field",
+  "Reading all 64 squares sequentially with one reader every cycle",
+  "Idle coils left tuned and closed",
+  "LED grid wired as a mesh that forms shorted turns",
+  "Relying on firmware brightness limits for port current"
+ ],
+ "arithmetic": [
+  "Inventory request 40 bits at 26.48 kbit/s plus framing = 1.6 ms; turnaround 0.32 ms; reply 96 bits plus framing = 3.9 ms; total about 5.9 ms",
+  "64 x 5.9 = 378 ms without any tag wake time, over 300 ms",
+  "64 x (5.9 + 5 ms wake) = 0.70 s, inside 1 s",
+  "Presence scan 64 x 0.2 ms = 13 ms; a swap needs two to four reads, under 50 ms",
+  "81 x 60 mA = 4.9 A at full white",
+  "500 mA budget: about 80 mA idle LEDs, 200 mA reader, 50 mA processor, about 150 mA for light",
+  "1.2 mm parts + 2 mm acrylic = at least 3.2 mm from copper to tag",
+  "8 x 40 = 320 mm; corner to centre 226 mm, corner to corner 450 mm"
+ ],
+ "length_band": "long",
+ "idea_id": "wireless-short-07",
+ "left_open": [
+  "one or several readers",
+  "coil selection method",
+  "idle coil handling",
+  "coil geometry",
+  "presence sensing",
+  "LED type",
+  "processor",
+  "layer count",
+  "support hole positions"
+ ],
+ "notes": "ST25R3916B, PN5180 and CLRC66303 showed stock at JLCPCB. The 3 x 3 trial is a customer story built from known multi-coil behaviour."
+}

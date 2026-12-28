@@ -1,0 +1,74 @@
+{
+ "slug": "forty-channel-ingaas-edge-readout",
+ "title": "Forty-channel parallel readout for an InGaAs photodiode array",
+ "domain": "src-stackexchange",
+ "idea_id": "src-stackexchange-06",
+ "length_band": "long",
+ "summary": "Forty parallel transimpedance channels fanned out from an edge-mounted, wire-bonded common-cathode InGaAs array to two ribbon connectors.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://static.datasheets.com/doc/21936481-hamamatsu-photonics-g8909-01-ds.pdf",
+   "what": "Opened: G8909-01: 40 ch, 250 um pixel pitch, 1.4 pF at 5 V, 0.02 nA typical dark current, 6 V maximum reverse, -33 dB crosstalk, 0.95 A/W; outline of the 22.0 x 2.5 x 2.0 mm carrier with 150 um anode bond pads at 400 um pitch and cathode pads at both ends"
+  },
+  {
+   "url": "https://electronics.stackexchange.com/questions/527388/long-distance-required-between-photodetector-and-tia",
+   "what": "From the research notes, page refused direct access: 40-channel array, about 1 uA minimum, under 100 kHz, long traces and oscillation risk with a very fast op amp"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "matrix-routing",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "One 16 mm row of bond pads at a board edge must feed forty matched amplifiers, with unequal input lengths and volt-level outputs crossing the same area.",
+ "size_class": "L",
+ "est_parts": 200,
+ "est_layers": 4,
+ "voltages": "+/-12 V in; op-amp rails; 0-3 V adjustable cathode bias",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "Hamamatsu G8909-01"
+ ],
+ "good_design_must": [
+  "Forty bond pads at 0.4 mm pitch plus cathode pads at both ends, clear of mask and parts, bondable gold finish stated in the order",
+  "Detector carrier at the middle of a long edge with unobstructed outward view",
+  "Moderate-speed precision amplifiers with compensation that holds for the whole range of input capacitance; bandwidth set by the feedback parts, not by the trace",
+  "Outputs kept apart or shielded from inputs so mutual capacitance is well under 0.08 pF",
+  "Cathode bias low impedance from DC to well above 50 kHz, connected at both ends, clamped or limited to stay under 6 V in every supply state",
+  "Output isolation for cable capacitance, short-circuit survival",
+  "Signal and ground alternating on both 50-way connectors, channels in order",
+  "Test current injection that adds negligible capacitance or leakage; reverse-supply protection"
+ ],
+ "traps": [
+  "Choosing a GHz-class or femtoamp amplifier that oscillates on the long inputs",
+  "Treating the detector as a socketed part in the board centre",
+  "Bias derived from +12 V that overshoots at start-up",
+  "Feedback capacitor so small that stray capacitance dominates the bandwidth match",
+  "Tall parts under the optics mount"
+ ],
+ "left_open": [
+  "amplifier type and singles, duals or quads",
+  "one- or two-sided fan-out",
+  "layer count",
+  "amplifier supply rails and regulation",
+  "output polarity",
+  "bias adjustment method",
+  "test injection method"
+ ],
+ "arithmetic": [
+  "40 uA x 100 kohm = 4 V, inside +/-5 V; 1 uA = 100 mV",
+  "Noise bandwidth 50 kHz x 1.57 = 78.5 kHz; shot noise at 1 uA = sqrt(3.2e-25 x 78.5e3) = 158 pA; 100 kohm thermal = sqrt(1.66e-25 x 78.5e3) = 114 pA; dark total is about 114 pA plus amplifier noise, so 0.5 nA is reachable; at 40 uA shot noise alone is 1 nA, which is why the limit is stated in the dark",
+  "Feedback capacitance for 50 kHz with 100 kohm = 32 pF; 5 % = 1.6 pF",
+  "Crosstalk: 0.1 % of 40 uA = 40 nA; 4 V at 20 kHz through C: 40e-9/(4 x 2 pi x 20e3) = 80 fF",
+  "Cathode total 40 x 40 uA = 1.6 mA",
+  "Supply: 40 x 2 mA = 80 mA plus up to 1.6 mA of diode current and bias, well under 250 mA; 1.9 W",
+  "Pad row 39 x 0.4 = 15.6 mm; twenty signals plus twenty grounds = 40 of 50 ways per ribbon",
+  "1 mV per hour at the output = 10 nA; an op amp at 5 uV/C over 5 C contributes 25 uV",
+  "Two 2x25 shrouded 2.54 mm headers are about 71 mm each: 142 mm along the 160 mm side, so mounting holes and the power connector have to go elsewhere than between them"
+ ],
+ "notes": "The idea assumed the array plugs into the board centre; the outline drawing shows a side-looking wire-bond carrier, so it was moved to the edge. The detector is customer-fitted, not assembled by JLCPCB."
+}

@@ -1,0 +1,53 @@
+{
+ "slug": "udder-quarter-conductivity-parlour",
+ "title": "Quarter-by-quarter milk conductivity board for a milking parlour",
+ "domain": "agriculture",
+ "summary": "A stall-mounted board that measures AC conductivity and temperature in four milk tubes at once and flags the quarter that departs from its three siblings.",
+ "audience": "industrial",
+ "sources": [
+  {"url": "https://en.wikipedia.org/wiki/Mastitis_in_dairy_cattle", "what": "Subclinical mastitis shows no visible signs and is found by milk composition testing; cost to the dairy industry"},
+  {"url": "https://en.wikipedia.org/wiki/Electrical_conductivity_meter", "what": "Four-electrode method: force current through the outer pair, sense the inner pair, cancelling lead resistance and polarisation; AC drive required"},
+  {"url": "https://en.wikipedia.org/wiki/Milking_machine", "what": "Vacuum pulsation roughly once per second, quarter-level claw and liners"},
+  {"url": "https://www.icar.org/Documents/technical_series/ICAR-Technical-Series-no-7-Nitra/Kroemker.pdf", "what": "Search result: conductivity criteria in use, absolute threshold near 6.5 mS/cm for subclinical and a 15 % inter-quarter difference criterion"},
+  {"url": "https://www.ideals.illinois.edu/items/71886", "what": "Search result: diagnosis of intramammary infection from milk conductivity, threshold around 5.8 mS/cm referenced to 25 C"}
+ ],
+ "challenges": ["isolation-signal", "low-noise-analog", "precision-adc", "ground-partition", "harsh-environment"],
+ "distinct_because": "Four conductivity cells that are deliberately not independent: one stream of milk and an earthed steel claw tie them together, so the channel-to-channel matching the diagnosis needs has to survive a shared conductive load.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "18-32 V in (24 V nominal, heavy inductive transients); 5 V and 3.3 V on board; four isolated channel supplies",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep each channel's drive current in its own cell with the claw earthed or floating (for example floating drive referenced to its own cell, not chassis)",
+  "Guarantee zero net DC on every electrode including single-fault conditions (series blocking or verified balanced drive), since plated rings are the field failure",
+  "Separate the four channels in time or in frequency and justify the chosen scheme against the 1 % inter-channel matching target",
+  "Read each tube's temperature on the same lead, matched to about 0.2 C between channels, and correct conductivity to 25 C (~2 %/C)",
+  "Detect and discard samples taken when the tube is not full of milk during pulsation, and report a fill-fraction with each quarter value",
+  "Survive and filter a 24 V supply shared with pulsator solenoids switching in step with the signal of interest",
+  "Provide isolated or protected RS-485 for a 100 m daisy chain with fitted termination",
+  "Fit 140 x 100 mm with sensor leads on one long edge and power/bus on the other, sealed-box and washdown compatible"
+ ],
+ "traps": [
+  "Exciting all four cells simultaneously from a common ground so the milk path couples drive current between channels",
+  "Chasing absolute accuracy instead of channel-to-channel matching, which is what the inter-quarter comparison needs",
+  "Averaging straight through air slugs from the pulsation and reporting a meaningless upward-biased conductivity",
+  "Letting pulsator switching transients onto the measurement rails at the same ~1 Hz rate as the flow pulsation"
+ ],
+ "length_band": "long",
+ "idea_id": "agriculture-09",
+ "left_open": [
+  "Time-multiplexed versus frequency-multiplexed channel separation",
+  "Isolation method (transformer, capacitive, per-channel isolated supply) and whether channels are isolated from each other or only from chassis",
+  "ADC architecture, excitation frequency and amplitude, synchronous detection in analogue or digital",
+  "MCU choice and the 24 V to 5 V converter topology",
+  "Fill/air detection method (impedance magnitude, variance, dedicated electrode pair)"
+ ],
+ "arithmetic": [
+  "Healthy quarter milk 4.0-5.5 mS/cm; subclinical commonly 5.5-7 mS/cm, i.e. a 10-30 % lift, consistent with the 15 % inter-quarter criterion; 1 % channel matching gives roughly an order of margin on the smallest useful difference",
+  "Cell constant ~1/cm at 5 mS/cm gives ~200 ohm between the inner electrode pair; 1 mA of excitation yields ~200 mV of sense signal, so 1 % matching needs ~2 mV channel-to-channel agreement, well inside a 24-bit front end",
+  "2 %/C temperature coefficient means a 1 C tube-to-tube difference mimics a 2 % conductivity difference, within the 15 % criterion, so per-tube temperature is mandatory; 0.2 C matching costs 0.4 % of the 1 % channel budget",
+  "Board load: four isolated channels plus MCU and RS-485, under 2 W from 24 V, i.e. ~80 mA; 0.4 A allowed for transients and the converter inrush"
+ ]
+}

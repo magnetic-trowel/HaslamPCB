@@ -1,0 +1,70 @@
+{
+ "slug": "lift-door-chain-week-recorder",
+ "title": "Recorder for intermittent opens in a lift safety chain",
+ "domain": "src-field-engineers",
+ "summary": "Battery recorder with eight high-impedance taps in two isolated groups that finds which section of a 24 V DC to 230 V AC lift safety chain opened first.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/EP2864231B1/en",
+   "what": "safety chain as a series of door contacts and other devices fed from an AC or DC source, and any open link stopping the lift"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Elevator",
+   "what": "door interlock function and relay-based controllers"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "high-voltage",
+  "creepage",
+  "safety-interlock",
+  "battery-ultra-low-power",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A purely observing instrument whose inputs must stay harmless to a safety circuit after a single fault, while telling 1-3 ms opens from AC zero crossings, floating wires and contactor arcs on 100 mW.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "24 V DC to 230 V AC sensed; about 3.6 V battery; 5 V USB-C charging; two isolated low-voltage rails",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Each tap impedance split over several series parts rated for the voltage, so one short still leaves under 0.5 mA",
+  "Same limit in the return leads or by analysis of every socket pair",
+  "Reinforced isolation between each tap group and the USB/battery side, and isolation between groups, with matching creepage",
+  "Sampling fast and simultaneous enough for 0.2 ms ordering across the two groups",
+  "Range covering 24 V DC and 325 V peak with a learned threshold",
+  "Way to detect or bleed a floating, capacitively coupled node within the current limit, or flag it uncertain",
+  "Isolated supply power included in the 100 mW budget",
+  "Input filtering and surge protection that rejects arcs without masking 1 ms events or failing into a bridge"
+ ],
+ "traps": [
+  "AC-input optocouplers that need milliamps from the chain",
+  "A surge clamp or capacitor between taps that fails short and bridges a contact",
+  "Single resistor per tap",
+  "Isolated DC-DC idle current exhausting the battery",
+  "Reporting every zero crossing as an open"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-field-engineers-06",
+ "left_open": [
+  "isolation technology",
+  "ADCs or comparators and on which side",
+  "processor and storage",
+  "battery chemistry and charger",
+  "floating-node detection",
+  "fuse location",
+  "indicator design"
+ ],
+ "arithmetic": [
+  "230 V / 100 uA = 2.3 megohm minimum per tap",
+  "A 20 % of peak threshold is blind for 2 x asin(0.2)/(2 pi 50) = 1.28 ms at each 50 Hz crossing, so 3 ms is catchable at any phase and 1 ms is not",
+  "Peak range 325 V against 24 V is 13.5:1; 24 V is about 300 counts of 12 bits",
+  "24 Wh / 240 h = 100 mW",
+  "8 channels x 10 kS/s x 2 bytes x 0.4 s = 64 kB per event; even 14,000 events is 0.9 GB",
+  "10 s in 7 days = 16.5 ppm",
+  "Floating wire: 30 m x 100 pF/m = 3 nF, about 1 megohm at 50 Hz, comparable to the tap impedance, so it reads live",
+  "An opening that starts inside a crossing has an onset unknown by up to 1.28 ms, so 0.2 ms ordering can only apply outside crossings; full-wave rectified DC has the same gaps"
+ ]
+}

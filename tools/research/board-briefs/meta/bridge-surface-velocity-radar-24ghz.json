@@ -1,0 +1,79 @@
+{
+ "slug": "bridge-surface-velocity-radar-24ghz",
+ "title": "Bridge-rail radar for stream surface speed",
+ "domain": "sensors-specialty",
+ "summary": "Low-power bridge-mounted 24 GHz Doppler receiver board that computes stream surface velocity and reports through an external modem.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://rfbeam.ch/wp-content/uploads/dlm_uploads/2022/11/K-LC6_Datasheet.pdf",
+   "what": "module figures, 5 V version: 85 mA, 450 nV/rtHz IF noise and -50 dB supply rejection at 500 Hz, 2.5 V output offset, 80/12 degree beam"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Stream_gauge",
+   "what": "index velocity practice at gauging stations"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Radar_gun",
+   "what": "cosine effect on measured speed"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "low-noise-analog",
+  "mixed-signal",
+  "battery-ultra-low-power",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "The wanted signal is a 30-600 Hz quadrature pair in the flicker and hum region, and the duty-cycled supply that saves the battery can fake the measurement.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "10.5-15 V in; 5 V radar; 3.3 V logic; switched battery voltage out to modem",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "RFbeam K-LC6 or similar 24 GHz I/Q module"
+ ],
+ "good_design_must": [
+  "Radar 5 V rail with very low ripple and noise from 10 Hz to 1 kHz, within the module 4.8-5.2 V limits",
+  "Two like low-noise channels that block the module DC offset and keep I and Q far enough apart in phase at 30 Hz to give direction",
+  "Simultaneous sampling of I and Q with enough dynamic range to keep hum and rain from clipping",
+  "Any switching converter and duty cycle kept from beating into 30-600 Hz",
+  "Power gating of radar and analogue parts, with bias settling allowed for in the listening window",
+  "Tilt sensor referenced mechanically to the radar module",
+  "Surge and reverse protection on battery and RS-232, and a current-limited switched modem supply",
+  "Independent watchdog and clean restart from a slowly rising battery"
+ ],
+ "traps": [
+  "AC coupling corner near 30 Hz with loose capacitors, adding to the module's own quadrature error until direction is unreliable",
+  "Converter in pulse-skipping mode putting tones in band",
+  "Notching 60 Hz and so deleting a real river speed (about 0.5 m/s)",
+  "Modem supply switched on during a listening window"
+ ],
+ "length_band": "terse",
+ "idea_id": "sensors-specialty-21",
+ "left_open": [
+  "processor family",
+  "ADC and gain partition",
+  "whether gain is adjustable",
+  "flood-mode sampling",
+  "storage size",
+  "enclosure, radome and board outline",
+  "modem connector",
+  "real-time clock source",
+  "service or programming port"
+ ],
+ "arithmetic": [
+  "Doppler 2 x 24.15 GHz / c = 161 Hz per m/s along the beam; x cos 45 = 114 Hz per m/s of water: 0.3 m/s = 34 Hz, 5 m/s = 570 Hz",
+  "60 Hz corresponds to 0.53 m/s at 45 degrees",
+  "Tilt error 1 degree at 45 degrees = 1.7 % speed error, inside 5 %; needed only as a sag warning",
+  "Radar 5 V x 85 mA = 425 mW, 42 mA at 12 V at 85 %; plus about 10-15 mA electronics = 55 mA x 30/900 = 1.8 mA; leaves about 1 mA for sleep and computing",
+  "If a linear regulator drops 12 V to 5 V: 85 + 15 = 100 mA x 30/900 = 3.3 mA, over the limit",
+  "Board 3 mA x 21 days = 1.5 Ah of 7 Ah; modem extra, e.g. 150 mA for 1 min per hour = 2.5 mA, 1.3 Ah",
+  "Module noise 450 nV/rtHz in 10 Hz = 1.4 uV at 500 Hz, so tones of tens of microvolts are usable; 12 degree beam spreads the tone about +/-10 %, so the speed is the centre of a hump, not a single line",
+  "Module I/Q: 80-100 degrees and 3 dB typical imbalance; 3 dB alone limits image rejection to about 15 dB, still enough to tell direction, and firmware can correct it",
+  "80 degree beam across the stream lowers the mean radial speed by several percent; a fixed bias removed by the site calibration"
+ ],
+ "notes": "Radar module has no JLC stock; it is plugged in by hand. ADS131M02 (simultaneous 24-bit two channel) checked in stock."
+}

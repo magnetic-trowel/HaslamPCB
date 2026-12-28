@@ -1,0 +1,144 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Run with the standalone wheel's python -I. No board files or native tools required."""
+from contextlib import redirect_stdout
+from hashlib import sha256
+from importlib.metadata import distribution
+from importlib.util import find_spec
+from io import StringIO
+import json
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+
+# Two parallel rails. Exactly one editable segment and no zones to refill.
+BOARD = """(kicad_pcb (version 20260101)
+  (layers (0 "F.Cu" signal) (2 "B.Cu" signal))
+  (gr_rect (start 0 0) (end 17 10) (stroke (width 0.05) (type default))
+    (fill no) (layer "Edge.Cuts"))
+  (footprint "Terminal" (layer "F.Cu") (at 3 3)
+    (property "Reference" "J1") (property "Value" "Supply")
+    (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "VIN"))
+    (pad "2" smd rect (at 0 4) (size 1 1) (layers "F.Cu") (net "GND")))
+  (footprint "Terminal" (layer "F.Cu") (at 14 3)
+    (property "Reference" "U1") (property "Value" "Load")
+    (pad "1" smd rect (at 0 0) (size 1 1) (layers "F.Cu") (net "VIN"))
+    (pad "2" smd rect (at 0 4) (size 1 1) (layers "F.Cu") (net "GND")))
+  {tracks})"""
+VIN_ID = "14263410-08c5-444d-8d85-d7542ef9e4d1"
+TRACKS = f"""(segment (start 3 3) (end 14 3) (width 0.2) (layer "F.Cu")
+    (net "VIN") (uuid "{VIN_ID}"))
+  (segment (start 3 7) (end 14 7) (width 0.5) (layer "F.Cu")
+    (net "GND") (uuid "52942a80-ea5c-49ec-be3f-bad01253c4f0"))"""
+LOADS = {"VIN": {"J1.1": 1, "U1.1": -1}, "GND": {"U1.2": 1, "J1.2": -1}}
+CHECKS = {"preserve_nets": ["GND"], "compact_nets": []}
+
+
+def smoke(root, cli):
+    def save(name, data):
+        path = root / name
+        path.write_text(json.dumps(data, allow_nan=False), encoding="utf-8")
+        return path
+
+    def run(*args):
+        stream = StringIO()
+        with redirect_stdout(stream):
+            code = cli(list(map(str, args)))
+        assert code == 0, (code, stream.getvalue()[:500])
+        return json.loads(stream.getvalue())
+
+    board = root / "input.kicad_pcb"
+    board.write_text(BOARD.format(tracks=TRACKS), encoding="utf-8")
+    board.with_suffix(".kicad_pro").write_bytes(b"{}\n")
+    board.with_suffix(".kicad_dru").write_bytes(b"(version 1)\n")
+    original = {p: p.read_bytes() for p in root.iterdir()}
+    inventory = run(board, "--netlist")
+    assert {p[0] for p in inventory["parts"]} == {"J1", "U1"}
+    assert inventory["board_sha256"] == sha256(original[board]).hexdigest()
+
+    # Request a known width to make the staged result and comparison deterministic.
+    # Also require automatic trials to exercise the installed proposal modules.
+    loads = save("loads.json", LOADS)
+    checks = save("checks.json", CHECKS)
+    idea = save("idea.json", {"tracks": {VIN_ID: .4}})
+    report = run(board, "--loads", loads, "--checks", checks, "--pitch", ".25",
+                 "--refine", "--edit", idea, "--assist")
+    saved = save("run.json", report)
+    card = run("--report", saved, "--next")
+    assert card["largest_exclusive_stroke"]["direct_resize_mm"] == .4
+    assert card["build"]["copper_source"] == "assumed"
+    key = card["trial"]["id"]
+    trials = run("--report", saved, "--variant", "all")["trials"]
+    assert any(t["kind"] != "projected" for t in trials)
+    choice = run("--report", saved, "--variant", key)
+    assert choice["trial"]["edit"]["tracks"] == {VIN_ID: .4}
+
+    trial = root / "trial"
+    receipt = run(board, "--report", saved, "--variant", key, "--stage", trial)
+    changed = trial / receipt["board"]
+    assert receipt["refilled"] is False and receipt["pending"]
+    assert receipt["parent_sha256"] == inventory["board_sha256"]
+    assert receipt["board_sha256"] == sha256(changed.read_bytes()).hexdigest()
+    assert changed.read_bytes() == original[board].replace(b"(width 0.2)", b"(width 0.4)")
+    for suffix in (".kicad_pro", ".kicad_dru"):
+        assert changed.with_suffix(suffix).read_bytes() == original[board.with_suffix(suffix)]
+    spec = save("portfolio.json", dict(baseline="input", loads=LOADS, checks=CHECKS, pitch_mm=.25,
+                boards={"input": board.name, "trial": changed.relative_to(root).as_posix()}))
+    comparison = run("--portfolio", spec, "--actions")
+    loss = comparison["primary"]["probe_W"]
+    assert comparison["recommended"] == "trial" and max(loss["after"]) < min(loss["before"])
+    measured = save("comparison.json", run("--portfolio", spec))
+    card = run("--report", measured, "--next")
+    assert card == run("--portfolio", spec, "--next")
+    assert card["recommended"] == "trial" and card["primary"]["loss"] == "lower"
+    assert card["primary"]["saved_uW"] > 0
+    confirmed = run("--portfolio", spec, "--refine", "--next")
+    assert confirmed["recommended"] == "trial"
+    assert confirmed["refinement"]["requested_mm"] == [.25, .125, .0625]
+    assert set(run("--report", measured, "--summary")["rows"]) == {"input", "trial"}
+
+    draft = root / "draft.kicad_pcb"
+    draft.write_text(BOARD.format(tracks=""), encoding="utf-8")
+    request = save("settle.json", {"fixed": ["J1"], "requested": {"U1": [12, 3, 0]}, "limit": 1})
+    proposal = run(draft, "--settle", request, "--actions")["placement"]
+    assert proposal["alternatives"][0]["place"] == {"U1": [12, 3, 0]}
+    next_pose = run(draft, "--settle", request, "--next")
+    assert next_pose["placement_id"] == proposal["alternatives"][0]["id"] and next_pose["split_nets"] == 2
+    orientation = save("orientation.json", {"orientation": {"U1": {
+        "side": "F", "angle_deg": 0, "confidence": "declared", "source": "fixture"}}})
+    blocked = save("rotated.json", {"fixed": ["J1"], "requested": {"U1": [11, 4, 90]}, "limit": 1})
+    stream = StringIO()
+    with redirect_stdout(stream):
+        assert cli([str(board), "--intent", str(orientation), "--settle", str(blocked), "--next"]) == 1
+    result = json.loads(stream.getvalue())
+    assert "trial" not in result and result["witness"]["kind"] == "orientation"
+    feed = ["VIN", "J1.1", "U1.1"]
+    loop = save("reversed.json", {"loops": {"drive": {"drive": [feed, ["GND", "J1.2", "U1.2"]]}}})
+    stream = StringIO()
+    with redirect_stdout(stream):
+        assert cli([str(board), "--checks", str(loop), "--next"]) == 1
+    assert "leg direction" in json.loads(stream.getvalue())["blocked_measurements"][0]["error"]
+    assert all(p.read_bytes() == data for p, data in original.items())
+
+
+def main():
+    if not sys.flags.isolated or not __debug__:
+        raise SystemExit("use python -I with assertions enabled")
+    for dependency in ("haslam", "pcbnew", "ortools", "numba", "optuna"):
+        assert find_spec(dependency) is None, dependency
+
+    def block(event, params):
+        if event in ("subprocess.Popen", "socket.connect", "os.system"):
+            raise RuntimeError(event)
+    sys.addaudithook(block)
+
+    dist = distribution("haslam-review")
+    entry, = dist.entry_points.select(group="console_scripts", name="haslam-review")
+    with TemporaryDirectory() as directory:
+        smoke(Path(directory), entry.load())
+    print(f"haslam-review {dist.version} passed offline netlist, edit, staging, comparison and placement checks")
+
+
+if __name__ == "__main__":
+    main()

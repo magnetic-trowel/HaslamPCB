@@ -1,0 +1,83 @@
+{
+ "slug": "battery-free-latching-valve-node",
+ "title": "Battery-free solar node for one latching irrigation valve",
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-07",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Solar and supercapacitor node that sleeps at microamps, talks every ten minutes and fires 9 V or 24 V latching-valve pulses with a guaranteed close.",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/205577-supercapacitor-solar-iot-for-high-power-actuation",
+   "what": "Opened: 2 x 22 F, burst ratings, 0.55 J per actuation, and the stuck H-bridge failure below 2.7 V"
+  },
+  {
+   "url": "https://hackaday.com/2026/04/28/2026-green-powered-challenge-supercapacitor-enables-high-power-iot/",
+   "what": "Opened: comment on supercapacitor ageing at high voltage"
+  },
+  {
+   "url": "https://www.rainbird.com/sites/default/files/media/documents/2026-07/d42606_-_irrigation_valve_solenoids.pdf",
+   "what": "Opened: 9 V DC latching solenoid, 4.5 ohm coil, 6.5-7.1 V minimum, 400 mA inrush stated"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8231a.pdf",
+   "what": "Opened: 4.5 V minimum supply and 1 uA sleep current only in the valid supply range"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "power-boost",
+  "battery-ultra-low-power",
+  "inductive-load",
+  "rf-2g4",
+  "harsh-environment"
+ ],
+ "distinct_because": "A 14 W pulse stage and a 10 uA sleep budget share one sagging store, and the pulse stage must be provably unpowered at every storage voltage.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "Solar 0-7.5 V; store 0-5.0 V; 3.3 V; 9 V or 24 V pulses",
+ "max_current_A": 7,
+ "named_parts": [
+  "ESP32-C3 module (ESP32-C3-MINI-1, in stock at JLCPCB)",
+  "2 x 22 F 2.8 V supercapacitors"
+ ],
+ "good_design_must": [
+  "Load disconnect that removes supply from bridge and boost, with a default-off state from 0 V",
+  "Boost able to draw 5-7 A from a 2.9 V store, still regulating as cell ESR pulls its input to about 2.3 V, or a local reserve that covers the pulse",
+  "Pulse rail discharged into a defined state after each pulse",
+  "Overvoltage limit at 5.0 V for the pair and balancing drawing about a microamp or two",
+  "Charger that starts into a zero-volt store and does not discharge it into the panel at night",
+  "3.3 V supply that regulates with the store both above and below 3.3 V, with low quiescent current",
+  "Inductive energy of the coil and 10 m cable recirculated safely",
+  "Low-leakage surge parts at field terminals; antenna clear of panel, capacitors and copper",
+  "Meter pulses counted without waking the ESP32-C3 for each one, and no steady pull-up current of note when the contact rests closed"
+ ],
+ "traps": [
+  "Relying on the bridge sleep pin instead of removing its supply",
+  "Resistive balancing that costs more than the sleep budget",
+  "Voltage divider and TVS leakage left out of the budget",
+  "Ignoring capacitor ESR at -20 C, which collapses the boost input at 2.9 V",
+  "Waking the processor for every meter pulse, which costs more energy than the whole store"
+ ],
+ "left_open": [
+  "charging method and maximum power tracking",
+  "balancing scheme",
+  "one adjustable or two fixed pulse voltages",
+  "pre-charged pulse capacitor or direct boost",
+  "bridge type and wire fault detection",
+  "supervisor thresholds and board size"
+ ],
+ "arithmetic": [
+  "11 F: 0.5 x 11 x (5.0^2 - 2.9^2) = 91 J; 73 J with capacity 20 % low",
+  "9 V x 1.5 A = 13.5 W; 24 V x 0.5 A = 12 W; at 85 % and 2.9 V input = 5.5 A",
+  "Pulse 13.5 W x 0.1 s / 0.85 = 1.6 J; ten = 16 J",
+  "Sleep 10 uA x 4 V x 259200 s = 10.4 J",
+  "432 wakes x 40 mJ = 17 J (about 0.1 s near 100 mA)",
+  "Cell leakage assumed 20 uA x 4 V x 259200 s = 21 J; sum about 64 J, under 73 J",
+  "Stuck bridge at 250 uA x 4 V x 3 days = 259 J, several times the store",
+  "Source measured 0.55 J per one-second actuation; the datasheet 4.5 ohm coil would allow up to 2 A at 9 V, so energy uses the 1.5 A case",
+  "Cell ESR about 28 mohm maximum each (22 F class), pair 56 mohm, taken as 84 mohm at -20 C: 15.9 W from 2.9 V open circuit needs 6.8 A at 2.3 V. At end of life (twice the ESR) the cold limit is about 12.5 W, so the brief asks for this with new cells",
+  "Meter: 2 pulses/s x 259200 s = 518400 pulses; at an assumed 1 mJ per wake that is 518 J, so counting must stay outside the processor"
+ ]
+}

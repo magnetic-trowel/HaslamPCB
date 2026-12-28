@@ -1,0 +1,71 @@
+{
+ "slug": "four-coil-tractor-valve-amplifier",
+ "title": "Proportional valve amplifier for joystick conversions on older tractors",
+ "domain": "motor-stepper-dc",
+ "summary": "Sealed 12/24 V four-coil current-regulated proportional valve driver with dither, dual joystick inputs, CAN and two independent shutdown paths.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-TLE82453-3SA-DS-v01_00-EN.pdf",
+   "what": "integrated three-channel driver: 1.5 A, 11-bit, dither, 8-17 V nominal load supply, extended to 40 V with parameter deviation"
+  },
+  {
+   "url": "https://www.bucherhydraulics.com/datacat/files/Katalog/Sonstige/PWM-1400_520-P-110020-en.pdf",
+   "what": "commercial valve driver: 9-32 V supply, dither 30-150 Hz and 0-500 mA pk-pk"
+  },
+  {
+   "url": "https://www.wandfluh.com/fileadmin/user_upload/Wandfluh/Products/Components/DataSheets/Englisch/1.13%20Electronics%20and%20electro-accessoories%20for%20proportional%20valves/1_13_100_e.pdf",
+   "what": "12/24 V amplifier ranges, coil currents up to 2.3 A, two-solenoid operation"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "inductive-load",
+  "safety-interlock",
+  "precision-adc",
+  "harsh-environment",
+  "rs485-can"
+ ],
+ "distinct_because": "Accurate average current with superimposed dither must coexist with provable two-path shutdown that also defeats harness shorts, on both 12 and 24 V vehicles without alternator clamping.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "6-32 V vehicle, 200 V surge; 5 V, 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Switching elements on both sides of each coil (or equivalent) so a short of either wire to battery or chassis can be interrupted",
+  "The two cut-off paths have independent control, one not depending on the processor, and each has readback for the start-up test",
+  "Current sensing valid during both drive and freewheel phases so the true average is measured, with synchronous sampling or averaging over whole dither periods",
+  "Input stage rated for 100/200 V surge by disconnection or adequately sized clamping; downstream parts rated above the let-through",
+  "Reverse-battery protection with a voltage drop low enough to reach 1.5 A in a hot coil at 12 V",
+  "Enable switch acts in hardware on the coil supply",
+  "Outputs default off through cranking, reset and brown-out",
+  "Protected, individually monitored joystick supply, with joystick return separate from coil return and tracks measured ratiometrically"
+ ],
+ "traps": [
+  "Low-side switching only, so a wire chafed to chassis turns the valve on",
+  "Choosing an integrated 12 V-class solenoid driver that is out of its specified range at 24 V",
+  "Small TVS expected to absorb an unsuppressed load dump",
+  "Freewheel current bypassing the sense element, so the average reads wrong"
+ ],
+ "left_open": [
+  "output topology and PWM frequency",
+  "surge disconnect or clamp",
+  "processor and watchdog arrangement",
+  "connector family",
+  "CAN isolation"
+ ],
+ "arithmetic": [
+  "5 ohm x (1 + 0.0039 x 100) = 6.95 ohm hot; x 1.5 A = 10.4 V, leaving 1.6 V at 12 V for wiring, switches, sensing and reverse protection (about 1.0 ohm)",
+  "Dither at 1.5 A hot: 0.15 A peak x 6.95 ohm = 1.0 V resistive, and at 150 Hz with about 30 mH (estimate) 4.2 V inductive in quadrature, so about 14.8 V peak: full dither is impossible at 12 V and the brief lets it shrink",
+  "5 m x 2 of 1 mm2 wire is about 0.17 ohm, 0.26 V at 1.5 A",
+  "Two coils: 3 A maximum output current; copper loss 2 x 1.5^2 x 6.95 = 31 W, in the coils rather than the box",
+  "Shorted transistor at 24 V into a cold coil: 4.8 A",
+  "2 % of 1.5 A = 30 mA, 100 mA limit = 6.7 % of full scale; 11 bits over 1.5 A = 0.73 mA per step",
+  "Coil time constant of the order of 30 mH / 5 ohm = 6 ms (estimate), well inside 100 ms",
+  "100 V and 200 V surge figures are rounded from recalled ISO 16750-2 unsuppressed load dump levels, not opened here"
+ ],
+ "length_band": "medium",
+ "idea_id": "motor-stepper-dc-11"
+}

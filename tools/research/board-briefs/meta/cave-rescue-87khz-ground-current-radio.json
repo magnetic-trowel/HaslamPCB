@@ -1,0 +1,78 @@
+{
+ "slug": "cave-rescue-87khz-ground-current-radio",
+ "title": "Through-rock voice radio for a cave rescue team, 87 kHz",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-01",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "87 kHz upper-sideband earth-current voice transceiver board for cave rescue, compatible with ageing existing sets, running from a 12 V LiFePO4 pack.",
+ "sources": [
+  {
+   "url": "http://bcra.org.uk/creg/heyphone/",
+   "what": "existing open design is unsupported and no longer recommended for construction; about 50 sets issued"
+  },
+  {
+   "url": "http://bcra.org.uk/creg/heyphone/pdf/heyphone-usermanual.pdf",
+   "what": "87 kHz USB, 2.6 kHz bandwidth, 0.1 uV useful sensitivity, 300 ohm minimum earth antenna, 60 mA receive, 250 mA average transmit, box size"
+  },
+  {
+   "url": "http://bcra.org.uk/creg/heyphone/pdf/heyphone-techmanual.pdf",
+   "what": "about 3.8 W typical amplifier output, occupied range 87-89.6 kHz, end-of-transmission tone and beacon reasoning, earth wire practice"
+  },
+  {
+   "url": "http://bcra.org.uk/creg/heyphone/introduction.html",
+   "what": "earth electrodes 25-100 m apart; suggestion that a DSP-based radio would cut parts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Through-the-earth_mine_communications",
+   "what": "which systems share 87 kHz upper sideband"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "surge-esd",
+  "audio-analog"
+ ],
+ "distinct_because": "The same two ground stakes are a transmit load of unknown resistance at tens of volts and a sub-microvolt receive source, in a box that also holds the converters and audio.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "10-14.6 V in; low-voltage analogue and logic rails; up to 75 V RMS at the output",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Transmit upper sideband from an 87 kHz suppressed carrier within 10 Hz, unwanted sideband at least 40 dB down",
+  "Deliver 5 W peak from 100 ohm to 1 kohm with any matching selectable by the operator, held to 75 V RMS and undamaged by an open or short circuit",
+  "Front-end noise low enough that a 300 ohm source limits sensitivity, with preselection against 50 Hz harmonics and 77.5 kHz",
+  "Protect the receiver from both its own transmitter and surges on the wires, with energy handled before the changeover element",
+  "Plan converter and clock frequencies so that no harmonic or intermodulation product falls in 87-90 kHz, or use linear supplies in receive",
+  "Keep receive drain near 60-80 mA from 12 V",
+  "Protect the battery input against reversal with little drop at 10 V",
+  "Cover microvolt to many-millivolt inputs with gain control that recovers quickly after transmitting"
+ ],
+ "traps": [
+  "Choosing a buck whose light-load mode wanders through the receive band",
+  "Clamp diodes whose noise or leakage spoils the receiver, or that conduct on strong mains pickup and cause intermodulation",
+  "Transformer saturation or a peak voltage hazard when a stake wire falls off",
+  "Receiver gain control that stays pinned for seconds after transmit"
+ ],
+ "left_open": [
+  "analogue phasing or DSP sideband generation",
+  "power amplifier class",
+  "matching ratios",
+  "transmit/receive switching device",
+  "supply architecture",
+  "AGC method",
+  "board-side connectors for the panel wiring"
+ ],
+ "arithmetic": [
+  "5 W into 100 ohm = 22 V RMS, 0.22 A; into 1 kohm = 71 V RMS, 0.07 A, under the 75 V limit; at 3 kohm the limit gives 1.9 W",
+  "Thermal noise of 300 ohm in 2.6 kHz = 0.11 uV open circuit, so 0.2 uV is about 5 dB above the source limit before receiver noise",
+  "24 h x (0.9 x 0.08 A + 0.1 x 0.5 A) = 2.9 Ah, against about 4.2 Ah usable at 70 % of 6 Ah when cold",
+  "5 W peak at 40 % overall efficiency from 10 V = 1.25 A, plus overhead under 2 A",
+  "10 Hz at 87 kHz = 115 ppm, within an ordinary crystal"
+ ]
+}

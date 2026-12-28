@@ -1,0 +1,81 @@
+{
+ "slug": "foucault-pendulum-magnet-drive",
+ "title": "Self-adjusting magnet drive for a museum Foucault pendulum",
+ "domain": "wildcards",
+ "idea_id": "wildcards-04",
+ "length_band": "medium",
+ "summary": "Replacement controller that times and regulates a ring electromagnet from two crossed light beams to hold a Foucault pendulum at constant amplitude.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/05/02/debugging-a-stopped-foucault-pendulums-electronics/",
+   "what": "Read: museum pendulum stopped after building work, cured by re-adjusting the knobs; comments ask for automatic feedback"
+  },
+  {
+   "url": "https://www.academypendulums.com/pdf/1_Pend_inst_manual03.pdf",
+   "what": "Read: crossed photo beams, magnet about 100 ohm, 250-300 mA, magnet on at centre and off at end of swing, 20 min between adjustments, fault list"
+  },
+  {
+   "url": "https://www.academypendulums.com/pdf/Mark2PendulumOwnersManual.pdf",
+   "what": "Read: time-on control stabilises cable wobble, tone while energised, half an hour to stabilise"
+  },
+  {
+   "url": "https://www.academypendulums.com/pdf/Mark2arc_spec.pdf",
+   "what": "Read: 235 lb ball, 1/8 inch cable, 20-100 ft, 2-5 degree swing, logic panel up to 50 ft away, 122 F maximum"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Foucault_pendulum",
+   "what": "Read: air damping, electromagnetic drives, change to elliptical swing"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "mixed-signal",
+  "emi-sensitive",
+  "photodiode",
+  "long-cable"
+ ],
+ "distinct_because": "The sensed event is a 200 ms analogue shadow whose midpoint matters to milliseconds, and the actuator switching beside it can corrupt both the reading and the physics.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "48 V in; 5 V, 3.3 V",
+ "max_current_A": 0.35,
+ "named_parts": [],
+ "good_design_must": [
+  "Closed-loop coil current from 100 to 350 mA at 48 V with a hot coil near 120 ohm",
+  "Controlled demagnetising path sized for the stored energy (about 0.2 J at 3 H) and voltage, current gone in 50 ms",
+  "Modulated or otherwise ambient-tolerant beams with both edges timed to give the centre and the dwell time",
+  "Each beam usable alone, and recognition of a beam blocked for long periods as normal geometry, not automatically a fault",
+  "Receiver inputs filtered and protected for 15 m cables run beside the coil leads; blanking or synchronous detection around coil switching",
+  "Learned settings kept in non-volatile memory and watchdog fail-safe that leaves the coil off",
+  "Isolated relay contact that signals the fault also when the board is dead",
+  "Long-life capacitors and thermal margin at 50 C ambient"
+ ],
+ "traps": [
+  "Triggering on the leading edge of the shadow, which fires the magnet early by half the crossing time",
+  "A plain freewheel diode: L/R of about 30 ms lets current persist beyond 100 ms into the return swing",
+  "Clamp voltage exceeding the driver rating, or a long-lead coil disconnect with no energy path",
+  "A fast amplitude loop that hunts, because the pendulum answers over half an hour"
+ ],
+ "left_open": [
+  "analogue or digital centre detection",
+  "linear or switching coil current regulation",
+  "turn-off clamp",
+  "display type",
+  "processor",
+  "whether ellipse growth is reported",
+  "emitter and receiver parts",
+  "connectors and board size"
+ ],
+ "arithmetic": [
+  "T = 2 pi sqrt(L/g): 4.9 s at 6 m, 7.8 s at 15.2 m, 11.0 s at 30 m",
+  "At 15.2 m and 3.5 degrees the ball peaks at 0.75 m/s; 0.3 m below the pivot the cable moves 14.7 mm/s and 3.2 mm takes 217 ms; 23 mm/s at 6 m, 10 mm/s at 30 m",
+  "2 % of 217 ms = 4 ms dwell-time resolution",
+  "120 ohm hot x 0.35 A = 42 V, inside 48 V with driver headroom",
+  "0.3 A^2 x 100 ohm = 9 W while on, about half the time",
+  "Turn-off with 48 V reverse, 3 H, 0.3 A: under 19 ms; plain diode L/R = 30 ms, several time constants needed",
+  "The idea spoke of amps; the maker's manual shows about 0.3 A, so the brief uses that. Inductance is an assumption",
+  "Coil at 127 ohm (about 90 C) x 0.35 A = 44.5 V, still inside 48 V; 3 H then takes about 60 ms to reach full current"
+ ]
+}

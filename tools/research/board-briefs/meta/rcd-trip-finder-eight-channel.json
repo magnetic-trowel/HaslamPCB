@@ -1,0 +1,75 @@
+{
+ "slug": "rcd-trip-finder-eight-channel",
+ "title": "Eight-way leakage logger for finding what trips the RCD",
+ "domain": "mains-offline",
+ "summary": "Eight-channel residual-current logger that splits resistive from capacitive leakage and captures the waveform of the circuit that trips an RCD.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.fluke.com/en-gb/learn/blog/clamps/leakage-current-measurement-basics",
+   "what": "leakage has resistive and capacitive parts, filters add milliamps, random RCD trips, clamps need to read below 0.1 mA"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Residual-current_device",
+   "what": "30 mA / 40 ms ratings, device types, nuisance trips from deteriorated heaters"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010237",
+   "what": "mA-level AC/DC residual sensing; shows that DC needs a different sensor"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "isolation-signal",
+  "mixed-signal",
+  "creepage",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Phase-true separation of resistive leakage at tens of microamps on eight CT channels, with amp-level overload survival and supply loss at the moment of the event.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; 3.3 V digital and analog; 230 VAC reference input",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-burden CT termination (transimpedance or small burden with low-noise gain) so magnetising phase error stays small and stable; total phase error after calibration under about 1.4 degrees",
+  "Simultaneous sampling of eight currents and the voltage, 4 kS/s or faster with antialias filters matched in phase",
+  "Per-channel gain and phase calibration storage",
+  "Reinforced isolation of the 230 V reference with proper creepage and a fused, surge-rated input",
+  "Input clamps that carry 1 A rms for 100 ms without injecting current into neighbours or shifting the analog reference",
+  "Energy storage with charging control and power-fail detection for 60 s of running and a clean card write",
+  "RTC backup independent of the main hold-up store",
+  "Pre-trigger buffer sized for nine channels over 1.5 s",
+  "Switching converter noise kept out of the CT inputs"
+ ],
+ "traps": [
+  "Large burden resistor giving several degrees of level-dependent phase error",
+  "Clamp leakage or capacitance corrupting the 50 nA signal",
+  "Logger dies with the RCD and loses the event",
+  "Multiplexed ADC whose channel skew is mistaken for phase"
+ ],
+ "length_band": "long",
+ "idea_id": "mains-offline-11",
+ "left_open": [
+  "CT input topology and one or two gain ranges",
+  "ADC",
+  "voltage isolation method",
+  "hold-up by cell or supercapacitor",
+  "processor",
+  "CT connector type",
+  "how unplugged transformers are detected"
+ ],
+ "arithmetic": [
+  "50 uA / 1000 = 50 nA; 100 mA -> 100 uA; 300 mA peak -> 300 uA peak",
+  "230 V / 1 Mohm = 0.23 mA; 230 x 2pi x 50 x 10 nF = 0.72 mA",
+  "sin(1 deg) x 2 mA = 35 uA",
+  "1000 A / 1000 = 1 A secondary for 100 ms",
+  "300 mA peak to 20 uA is 84 dB: inside a 24-bit converter, tight for 12 bits",
+  "Pre-trigger buffer: 9 channels x 3 bytes x 8 kS/s x 1.5 s = 324 kB (162 kB at 4 kS/s)",
+  "Log: 8 channels x 16 bytes x 604800 s = 77 MB a week",
+  "Hold-up: about 1 W x 60 s = 60 J, e.g. 10 F from 5 V to 3 V = 80 J before converter loss",
+  "50 uA in-step error beside 2 mA capacitive = asin(0.025) = 1.4 degrees total phase budget"
+ ]
+}

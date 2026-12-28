@@ -1,0 +1,70 @@
+{
+ "slug": "knitting-machine-solenoid-controller",
+ "title": "Replacement controller for a 1980s electronic knitting machine",
+ "domain": "src-niche-hobbies",
+ "summary": "In-case replacement board driving 16 selector solenoids in time with a hand-pushed carriage, with analog end sensors and USB or Wi-Fi patterns.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/AllYarnsAreBeautiful/ayab-hardware/main/README.md",
+   "what": "Read: the shield does not fit inside, so the machine stays open; later in-case replacements exist"
+  },
+  {
+   "url": "https://github.com/AllYarnsAreBeautiful/ayab-hardware",
+   "what": "Read design files only for machine facts: 26 W machine supply, about 130 mA per solenoid, about 285 x 48 mm slot, harness functions; circuit not reused; also harness plug sizes and pin functions of one 1980s machine (10, 8, 10 and 3 way), simplified in the brief to one analog signal per end sensor"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "mixed-signal",
+  "mechanical-constraint",
+  "dense-connector-pinout",
+  "rf-2g4",
+  "usb-fs"
+ ],
+ "distinct_because": "Release time of 16 solenoids and analog end-sensor integrity on a shared, ageing harness set stitch accuracy, on a long board fixed by an old case.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "12-16 V unregulated in; 5 V sensors, 3.3 V logic",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "16 low-side switches each good for 130 mA with all on (2.1 A total) and thermal margin",
+  "Flyback clamp above the supply so release is fast, within driver ratings",
+  "Solenoid return separated from sensor reference and measurement made tolerant of remaining ground shift",
+  "Both end sensors reach an ADC or multi-level detector, scaled from 5 V",
+  "Encoder inputs filtered and level shifted without losing edges at 1 m/s",
+  "Hardware default-off and a watchdog or timeout disabling all solenoids",
+  "Wi-Fi antenna at a clear board edge, USB at the right-hand end",
+  "Input tolerates 16 V idle plus margin and USB may be connected with the machine on or off",
+  "Assembly with mated plugs stays under 15 mm, which rules out tall upright capacitors and some module and header choices"
+ ],
+ "traps": [
+  "Freewheel diode to the supply only, giving slow release and wrong needles",
+  "Driver package run at total current it cannot dissipate with all channels on",
+  "Treating end sensors as digital switches",
+  "Sensor ground sharing the solenoid return to the power plug"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-niche-hobbies-07",
+ "left_open": [
+  "MCU or wireless module",
+  "driver type and clamp voltage",
+  "regulators",
+  "input surge and reverse protection",
+  "USB isolation or not",
+  "sensor supply filtering",
+  "order of the plugs along the edge, exact mating header series",
+  "power connector",
+  "whether to add a beeper"
+ ],
+ "arithmetic": [
+  "16 x 130 mA = 2.08 A; x 12 V = 25 W, consistent with the 26 W machine rating",
+  "4.5 mm / 1 m/s = 4.5 ms per needle, 222 needles/s",
+  "Sensor 2 V +/-1 V = 1 to 3 V, usable with a 12-bit ADC after light scaling",
+  "16 V idle and 12 V loaded is a customer-stated range, an engineering estimate for an unregulated supply; the sensor levels are likewise estimates",
+  "Slot height of 15 mm is a chosen figure, not a published one: about 10 mm for a mated 2.5 mm pitch plug plus 1.6 mm board leaves about 3 mm under the board",
+  "All 16 solenoids (25 W) plus logic and Wi-Fi (1-2 W) slightly exceeds the 26 W machine rating; brief peaks only, since a pattern rarely selects all 16, and USB can carry the logic"
+ ]
+}

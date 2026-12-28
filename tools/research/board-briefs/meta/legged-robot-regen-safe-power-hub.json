@@ -1,0 +1,75 @@
+{
+ "slug": "legged-robot-regen-safe-power-hub",
+ "title": "Power hub for a twelve-motor walking robot",
+ "length_band": "medium",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-17",
+ "audience": "professional",
+ "summary": "18-50 V, 45 A continuous bidirectional power hub with soft-start, six protected outputs, CAN-FD metering and an autonomous bus limiter for loss of the battery during regeneration.",
+ "sources": [
+  {
+   "url": "https://github.com/mjbots/power_dist",
+   "what": "README opened: existing hub, 10-44 V, 45 A/90 A, six XT30, 4000 uF, 300 uA, 80 x 50 mm"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mjbots/power_dist/master/docs/reference.md",
+   "what": "Opened: pre-charge states, delayed shutdown, energy metering over CAN-FD"
+  },
+  {
+   "url": "https://blog.mjbots.com/2019/11/04/flux-braking-with-the-moteus-controller/",
+   "what": "Opened: suspected battery protection disconnect during regeneration, voltage spike, then loss of all power"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "hot-swap",
+  "thermal",
+  "safety-interlock",
+  "rs485-can",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The switch must carry 90 A out, take braking current back, and the board must become the energy sink within about a millisecond when the battery vanishes, with only 7.6 V between full charge and drive fault.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "18-50.4 V bus, limited below 58 V; gate supply, 5 V, 3.3 V",
+ "max_current_A": 90,
+ "named_parts": [
+  "STM32G4 family",
+  "XT90",
+  "XT30"
+ ],
+ "good_design_must": [
+  "Block in both directions when off (back-to-back switch) and keep conduction loss to a few watts at 45 A",
+  "Pre-charge element sized for 5.1 J plus repeated attempts into a short, with time limit and cool-down enforced in hardware or by energy sizing",
+  "Bus limiter with a threshold above 50.4 V plus tolerance and full absorption below 58 V, reacting well inside 1 ms",
+  "Limiter runs from the bus itself without firmware, and has a timeout or thermal limit",
+  "Resistor value low enough for 1.2 kW below 58 V (about 2.8 ohm or less) with the switch rated for that peak current",
+  "Power semiconductors rated clear of 63 V with switching overshoot, so 80-100 V class",
+  "Bidirectional current sensing up to 90 A with 2 % accuracy and Kelvin connection",
+  "Housekeeping supply fed from either side of the switch and under 300 uA total when off"
+ ],
+ "traps": [
+  "Relying on a TVS diode to absorb 120 J",
+  "Starting the soft-start MOSFETs in linear mode without checking safe operating area at 50 V into a short",
+  "Powering the logic from the battery side only, so it dies in the event",
+  "Per-output electronic switches that only block one way, so a braking leg feeds a short on another"
+ ],
+ "left_open": [
+  "brake resistor value and rating",
+  "fuse or electronic protection per output",
+  "pre-charge topology",
+  "current sensing method",
+  "limiter topology and threshold",
+  "copper weight and heat path"
+ ],
+ "arithmetic": [
+  "0.5 x 4 mF x 50.4^2 = 5.08 J dissipated in the charging element; over 0.5 s about 10 W average",
+  "Headroom in the drive capacitors: 0.5 x 4 mF x (58^2 - 50.4^2) = 1.65 J; at 1.2 kW that is 1.4 ms",
+  "1.2 kW x 100 ms = 120 J into the resistor",
+  "Return current 1.2 kW / 50.4 V = 24 A, or 67 A at the 18 V minimum: above the 45 A continuous rating but inside the 90 A path for short braking events; 57 V squared / 1.2 kW = 2.7 ohm maximum; peak current about 21 A",
+  "45 A squared x 1 milliohm = 2 W; 90 A for 1 s = 8 W",
+  "300 uA x 720 h = 0.22 Ah per month",
+  "Four legs x 15 A = 60 A exceeds 45 A total: legs are not all at full continuous load together, hub total governs"
+ ]
+}

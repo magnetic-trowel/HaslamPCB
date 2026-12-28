@@ -1,0 +1,72 @@
+{
+ "slug": "hdmi-arc-old-amplifier-adapter",
+ "title": "HDMI ARC adapter for amplifiers that predate HDMI",
+ "domain": "audio-digital",
+ "idea_id": "audio-digital-04",
+ "length_band": "short",
+ "summary": "Small always-on adapter that negotiates HDMI ARC and CEC with a TV and gives an old amplifier volume-controlled line level, S/PDIF and a 12 V trigger.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/HDMI",
+   "what": "ARC on HEAC+/HPD pins, stereo PCM and Dolby over ARC, CEC single wire, DDC read by the source"
+  },
+  {
+   "url": "https://www.ap.com/news/more-about-arc",
+   "what": "ARC is IEC 60958 presented at the source connector, single and common modes, needs CEC and EDID for negotiation"
+  },
+  {
+   "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/eARC-spec.docx",
+   "what": "search result only: ARC amplitude 400 mV peak to peak"
+  },
+  {
+   "url": "https://e2e.ti.com/support/audio-group/audio/f/audio-forum/1323629/dir9001-decoding-s-pdif-signal-from-hdmi-arc",
+   "what": "search result only: a DIY attempt to decode ARC where the TV would not start sending until the interface circuit was changed"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "audio-digital",
+  "audio-analog",
+  "surge-esd",
+  "level-shifting",
+  "mixed-signal"
+ ],
+ "distinct_because": "Audio flows backwards into the source end of an HDMI link, so a tiny audio board has to supply the full source-side handshake and share a floating TV ground with a quiet analog output.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V, 12 V trigger",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Supplies current-limited 5 V (at least 55 mA, within the HDMI source window of about 4.8-5.3 V even when the USB charger sags) on the HDMI connector and senses hot plug from the TV",
+  "Reads EDID over DDC with 5 V tolerant or shifted lines to learn the physical address used on CEC",
+  "Receives single-mode ARC on the utility pin with AC coupling, correct termination and a receiver able to slice about 400 mV",
+  "Low-capacitance ESD protection on ARC, CEC, DDC, HPD and 5 V",
+  "CEC input stays high impedance when unpowered, with no pull-up path into a dead rail",
+  "Bitstream (non-PCM) flag forces a hardware or firmware mute before the DAC",
+  "S/PDIF output delivers 0.5 V peak to peak into 75 ohm",
+  "12 V trigger is current limited and generated only when needed"
+ ],
+ "traps": [
+  "Acting as a sink: waiting for 5 V from the TV, so ARC never starts",
+  "ESD diodes or pull-ups back-powering the board or clamping CEC when the charger is unplugged",
+  "HDMI ground current sharing the analog output return",
+  "Passing Dolby data to the DAC as audio"
+ ],
+ "left_open": [
+  "receiver chip or MCU decoding",
+  "how volume is applied to the line output and whether S/PDIF is left at fixed level",
+  "isolation or ground-current strategy",
+  "CEC controller",
+  "board outline"
+ ],
+ "arithmetic": [
+  "48 kHz x 64 bits = 3.072 Mb/s, biphase cells at 6.144 MHz",
+  "5 V budget: HDMI 5 V 55 mA + trigger 12 V x 50 mA / 0.85 = 0.71 W (141 mA) + electronics about 100 mA = about 300 mA, under 500 mA",
+  "Standby 0.5 W at 5 V = 100 mA; MCU and HDMI 5 V need about 70 mA worst case with the trigger and audio off",
+  "95 dB below 2 V RMS = 36 uV RMS",
+  "Idea corrected: an old amplifier has no digital input or volume control, so line output with controlled level was added and I2S dropped"
+ ]
+}

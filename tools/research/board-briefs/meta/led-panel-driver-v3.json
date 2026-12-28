@@ -1,0 +1,101 @@
+{
+ "slug": "led-panel-driver-v3",
+ "title": "Four-channel constant-current driver for a machine-vision light bar",
+ "domain": "families",
+ "summary": "Four independent 0.4 A constant-current LED channels from 24 V, each with 0-10 V analog dimming, for a zoned machine-vision light bar.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://qualitymag.com/articles/96210-the-importance-of-lighting-control",
+   "what": "why constant-current control beats voltage drive for vision lights; PWM dimming interacting with microsecond exposures; long cables spoiling pulse edges; overdrive needing controlled duty"
+  },
+  {
+   "url": "https://vision-systems.com/home/article/16739383/when-to-invest-in-led-strobe-controllers",
+   "what": "continuous versus strobed operation, heat, and overdriving at short duty with an example 250 us exposure"
+  },
+  {
+   "url": "https://ti.com/lit/pdf/sszt704",
+   "what": "machine-vision LED control design targets: 200 mA to 2.4 A, 40 W pulse power, strobe with isolated trigger, 15 W input power limit"
+  },
+  {
+   "url": "https://downloads.cree-led.com/files/ds/x/XLamp-XML2.pdf",
+   "what": "high-power white emitter forward voltage: 2.72 typ / 3.15 max V at 0.7 A, 2.84 V typ at 1.5 A, 3.02 V typ at 3 A, 3 A maximum continuous"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92515.pdf",
+   "what": "a 2 A buck LED driver with analog dimming aimed at machine vision, so the 24 V base is buildable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92692-q1.pdf",
+   "what": "an LED controller supporting step-up/down topologies with analog dimming, LED current sense and open-drain fault, so the overlapping-input case is buildable"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "led-high-power",
+  "industrial-24v",
+  "emi-source",
+  "dense-connector-pinout",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Four switching current sources must fit a 110 x 40 mm slot-in board without modulating one another.",
+ "size_class": "L",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "21-27 V in; 10.5-13.5 V LED string; 0-10 V and 10-30 V signals",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Uses four step-down constant-current channels rated with margin above 27 V plus live plug-in ringing",
+  "Senses each string so that any bar wire shorted to the supply return leaves no uncontrolled current path",
+  "Dims each channel by its DC current level, with accuracy kept at 10 % (40 mA)",
+  "Reads all four 0-10 V signals with 0.3 V between the signal common and the power return rejected",
+  "Limits output capacitor energy or controls restart so a hot re-plugged bar sees no damaging current spike",
+  "Filters switching ripple and common-mode noise at the bar connector",
+  "Provides a copper path from the hot parts to the box floor or edges for about 2.4 W",
+  "Power and signal connectors on one 40 mm end, bar connector on the other, slot strips clear and parts under 15 mm",
+  "A fault or step in one channel leaves the others regulated"
+ ],
+ "traps": [
+  "PWM dimming, which beats with 20 us exposures",
+  "Sharing one regulator among paralleled strings, so zones are not independent",
+  "Four free-running converters whose beat frequencies show up in the light",
+  "Tying the signal common to the power return on the board, so supply current shifts brightness or flows in the signal cable"
+ ],
+ "length_band": "medium",
+ "idea_id": "led-panel-driver-v3",
+ "left_open": [
+  "four single drivers or a multi-channel part",
+  "whether the converters are synchronised",
+  "ripple filter arrangement",
+  "input surge and reverse protection",
+  "signal common handling",
+  "heat path to the box",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Per string 13.5 V x 0.4 A = 5.4 W; four = 21.6 W",
+  "Input at 90 %: 24.0 W; 24.0 / 21 V = 1.14 A; loss 2.4 W, 0.6 W per channel",
+  "Buck headroom 21 - 13.5 = 7.5 V; duty about 0.39 to 0.64 before losses",
+  "Lowest current 10 % of 0.4 A = 40 mA",
+  "Signal ways: 4 brightness + enable + fault + common = 7; at an assumed 3.5 mm pitch 24.5 mm, plus 7 mm for two power ways = 31.5 mm before end walls, against 35 mm between slot strips",
+  "Area 110 x 35 mm = 38.5 cm2; about 10 cm2 for connectors leaves about 22 mm2 per part for 130 parts",
+  "Supply return 5 m of 0.75 mm2, about 0.12 ohm x 1.14 A = 0.14 V, inside the 0.3 V common difference",
+  "1 % over a 20 us exposure: at an assumed 500 kHz that is 10 switching cycles, so a partial cycle averages out if ripple is modest"
+ ],
+ "family": "led-panel-driver",
+ "changed": "One 1.6 A string becomes four independently dimmed 0.4 A strings, with four 0-10 V inputs, an eight-core bar cable and per-zone fault behaviour",
+ "expected_effect": [
+  "Four repeated current regulators with four inductors, or an equivalent multi-channel stage",
+  "Bar connector grows to 8 ways and signal connector to about 7",
+  "Four differential brightness inputs",
+  "Much denser board in the same outline, likely four layers",
+  "Heat spread over four places"
+ ],
+ "should_not_change": [
+  "Total LED power and input current",
+  "24 V input range",
+  "Board outline, slots, connector ends",
+  "Common enable and single fault output"
+ ]
+}

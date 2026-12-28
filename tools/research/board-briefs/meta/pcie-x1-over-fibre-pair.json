@@ -1,0 +1,85 @@
+{
+ "slug": "pcie-x1-over-fibre-pair",
+ "title": "One PCIe lane over fibre to a card on a floating high-voltage deck",
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-02",
+ "length_band": "medium",
+ "summary": "One PCB in two builds that carries PCIe Gen 2 x1 over 100 m of fibre through SFP+ modules, with clock-domain bridging, loss-of-light reset and a powered remote slot.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://billauer.se/blog/?p=5005",
+   "what": "switch at each end, dual clock mode, receiver-detect masking, laser-off reset, clocks within 250 ppm, avoid ASPM L0s, use an EEPROM; built with a Broadcom PEX8606, a second switch family that can ignore receiver detect"
+  },
+  {
+   "url": "https://hackaday.com/2026/04/11/implementing-pcie-over-fiber-using-sfp-modules",
+   "what": "Gen 2 x1 shown over fibre; Gen 3 equalisation fails"
+  },
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/PI7C9X3G606GP.pdf",
+   "what": "existing switch with two reference clock inputs and SSC isolation (CDSR mode), 2.5 W typical, 144-ball 10 x 10 mm"
+  },
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/PI7C9X2G304SL.pdf",
+   "what": "counter-example: small 3-port switch with one core reference clock; replay timer programmable by EEPROM"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "what": "x1 slot power: 10 W initially, up to 25 W; 3 A at 3.3 V, 2.1 A at 12 V"
+  }
+ ],
+ "challenges": [
+  "pcie",
+  "clock-jitter",
+  "fine-pitch",
+  "power-buck",
+  "hot-swap",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The link loses its clock, reset and receiver-detect load at the optics, so the board has to recreate all three on both sides while one PCB serves as either a plug-in card or a powered slot.",
+ "size_class": "L",
+ "est_parts": 170,
+ "voltages": "12 V and 3.3 V from slot or 12 V +/-5 % in; 3.3 V, 1.8 V and about 0.9-1.0 V switch rails",
+ "max_current_A": 3,
+ "good_design_must": [
+  "A real clock-domain crossing at the host: PC clock upstream, local unspread clock on the optical port (dual-clock switch or equivalent)",
+  "Receiver-detect result can be ignored on every lane facing the optics; ASPM L0s kept off there, and speed change made to work or the port started so that false exit from electrical idle does no harm",
+  "Host PERST# carried over the fibre as light, for example laser disable at the host and debounced loss of signal at the deck; deck PERST# is a single clean release, with at least 100 ms after good power and clock",
+  "Replay and ack timers adjustable for about 1 us round trip; writable configuration memory with a header or other in-place access",
+  "AC coupling correct on each segment (fingers, slot, optics), allowing for the capacitors already inside SFP+ modules",
+  "85/100 ohm differential routing for 5 GT/s from fingers, slot and cage",
+  "Deck power with inrush control, 3.3 V at 3 A plus module and board load, and low drop on 12 V",
+  "Host build held under 10 W, the initial limit for a x1 card"
+ ],
+ "traps": [
+  "Choosing a switch with a single reference clock, so the PC spread spectrum reaches the optics",
+  "TX and RX swapped at the SFP cage, where module RD outputs feed the switch receiver",
+  "LOS chatter passed straight to PERST#",
+  "Leaving out the deck switch without noticing that an ordinary card then faces the optics itself, with no way to ignore receiver detect",
+  "Module output noise or squelch behaviour during electrical idle upsetting training and the change from 2.5 to 5 GT/s"
+ ],
+ "left_open": [
+  "switch part and whether the deck needs one",
+  "clock generator",
+  "reset and debounce logic",
+  "slot protection",
+  "ASPM handling (a customer might not think of it)",
+  "board outline shared by two builds",
+  "access to SFP+ diagnostics",
+  "module and switch cooling",
+  "how reset crosses the fibre",
+  "how link settings are changed on the bench",
+  "slot rail tolerances and the 10 W host limit, which follow from the PCIe card standard"
+ ],
+ "arithmetic": [
+  "Gen 2 x1: 5 GT/s x 0.8 = 500 MB/s raw, about 400 MB/s with 128-byte payloads; 250 MB/s asked",
+  "100 m x 5 ns/m x 2 = 1.0 us round trip; about 500 bytes in flight at 500 MB/s",
+  "128-byte Gen 2 x1 ack latency about 288 symbols = 0.58 us, replay about 3x = 1.7 us (spec formula recalled, not opened), so 1 us added leaves little margin",
+  "Deck: 3 A x 3.3 V = 9.9 W + switch 2.5 W + SFP+ 1.5 W = 13.9 W, 15.8 W at 88 %; plus 25 - 9.9 = 15.1 W direct 12 V: about 31 W, 2.6 A of 5 A",
+  "Slot 12 V minimum 11.04 V (8 percent). Supply trimmed to 12.4 V leaves about 1.3 V; 2 m lead of 1.5 mm2, 4 m loop = 0.047 ohm x 2.6 A = 0.12 V, so protection and board have ample room",
+  "Switch 2.5 W x 16.75 C/W (datasheet, still air, 10-layer board) = 42 C rise, about 92 C junction at 50 C air; a 6-layer board will be worse, so a heatsink may be wanted"
+ ],
+ "notes": "PI7C9X3G606GP had a stock of 1 at JLCPCB on the day checked; the main chip may be consigned, and the text says so. The Broadcom PEX8606 used in the cited build is another candidate; its present availability was not checked.",
+ "est_layers": 6,
+ "named_parts": []
+}

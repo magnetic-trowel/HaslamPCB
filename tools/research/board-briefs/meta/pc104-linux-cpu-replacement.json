@@ -1,0 +1,76 @@
+{
+ "summary": "PC/104-format CPU board carrying a Linux compute module and local logic that masters the old 5 V ISA bus for existing data-acquisition cards.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://pc104.org/wp-content/uploads/2015/02/PC104_Spec_v2_6.pdf",
+   "what": "outline, holes, 15.24 mm spacing, 11.05/2.54 mm component heights, pinout, 6-8 MHz BCLK, 14.31818 MHz OSC, 4 mA drive, 2 A at 5 V per module, 5 % supply tolerance, AC termination"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/PC/104",
+   "what": "stack format and ISA relationship"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf",
+   "what": "55 x 40 x 4.7 mm, 4.75-5.25 V input, 400 mA idle, 1400 mA operating, -20 to 85 C, on-board Ethernet PHY"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "level-shifting",
+  "backplane",
+  "mechanical-constraint",
+  "mixed-signal",
+  "through-hole"
+ ],
+ "distinct_because": "A modern Linux module must act as sole master of a stacked 5 V ISA bus, with timing, buffering and safe start-up handled by local logic within PC/104 height and 2 A limits.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "5 V from bus (4.9 V or more measured, 5.25 V max); 3.3 V and logic core rails; +/-12 V present on the bus only",
+ "max_current_A": 2,
+ "named_parts": [
+  "Raspberry Pi Compute Module 4"
+ ],
+ "good_design_must": [
+  "Place outline, holes, J1 and J2 (with keys) exactly per the PC/104 16-bit drawing",
+  "Hold bus RESET active and command strobes inactive from power-up until the logic is configured, with defined pulls",
+  "Use translators that tolerate 5 V pull-ups while unpowered",
+  "Pull up IOCHRDY and the CS16 lines and never drive open-collector lines actively high",
+  "Control edge rates or provide AC termination on strobes and clocks",
+  "Buffer at least 4 KB of samples in local logic or memory",
+  "Give the CM4 5 V at 4.75 V or more at 1.4 A using all three bus +5 V pins, with current-limited USB",
+  "Make logic configuration updatable from Linux and recoverable after a failed update",
+  "Share the CM4's single USB 2.0 port between two host ports (hub) and eMMC reload without the two uses fighting",
+  "Keep CM4, connectors and heat spreader under 11.05 mm"
+ ],
+ "traps": [
+  "Protection diode or ferrite drop pushes the CM4 below 4.75 V",
+  "Floating strobes during FPGA configuration fire the relay card",
+  "RJ45 jack taller than 11 mm hits the next card unless in the overhang region",
+  "3.3 V logic tied directly to 5 V pull-ups"
+ ],
+ "left_open": [
+  "logic device and its link to the CM4",
+  "termination strategy",
+  "transceiver type",
+  "Ethernet jack or header",
+  "stack-up",
+  "heat spreading",
+  "isolation of the RS-485 port, which the customer did not raise"
+ ],
+ "arithmetic": [
+  "Supply drop: 4.9 V at the connector less 4.75 V CM4 minimum = 150 mV, or about 107 mohm at 1.4 A for plane, connector and any protection",
+  "Power: 1.4 A module + 0.6 A for logic, transceivers and USB = 2.0 A limit; three +5 V pins at 1 A each",
+  "100 kS/s x 2 bytes = 200 kB/s; 20 ms = 4000 bytes",
+  "16-bit I/O cycle of about 3 BCLK at 8 MHz = 375 ns, about 5.3 MB/s, far above 200 kB/s (ISA cycle count from general knowledge)",
+  "CM4 on 1.5 mm connectors stands 5.08 mm high (datasheet), 6.58 mm on 3 mm ones, leaving about 6.0 or 4.5 mm for a heat spreader",
+  "10 V / 4096 = 2.44 mV per count",
+  "16 KB window below 1 MB uses SMEMR/SMEMW"
+ ],
+ "slug": "pc104-linux-cpu-replacement",
+ "title": "Replacement CPU board for our old PC/104 stacks",
+ "domain": "sbc-carriers",
+ "idea_id": "sbc-carriers-17",
+ "length_band": "long"
+}

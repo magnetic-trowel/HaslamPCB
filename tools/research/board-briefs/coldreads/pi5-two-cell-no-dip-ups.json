@@ -1,0 +1,28 @@
+{
+ "slug": "pi5-two-cell-no-dip-ups",
+ "sound": 4,
+ "clear": 5,
+ "open": 4,
+ "interest": 3,
+ "difficulty": 3,
+ "rank": 3,
+ "blocking_questions": [],
+ "fixed": [
+  "adapter fixed at 12 V instead of 9-15 V, which removes the 5 A jack and low-headroom charging corner",
+  "dropped the ambiguous wake-after-normal-shutdown sentence",
+  "no-backfeed demand now covers what the board controls: no current taken from the Pi's 5 V pins",
+  "16 mm is now a minimum spacer height, as HAT+ asks for more when parts sit underneath",
+  "meta updated to match",
+  "simplified: 3 A instead of 5 A; ready-made protected pack instead of loose cells in holders, so reversed and mixed cells go away",
+  "two plain signals replace the battery gauge, and restart needs only the adapter, not a stored-energy estimate",
+  "adapter is large enough for load and charging together, so no input-current juggling",
+  "Pi USB-C socket is blanked off, so no second supply",
+  "stated what happens if the adapter returns during shutdown",
+  "16 mm spacers, ribbon access and the USB limit checked in the HAT+ specification and Raspberry Pi documentation"
+ ],
+ "left": [
+  "about 50 parts, the busiest of this group",
+  "if the adapter returns and is pulled again at once with a flat pack, the Pi can still lose power uncleanly; accepted for simplicity"
+ ],
+ "keep": true
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "gnss-timing-eight-way-antenna-feed",
+ "title": "One roof antenna for eight GNSS timing receivers",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-18",
+ "length_band": "short",
+ "summary": "1U amplifier and eight-way L1/L5 splitter with 40 dB port isolation, delay stability, dummy antenna loads and supervised antenna power.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://content.u-blox.com/sites/default/files/ZED-F9T-10B_DataSheet_UBX-20033635.pdf",
+   "what": "L1/L5 timing receiver: 17-50 dB external gain, 9.5 dB noise figure, 50 mA antenna supply, advice to compensate path delay"
+  },
+  {
+   "url": "https://www.gpsnetworking.com/",
+   "what": "Commercial 1x16 rack splitter"
+  },
+  {
+   "url": "https://www.gpssource.com/",
+   "what": "DC bias select and port isolation as product features"
+  },
+  {
+   "url": "https://www.navtechgps.com/wp-content/uploads/ALDCBS1X8_DS.pdf",
+   "what": "Amplified 1x8 splitter: 15 dB minimum, 20 dB typical port isolation, 200 ohm DC loads, 1 ns group-delay flatness"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "redundancy",
+  "surge-esd",
+  "low-noise-analog",
+  "long-cable",
+  "power-buck"
+ ],
+ "distinct_because": "The quantity protected is group-delay stability, so inter-port isolation and filter temperature drift matter more than noise figure or linearity.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "dual 10.5-14 V in; 5 V antenna feed; 3.3-5 V (15 V fault) on receiver ports",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Reach 40 dB between all output pairs including the two on the same final split, for instance with an amplifier or pad per port",
+  "Cover 1164-1610 MHz in the splitter with matched 50 ohm paths",
+  "Choose filtering whose group delay moves under 100 ps over 15-35 C in each band",
+  "Block DC on every output and load each port with its own 10-30 mA draw",
+  "Rate the port load for 15 V dissipation",
+  "Current-limit the 5 V antenna feed with separate short and open detection and an isolated fail-safe changeover contact",
+  "Combine the two 12 V feeds without back-feed or dip",
+  "Low-capacitance surge protection plus DC feed that survives the let-through on the antenna port"
+ ],
+ "traps": [
+  "Wilkinson splitter alone, giving about 20 dB isolation",
+  "Narrow SAW filters near the band edge whose delay shifts with temperature",
+  "Resistive 200 ohm port load overheating at 15 V",
+  "A relay that only indicates faults while powered"
+ ],
+ "left_open": [
+  "gain before or after splitting",
+  "filter type and how much phone-band rejection",
+  "converter or linear supplies",
+  "port dummy load type",
+  "port spacing and front-panel light connection"
+ ],
+ "arithmetic": [
+  "Ideal 1:8 split 9 dB plus about 2-4 dB losses, so 12-16 dB gain for 0-3 dB net",
+  "Antenna 38 - 12 = 26 dB net ahead: 5 dB noise figure adds under 0.01 to a noise factor near 1.6",
+  "Ionosphere-free L1/L5 factors 2.26 and 1.26, so 100 ps on L1 becomes 226 ps",
+  "Open 2 m lead: about 20 ns round trip; short-delay error about amplitude x delay: 16 dB isolation gives 3 ns, 40 dB gives 0.2 ns",
+  "200 ohm load: 16.5 mA at 3.3 V, 25 mA at 5 V, but 1.1 W at 15 V",
+  "Antenna 0.75 W plus about 8 x 60 mA x 5 V = 2.4 W of amplifiers: under 0.5 A from 12 V"
+ ]
+}

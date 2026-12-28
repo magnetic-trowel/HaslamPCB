@@ -1,0 +1,75 @@
+{
+ "slug": "tube-shade-motor-controller",
+ "title": "In-tube controller for a battery roller shade",
+ "domain": "home-automation",
+ "idea_id": "home-automation-14",
+ "length_band": "medium",
+ "summary": "Long 18 mm wide board inside a 32 mm aluminium shade tube: silent brushed motor drive with regenerative lowering, off-axis shaft sensing, 2S charging and a Thread radio at the plastic cap.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/05/14/automating-window-shades-with-home-assistant/",
+   "what": "opened: DIY shade moved from Hall pulses to a magnetic angle sensor; readers discuss in-tube motors and quietness"
+  },
+  {
+   "url": "https://www.ti.com/product/DRV8876",
+   "what": "opened: H-bridge with current sensing, 0.75 uA sleep, shows the drive is available"
+  },
+  {
+   "url": "https://madeinchina.com/mall/show-1248874.html",
+   "what": "search result only: 25 mm shade motor, 7.4 V 2200 mAh pack, 1.2 Nm, 30 rpm, 40 dBA"
+  },
+  {
+   "url": "https://motors.twitchellcorp.com/?p=211",
+   "what": "opened: 1.1 Nm rechargeable shade motor with USB-C charging from 5 V"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "odd-outline",
+  "antenna-pcb",
+  "battery-charging",
+  "battery-ultra-low-power",
+  "sensor-placement"
+ ],
+ "distinct_because": "A long strip in a metal tube forces radio and USB to one end and shaft sensing to the other, with an off-axis magnet and a motor that regenerates into a pack that may be full or disconnected.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V USB-C or solar in; 6.0-8.4 V 2S pack; 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Antenna and its keep-out at the cap end, clear of tube, cells and USB shell",
+  "Angle or turn sensing that works with the magnet axis parallel to and about 6 mm below the board",
+  "Position strategy for movement while asleep: low-power wake sensing or a sensible recovery",
+  "PWM above about 20 kHz, with slow ramps and controlled braking when lowering",
+  "Motor bus clamp or brake that holds the voltage when the pack is full or its protection opens",
+  "Two-cell charge from 5 V with input-voltage regulation for the weak solar source, balancing and temperature cut-off",
+  "Sensor, dividers and motor bridge powered down between moves to meet 200 uA average",
+  "Component heights within 5 mm middle and 3 mm edges on an 18 mm wide board"
+ ],
+ "traps": [
+  "Placing a face-on angle chip flat on the board where it cannot see the field rotate properly",
+  "Antenna inside the aluminium tube",
+  "Leaving a several-mA magnetic sensor on all the time",
+  "Regenerated current lifting the bus above the bridge rating when the pack disconnects"
+ ],
+ "left_open": [
+  "sensing method and part",
+  "bridge",
+  "charger topology",
+  "radio chip or module",
+  "layer count",
+  "how lost position is recovered"
+ ],
+ "arithmetic": [
+  "2 kg x 9.81 x 0.016 m = 0.31 Nm",
+  "At 28 rpm: 0.92 W at the tube; at about 33 % efficiency 2.8 W, 0.38 A at 7.2 V",
+  "Lift 1.6 kg fabric (average half height) + 0.4 kg bar over 1.8 m = 21 J; about 60 J electrical up, 20 J down; 180 days = 14.4 kJ = 4 Wh",
+  "200 uA x 7.2 V x 4380 h = 6.3 Wh; total 10.3 Wh of 18.7 Wh, leaving margin for ageing and cold",
+  "Charge 2.6 Ah in 6 h: about 0.5 A x 8.4 V / 0.9 = 4.7 W, 0.93 A at 5 V",
+  "3 mm at 16 mm radius = 10.7 degrees of tube, thousands of degrees at the motor shaft",
+  "Cell 18.4 mm in 27 mm clear circle: board top near y = 6.9 mm; at 9 mm from centre the circle is at 10.1 mm, 3 mm headroom"
+ ]
+}

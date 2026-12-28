@@ -1,0 +1,74 @@
+{
+ "slug": "battery-nanovolt-null-detector",
+ "title": "Battery nanovolt null detector",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-02",
+ "summary": "Battery-powered floating DC null meter resolving 1 nV on a 2 mV range, with a high-resistance, low-capacitance barrier to USB.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/theyearthewas/Nanovoltmeter",
+   "what": "Build notes: 1.2 nV/rtHz, 250 nV panel offset, 200 nV shift on plugging the input, 3 nA bias from switch charge, 1 nV/h drift from battery-dependent dissipation"
+  },
+  {
+   "url": "https://xdevs.com/article/nvm_comp/",
+   "what": "Community nanovoltmeter challenge: under 30 nV p-p in 0.1-10 Hz, more than 10 Gohm to earth"
+  },
+  {
+   "url": "https://ni.com/docs/en-US/bundle/ni-dmm/page/optimizing-low-voltage-measurements.html",
+   "what": "Search result: thermoelectric coefficients of copper joints, solder about 1-3 uV/C, oxidised copper hundreds of uV/C"
+  },
+  {
+   "url": "https://fluke.com/en-us/learn/blog/electrical-calibration/using-precision-digital-multimers",
+   "what": "Search result: null meters in 10 V zener work; bias current and pump-out current as main errors, old null meters near 1e12 ohm isolation"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "precision-adc",
+  "thermal",
+  "isolation-signal"
+ ],
+ "distinct_because": "Error is dominated by millikelvin gradients at copper joints and by common-mode current through the USB barrier, not by amplifier noise.",
+ "size_class": "L",
+ "est_parts": 200,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V battery; isolated USB 5 V; quiet low-voltage analogue rails",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Input path from the wire pads through protection to the first switches is symmetric in copper, joints and thermal environment, away from heat sources",
+  "Series noise resistance of protection plus switches plus amplifier fits 2 nV/rtHz (total equivalent resistance below about 240 ohm); protection uses low-resistance series MOSFETs or similar rather than large resistors",
+  "Protection holds with +/-20 V continuous, powered or unpowered, input current at most 10 mA, and clamp leakage small against 50 pA",
+  "Dissipation near the input does not follow battery voltage (e.g. pre-regulated constant headroom with converter away from the input)",
+  "No copper or metal bridges the barrier; summed isolator and layout capacitance under 20 pF; USB side powered by USB only; USB shell and any USB-side mounting copper clear of the guard-connected box",
+  "Modulation frequency chosen or synchronised to avoid beating with 50/60 Hz, with headroom for tens of uV pickup",
+  "Charge injection from any chopper is balanced or timed so mean input current stays below 50 pA",
+  "Mounting space and ground connection for a 15 mm shield can around the input stage"
+ ],
+ "traps": [
+  "Linear regulation straight from the pack: heat falls as the battery discharges and the zero creeps",
+  "A 1 kohm input protection resistor adds 4 nV/rtHz and breaks the noise budget",
+  "An isolated DC-DC across the USB barrier adds tens of pF and switching common-mode current",
+  "Input nets routed through differing via/solder joints or past a regulator, giving unequal thermal EMF"
+ ],
+ "arithmetic": [
+  "2 nV/rtHz averaged 10 s: 2/sqrt(20)=0.45 nV rms; 360 readings/h span about 6 sigma = 2.7 nV p-p",
+  "Johnson noise 100 ohm at 300 K = 1.29 nV/rtHz; 2 nV/rtHz equals about 240 ohm",
+  "50 pA x 100 ohm = 5 nV",
+  "Pack 7.2 V x 5 Ah = 36 Wh; 20 h x 1.5 W = 30 Wh, 83 % usable",
+  "100 V, 50 Hz over 5 pF: 2*pi*50*5e-12*100 = 157 nA; at 20 pF 630 nA, about 0.6 uV AC per ohm of lead",
+  "10 V over 10 Gohm = 1 nA, 1 nV per ohm of lead",
+  "100 ppm of 10 uV = 1 nV, so the ovenised reference in the idea's sources is not needed near null"
+ ],
+ "length_band": "long",
+ "left_open": [
+  "modulation, amplifier and converter scheme",
+  "input protection method",
+  "linear, switching or mixed battery-side supply",
+  "microcontroller and which side of the barrier it sits on",
+  "isolator type",
+  "thermal layout of the input stage"
+ ]
+}

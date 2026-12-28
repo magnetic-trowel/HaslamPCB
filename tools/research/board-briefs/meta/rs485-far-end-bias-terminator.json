@@ -1,0 +1,67 @@
+{
+ "slug": "rs485-far-end-bias-terminator",
+ "title": "RS-485 end-of-line terminator with bias and idle-health lights",
+ "domain": "industrial-comms",
+ "length_band": "short",
+ "idea_id": "industrial-comms-24",
+ "summary": "Powered 120 ohm RS-485 end terminator that supplies the trunk's only bias and shows idle level, missing far termination and traffic without an MCU.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/slla272d/slla272d.pdf",
+   "what": "1.5 V into 54 ohm, 200 mV threshold, failsafe bias calculation (about 528 ohm each at 4.75 V for 0.25 V), bias counts as up to 20 of 32 unit loads"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd888.pdf",
+   "what": "idle bus reported as indeterminate by such receivers; polarity correction relies on failsafe bias"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "surge-esd",
+  "long-cable",
+  "low-noise-analog",
+  "industrial-24v"
+ ],
+ "distinct_because": "Bias strength is squeezed between cable resistance and the driver's load limit, and an analog circuit must separate two idle levels about 0.2 V apart under a wide common mode, only while the bus is quiet.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "9-30 V in; about 5 V bias and analog rail; bus -7 to +12 V common mode",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Bias sized for at least 200 mV across the far 120 ohm through 50 ohm loop resistance, at worst-case rail and resistor tolerance",
+  "Local termination and bias in parallel with the far resistor stays at or above 54 ohm",
+  "Termination remains connected unpowered, and an unpowered rail does not clamp or bias the pair",
+  "Differential sensing with matched high-value attenuation that works over -7 to +12 V common mode and loads the bus lightly",
+  "Good/high threshold placed between the highest good level (longest cable) and the missing-far-resistor level for the chosen bias, e.g. 0.30 V and 0.49 V with 1100 ohm total, with tolerance stated",
+  "Idle verdict gated by a quiet-time detector so data does not alter it",
+  "Termination and bias parts survive 24 V across A-B for a minute, by rating or resettable protection whose resistance is counted in the termination",
+  "Reverse-supply protection and ESD clamps that do not conduct inside the common-mode range",
+  "States which terminal is positive at idle, since chip vendors and the standard label A and B oppositely"
+ ],
+ "traps": [
+  "Computing bias for 60 ohm at the board and forgetting the cable resistance, leaving under 200 mV at the far end",
+  "At high common mode the pull-up pushes current into a regulator that cannot sink",
+  "120 ohm resistor of ordinary size burning at 4.8 W under 24 V",
+  "Attenuator mismatch turning common mode into a false idle verdict"
+ ],
+ "left_open": [
+  "isolated or non-isolated supply",
+  "comparator and sensing topology",
+  "how quiet time is detected",
+  "fault protection method",
+  "board size and housing"
+ ],
+ "arithmetic": [
+  "Far 120 + 50 ohm loop = 170 ohm; parallel with 120 = 70.3 ohm. 200 mV far needs 200 x 170/120 = 283 mV at the board, 4.0 mA minimum",
+  "Example: 5 V rail, 1100 ohm total bias gives 0.300 V at the board and 0.212 V at the far end; zero-length cable gives 0.259 V",
+  "Loading: 60 ohm in parallel with 1100 ohm = 56.9 ohm, above 54 ohm; twenty 1/8-unit loads = 2.5 unit loads, within the 12 left after 20 for bias",
+  "Far resistor missing: 5 x 120/1220 = 0.49 V, versus 0.26-0.30 V good",
+  "300 m of 24 AWG at about 84 ohm/km per conductor x 2 = 50 ohm",
+  "24 V squared / 120 ohm = 4.8 W, 0.2 A",
+  "Supply: about 4.5 mA bias plus at most three or four LEDs at 2-5 mA and comparators, under 40 mA",
+  "Strongest bias allowed: 54 ohm total load means 540 ohm total bias; at 5 V that gives 0.50-0.58 V good and 0.91 V with the far resistor missing, so there is a usable window from 540 to about 1150 ohm"
+ ]
+}

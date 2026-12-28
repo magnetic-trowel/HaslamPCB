@@ -1,0 +1,68 @@
+{
+ "slug": "battery-emulator-60v-50a-ebike-school",
+ "title": "Fake battery for our e-bike and scooter repair bench",
+ "domain": "gap-power-dense",
+ "summary": "Bidirectional 75 V to 12-60 V, 50 A converter that emulates a battery pack with programmable resistance, regeneration dump and independent output disconnect.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-010086",
+   "what": "bidirectional current control to 0.02 % at 10 A"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduey0",
+   "what": "same design guide: 250 kHz switching and current transient under 100 us, which supports the 200 us target"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "precision-adc",
+  "safety-interlock",
+  "thermal",
+  "rs485-can"
+ ],
+ "distinct_because": "The output impedance itself is the product: a two-quadrant multiphase stage must mimic tens of milliohms into a capacitive, rippling load and isolate itself if a switch shorts.",
+ "size_class": "XL",
+ "est_parts": 330,
+ "est_layers": 6,
+ "voltages": "75 V bus (82 V max); 12-60 V output, 65 V at full regeneration; gate-drive, 5 V, 3.3 V",
+ "max_current_A": 50,
+ "named_parts": [],
+ "good_design_must": [
+  "Synchronous half-bridges controlled in both current directions, without diode emulation at light load",
+  "Phase current sharing and per-phase current sensing with high common-mode rejection",
+  "Bidirectional output breaker that blocks in both directions, driven by a comparator path independent of firmware",
+  "Dump chopper with hardware threshold, sized for about 3.2 kW and 40 A at 80 V",
+  "Transistor voltage rating with margin over 82 V plus ringing",
+  "Precharge or soft connect into a millifarad load",
+  "Kelvin voltage sensing at the output terminals",
+  "Isolation of USB from the 75 V system, and a CAN port whose ground reference to pack negative is deliberate"
+ ],
+ "traps": [
+  "Assuming the bench supply absorbs regeneration",
+  "Loop tuned for a resistive load goes unstable with the controller capacitors",
+  "Output breaker that blocks only one polarity, or relies on the MCU",
+  "Bus capacitors under-rated for ripple current"
+ ],
+ "length_band": "terse",
+ "idea_id": "gap-power-dense-21",
+ "left_open": [
+  "switching frequency and phase count",
+  "controller type",
+  "current sense method",
+  "breaker construction",
+  "inductors",
+  "connectors for 50 A",
+  "auxiliary supplies",
+  "overvoltage detection and how its threshold follows the simulated pack voltage",
+  "whether CAN is isolated",
+  "board size"
+ ],
+ "arithmetic": [
+  "60 V x 50 A = 3 kW; at 96 % input 3125 W = 41.7 A from 75 V, inside 45 A; loss 125 W",
+  "Six phases: 8.3 A each",
+  "100 mohm x 50 A = 5 V, so terminal reaches 65 V in regeneration at the 60 V setting; still below the 75 V bus. The trip is therefore relative to the emulated terminal voltage, not the open-circuit setting. This is why the resistance range stops at 100 mohm",
+  "Dump: worst returned power 65 V x 50 A x 0.96 = 3.1 kW; 2 ohm at 80 V takes 3.2 kW, 40 A, so the bus can be held below 82 V"
+ ]
+}

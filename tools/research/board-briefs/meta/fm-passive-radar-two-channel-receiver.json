@@ -1,0 +1,75 @@
+{
+ "slug": "fm-passive-radar-two-channel-receiver",
+ "title": "Two-channel FM passive radar receiver with Gigabit Ethernet",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-06",
+ "length_band": "medium",
+ "summary": "Two-channel direct-sampling FM-band receiver with FPGA and Gigabit Ethernet for teaching passive radar, where crosstalk, hum sidebands and clock spurs look like targets.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.rtl-sdr.com/tag/passive-radar/",
+   "what": "opened: two coherent channels, reference and surveillance antennas, range-Doppler correlation with FM or TV illuminators"
+  },
+  {
+   "url": "https://hackaday.com/2021/08/04/phase-coherent-beamforming-sdr",
+   "what": "opened: coherent multichannel dongle receiver with common clock and switchable reference noise source"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Passive_radar",
+   "what": "opened: direct-signal interference as the main range limit, need for linear low-noise digital receivers, adaptive cancellation"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "fpga-bga",
+  "ethernet",
+  "clock-jitter",
+  "low-noise-analog",
+  "mixed-signal"
+ ],
+ "distinct_because": "After a second of coherent integration, supply hum, channel leakage and the Ethernet crystal harmonic become false aircraft, so spur and isolation control outrank raw bandwidth.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 6,
+ "voltages": "12 V in; 5 V preamp feed; 3.3, 2.5/1.8 and 1.0 V rails",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Sample rate placed so 88-108 MHz sits inside one Nyquist zone with room for the anti-alias filter",
+  "Filtering covers every folding band including the low HF zone and VHF above 160 MHz, not only the nearest two",
+  "Total clock jitter low enough for 68 dBFS at 100 MHz with the chosen converter (0.63 ps rms absolute ceiling, about 0.4 ps in practice), delivered to the ADC from a clean oscillator and not through the FPGA",
+  "Enough gain ahead of the ADC for the noise figure with about 30 dB of stepped range",
+  "Separate shielding, supplies and filtering for the two receive channels",
+  "Ethernet and FPGA clock frequencies checked for harmonics and aliases in band",
+  "Analogue supplies with strong rejection at 50-300 Hz as well as switching frequencies",
+  "ADC data bus and Ethernet kept clear of the RF end; FPGA rails sequenced and decoupled for its package",
+  "Preamp feeds current-limited and off by default without spoiling the RF path"
+ ],
+ "traps": [
+  "Sending the full 2.24 Gbit/s raw stream over Gigabit Ethernet",
+  "25 MHz PHY crystal harmonic at 100 MHz accepted as unavoidable",
+  "Alias filter designed only for 52-72 and 132-152 MHz",
+  "Shared LNA supply or test-signal splitter that couples the two channels"
+ ],
+ "left_open": [
+  "sample rate and clock tree",
+  "ADC and FPGA type",
+  "filter topology",
+  "supply frequencies and rails",
+  "calibration source",
+  "shield arrangement",
+  "Ethernet transceiver"
+ ],
+ "arithmetic": [
+  "At 80 MS/s, 88-108 MHz folds to 8-28 MHz; image bands are 8-28, 52-72, 132-152 and 168-188 MHz (idea listed only two)",
+  "2 x 14 bit x 80 MS/s = 2.24 Gbit/s raw",
+  "10 stations x 2 channels x 250 kS/s x 32 bit = 160 Mbit/s; 2 x 25 MS/s x 16 bit = 800 Mbit/s",
+  "8-bit full-band mode limits SNR to about 50 dB, so weak echoes need the 16-bit station mode",
+  "68 dB at 100 MHz needs 0.63 ps rms from jitter alone; with a 71 dBFS converter about 0.45 ps; 0.32 ps alone gives 74 dB",
+  "Thermal noise with 8 dB NF is -166 dBm/Hz; 70 dBFS over 40 MHz is -146 dBFS/Hz, about -140 dBm/Hz at +6 dBm full scale, so 30-35 dB maximum gain is needed",
+  "Doppler 2 x 250 m/s / 3 m = 167 Hz",
+  "Power: FPGA 3 W, ADC 0.3 W, PHY 1 W, RF and clock 2 W, preamps 1 W, losses 2 W: about 9 W of 15 W",
+  "JLCPCB lookup: AD9251BCPZ-80 (dual 14-bit 80 MS/s) 169 in stock, AD9648 zero; XC7A35T FTG256 in stock. The AD9251 datasheet could not be opened; check SNR at 100 MHz"
+ ]
+}

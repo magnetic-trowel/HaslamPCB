@@ -1,0 +1,71 @@
+{
+ "domain": "mains-offline",
+ "idea_id": "mains-offline-20",
+ "length_band": "short",
+ "summary": "In-line 230 V AC chopper that limits RMS current to 0.2-2 A for first power-up of repaired equipment, with metering, trip and bypass.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://pa3fwm.nl/technotes/tn29a-dim-bulb-tester.html",
+   "what": "how the series lamp limits, measured 60 W bulb current at 230 V, bypass switch and meters as useful extras"
+  },
+  {
+   "url": "https://applied-ee.github.io/ee-notebook/docs/debugging/tools-and-fixtures/dim-bulb-tester",
+   "what": "search result: LED/CFL lamps do not limit; tester less useful for switching supplies that need a minimum voltage; not isolation"
+  },
+  {
+   "url": "https://spectrum.ieee.org/vintage-electronics-dim-bulb",
+   "what": "use on vintage equipment, choice of bulb wattages, analogue meters, separate isolation transformer"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "gate-drive",
+  "safety-interlock",
+  "emi-source",
+  "creepage",
+  "thermal"
+ ],
+ "distinct_because": "A direct AC-AC chopper must behave like a soft series resistance, survive shorts at mains peak and leave no DC on a toroidal transformer.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "207-253 V AC (358 V peak); isolated gate supplies, 5 V, 3.3 V",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a topology that blocks and conducts both polarities and always has a freewheel path for the inductor and an inductive load",
+  "Turn off on peak current in hardware within the switch's short-circuit or avalanche capability, independent of firmware",
+  "Measure and null output DC to below 200 mV",
+  "Include a mains EMI filter and surge protection sized for chopped current without tripping an RCD through earth leakage",
+  "Reinforced insulation or full mechanical insulation between mains-referenced circuits and knob, buttons and display",
+  "Bypass relay and fuse rated for 6 A load and amplifier inrush, with defined interlock between chopper and relay",
+  "Fail off on loss of control supply or watchdog",
+  "Meter true power with voltage and current sampled together over whole cycles"
+ ],
+ "traps": [
+  "Leaving no commutation overlap or freewheel path so an inductive load destroys the switches",
+  "Using a phase-cut triac, which gives peaky current, noise and no fast short protection",
+  "A limiter that averages current but lets the inductor saturate into a short",
+  "Exposed low-voltage controls that are actually live"
+ ],
+ "left_open": [
+  "chopper topology and frequency",
+  "switch technology",
+  "isolated or live-referenced control with insulated user parts",
+  "current and voltage sensing",
+  "display type",
+  "how repeated retry is detected and shown"
+ ],
+ "arithmetic": [
+  "230 V x 2 A = 460 W if limited linearly into a short",
+  "253 V x 1.414 = 358 V peak",
+  "Peak allowance 3 x 2 A = 6 A peak",
+  "At 95-97 % chopper efficiency 460 W throughput loses about 14-23 W, so a fan at 2 A is reasonable; at 0.5 A (115 W) about 3-6 W, passive",
+  "100 W bulb at 230 V = 0.43 A, inside the 0.2-2 A dial range",
+  "2 % of 20 W = 0.4 W"
+ ],
+ "idea_changes": "Dial reduced from 4 A to 2 A so magnetics and losses stay sensible; bypass covers higher running current. sound-au pages refused automated access and were not used.",
+ "slug": "electronic-dim-bulb-limiter-230v",
+ "title": "Something to replace the light bulb on my repair bench"
+}

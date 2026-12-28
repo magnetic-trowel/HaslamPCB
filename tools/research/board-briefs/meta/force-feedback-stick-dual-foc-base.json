@@ -1,0 +1,77 @@
+{
+ "slug": "force-feedback-stick-dual-foc-base",
+ "title": "Two-axis force-feedback flight stick driver",
+ "domain": "input-devices",
+ "summary": "USB force-feedback flight stick controller with two 24-48 V, 8 A FOC inverters, hardware torque-off and an autonomous bus clamp.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github-wiki-see.page/m/groybe/OpenFFBoard/wiki/Hardware",
+   "what": "Regeneration destroys supply and driver without a brake resistor; 50 W, 10-20 ohm suggested; resistor must sit behind the active diode; firmware-activated clamp"
+  },
+  {
+   "url": "https://hackaday.io/project/163904-open-ffboard",
+   "what": "Project log: MOSFETs glitched on through the Miller effect above 36 V, fixed with other FETs and gate discharge diodes; lower-noise current sensors"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/ssztch8",
+   "what": "Mechanism and measured size of motor supply pumping, 24 V rising to 32 V"
+  },
+  {
+   "url": "https://hackaday.com/2025/10/30/build-your-own-force-feedback-joystick/",
+   "what": "DIY force-feedback stick and complaints that steppers feel wrong"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "gate-drive",
+  "high-current",
+  "thermal",
+  "safety-interlock",
+  "usb-fs"
+ ],
+ "distinct_because": "Continuous back-driving into a supply that cannot sink demands a clamp independent of firmware and able to suit three supply voltages, beside 20 mA current sensing.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "24/36/48 V in; gate-drive rail, 5 V, 3.3 V",
+ "max_current_A": 15,
+ "named_parts": [
+  "STM32G4 (STM32G474 in stock at JLCPCB)"
+ ],
+ "good_design_must": [
+  "Bus clamp driven by a comparator or equivalent powered from the bus itself, no firmware in the path",
+  "Clamp threshold that follows or is selectable for 24, 36 and 48 V, above supply tolerance and below FET and driver ratings",
+  "Supply input blocks reverse current, with the brake chopper on the motor side of that block",
+  "Brake resistor value stated and checked at the lowest clamp voltage as well as the highest",
+  "Torque-enable removes gate drive in hardware, fail-safe on an open wire, and leaves the clamp alive",
+  "Gate drive with strong turn-off or Miller immunity at 48 V plus regeneration; FETs 80-100 V",
+  "Phase current sensing with about 20 mA resolution over at least +/-8 A, sampled away from edges",
+  "USB and encoder cabling protected from motor ground current, for example by isolation or a considered ground scheme"
+ ],
+ "traps": [
+  "Fixed 55 V clamp that does nothing useful for parts chosen around 24 V, or 28 V clamp that conducts from a 48 V supply",
+  "10 ohm resistor at a 28 V bus absorbs only 78 W, less than the 150 W slam",
+  "Clamp logic powered from the 3.3 V rail that disappears when the supply is unplugged",
+  "Brake resistor placed on the supply side of the blocking element"
+ ],
+ "length_band": "terse",
+ "idea_id": "input-devices-03",
+ "left_open": [
+  "clamp threshold method and resistor value",
+  "shunt or Hall current sensing",
+  "integrated or discrete gate drivers",
+  "USB isolation",
+  "connectors, board size and heat sinking",
+  "supply reverse polarity handling",
+  "motor winding resistance and inductance are not given, so PWM frequency and current-loop tuning stay adjustable"
+ ],
+ "arithmetic": [
+  "60 N at the grip x 2.5 m/s = 150 W returned in a hard slam",
+  "At a 28 V clamp, 150 W needs 28^2/150 = 5.2 ohm or less; at 56 V a 5 ohm resistor passes 11 A, 627 W peak at short duty",
+  "Range +/-8 A in 20 mA steps = 800 counts, about 10 bits; 12-bit ADC leaves margin before noise",
+  "Copper loss per axis at 4 A with 10 mohm FETs is a few watts at most, passive cooling plausible",
+  "350 W at 48 V is 7.3 A input; at 24 V it is 14.6 A",
+  "150 W for 0.3 s = 45 J per slam; storing it between 48 V and 56 V would need about 0.11 F, so it must be burned, not stored"
+ ]
+}

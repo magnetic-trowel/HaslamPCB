@@ -1,0 +1,72 @@
+{
+ "slug": "scsi-active-terminator-block",
+ "title": "Active SCSI terminator that brings its own power",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-18",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Connector-sized 50-pin single-ended SCSI active terminator, powered from the bus or USB-C with no backfeed and a 2.85 V supply that sources and sinks.",
+ "sources": [
+  {
+   "url": "https://bluescsi.com/docs/Troubleshooting",
+   "what": "opened: Mac Plus, Portable and some PowerBooks supply no termination power; under 4 V counts as insufficient"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Parallel_SCSI",
+   "what": "opened: 220/330 ohm passive against 2.85 V and 110 ohm active termination"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc5606.pdf",
+   "what": "opened: nine-line terminator: 400 mA source and sink, need to sink active-negation current; JLCPCB lookup showed zero stock"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "hot-swap",
+  "mechanical-constraint",
+  "retro-5v-bus",
+  "surge-esd"
+ ],
+ "distinct_because": "A source-and-sink 2.85 V rail with just over 1 V of headroom, two non-backfeeding supplies and 2 W of heat in the outline of a ribbon connector.",
+ "size_class": "M",
+ "est_parts": 52,
+ "est_layers": 2,
+ "voltages": "4.0-5.25 V bus termination power or 5 V USB-C; 2.85 V termination rail",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "2.85 V rail stable while sourcing 385 mA and sinking 150 mA",
+  "Low-drop source selection with true reverse blocking both ways and USB priority",
+  "Total drop from 4.0 V input under 1.15 V at 385 mA",
+  "USB-C sink resistors on both CC pins so C-to-C cables work",
+  "Bus pin 25 left open and pin 26 used for termination power",
+  "All 18 signals of the 50-pin single-ended pinout terminated, none of the ground or reserved pins",
+  "Heat spread across regulator, resistors and copper for about 2 W",
+  "Idle current under 10 mA including indicators",
+  "Survives a reversed ribbon, where all 18 lines sit at ground and the 2.85 V rail sources about 466 mA continuously, by rating or by limiting"
+ ],
+ "traps": [
+  "Ordinary linear regulator whose output climbs when drivers actively pull high",
+  "Schottky OR plus standard regulator that drops out at 4.0 V",
+  "Tying pin 25 to ground, which shorts termination power when the ribbon is reversed",
+  "MOSFET body diode backfeeding the host or USB"
+ ],
+ "left_open": [
+  "how sink capability is achieved",
+  "source-selection circuit",
+  "discrete resistors or networks",
+  "fault protection device",
+  "heat spreading",
+  "indicator logic"
+ ],
+ "arithmetic": [
+  "(2.85 - 0.5) / 110 = 21.4 mA; x 18 = 385 mA",
+  "Passive idle: 5 V / 550 ohm x 18 = 164 mA",
+  "Regulator (5.25 - 2.85) x 0.385 = 0.92 W; resistors 18 x 2.35^2 / 110 = 0.90 W; total 1.8 W, about 2 W",
+  "Sinking: (3.7 - 2.85) / 110 x 18 = 139 mA, so 150 mA",
+  "76 x 30 mm two sides = 45.6 cm2 at 12 W/m2K = 0.055 W/K; 1.8 W gives about 33 K, 78 C at 45 C ambient with every line held low, a pessimistic duty",
+  "4.0 - 2.85 = 1.15 V headroom",
+  "50-way shrouded header body is 71.2 mm long (KiCad IDC 2x25 footprint), hence the 76 mm limit",
+  "Ribbon reversed: all 18 terminated pins land on ground, 18 x 2.85 / 110 = 466 mA continuous from USB, about 2.3 W total"
+ ]
+}
