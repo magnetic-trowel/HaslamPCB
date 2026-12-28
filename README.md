@@ -49,8 +49,13 @@ haslam-review --report run.json --next
 
 The saved report keeps the detailed measurements local. The agent can
 ask for a single action, a competing proposal or every measured trade-off.
-See [the comparison with unaided edits and human layouts](docs/research/physics/review-r8.md)
-for the accuracy, runtime and limits of the screen.
+For a [switching converter](plugins/haslam/skills/review-pcb/references/switching.md),
+give the agent the on and off paths, waveform, component data and any
+uncertain operating conditions. It can compare copper heating and switch
+node charging alongside voltage drop and pickup, including alternative
+bypass paths. See the [DC](docs/research/physics/review-r8.md) and
+[switching](docs/research/physics/review-r9.md) comparisons with unaided
+edits and human layouts for the accuracy, runtime and limits of the screen.
 
 ### Run the full design pipeline
 

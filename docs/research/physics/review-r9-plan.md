@@ -94,3 +94,27 @@ Its SHA-256 is `5a337819b6e510715254eab71789060ddbbcf9911681ed801122c9ede7689dcf
 The three shared files changed by main since the pre-merge trial wheel
 are `drc_items.py`, `circuit/values.py` and `proc.py`. Both experimental
 arms use the same shared files.
+
+## Confirmatory replication
+
+After the first 12 starts and both pilots were opened, freeze the revised
+reviewer and the same eight-call design at three additional schematics.
+The original comparison remains intact. Do not pool its decisions with
+this replication. The pre-dispatch protocol file SHA-256 is
+`87250f69c775936e7f6d4186d8c504757e445bfd7311c7feda91a17721b7ec90`.
+The 0.6.1 wheel SHA-256 is
+`1ab5c33135f168210e1631c92be89f280a946e932d1f3e71b193b4e3a8d0410a`.
+Keep both seeds on the 3.3 V stamp brief and the two archival buck
+converters labeled `protected` and `m44`. Retain failures at every gate.
+
+In a separate diagnostic, give an independent new session the common
+first sketch, local clearance preflight and operating measurements on
+the unchanged parent. Withhold native outcomes and other revisions.
+Compare this second edit directly with retry 2, which instead sees native
+diagnostics. Each path gets one revision, and each falls back to the
+original copper on failure. Preserve geometry, warnings and paid effort
+for the failures too. Evaluate projected ideas and their combinations
+with automatic edits separately, under the three-trial ceiling. No
+diagnostic becomes a candidate in the eight-call replication or a new
+draw for a failed experiment. Any analysis of the earlier cases is
+exploratory.
