@@ -322,3 +322,41 @@ def test_an_inductor_of_value_zero_is_one_of_unknown_value(value):
     pads = {"L1": [("1", "SW", "", ""), ("2", "VIN", "", "")], "U1": [("1", "SW", "", ""), ("2", "GND", "", "")], "C1": [("1", "SW", "", ""), ("2", "GND", "", "")]}
     parts = {"L1": dict(kind="inductor", value=value), "U1": dict(kind="ic"), "C1": dict(kind="capacitor", attrs=dict(farads=470e-12))}
     assert DC._switched(pads, parts, {"GND"}, {}) == set()
+
+
+@pytest.mark.parametrize("source,kept", [("derived", True), ("prior", False)])
+def test_a_rail_derived_from_the_board_does_not_follow_a_prior(source, kept):
+    """A USB net that is 5 V by the FET beside it, behind a diode from a connector of which nothing is known; before, it went to 6 V."""
+    pl, _ = _low()
+    pl.feeds = {"VIN": dict(kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"]),
+                "V_USB": dict(kind="linear", ref="D3", rin="VIN", out=["D3.1"], inp=["D3.2"], gnd=[])}
+    pl.loads = [dict(ref="J2", rail="V_USB", sup=["J2.1"], gnd=["J2.2"], key=("k", "I"), prior=False, part_share=1.)]
+    for V in (6.29, 5.):                                                                       # one source above it, one that its drop would take it below
+        pl.volts = {"VIN": V, "V_USB": 5.}
+        brief = dict(nets=dict(VIN=dict(volts=V, volts_assumed=dict(source="prior", interval=[3.3, 12.])),
+                               V_USB=dict(volts=5., volts_assumed=dict(source=source, interval=[4.75, 5.25]))), structures=[], parts={})
+        DC._lower_rails(pl, {"D3": dict(kind="diode", subtype="schottky")}, board([]), {}, brief, {}, {("k", "I"): .2}, {})
+        assert (pl.volts["V_USB"] == 5.) == kept and pl.volts["VIN"] == V
+
+
+def test_the_note_of_a_raise_says_where_the_rails_own_voltage_ends_it():
+    """5 V by its name behind the diode, and a 5 V regulator with a dropout on it: the raise ends at 5 V, short of what the regulator needs."""
+    parts = [_two("J1", "DC jack", "VIN", "GND", JACK), D("D5", "SS34-E3/57T", "VBUS", "VIN", lib=SMA), C("C1", "10uF", "VBUS", "GND"), C("C4", "10uF", "VIN", "GND"),
+             IC("U1", "AMS1117-5.0", "Package_TO_SOT_SMD:SOT-223-3_TabPin2", [("3", "VI", "VBUS", "power_in"), ("1", "GND", "GND", "power_in"), ("2", "VO", "+5V", "power_out")]),
+             C("C2", "10uF", "+5V", "GND"), _two("J2", "Out", "+5V", "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
+    pl, _ = _brief_plan(parts, dict(parts=dict(J2=dict(I_A=.2)), nets={}))
+    p, = pl.volt_params
+    assert pl.volts["VBUS"] == 5. and "raised to the 5 V of VBUS, which is less than what U1 needs" in p.basis
+    assert any("out of regulation" in n for n in pl.notes)
+    p, = _low()[0].volt_params
+    assert "raised to what U1 needs" in p.basis and "less than" not in p.basis
+
+
+def test_a_stated_rail_behind_a_fuse_and_a_diode_reaches_the_input():
+    """J1 -> D5 -> F1 -> +12V, nothing known of J1's net: 12 V there, not the 6.3 V it was assumed, and one drop less on both sides of the fuse."""
+    parts = [_two("J1", "DC jack", "+BATT", "GND", JACK), C("C4", "10uF", "+BATT", "GND"), D("D5", "SS34-E3/57T", "VF", "+BATT", lib=SMA), FUSE("VF", "+12V"),
+             C("C1", "10uF", "+12V", "GND"), _two("J2", "Out", "+12V", "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
+    pl, br = _brief_plan(parts, dict(parts=dict(J2=dict(I_A=.2)), nets={}))
+    assert br["nets"]["+BATT"]["volts"] != 12. and pl.volts["+BATT"] == pytest.approx(12.) and 11.4 < pl.volts["+12V"] < 11.9
+    assert pl.volts["VF"] == pytest.approx(pl.volts["+12V"], abs=.05)
+    assert [a for a in br["assumptions"] if a["subject"] == "+BATT"][0]["value"] == 12. and any(n.startswith("+BATT: 12 V") for n in pl.notes)

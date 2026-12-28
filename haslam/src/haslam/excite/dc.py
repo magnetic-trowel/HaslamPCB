@@ -1612,8 +1612,9 @@ def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent, elems=()):
     The board's voltages (V0) say where that holds: a rail stated above its source has another source; one that the facts state, that a regulator
     holds, or that a diode takes from a switch node keeps its voltage. A rail whose name states less than its source gives (+2V8 behind a diode
     from +3V3) states the diode's drop: the difference is it (the feed's named_drop_V: haslam.excite.heat.params), as far as a diode can drop it.
-    A rail of assumed voltage behind a source that lies no lower follows the source. A net of assumed voltage before a fuse, a bead or a shunt has the
-    voltage stated behind it, and what the part drops (elems: the circuit's elements, for its resistance).
+    A rail of assumed voltage behind a source that lies no lower follows the source, but one derived from the board follows no prior.
+    A net of assumed voltage before a fuse, a bead or a shunt has the voltage stated behind it, and what the part drops (elems: the circuit's
+    elements, for its resistance); the net before a diode that feeds it, at least the stated voltage.
 
     Where a regulator's input would fall below its output and dropout (_dropout, where a record gives it), one of the voltages is wrong. If the source's
     is assumed, it is that one: it is raised to what the regulator and the parts between need, and asked for (pl.volt_params). Where that is not
@@ -1648,7 +1649,7 @@ def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent, elems=()):
     base = {r: abs(v) for r, v in V0.items() if v}
     for r in reversed(order):
         src = link[r]["rin"]
-        if not (assumed(src) or src in told) or src in copied_src:
+        if not (assumed(src) or src in told):
             continue
         if r not in drops and (r in told or not assumed(r) and (r not in held or r in stated)):
             if src not in told or base[r] > base[src]:
@@ -1657,6 +1658,10 @@ def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent, elems=()):
             base[src] = max(base[src], base[r])
     if not drops and not told:
         return
+    basis = lambda r: ((nets.get(r) or {}).get("volts_assumed") or {}).get("source")
+    # a rail whose own voltage was derived from the board says more than a source that has only a prior: it keeps its voltage
+    fixed |= {r for r in link if r not in told and assumed(r) and basis(r) not in (None, "prior")
+              and link[r]["rin"] not in told and assumed(link[r]["rin"]) and basis(link[r]["rin"]) == "prior"}
     for r in order:
         src = link[r]["rin"]
         if r not in fixed and r not in told and assumed(r) and base[r] <= base[src] * (1 + EPS):
@@ -1749,7 +1754,7 @@ def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent, elems=()):
             for q, d in more.items():
                 up[q] = up.get(q, 0.0) + d
         was = pl.volts
-        pl.volts = {**V0, **{r: math.copysign(v[r], V0[r]) for r in {*link, *up, *told}}}
+        pl.volts = {**V0, **{r: math.copysign(v[r], V0[r]) for r in {*link, *up, *told, *(q for q in base if base[q] != abs(V0[q]))}}}
         if all(abs((pl.volts[r] or 0.0) - (was[r] or 0.0)) <= 1e-6 for r in pl.volts):
             break
     for r, d in took.items():
@@ -1779,6 +1784,11 @@ def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent, elems=()):
                 # a raised one is no less than what is needed; an interval that ends below that is refuted, and the brief's widest end holds
                 span[q] = (v[q], hi + up[q] if hi + up[q] > v[q] * (1 + EPS) else max(VOLTS_SELV, v[q])) if q in up else (min(lo, v[q]), max(hi, v[q]))
         return span[r]
+    for q in sorted(q for q in base if base[q] != abs(V0[q]) and q not in link and q not in told and q not in up and q not in copied_src):
+        r = max((r for r in order if link[r]["rin"] == q), key=lambda r: base[r])
+        why = f"no less than the {base[r]:.4g} V stated behind {link[r]['ref']}, whose drop is taken off after it; it was assumed {abs(V0[q]):.4g} V; state nets.{q}.V_V"
+        pl.notes.append(f"{q}: {v[q]:.4g} V, {why}")
+        _tell(brief, q, pl.volts[q], (v[q], max(v[q], reach(q)[1])), "prior", why, True)
     for q, d in sorted(up.items()):
         for_ = [(r, n) for r, n in need.items() if root(r) == q]
         if not for_:                                            # no question: it follows from the stated voltage behind it
@@ -1786,8 +1796,9 @@ def _lower_rails(pl, parts, board, facts, brief, copies, cv, intent, elems=()):
             continue
         r, n = max(for_, key=lambda t: (t[1][0] - v[t[0]], t[1][0], t[0]))
         lost = v[q] - v[r]
-        why = (f"assumed {base[q]:.4g} V, raised to what {n[3]} needs to make {n[2]:.4g} V ({n[4]})"
-               + (f" and its dropout of {n[1]:.3g} V" if n[1] is not None else ", its dropout not known")
+        needs = f"what {n[3]} needs to make {n[2]:.4g} V ({n[4]})" + (f" and its dropout of {n[1]:.3g} V" if n[1] is not None else ", its dropout not known")
+        short = v[r] < n[0] * (1 - EPS)                         # (the rail's own voltage ends the raise)
+        why = (f"assumed {base[q]:.4g} V, raised to " + (f"the {v[r]:.4g} V of {r}, which is less than " if short else "") + needs
                + f", behind parts that drop {lost:.3g} V; state nets.{q}.V_V")
         pl.volt_params.append(Param(f"dc:{q}", "V_V", v[q], *reach(q), "V", "prior", why))
         pl.notes.append(f"{q}: {v[q]:.4g} V, {why}")
