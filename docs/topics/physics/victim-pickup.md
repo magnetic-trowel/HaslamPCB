@@ -32,6 +32,7 @@ The class comes from the pin's function (its name, cleaned of overbar marks) and
 | monitor | a charger's TS / NTC / THERM | the deglitch as a pole, 1 / (2π t_dg) | 5–20 % of the bias |
 | loop | FB, COMP, SS, ADJ, PROG / ISET / ICHG / ILIM, a power IC's REF / BYP; a charger's sense pins | the loop crossover f_c = r f_sw of the pin's own converter; a linear loop: none unless stated | 1 % of the regulation reference (the divider's V_ref, else 0.5–1.25 V, 1 V typ as before) |
 | comparator | a switching controller's or driver's CS / ISNS / SENSE | its own converter's edges: the blanking time as a pole; any other aggressor: the propagation delay as a pole | 5–20 % of the comparator threshold |
+| reverse | an ideal-diode controller's ANODE or CATHODE (K, A, C) | the reverse response time as a pole | from the regulated forward drop to the reverse threshold; both from the part's record, else assumed. Past it the gate turns off and the body diode conducts |
 | amplifier | op-amp and current-sense-amplifier inputs, ADC and MCU analog pins, references of non-power ICs | the part's bandwidth: stated, else its record's (`f_bw_Hz`), else for a current-sense amplifier or a power monitor the range over the recorded ones of its kind, assumed; none for any other pin (a sampling ADC sees the spike) | 1 mV, as before |
 | direct | crystal and RF pins | none | unchanged (10 mV, 1 mV) |
 
@@ -56,6 +57,8 @@ From the electrical-characteristics tables of the datasheet library's 156 power-
 | blanking time | 100 ns, 50–170 ns | LEB n = 3 (100–160 ns); minimum on-time as proxy, n = 27, 50–170 ns |
 | comparator delay | 50 ns, 20–100 ns | NCP12700 ≤ 75 ns; LM5109B 30 ns |
 
+| ideal diode: regulated drop to reverse threshold | 31 mV, 8.1–78 mV | n = 5 data sheets: LM74700-Q1 20 + 11 mV, LM74800-Q1 10.5 + 4.5, LM74720-Q1 16.4 + 5.65, LM5050-1 22 + 28, LM5051 12 + 45 (typical only) |
+| ideal diode: reverse response | 0.45 µs, 25 ns–0.875 µs | the same five: 0.45, 0.5, 0.47 µs; 25 ns and 34 ns (no gate charge) |
 | current-sense amplifier without a record | 192 kHz, 2 kHz–1.3 MHz | n = 28 board records: median of their typical values, least and largest (`haslam.parts.board.sense_bandwidth`) |
 | power monitor without a record (a pin named as a bus: SDA, SCL, SDO ...) | 412 Hz, 54 Hz–8.9 kHz | n = 12 board records, the same way |
 
@@ -70,6 +73,7 @@ No prior where the library has no source: a linear regulator's loop bandwidth, a
 3. Blanking is a pole, not a window (conservative).
 4. A power monitor samples at a fixed rate (500 kHz ± 30 % in the INA219 and INA226) before it averages. A spike train at a harmonic of that rate is sampled at one phase and does not average out [P]. The price does not change; where a converter's switching frequency may lie at such a harmonic, within both spreads, the finding's basis names it. The sheets of the INA228, INA229, INA237, INA238 and INA260 give no rate.
 5. An edge both inputs of a current-sense amplifier share (its common-mode rejection falls with frequency) is not judged apart from the difference.
+6. The other pins of power-path parts keep what they had: a load switch's IN on a sensed net and an overvoltage pin (OV, OVLO) are read as analog inputs at 1 mV, and a SENSE pin as a current-limit comparator, also on an ideal-diode controller (LTC4412).
 
 ## 5. The placer reads the same receivers
 

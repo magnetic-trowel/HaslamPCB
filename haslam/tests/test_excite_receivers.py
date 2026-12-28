@@ -60,6 +60,10 @@ def test_feedback_spike_through_the_loop_against_one_percent_of_vref():
     ("PROG", "charger", "analog", "loop"),
     ("SRN", "charger", "sense", "loop"),
     ("CS", "regulator_switching", "sense", "comparator"),
+    ("CATHODE", "load_switch", "sense", "reverse"),
+    ("K", "load_switch", "sense", "reverse"),
+    ("K", "reference", "sense", "amplifier"),
+    ("SENSE", "load_switch", "sense", "comparator"),
     ("TS", "charger", "analog", "monitor"),
     ("+", "opamp", "analog", "amplifier"),
     ("PA3", "mcu", "analog", "amplifier"),
@@ -80,6 +84,31 @@ def test_unnamed_pin_on_a_ground_net_is_no_receiver():
 def _bd(fn, sub, net, grounds=("GND",), rails=None):
     return SimpleNamespace(part_kind={"U1": ("ic", sub, "")}, pin_fn={"U1.3": fn}, grounds=set(grounds),
                            rails=dict(rails or {}), ic_nodes={"U1": {"g": "U1:g", "VIN": "U1:VIN"}})
+
+
+def _brief(value):
+    return {"nets": {}, "parts": {"u": {"ref": "U1", "value": value, "lib_id": ""}}}
+
+
+def test_an_ideal_diodes_cathode_answers_to_its_reverse_comparator():
+    """LM74700-Q1 (TI SNOSD17G): regulates 13 / 20 / 29 mV, turns off at 2 / 11 / 17 mV reverse, in 0.45 us (0.75 at most).
+    A 1.3 ns spike of 13 V, held to 1 mV before, leaves 13 (1 - e^(-1.3 / 450)) = 37 mV against 31 mV."""
+    bd = _bd("CATHODE", "load_switch", "VS")
+    make = lambda value, facts=None: RX.build(Ledger(), _obs("VS", "sense"), bd, _brief(value), {"class": "sense"}, facts,
+                                              lambda r: None, lambda r: None)
+    rx = make("LM74700")
+    b, t = rx.params[0], rx.params[1]
+    assert (b.typ, b.lo, b.hi, b.source) == (pytest.approx(0.031), pytest.approx(0.015), pytest.approx(0.046), "part_table")
+    assert (t.typ, t.lo, t.hi) == (pytest.approx(0.45e-6), pytest.approx(0.45e-6), pytest.approx(0.75e-6))
+    B, f = rx.at()
+    assert 13 * RX.gains(f, 0, 1.3e-9)[1] == pytest.approx(13 * (1 - math.exp(-1.3 / 450)))
+    # no record: the span over the data sheets, the 25 ns parts among them, and asked
+    rx = make("LTC4357")
+    assert {p.name for p in rx.params if p.source == "prior"} == {"rx_budget_V", "rx_t_pd_s"}
+    assert rx.params[1].lo == pytest.approx(25e-9) and "assumed" in rx.params[1].basis
+    # stated
+    rx = make("LTC4357", {"parts": {"U1": {"pins": {"CATHODE": {"margin_V": 0.05, "t_pd_s": 3e-7}}}}})
+    assert rx.at()[0] == 0.05 and rx.at()[1] == pytest.approx(1 / (2 * math.pi * 3e-7))
 
 
 def _obs(net, cls, bound=1e-3):
