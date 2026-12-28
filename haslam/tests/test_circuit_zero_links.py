@@ -10,6 +10,7 @@ import pytest
 
 import critical_fixtures as CF
 from haslam.board.kicad_file import load
+from haslam.circuit import roles as R
 from haslam.circuit import values as V
 from haslam.circuit.brief import build
 from haslam.circuit.resolve import questions_text
@@ -145,6 +146,18 @@ def test_a_converter_keeps_its_cell_when_its_inductor_says_zero(value, named, tm
     assert got == want and len(got) == 1
     assert _elem(bd, "L1").kind == "L" and _elem(bd, "L1").z(1e6) == _elem(blank, "L1").z(1e6)
     _asked(br, bd, "L1", value, converter=True)
+
+
+def test_a_record_name_that_says_nothing_leaves_the_switch_pin_unnamed(tmp_path, monkeypatch):
+    """The parts library calls the switch pin L: the unfilled inductor on it is still no link."""
+    u1 = next(p for p in CF.PARTS if p[0] == "U1")
+    l1 = next(p for p in CF.PARTS if p[0] == "L1")
+    ends = {q[1] for q in l1[6]}
+    names = {str(q[0]).upper(): "L" if q[1] in ends else "GND" if q[1] == "GND" else f"X{i}" for i, q in enumerate(u1[6])}
+    monkeypatch.setattr(R, "_record_pins", lambda text: (("U1", names, set(), set()),))
+    bare = (*u1[:6], [(*q[:8], "", "") for q in u1[6]], *u1[7:])
+    br, bd = _model(tmp_path, monkeypatch, [bare if p[0] == "U1" else (p[0], "0", *p[2:]) if p[0] == "L1" else p for p in CF.PARTS])
+    assert [s["kind"] for s in br["structures"]].count("commutation_cell") == 1 and _elem(bd, "L1").kind == "L"
 
 
 def test_an_unfilled_inductor_with_a_part_number_takes_its_value(tmp_path, monkeypatch):

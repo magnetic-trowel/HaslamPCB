@@ -38,6 +38,17 @@ def test_differential_load_and_physical_commutation_path(sense):
                          ['uuid-U9', ['1']], ['uuid-U9', ['2']], ['uuid-C9', '2']]
 
 
+def test_a_floating_buck_without_pin_names_is_no_boost():
+    """An import without pin names: the diode's cathode on the input made it a boost out of the load's return."""
+    bare = [IC('U9', 'AL8860', 'Package_TO_SOT_SMD:SOT-23-5', [('1', '', 'SW', ''), ('2', '', 'GND', ''), ('4', '', 'bright', ''), ('5', '', 'VIN', '')]),
+            C('C9', '2.2uF', 'VIN', 'GND'), C('C7', '1uF', 'bright', 'dim'), L('L9', '33uH', 'SW', 'dim'), D('D9', 'Schottky', 'VIN', 'SW'),
+            R('R9', '0.3R', 'bright', 'VIN'), fp('J9', 'Connector', 'Connector_Generic:Conn_01x02', [('1', 'bright', '', 'passive'), ('2', 'dim', '', 'passive')])]
+    c, = cells(bare)
+    assert (c['class'], c['topology'], c['vin'], c['vout'], c['output_return']) == ('buck', 'floating_buck', 'VIN', 'bright', 'dim')
+    for gone in ('C7', 'R9'):
+        assert all(c.get('topology') != 'floating_buck' for c in cells([p for p in bare if p.ref != gone]))
+
+
 def test_no_floating_claim_for_incomplete_or_contradictory_evidence():
     for parts in [stage('EN'), stage(resistance='10k'), stage()[:-1],
                   [p for p in stage() if p.ref != 'C7'], [p for p in stage() if p.ref != 'R9']]:
