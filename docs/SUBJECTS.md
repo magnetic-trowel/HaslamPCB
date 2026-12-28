@@ -5867,7 +5867,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - Rust: [solvers/performance-and-multifidelity#pythonrust-split](topics/solvers/performance-and-multifidelity.md#pythonrust-split)
 - Rustuna: [solvers/bayesian-tuning#tools-and-evidence](topics/solvers/bayesian-tuning.md#tools-and-evidence); [solvers/performance-and-multifidelity#pythonrust-split](topics/solvers/performance-and-multifidelity.md#pythonrust-split)
 - RWRoute: [routing/routing-cross-domain-and-math#1-fpga-routers-convergence-machinery](topics/routing/routing-cross-domain-and-math.md#1-fpga-routers-convergence-machinery)
-- rx_budget_V: [physics/victim-pickup](topics/physics/victim-pickup.md)
+- rx_budget_V: [physics/victim-pickup#6-a-controllers-input-pin](topics/physics/victim-pickup.md#6-a-controllers-input-pin)
 - rx_f_Hz: [physics/victim-pickup](topics/physics/victim-pickup.md)
 - R·A = R_s·l²: [physics/power-copper#2-the-width-trade-and-two-invariants](topics/physics/power-copper.md#2-the-width-trade-and-two-invariants)
 - R–L crossover: [digests/physics-first#what-changes](digests/physics-first.md#what-changes)

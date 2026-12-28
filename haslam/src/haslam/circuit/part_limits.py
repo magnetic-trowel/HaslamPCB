@@ -104,7 +104,8 @@ def _get(record, name, *order):
 
 
 def _of(record):
-    """One record's limits: {'vin': (lo, hi), 'vout': (lo, hi), 'vin_abs': v, 'sw_abs': v}, absent when not stated."""
+    """One record's limits: {'vin': (lo, hi), 'vout': (lo, hi), 'vin_abs': v, 'vin_abs_min': v <= 0,
+    'sw_abs': v}, absent when not stated."""
     out = {}
     lo, hi = _get(record, 'vin_V', 'min', 'typ'), _get(record, 'vin_V', 'max')
     if hi is None:                                       # a board record states one number, the operating one as typ
@@ -119,6 +120,9 @@ def _of(record):
         v = _get(record, name, 'max', 'typ', 'min')
         if v:
             out[key] = v
+    neg = ((record.get('params') or {}).get('vin_abs_max_V') or {}).get('min')
+    if isinstance(neg, (int, float)) and neg <= 0:       # how far below ground the input pin may go
+        out['vin_abs_min'] = float(neg)
     return out
 
 
@@ -130,7 +134,7 @@ def _span(values):
 
 @lru_cache(maxsize=2048)
 def limits(text: str) -> dict:
-    """{'vin': (lo, hi, src), 'vout': (lo, hi, src), 'vin_abs': (v, src), 'sw_abs': (v, src), 'topologies': {...}} of the
+    """{'vin': (lo, hi, src), 'vout': (lo, hi, src), 'vin_abs': (v, src), 'vin_abs_min': (v, src), 'sw_abs': (v, src), 'topologies': {...}} of the
     converter a board's text names; a missing key is a fact no record states."""
     from haslam.excite.beliefs import best_match, parts_table
     from haslam.parts import board as PB
@@ -156,6 +160,9 @@ def limits(text: str) -> dict:
         have = [r[key] for r in rows if key in r]
         if len(have) == len(rows):
             out[key] = (min(have), src)
+    have = [r['vin_abs_min'] for r in rows if 'vin_abs_min' in r]
+    if len(have) == len(rows):
+        out['vin_abs_min'] = (max(have), src)
     tops = [topologies(r.get('summary') or '') for r in recs]
     if all(t == tops[0] for t in tops) and tops[0]:
         out['topologies'] = tops[0]
