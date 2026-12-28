@@ -5,6 +5,7 @@
     library      the record format: check, load, records, missing, interpolate
     board        board records and the part table the board physics reads
     lookuptable  which board records may name a part, from the generated lookup.json
+    generic      low, typical and high values of a part of which only the class and a few facts are known
     regulator    operating point and ripple rejection of a linear regulator record
     charger      charge current, temperature and time of a linear charger record
     zener        voltage and current of a Zener diode record
@@ -26,6 +27,7 @@
 
     python -m haslam.parts                check every record
     python -m haslam.parts find NAME      the records of a part
-    python -m haslam.parts index          the index page; also writes lookup.json
+    python -m haslam.parts generic inductor inductance_uH=10 side_mm=4       what the records say of such a part
+    python -m haslam.parts index          the index page; also writes lookup.json and tables/
     python -m haslam.parts compare        board records against full records of the same parts
 """

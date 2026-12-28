@@ -342,6 +342,12 @@ def board_scorecard(board, drc=None, decompose=False, bs=None):
     `drc` is the kicad-cli report of this board (dict). Where it is missing or its unconnected list hit KiCad's 499-item
     cap, opens come from this module's copper graph (zones ignored) and `opens_src` says "copper".
     """
+    from haslam.intent import facts as F
+    with F.named(board, F.own_facts(board)):          # the limits read the end parts' numbers too
+        return _board_scorecard(board, drc, decompose, bs)
+
+
+def _board_scorecard(board, drc, decompose, bs):
     bs = bs or D.detect_board(board)
     ctx = Ctx(board, bs)
     opens, capped = open_items_from_drc(drc)

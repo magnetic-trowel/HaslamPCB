@@ -94,11 +94,14 @@ def _graphic_radiator(fp, kinds):
     return ""
 
 
-def antenna_parts(board):
-    """{footprint uuid: reason} for every part that carries an antenna (module docstring)."""
+def antenna_parts(board, facts=None):
+    """{footprint uuid: reason} for every part that carries an antenna (module docstring). facts: the operating facts, whose part numbers
+    stand in place of the board's (None: its own intent file)."""
     from haslam.circuit.netlist import Netlist
+    from haslam.intent import facts as F
     try:
-        nl = Netlist.from_board(board)
+        with F.named(board, F.own_facts(board) if facts is None else facts):          # the parts that the brief was built with
+            nl = Netlist.from_board(board)
         kinds = {ref: roles.classify_part(part)[0] for ref, part in nl.parts.items()}
         by_uuid = {part.uuid: (ref, kinds[ref]) for ref, part in nl.parts.items() if part.uuid}
     except Exception:       # noqa: BLE001 - no netlist: the copper facts alone

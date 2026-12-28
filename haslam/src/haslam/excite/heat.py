@@ -41,8 +41,8 @@ import numpy as np
 from haslam import materials as MAT
 from haslam.physics import converter as CV
 
-from . import quantity as QT
-from .beliefs import Param, corners, intent_value, n_points
+from . import generics, quantity as QT
+from .beliefs import Param, Parts, corners, intent_value, n_points
 
 T_MAX = {"ic": 125.0, "module": 85.0, "diode": 125.0, "transistor": 125.0, "inductor": 125.0,
          "capacitor": 105.0, "resistor": 125.0, "ferrite": 125.0, "led": 85.0, "connector": 85.0}
@@ -199,12 +199,12 @@ DIODE_KINDS = {"schottky": ("Schottky",), "rectifier": ("PN",), "signal": ("PN",
 _MAKER = re.compile(r"(manufacturer|mfr\.?|mfg\.?|maker|brand)([ _]?name)?$", re.I)      # the footprint field that names a part's maker
 
 
-def forward_drop(ref, intent, text, amps, subtype=None, fields=None):
+def forward_drop(ref, intent, text, amps, subtype=None, fields=None, values=None):
     """Param heat:<ref>.V_f_V of a rectifying diode, at the current it carries: the intent file's parts.<ref>.V_f_V, else the library record its text
-    names (haslam.parts.board.forward_V), else the range over the records of its kind (kind_V): the kind the board's text tells
-    (haslam.circuit.roles' subtype), both kinds where it tells none. A drop that rests on an assumption, on several records or on a kind
-    is a prior, so the ledger asks for it. text, amps, fields: {ref: value and footprint name}, {ref: A}, {ref: footprint fields}: a field may name
-    the maker of the part, and the description its ratings."""
+    names (haslam.parts.board.forward_V), else generic_drop where kind and ratings are known, else the range over the records of its kind (kind_V):
+    the kind the board's text tells (haslam.circuit.roles' subtype), both kinds where it tells none. A drop that rests on an assumption, on several
+    records or on a kind is a prior, so the ledger asks for it. text, amps, fields, values: {ref: value, footprint name and part-number fields}, {ref: A},
+    {ref: footprint fields}: a field may name the maker of the part, and the description its ratings; {ref: the words that name the part}, which decide."""
     from haslam.parts import board as part_records
     from .beliefs import intent_value, lookup
     iv = intent_value(intent, "parts", ref, "V_f_V")
@@ -213,18 +213,52 @@ def forward_drop(ref, intent, text, amps, subtype=None, fields=None):
     i = (amps or {}).get(ref) or None
     at = f"forward drop at {f'the {i:.3g} A it carries' if i else 'its rated current'}"
     name, own = (text or {}).get(ref, ""), (fields or {}).get(ref) or {}
-    v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), ""), name.rsplit(" ", 1)[0] if " " in name else None).get("vf_V")
+    v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), ""), (values or {}).get(ref) or (name.rsplit(" ", 1)[0] if " " in name else None)).get("vf_V")
     if v:
         open_ = "ASSUMED" in v[3] or "AMBIGUOUS" in v[3]
         ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] else ' or its maker and full part number' if 'AMBIGUOUS (maker)' in v[3] else ''})" if open_ else ""
         return Param(f"heat:{ref}", "V_f_V", *v[:3], "V", "prior" if open_ else "part_table", f"{at}{ask}: {v[3]}")
     kinds = DIODE_KINDS.get(subtype, ("Schottky", "PN"))
     says = part_records.stated(f"{name} {own.get('Description') or ''}")
+    if subtype not in NO_RECTIFIER and (drop := generic_drop(ref, name, i, kinds[0] if len(kinds) == 1 else None, says)):
+        if subtype == "bridge":
+            drop = Param(drop.subject, "V_f_V", 2 * drop.typ, 2 * drop.lo, 2 * drop.hi, "V", "prior", "two diodes of the bridge in series, each: " + drop.basis)
+        return drop
     got = [part_records.kind_V(k, i, **says) for k in kinds]
     n = 2 if subtype == "bridge" else 1             # a bridge conducts through two of its diodes in series
     return Param(f"heat:{ref}", "V_f_V", n * math.prod(g[0] for g in got) ** (1 / len(got)), n * min(g[1] for g in got), n * max(g[2] for g in got),
                  "V", "prior", f"{at} (state parts.{ref}.V_f_V or its part number): ASSUMED: no record names it; the range over "
                  + " and ".join(f"{g[3]} {k} record{'s' * (g[3] > 1)}" + f" of {g[4]}" * bool(g[4]) for k, g in zip(kinds, got)) + ("" if len(kinds) == 1 else ", as its text tells no kind"))
+
+
+NO_RECTIFIER = ("zener", "tvs", "esd_array")      # no records of rectifiers and switching diodes speak for their forward drop's spread
+
+
+def generic_drop(ref, text, amps=None, kind=None, says=None):
+    """The drop at `amps` (None: the rated current) of a diode whose record states none, or that has no record, where its kind and its ratings are
+    known, from text or record, else from the board (kind, says: haslam.parts.board.stated): the range over comparable records (haslam.parts.generic),
+    which holds at the rated current, moved to `amps` as the records' curves of that kind go from the one to the other (haslam.parts.board.moved_V).
+    None where kind, voltage or current rating is unknown: the range over the kind at the carried current (kind_V) says more then. Where nobody knows
+    the part, the drop is one value with its junction capacitance (`unknown`: the same possible part gives both)."""
+    from haslam.parts import generic as G
+    from .beliefs import Unknown, best_record, gap_of, part_records, recorded
+    gap = recorded(text) and gap_of(text, best_record(text), {})
+    asked = generics._lacking(text, G.library.ROOT, gap) if gap else None if recorded(text) else generics._asked(text, G.library.ROOT)
+    pop = None if gap or not asked else generics.population(text).get("V_f_V")
+    if not asked and not recorded(text) and kind and says:
+        signal = G.SIGNAL if generics.SIGNAL_RX.search(text) else 1.0
+        asked = "diode", kind, dict(vrrm_V=says["V"], if_avg_A=says["A"], area_mm2=G.package_area("diode", text, G.library.ROOT), signal=signal if kind == "PN" else None)
+    if not asked or asked[0] != "diode" or not asked[2].get("vrrm_V") or not asked[2].get("if_avg_A"):
+        return None
+    e, rated = G.estimate("diode", "vf_V", asked[2], asked[1]), asked[2]["if_avg_A"]
+    if not e or not (move := part_records.moved_V(asked[1], amps / rated if amps else 1.0)):
+        return None
+    k, lo, hi, n = move
+    span = lambda way, a, b: k * e.typ * math.exp(way * math.hypot(math.log(a), math.log(b / k)))      # the two spreads are independent
+    return Param(f"heat:{ref}", "V_f_V", k * e.typ, span(-1, e.low / e.typ, lo), span(1, e.high / e.typ, hi), "V", "prior",
+                 (f"record {gap[0]} states no forward drop; " if gap else "") + f"forward drop at the rated current: {e.basis}"
+                 + (f"; at the {amps:.3g} A it carries {k:.2g} x that ({lo:.2g} .. {hi:.2g} over the curves of {n} {asked[1]} records)" if n else "")
+                 + f"; state parts.{ref}.V_f_V or its part number", pop and Unknown(pop[0], pop[1], pop[2] * k, text, ref))
 
 
 def _subtype(bd, ref):
@@ -249,10 +283,21 @@ def rectified_A(bd, dcp, cv):
     return out
 
 
-def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
+def part_texts(board, intent=None):
+    """({ref: value, footprint, part-number fields and what the facts say it is}, {ref: the words that decide which part it is}) of a board's
+    parts (haslam.excite.evaluate.part_texts, part_values)."""
+    from haslam.circuit import values as V
+    from . import evaluate as EV
+    parts = {"parts": {fp.ref: dict(ref=fp.ref, value=fp.value, lib_id=fp.lib_id, text=V.part_text(fp.value, fp.lib_id, fp.fields).strip())
+                       for fp in board.footprints}}
+    return EV.part_texts(parts, intent), EV.part_values(parts, intent)
+
+
+def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None, values=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
-    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient. text, amps, fields: forward_drop."""
+    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient. text, amps, fields, values: forward_drop."""
     from .beliefs import intent_value
+    text = text or {}
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
     out.append(Param("heat", "T_amb_C", *(iv or (25.0, 25.0, 50.0)), "C", "intent" if iv else "prior",
@@ -297,7 +342,7 @@ def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
         out.append(junction_param(bd, intent, ref))
     for f in dcp.feeds.values():
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
-            drop = forward_drop(f["ref"], intent, text, amps, _subtype(bd, f["ref"]), fields)
+            drop = forward_drop(f["ref"], intent, text, amps, _subtype(bd, f["ref"]), fields, values)
             if (d := f.get("named_drop_V")) and drop.source != "intent":       # what the names of its two rails say (haslam.excite.dc._lower_rails)
                 drop = Param(drop.subject, "V_f_V", d, min(d, drop.lo), max(d, drop.hi), "V", "prior",
                              f"the names of the rails before and behind it differ by {d:.3g} V: ASSUMED to be its drop (state parts.{f['ref']}.V_f_V); "
@@ -317,7 +362,7 @@ def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
             continue
         c = f["cell"]
         if c["rect"]:
-            out.append(forward_drop(c["rect"], intent, text, amps, _subtype(bd, c["rect"]), fields))
+            out.append(forward_drop(c["rect"], intent, text, amps, _subtype(bd, c["rect"]), fields, values))
         out += own_draw_params(c, intent, {(p.subject, p.name) for p in out})
         have = {(p.subject, p.name) for p in out}
         for ref, t in sorted((c.get("ron") or {}).items()):
@@ -332,7 +377,7 @@ def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
         if all(ref in (c.get("ron") or {}) for ref in _switch_refs(c)):
             continue                    # no switch inside the controller
         ron = (P.get(c["src"]) or {}).get("R_on")
-        out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis) if ron else
+        out.append(Param(f"heat:{c['ctrl']}", "R_on_ohm", ron.typ, ron.lo, ron.hi, "ohm", ron.source, ron.basis, ron.unknown) if ron else
                    Param(f"heat:{c['ctrl']}", "R_on_ohm", R_ON[1], R_ON[0], R_ON[2], "ohm", "prior",
                          "switch on-resistance (integrated switch class range); no datasheet value"))
         iv = intent_value(intent, "parts", c["ctrl"], "R_on_tc_per_K")
@@ -410,6 +455,22 @@ def switching_loss(V, IL, v):
     if "t_overlap_s" in v:
         return V * IL * v["t_overlap_s"] / 2 * f + edge * f
     return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
+
+
+def part_draws(P, n, seed):
+    """The board's unidentified switches and rectifiers at each corner (haslam.excite.beliefs.Parts), from the cells' ledger P: the same
+    whichever band asks. Their harm is the watts they make, conduction I^2 R_on D in the switch and V_f I (1 - D) in the rectifier, and switching,
+    summed over the cells."""
+    cells = [ps for ps in P.values() if any(p.unknown for p in ps.values())]
+
+    def watts(pt):
+        total = 0.0
+        for ps in cells:
+            v = {p.name: pt[(p.subject, p.name)] for p in ps.values()}
+            I = v.get("I_A", 0.0)
+            total += I ** 2 * v.get("R_on_ohm", 0.0) * v.get("D", 0.5) + I * v.get("V_f_V", 0.0) * (1 - v.get("D", 0.5)) + switching_loss(v.get("V_V", 0.0), I, v)
+        return total
+    return Parts([p for ps in cells for p in ps.values()], n, seed, watts)
 
 
 def recorded_inputs(dcp, P, heat_params):
@@ -920,13 +981,15 @@ def _substrate_mask(m, board):
 
 
 def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, notes, intent=None, ac_parts=None,
-             log=print, ledger=None, obs_out=None, power_out=None, system=None, tcr_out=None, evidence_out=None):
+             log=print, ledger=None, obs_out=None, power_out=None, system=None, tcr_out=None, evidence_out=None, keep=None):
     """Thermal harms per part at every corner, added into the per-corner totals. ac_parts: {ref: [W per
     corner]} from the switching harmonics. obs_out: a list that gets haslam.intent observations: each
     dissipating part's junction temperature (temp.junction, C), its rise above that corner's ambient (temp.rise, K)
     and its loss (loss.part, W) per corner.
     power_out: a dict that gets each part's sustained dissipation at the typical point (W: its loss, or what a
-    load turns into heat), for the placer (operating facts parts.<ref>.P_sustained_W, write_part_power.py)."""
+    load turns into heat), for the placer (operating facts parts.<ref>.P_sustained_W, write_part_power.py).
+    keep: a dict that gets what haslam.excite.unknowns.heat_moves reads: each corner's points, currents and losses, and the
+    heat network at the typical point and at the corner with the weakest cooling."""
     import time
     from haslam.em import solve as ES
     from haslam.em import thermal as TH
@@ -982,11 +1045,11 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     nlp = noload_params(dcp, idle, intent)
     nlc = corners(nlp, n=n_corners, seed=seed + 3) if nlp else [{}] * ncp   # own samples: the others stay as they were
     cvs, ac_scale = cell_points(dcp, srcs, cps, own, cell_out, nlc, idle, P)
-    hp = params(bd, dcp, P, intent, {fp.ref: f"{fp.value} {fp.lib_id}" for fp in b.footprints}, rectified_A(bd, dcp, cvs[0]),
-                {fp.ref: fp.fields for fp in b.footprints})
+    text, values = part_texts(b, intent)
+    hp = params(bd, dcp, P, intent, text, rectified_A(bd, dcp, cvs[0]), {fp.ref: fp.fields for fp in b.footprints}, values)
     for p in hp + nlp if ledger is not None else []:
         ledger.add(p)
-    hc = corners(hp, n=n_corners, seed=seed + 2)
+    hc = corners(hp, n=n_corners, seed=seed + 2, parts=part_draws(P, n_corners, seed))
     known = recorded_inputs(dcp, P, hp)
     # what a series part leaves its loads, and the most they may draw, follow from the same resistance as its loss
     cvs = [{**cv, **{(f"heat:{q}", "R_on_ohm"): hc[c][f"heat:{q}", "R_on_ohm"] for f in dcp.feeds.values() for q in f.get("ohms") or ()
@@ -1132,6 +1195,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     th_cache = {}
     complete = True
     typical_power = {}
+    weakest = min(range(ncp), key=lambda c: hc[c][("heat", "h_W_m2K")])
     extra = [0.0] * ncp           # the parts' loss at their junction temperature over the same at ambient (W)
     for c in range(ncp):
         val = hc[c]
@@ -1153,6 +1217,8 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             th_cache["base"] = TH.Thermal(m, gaps, h=h, sinks=sinks, cut=cut, links=links, substrate=substrate,
                                           junctions=[(pads_of[r], G, Ga) for r, (G, Ga) in zip(jrefs, jl)])
         th = th_cache["base"] if c == 0 else th_cache["base"].variant(h=h, sinks=sinks, junctions=jl)
+        if keep is not None and c in (0, weakest):
+            keep.setdefault("th", {})[c] = th
         Qc0, heat, lc, ts = per[c]
         for ref, w in lc.items():
             Lp.setdefault(ref, [0.0] * ncp)[c] = w
@@ -1220,6 +1286,8 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
             row["device_total_loss_W"] = {r: float(Lp[r][i]) for r in refs if r in Lp}
             row["junction_C"] = {r: float(Tj[r][i]) for r in refs if r in Tj}
         evidence_out.extend(records)
+    if keep is not None:
+        keep.update(hc=hc, cvs=cvs, injs=injs, lc=[p[2] for p in per], ts=[p[3] for p in per], jrefs=jrefs, Tj=Tj, loss=Lp)
     if power_out is not None:
         power_out.update(typical_power)
     if tcr_out is not None:

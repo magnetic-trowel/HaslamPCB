@@ -25,6 +25,7 @@ from adaptfab11 import thermal_geometry
 from bench86 import condition
 from field2 import Dense
 from mount5 import load,saved_fills
+from kicad_command import kicad_cli
 
 
 def route_board(path,m,seed,parent,stack,width,pour,*,modern=False):
@@ -186,7 +187,7 @@ def emit(path,parts,pos,stack,lines,pour,*,bus=None,spread=None,angles=None,zone
     if validator:
         validator(path,bool(pour or bus or zones),report)
     else:
-        run([os.environ.get('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc',
+        run([*kicad_cli(),'pcb','drc',
          *(['--refill-zones','--save-board'] if pour or bus or zones else []),'--format','json','-o',str(report),str(path)],
          check=True,capture_output=True,timeout=120)
     drc = read(report)

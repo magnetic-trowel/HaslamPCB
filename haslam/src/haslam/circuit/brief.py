@@ -44,7 +44,7 @@ from pathlib import Path
 
 from .evidence import ev, evidence_json
 from .netlist import Netlist
-from .roles import ZDIFF, ZDIFF_SRC, cells_inverting, infer_roles
+from .roles import ZDIFF, ZDIFF_SRC, cells_inverting, infer_roles, part_number_text, stated_number
 from .resolve import need
 from .structures import EXTERNAL, find_structures
 
@@ -222,17 +222,19 @@ def build(board, *, use_sheets: bool = True, facts=None, inverting: bool | None 
 
     facts: the commander's operating facts (haslam.intent.facts), applied before priorities are set. None reads
     the board's own intent file (`<board>.haslam_intent.json` beside it) when there is one; False ignores it."""
-    b = _build(board, use_sheets=use_sheets, inverting=inverting)
+    from haslam.intent import facts as F
+    doc, origin = None, "intent"
+    if facts is None:
+        doc, path = F.for_board(getattr(board, 'path', None))
+        facts, origin = F.facts_of(doc), (f"intent file {Path(path).name}" if path else "intent")
+    # a part number the facts state tells what a part is, before the circuit is recognised from its parts
+    with F.named(board, facts or None):
+        b = _build(board, use_sheets=use_sheets, inverting=inverting)
     if facts is not False:
-        from haslam.intent import facts as F
-        origin = "intent"
-        if facts is None:
-            doc, path = F.for_board(getattr(board, 'path', None))
-            facts, origin = F.facts_of(doc), (f"intent file {Path(path).name}" if path else "intent")
-            if doc:
-                # the intent's terms the placer prices with its own physics (haslam.intent.uses), and who reads the rest
-                from haslam.intent import uses as IU
-                b['intent_use'] = IU.table(doc, IU.placer_budgets(b, doc))
+        if doc:
+            # the intent's terms the placer prices with its own physics (haslam.intent.uses), and who reads the rest
+            from haslam.intent import uses as IU
+            b['intent_use'] = IU.table(doc, IU.placer_budgets(b, doc))
         if facts:
             F.apply(b, F.facts_of(facts), origin=origin)
             b['summary']['rails'] = {n: d.get('volts') for n, d in b['nets'].items() if d.get('role') == 'rail'}
@@ -352,6 +354,13 @@ def _build(board, *, use_sheets: bool = True, inverting: bool | None = None) -> 
         if ref in st['heat_models']:
             # the law and inputs of its loss (P_W), which haslam.intent.facts.apply re-sizes from stated facts
             d['P_W_model'] = dict(st['heat_models'][ref])
+        # the words the part is looked up by where its fields say more than its value and footprint (haslam.intent.facts.part_text, part_name)
+        d.update({k: v for k, v, plain in (('text', pr.text().strip(), f"{pr.value} {pr.lib_id}".strip()),
+                                           ('numbers', part_number_text(pr), pr.value)) if v != plain})
+        if stated_number(pr):
+            d['mpn'] = stated_number(pr)          # haslam.intent.facts.part_number: the words above have it already
+        if r.told:
+            d['told'] = r.told
         if r.attrs:
             d['attrs'] = {k: v for k, v in r.attrs.items() if v is not None}
         if member_of.get(ref):

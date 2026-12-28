@@ -650,7 +650,7 @@ def legalize_poses(b, cell, info, poses, fills=None, margin=None):
     return C.legalize(b, cell, info, poses, fills=fills, margin=margin)
 
 
-def library_seeds(board_id, b, cell, k=3, library_dir=None, origins=("human",)):
+def library_seeds(board_id, b, cell, k=3, library_dir=None, origins=("human",), facts=None):
     """Up to k compatible library templates for this cell (library.retrieve: compatibility order spread over the
     operating points and stackups the templates stand for; k is a compute bound: the caller quotes every one on this
     board and judges the best), leave-project-out over each template's lineage (the board, its project and its
@@ -671,7 +671,7 @@ def library_seeds(board_id, b, cell, k=3, library_dir=None, origins=("human",)):
                     break
     try:
         ts = LB.retrieve(b, cell, lib, exclude_projects=[proj] if proj else (), exclude_boards=[board_id], limit=k,
-                         origins=tuple(origins))
+                         origins=tuple(origins), facts=facts)
     except Exception:  # noqa: BLE001
         return []
     out = []
@@ -1395,7 +1395,7 @@ def main(argv=None):
         lib_recs = []
         with ProcessPoolExecutor(max_workers=max(a.batch, a.workers or a.batch)) as pool:
             seeds = library_seeds(a.board, b, cell, k=max(a.library, a.library_pool),
-                                  origins=[o for o in a.library_origins.split(",") if o]) if a.library else []
+                                  origins=[o for o in a.library_origins.split(",") if o], facts=facts) if a.library else []
             layouts = {}
             if seeds:
                 base = dict(C.DEFAULT, margin=1.0, sw_scale=1.0, n_vias=12, bias=0.0, rule_no_gnd_under_ind=0,

@@ -83,7 +83,7 @@ def test_external_fets_heat_by_their_own_on_resistance():
     b = build(board(_parts()), facts=False)
     fets = PA.switch_fets(_cell(b), b)
     assert set(fets) == {"Q2", "Q3"}
-    typ, lo, hi, source, _ = PA.fet_on_resistance(fets["Q2"])
+    typ, lo, hi, source, *_ = PA.fet_on_resistance(fets["Q2"])
     assert source == "part_table" and 1e-3 < lo <= typ <= hi < 4e-3
     q = dict(ref="Q9", value="unknown part", lib_id=SON, kind="transistor")
     assert PA.fet_on_resistance(q)[3] == "prior" and PA.fet_on_resistance(q)[0] == 10e-3      # its package class

@@ -26,10 +26,14 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from haslam.circuit import values as V
+from haslam.circuit import capacitors, values as V
 from haslam.circuit.roles import normally_open
 from .dc import GND_FN, ground_terminals
 
+from haslam.parts import generic, packages
+from haslam.parts.packages import CHIP_LW
+
+from . import generics
 from .circuit import Circuit
 
 # package parasitics of chip passives (ESL, H) by imperial size; MLCC values from vendor data
@@ -50,9 +54,7 @@ ESL_THT = 7e-9                  # a through-hole disc or film capacitor: "a smal
 DCB_Z0 = 0.011
 DCB_P = 1.3
 # body width = height of a full chip (mm), for its volume L x W x H with H = W (capped at 2.5 mm)
-CHIP_LW = {"01005": (0.4, 0.2), "0201": (0.6, 0.3), "0402": (1.0, 0.5), "0603": (1.6, 0.8), "0805": (2.0, 1.25),
-           "1206": (3.2, 1.6), "1210": (3.2, 2.5), "1812": (4.5, 3.2), "2220": (5.7, 5.0)}
-CLASS1_MAX_C = 1e-9             # an unmarked ceramic at or below 1 nF is taken as C0G (no bias loss)
+CLASS2_FROM_C = generics.CLASS2_FROM_UF * 1e-6      # an unmarked ceramic below 1 nF is taken as C0G (no bias loss)
 DIELECTRIC_RE = re.compile(r"\b(X5R|X7R|X7S|X7T|X6S|X8R|X8L|Y5V|Z5U|C0G|COG|NP0|NPO|U2J|X5S)\b", re.I)
 # MLCC ESR at self-resonance falls with capacitance (more electrodes in parallel): 10 mOhm x (C/1 uF)^-1/2
 # gives 32 mOhm at 100 nF, 3 mOhm at 10 uF, typical of vendor impedance curves (a class stand-in, stated
@@ -71,7 +73,11 @@ ESR_1UF = 0.01
 #   series runs higher. The "47 uF electrolytic ~30 nH" of decoupling-pdn.md is Bogatin's upper bound.
 TANT_CASE = {"A": (1.2e-9, 3.0), "B": (1.6e-9, 2.0), "C": (2.4e-9, 1.0), "D": (2.7e-9, 0.5), "E": (2.9e-9, 0.5),
              "V": (2.5e-9, 0.5), "W": (2.6e-9, 0.5), "R": (1.2e-9, 4.0), "P": (1.2e-9, 4.0), "T": (1.6e-9, 2.0)}
+TANT_CHIP = {"0805": "R", "1206": "A", "1210": "B", "2312": "C", "2917": "D"}
 TANT_EIA = {"2012": "R", "3216": "A", "3528": "B", "6032": "C", "7343": "D", "7360": "E", "7361": "V"}
+# the case letter of a tantalum chip: named, or behind the series in its part number (TAJB106K010, T491D107M016)
+TANT_LETTER_RX = re.compile(r"(?<![a-z])(?:(?:case|size)[-_ ]?|(?:kemet|avx|eia)[-_]?)([a-evwrpt])(?![a-z0-9])|"
+                            r"(?<![a-z0-9])(?:TAJ|TPS|TPM|TRJ|TCJ|TCN|NOJ|NOS|T49\d|T5[12]\d)([a-evwrpt])\d{3}", re.I)
 POLYMER_ESR = 0.04
 SMD_ALU = ((4.0, 1.35), (5.0, 0.8), (6.3, 0.36), (8.0, 0.17), (10.0, 0.08), (99.0, 0.05))     # (<= D mm, ESR)
 SMD_ALU_ESL = 4e-9
@@ -139,24 +145,31 @@ def inductance_of(value, text=""):
     return None, ""
 
 
-_DIM_RX = (re.compile(r"(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)mm", re.I),                 # L_12x12mm_H6mm
-           re.compile(r"_(\d\d)(\d\d)Metric", re.I),                                   # L_1210_3225Metric (0.1 mm)
-           re.compile(r"IND\w*?(\d\d)(\d\d)X\d+", re.I))                               # IPC-7351 INDPM7366X300 (0.1 mm)
+_IND_RX = re.compile(r"IND[A-Z]*(\d\d|\d{3})(\d\d|\d{3})X(\d+)", re.I)                  # IPC-7351 INDPM7366X300, INDPM108102X400
+BODY_MM = (0.2, 40)             # what an inductor's body side can be: from an 01005 chip to the largest cores on a board
+
+
+def _ipc_body(name):
+    """(length, width) in mm by an IPC-7351 name IND..<l><w>X<h>, or None: l and w of two digits each, or of three, in 0.1 mm and h in 0.01 mm. Some write
+    all three in 0.01 mm (INDP400400X250), which in 0.1 mm would be a body flatter than any the records hold."""
+    m = _IND_RX.search(name)
+    if not m or len(m[1]) != len(m[2]):
+        return None
+    l, w, h = int(m[1]) / 10, int(m[2]) / 10, int(m[3]) / 100
+    return (l / 10, w / 10) if len(m[1]) == 3 and h and math.sqrt(l * w) / h > generic.flattest() else (l, w)
 
 
 def body_side(lib_id, fp=None):
-    """(a, basis): an inductor's body side in mm, sqrt(length x width), from its footprint's name (KiCad's
-    L_<l>x<w>mm, <l><w>Metric, IPC-7351 IND..<l><w>X<h>), else its courtyard's box (body plus clearance and pads: an
-    upper bound, so DCR_K reads low there), else its pads' span; (None, '') with nothing."""
-    name = (lib_id or "").split(":")[-1]
-    for k, rx in enumerate(_DIM_RX):
-        m = rx.search(name)
-        if m:
-            l, w = float(m.group(1)), float(m.group(2))
-            if k:
-                l, w = l / 10, w / 10
-            if 0.5 <= l <= 40 and 0.5 <= w <= 40:
-                return math.sqrt(l * w), f"body {l:g} x {w:g} mm (footprint name)"
+    """(a, basis): an inductor's body side in mm, sqrt(length x width), from its footprint's name: the dimensions it states (KiCad's
+    L_<l>x<w>mm, <l><w>Metric, a chip's code, IPC-7351 IND..<l><w>X<h>), else those of the records whose numbers open with a word of it
+    (SRN6045); else its courtyard's box (body plus clearance and pads: an upper bound, so DCR_K reads low there), else its fab outline's;
+    (None, '') with nothing."""
+    name = packages.footprint(lib_id)
+    said = packages.body(name) or _ipc_body(name)
+    if said and BODY_MM[0] <= min(said) and max(said) <= BODY_MM[1]:
+        return math.sqrt(said[0] * said[1]), f"body {said[0]:g} x {said[1]:g} mm (footprint name)"
+    if hit := generic.side_of(name):
+        return hit[0], f"body {hit[0]:.3g} mm square, of the {hit[1]} records (footprint name)"
     if fp is not None:
         from shapely.ops import unary_union
         for g, what in ((getattr(fp, "courtyard", None), "courtyard box (an upper bound on the body)"),
@@ -168,32 +181,60 @@ def body_side(lib_id, fp=None):
     return None, ""
 
 
-def inductor_dcr(L, text, side=None, side_basis=""):
+def inductor_dcr(L, text, side=None, side_basis="", height=None, span=None):
     """The winding's DC resistance: dict(DCR, lo, hi, source, basis). A DCR written in the part's value or fields
-    ("DCR 30mOhm") is the board's; else DCR_K L / a^2 (a prior with its 5-95 % range); else, without a body size,
-    the prior at a 4 mm body (the series tables' most common size) with the whole tables' range around it."""
+    ("DCR 30mOhm") is the board's; else that of the part's record; else DCR_K L / a^2, without a body size at a 4 mm body (the
+    series tables' most common size), a prior whose 5-95 % range is that of comparable records (haslam.excite.generics.inductor), and where
+    those refuse, that of DCR_K. A record adds the current ratings `Irms` and `Isat` (typ, lo, hi), comparable records `Isat`; a missing
+    Isat is unknown. span: (low, high) of an inductance that is itself assumed (_with_span)."""
+    if span:
+        return _with_span(lambda x: inductor_dcr(x, text, side, side_basis, height), L, span)
+    k_lo, k, k_hi = DCR_K
+    own = k * L / (side or 4.0) ** 2
+    known = generics.inductor(L, text or "", side, height, generics.amps(text), own)
+    ratings = {q: known[q] for q in ("Irms", "Isat", "note") if q in known}
     m = DCR_TEXT.search(text or "")
     if m:
         R = float(m.group(1)) * {"m": 1e-3, "u": 1e-6, "µ": 1e-6}.get((m.group(2) or "").lower(), 1.0)
         if R > 0:
-            return dict(DCR=R, lo=R, hi=R, source="board", basis=f"DCR in its value or fields ('{m.group(0)}')")
+            # (no Irms: the heating of a known resistance bounds the rating closer than a record's does)
+            return dict(DCR=R, lo=R, hi=R, source="board", basis=f"DCR in its value or fields ('{m.group(0)}')",
+                        **{q: v for q, v in ratings.items() if q != "Irms"})
     from .beliefs import lookup
-    model = lookup(text or "")
-    if "DCR_ohm" in model:
-        typ,lo,hi,src = model["DCR_ohm"]
-        return dict(DCR=typ,lo=lo,hi=model.get("DCR_max_ohm",(hi,))[0],source="part_table",basis=src)
-    if "DCR_max_ohm" in model:
-        maximum,_,_,src = model["DCR_max_ohm"]
-        return dict(DCR=maximum,lo=maximum,hi=maximum,source="part_table",basis="Worst-case DCR only. "+src)
-    k_lo, k, k_hi = DCR_K
+    model = {} if "note" in known else lookup(text or "")         # (a record that the board's own value contradicts is of another part)
+    if "DCR_ohm" in model or "DCR_max_ohm" in model:
+        most = model.get("DCR_max_ohm")
+        typ, lo, hi, src = model.get("DCR_ohm") or most
+        return dict(DCR=typ, lo=lo, hi=most[0] if most else hi, source="part_table", **ratings, basis="; ".join(filter(None, (known.get("basis"), "" if "DCR_ohm" in model else "worst-case DCR only", src))))
+    law = f"DCR = K L / a^2 for {L * 1e6:.3g} uH and a "
+    if "DCR" in known:
+        R, lo, hi = known["DCR"]
+        own = "" if R != own else f"; typical: {law}{side:.3g} mm body" if side else f"; typical: {law}4 mm body, its size unknown"
+        return dict(DCR=R, lo=lo, hi=hi, source=known["source"], **ratings,
+                    basis=known["basis"] + (f" ({side_basis})" if side and side_basis else "") + own + "; state parts.<ref>.DCR_ohm")
     if side:
-        return dict(DCR=k * L / side ** 2, lo=k_lo * L / side ** 2, hi=k_hi * L / side ** 2, source="prior",
-                    basis=f"DCR = K L / a^2 for {L * 1e6:.3g} uH and a {side:.3g} mm ({side_basis}); K {k_lo:.2g} .. "
-                          f"{k_hi:.2g} ohm mm^2/H from 375 power inductors' datasheets (haslam.excite.models.DCR_K); "
-                          f"state parts.<ref>.DCR_ohm")
-    return dict(DCR=k * L / 16.0, lo=k_lo * L / 144.0, hi=k_hi * L / 5.0, source="prior",
+        return dict(DCR=own, lo=k_lo * L / side ** 2, hi=k_hi * L / side ** 2, source="prior", **ratings,
+                    basis=f"{law}{side:.3g} mm ({side_basis}); K {k_lo:.2g} .. {k_hi:.2g} ohm mm^2/H from 375 power inductors' datasheets "
+                          f"(haslam.excite.models.DCR_K); state parts.<ref>.DCR_ohm")
+    return dict(DCR=own, lo=k_lo * L / 144.0, hi=k_hi * L / 5.0, source="prior", **ratings,
                 basis=f"DCR = K L / a^2 for {L * 1e6:.3g} uH, body size unknown (a 4 mm typical, 2.2 .. 12 mm range); "
                       f"state parts.<ref>.DCR_ohm")
+
+
+def _with_span(at, L, span):
+    """at(L), an inductor_dcr answer, whose inductance is itself assumed, within `span`: its typical values at both ends of that range say how far
+    they move with it. That is independent of the spread at one inductance, so the logarithms add as squares. A record's or a stated value stays."""
+    d = at(L)
+    if d["source"] != "prior":
+        return d
+    ends, out = [at(x) for x in span], {}
+    for q in ("DCR", "Irms", "Isat"):
+        got = [e["DCR"] if q == "DCR" else e[q][0] for e in ends if q in e]
+        if q in d and len(got) == 2:
+            v, lo, hi = (d["DCR"], d["lo"], d["hi"]) if q == "DCR" else d[q]
+            out[q] = v, v * math.exp(-math.hypot(math.log(v / lo), math.log(v / min(v, *got)))), v * math.exp(math.hypot(math.log(hi / v), math.log(max(v, *got) / v)))
+    dcr = dict(zip(("DCR", "lo", "hi"), out.pop("DCR")))
+    return dict({k: v for k, v in d.items() if k not in ("Irms", "Isat")}, **dcr, **out, basis=d["basis"] + "; the range of the assumed inductance is added to the winding's")
 
 
 def inductance_questions(bd):
@@ -204,7 +245,22 @@ def inductance_questions(bd):
                  field=f"value field of {ref}", converter="converter" in why,
                  ask=f"What is the inductance of {ref}? {why[0].upper()}{why[1:]}, so {v * 1e6:g} uH is assumed; state it in the "
                      f"part's value field.")
-            for ref, why in sorted(bd.L_unstated.items())]
+            for ref, why in sorted(bd.L_unstated.items())] + unstated_questions(bd.unstated)
+
+
+def unstated_questions(unstated):
+    """The questions for the parts whose value field holds a part number or a body size instead of a value (ref -> the brief's
+    attrs['value_unstated']): one for all parts of one text, with what the evaluation takes meanwhile."""
+    out = {}
+    for ref, u in sorted(unstated.items()):
+        out.setdefault((u["quantity"], u["why"], u["value"]), (u, []))[1].append(ref)
+    return [dict(subject=", ".join(refs), name=u["quantity"], value=u["value"], lo=u["lo"], hi=u["hi"], unit=u["unit"], kind="unstated_value",
+                 basis=f"{u['why']}; {V.si(u['value'], u['unit'])} assumed, as boards fit in that body",
+                 field=[f"value field of {r}" for r in refs],
+                 ask=f"What is the {u['quantity']}{' at 100 MHz' * (u['quantity'] == 'impedance')} of {', '.join(refs)}? "
+                     f"{u['why'][0].upper()}{u['why'][1:]}, so {V.si(u['value'], u['unit'])} is assumed (boards fit {V.si(u['lo'], u['unit'])} "
+                     f"to {V.si(u['hi'], u['unit'])} in that body); state it in the value field.")
+            for u, refs in out.values()]
 
 
 def set_inductor_dcr(bd, ref, d):
@@ -247,6 +303,7 @@ class Board:
     part_kind: dict               # ref -> (kind, subtype, role)
     assumptions: list = field(default_factory=list)
     L_unstated: dict = field(default_factory=dict)  # inductor ref -> why its value field states no inductance
+    unstated: dict = field(default_factory=dict)    # ref -> the brief's attrs['value_unstated']: a part number in the value field
     ic_nodes: dict = field(default_factory=dict)   # ref -> {"g": node, rail: node}
     module_nodes: dict = field(default_factory=dict)  # ref -> {"g": node, rail: node}: a clocked module's inside
     radios: dict = field(default_factory=dict)     # ref -> kind: radios the operating facts name (haslam.excite.observe)
@@ -258,7 +315,8 @@ class Board:
     cell_refs: dict = field(default_factory=dict)  # commutation cell id -> the refs of its own hot loop (controller,
     #                                                switches, its loop's parts, hot-side caps, inductor, snubbers)
     inductors: dict = field(default_factory=dict)  # ref -> its winding's DC resistance (inductor_dcr's dict: DCR, lo,
-    #                                                hi, source, basis, L), the circuit's R of the part
+    #                                                hi, source, basis, L), the circuit's R of the part; its current
+    #                                                ratings Irms and Isat (typ, lo, hi) where the library gives them
     stated_R: dict = field(default_factory=dict)   # ref -> (typ, lo, hi): the resistance the operating facts state (build)
     switch_returns: dict = field(default_factory=dict)  # (controller, SW net) -> (ground net, emitter node, pins)
 
@@ -305,6 +363,7 @@ def build(board, brief=None, intent=None):
     board's fields (haslam.intent.facts.name_parts)."""
     from haslam.circuit import brief as B
     from haslam.circuit.netlist import Netlist
+    from haslam.intent import facts
     if brief is None:
         brief = B.build(board)
     nl = Netlist.from_board(board)
@@ -326,6 +385,7 @@ def build(board, brief=None, intent=None):
             bd.stated_R[ref] = tuple(max(x, R_MIN) for x in iv)
             if iv[0] < R_MIN:
                 bd.assumptions.append(f"{ref}: {iv[0]:g} ohm stated, {R_MIN * 1e3:g} mOhm taken (the circuit's least resistance)")
+    bd._alike = {}                   # assumption text -> refs it holds for
     cell_parts = {}
     for s in brief.get("structures") or []:
         if s.get("kind") == "commutation_cell":
@@ -350,6 +410,11 @@ def build(board, brief=None, intent=None):
             continue
         rec = by_ref.get(ref) or {}
         kind, sub, role = rec.get("kind") or "unknown", rec.get("subtype"), rec.get("role") or ""
+        facts.check_fit(ref, kind, part.fields)
+        if against := (part.fields or {}).get(facts.NAMED + "against"):
+            bd.assumptions.append(f"{ref}: {against}")
+        if rec.get("told"):
+            bd.assumptions.append(f"{ref}: {rec['told']}")
         bd.part_kind[ref] = (kind, sub, role)
         pins = [p for p in part.active_pins()]
         for p in pins:
@@ -401,6 +466,8 @@ def build(board, brief=None, intent=None):
     bd._drill = {fp.ref: max([float(p.drill or 0.0) for p in fp.pads if isinstance(p.drill, (int, float))] or [0.0])
                  for fp in board.footprints}
     _port_supplies(bd)
+    # parts of one value, body and bias share one assumption: said once, with all their refs
+    bd.assumptions += [f"{', '.join(refs)}: {what}" for what, refs in bd._alike.items()]
     return bd
 
 
@@ -459,10 +526,10 @@ def legacy_parts():
 
 
 def dielectric(text):
-    """The ceramic dielectric named in a part's text ('C0G' for NP0/COG), or None."""
+    """The ceramic dielectric named in a part's text ('C0G' for NP0/COG) or coded in its part number, or None."""
     m = DIELECTRIC_RE.search(text or "")
     if not m:
-        return None
+        return capacitors.dielectric_of_number(text)
     d = m.group(1).upper()
     return "C0G" if d in ("COG", "NP0", "NPO", "U2J") else d
 
@@ -470,7 +537,7 @@ def dielectric(text):
 def mlcc_bias_factor(C, v_bias, size, diel=None):
     """(C(V)/C, basis) of a ceramic chip capacitor of nominal C (F) at DC bias v_bias (V), body `size`
     (imperial code) and dielectric (None: unknown). See DCB_Z0."""
-    if diel == "C0G" or (diel is None and C <= CLASS1_MAX_C):
+    if diel == "C0G" or (diel is None and C < CLASS2_FROM_C * (1 - 1e-6)):
         return 1.0, "class 1 (C0G): no DC-bias loss"
     if not v_bias or v_bias <= 0:
         return 1.0, "no DC bias known"
@@ -487,34 +554,59 @@ def mlcc_esr(C):
     return min(max(ESR_1UF * (C / 1e-6) ** -0.5, 2e-3), 0.5)
 
 
-def polar_model(pkg, text):
-    """(ESL H, ESR Ohm, basis) of a polarized capacitor from its footprint and text (see TANT_CASE)."""
+def ceramic(C, v_bias=None, size=None, text="", diel=None):
+    """A ceramic chip capacitor of nominal C (F) at DC bias v_bias (V): dict(ESR, ESL, k = C(V)/C, basis, curve (whether a record's
+    bias curve gives k), ranges {quantity: (lo, hi)}). What the parts library knows of it (haslam.excite.generics: its record, else the range over comparable records), and for what
+    the library refuses the class values above (mlcc_esr, ESL, mlcc_bias_factor), as points without a range."""
+    lw = CHIP_LW.get(size or "")
+    diel = diel or dielectric(text)
+    k, why = mlcc_bias_factor(C, v_bias, size, diel)
+    own = dict(ESR=mlcc_esr(C), ESL=ESL.get(size or "", ESL_DEFAULT), k=k)
+    known = generics.ceramic(C, v_bias or None, lw and lw[0] * lw[1], f"{text} {diel or ''}".strip(), V.rated_voltage(text), own["ESL"])
+    said = [x for x in (known.get("basis"), known.get("note")) if x]
+    if "k" not in known and k < 0.97:
+        said.append(f"{why}; ESR {own['ESR'] * 1e3:.3g} mOhm (class stand-in)" if "ESR" not in known else why)
+    out = {q: known[q][0] if q in known else v for q, v in own.items()}
+    if v_bias and v_bias > known.get("k_to", math.inf):       # past the end of the part's curve: on by the class formula's fall
+        out["k"] *= k / mlcc_bias_factor(C, known["k_to"], size, diel)[0]
+    return dict(out, basis="; ".join(said), curve="k_to" in known, ranges={q: known[q][1:] for q in own if q in known})
+
+
+def polar_model(pkg, tech, text, C=None):
+    """A polarized capacitor of `tech` (haslam.circuit.capacitors): dict(ESL H, ESR ohm, basis, note, ranges {"ESR": (lo, hi)}). Its ESR is that of its
+    record, else that of comparable records with their range (haslam.excite.generics.polar), else the class value (TANT_CASE, SMD_ALU, RADIAL)
+    without one; its ESL is always the class value."""
     t = f"{pkg.text} {text}"
-    poly = re.search(r"polymer|POSCAP|SP-?Cap|OS-?CON|T52\d|T53\d|TPE|TCJ|NOJ|PolyTan", t, re.I)
-    if re.search(r"Tantal|CP_Tant|CP_EIA|TAJ|T491|T52\d|T53\d|TPS[A-Z]|293D|TCJ|NOJ|Case[-_][A-EVWRPT]\b", t, re.I) or \
-            (poly and not re.search(r"Elec|Radial|D\d", t)):
-        m = re.search(r"(?:Case|Kemet|AVX)[-_]([A-EVWRPT])\b", t)
-        e = re.search(r"EIA[-_]?(\d{4})", t)
-        case = m.group(1) if m else TANT_EIA.get(e.group(1)) if e else None
-        esl, esr = TANT_CASE.get(case or "B")
-        if poly:
-            esr = POLYMER_ESR
-        return esl, esr, (f"{'polymer' if poly else 'MnO2 tantalum'} chip, case {case or 'B (unknown)'}: "
-                          f"ESL {esl * 1e9:.2g} nH, ESR {esr * 1e3:.3g} mOhm")
-    d = re.search(r"(?:D|_)(\d+(?:\.\d+)?)(?:mm)?(?:_|x)", pkg.text)
-    dia = float(d.group(1)) if d else None
-    dia = dia if dia and 3.0 <= dia <= 40.0 else None
-    if re.search(r"Axial", t, re.I):
-        esl, esr = AXIAL
-        return esl, esr, f"axial aluminium electrolytic: ESL {esl * 1e9:.2g} nH, ESR {esr:g} Ohm"
-    if pkg.through_hole or re.search(r"Radial", t, re.I):
-        _, esl, esr = next(r for r in RADIAL if (dia or 6.3) <= r[0])
+    poly = "polymer" in tech or "hybrid" in tech
+    body = generics.can(pkg.text)
+    if tech.startswith("tantalum"):
+        m = TANT_LETTER_RX.search(t)
+        e = generics.EIA_RX.search(t)
+        lw = CHIP_LW.get(pkg.size or "")
+        case = (m[1] or m[2]).upper() if m else TANT_EIA.get(e[1] + e[2]) if e else TANT_CHIP.get(pkg.size)
+        esl, esr = TANT_CASE.get(case or "B", TANT_CASE["B"])
         esr = POLYMER_ESR if poly else esr
-        return esl, esr, (f"radial aluminium {'polymer' if poly else 'electrolytic'}, D {dia or '6.3 (unknown)'} mm: "
-                          f"ESL {esl * 1e9:.2g} nH, ESR {esr * 1e3:.3g} mOhm")
-    esr = POLYMER_ESR if poly else next(r for r in SMD_ALU if (dia or 6.3) <= r[0])[1]
-    return SMD_ALU_ESL, esr, (f"SMD aluminium {'polymer' if poly else 'electrolytic'}, D {dia or '6.3 (unknown)'} mm: "
-                              f"ESL {SMD_ALU_ESL * 1e9:.2g} nH, ESR {esr * 1e3:.3g} mOhm")
+        what = f"{'polymer' if poly else 'MnO2 tantalum'} chip, case {case or 'B (unknown)'}"
+        area, tall = (int(e[1]) * int(e[2]) / 100, e[3] and int(e[3]) / 10) if e else (lw and lw[0] * lw[1], None)
+    else:
+        kind = "polymer" if poly else "electrolytic"
+        dia, tall = body or (None, None)
+        area = dia and dia ** 2
+        said = f"D {f'{dia:g}' if dia else '6.3 (unknown)'} mm"
+        if re.search(r"Axial", t, re.I):
+            (esl, esr), what, area = AXIAL, f"axial aluminium {kind}", None          # (no record is of an axial can)
+        elif pkg.through_hole or re.search(r"Radial", t, re.I):
+            _, esl, esr = next(r for r in RADIAL if (dia or 6.3) <= r[0])
+            esr, what = POLYMER_ESR if poly else esr, f"radial aluminium {kind}, {said}"
+        else:
+            esr = POLYMER_ESR if poly else next(r for r in SMD_ALU if (dia or 6.3) <= r[0])[1]
+            esl, what = SMD_ALU_ESL, f"SMD aluminium {kind}, {said}"
+    known = generics.polar(C, tech, text, area, tall) if C and "axial" not in what else {}
+    note = known.get("note", "")
+    if "ESR" in known:
+        esr, *span = known["ESR"]
+        return dict(ESL=esl, ESR=esr, ranges={"ESR": tuple(span)}, note=note, basis=f"{what}, {known['basis']}; ESL {esl * 1e9:.2g} nH (class stand-in)")
+    return dict(ESL=esl, ESR=esr, ranges={}, note=note, basis=f"{what}: ESL {esl * 1e9:.2g} nH, ESR {esr * 1e3:.3g} mOhm (class stand-in, its range unknown)")
 
 
 def _bias(bd, a, b):
@@ -551,57 +643,63 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
 
     def tok(p):
         return f"{ref}.{p.number}"
+    said_by, unknown = (attrs or {}).get("value_stated"), (attrs or {}).get("value_unstated")
+    if unknown:
+        bd.unstated[ref] = unknown
+        bd.assumptions.append(f"{ref}: {unknown['why']}; {V.si(unknown['value'], unknown['unit'])} assumed "
+                              f"({V.si(unknown['lo'], unknown['unit'])} to {V.si(unknown['hi'], unknown['unit'])}); state it")
     if kind == "capacitor" and len(tw) == 2:
-        from haslam.parts import board as records, library
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
-        record = records.capacitor(text)
         C = V.capacitance(part.value)
-        origin, curve_used = "board", False
-        if record:
-            nominal = record["params"]["capacitance_uF"]["typ"] * 1e-6
-            if C is None or part.value.upper() == record["mpn"].upper():
-                C = nominal
+        origin, own = "board", generic.named("capacitor", part.value or "")
+        if said_by:
+            C = said_by["value"]
+            bd.assumptions.append(f"{ref}: {C * 1e6:g} uF from its {said_by['where']}")
+        elif unknown:
+            C, origin = unknown["value"], "fallback"
+        elif C is None or own and own[1]["mpn"].upper() == part.value.strip().upper():    # a part number for a value: its record's, not what its digits read as
+            C, how = generics.value_of("capacitor", part.value if own else text)
+            if C:
                 origin = "part_table"
-                bd.assumptions.append(f"{ref}: {C * 1e6:g} uF from {records.sources(record)['C_F']}")
-            elif not math.isclose(C, nominal):
-                bd.assumptions.append(f"{ref}: capacitance disagrees with {record['mpn']}, using board value without part curve")
-                record = None
+                bd.assumptions.append(f"{ref}: {V.si(C, 'F')} from its {how}")
         if not C or C < 0:              # unread, or no capacitance at all ('0pF': a placeholder)
             C = 100e-9
             origin = "fallback"
             bd.assumptions.append(f"{ref}: value '{part.value}' unread; 100 nF assumed")
-        C0 = C
+        C0, ranges = C, {}
         a, b = tw
+        is_a = capacitors.of(text, part.lib_id)
+        tech = is_a.tech if is_a.polarized else None
+        curve_used = False
         if legacy_parts():
-            esl, esr = (4e-9, 0.3) if pkg.polarized else (6e-9 if pkg.through_hole else esl, 0.01)
-        elif pkg.polarized:
-            esl, esr, why = polar_model(pkg, text)
-            bd.assumptions.append(f"{ref}: {why} (class stand-in)")
+            esl, esr = (4e-9, 0.3) if tech else (6e-9 if pkg.through_hole else esl, 0.01)
+        elif tech:
+            m = polar_model(pkg, tech, text, C)
+            esr, esl, ranges = m["ESR"], m["ESL"], m["ranges"]
+            for said in filter(None, (m["basis"], m["note"])):
+                bd._alike.setdefault(said, []).append(ref)
         else:
-            esr = mlcc_esr(C)
             vb = _bias(bd, a.net, b.net)
-            k, why = mlcc_bias_factor(C, vb, pkg.size, dielectric(text)) if not pkg.through_hole else (1.0, "")
-            curve = (record or {}).get("curves", {}).get("capacitance_vs_dc_bias", {})
-            pts = curve.get("points", [])
-            if (vb is not None and pts and curve.get("x") == "dc_bias_V" and curve.get("y") == "capacitance_uF"
-                    and pts[0][0] <= vb <= pts[-1][0]):
-                k = library.interpolate(record, "capacitance_vs_dc_bias", vb) * 1e-6 / C
-                curve_used = True
-                why = f"{record['mpn']} DC bias curve at {vb:g} V gives {C*k*1e6:g} uF ({curve.get('cond','')})"
-            if k < 0.97 or record:
-                bd.assumptions.append(f"{ref}: {why}; ESR {esr * 1e3:.3g} mOhm (class stand-in)")
+            if pkg.through_hole:
+                esr, k = mlcc_esr(C), 1.0
+                if is_a.ambiguous:
+                    bd._alike.setdefault(f"AMBIGUOUS: {is_a.ambiguous}; class values of a ceramic taken", []).append(ref)
+            else:
+                m = ceramic(C, vb, pkg.size, text)
+                esr, esl, k, ranges = m["ESR"], m["ESL"], m["k"], m["ranges"]
+                curve_used = m["curve"]
+                if m["basis"]:
+                    bd._alike.setdefault(m["basis"], []).append(ref)
             vr = V.rated_voltage(text)
             if vr and vb and vb > vr:
                 bd.assumptions.append(f"{ref}: {vb:g} V across a part rated {vr:g} V")
             C *= k
-            if record and (value := record["params"].get("esl_nH", {}).get("typ")):
-                esl = value * 1e-9
-                bd.assumptions.append(f"{ref}: {value:g} nH ESL from {record['mpn']} component model")
         c.z(ref, a.net, b.net, _rlc(esr, esl, C), tok(a), tok(b), "C",
-            par=dict(C=C, C_nominal=C0, ESR=esr, ESL=esl, polarized=bool(pkg.polarized),
-                     nominal_source=origin, bias_curve=curve_used))
+            par=dict(C=C, C_nominal=C0, ESR=esr, ESL=esl, polarized=bool(tech), nominal_source=origin, bias_curve=curve_used, ranges=ranges))
     elif kind == "resistor" and len(tw) == 2:
         R = said[0] if said else V.resistance(part.value)
+        if R is None and unknown:
+            R = unknown["value"]
         if R is None:
             R = 1e3
             two = V.e_ohms(part.value)[1]
@@ -622,13 +720,17 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             bd.assumptions.append(f"{ref}: fuse at {cls[0] * 1e3:.3g} mOhm cold resistance ({how})")
     elif kind == "inductor" and len(tw) == 2:
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
-        L, how = inductance_of(part.value, text)
+        L, how = (said_by["value"], said_by["where"]) if said_by else inductance_of(part.value, text)
         from .beliefs import lookup
         model = lookup(text)
-        if "L_H" in model and how!="value":
+        if "L_H" in model and how!="value" and not said_by:
             L,how = model["L_H"][0],"part_table"
-        if L is None:
-            # a part number for a value with no "R" code (XAL4020-222MEC) reads as nothing: the stand-in sets the
+        if L is None and not unknown:
+            L, how = generics.value_of("inductor", text)
+        if L is None and unknown:
+            L = unknown["value"]
+        elif L is None:
+            # a part number for a value with no "R" code and no record reads as nothing: the stand-in sets the
             # cell's ripple and so its peak current and AC losses, and was assumed without a word
             L = L_DEFAULT
             why = (attrs or {}).get("L_unstated")
@@ -639,19 +741,21 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
         side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or body_side(part.lib_id)
+        d = inductor_dcr(L, text, side, sbasis, generics.height(part.lib_id), unknown and not how and (unknown["lo"], unknown["hi"]))
         field = (getattr(part, "fields", None) or {}).get("facts.parts.DCR_ohm")     # haslam.intent.facts.name_parts
         key = "R_on_ohm" if said else "DCR_ohm"
         if not said and field is not None:
             from haslam.intent.facts import interval
             said = tuple(max(x, R_MIN) for x in interval(field, f"facts.parts.{ref}.DCR_ohm"))
-        d = dict(DCR=said[0], lo=said[1], hi=said[2], source="intent", basis=f"parts.{ref}.{key} (the intent file)") if said else \
-            inductor_dcr(L, text, side, sbasis)
+        if said:
+            d.pop("Irms", None)                  # (the heating of a known resistance bounds the rating closer)
+            d = dict(d, DCR=said[0], lo=said[1], hi=said[2], source="intent", basis=f"parts.{ref}.{key} (the intent file)")
         bd.inductors[ref] = dict(d, L=L, nominal_source=how or "fallback")
-        if d["source"]=="part_table":
-            bd.assumptions.append(f"{ref}: winding {d['DCR']:.6g} ohm from {d['basis']}")
-        if d["source"] == "prior":
+        if d["source"] not in ("board", "intent"):
             bd.assumptions.append(f"{ref}: winding {d['DCR'] * 1e3:.3g} mOhm ({d['lo'] * 1e3:.3g} .. {d['hi'] * 1e3:.3g}): "
                                   f"{d['basis']}")
+        if d.get("note"):
+            bd.assumptions.append(f"{ref}: {d['note']}")
         # an inductor is open at the edges of a switching cell: winding capacitance carries it. Its winding: the 50 mOhm
         # stand-in it replaced had no source and read 6x a 1.8 uH 7 mm part's datasheet DCR (and 1/3 of a 10 uH 4 mm one)
         c.z(ref, a.net, b.net, _par(_rl(d["DCR"], L), _rlc(0, 0, 5e-12)), tok(a), tok(b), "L", par=series_R())
@@ -668,6 +772,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             elif two:
                 bd.assumptions.append(f"{ref}: impedance '{part.value}' unread ({two[0]:g} or {two[1]:g} ohm: the text does not say "
                                       f"which); {R100:g} ohm at 100 MHz assumed")
+            elif unknown:
+                R100 = unknown["value"]
         Lb = R100 / (2 * 3.14159 * 50e6)
         c.z(ref, a.net, b.net, _par(_rl(said[0] if said else FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB",
             par=series_R((FERRITE_R,) * 3, "a ferrite bead (one class value, its spread not known)"))

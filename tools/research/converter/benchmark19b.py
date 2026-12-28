@@ -28,7 +28,9 @@ def prepare_inputs(host):
     sys.path.insert(0,str(SCRIPTS))
     from pipeline import Ctx
     recipe = Path(Ctx(host).status["power"]["recipe"])
-    env = dict(os.environ,HASLAM_POWER_RECIPE=str(recipe))
+    # design.py imports haslamsynth, which setup.sh installs in a venv of its own
+    path = os.pathsep.join(filter(None,[str(SCRIPTS.parent/"src"),os.environ.get("PYTHONPATH")]))
+    env = dict(os.environ,HASLAM_POWER_RECIPE=str(recipe),PYTHONPATH=path)
     subprocess.run([PY,host/"design.py"],env=env,check=True)
     return recipe
 

@@ -7,7 +7,7 @@ A router that joins every net at the width that fits leaves a 15 A net the gap b
 
 1. lift the burnt nets' own copper and all light wiring (nets whose planned current a Default-width track carries);
 2. lay the burnt nets into the free room, largest current first, each terminal joined to the net's copper so far at the
-   widest step that fits, from the width for its own current (critical_physics.track_width) down to the net's class,
+   widest step that fits, from the width for its part's current (critical_physics.track_width) down to the net's class,
    at each step on one layer if it can be, else with vias (power copper sets more beside them);
 3. put back the light wiring that the new copper left clear;
 4. route what is open (haslam.route.incremental, everything else fixed), then the bridge's last mile.
@@ -83,18 +83,21 @@ def lay(pcb, nets, inj, amps, log=lambda m: None):
     rep = {}
     for net in sorted(nets, key=lambda n: (-amps.get(n, 0.0), n)):
         least = class_width(b, net) or b.rules.netclasses["Default"].track_width
-        ts, seen = [], set()
+        ts, seen, part = [], set(), defaultdict(float)
         for it in sp.pads:
             if it.net != net or it.kind != "pad" or it.fp is None or (it.fp, str(it.owner[1])) in seen:
                 continue
             seen.add((it.fp, str(it.owner[1])))
             t = sp.terminal(it.fp, [it.owner[1]])
-            if t is not None:
-                ts.append((t, abs(inj.get(f"{ref.get(it.fp)}.{it.owner[1]}", 0.0))))
-        heavy = [x for x in ts if x[1] > 0]       # sense and gate pins of the net are light wiring: routed later
+            a = abs(inj.get(f"{ref.get(it.fp)}.{it.owner[1]}", 0.0))
+            if t is not None and a > 0:           # sense and gate pins of the net are light wiring: routed later
+                ts.append(t)
+                part[it.fp] += a
+        # by the current of their part, whose pins hang together: a 12 A pin must not join over the track of a 1 A pin
+        heavy = sorted(((t, part[t.fp]) for t in ts), key=lambda x: (-x[1], -x[0].geom.area))
         if len(heavy) < 2:
             continue
-        start = max(heavy, key=lambda x: x[0].geom.area)[0]
+        start = heavy[0][0]
         failed, joined = [], 0
         for _ in heavy:
             comp = sp.component(net, [(start.geom, tuple(start.layers))])
@@ -103,7 +106,7 @@ def lay(pcb, nets, inj, amps, log=lambda m: None):
             if not rest:
                 break
             geo = unary_union([x.geom.buffer(x.r) if x.r > 0 else x.geom for x in comp])
-            t, a = min(rest, key=lambda x: geo.distance(x[0].geom))
+            t, a = min(rest, key=lambda x: (-x[1], geo.distance(x[0].geom)))
             side = ctx.side_layer(t.fp)
             # the widest that fits, then as few layers: a thin track on one layer is what burnt
             for w, via in product(widths(a, least), (False, True) if len(layers) > 1 else (False,)):

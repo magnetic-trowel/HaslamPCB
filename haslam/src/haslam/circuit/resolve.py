@@ -144,7 +144,7 @@ def _converter_bounds(net, structs, nets, text, value):
         if net == bus:
             ends.append('boost' if cls == 'boost' else 'buck')
         elif net == vin and cls == 'boost':
-            ends.append('buck')                          # the same part's input range
+            ends.append('input')
         for side in ends:
             r = bus_range(t, side, value(s.get('controller'))) if t else None
             if r:
@@ -212,12 +212,13 @@ def _mark(s, field, value, lo, hi, source, basis, fact):
 def resolve(brief, nl=None, roles=None):
     """Fill every needed value of the brief in place (module docstring) and write brief['assumptions']."""
     from haslam.excite.beliefs import lookup
+    from haslam.intent.facts import part_name, part_text
     nets = brief.setdefault('nets', {})
     structs = brief.get('structures') or []
     parts = brief.get('parts') or {}
     ref = lambda u: (parts.get(u) or {}).get('ref')
-    value = lambda u: str((parts.get(u) or {}).get('value') or '')
-    text = lambda u: ' '.join(str((parts.get(u) or {}).get(k) or '') for k in ('value', 'lib_id', 'description'))
+    value = lambda u: part_name(parts.get(u) or {})
+    text = lambda u: part_text(parts.get(u) or {})
     stated = _applied(brief)
     # a value marked assumed by an earlier pass that the facts now state is no longer an assumption
     for n, d in nets.items():
@@ -430,6 +431,15 @@ def assumptions(brief):
         if why:
             out.append(_row(dict(subject=p['ref'], what='L', value=L_DEFAULT, unit='H', interval=[L_DEFAULT, L_DEFAULT],
                                  source='prior', basis=f"{why}; state its inductance", fact=f"value field of {p['ref']}")))
+        if p.get('told'):                      # what a stated part number left to the board, or took from it (haslam.circuit.roles.identified)
+            out.append(_row(dict(subject=p['ref'], what='kind', value=p['kind'] + (f" ({p['subtype']})" if p.get('subtype') else ''), unit='',
+                                 interval=None, source='board' if 'taken from the board' in p['told'] else 'stated part', basis=p['told'],
+                                 fact=f"parts.{p['ref']}.mpn")))
+    # parts whose value field holds a part number or a body size (haslam.circuit.roles._number_for_value): one row per text
+    from haslam.excite.models import unstated_questions
+    for q in unstated_questions({p['ref']: a for p in (brief.get('parts') or {}).values() if (a := (p.get('attrs') or {}).get('value_unstated'))}):
+        out.append(_row(dict(subject=q['subject'], what=q['name'], value=q['value'], unit=q['unit'], interval=[q['lo'], q['hi']], source='prior',
+                             basis=f"{q['basis']}; state it", fact=', '.join(q['field']))))
     rank = {'prior': 0, 'derived': 1, 'part_table': 2}
     out.sort(key=lambda r: (rank.get(r['source'], 3), r['what'] not in ('I', 'volts'), r['subject']))
     return out
@@ -453,6 +463,9 @@ def questions_text(brief, limit=None):
     out = [f"{len(rows)} value(s) the board does not state, assumed from its parts; state them in the facts file "
            f"(haslam.intent/1 'facts') and build again:"] if rows else []
     for r in rows[:limit]:
+        if r['interval'] is None:
+            out.append(f"  {r['fact']}: {r['subject']} {r['what']} {r['value']}: {r['basis']}")
+            continue
         lo, hi = r['interval']
         out.append(f"  {r['fact']}: {r['subject']} {r['what']} assumed {r['value']:.4g} {r['unit']} "
                    f"({lo:.3g}-{hi:.3g}, {r['source']}): {r['basis'][:200]}")

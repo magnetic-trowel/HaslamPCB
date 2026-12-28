@@ -13,6 +13,7 @@ from matplotlib.patches import PathPatch, Circle
 import shapely as sh
 from haslam.board.kicad_file import load
 from haslam.route.critical_recheck import pad_poly, fills_of
+from kicad_command import kicad_cli
 
 TOP,BACK,PART = "#d96939","#328bb3","#f6c458"
 DARK,INK = "#142739","#183449"
@@ -96,7 +97,7 @@ def export(folder,host,out):
         (project/'fp-lib-table').write_text(table)
         (project/'benchmark.json').write_text(json.dumps(score,indent=2))
         report = folder/'parity19c.json'
-        subprocess.run([os.getenv('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',
+        subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones',
                         '--schematic-parity','--format','json','-o',report,project/(board+'.kicad_pcb')],
                        check=True,capture_output=True)
         drc = json.loads(report.read_text())

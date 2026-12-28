@@ -318,6 +318,28 @@ def test_a_boost_converters_heat_is_priced_on_its_output_power():
     assert "share of the commutated current" in hs["P_W_belief"]["basis"]
 
 
+def test_a_stated_part_number_or_winding_reaches_the_circuit(tmp_path):
+    """parts.<ref>.DCR_ohm and .mpn, which the assumptions ask for, change what the circuit takes; without them the board is as it was."""
+    from hotloop_fixtures import write_dc_board
+    from haslam.excite import models
+    from haslam.parts import generic as G
+    p = write_dc_board(tmp_path)
+
+    def winding(facts):
+        ev = {"board": str(p), "named_parts": facts}
+        d = models.build(F.board_of(ev)).inductors["L1"]
+        return d["DCR"], d["source"]
+    assert winding({})[1] == "prior"
+    assert winding({"L1": {"DCR_ohm": .041}}) == (pytest.approx(.041), "intent")
+    assert winding({"L1": {"DCR_ohm": [.03, .041, .05]}})[0] == pytest.approx(.041)
+    rec = next(r for r in G.rows("inductor") if r["inductance_uH"] == 4.7 and r["dcr_mohm"])
+    assert winding({"L1": {"mpn": rec["mpn"]}}) == (pytest.approx(rec["dcr_mohm"] * 1e-3), "part_table")
+    from haslam.board.kicad_file import load
+    b = load(p)
+    assert F.name_parts(b, {"parts": {"L1": {"I_A": 1.0}}}) == {}
+    assert [f.fields for f in b.footprints] == [f.fields for f in load(p).footprints]
+
+
 def test_a_stated_winding_resistance_reaches_the_circuit(tmp_path):
     """An unknown winding's assumption says "state parts.<ref>.DCR_ohm", and nothing read it: the loss kept the prior.
     It wins over a DCR the board's text gives, and the evaluation's own circuit is rebuilt with it."""

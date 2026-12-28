@@ -12,6 +12,7 @@ from trial19f import load,cpu
 from trial19i import ROOT,valid
 from haslam.physics.copper_sheet import evaluate
 from refine19i import sheet
+from kicad_command import kicad_cli
 
 R=ROOT/'ranked'
 METHODS='ghij'
@@ -74,7 +75,7 @@ def extract(path,pitch=.6,fills=None,*,diagnostics=None):
 
 def check(p):
     dest=p.parent/'drc.json'
-    subprocess.run(['kicad-cli','pcb','drc','--refill-zones','--schematic-parity','--format','json',
+    subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones','--schematic-parity','--format','json',
                     '-o',dest,p],check=True,capture_output=True)
     data=json.loads(dest.read_text())
     return dict(errors=[v['type'] for v in data['violations'] if v['severity']=='error'],

@@ -76,6 +76,7 @@ def main(argv=None):
         return 0
 
     from haslam.circuit.brief import build as brief_of
+    from haslam.intent.facts import own_facts
 
     from . import design as D
     from . import testbench as TB
@@ -93,9 +94,10 @@ def main(argv=None):
         from . import budget as BG
         from .evaluate import Context
         b = load_board(a.board, a.pintypes, a.schematic)
-        br = brief_of(load_board(a.input, a.pintypes, a.schematic) if a.input else b)
+        inp = load_board(a.input, a.pintypes, a.schematic) if a.input else b
+        br = brief_of(inp)
         tests = TB.parse(Path(a.testbench).read_text())
-        ctx = Context(b, br, D.build(b, br), rb=None, workdir=a.workdir)
+        ctx = Context(b, br, D.build(b, br, own_facts(inp)), rb=None, workdir=a.workdir)
         bud = BG.cell_budgets(tests, ctx, jobs=a.jobs)
         for sid, x in bud.items():
             pr = BG.prior_of(br, sid)
@@ -108,13 +110,14 @@ def main(argv=None):
         return 0
     from .evaluate import Context, evaluate, write
     b = load_board(a.board, a.pintypes, a.schematic)
-    br = brief_of(load_board(a.input, a.pintypes, a.schematic) if a.input else b)
+    inp = load_board(a.input, a.pintypes, a.schematic) if a.input else b
+    br = brief_of(inp)
     tests = TB.parse(Path(a.testbench).read_text())
     rb = None
     if not a.ideal_only:
         from haslam.route.critical_recheck import RoutedBoard, fills_of
         rb = RoutedBoard(b, fills=fills_of(a.board), brief=br)
-    ctx = Context(b, br, D.build(b, br), rb=rb, workdir=a.workdir)
+    ctx = Context(b, br, D.build(b, br, own_facts(inp)), rb=rb, workdir=a.workdir)
     rep = evaluate(tests, ctx, jobs=a.jobs, only=set(a.only) if a.only else None)
     rep["board"] = dict(file=a.board, sha256=hashlib.sha256(Path(a.board).read_bytes()).hexdigest())
     rep["testbench"] = dict(file=a.testbench, sha256=hashlib.sha256(Path(a.testbench).read_bytes()).hexdigest())

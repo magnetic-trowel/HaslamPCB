@@ -1,19 +1,22 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """What a converter IC can be connected to, from the parts library's records (haslam.parts): its input range, its
-output range, the absolute maximum of its input and switch pins, and the topologies its data sheet names.
+output range, the absolute maximum of its input and switch pins, the topologies its data sheet names, what it gives and
+takes at full load, and whether it is isolated or fed from the mains. The last two also of regulators and load switches.
 
-limits(text) answers for a board's part text as haslam.parts.board.lookup does: the full record of the part number, else
-the span over the family the text starts, else the board record that names it best. Every range is (lo, hi, source); a
-bound the records do not state is None. {} when the library has nothing on the part: the caller then keeps its class
-prior and says so.
+limits(text) answers for the records that a board's part text names (haslam.parts.identity.records_of): the full record of
+the part number, else the span over the family the text starts, else the board record that names it best. Every range is
+(lo, hi, source); a bound the records do not state is None. {} when the library has nothing on the part: the caller then
+keeps its class prior and says so.
 
 The brief reads them so that a bus of unknown voltage is never priced outside what the part on it can stand (a 5.5 V
 regulator at the 12 V class prior), and so that a boost is told from a buck by what the part is."""
 from __future__ import annotations
 
+import math
 import re
 from functools import lru_cache
+from os.path import commonprefix
 
 from haslam.parts.library import topologies
 
@@ -91,6 +94,9 @@ MOTOR_TABLE = [(r'DRV8833(?!C)', 1.5, 'TI SLVSAR1, RMS'), (r'DRV8837(?!C)', 1.8,
                (r'TB6612', 1.2, 'Toshiba TB6612FNG, average'), (r'A4988', 2.0, 'Allegro A4988'), (r'L298', 2.0, 'ST L298, DC')]
 
 
+CONVERTERS = ('controller', 'charger', 'regulator', 'load_switch')
+
+
 def table_row(text: str, table=None):
     """The first row of SWITCHER_TABLE (or `table`) whose part number a board's text holds, or None."""
     return next((r for r in (SWITCHER_TABLE if table is None else table) if re.search(r[0], text or '', re.I)), None)
@@ -112,6 +118,14 @@ def _of(record):
         out['vin'] = (lo, hi)
     lo = _get(record, 'vout_V', 'min') or _get(record, 'vout_min_V', 'min', 'typ')
     hi = _get(record, 'vout_V', 'max') or _get(record, 'vout_max_V', 'max', 'typ')
+    if not (lo or hi):                                   # one output: what the sheet gives it, with its tolerance
+        fixed = 'output_V' if 'output_V' in (record.get('params') or {}) else 'vout_V'
+        lo, hi = _get(record, fixed, 'min', 'typ'), _get(record, fixed, 'max', 'typ')
+    if not (lo or hi) and 'boost' in topologies(record.get('summary') or ''):
+        # a harvester steps up into its storage, which it regulates; a step-down stage behind it runs from there
+        lo, hi = _get(record, 'vreg_V', 'min'), _get(record, 'vreg_V', 'max')
+        if 'buck_vout_V' in (record.get('params') or {}):
+            out['vin_buck'] = (lo, hi)
     if lo or hi:
         out['vout'] = (lo, hi)
     for key, name in (('vin_abs', 'vin_abs_max_V'), ('sw_abs', 'sw_abs_max_V')):
@@ -132,29 +146,30 @@ def _span(values):
 
 @lru_cache(maxsize=2048)
 def limits(text: str, value: str | None = None) -> dict:
-    """{'vin': (lo, hi, src), 'vout': (lo, hi, src), 'vin_abs': (v, src), 'vin_abs_min': (v, src), 'sw_abs': (v, src), 'topologies': {...}} of the
-    converter a board's text names; a missing key is a fact no record states. value: the part's value, which then decides
-    against the footprint (haslam.excite.beliefs.part_words)."""
-    from haslam.excite.beliefs import best_match, part_words
-    from haslam.parts import board as PB
-    from haslam.parts import library as PL
-    from haslam.parts.lookuptable import candidates
+    """{'vin': (lo, hi, src), 'vout': (lo, hi, src), 'vin_buck' of a step-down stage that runs from another bus than the
+    part's input, 'vin_abs': (v, src), 'vin_abs_min': (v, src), 'sw_abs': (v, src), 'topologies': {...}} and what
+    _gives, (v, src) or True, of the converter a board's text names; a missing key is a fact no record states.
+    value: the part's value, which then decides against the footprint (haslam.excite.beliefs.part_words)."""
+    from haslam.excite.beliefs import part_words
+    from haslam.parts import identity
     if value is not None:
-        text = part_words(text, value)
-    paths, _exact, word = PB.full(text)
-    recs = [PL.load(p) for p in paths]
-    if not recs:
-        best = best_match(candidates(text), lambda e: e['match'], text)
-        recs = [PL.load(PB.ROOT / f"{best['name']}.json")] if best else []
-    recs = [r for r in recs if r.get('class') in ('controller', 'charger')]
+        text = part_words(text or '', value)
+    recs = [r for r in identity.records_of(text or '') if r['class'] in CONVERTERS]
     if not recs:
         row = table_row(text)
-        return {'vin': (*row[4], f"{row[5]} data sheet")} if row else {}
-    rows = [_of(r) for r in recs]
+        if not row:
+            return {}
+        src = f"{row[5]} data sheet"
+        return {'vin': (*row[4], src), **({'iout': (row[2], src)} if row[2] else {})}
     src = f"{recs[0].get('manufacturer', '')} {recs[0]['mpn']} data sheet".strip() if len(recs) == 1 else \
-        f"data sheets of the {word} family ({len(recs)} records)"
+        f"data sheets of the {commonprefix([r['mpn'] for r in recs])} family ({len(recs)} records)"
+    orders = [r for r in identity.orders_of(recs) if r['class'] in CONVERTERS]
+    given = {**(_gives(orders) if orders else {}), **_gives(recs)}
+    if any(r['class'] not in ('controller', 'charger') for r in recs):         # a regulator or load switch has no bus to switch
+        return {k: v if v is True else (v, src) for k, v in given.items()}
+    rows = [_of(r) for r in recs]
     out = {}
-    for key in ('vin', 'vout'):
+    for key in ('vin', 'vout', 'vin_buck'):
         have = [r[key] for r in rows if key in r]
         if len(have) == len(rows):
             out[key] = (*_span(have), src)
@@ -168,18 +183,79 @@ def limits(text: str, value: str | None = None) -> dict:
     tops = [frozenset(topologies(r.get('summary') or '')) for r in recs]
     if all(t == tops[0] for t in tops) and tops[0]:
         out['topologies'] = tops[0]
-    return out
+    return out | {k: v if v is True else (v, src) for k, v in given.items()}
+
+
+@lru_cache(maxsize=2048)
+def rated_output(text: str):
+    """(typ, lo, hi, source) of the output current A that a converter is rated for, as a stage's current is assumed from; None where no record or
+    table row states one. The record of exactly this number decides, a board record too: PT4115 is a 1.2 A part, and PT4115E, whose number its name
+    starts, a 1.5 A one. A text that names only a family has the range over it. (limits gives the most of a family, a ceiling.)"""
+    from haslam.excite.beliefs import best_match
+    from haslam.parts import board, identity, library, lookuptable
+    text = text or ''
+    recs = [r for r in identity.records_of(text) if r['class'] in CONVERTERS]
+    if not board.full(text)[1]:
+        hit = best_match(lookuptable.candidates(text), lambda e: e['match'], text)
+        own = hit and library.load(board.ROOT / f"{hit['name']}.json")
+        if own and board.plain(own['mpn']) in map(board.plain, re.split(r'[\s:,;()|/_]+', text)) and (v := _gives([own]).get('iout')):
+            return v, v, v, f"{own.get('manufacturer', '')} {own['mpn']} data sheet".strip()
+    for some in (recs, [r for r in identity.orders_of(recs) if r['class'] in CONVERTERS]):
+        each = {r['mpn']: _gives([r]).get('iout') for r in some}
+        if each and all(each.values()):
+            lo, hi = min(each.values()), max(each.values())
+            if lo == hi:
+                return lo, lo, hi, limits(text)['iout'][1]
+            return math.sqrt(lo * hi), lo, hi, "AMBIGUOUS (variant): the text names a family, not one part; range over " + \
+                ', '.join(f"{m} {v:g}" for m, v in sorted(each.items(), key=lambda x: (x[1], x[0]))) + " A"
+    v = None if recs else limits(text).get('iout')
+    return v and (v[0], v[0], v[0], v[1])
+
+
+def _gives(recs):
+    """What the records rate a converter to give and take: 'iout' A of one output (iout_max_A, read as
+    haslam.parts.board reads it; a charger's into its cell, icharge_max_A), 'prog_gain' V (a charger's cell current is this over its
+    program resistor, prog_gain_V) and 'iterm_ratio' of that current at which it ends the charge, where its records agree, 'iin' A into its input at full load, 'pin' W
+    into it at full load, by its output voltages and its efficiency there, 'vout_fixed' V, 'vout_negative' V, the
+    magnitude of a second output below ground, and True for 'isolated' (isolation_kV), 'ac_input' (fed from the mains,
+    vin_ac_min_V), 'linear' (it passes its output current through) and 'switching' (a charger that does not). Of a family the largest; a fact that one of its
+    records does not state is left out.
+
+    'iin' is the stated one (input_full_load_A). Where none is stated: of a linear part the current of its outputs and
+    its own (a charger with a power path also feeds the board from its input: open); of a step-down one, whose output is
+    no higher than its input, the current of all its outputs (iout_total_A, channels_count)."""
+    P = [r.get('params') or {} for r in recs]
+    most = lambda name: max(v) if all(v := [_get({'params': p}, name, 'typ', 'max', 'min') for p in P]) else None
+    stated = lambda name: all(name in p for p in P)
+    words = [r.get('summary') or '' for r in recs]
+    linear = all(r['class'] == 'regulator' or r['class'] == 'charger' and 'linear charger' in w for r, w in zip(recs, words))
+    out, taken = most('iout_max_A') or most('icharge_max_A'), most('input_full_load_A')
+    passes = linear and not any('power path' in w for w in words) or recs[0]['class'] == 'load_switch'
+    if taken is None and out and (passes or not linear and not stated('isolation_kV') and all(topologies(w) == ('buck',) for w in words)):
+        taken = max(_get({'params': p}, 'iout_total_A', 'max') or (_get({'params': p}, 'iout_max_A', 'typ', 'max', 'min') or out) *
+                    p.get('channels_count', {}).get('typ', 1) for p in P)
+        if passes:
+            taken += max((_get({'params': p}, 'quiescent_uA', 'max', 'typ') or 0) for p in P) * 1e-6
+    eta, volts = most('efficiency_full_load_pct'), [most('vout_V'), most('vout_negative_V')]
+    fixed = {_get({'params': p}, 'output_V', 'typ') or _get({'params': p}, 'vout_V', 'typ') for p in P}
+    one = lambda name: next(iter(x)) if len(x := {_get({'params': p}, name, 'typ') for p in P}) == 1 else None
+    v = dict(iout=out, iin=taken, pin=out * sum(abs(x or 0) for x in volts) / (eta / 100) if out and eta and volts[0] else None,
+             vout_fixed=next(iter(fixed)) if len(fixed) == 1 else None, vout_negative=volts[1],
+             prog_gain=one('prog_gain_V'), iterm_ratio=one('iterm_ratio'),
+             isolated=stated('isolation_kV'), ac_input=stated('vin_ac_min_V'), linear=linear,
+             switching=recs[0]['class'] == 'charger' and all('switching charger' in w or topologies(w) or 'sw_abs_max_V' in p for w, p in zip(words, P)))
+    return {k: x for k, x in v.items() if x}
 
 
 def bus_range(text: str, cls: str, value: str | None = None):
     """(lo, hi, basis) of the volts a converter's bus can have by its part: a buck's or inverting stage's input range, a
-    boost's output range (its absolute switch rating / the derating the caller applies bounds it otherwise). None when the
+    boost's output range, 'input' the part's own input (its absolute switch rating / the derating the caller applies bounds it otherwise). None when the
     records state no end of it."""
     lim = limits(text, value)
     if cls == 'boost':
         r, what = lim.get('vout'), 'output range'
     else:
-        r, what = lim.get('vin'), 'input range'
+        r, what = cls == 'buck' and lim.get('vin_buck') or lim.get('vin'), 'input range'
     if not r or (r[0] is None and r[1] is None):
         return None
     lo, hi, src = r

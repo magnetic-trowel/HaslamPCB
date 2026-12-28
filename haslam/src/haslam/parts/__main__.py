@@ -1,10 +1,10 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""python -m haslam.parts [check [DIR] | find NAME | index | compare | shares]"""
+"""python -m haslam.parts [check [DIR] | find NAME | generic CLASS [KIND] FACT=VALUE... | index | compare | shares]"""
 import re
 import sys
 
-from . import board,library,lookuptable
+from . import board,generic,library,lookuptable,rowtable
 
 
 def find(name):
@@ -67,6 +67,9 @@ def main(argv):
     what = argv[0] if argv else 'check'
     if what=='index':
         lookuptable.FILE.write_text(lookuptable.build(board.records()),encoding='utf-8')
+        rowtable.DIR.mkdir(exist_ok=True)
+        for kind,text in generic.tables().items():
+            (rowtable.DIR/f'{kind}.json').write_text(text,encoding='utf-8',newline='\n')
         return library.main(['','--index'])
     if what=='find' and len(argv)==2:
         full,one = find(argv[1])
@@ -76,6 +79,13 @@ def main(argv):
         rows = describe(argv[1])
         print('the board physics uses:' if rows else 'the board physics uses its priors for this part',*rows,sep='\n')
         return 0 if full or one else 1
+    if what=='generic' and argv[1:] and argv[1] in generic.LAWS:
+        known = {k:float(v) for k,_,v in (a.partition('=') for a in argv[2:] if '=' in a)}
+        same = next((a for a in argv[2:] if '=' not in a),None)
+        for q in generic.LAWS[argv[1]]:
+            e = generic.bias_loss(known,same) if q=='loss_ratio' and known.get('bias_V') else generic.estimate(argv[1],q,known,same)
+            print(f'{q} = {e.typ:.3g} ({e.low:.3g} to {e.high:.3g})   {e.basis}' if e else f'{q}: no estimate, {e.reason}')
+        return 0
     if what=='compare':
         rows = compare()
         for r in rows:

@@ -23,6 +23,7 @@ import math
 import re
 from dataclasses import dataclass, field
 
+from haslam.intent.facts import part_text
 from haslam.physics import criteria as CR
 
 from . import quantity as QT
@@ -294,7 +295,7 @@ def radio_parts(bd, brief):
         ref = p.get("ref")
         if ref not in bd.part_kind:
             continue
-        k = radio_kind(f"{p.get('value') or ''} {p.get('lib_id') or ''}", p.get("kind"), p.get("subtype"))
+        k = radio_kind(part_text(p), p.get("kind"), p.get("subtype"))
         if k:
             out[ref] = k
     out.update({r: k for r, k in (getattr(bd, "radios", None) or {}).items() if r in bd.part_kind})   # the operating facts'

@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from kicad_command import kicad_cli
 
 
 def export(folder,host,out):
@@ -43,7 +44,7 @@ def export(folder,host,out):
         (project/'fp-lib-table').write_text(table)
         (project/'benchmark.json').write_text(json.dumps(score,indent=2))
         report = folder/'eval/parity19b.json'
-        subprocess.run([os.getenv('HASLAM_KICAD_CLI','kicad-cli'),'pcb','drc','--refill-zones',
+        subprocess.run([*kicad_cli(),'pcb','drc','--refill-zones',
                         '--schematic-parity','--format','json','-o',report,project/(board+'.kicad_pcb')],
                        check=True,capture_output=True)
         drc = json.loads(report.read_text())

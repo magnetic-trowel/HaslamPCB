@@ -13,6 +13,8 @@ from __future__ import annotations
 import re
 from dataclasses import asdict, dataclass
 
+from haslam.circuit.values import footprint_text
+
 PS_PER_MM = 6.8
 
 
@@ -86,7 +88,7 @@ def dram_generation(text):
 def _part_text(pi):
     fp = pi["fp"]
     f = fp.fields or {}
-    return " ".join(str(x) for x in (fp.value, f.get("MPN", ""), f.get("Manufacturer Part Number", ""), f.get("Description", ""), fp.lib_id))
+    return " ".join(str(x) for x in (fp.value, f.get("MPN", ""), f.get("Manufacturer Part Number", ""), f.get("Description", ""), footprint_text(fp.lib_id, f)))
 
 
 def for_bus(row, part):

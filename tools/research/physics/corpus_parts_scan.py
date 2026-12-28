@@ -22,7 +22,7 @@ import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
-from haslam.circuit import values as V
+from haslam.circuit import capacitors, values as V
 
 FP_START = re.compile(r'^\s*\((footprint|module)\s+"?([^"\s)]+)"?', re.M)
 REF5 = re.compile(r'\(fp_text\s+reference\s+"?([^"\s)]+)"?')
@@ -92,7 +92,7 @@ def scan(path):
         txt = ' '.join([f['value']] + [str(v) for k, v in f['props'].items() if k not in ('Reference', 'Datasheet', 'Footprint')])
         nv = [V.net_voltage(V.split_sheet(n)) for n in nets if not GND.search(n)]
         gnd = any(GND.search(n) for n in nets)
-        out['caps'].append(dict(C=V.capacitance(f['value']), Vr=V.rated_voltage(txt), size=pkg.size, pol=pkg.polarized,
+        out['caps'].append(dict(C=V.capacitance(f['value']), Vr=V.rated_voltage(txt), size=pkg.size, pol=capacitors.of(txt, f['lib']).polarized,
                                 th=pkg.through_hole, die=_dielectric(txt), Vbias=(abs(nv[0][0]) if gnd and nv and nv[0] else None)))
     return out
 

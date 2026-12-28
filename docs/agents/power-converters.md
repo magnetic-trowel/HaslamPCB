@@ -55,7 +55,7 @@ with one controller. Omit `controller` to let HaslamPCB choose, and omit `layout
 for the normal 68-layout budget. Supply a supported profile and a noncolliding
 `first_ref`. The default `jlc2` matches the host two-layer stack.
 Set `HASLAM_CONVERTER_PYTHON` to the research environment's Python if it differs
-from the pipeline interpreter. KiCad CLI must be available.
+from the pipeline interpreter. KiCad is found as in the rest of the pipeline (`HASLAM_KICAD_CLI`, else `HASLAM_KICAD_WRAP`).
 
 ```bash
 python tools/research/llm-design/synth/scripts/pipeline.py designs/my-board power
@@ -81,7 +81,8 @@ For alternatives run `choices18g.py` on the `search` directory beside the recipe
 
 ## Run the battery buck example
 
-In the Linux layout environment, use a new design directory. The first command
+Activate haslam's environment (`source ~/.cache/haslambench/env.sh && source haslam/.venv/bin/activate`) and use a
+new design directory. The run takes two to four hours on eight cores. The first command
 selects a converter recipe and generates a two-layer test fixture with a
 resistive load. The second uses the same pipeline as other host designs.
 

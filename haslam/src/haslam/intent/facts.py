@@ -39,6 +39,8 @@ from __future__ import annotations
 
 import json
 import math
+import re
+from contextlib import contextmanager
 from pathlib import Path
 
 from haslam.circuit import cellid
@@ -107,20 +109,83 @@ def for_board(board_path):
 
 
 def fact_field(subject, name):
-    """The fact that states a source's assumed value (the evaluation's ledger: subject, name), "facts....", or None
+    """The fact that states an assumed value (the evaluation's ledger: subject, name), "facts....", or None
     where no fact does. A core's keys are its own (PART_CORE_KEYS): parts.<ref>.I_A is the part's supply draw."""
     head, _, rest = subject.partition(":")
+    if subject == "heat":
+        return {"T_amb_C": "facts.requirements.thermal.T_amb_C", "h_W_m2K": "facts.requirements.thermal.airflow_h_W_m2K"}.get(name)
     if head == "cell":
         return f"facts.cells.{rest if rest.startswith('cell:') else subject}.{name}" if name in CELL_VALUE_KEYS else None
     if head == "core":
         key = {"I_A": "core_I_A", "t_i_s": "core_t_s", "f_sw_Hz": "core_f_Hz"}.get(name)
         return key and f"facts.parts.{rest.partition(':')[0]}.{key}"
+    if head == "dc" and "@" in rest and name == "I_A":
+        return f"facts.parts.{rest.partition('@')[0]}.I_A"
+    if head == "heat" and name in ("R_jp", "R_on_tc_per_K"):
+        return f"facts.parts.{rest}.{'theta_jc_bot_C_W' if name == 'R_jp' else name}"
     return None
 
 
-# what a fact says a part is, written into the board's part fields under this prefix (no board file has such a field)
-NAMING = ("DCR_ohm",)
+# what the facts say a part is, written into the board's part fields: the part number where the board's own would stand, a part's own value
+# under this prefix (no board file has such a field)
+NAMING = ("mpn", "DCR_ohm", "rated_A", "technology")
 NAMED = "facts.parts."
+
+
+TECHNOLOGIES = ("electrolytic", "polymer", "hybrid")
+OWN_TEXT = "the board's own text"
+
+
+def _own_kind(text, said, at):
+    """(what the part's record or the board's own text says of an inductor's core or a MOSFET's semiconductor (haslam.parts.generic.KINDS), of which
+    `said` is stated, or None; the same with where it says so)."""
+    from haslam.excite.generics import FET_RX
+    from haslam.parts import generic as G
+    kind = "mosfet" if said in G.KINDS["mosfet"] else "inductor"
+    hit = G.named(kind, text)
+    of, fet = hit[0]["same"] if hit else "", FET_RX.search(text)
+    if kind == "mosfet":
+        if said != "silicon" and (of == "P-channel" or not hit and fet and fet[1].upper() == "P"):
+            raise FactsError(f"{at}.technology is {said!r}, and {'record ' + hit[1]['mpn'] if hit else OWN_TEXT} says a P-channel MOSFET, "
+                             f"which is silicon: it does not fit this part")
+        if not hit and not fet:
+            raise FactsError(f"{at}.technology is {said!r}, and the board's own text does not call it an N- or P-channel MOSFET: give the part number of a record ({at}.mpn)")
+        of = of and (of.partition(" ")[2] or "silicon")
+    if of:
+        return of, f"{of} (record {hit[1]['mpn']})"
+    return (G.core_of(text) if kind == "inductor" else G.stated_semiconductor(text),) * 2
+
+
+def part_words(fp, d):
+    """(the words that say a part's stated rating and technology (`d`: its facts) where its own text would, what the board's own text says against
+    them). A stated technology holds over the board's text, which is a word in a field; the contradiction is told. A rating in the text is the
+    designer's own figure: another one is a FactsError, and so is a technology that parts of this kind do not have."""
+    from haslam.circuit import capacitors, values
+    from haslam.excite.generics import amps
+    from haslam.parts.generic import KINDS
+    text, at, out, against = values.part_text(fp.value, fp.lib_id, fp.fields), f"facts.parts.{fp.ref}", [], ""
+    if d.get("rated_A") is not None:
+        A, on = interval(d["rated_A"], f"{at}.rated_A")[0], amps(text)
+        if on and abs(on / A - 1) > .01:
+            raise FactsError(f"{at}.rated_A is {A:g} A and the board's own text says {on:g} A; correct one of them, or give the part number ({at}.mpn)")
+        out += [] if on else [f"{A:g} A" if A >= 1 else f"{A * 1e3:g} mA"]
+    if d.get("technology") is not None:
+        said, kinds = d["technology"], [k for ks in KINDS.values() for k in ks]
+        if said not in (*TECHNOLOGIES, *kinds):
+            raise FactsError(f"{at}.technology: {said!r} is none of {', '.join(TECHNOLOGIES)} (a polarized capacitor), {', '.join(kinds)}")
+        if said in kinds:
+            was, why = _own_kind(text, said, at)
+        else:
+            is_a = capacitors.of(text, fp.lib_id)
+            was, why = (is_a.tech, f"{is_a.tech} ({is_a.why})") if is_a.level in ("number", "word") else (None, "")
+            if was and not is_a.polarized:
+                raise FactsError(f"{at}.technology is {said!r}, one of a polarized capacitor, and the board's own text says {why}: it does not fit this part")
+            said = capacitors.STATED + said
+        if was and was not in (d["technology"], *(f"{metal} {d['technology']}" for metal in ("aluminium", "tantalum"))) and (was, d["technology"]) != ("tantalum", "electrolytic"):
+            against = f"{at}.technology is {d['technology']!r} and {'the part number' if '(record ' in why else OWN_TEXT} says {why}: "
+            against += ("the record is taken; correct the fact, or the part number (%s.mpn)" if "(record " in why else "the fact is taken; its part number (%s.mpn) would settle it") % at
+        out.append(said)
+    return " ".join(out), against
 
 
 def _check_naming(ref, d):
@@ -128,27 +193,154 @@ def _check_naming(ref, d):
         raise FactsError(f"facts.parts.{ref}.DCR_ohm: a winding's resistance is above 0 ohm, not {d['DCR_ohm']!r}")
 
 
+def check_fit(ref, kind, fields):
+    """FactsError where a stated technology is none that a part of this kind (the brief's) can have. The circuit asks it, which knows the kind."""
+    from haslam.parts.generic import KINDS
+    said = (fields or {}).get(NAMED + "technology")
+    of = {k: what for ks, what in ((TECHNOLOGIES, "capacitor"), (KINDS["inductor"], "inductor"), (KINDS["mosfet"], "transistor")) for k in ks}.get(said)
+    if said and kind != of:
+        raise FactsError(f"facts.parts.{ref}.technology is {said!r}, which a{'n' if of == 'inductor' else ''} {of} can be, and the board has {ref} as {kind}")
+
+
+def part_text(p, facts=None):
+    """The words a part of a brief is looked up by: its value and footprint with its part-number and description fields, as the circuit joins
+    them (haslam.circuit.values.part_text; the brief's `text` where the fields say something). A part number that the facts give
+    (`facts`, or the brief's own, which `apply` wrote) stands in place of every one the board names (haslam.parts.identity)."""
+    from haslam.parts import identity
+    own, number = p.get("text") or " ".join(str(w) for w in (p.get("value"), p.get("lib_id")) if w), part_number(p, facts)
+    if not number or p.get("mpn") == number and identity.holds(number, own):       # (built with the number: the words have it already)
+        return own
+    number, lib = str(number), str(p.get("lib_id") or "")
+    before, _, after = own.partition(lib) if lib else (own, "", "")
+    words = [identity.restate(number, before)[0].strip(), identity.footprint(number, lib), identity.without(number, after)[0].strip()]
+    return " ".join(filter(None, (*words, "" if identity.holds(number, " ".join(words)) else number)))
+
+
+def part_name(p, facts=None):
+    """The text that decides which part it is (haslam.excite.beliefs.part_words): the part number the facts give, else the
+    board's value with its part-number fields."""
+    return str(part_number(p, facts) or p.get("numbers") or p.get("value") or "")
+
+
+def part_number(p, facts=None):
+    """The part number the facts state for a part of a brief, where it is another part than the board's own (identity.own); or None."""
+    from haslam.parts import identity
+    d = ((facts or {}).get("parts") or {}).get(p.get("ref"))
+    said = d.get("mpn") if isinstance(d, dict) else None
+    if said is None or p.get("mpn") == str(said):
+        return p.get("mpn")
+    whole = " " in str(said) and identity.holds(str(said), p.get("numbers") or "")          # `numbers` joins the fields: a number of several words in one
+    return None if not p.get("mpn") and (whole or identity.own(said, p.get("value"), [p.get("numbers")], p.get("lib_id"))) else str(said)
+
+
+@contextmanager
+def named(board, facts):
+    """The board with the part numbers the facts state (as name_parts writes them) while a brief is built from it; its own value and fields
+    again afterwards."""
+    parts, before = facts_of(facts).get("parts") or {}, []
+    for fp in getattr(board, "footprints", None) or []:
+        if number := (parts.get(fp.ref) or {}).get("mpn"):
+            before.append((fp, dict(vars(fp))))
+            _state(fp, number)
+    try:
+        yield board
+    finally:
+        for fp, was in before:
+            vars(fp).clear()
+            vars(fp).update(was)
+
+
+def own_facts(board):
+    """The facts of the board's own intent file, {} without one: what a reader that is given no facts goes by, as haslam.circuit.brief.build does."""
+    return facts_of(for_board(getattr(board, "path", None))[0])
+
+
+def _state(fp, number):
+    """Write a stated part number into a footprint, from what its file says whatever was stated before; the part numbers that went, or None where
+    the number is the board's own (identity.own), which changes nothing."""
+    from haslam.circuit.values import NUMBER_FIELDS
+    from haslam.parts import identity
+    said = (fp.fields or {}).get(NAMED + "mpn")
+    if said == str(number):
+        return ()
+    value, fields = filed = getattr(fp, "board_says", (fp.value, fp.fields))
+    if said:
+        fp.value, fp.fields = filed
+    if identity.own(number, value, [str((fields or {}).get(k) or "") for k in NUMBER_FIELDS], fp.lib_id):
+        return None
+    fp.board_says, fp.value, fp.fields = filed, *filed
+    fp.value, fp.fields, gone = restated(fp, number)
+    return gone
+
+
+def restated(fp, number):
+    """(value, fields, the part numbers that went) of a footprint which the facts say is part `number`: that number in place of every other one, so that
+    each reader of the board's text, of records and of name patterns alike, sees one part. What the board says of ratings, value and kind stays."""
+    from haslam.circuit.values import NUMBER_FIELDS
+    from haslam.parts import identity
+    number = str(number)
+    value, gone = identity.restate(number, fp.value)
+    value = identity.values_kept(value, fp.value, gone)
+    fields, described = {}, []
+    for k, v in (fp.fields or {}).items():
+        if k in NUMBER_FIELDS:                                            # nothing but a part number, or a description (1000uF 6.3V SMD electrolytic)
+            if any(identity.SAID.fullmatch(w) for w in str(v or "").split()):
+                described.append(identity.without(number, str(v))[0])
+            gone += (str(v),) if v and str(v) != number else ()
+        elif k in ("Description", "description", "Comment", "Val"):
+            fields[k], more = identity.without(number, str(v or ""))
+            gone += more
+        else:
+            fields[k] = v
+    if described:
+        fields["Description"] = " ".join(filter(None, (fields.get("Description"), *described)))
+    return value, {**fields, "MPN": number, NAMED + "mpn": number}, tuple(dict.fromkeys(gone))        # NAMED: haslam.circuit.roles.stated_number
+
+
+def _unrecorded(ref, number, gone):
+    from haslam.parts import identity
+    if identity.recorded(number):
+        return []
+    had = [w for w in gone if identity.recorded(w)]
+    return [f"facts.parts.{ref}.mpn is {number}, of which the library has no record" + (
+        f": nothing that the library knows of {' or '.join(had)}, which the board names, is taken for it" if had else "")]
+
+
 def name_parts(board, facts):
-    """Write a part's own values in the facts (NAMING: parts.<ref>.DCR_ohm, an inductor's winding) into its board
-    fields before the circuit is built, which reads them first (haslam.excite.models); values of an earlier call go.
-    Returns what was applied, {ref: {fact: value}}: an evaluation records it (`named_parts`) and `board_of` applies it
-    again."""
+    """Write what the facts say a part is into its board fields before the circuit is built, which reads them first (haslam.excite.models):
+    parts.<ref>.mpn (its part number), DCR_ohm (an inductor's winding), rated_A (its current rating) and technology (a polarized
+    capacitor's TECHNOLOGIES; an inductor's core or a MOSFET's semiconductor, haslam.parts.generic.KINDS). The circuit then takes that part's record or that resistance, or estimates from that rating or technology, in
+    place of what it would assume. A part number stands in place of the board's in its value too (`restated`), unless it is the board's own, and one that the library has no
+    record of is told: nothing it knows of the board's part holds for another. Returns what was applied, {ref: {fact: value}}: an evaluation
+    records it (`named_parts`) and `board_of` applies it again. Values of an earlier call go."""
     parts = facts_of(facts).get("parts") or {}
     done = {}
     for fp in board.footprints:
-        if any(k.startswith(NAMED) for k in fp.fields or ()):
-            fp.fields = {k: v for k, v in fp.fields.items() if not k.startswith(NAMED)}
+        if hasattr(fp, "board_says"):
+            fp.value, fp.fields = fp.__dict__.pop("board_says")
         d = {k: parts[fp.ref][k] for k in NAMING if parts[fp.ref].get(k) is not None} if fp.ref in parts else {}
         if d:
             _check_naming(fp.ref, d)
-            fp.fields = {**(fp.fields or {}), **{NAMED + k: v for k, v in d.items()}}
+            as_filed, notes = (fp.value, fp.fields), []
+            if "mpn" in d and (gone := _state(fp, str(d["mpn"]))) is not None:
+                notes += _unrecorded(fp.ref, str(d["mpn"]), gone)
+            try:
+                words, against = part_words(fp, d)
+            except FactsError:
+                fp.value, fp.fields = as_filed
+                fp.__dict__.pop("board_says", None)
+                raise
+            fp.board_says, against = as_filed, "; ".join(filter(None, (*notes, against)))             # as the file has them, for the next call
+            fp.fields = dict(fp.fields or {}, **{NAMED + k: d[k] for k in ("DCR_ohm", "technology") if k in d}, **({NAMED + "against": against} if against else {}))
+            if words:
+                fp.fields["Comment"] = f"{fp.fields.get('Comment') or ''} {words}".strip()
             done[fp.ref] = d
     return done
 
 
 def board_of(ev):
-    """The board of an evaluation as its circuit was built: the file with the pin facts and the part values of that
-    evaluation. A value stated since is not in the stored transfers, so it is not in this circuit either."""
+    """The board of an evaluation as its circuit was built: the file, the pin facts and the part facts of that evaluation. A fact stated since
+    is not in its stored transfers, so it is not in the circuit they are read with either."""
     from haslam.board import pinfacts as PF
     from haslam.board.kicad_file import load
     b = load(ev["board"])
@@ -343,9 +535,15 @@ def apply(brief, facts, origin="intent"):
     for ref in (facts.get("parts") or {}):
         if ref not in uuid_of:
             rec["unmatched"].append(f"parts.{ref}: no such part on the board")
-        elif facts["parts"][ref].get("pins"):    # its pins' responses (haslam.excite.receivers), for the placer's coupling
-            brief["parts"][uuid_of[ref]]["pins"] = facts["parts"][ref]["pins"]
-            rec["applied"].append(dict(what=f"parts.{ref}.pins", value=sorted(facts["parts"][ref]["pins"]), was=None))
+        else:
+            if facts["parts"][ref].get("mpn"):
+                p = brief["parts"][uuid_of[ref]]
+                if number := part_number(p, facts):               # (the board's own number changes nothing)
+                    p["mpn"] = number                             # part_text, part_name
+                rec["applied"].append(dict(what=f"parts.{ref}.mpn", value=str(facts["parts"][ref]["mpn"]), was=None))
+            if facts["parts"][ref].get("pins"):    # its pins' responses (haslam.excite.receivers), for the placer's coupling
+                brief["parts"][uuid_of[ref]]["pins"] = facts["parts"][ref]["pins"]
+                rec["applied"].append(dict(what=f"parts.{ref}.pins", value=sorted(facts["parts"][ref]["pins"]), was=None))
     known = {s["id"] for s in cells}
     for cid in (facts.get("cells") or {}):
         channels = sorted(i for i in known if cellid.shared(i) == cid)

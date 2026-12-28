@@ -308,6 +308,7 @@ Set one with `--set NAMESPACE.KEY=VALUE`. Listed: settings whose default is a tr
 | `starts` | `2` | independent starts of the whole run, the best finished board … |
 | `second_router` | `'trouting'` | a kept board that still has open connections is routed once more … |
 | `final_power_copper` | `True` | the kept board's power copper (haslam.route.power_copper through … |
+| `final_heavy_first` | `True` | then, while the kept board still has tracks that burn at their … |
 | `final_link_repair` | `True` | then the module links whose copper fell furthest short of their … |
 
 ## Environment variables
