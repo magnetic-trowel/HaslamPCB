@@ -445,3 +445,41 @@ def test_the_ordering_code_is_not_read_into_other_texts():
     assert {p.stem for p in board.full("BAT85/BAT86")[0]} == {"BAT85,133", "BAT86,133"} and not board.full("BAT85/BAT86")[1]
     assert [p.stem for p in identity.paths_of("TCR2EF25")] == ["TCR2EF25,LM(CT"]
     assert not identity.paths_of("BSH10") and identity.paths_of("BSH103") == identity.paths_of("BSH103,215")
+
+
+def _own(tmp_path, parts, mpns):
+    """A board whose own intent file states part numbers, and the same board without one."""
+    import json
+
+    from circuit_fixtures import board
+    for i, said in enumerate((mpns, None)):
+        b = board(parts())
+        b.path = str(tmp_path / str(i) / "b.kicad_pcb")
+        (tmp_path / str(i)).mkdir()
+        if said:
+            F.sidecar(b.path).write_text(json.dumps({"schema": "haslam.intent/1", "generation": 1, "terms": [], "facts": {"parts": said}}))
+        yield b
+
+
+def test_the_simulated_passives_are_the_stated_parts(tmp_path):
+    """sim.design read the board as filed: the inductor of the brief was another part than the one simulated."""
+    from circuit_fixtures import C, L
+    from haslam.sim import design as D
+    stated, plain = _own(tmp_path, lambda: [L("L1", "L_buck", "SW", "+3V3"), C("C1", "10uF", "+3V3", "GND")],
+                         {"L1": {"mpn": "XAL4020-222MEC", "DCR_ohm": 0.035}, "C1": {"mpn": "CGA5L3X5R1V106K160AB"}})
+    at = {p.ref: p for p in D.build(stated).parts}
+    assert at["L1"].value == pytest.approx(2.2e-6) and at["L1"].esr == pytest.approx(0.035) and at["C1"].value == pytest.approx(10e-6)
+    assert D.build(plain).skipped["L1"].startswith("inductance unreadable") and D.build(stated, facts={}).skipped == D.build(plain).skipped
+    assert {f.ref: f.value for f in stated.footprints} == {f.ref: f.value for f in plain.footprints}       # as filed again afterwards
+
+
+def test_the_buses_and_the_antennas_are_those_of_the_stated_parts(tmp_path):
+    from circuit_fixtures import fp
+    from haslam.bus import detect
+    from haslam.place import antenna
+    chip = lambda: [fp("U1", "RAM", "lib:X", [(str(i), f"N{i}", "", "") for i in range(1, 9)]),
+                    fp("U3", "RF_SEL", "lib:Y", [("1", "RF", "", ""), ("2", "GND", "", "")])]
+    stated, plain = _own(tmp_path, chip, {"U1": {"mpn": "MT41K256M16TW-107"}, "U3": {"mpn": "2450AT18A100E"}})
+    cls = lambda b: detect.detect_board(b).part["U1"]["cls"]
+    assert cls(stated) == "dram" and cls(plain) != "dram" and detect.detect_board(stated, facts={}).part["U1"]["cls"] == cls(plain)
+    assert len(antenna.antenna_parts(stated)) == 1 and not antenna.antenna_parts(plain)

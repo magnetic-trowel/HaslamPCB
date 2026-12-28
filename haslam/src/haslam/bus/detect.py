@@ -367,7 +367,8 @@ def classify_part(pi):
     st = pi['subtype'] or ''
     if st == 'fpga' or FPGA.search(txt):
         return 'fpga'
-    tv = ' '.join(str(x) for x in (fp.value, fp.fields.get('MPN', ''), fp.fields.get('Manufacturer Part Number', '')))
+    said = fp.fields.get('facts.parts.mpn')                  # a stated number stands first, where the patterns look for one
+    tv = ' '.join(str(x) for x in (*([said] if said else []), fp.value, fp.fields.get('MPN', ''), fp.fields.get('Manufacturer Part Number', '')))
     if st == 'mcu':
         return 'mcu'
     if DRAM.search(tv):
@@ -880,8 +881,15 @@ class BusSet:
     copper: list   # the board's copper layer names
 
 
-def detect_board(board):
-    """Detect a board's buses. Reads only the netlist, parts and pin positions: never tracks or vias."""
+def detect_board(board, facts=None):
+    """Detect a board's buses. Reads only the netlist, parts and pin positions: never tracks or vias. facts: the operating facts (None: the
+    board's own intent file), whose part numbers stand in place of the board's, as in its brief (haslam.intent.facts.named)."""
+    from haslam.intent import facts as F
+    with F.named(board, F.own_facts(board) if facts is None else facts):
+        return _detect_board(board)
+
+
+def _detect_board(board):
     nl, roles, part = build(board)
     for pi in part.values():
         pi['cls'] = classify_part(pi)

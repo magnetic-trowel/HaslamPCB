@@ -26,8 +26,10 @@ BUDGET_MM = {"decap": 4.0, "commutation_cell": 15.0, "crystal": 8.0, "connector_
 def stub_brief(board):
     from haslam.circuit.netlist import Netlist
     from haslam.circuit.roles import infer_roles
-    nl = Netlist.from_board(board)
-    roles = infer_roles(nl)
+    from haslam.intent import facts as F
+    with F.named(board, F.own_facts(board)):
+        nl = Netlist.from_board(board)
+        roles = infer_roles(nl)
     uuid_of = {k: (p.uuid or k) for k, p in nl.parts.items()}
     out = dict(source="haslam.place.stubs", nets={}, parts={}, structures=[])
     for name, nr in roles.nets.items():
