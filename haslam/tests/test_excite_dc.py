@@ -842,9 +842,9 @@ def test_a_voltage_rail_behind_a_reverse_polarity_switch_is_fed_through_it():
     pl = _board_plan({"nets": {"VIN": {"range_V": [0, 25]}}}, rev=True)
     assert pl.feeds["VRAW"] == dict(pl.feeds["VRAW"], kind="external", ref="J1", out=["J1.1"], gnd=["J1.2"])
     assert pl.feeds["VIN"] == dict(pl.feeds["VIN"], kind="linear", ref="Q2", rin="VRAW", out=["Q2.2"], inp=["Q2.3"])
-    assert pl.volts["VRAW"] == pl.volts["VIN"] == 5.0
     cv = {(p.subject, p.name): p.typ for p in pl.params}
     inj = DC.injections(pl, cv)
+    assert pl.volts["VRAW"] == 5.0 and pl.volts["VIN"] == pytest.approx(5.0 - inj["J1.1"] * pl.feeds["VIN"]["ron"][0])
     assert inj["J1.1"] == pytest.approx(-inj["Q2.3"]) and inj["J1.1"] == pytest.approx(inj["Q2.2"]) and inj["J1.1"] > 0
     assert sum(inj.values()) == pytest.approx(0.0, abs=1e-12)
 

@@ -312,7 +312,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     from haslam.physics.coverage import host_plan, finish
     plan = host_plan(b, brief, intent or {}, srcs, obs, dcp, n_points(n_corners),
                      diagnostic=bool(scope or sources is not None or not dc or not cells or not cell_skin))
-    for p in (dcp.params if dcp else []):
+    for p in (dcp.params + dcp.volt_params if dcp else []):
         ledger.add(p)
     key = "Ja" if lumped else "J"
     # the two bands of each aggressor

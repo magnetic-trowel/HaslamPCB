@@ -15,9 +15,11 @@ current at a listed current is a lower bound for every larger one.
 import argparse
 import json
 import math
+import re
 import sys
+from functools import lru_cache
 
-from . import library as partlib
+from . import board, library as partlib
 
 
 def limits(p):
@@ -51,6 +53,23 @@ def dropout_mV(rec,iout,which='typ'):
     if which=='typ' and p and 'max' in p and iout<=rec['params']['dropout_at_A']['typ']:
         return p['max'],'bound'
     return None,None
+
+
+@lru_cache(maxsize=512)
+def named(text,vout):
+    """The records of the regulators that a board's text can mean, those that make vout (V) where some do: of the longest word that is or starts a part
+    number. A word ends at a dash where no record goes on (NCP1117-5.0 names NCP1117ST50T3G by its voltage)."""
+    at = {board.plain(p.stem):p for p in (partlib.ROOT/'regulator').glob('*.json')}
+    words = {w for t in re.split(r'[\s:,;()_]+',text or '') for w in (board.plain(t),board.plain(t.split('-')[0]))}
+    for w in sorted(words,key=lambda w:(-len(w),w)):
+        if len(w)<board.FAMILY_MIN or not re.search(r'[A-Z]',w) or not re.search(r'\d',w):
+            continue
+        hits = [at[w]] if w in at else [p for n,p in sorted(at.items()) if n.startswith(w) and not (w[-1].isdigit() and n[len(w)].isdigit())]
+        if hits:
+            recs = [partlib.load(p) for p in hits]
+            volts = lambda r: r.get('params',{}).get('vout_V',{}).get('typ')
+            return tuple(r for r in recs if volts(r) and abs(volts(r)-vout)<=0.05*vout) or tuple(recs)
+    return ()
 
 
 def ground_uA(rec,iout):

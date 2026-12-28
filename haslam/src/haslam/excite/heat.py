@@ -293,6 +293,10 @@ def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
     for f in dcp.feeds.values():
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
             drop = forward_drop(f["ref"], intent, text, amps, _subtype(bd, f["ref"]), fields)
+            if (d := f.get("named_drop_V")) and drop.source != "intent":       # what the names of its two rails say (haslam.excite.dc._lower_rails)
+                drop = Param(drop.subject, "V_f_V", d, min(d, drop.lo), max(d, drop.hi), "V", "prior",
+                             f"the names of the rails before and behind it differ by {d:.3g} V: ASSUMED to be its drop (state parts.{f['ref']}.V_f_V); "
+                             f"without them {drop.typ:.3g} V, {drop.basis}")
             if (drop.subject, drop.name) not in {(p.subject, p.name) for p in out}:
                 out.append(drop)
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "transistor":
