@@ -22,17 +22,36 @@ from __future__ import annotations
 import json
 import math
 import re
-from dataclasses import asdict, dataclass, field
+import zlib
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 
+from haslam.excite import generics
 from haslam.parts import board as part_records
+from haslam.parts import generic as part_generic
 from haslam.parts.lookuptable import candidates
 from haslam.parts.library import match_problem  # noqa: F401  the limits of a record's match, re-exported
 
 SOURCES = ("intent", "board", "part_table", "physics", "prior")
+
+
+@dataclass(frozen=True)
+class Unknown:
+    """A parameter that is a value of a part nobody identified (haslam.parts.generic_joint): what it shares with others."""
+    population: object    # generic_joint.Population: the parts it could be, each with all its values
+    quantity: str
+    scale: float          # the population's unit in the parameter's
+    text: str             # value and footprint: parts of one text are one purchase
+    part: str             # the part on this board: the spread from piece to piece is its own
+    rest: tuple = (0.0, 0.0)    # an independent interval added to the part's value (a FET's capacitance beside the rectifier's)
+
+    @property
+    def key(self):
+        return (*self.population.key, self.text)
 
 
 @dataclass
@@ -45,6 +64,7 @@ class Param:
     unit: str
     source: str
     basis: str
+    unknown: "Unknown | None" = field(default=None, repr=False, compare=False)     # the unidentified part behind an estimate
 
     def __post_init__(self):
         self.lo, self.hi = min(self.lo, self.hi), max(self.lo, self.hi)
@@ -68,7 +88,7 @@ class Ledger:
         return self.params.get((subject, name))
 
     def rows(self):
-        return [asdict(p) for p in self.params.values()]
+        return [{k: v for k, v in vars(p).items() if k != "unknown"} for p in self.params.values()]
 
     def flagged(self):
         """Parameters resting on a prior: what the commander could supply."""
@@ -177,29 +197,58 @@ def part_words(text, value):
 
 
 def part_text(part):
-    """The words that may name a brief's part: its value and footprint, with the value deciding (part_words)."""
-    value = str(part.get("value") or "")
-    return part_words(f"{value} {part.get('lib_id') or ''}", value)
+    """The words that may name a brief's part: haslam.intent.facts.part_text, with the value or the stated number deciding (part_words)."""
+    from haslam.intent import facts as F
+    return part_words(F.part_text(part), F.part_name(part))
 
 
 def lookup(text, amps=None, maker="", value=None):
     """{name: (typ, lo, hi, source text)} for the part a board's text names: the full record with that part number, else the
     range over the family it starts, with the board record that names it best (match_rank: from a word boundary, the most
     specific) for what those leave out (haslam.parts.board.lookup). The source text starts with the document and says
-    AMBIGUOUS where the records disagree.
+    AMBIGUOUS where the records disagree. A text that no record matches but that names a kind (a Schottky diode, an N-MOSFET) gets the
+    range over the records of that kind (haslam.excite.generics.facts; generics.source tells the ledger it is a prior). Of a MOSFET or diode
+    whose record leaves such a fact out, the fact alone is estimated, from the record's kind and ratings, and its source says so.
 
     text: the part's value, footprint and part-number fields, in that order; amps: a diode's forward current, for its drop
     vf_V; maker: whom the board names as the part's maker, without whom a type number many makers use is no one part there;
     value: the value (with part-number fields, where the caller has them) on its own, which then decides against the
     footprint (part_words)."""
     from haslam.intent.facts import interval
+    whole = text
     if value is not None:
         text = part_words(text, value)
-    best = best_match(candidates(text), lambda e: e["match"], text)
-    best = best and part_records.entry(best["name"])
+    best = best_record(text)
     extra = best_match(part_records.supplements(), lambda e: e["match"], text)
-    return {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(
+    found = {k: (*interval(v, f"parts library {text}: {k}"), src) for k, (v, src) in part_records.lookup(
         text, best, amps, maker, supplement=extra).items()}
+    if not (found or best or part_records.full(text)[2]):
+        return generics.facts(whole)
+    gap = gap_of(text, best, found)
+    return {**generics.facts(whole, gap=gap), **found} if gap else found
+
+
+def gap_of(text, best, found):
+    """What haslam.excite.generics.facts fills the gaps of a MOSFET's or diode's record from: (which record, the paths of the full records, ((fact,
+    typical value), ...) it states); None where no such record names the part or it leaves nothing out. best: the board record of the text."""
+    paths, _, word = part_records.full(text)
+    kind = paths[0].parent.name if paths else best["class"] if best else ""
+    if kind not in generics.WANT or all(n in found for n, *_ in generics.WANT[kind]):
+        return None
+    names = [p.stem for p in paths] or [best["mpn"]]
+    return (names[0] if len(names) == 1 else f"family {word} ({len(names)} records)", paths,
+            tuple((n, found[n][0]) for n, *_ in generics.WANT[kind] if n in found))
+
+
+def best_record(text):
+    """The board record (an entry of haslam.parts.board.table) that names a text best, or None."""
+    best = best_match(candidates(text), lambda e: e["match"], text)
+    return best and part_records.entry(best["name"])
+
+
+def recorded(text):
+    """Whether a record matches a board's text, with facts for the reader or without: then no generic answers for it."""
+    return bool(part_records.full(text)[2] or best_match(candidates(text), lambda e: e["match"], text))
 
 
 def intent_value(intent, section, key, name):
@@ -221,6 +270,9 @@ EXTRA_POINTS = 5
 LOW_IS_WORSE = ("eta", "h_W_m2K", "G_W_K", "t_i_s", "t_v_s", "V_max_V", "V_abs_per_bus")
 
 
+TAIL = part_generic.TAIL        # an estimate's low and high are its 5 % and 95 % points
+
+
 def n_points(n_corners):
     """How many points corners(n=n_corners) returns (every band's per-corner lists have this length)."""
     return n_corners + EXTRA_POINTS
@@ -230,7 +282,6 @@ def _stream(seed, p):
     """A parameter's own random stream, keyed by its name: its samples do not depend on which other parameters the
     band has (a shared stream re-drew every column when one parameter was added: martinberlin's D1 read a worst T_j
     of 133 C, then 117 C, when an inductor's theta_jb joined the heat band). crc32, not hash(): stable across runs."""
-    import zlib
     return np.random.default_rng([int(seed) & 0xFFFFFFFF, zlib.crc32(f"{p.subject}\x00{p.name}".encode())])
 
 
@@ -246,7 +297,160 @@ def charge_time(capacitance, voltage, current):
     return capacitance * abs(voltage) / max(current, 1e-9)
 
 
-def corners(params, n=16, seed=0, score=None, limit=None):
+def _apart(order, others):
+    """A permutation of the n strata with its normal scores as little correlated with those of `others` as exchanging any two entries of
+    `order` can make them (the sum of the squared correlations no longer falls)."""
+    if not others:
+        return order
+    n = len(order)
+    score = np.array([NormalDist().inv_cdf((i + .5) / n) for i in range(n)])
+    A, x = score[np.array(others)], order.copy()
+    i, j = np.triu_indices(n, 1)
+    while True:
+        c = A @ score[x]
+        after = ((c[:, None] - (A[:, i] - A[:, j]) * (score[x[i]] - score[x[j]])) ** 2).sum(0)
+        k = int(np.argmin(after))
+        if after[k] >= (c @ c) * (1 - 1e-9) or c @ c < 1e-18 * n * n:
+            return x
+        x[[i[k], j[k]]] = x[[j[k], i[k]]]
+
+
+def _stand_ins(h, w, u, n):
+    """For each n-th of a population ordered by harm (h, weights w, their running sum u), the member whose harm is nearest the mean harm of
+    that n-th. Not the middle one: the harms of the last n-th run far out, and `harm.robust` is a mean."""
+    out = []
+    for i in range(n):
+        inside = np.clip(np.minimum(u, (i + 1) / n) - np.maximum(u - w, i / n), 0, None)
+        some = np.flatnonzero(inside > 0)
+        out.append(some[np.argmin(np.abs(h[some] - inside[some] @ h[some] / inside[some].sum()))] if len(some) else len(h) - 1)
+    return np.array(out)
+
+
+class Parts:
+    """Which of the possible parts every unidentified part of a board is at each point of `corners`. One draw a text: its quantities come from
+    one real part, and all parts of that text are that part. Made once for a board (haslam.excite.heat.part_draws) and handed to each band's
+    `corners`, so that a FET is the same FET in the switching and in the heat band.
+
+    1 .. n           a Latin hypercube: the population ordered by harm, of each n-th of it the one nearest its mean harm,
+                     whole (a random one of the last n-th would let the seed decide whether the rarest part is in), the
+                     texts paired with the least correlation (_apart: by chance the worst parts of several fall on
+                     one point or on none, and the largest total moved with the seed). The pairing knows only the
+                     texts, not the harm, so that two layouts of a board are judged at the same parts;
+    the vertices     the design point (Hasofer and Lind): of the combinations as harmful as a share TAIL of all, the most likely one. An
+                     unknown with the share a_i of the harm's spread (sum a_i^2 = 1) is at the quantile Phi(z a_i), z that of 1 - TAIL: at its
+                     own 95 % point where it is alone, nearer the middle the more of them there are. The low and benign vertices take its
+                     mirror image, the high and adverse ones itself.
+
+    What the mean of the worst fifth (harm.robust) still misses: `score` is a linear harm (watts), the price of a violated limit rises
+    steeper, and 21 points hold no more than one part of the last sixteenth and no piece-to-piece spread at the vertices. Against a Monte
+    Carlo (tools/parts/generic_corners.py) it is within 5 % for a harm that grows with the watts of all parts, 5 to 15 % low for a price far
+    beyond its limit and for the hottest of many different parts. No factor makes up for it.
+
+    harm[key]: the harm of each member with every other parameter typical, by `score` (point -> harm). Without a score, or where it does not
+    see the part, each per cent of a value counts alike, in the direction of LOW_IS_WORSE."""
+
+    def __init__(self, params, n, seed=0, score=None):
+        self.n, self.members, self.harm, self.weights, self.typical, self.rows = n, {}, {}, {}, {}, {}
+        params = list(params)
+        typ = {(p.subject, p.name): p.typ for p in params}
+        of = {}
+        for p in params:
+            if p.unknown is not None:
+                of.setdefault(p.unknown.key, []).append(p)
+        place, strata = {}, []
+        for key, ps in sorted(of.items(), key=lambda kv: repr(kv[0])):
+            pop = ps[0].unknown.population.complete()
+            at = [pop.quantities.index(p.unknown.quantity) for p in ps]
+            ok = ~np.isnan(pop.vectors[:, at]).any(1)
+            if not ok.any():
+                continue
+            V, w = pop.vectors[ok], pop.weights[ok] / pop.weights[ok].sum()
+            values = np.array([V[:, j] * p.unknown.scale + math.sqrt(p.unknown.rest[0] * p.unknown.rest[1]) for j, p in zip(at, ps)]).T
+            h0 = score(typ) if score else 0.0
+            h = np.array([score({**typ, **{(p.subject, p.name): x for p, x in zip(ps, v)}}) for v in values]) if score else np.zeros(len(V))
+            if np.ptp(h) <= 1e-12 * np.abs(h).max():
+                sign = np.array([-1 if p.name in LOW_IS_WORSE else 1 for p in ps])
+                h, h0 = np.log(values) @ sign, float(np.log([p.typ for p in ps]) @ sign)
+            self.members[key] = {q: V[:, j] for j, q in enumerate(pop.quantities)}
+            self.harm[key], self.weights[key], self.typical[key] = h, w, h0
+            place[key] = self._by_share(pop, ok, h, w)
+            r = np.random.default_rng([int(seed) & 0xFFFFFFFF, zlib.crc32(repr(key).encode())])
+            order = np.argsort(h, kind="stable")
+            u = np.cumsum(w[order])
+            strata.append(_apart(r.permutation(n), strata))
+            draw = order[_stand_ins(h[order], w[order], u, n)[strata[-1]]]
+            self.rows[key] = [None, *map(int, draw)]
+        z = NormalDist().inv_cdf(1 - TAIL)
+        rise = {k: max(self.harm[k][place[k](1 - TAIL)] - self.typical[k], 0.0) for k in place}
+        size = math.sqrt(sum(d * d for d in rise.values()))
+        for k in place:
+            a = rise[k] / size if size else 1 / math.sqrt(len(place))
+            good, bad = (place[k](NormalDist().cdf(x * a)) for x in (-z, z))
+            self.rows[k] += [good, bad, good, bad]
+        self.seed, self.unit = int(seed) & 0xFFFFFFFF, {}
+
+    def _of_unit(self, x):
+        """The factor from piece to piece of one part's quantity, by point (a band may ask for one that this was not made with: the drop of a
+        diode whose capacitance the cells hold)."""
+        if (x.part, x.quantity) not in self.unit:
+            n, pop = self.n, x.population
+            r = np.random.default_rng([self.seed, zlib.crc32(f"{x.part}\x00{x.quantity}".encode())])
+            e = float(np.nan_to_num(pop.unit[pop.quantities.index(x.quantity)]))
+            self.unit[x.part, x.quantity] = [1.0, *np.exp(e * (2 * (r.permutation(n) + r.random(n)) / n - 1)), 1.0, 1.0, 1.0, 1.0]
+        return self.unit[x.part, x.quantity]
+
+    def __bool__(self):
+        return bool(self.members)
+
+    @staticmethod
+    def _by_share(pop, ok, h, w):
+        """share -> the member that this share of the parts does no more harm than, the unseen part counted as one more vote (as
+        generic.quantile). Where nothing says how often each population a text leaves open is meant, it is that of the worse one (at a low
+        share, the better one): a share taken over an invented mixture would hide it."""
+        comp = pop.component[ok]
+        apart = len(pop.components) > 1 and not all(c.basis for c in pop.components)
+        groups = [np.flatnonzero(comp == c) for c in np.unique(comp)] if apart else [np.arange(len(h))]
+        n = pop.votes
+
+        def one(g, share):
+            o = g[np.argsort(h[g], kind="stable")]
+            c = np.cumsum(w[o]) / w[o].sum()
+            s = 1 - (1 - share) * (n + 1) / n if share > .5 else share * (n + 1) / n
+            return int(o[min(np.searchsorted(c, min(max(s, 0.0), 1.0) - 1e-12), len(o) - 1)])
+        return lambda share: (max if share > .5 else min)((one(g, share) for g in groups), key=lambda i: h[i])
+
+    def has(self, p):
+        x = p.unknown
+        return x is not None and x.key in self.members and x.quantity in self.members[x.key] and not np.isnan(self.members[x.key][x.quantity]).any()
+
+    def value(self, p, c, rest):
+        """The parameter at point c (not the typical one); rest: 0 .. 1 in the independent interval it holds besides."""
+        x = p.unknown
+        lo, hi = x.rest
+        more = lo * (hi / lo) ** rest if lo > 0 else lo + rest * (hi - lo)
+        return float(self.members[x.key][x.quantity][self.rows[x.key][c]] * x.scale * self._of_unit(x)[c] + more)
+
+    def holds(self, us):
+        """Whether a limit (u <= 1 at the points, us) is a matter of an unidentified part: None where it is not seen to be, else dict(text,
+        holds: the share of the possible parts that keep it with everything else typical; 0 is a violation by every one of them, 1 one that
+        other parameters make). The part is the one whose harm the hypercube's u follows best, if the correlation is significant at TAIL
+        shared over the unknowns; u then goes in proportion to that harm."""
+        y = np.array(us[1:self.n + 1], float)
+        if not self or self.n < 4 or max(us) <= 1 or np.ptp(y) == 0:
+            return None
+        def r_of(k):
+            x = self.harm[k][self.rows[k][1:self.n + 1]]
+            return float(np.corrcoef(x, y)[0, 1]) if np.ptp(x) > 0 else 0.0
+        r, key = max((r_of(k), k) for k in sorted(self.members, key=repr))
+        t = NormalDist().inv_cdf(1 - TAIL / len(self.members))
+        if math.atanh(min(r, 1 - 1e-12)) * math.sqrt(self.n - 3) < t:          # Fisher's z
+            return None
+        x = self.harm[key][self.rows[key][1:self.n + 1]]
+        u = us[0] + float(np.cov(x, y)[0, 1] / np.var(x, ddof=1)) * (self.harm[key] - self.typical[key])
+        return dict(text=key[-1], holds=round(float(self.weights[key][u <= 1].sum()), 3))
+
+
+def corners(params, n=16, seed=0, score=None, limit=None, parts=None):
     """Sample points over the parameters' intervals, a list of {(subject, name): value} of length n_points(n):
 
     0           the typical point;
@@ -270,7 +474,10 @@ def corners(params, n=16, seed=0, score=None, limit=None):
     worst over the box, the same for every seed. A harm that is not monotone (an emission in the switching
     frequency) is still covered at both ends of each parameter by the all-low and all-high vertices and the
     hypercube; a parameter that raises one observer of the band and lowers another takes the band total's
-    direction."""
+    direction.
+
+    parts: the board's Parts. A parameter of an unidentified part takes its value there (made here from `params` where None): the vertices above
+    hold for stated tolerances and class ranges, whose ends all count; for estimates that combination has a vanishing probability."""
     # t_v's ledger interval is an envelope over C, V and I. Sampling it independently
     # breaks charge conservation, including during the one-at-a-time direction probes.
     ps = list(params)
@@ -284,6 +491,8 @@ def corners(params, n=16, seed=0, score=None, limit=None):
             pt[sub, "t_v_s"] = charge_time(pt[sub, "C_sw_F"], pt[sub, "V_V"], pt[sub, "I_A"])
         return pt
 
+    if parts is None:
+        parts = Parts(ps, n, seed, score and (lambda pt: score(resolve(dict(pt)))))
     typ = {(p.subject, p.name): p.typ for p in ps}
     pts = [dict(typ)]
     if not ps:
@@ -317,4 +526,10 @@ def corners(params, n=16, seed=0, score=None, limit=None):
     else:
         worse_hi = directions(*([score] if score is not None else []))
     pts += [vertex(worse_hi, False), vertex(worse_hi)]
+    for p in ps:
+        if parts.has(p):
+            k = (p.subject, p.name)
+            bad = float(worse_hi[k])
+            for c, x in enumerate([*cols[k], 0.0, 1.0, 1 - bad, bad], 1):
+                pts[c][k] = parts.value(p, c, x)
     return [resolve(pt) for pt in pts]

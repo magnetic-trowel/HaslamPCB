@@ -30,7 +30,7 @@ def test_passive_records_reach_host_circuit_and_respect_overrides():
     from types import SimpleNamespace as NS
     from haslam.excite import models
     from haslam.excite.circuit import Circuit
-    bd = NS(circuit=Circuit("GND"), rails={"BAT": 3.15}, grounds={"GND"}, assumptions=[], inductors={}, stated_R={})
+    bd = NS(circuit=Circuit("GND"), rails={"BAT": 3.15}, grounds={"GND"}, assumptions=[], inductors={}, stated_R={}, _alike={})
     pins = [NS(net="BAT", number="1"), NS(net="GND", number="2")]
 
     def add(ref, kind, value, mpn, fields=None):

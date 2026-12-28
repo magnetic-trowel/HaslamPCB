@@ -490,10 +490,10 @@ def records(root=ROOT):
 
 @lru_cache(maxsize=4)
 def table(root=ROOT):
-    """The board records as ({match, mpn, data, source, sources, record}, ...). Read once per process: do not change it.
+    """The board records as ({class, match, mpn, data, source, sources, record}, ...). Read once per process: do not change it.
     A record that gives the evaluator nothing stays in, with empty data: it still names its part, so that a broader pattern of a
     sister part does not answer for it."""
-    return tuple(dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
+    return tuple({'class':r['class']}|dict(match=r['match'],mpn=r['mpn'],data=d,source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
                  for r in records(root).values() for d,s in ((facts(r),sources(r)),))
 
 
@@ -502,7 +502,7 @@ def entry(name):
     """The entry of table() of one board record, by its file name: the record that lookuptable.candidates and its pattern chose."""
     r = library.load(ROOT/f'{name}.json')
     s = sources(r)
-    return dict(match=r['match'],mpn=r['mpn'],data=facts(r),source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
+    return {'class':r['class']}|dict(match=r['match'],mpn=r['mpn'],data=facts(r),source='; '.join(dict.fromkeys(s.values())),sources=s,record=r)
 
 
 @lru_cache(maxsize=2)
@@ -589,26 +589,45 @@ def _digit_numbers(groups):
     return [n for i in range(len(d)) for j in range(i+1,min(len(d),i+6)+1) if len(n := ''.join(d[i:j]))>=8]
 
 
+def spelled_numbers(text):
+    """The order numbers of digits only that a text can hold: they have no punctuation to preserve (Wurth prints 744 393 465 100, boards write
+    WE-744393465100 and WE_744393465100)."""
+    return [n for w in re.findall(r'(?<![0-9.])\d+(?:[ .\-]\d+)*(?![0-9.])', text or '') for n in _digit_numbers(w)]
+
+
 @lru_cache(maxsize=4096)
 def passive_path(text):
     names = _passive_names()
     words = re.split(r'[\s:,;()]+', (text or '').upper())
-    # a number of digits only has no punctuation to preserve: Wurth prints 744 393 465 100, boards write WE-744393465100 and WE_744393465100
-    words += [n for w in re.findall(r'(?<![0-9.])\d+(?:[ .\-]\d+)*(?![0-9.])', text or '') for n in _digit_numbers(w)]
+    words += spelled_numbers(text)
     matches = {names[w] for w in words if w in names}
     return matches.pop() if len(matches) == 1 else None
 
 
 @lru_cache(maxsize=4096)
-def full(text):
+def full(text,slash=True):
     """(paths of the full records a text names, True when it holds the whole part number of one, the word that names them). The longest name in the text
     wins, the first of equally long ones; a text that only starts part numbers must cover FAMILY_MIN characters and not stop inside a number
-    (TPS6213 does not name TPS62130)."""
+    (TPS6213 does not name TPS62130). Where no word names one, part numbers on both sides of a slash are alternatives (`slash`): the paths of all."""
     passive = passive_path(text)
     if passive:
         return (passive,), True, plain(passive.stem)
+    tokens = re.split(r'[\s:,;()]+',text or '')
+    found = _named(tokens,'_')
+    if found[0] or not slash:
+        return found
+    for t in tokens:                        # '1N5819/SS14': either may be fitted
+        if '/' in t and plain(t) not in _names()[1]:
+            hits = {h[2]:h for h in (_named([p]) for p in t.split('/')) if h[0]}
+            if len({p for h in hits.values() for p in h[0]})>max((len(h[0]) for h in hits.values()),default=0) and \
+                    len({p.parent.name for h in hits.values() for p in h[0]})==1:
+                return tuple(dict.fromkeys(p for h in hits.values() for p in h[0])),False,'/'.join(hits)
+    return _named(tokens)
+
+
+def _named(tokens,within='[_/]'):
     names,at = _names()
-    words = _words(text)
+    words = [w for t in tokens for w in map(plain,(t,*re.split(within,t))) if w]
     words += [w[:-1]+'R' for w in words if len(w)>=8 and w[-1]=='T' and w not in at]      # TI: the small reel (T) of the same part (R)
     words = list(dict.fromkeys(words))      # in the order of the text: of two names of one length the first counts, in every run
     exact = max((w for w in words if w in at),key=len,default=None)
@@ -646,18 +665,24 @@ def _read(path,amps=None):
     return r['mpn'],facts(r,amps),sources(r,amps),r.get('manufacturer','')
 
 
+def diode_kind(record):
+    """What a diode record's part is: 'Schottky', 'PN', or 'SiC Schottky' of silicon carbide, which drops over a volt. It is what the first statement of the
+    summary calls the part: the rest compares it with others (an ultrafast rectifier 'above the Schottky voltage range')."""
+    if re.search(r'\bSiC\b|silicon carbide',f"{record['summary']} {record.get('family')}",re.I):
+        return 'SiC Schottky'
+    return 'Schottky' if re.search(r'schottky|barrier|\bsbr',re.split(r'[;.] ',record['summary'])[0],re.I) else 'PN'
+
+
 @lru_cache(maxsize=1)
 def _diodes():
-    """One dict per full diode record: kind (Schottky or PN; None for silicon carbide, which drops over a volt), A and V (its average current and
-    reverse voltage ratings, or None), maker (by), packages, path. The kind is what the first statement of the summary calls the part:
-    the rest compares it with others (an ultrafast rectifier 'above the Schottky voltage range')."""
+    """One dict per full diode record: kind (diode_kind), A and V (its average current and
+    reverse voltage ratings, or None), maker (by), packages, path."""
     out = []
     for path in sorted((library.ROOT/'diode').glob('*.json')):
         r = _record(path)
-        what,rated = re.split(r'[;.] ',r['summary'])[0],lambda k: (p := r['params'].get(k,{})).get('max',p.get('typ',p.get('min')))
-        kind = None if re.search(r'\bSiC\b|silicon carbide',f"{r['summary']} {r['family']}",re.I) else 'Schottky' if re.search('schottky|barrier',what,re.I) else 'PN'
+        rated = lambda k: (p := r['params'].get(k,{})).get('max',p.get('typ',p.get('min')))
         names = re.split(r'[\s(),]+',r.get('package',{}).get('name',''))
-        out.append(dict(kind=kind,A=rated('if_avg_A'),V=rated('vrrm_V'),by=r['manufacturer'],name=plain(r['mpn']),
+        out.append(dict(kind=diode_kind(r),A=rated('if_avg_A'),V=rated('vrrm_V'),by=r['manufacturer'],name=plain(r['mpn']),
                         packages={plain(n) for k,n in enumerate(names) if k==0 or re.search(r'\d',n)},path=path))
     return out
 
@@ -690,6 +715,20 @@ def kind_V(kind,amps=None,V=None,A=None,packages=frozenset()):
         t = log(amps/steps[k])/log(steps[k+1]/steps[k])
         out = tuple(a+t*(b-a) for a,b in zip(out,over(steps[k+1])))
     return (*out,sum(d['A']>=steps[k] for d in rows),', '.join(shared))
+
+
+@lru_cache(maxsize=512)
+def moved_V(kind,share):
+    """(typical, low, high, number of records) of a diode's forward drop at `share` of its rated current over the one at that current: the median and the
+    middle 90 % of what the measured curves of the records of that kind give. (1, 1, 1, 0) at the rated current; None without a curve."""
+    if share==1:
+        return 1.,1.,1.,0
+    typ = lambda r,i: x[1] if isinstance(x := forward_V(r,i),list) else x
+    v = [typ(r,share*d['A'])/typ(r,d['A']) for d in _diodes() if d['kind']==kind and d['A'] and _curve(r := _record(d['path']))]
+    if len(v)<2:
+        return None
+    q = quantiles(v,n=20,method='inclusive')
+    return median(v),q[0],q[-1],len(v)
 
 
 def _called(maker):
@@ -771,7 +810,7 @@ def lookup(text,best,amps=None,maker='',*,supplement=None):
     a diode, for its drop (a board record has the printed one only). maker: whom the board names as the part's maker."""
     if amps and best and 'vf_V' in best['data']:
         best = dict(best,data=facts(best['record'],amps),sources=sources(best['record'],amps))
-    paths,exact,word = full(text)
+    paths,exact,word = full(text,not best)             # a board record that matches is no guess between alternatives
     out = {}
     if exact:
         _,data,src,_ = _read(paths[0],amps)
@@ -800,11 +839,15 @@ def lookup(text,best,amps=None,maker='',*,supplement=None):
             if all(x==have[0][1] for _,x,_ in have):
                 out[k] = (have[0][1],have[0][2]+f' The board text says only {word}.')
             else:
-                out[k] = (_join([x for _,x,_ in have]),'AMBIGUOUS (variant): the board text names a family, not one part; range over '+
+                out[k] = (_join([x for _,x,_ in have]),'AMBIGUOUS (variant): the board text names '+('alternatives' if '/' in word else 'a family')+', not one part; range over '+
                           _spread(have))
-    if 'vf_V' in out and paths and paths[0].parent.name=='diode' and (of := _of_type(word,paths,maker,text)):
-        have = [(m,d['vf_V'],s['vf_V']) for m,d,s,_ in (_read(p,amps) for p in sorted(of[0],key=lambda p:p not in paths)) if 'vf_V' in d]
-        out['vf_V'] = (_join([x for _,x,_ in have]),f'AMBIGUOUS (maker): {of[2]}; range over '*bool(of[2])+f"the record{'s'*(len(have)>1)} of {of[1]}: "+_spread(have))
+    if 'vf_V' in out and paths and paths[0].parent.name=='diode':
+        each = [(ps,_of_type(w,ps,maker,text)) for w in word.split('/') for ps in [tuple(p for p in paths if plain(p.stem).startswith(w))]]       # (alternatives: each a type of its own)
+        if any(of for _,of in each):
+            of = [of for _,of in each if of]
+            why,all_ = '; '.join(dict.fromkeys(o[2] for o in of if o[2])),dict.fromkeys(p for ps,o in each for p in (o[0] if o else ps))
+            have = [(m,d['vf_V'],s['vf_V']) for m,d,s,_ in (_read(p,amps) for p in sorted(all_,key=lambda p:p not in paths)) if 'vf_V' in d]
+            out['vf_V'] = (_join([x for _,x,_ in have]),f'AMBIGUOUS (maker): {why}; range over '*bool(why)+f"the record{'s'*(len(have)>1)} of {' and '.join(dict.fromkeys(o[1] for o in of))}: "+_spread(have))
     for k,v in (best['data'] if best else {}).items():
         out.setdefault(k,(v,best['sources'][k]))
     if supplement:

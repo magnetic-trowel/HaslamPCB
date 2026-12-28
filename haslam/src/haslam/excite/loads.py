@@ -46,7 +46,11 @@ from __future__ import annotations
 import math
 import re
 
+from haslam.circuit.part_limits import rated_output, table_row
+from haslam.intent.facts import part_name, part_number, part_text
 from haslam.physics import converter as CV
+
+from . import generics
 
 FRACTION = {"power": 0.6, "onboard": 0.1}
 # A controller no datasheet or table rates: its output-current rating as a prior from the datasheet library's verified
@@ -102,7 +106,8 @@ DCDC = ("buck", "boost", "boost_led", "inverting_buck_boost", "inverting_buck", 
 
 def inductor_rating(ref, value, bd):
     """dict(I, lo, hi, source, basis) of inductor ref's current rating (the inductor's DC current): an "<x> A" in its
-    value ("board"), else the 40 K self-heating estimate from its DCR and body size ("prior"); None without either."""
+    value ("board"), else the 40 K rating of the parts library (its record, or the range over comparable ones, "prior"), else the
+    40 K self-heating estimate from its DCR and body size ("prior"); None without either."""
     from haslam.circuit.values import current_rating
     v = current_rating(value)
     if v:
@@ -110,6 +115,10 @@ def inductor_rating(ref, value, bd):
     d = (getattr(bd, "inductors", None) or {}).get(ref) if bd is not None else None
     if not d or not d.get("DCR"):
         return None
+    if d.get("Irms"):
+        I, lo, hi = d["Irms"]
+        return dict(I=I, lo=lo, hi=hi, source="prior" if lo < hi else "part_table",
+                    basis=f"inductor {ref} {I:.3g} A for a 40 K rise ({lo:.3g} .. {hi:.3g} A), parts library: {d['basis']}")
     side, sbasis = (getattr(bd, "_sides", None) or {}).get(ref) or (None, "")
     a = side or 4.0
     rth = RTH_1MM * a ** -RTH_P
@@ -171,7 +180,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     vout = st.get("vout")
     parts = brief.get("parts") or {}
     ref = lambda u: (parts.get(u) or {}).get("ref")
-    ptext = lambda u: " ".join(str((parts.get(u) or {}).get(k) or "") for k in ("value", "lib_id"))
+    ptext = lambda u: part_text(parts.get(u) or {}, intent)            # with the part number the facts give, which goes first
     try:
         D = CV.duty(top, vi, vo) if vi and vo else 0.5
     except (ValueError, ZeroDivisionError):
@@ -187,10 +196,14 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     unrated = None
     fets = external_fets(st, brief, bd)
     outside = "main" in fets
-    pvalue = lambda u: str((parts.get(u) or {}).get("value") or "")
+    pvalue = lambda u: part_name(parts.get(u) or {}, intent)
     tab = lookup(text, value=pvalue(st.get("controller")) or None)
     c = ref(st.get("controller")) or "controller"
-    if "I_out_max_A" in tab:
+    rated = rated_output(pvalue(st.get("controller")) or "")
+    if rated:
+        v, lo_, hi_, why = rated
+        add(v, v, f"controller {c} {v:.3g} A" + (f" ({lo_:g}-{hi_:g})" if lo_ < hi_ else ""), f"rated output ({why})", span=(lo_, hi_))
+    elif "I_out_max_A" in tab:
         v = tab["I_out_max_A"][0]
         add(v, v, f"controller {c} {v:g} A", f"datasheet I_out max ({str(tab['I_out_max_A'][3])[:120]})")
     elif "I_sw_max_A" in tab:
@@ -199,8 +212,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
         add(v, CV.output_from_inductor(top, v, D), f"controller {c} switch limit {v:g} A",
             f"datasheet switch current limit, no output current rated ({str(tab['I_sw_max_A'][3])[:120]})")
     else:
-        from haslam.circuit.part_limits import table_row
-        row = table_row(text)
+        row = table_row(part_number(parts.get(st.get("controller")) or {}, intent) or text)
         if row and row[2]:
             add(row[2], row[2], f"controller {c} {row[2]:g} A",
                 f"rated output in haslam.circuit.part_limits.SWITCHER_TABLE ({row[5]})")
@@ -219,7 +231,7 @@ def stage_default(sid, st, brief, bd, intent, text, top, vi, vo, eta=None):
     ind = inductor_rating(L, (parts.get(st.get("inductor")) or {}).get("value") or "", bd) if L else None
     if ind:
         add(ind["I"], CV.output_from_inductor(top, ind["I"], D),
-            f"inductor {L} {ind['I']:.3g} A" + (" est. from DCR and size" if ind["source"] == "prior" else ""),
+            f"inductor {L} {ind['I']:.3g} A" + (" est. from its value and size" if ind["source"] == "prior" else ""),
             ind["basis"] + (f"; est. interval {ind['lo']:.2g}-{ind['hi']:.2g} A" if ind["source"] == "prior" else ""))
     sw = st.get("switches") or {}
     for k in ("high", "low"):

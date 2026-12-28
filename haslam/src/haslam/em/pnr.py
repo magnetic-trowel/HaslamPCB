@@ -147,10 +147,12 @@ class PhysRouter:
         # the evaluator's assumption ledger and corners: the router prices the harm the evaluator scores
         from haslam.excite.beliefs import corners, n_points
         from haslam.excite.evaluate import ledger_for
+        from haslam.excite.heat import part_draws
         self.P, self.ledger = ledger_for(bd, self.brief, self.srcs, intent)
         O.rate_overshoot(self.obs, self.P)
         self.obs = O.rate_victims(self.obs, self.P, self.ledger, bd, self.brief, self.srcs, intent)
-        self.cval = {s.name: [{k[1]: v for k, v in c.items()} for c in corners(self.P[s.name].values(), n=n_corners, seed=seed)]
+        parts = part_draws(self.P, n_corners, seed)
+        self.cval = {s.name: [{k[1]: v for k, v in c.items()} for c in corners(self.P[s.name].values(), n=n_corners, seed=seed, parts=parts)]
                      for s in self.srcs}
         for s in self.srcs:
             if O.gentle_f(s) != self.f:

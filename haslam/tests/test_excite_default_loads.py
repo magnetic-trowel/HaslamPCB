@@ -25,7 +25,7 @@ def test_an_inductor_rating_written_on_it_wins():
 def test_the_inductor_rating_estimate_is_its_40_K_self_heating_current():
     """I = sqrt(40 K / (R_th DCR)), R_th = 176 K/W x a^-0.577 (the series tables' fit). Bourns SRP7028A-1R8M (1.8 uH,
     7 mm, DCR 14 mOhm typ) is rated 8.5 A for a 40 K rise: inside the estimate's interval from its table DCR and from
-    the DCR prior (K L / a^2). A drum-core part runs hotter than the size fit says: Bourns SRN6045-101M (100 uH, 6 mm,
+    the range over comparable records. A drum-core part runs hotter than the size fit says: Bourns SRN6045-101M (100 uH, 6 mm,
     0.494 ohm, rated 0.7 A) reads 1.14 A (its series' R_th is twice the fit's), still a quarter of a 3 A controller's
     rating."""
     rth = 176.0 * 7.0 ** -0.577
@@ -34,7 +34,7 @@ def test_the_inductor_rating_estimate_is_its_40_K_self_heating_current():
     assert d["lo"] < 8.5 < d["hi"] and d["lo"] == pytest.approx(0.67 * d["I"]) and d["hi"] == pytest.approx(1.65 * d["I"])
     from haslam.excite.models import inductor_dcr
     d = LD.inductor_rating("L1", "1.8uH", _bd({"L1": dict(inductor_dcr(1.8e-6, "1.8uH", 7.0))}, {"L1": (7.0, "t")}))
-    assert d["source"] == "prior" and d["lo"] < 8.5 < d["hi"] and d["hi"] / d["lo"] == pytest.approx(2.1 / 0.57)
+    assert d["source"] == "prior" and d["lo"] < 8.5 < d["hi"] < 10 * d["lo"]
     d = LD.inductor_rating("L1", "100uH", _bd({"L1": dict(DCR=0.494, source="intent")}, {"L1": (6.0, "test")}))
     assert d["I"] == pytest.approx(1.14, rel=0.01)
     assert LD.inductor_rating("L1", "100uH", _bd()) is None          # no DCR, no rating written: nothing to say

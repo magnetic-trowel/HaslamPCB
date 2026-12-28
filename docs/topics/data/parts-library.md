@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # Parts library: sourced records of electronic parts
 
-Scope: `haslam/src/haslam/parts/` (package `haslam.parts`): the two kinds of record, their fields, the facts each class needs, and the code that reads them. Not here: how to add a part -> [adding-parts](../workflow/adding-parts.md); every full record with its ratings -> [parts-index](parts-index.md); caveats and cross-checks of single records, sources not reached -> [converter-parts-library](../../research/physics/converter-parts-library.md); the local datasheet library -> [datasheet_prompt](../../../tools/research/physics/datasheet_prompt.md).
+Scope: `haslam/src/haslam/parts/` (package `haslam.parts`): the two kinds of record, their fields, the facts each class needs, and the code that reads them. Not here: how to add a part -> [adding-parts](../workflow/adding-parts.md); every full record with its ratings -> [parts-index](parts-index.md); caveats and cross-checks of single records, sources not reached -> [converter-parts-library](../../research/physics/converter-parts-library.md); a part without a number (`10uH`, `0.1uF 0402`) -> [generic-parts](generic-parts.md); the local datasheet library -> [datasheet_prompt](../../../tools/research/physics/datasheet_prompt.md).
 Keys: coupled inductor, transformer, common-mode choke, windings, polarity dots, parts library, part library, haslam.parts, part record, board record, part table, parts.json, haslam.part/1, partlib, component data, datasheet facts, required facts, REQUIRED, gaps, record layout, curve methods, polarity, topology, package lands, part lookup, match regex, ambiguity, ambiguities, data sheet against SPICE model, conflicting data, part variants, clock_kHz, tj_limit_C
 
 ## Layout
@@ -289,7 +289,8 @@ The text that is left is searched in this order:
 2. Else the text is a board record's own part number: that record, then the family of step 3 for facts it lacks. At a current, a diode's drop comes from the family's records with a curve instead. A part with both records counts once.
 3. Else the text starts part numbers of full records (at least 5 characters, not stopping inside a number): the range over those records, and over the board record whose pattern covers the whole text. The source text begins `AMBIGUOUS (variant)` and lists each part's value.
    A diode's drop: a type number (`SS14`, `1N4007`, `LL4148`) is not one known part, even where step 1 finds one maker's record: any maker can sell it, and the library knows only whose records it holds. It gets the range over the records of that type from several makers, else over those of the same kind and ratings; its source text begins `AMBIGUOUS (maker)`, names the makers whose records there are, and it is asked for. One maker's part it is with an ordering code of a record (`SS34-E3/57T`, `PMEG4030ER,115`), or where a footprint field (`Manufacturer`, `Mfr`, `Maker`, `Brand`) names the maker of a record, by any of the names that the record gives (`MDD`, `Microdiode`). A diode no record names gets the range over its kind (`board.kind_V`), kept to the voltage, current and package that its value, footprint and `Description` state.
-4. The board record that matches best fills in what is left; with no match, the evaluator uses its priors.
+4. The board record that matches best fills in what is left.
+5. With no match, a text that names a kind (Schottky diode, N- or P-MOSFET) gets a [generic range](generic-parts.md); else the evaluator uses its priors.
 
 The generated `haslam/src/haslam/parts/lookup.json` lists every board record's pattern with the texts that each of its matches starts with (`lookuptable.starts`). Only the patterns that can start at a word of the text are compiled, and only the records that win are read.
 
@@ -303,9 +304,10 @@ From `haslam/src`:
 |---|---|
 | `python -m haslam.parts` | checks every record; exit 1 on a schema problem or a required fact neither given nor declared a gap |
 | `python -m haslam.parts find NAME` | the records of a part, the facts the board physics takes for that text with their sources, and every ambiguity |
+| `python -m haslam.parts generic CLASS [KIND] FACT=VALUE...` | low, typical and high of a part without a number ([generic parts](generic-parts.md)) |
 | `python -m haslam.parts compare` | facts where a board record and a full record of the same part do not overlap within 1 % and no ambiguity says why; exit 1 if any |
 | `python -m haslam.parts shares` | the assumed typical over maximum supply currents, computed from the records ([below](#a-sheet-that-prints-only-a-maximum)); exit 1 when a median has moved away from `board.TYP_OF_MAX` |
-| `python -m haslam.parts index` | the [index page](parts-index.md); also writes `lookup.json` ([part lookup](#part-lookup)) |
+| `python -m haslam.parts index` | the [index page](parts-index.md); also writes `lookup.json` ([part lookup](#part-lookup)) and the [class tables](generic-parts.md#tables-of-the-rows) of the generic parts |
 | `python -m haslam.parts.regulator MPN --vin 5 --iout 0.3 [--vout 3.3] [--ta 25]` | operating point: output limits, dropout, ground current, loss, junction temperature |
 | `python -m haslam.parts.charger MPN --rprog 2 --vbat 3.7 [--vin 5] [--ta 25] [--theta 60] [--esr 0.1]` | charge current, phase, what limits it, loss, junction temperature; no input-current limit or system load |
 | `python -m haslam.parts.gate_driver MPN --qg 20 --f 200 (kHz) [--qsw 6 --vplateau 3] [--vdd 12] [--ron 0] [--roff 0] [--rg 1] [--cboot 0.1]` | output resistance fitted to the published edge, switching time at the plateau, drive loss and junction temperature, bootstrap ripple |

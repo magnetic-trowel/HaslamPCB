@@ -19,7 +19,7 @@ router's own diagnoses -> `haslam/src/haslam/route/blocked.py`; the planned phys
 Keys: physics advisor, advice, haslam.intent.advise, what-if, node edit, Thevenin, J·dv, shunt capacitor, return pad,
 feedback filter capacitor, feed-forward capacitor, series resistor RFF, coupling capacitor, divider impedance,
 quiescent current, move.part, decoupling capacitor, solved what-if, targeted re-solve, apply_edit, carried share,
-facts question, datasheet check, effective output capacitance, DC bias, unpriced risk, capacitive pickup, decide
+facts question, unidentified part, facts.part, possible parts, value of information, datasheet check, effective output capacitance, DC bias, unpriced risk, capacitive pickup, decide
 
 ## Principles the advisor follows
 
@@ -35,7 +35,7 @@ facts question, datasheet check, effective output capacitance, DC bias, unpriced
 ## Advice taxonomy: victim kind × coupling path × remedy class
 
 `built` = in v2. Every built what-if is a circuit edit in one grammar (`haslam.excite.evaluate.apply_edit`):
-`add:C:PA:PB:1nF`, `remove:REF`, `series:REF:249k`, `value:REF:8.2pF`, `move:REF:PA:PB`.
+`add:C:PA:PB:1nF`, `remove:REF`, `series:REF:249k`, `value:REF:8.2pF`, `model:REF:ESR=OHM:ESL=H:k=RATIO`, `move:REF:PA:PB`.
 
 | Kind | Harm, victim | Coupling path | Remedy | Estimate | Decide (numbers handed over) |
 |---|---|---|---|---|---|
@@ -47,6 +47,8 @@ facts question, datasheet check, effective output capacitance, DC bias, unpriced
 | `move.part` | any observer behind a core-current aggressor (`core:REF:RAIL`), a flagged supply pin (implausible, or noise > 10 % of its rail: advised on even unpriced, ranked by its own value) | the IC's supply current returning through far copper | its smallest decoupling capacitor at the IC's rail pin and nearest ground pin; also an intent relation `near … tight` | **solved** (targeted re-solve; budgeted), until then `bound` | adopt as a placement relation? |
 | `layout.coupling` | any | shared copper, named by net (Σ J·dv) | halve the pair's coupling | scaled | — |
 | `facts.question` | any priced peak | a ledger prior of a converter or a core (`I_A`, `t_i_s`, `D`) | the fact that replaces it: `cells.<id>`'s `I_A` or `t_i_s`; for a duty its `V_in_V`, `V_out_V` and `I_out_A`; for a core `parts.<ref>`'s `core_I_A` or `core_t_s`. No fact replaces a clock net's assumed values, so they are not asked | exact re-pricing at the prior's ends | the total at each end; the field to fill |
+| `facts.part` | any limit, the total | a part known by value and body alone ([generic parts](../topics/data/generic-parts.md)) | its part number, or one fact | [possible parts priced](#unidentified-parts-which-one-matters) | the share of the possible parts that keep each limit; the requirement while the part is open |
+| `facts.part_check` | same | capacitors that carry a converter's current, nobody states which | one targeted re-solve with all at the poor end | needs-solve | the solve, or their part numbers |
 | `datasheet.check` | a switching regulator's output | — | output capacitance at its operating voltage (haslam's MLCC DC-bias model) against `facts.parts.REF.cout_min_eff_F` | estimate | the shortfall; which parts close it |
 | `unpriced.capacitive` | high-impedance node | switch-node copper capacitance | filter C, distance | charge share, not priced | — |
 | designed: hot loop, switch-node area, DC copper, thermal | `overshoot.peak`, `loss.*`, `drop.rail`, `temp.junction` | loop inductance, copper R, thermal path | input C closer, wider copper, vias | a band re-solve with the edit (the same targeted re-solve) | mostly plainly right: placer and router |
@@ -55,7 +57,7 @@ facts question, datasheet check, effective output capacitance, DC bias, unpriced
 
 1. **Peak from the stored transfer.** The evaluator stores per (observer, aggressor) pair and band the transfer
    `z_b`, the layout's share of each pad's potential `dv_b[p]` where the observer's ideal-copper pattern `J_b`
-   carries current, and every corner's parameters. `V_c = |z_f|·c₁·I_c + |Im z_e / ω_e|·I_c / t_i,c`
+   carries current, and every corner's parameters. `V_c = |z_f|·c₁·I_c + |Im z_e / ω_e|·I_off,c / t_i,c`, `I_off` the current a converter turns off (`I_pk_A`)
    (`haslam.excite.harm.peak`); the advisor advises only on observations it reproduces to 1e-6.
 2. **First-order edit (`J'·dv`).** By reciprocity `z = Σ_p J_p·dv_p`. With the edit in the circuit the adjoint
    pattern becomes `J'`; with the aggressor's copper potentials unchanged, `z' = z · (J'·dv)/(J·dv)`. Exact
@@ -74,10 +76,32 @@ facts question, datasheet check, effective output capacitance, DC bias, unpriced
 6. **Facts pin.** One prior set to its interval's low, then high end at every corner; ranked by half the swing.
 7. **Coupling halved.** The dominant pair's `z_f`, `z_e` × 0.5, with the copper it flows through (`Σ J·dv` by net).
 8. **Effective output capacitance.** Each capacitor from a switching regulator's output rail to ground within 15 mm
-   of its pins: nominal × `mlcc_bias_factor(C, V_rail, size, dielectric)` (field proxy `V·√(C/volume)`), summed.
+   of its pins: nominal × `k` of `haslam.excite.models.ceramic(C, V_rail, size, text)` ([generic parts](../topics/data/generic-parts.md)), at first `mlcc_bias_factor(C, V_rail, size, dielectric)` (field proxy `V·√(C/volume)`), summed.
 9. **Unpriced risks.** For each node edit, `|Z_th|` at 10 MHz before and after; a rise > 10 % says that capacitive
    pickup (which haslam does not price) grows, with the charge share `V_sw·C_c/(C_c + C_node)` of each switch node
    coupling > 10 fF into the node.
+
+## Unidentified parts: which one matters
+
+Code: `haslam/src/haslam/excite/unknowns.py` (groups, heat), `haslam/src/haslam/intent/unknowns.py` (pricing, question).
+Unknown: one per value text and footprint; all its parts are one purchase and one question.
+
+1. **Possible parts.** 20 whole records' values (`haslam.parts.generic_joint`), each 5 % of the population; each is priced through the intent.
+   The evaluation's corners do not hold these values: passive parts enter at the typical one. Nor could 16 samples tell many apart: an effect
+   read from them by regression is off by 82 % (median) with 8 parameters, and the largest one is missed 1 time in 4 (simulated).
+2. **Inductor winding.** `ΔT = Θ·ΔP`: the heat network is linear, so the response `Θ` to a watt in a heated part takes two solves (typical point
+   and weakest cooling) on factors the heat band has; between them as a power of the cooling coefficient. `ΔP` includes copper TCR and the
+   share a stated efficiency takes from the controller. Stored as the evaluation's `unknowns`. Against new evaluations with the
+   resistance stated (one synthetic buck, both ends): within 2.4 % of the change; 0.12 s of a 64 s evaluation.
+3. **Capacitor ESR, ESL, C at bias.** First-order edit `model:REF:ESR=…:ESL=…:k=…`; on the same board within 0.8 % of the solved peaks. A
+   capacitor that carries more than 5 % of an aggressor's current is not judged: `facts.part_check` offers one solve for all of them.
+4. **Saturation current.** Compared with the converter's largest `I_pk_A`; no term prices it, and the entry says so.
+5. **Entry.** A limit that some possible parts keep and others break is a decision: the share that keeps it, the value up to which it holds
+   (bisection, rounded to the safe side), and at most 3 real records of that value that meet every requirement, nearest body first. Order: terms, then
+   the evaluator's references, then the swing of the total. Below 1 % of the total and without a decision: one summary line.
+
+Not judged: a can's ripple current, the winding's part in `drop.rail` and in the converter's assumed load; an ESR has no fact of its own, only a part number.
+A series inductor that is a rail's named source has 0 W of winding loss in the heat band, so its winding decides nothing there.
 
 ## Output
 

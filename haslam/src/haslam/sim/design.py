@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
-from haslam.circuit import values as V
+from haslam.circuit import capacitors, values as V
 
 # ESL (H) and ESR (ohm) of a mounted ceramic chip capacitor by imperial size (E5: vendor curves of
 # X7R/X5R parts; the mounting loop is the extracted copper, not this)
@@ -92,7 +92,7 @@ def build(board, brief=None):
                 d.skipped[fp.ref] = f"capacitance unreadable from {text!r}"
                 continue
             pkg = V.package(fp.lib_id)
-            if pkg.polarized:
+            if capacitors.of_footprint(fp).polarized:
                 esl, esr, why = ELEC_ESL, ELEC_ESR, "electrolytic prior"
             else:
                 esl, esr, why = CAP_ESL.get(pkg.size or "", 0.8e-9), CAP_ESR, f"ceramic {pkg.size or 'unknown size'} prior"

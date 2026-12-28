@@ -300,8 +300,11 @@ def test_a_sized_added_capacitor_takes_its_esl_and_dc_bias_loss():
     from haslam.excite.evaluate import add_part
     cir, _ = _toy()
     rec = add_part(cir.bd, "C:C1.1:C1.2:10u:1206:X5R")          # OUT is 5 V
-    k, _ = M.mlcc_bias_factor(10e-6, 5.0, "1206", "X5R")
-    assert rec["bias_factor"] == pytest.approx(round(k, 4)) and rec["esl_H"] == M.ESL["1206"]
+    m = M.ceramic(10e-6, 5.0, "1206", "X5R")
+    assert rec["bias_factor"] == pytest.approx(round(m["k"], 4)) and rec["esl_H"] == m["ESL"]
+    vendor = 7.978 / 10.95                                      # Murata's curve of GRM31CR61E106KA12 (10 uF, 25 V, 1206) at 5 V and at 0 V
+    lo, hi = m["ranges"]["k"]
+    assert lo < vendor < hi and rec["bias_factor"] == pytest.approx(vendor, rel=.15)
     rec2 = add_part(cir.bd, "C:C1.1:C1.2:10u:1206:X5R")
     names = [e.name for e in cir.bd.circuit.elems if e.name.startswith("whatif:")]
     assert len(set(names)) == 2 and rec2["F"] == pytest.approx(10e-6)

@@ -83,7 +83,7 @@ def text(st, detailed=False):
         if r.get("dominant"):
             out.append(f"         dominant: {r['dominant']}" + (f" at {r['f_MHz']} MHz" if r.get("f_MHz") else ""))
         if detailed and r.get("rests_on"):
-            out.append(f"         rests on: {'; '.join(r['rests_on'])}")
+            out.append(f"         rests on values haslam assumed: {'; '.join(r['rests_on'])}")
     n = len(st["unclaimed"])
     if n:
         out.append(f"  unpriced (no term asks about them), largest against the evaluator's old reference first:")
@@ -100,12 +100,15 @@ def text(st, detailed=False):
                    f"{oc['why']}")
     for im in st.get("implausible") or []:
         out.append(f"  priced at its cap ({im['capped_at']:.3g} V): {im['label']}: {im['why']}")
-    for q in st["questions"][: (99 if detailed else 4)]:
+    qs = st["questions"]
+    for q in qs[: (len(qs) if detailed else 4)]:
         out.append(f"  question {q['id']}: {q['ask']}")
+    if len(qs) > 4 and not detailed:
+        out.append(f"  {len(qs) - 4} more questions (--detailed)")
     adv = st.get("advice") or []
     if adv:
         out.append("  advice (what-ifs re-priced through this intent; haslam applies none of them):")
-    for a in adv[: (len(adv) if detailed else 5)]:
+    for a in [a for k, a in enumerate(adv) if detailed or k < 5 or (a.get("key") or "").startswith(("facts.part", "parts."))]:
         out += advice_lines(a, st.get("currency", ""), detailed)
     return "\n".join(out)
 
@@ -116,6 +119,8 @@ def advice_lines(a, cur, detailed=False):
     head = f"  {a['id']:3s} {a.get('kind', '')}: {a.get('remedy', '')}"
     if a.get("decided"):
         return [head + f" [{a['decided']}]"]
+    if a.get("lines") and not est:           # an unidentified part (haslam.intent.unknowns): its own words, whole
+        return [head] + [f"        {x}" for x in a["lines"]]
     if not est:
         b = a.get("bound") or {}
         out = [head] + ([f"        not estimated ({(a.get('confidence') or {}).get('level')}): at most "
@@ -132,7 +137,11 @@ def advice_lines(a, cur, detailed=False):
         return out
     terms = ", ".join(f"{t['term']} {t['before']} -> {t['after']}" + (" (met)" if t.get("met_after") else "")
                       for t in est.get("terms") or [])
-    out = [head, f"        total {est['total_before']:.4g} -> {est['total_after']:.4g} {cur} "
+    if a.get("kind") == "facts.question":              # its estimate is a band, not a gain
+        terms = "; ".join(f"{t['term']} up to {t['before']}, {t['after']} at the better end" for t in est.get("terms") or [])
+    band = ((a.get("decide") or {}).get("tradeoff") or {}) if a.get("kind") == "facts.question" else None
+    out = [head, f"        an answer narrows the total's band of {band['swing']:.4g} {cur}; it is no gain by itself" + (f"; {terms}" if terms else "")] \
+        if band else [head, f"        total {est['total_before']:.4g} -> {est['total_after']:.4g} {cur} "
                  f"(delta {est['delta']:+.4g}{'; ' + est['note'] if est.get('note') else ''})"
                  + (f"; {terms}" if terms else "")]
     for u in est.get("unpriced") or []:

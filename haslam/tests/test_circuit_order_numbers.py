@@ -132,3 +132,23 @@ def test_a_value_in_another_field_is_the_value(tmp_path, monkeypatch):
     next(f for f in b.footprints if f.ref == "L9").fields["Val"] = "470n/3.4A"
     bd = M.build(b, build(b))
     assert bd.inductors["L9"]["L"] == pytest.approx(470e-9) and not bd.unstated
+
+
+@pytest.mark.parametrize("ref,value,lib", [("L9", "742792625", L0603), ("C99", "885012206075", C0402)])
+def test_an_unknown_number_is_one_question_however_much_is_estimated_of_the_part(ref, value, lib, tmp_path, monkeypatch):
+    """The generic parts estimate its winding or ESR for the assumed value; the advisor does not ask for its part number beside its value."""
+    from haslam.excite import unknowns
+    path = CF.write_board
+    monkeypatch.setattr(CF, "PARTS", CF.PARTS + [_part(ref, value, lib)])
+    b = load(str(path(tmp_path)))
+    bd = M.build(b, build(b))
+    assert [q["subject"] for q in M.inductance_questions(bd) if ref in q["subject"]] == [ref]
+    assert not any(ref in r["refs"] for r in unknowns.rows(bd, b))
+    if ref == "L9":                 # the spread of the assumed inductance is in that of the winding
+        at_typ = M.inductor_dcr(bd.inductors[ref]["L"], value, *M.body_side(lib))
+        assert bd.inductors[ref]["DCR"] == at_typ["DCR"] and bd.inductors[ref]["lo"] < at_typ["lo"] and bd.inductors[ref]["hi"] > at_typ["hi"]
+
+
+def test_the_generic_parts_know_a_record_by_its_grouped_digits():
+    from haslam.parts import generic
+    assert generic.path_of("inductor", "744 393 465 100") == generic.path_of("inductor", "WE-744393465100") == PB.passive_path("744393465100")

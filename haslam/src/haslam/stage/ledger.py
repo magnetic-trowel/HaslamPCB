@@ -34,7 +34,7 @@ from pathlib import Path
 
 from haslam.circuit import cellid
 from haslam.excite.params import T_I
-from haslam.intent.facts import CELL_VALUE_KEYS, PART_CELL_KEYS, facts_of, four_switch_rails, interval
+from haslam.intent.facts import CELL_VALUE_KEYS, PART_CELL_KEYS, facts_of, four_switch_rails, interval, part_number, part_text
 
 SOURCES = ("intent", "datasheet", "part table", "schematic inference", "class prior")
 RANK = {s: i for i, s in enumerate(SOURCES)}
@@ -149,12 +149,14 @@ def cond_vref(cond):
 # ------------------------------------------------------------------ board access
 
 class _Ctx:
-    def __init__(self, board, brief):
-        self.brief = brief
+    def __init__(self, board, brief, intent=None):
+        self.brief, self.intent = brief, intent or {}
         self.nl = None
         if board is not None:
             from haslam.circuit.netlist import Netlist
-            self.nl = Netlist.from_board(board)
+            from haslam.intent.facts import named
+            with named(board, self.intent):              # the parts the facts state, as the brief was built with them
+                self.nl = Netlist.from_board(board)
         self.by_uuid = {p.uuid: p for p in self.nl.parts.values()} if self.nl else {}
 
     def part(self, uuid):
@@ -165,19 +167,22 @@ class _Ctx:
 
     def text(self, uuid):
         p = self.by_uuid.get(uuid)
-        if p is not None:
-            return p.text()
-        d = self.part(uuid)
-        return f"{d.get('value') or ''} {d.get('lib_id') or ''}"
+        if p is None:
+            return part_text(self.part(uuid), self.intent)
+        return p.text()
+
+    def stated(self, uuid):
+        """The part number the facts state for it, or None."""
+        return part_number(self.part(uuid), self.intent)
 
     def part_numbers(self, uuid):
         """Its value with its part-number fields: what names the part, without the footprint."""
         from haslam.circuit.roles import part_number_text
         p = self.by_uuid.get(uuid)
-        return part_number_text(p) if p is not None else str(self.part(uuid).get("value") or "")
+        return self.stated(uuid) or (part_number_text(p) if p is not None else str(self.part(uuid).get("value") or ""))
 
     def value(self, uuid):
-        return self.part(uuid).get("value")
+        return self.stated(uuid) or self.part(uuid).get("value")
 
     def volts(self, net):
         """(typ, lo, hi, basis) of a rail's volts as the brief reads them (name, regulator, divider), or None."""
@@ -239,12 +244,12 @@ def stage_facts(board, cell, sources=None):
     st = next((s for s in brief.get("structures") or [] if s.get("id") == cid), None)
     if st is None:
         raise KeyError(f"{cid}: no such commutation cell")
-    ctx = _Ctx(bd, brief)
     lib = sources.get("datasheets")
     lib = tuple(lib) if isinstance(lib, (list, tuple)) else library(lib or DEFAULT_LIBRARY)
     if "datasheet" not in use:
         lib = ()
     intent = facts_of(sources.get("intent")) if "intent" in use else {}
+    ctx = _Ctx(bd, brief, intent)
     pr = PRIORS
     cls = st.get("class") or ""
     ctrl = st.get("controller")
@@ -651,7 +656,7 @@ def thermal_facts(board, cell, sources=None):
     st = next((x for x in brief.get("structures") or [] if x.get("id") == cid), None)
     if st is None:
         raise KeyError(f"{cid}: no such commutation cell")
-    ctx = _Ctx(bd, brief)
+    ctx = _Ctx(bd, brief, facts_of(sources.get("intent")))
     lib = sources.get("datasheets")
     lib = tuple(lib) if isinstance(lib, (list, tuple)) else library(lib or DEFAULT_LIBRARY)
     us = [st.get("controller"), st.get("rectifier"), st.get("inductor")] + list((st.get("switches") or {}).values())

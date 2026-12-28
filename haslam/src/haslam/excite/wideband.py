@@ -126,6 +126,7 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     from haslam.em.kicad import BoardMesh
     from haslam.intent.facts import name_parts
     from .beliefs import corners, n_points
+    from .heat import part_draws
     from .circuit import lump_all, lump_into
     from haslam.parts import ring as ring_form
     from .evaluate import _dc_harms, ledger_for
@@ -221,7 +222,8 @@ def evaluate(path, pitch=0.25, nsub=2, intent=None, n_corners=16, seed=0, log=pr
     log(f"wideband: model of order {model.V.shape[1]} from snapshots {[round(f / 1e6, 4) for f in model.freqs]} MHz "
         f"in {model.seconds:.0f}s; estimated worst relative error {est:.1e}")
     # per corner, per source: the harmonic sums
-    cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed) for s in srcs}
+    drawn = part_draws(P, n_corners, seed)
+    cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, parts=drawn) for s in srcs}
     ncp = n_points(n_corners)
     from haslam.physics.coverage import finish, host_plan
     baseline = host_plan(b,brief,intent or {},srcs,obs,dcp,ncp)

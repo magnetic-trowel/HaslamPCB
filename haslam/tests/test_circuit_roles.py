@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Part and net roles (haslam.circuit.roles), including the failure modes found by the suite physics run
 (docs/topics/physics/suite-physics-results.md)."""
+import pytest
 from circuit_fixtures import C, D, IC, L, Q, R, board, buck_board, fp, mcu_parts
 
 from haslam.circuit.netlist import Netlist
@@ -51,6 +52,13 @@ def test_part_kinds_from_names_values_footprints():
     assert kind('G1', 'LOGO', 'Symbol:OSHW-Logo_7.5x8mm_SilkScreen', [])[0] == 'graphic'
     # case-insensitive substrings must not misfire ('ExtraFootprints' contains 'traFo')
     assert kind('SW1', 'EG2305', 'ExtraFootprints:EG2305', [('1', 'A', 'NC_1', ''), ('2', 'B', 'NO_1', ''), ('3', 'C', 'COM_1', '')])[0] == 'switch'
+
+
+@pytest.mark.parametrize('value, is_a', [('FB', 'ferrite'), ('FB1', 'ferrite'), ('FERRITE', 'ferrite'), ('Ferrite_Bead', 'ferrite'), ('Bead', 'ferrite'), ('bead 0603', 'ferrite'),
+                                         ('10uH', 'inductor'), ('10uH ferrite', 'inductor'), ('L', 'inductor')])
+def test_a_value_that_names_a_bead_is_one_on_an_inductors_reference(value, is_a):
+    """'FB' on L101 took the winding of a generic inductor."""
+    assert classify_part(Netlist.from_board(board([L('L101', value, 'A', 'B')])).parts['L101'])[0] == is_a
 
 
 def test_regulator_part_number_voltage():

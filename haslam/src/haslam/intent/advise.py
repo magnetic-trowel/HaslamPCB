@@ -228,7 +228,7 @@ class _Circuit:
             if f_[0] == "add":
                 names.add(f"whatif:{f_[1]}:{f_[2]}-{f_[3]}")
                 names.update(f"whatif:{f_[1]}:{f_[2]}-{f_[3]}#{k}" for k in range(2, 9))
-            elif f_[0] in ("move", "series", "value"):
+            elif f_[0] in ("move", "series", "value", "model"):
                 names.add(f_[1])
         I = (known or self.solve_all(specs, {}, {f: {src_name}})[1])[src_name, f]
         return max((abs(I.get(n, 0.0)) for n in names), default=0.0)
@@ -236,8 +236,8 @@ class _Circuit:
     def cap(self, name, pa, pb, C):
         """A 0402 MLCC between two pads (the one haslam.excite.evaluate.add_part places)."""
         from haslam.excite.circuit import Elem
-        M = self.M
-        return Elem(name, self.bd.net_of[pa], self.bd.net_of[pb], M._rlc(M.mlcc_esr(C), M.ESL["0402"], C), pa, pb, "C")
+        m = self.M.ceramic(C, size="0402")
+        return Elem(name, self.bd.net_of[pa], self.bd.net_of[pb], self.M._rlc(m["ESR"], m["ESL"], C), pa, pb, "C")
 
     def by_net(self, o, ob, band):
         """The pair's pickup in one band by net: sum of J dv over each net's pads, as {net: share} of the band's
@@ -526,6 +526,8 @@ def advise(ev, intent, brief, board=None, limit=12, edits=(), solve_budget=0, so
     out += _assumed_bus_advice(ev) + _assumed_load_advice(ev)
     if cir is not None:
         out += _capacitive(ev, cir, [cir.obs[n] for n in related if n in cir.obs])
+        from . import unknowns as UP
+        out += UP.advise(pr, cir, wi, MIN_SHARE)
     out = _dedupe(out)
     unp = [n for n in flagged if n not in top]
     for e in out:
@@ -545,7 +547,7 @@ def advise(ev, intent, brief, board=None, limit=12, edits=(), solve_budget=0, so
     out = _apply_decisions(out, decisions or [])
     out.sort(key=_rank)
     # what-ifs that buy (almost) nothing are one line: a negative finding the commander should still see
-    weak = [e for e in out if e.get("estimate") and e.get("kind") != "facts.question" and not e.get("decided")
+    weak = [e for e in out if e.get("estimate") and e.get("kind") not in ("facts.question", "facts.part_check") and not e.get("decided")
             and not any(u["after"] < 0.5 * u["before"] for u in e["estimate"].get("unpriced") or [])
             and e["estimate"]["delta"] > -NO_EFFECT * total0 and e["estimate"]["hard_after"] >= pr.key0[0]]
     out = [e for e in out if e not in weak]
@@ -562,9 +564,10 @@ def advise(ev, intent, brief, board=None, limit=12, edits=(), solve_budget=0, so
         notes.append(dict(kind="none", key="report.more", remedy=f"{len(more)} smaller priced entries not shown: "
                           + "; ".join(f"{e['kind']} {e.get('remedy', '')[:60]} ({e['estimate']['delta']:+.3g})"
                                       for e in more)))
-    # what a converter's external switches stand off comes before every estimate: these rest on it
-    bus = [e for e in rest if (e.get("key") or "").startswith("facts.bus:")]
-    out = bus + priced + [e for e in rest if e not in bus] + [e for e in out if e.get("decided")] + notes
+    # what a converter's external switches stand off comes before every estimate: these rest on it; then where a limit hangs on which part it is
+    first = [e for e in rest if (e.get("key") or "").startswith("facts.bus:")]
+    first += [e for e in rest if e not in first and any(d["limit"] != "reference" for d in e.get("decides") or [])]
+    out = first + priced + [e for e in rest if e not in first] + [e for e in out if e.get("decided")] + notes
     for k, e in enumerate(out, 1):
         e["id"] = f"A{k}"
         e.setdefault("options", _options(e))
@@ -638,7 +641,7 @@ def _options(e):
     """How the commander can take an entry: the forms haslam records (haslam.intent.session decide --as)."""
     k = e.get("kind", "")
     edits = e.get("edit") or []
-    if k in ("facts.question", "datasheet.check"):
+    if k in ("facts.question", "facts.part", "facts.part_check", "datasheet.check"):
         return ([dict(form="design", edit=edits, note=e.get("design_note"))] if edits else []) + [
             dict(form="fact", fields=[n["field"] for n in (e.get("decide") or {}).get("needs") or []]),
             dict(form="decline")]
@@ -1038,7 +1041,7 @@ def _cout_check(cir, intent):
                 continue
             size, text = EV._part_text(cir.b, e.name)
             diel = cir.M.dielectric(text)
-            kV, _ = cir.M.mlcc_bias_factor(Cn, V, size, diel)
+            kV = cir.M.ceramic(Cn, V, size, text)["k"]
             vr = Vv.rated_voltage(text)
             rows.append(dict(part=e.name, nominal=_fmt_c(Cn), size=size, dielectric=diel, rated_V=vr,
                              at_V=V, effective=_fmt_c(Cn * kV), factor=round(kV, 3), dist_mm=round(d, 1),
@@ -1058,8 +1061,8 @@ def _cout_check(cir, intent):
                  mechanism=f"{ref}'s output {net} at {V:g} V: {len(near)} capacitor(s) within {3 * NEAR_MM:g} mm of "
                            f"its pins, {_fmt_c(tot)} effective by haslam's DC-bias model ({listing})",
                  rows=[{k: v for k, v in r.items() if k != "F_eff"} for r in rows],
-                 confidence=dict(level="estimate", basis="haslam.excite.models.mlcc_bias_factor, a field-strength "
-                                 "proxy (V sqrt(C/volume)); the vendor's DC-bias curve for the part number decides"),
+                 confidence=dict(level="estimate", basis="haslam.excite.models.ceramic: the part's record, else the "
+                                 "typical loss of comparable records; the vendor's DC-bias curve for the part number decides"),
                  applies="llm (schematic: values or parts)")
         if need is None:
             e.update(remedy=f"answer: the minimum effective output capacitance {ref}'s datasheet requires at "
@@ -1197,8 +1200,8 @@ def _facts_advice(pr, ev, obs, ok, corners):
             continue
         e = _entry(pr, res[better][0], res[better][1], kind="facts.question", key=f"facts.question:{subj}:{name}",
                    source=src,
-                   mechanism=f"{subj} {name} is a prior {q['lo']:.3g}..{q['hi']:.3g} {q['unit']} ({q['basis'][:80]})",
-                   remedy=f"answer Q-{subj}-{name}: the datasheet's value (facts), or a part whose {name} is known",
+                   mechanism=f"{subj} {name}: haslam ASSUMED {q['lo']:.3g} .. {q['hi']:.3g} {q['unit']}, nobody stated it ({q['basis']})",
+                   remedy=f"state {', '.join(n['field'] for n in needs)}: the total would be {lo:.4g} at {q['lo']:.3g} {q['unit']} and {hi:.4g} at {q['hi']:.3g} {q['unit']}",
                    confidence=dict(level="exact", basis="the stored transfers re-priced at the pinned value; DC and "
                                    "heat bands keep their own corners"),
                    decide=dict(by="llm", question=f"what is {subj}'s {name}?",

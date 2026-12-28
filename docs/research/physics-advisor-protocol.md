@@ -53,6 +53,12 @@ One JSON object per entry (`haslam.intent.advise.advise`), text form for the LLM
 | `risks` | what the score does not price (E-field pickup into a raised impedance, copper of a placed part, loop stability) |
 | `options` | the forms the LLM can take it in: `design`, `relation`, `fact`, `layout`, `decline` |
 | `verify` | the full-solve command for the same edit |
+| `lines`, `decides`, `require`, `meets` | `facts.part` ([unidentified parts](physics-advisor.md#unidentified-parts-which-one-matters)): the entry's text; each limit with the share `holds` of the possible parts; the requirement while the part is open; real part numbers that meet it and whose body and lands fit the footprint (none known: the requirement alone) |
+
+Assumed values: every line that shows one says `ASSUMED` before the number and gives its range; a class value's question names the fact that
+replaces it (`haslam.intent.facts.fact_field`), or that none does. These facts say what a part is and take effect at the next
+evaluation: `facts.parts.REF.mpn`, `.DCR_ohm` (inductor), `.rated_A` (a MOSFET or diode known by its package: its rated current), `.technology`
+(`electrolytic`, `polymer` or `hybrid`: a can known by its footprint). One that contradicts the board's own text is an error.
 
 ## P4. The loop
 

@@ -19,6 +19,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from haslam.intent.facts import part_name, part_text
 from haslam.physics import criteria as CR
 
 from . import dc as DC
@@ -97,13 +98,32 @@ def with_rules(path, files, folder):
     return str(dst)
 
 
+def _amps_text(text, value, ref):
+    from haslam.intent.facts import interval
+    from .generics import amps
+    return "" if amps(text) else f"{interval(value, f'facts.parts.{ref}.rated_A')[0]:g} A"
+
+
+def part_texts(brief, intent=None):
+    """{ref: the words a part is looked up by}: the brief's, and what the facts say the part is (haslam.intent.facts.name_parts)."""
+    text = {p["ref"]: part_text(p, intent) for p in brief["parts"].values()}
+    for ref, d in ((intent or {}).get("parts") or {}).items():
+        if ref in text and isinstance(d, dict):
+            text[ref] += "".join(f" {w}" for w in (d.get("technology"), d.get("rated_A") is not None and _amps_text(text[ref], d["rated_A"], ref)) if w)
+    return text
+
+
+def part_values(brief, intent=None):
+    """{ref: the text that decides which part it is (haslam.excite.beliefs.part_words)}: the part number the facts give, else the board's value."""
+    return {p["ref"]: part_name(p, intent) for p in brief["parts"].values()}
+
+
 def ledger_for(bd, brief, srcs, intent=None):
     """The assumption ledger of the board's aggressors: {source name: {param: Param}}, Ledger."""
     from haslam.circuit.netlist import Netlist  # noqa: F401  (part text comes from the brief's parts)
     from .beliefs import Ledger
-    L = Ledger()
-    text = {p["ref"]: " ".join(str(p.get(k) or "") for k in ("value", "lib_id")) for p in brief["parts"].values()}
-    value = {p["ref"]: str(p.get("value") or "") for p in brief["parts"].values()}
+    from .heat import generic_drop
+    L, text, value = Ledger(), part_texts(brief, intent), part_values(brief, intent)
     uuid = {u: p["ref"] for u, p in brief["parts"].items()}
     P = {}
     for s in srcs:
@@ -113,8 +133,10 @@ def ledger_for(bd, brief, srcs, intent=None):
             rect = next((uuid.get(u) for u, _ in st.get("loop") or []
                          if bd.part_kind.get(uuid.get(u), ("",))[0] == "diode"), None)
             P[s.name] = PA.cell(L, s, brief, bd, intent, text.get(ctrl, ""), text.get(rect, ""),
-                                vin_net=_vin_net(bd, brief, st), rect_value=value.get(rect),
+                                vin_net=_vin_net(bd, brief, st), rect_value=value.get(rect), value=value.get(ctrl),
                                 fets=PA.external_fets(st, brief, bd))
+            if rect and (drop := generic_drop(rect, text.get(rect, ""))):       # of the same diode as its capacitance; the heat band lists it
+                P[s.name]["V_f"] = drop
         else:
             P[s.name] = PA.generic(L, s, s.kind, intent)
     return P, L
@@ -271,6 +293,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     from haslam.em import solve as ES
     from haslam.em.kicad import BoardMesh, canonical_order
     from .beliefs import corners, n_points
+    from .heat import part_draws
     from haslam.board import pinfacts as PF
     from haslam.intent.facts import name_parts
     t0 = time.time()
@@ -278,7 +301,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     canonical_order(b)                       # the file's item order must not change any result
     # the schematic's pin facts the intent was compiled with (operating facts `pins`): the same circuit
     n_pins = PF.apply(b, (intent or {}).get("pins"))
-    named = name_parts(b, intent or {})            # an inductor's winding resistance the facts state
+    named = name_parts(b, intent or {})      # a part number or a winding resistance the facts give
     b.stackup, stack_hz, stack_text = assume_stackup(b)
     # inverting buck-boost cells: recognised for the evaluator unless HASLAM_CELLS_INVERTING=0 (haslam.circuit.roles)
     from haslam.circuit.roles import cells_inverting
@@ -601,7 +624,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             return (HA.price("overshoot", share(pt)) if own else 0.0) + sum(
                 HA.price(pr["o"].kind, HA.pair_u(pr["o"].kind, pr["o"].bound, pr["Zf"], pr["Le"], val, O.rx_at(pr["o"], name, pt))[0]) for pr in rest)
         return dict(score=score, limit=share if own else None)
-    cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, **src_score(s.name)) for s in srcs}
+    parts = part_draws(P, n_corners, seed)
+    cps = {s.name: corners(P[s.name].values(), n=n_corners, seed=seed, parts=parts, **src_score(s.name)) for s in srcs}
     _turnoff_currents(bd, brief, srcs, P, cps, bands)
     bus_limits = []
     for pr in pairs:
@@ -746,6 +770,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             observations.append(QT.check(ob))
     part_power = {}
     cell_heat = []
+    unknowns = []            # what the values of the parts nobody identified do to the heat band (haslam.excite.unknowns)
     tcr = {}                 # hazards: the list above (overshoot); TCR and mesh hazards append to it
     if dcp:
         # the DC band and the heat band solve the same network at f = 0: one factorization for both, handed to the
@@ -758,9 +783,17 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                                                      and not n.startswith(DC_OPEN_RAILS) for n in notes):
             # part temperatures from the board's own heat flow, and each part's loss (haslam.excite.heat)
             from . import heat as HT
+            from . import unknowns as UN
+            unknown = [r for r in UN.rows(bd, b) if r["kind"] == "inductor"]
+            kept = {} if unknown else None
             harms += HT.evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, [0.0] * ncp, notes,
                                  intent, log=log, ledger=ledger, obs_out=observations,   # not in the legacy total
-                                 power_out=part_power, system=sys_dc, tcr_out=tcr, evidence_out=cell_heat)
+                                 power_out=part_power, system=sys_dc, tcr_out=tcr, evidence_out=cell_heat, keep=kept)
+            if kept:
+                t_u = time.time()
+                unknowns = [dict(text=r["text"], quantity="DCR", moves=UN.heat_moves(kept, bd, dcp, r)) for r in unknown]
+                log(f"unidentified inductors: the heat band at both ends of {len(unknown)} winding resistances in {time.time() - t_u:.2f}s")
+            del kept
             if tcr.get("incomplete"):
                 uncomputed.append("thermal")
         # the DC network and operator serve the DC and heat bands only: freed before the cells' window solves
@@ -864,6 +897,10 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
         uncomputed.append("dc")
     for ob in observations:              # every value as finally reported (TCR, harmonics and caps applied) is typed
         QT.check(ob)
+    # a limit that some of the parts an estimate stands for keep and others break
+    for ob in observations if parts else ():
+        if part := parts.holds(ob.get("u") or [0.0]):
+            ob["possible_parts"] = part
     # in production a value its type forbids marks its observation invalid (haslam.excite.quantity.check): listed once
     bad = [ob for ob in observations if ob.get("invalid_why")]
     if bad:
@@ -881,7 +918,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             row["external_port"] = True
     result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd, harms, bus_limits)) + M.inductance_questions(bd),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp, PA.assumed_bus_questions(P, brief, bd, harms, bus_limits), brief, intent) + M.inductance_questions(bd),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings, bus_limits=bus_limits,
@@ -897,7 +934,8 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
                 cell_heat=cell_heat,
                 solver_stats=solver_stats,
                 notes=notes + [f"pad {p}: not in the copper model" for p in missing][:20],
-                assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps),
+                 **(dict(unknowns=unknowns) if unknowns else {}),
+                 assumptions=bd.assumptions, stackup=dict(source=b.stackup.source, gaps_mm=list(b.stackup.gaps),
                                                           cu_source=b.stackup.cu_source, cu_mm=list(b.stackup.cu_thickness)),
                 pins=(intent or {}).get("pins") or None, **(dict(named_parts=named) if named else {}))
     return finish(result, plan)
@@ -964,16 +1002,38 @@ def own_input_pin(o, s, cell_parts):
     return not terminals or ref in terminals
 
 
-def _questions(ledger, dcp, buses=None):
+def _questions(ledger, dcp, buses=None, brief=None, intent=None):
     """The ledger's priors (what the commander could supply); a connector export the DC plan assumed at 1 % of
     its rating carries the push-back's fields (haslam.excite.dc.export_questions: kind, field, assumed_A, ask), and so
-    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field). buses: haslam.excite.params.
-    assumed_bus_questions, listed first."""
+    does a converter stage's assumed load (dc.assumed_load_questions: kind assumed_load, its value, basis, field). A switch's
+    on-resistance and capacitance and a diode's capacitance and forward drop, estimated from what little the text says, carry the facts that
+    settle them (`settled_by`): of a diode whose text does not even tell its kind, the part number.
+    buses: haslam.excite.params.assumed_bus_questions, listed first."""
+    from .beliefs import recorded
+    from .unknowns import settled_by
+    text = part_texts(brief, intent) if brief else {}
+    ref = {u: p["ref"] for u, p in brief["parts"].items()} if brief else {}
+    of_diode = lambda r: [] if recorded(text.get(r, "")) else settled_by(r, text.get(r, "")) or [f"facts.parts.{r}.mpn"]
+    by = {}
+    for st in (brief or {}).get("structures") or []:
+        c = ref.get(st.get("controller")) if st.get("kind") == "commutation_cell" else None
+        said = settled_by(c, text[c]) if c else []
+        if said:
+            by.update({(st["id"], "C_sw_F"): said, (st["id"], "R_on_ohm"): said, (f"heat:{c}", "R_on_ohm"): said})
+        for q in PA.switch_fets(st, brief).values() if st.get("kind") == "commutation_cell" else ():         # switches outside the controller
+            if of_q := settled_by(q["ref"], text[q["ref"]]):
+                said = said + of_q
+                by.update({(st["id"], "C_sw_F"): said, (st["id"], "R_on_ohm"): said, (f"heat:{q['ref']}", "R_on_ohm"): of_q})
+        csw, rect = ledger.get(st.get("id"), "C_sw_F"), next((ref[u] for u, _ in st.get("loop") or [] if u in ref and brief["parts"][u].get("kind") == "diode"), None)
+        if rect and csw and "rectifier C_j" in csw.basis:
+            by[st["id"], "C_sw_F"] = said + of_diode(rect)
+    by.update({(p.subject, p.name): of_diode(p.subject.partition(":")[2]) for p in ledger.flagged() if p.name == "V_f_V" and brief})
+    by = {k: v for k, v in by.items() if v}
     ex = DC.export_questions(dcp) if dcp else {}
     ex.update(DC.assumed_load_questions(dcp) if dcp else {})
     ex.update(buses or {})
     return [dict(dict(subject=p.subject, name=p.name, lo=p.lo, hi=p.hi, unit=p.unit, basis=p.basis),
-                 **ex.get((p.subject, p.name), {}))
+                 **ex.get((p.subject, p.name), {}), **({"settled_by": by[p.subject, p.name]} if (p.subject, p.name) in by else {}))
             for p in sorted(ledger.flagged(), key=lambda p: (p.subject, p.name) not in (buses or {}))]
 
 
@@ -1020,11 +1080,9 @@ def add_part(bd, spec):
         C = V.capacitance(val)
         if not C:
             raise ValueError(f"add_part {spec}: capacitance '{val}' unread")
-        esl = M.ESL.get(size or "0402", M.ESL_DEFAULT)
-        k = 1.0
-        if size:
-            k, _ = M.mlcc_bias_factor(C, M._bias(bd, na, nb), size, diel)
-        bd.circuit.z(name, na, nb, M._rlc(M.mlcc_esr(C), esl, C * k), pa, pb, "C")
+        m = M.ceramic(C, M._bias(bd, na, nb) if size else None, size or "0402", diel=diel)      # no size: no bias loss either
+        esl, k = m["ESL"], m["k"]
+        bd.circuit.z(name, na, nb, M._rlc(m["ESR"], esl, C * k), pa, pb, "C")
         return dict(kind="C", pads=[pa, pb], nets=[na, nb], F=C, bias_factor=round(k, 4), esl_H=esl, spec=spec)
     if kind.upper() == "R":
         R = V.resistance(val)
@@ -1049,8 +1107,7 @@ def _part_text(b, ref):
     fp = next((f for f in b.footprints if f.ref == ref), None) if b is not None else None
     if fp is None:
         return None, ""
-    text = " ".join(str(v) for v in (fp.fields or {}).values()) + f" {fp.value} {fp.lib_id}"
-    return V.package(fp.lib_id).size, text
+    return V.package(fp.lib_id).size, V.part_text(fp.value, fp.lib_id, fp.fields)
 
 
 def apply_edit(bd, b, spec):
@@ -1062,6 +1119,8 @@ def apply_edit(bd, b, spec):
                                    branch on the same pads: RFF in series with a feed-forward capacitor)
         value:REF:VALUE            a two-pad capacitor or resistor re-valued (its package's ESL, MLCC ESR,
                                    DC-bias loss as haslam.excite.models builds it)
+        model:REF:ESR=OHM:ESL=H:k=RATIO    a capacitor with these values in place of the estimated ones (k: C at its bias over
+                                   the nominal C); those not named stay
         move:REF:PAD_A:PAD_B       the part re-attached at two other pads of the same nets, no copper of
                                    its own (a part placed at those pins)
     Returns the edit as a dict for the evaluation's record."""
@@ -1092,8 +1151,11 @@ def apply_edit(bd, b, spec):
             if not C:
                 raise ValueError(f"value {spec}: capacitance '{f[1]}' unread")
             size, text = _part_text(b, f[0])
-            k, _ = M.mlcc_bias_factor(C, M._bias(bd, e.a, e.b), size, M.dielectric(text))
-            e.z = M._rlc(M.mlcc_esr(C), M.ESL.get(size or "", M.ESL_DEFAULT), C * k)
+            # the new value in the old body: its dielectric and rated voltage hold, its part number does not
+            volts = V.rated_voltage(text)
+            m = M.ceramic(C, M._bias(bd, e.a, e.b), size, f"{volts:g}V" if volts else "", M.dielectric(text))
+            k = m["k"]
+            e.z = M._rlc(m["ESR"], m["ESL"], C * k)
             return dict(value=f[0], F=C, bias_factor=round(k, 4), edit=spec)
         R = V.resistance(f[1])
         if R is None:
@@ -1103,6 +1165,16 @@ def apply_edit(bd, b, spec):
         if e.par.get("R"):
             e.par = dict(e.par, R=(R,) * 3, R_source="intent", R_basis=f"the edit {spec}")
         return dict(value=f[0], ohm=R, edit=spec)
+    if op == "model":
+        if e.kind != "C" or "C_nominal" not in e.par:
+            raise ValueError(f"model {spec}: {f[0]} is no capacitor of the circuit")
+        new = {k: float(v) for k, _, v in (x.partition("=") for x in f[1:])}
+        if set(new) - {"ESR", "ESL", "k"}:
+            raise ValueError(f"model {spec}: use ESR, ESL and k")
+        C = e.par["C_nominal"] * new["k"] if "k" in new else e.par["C"]
+        e.par = dict(e.par, C=C, **{k: v for k, v in new.items() if k != "k"})
+        e.z = M._rlc(e.par["ESR"], e.par["ESL"], C)
+        return dict(model=f[0], **new, edit=spec)
     if op == "move":
         pa, pb = f[1], f[2]
         na, nb = bd.net_of.get(pa), bd.net_of.get(pb)
@@ -1110,7 +1182,7 @@ def apply_edit(bd, b, spec):
             raise ValueError(f"move {spec}: {pa} ({na}) and {pb} ({nb}) are not on {f[0]}'s nets {e.a}, {e.b}")
         e.pa, e.pb = (pa, pb) if na == e.a else (pb, pa)
         return dict(moved=f[0], pads=[e.pa, e.pb], edit=spec)
-    raise ValueError(f"edit '{spec}': use add, remove, series, value or move (haslam.excite.evaluate.apply_edit)")
+    raise ValueError(f"edit '{spec}': use add, remove, series, value, model or move (haslam.excite.evaluate.apply_edit)")
 
 
 def _dc_system(holder, op):

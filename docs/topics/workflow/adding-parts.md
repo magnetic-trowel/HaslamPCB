@@ -47,9 +47,9 @@ cd ../.. && pytest haslam/tests/test_parts_library.py
 python3 tools/docs/subjects.py
 ```
 
-`index` prints the index page and writes `haslam/src/haslam/parts/lookup.json`, the table through which a board record is found; a test fails while it is out of date.
+`index` prints the index page and writes `haslam/src/haslam/parts/lookup.json`, the table through which a board record is found; a test fails while it is out of date. It also writes `parts/tables/<class>.json`, what the [generic parts](../data/generic-parts.md#tables-of-the-rows) read from the full records of a class: a test fails while one is out of date, and the records are read instead, with a warning.
 
-Commit generator entry, records, index and lookup table together.
+Commit generator entry, records, index, lookup table and class tables together.
 
 ## Generators
 

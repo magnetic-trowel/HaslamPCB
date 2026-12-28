@@ -138,10 +138,12 @@ def rings_to_geom(rings):
 
 
 # ----------------------------------------------------------------------------------------------- parts and roles
-def part_key(fp) -> str | None:
+def part_key(fp, number=None) -> str | None:
     """Normalised part family of a footprint: the first 'letters + digits' token of its MPN fields or value
-    (TPS5430DDAR -> TPS5430, AP63203WU-7 -> AP63203); None when neither reads as a part number."""
-    texts = [str(fp.fields.get(k) or "") for k in MPN_FIELDS] + [fp.value or ""]
+    (TPS5430DDAR -> TPS5430, AP63203WU-7 -> AP63203); None when neither reads as a part number. `number`: the part number
+    that the operating facts state for it, which then decides alone, as one that is written into the board already does (haslam.intent.facts)."""
+    number = number or fp.fields.get("facts.parts.mpn")
+    texts = [str(number)] if number else [str(fp.fields.get(k) or "") for k in MPN_FIELDS] + [fp.value or ""]
     for t in texts:
         m = PART_RX.search(t.upper().replace(" ", ""))
         if m and not re.match(r'^(C|R|L|LCSC)\d', m.group(1)):
@@ -292,10 +294,11 @@ def pinout_class(sig) -> str:
 # ----------------------------------------------------------------------------------------------- fingerprints
 def board_features(board):
     """The corpus near-duplicate feature set (docs/research/data/board-corpus.md#near-duplicate-removal):
-    footprint library ids and values as multisets, net names as a set."""
+    footprint library ids and values as multisets, net names as a set. Of the file: a part number that the facts wrote over it is not in it."""
     feats, cnt = set(), {}
     for fp in board.footprints:
-        for k in (f"fp:{fp.lib_id}", f"v:{fp.value}"):
+        value = getattr(fp, "board_says", (fp.value,))[0]
+        for k in (f"fp:{fp.lib_id}", f"v:{value}"):
             cnt[k] = cnt.get(k, 0) + 1
             feats.add(f"{k}#{cnt[k]}")
     feats |= {f"n:{n}" for n in board.nets if n}
@@ -582,26 +585,29 @@ def load_library(library_dir):
     return _CACHE[key]
 
 
-def _query(board, cell):
+def _query(board, cell, facts=None):
+    from haslam.intent.facts import facts_of
     by = {f.uuid: f for f in board.footprints}
     anc = by.get(anchor_of(cell))
     roles = net_roles(board, cell)
     pins = [dict(number=p.number, role=_pin_role(p, roles)) for p, _x, _y in _pads_merged(anc)] if anc else []
     sig = pinout_signature(pins)
-    return anc, (part_key(anc) if anc is not None and cell.get("controller") else None), sig
+    said = ((facts_of(facts).get("parts") or {}).get(anc.ref) or {}) if anc is not None else {}
+    return anc, (part_key(anc, said.get("mpn")) if anc is not None and cell.get("controller") else None), sig
 
 
 def match(board, cell, library_dir, exclude_projects=(), *, exclude_boards=(), tiers=("board", "stage"),
-          min_similarity=PINOUT_MIN_SIM, near_dup=NEARDUP_JACCARD, limit=None, origins=("human",)):
+          min_similarity=PINOUT_MIN_SIM, near_dup=NEARDUP_JACCARD, limit=None, origins=("human",), facts=None):
     """Templates for `cell` on `board`, best first: same part key first, then same class by pinout similarity
     (>= min_similarity). Leave-project-out over the whole lineage (lineage()): a template is dropped when any board
     whose layout fed it has its project in `exclude_projects`, is in `exclude_boards`, or is a near-duplicate of
     `board` (MinHash Jaccard >= near_dup). `origins`: which templates to read ("human", "synthesized"); `tiers` (the
     source board's DRC tier) applies to human templates (a synthesized one passed its search's DRC constraint).
+    `facts`: the operating facts, whose part number for the anchor goes before the board's.
     Each returned template carries `_match` = dict(by, similarity, role_cover, same_layers, origin). The order is
     compatibility only, not suitability: a template from another stackup, current or voltage is ranked by the caller
     on the target's own physics."""
-    anc, pk, sig = _query(board, cell)
+    anc, pk, sig = _query(board, cell, facts)
     fp_q = minhash(board_features(board))
     ex_p, ex_b = set(exclude_projects or ()), set(exclude_boards or ())
     roles_q = {}

@@ -157,7 +157,7 @@ def order_number(text: str | None, kind: str) -> str | None:
     m = re.fullmatch(r'(\d+)(?:-(\d+))?', v)
     if m:
         return ''.join(m.groups('')) if _no_value(m.group(1), kind) else None
-    if _KINDS[kind][0](v) is not None:
+    if QUANTITIES[kind][0](v) is not None:
         return None
     for w in re.split(r'[\s/,;|()\[\]_:]+', _group_spaces(v)):
         w = re.sub(r'^[A-Za-z]+-(?=\d+$)', '', w)
@@ -173,7 +173,7 @@ def field_value(fields: dict, kind: str) -> tuple[float, str] | None:
     for k, t in (fields or {}).items():
         unit = re.fullmatch(r'\s*[LC]\s*[(\[]\s*([pnum]?[HF])\s*[)\]]\s*', str(k).translate(_MICRO))
         t = f"{t}{unit.group(1)}" if unit and _BARE.fullmatch(str(t)) else str(t)
-        x = _KINDS[kind][0](_norm(t)) if re.search(r'[A-Za-zµμ]', t) and len(t) < 40 else None
+        x = QUANTITIES[kind][0](_norm(t)) if re.search(r'[A-Za-zµμ]', t) and len(t) < 40 else None
         if x:
             out.setdefault(float(f'{x:.3g}'), f"field '{k}' ('{t}')")
     return next(iter(out.items())) if len(out) == 1 else None
@@ -477,20 +477,29 @@ def _rated_voltage(v: str) -> float | None:
 
 
 _LINK = re.compile(r'\S+://\S*|\bwww\.\S*|\S+\.(?:pdf|html?|aspx?|php)\b\S*', re.I)
-_AMPS = re.compile(r'(?<![\w.])' + NUM + r'\s*(m?)A(?![a-zA-Z])')
+_AMPS = re.compile(r'(?<![A-Za-z0-9.])(0?\.\d+|[1-9]\d{0,2}(?:\.\d+)?)\s*(m?)A(?![A-Za-z0-9])')
+
+
+def currents(*texts) -> list[float]:
+    """The currents (A) a part's texts state, in their order. Links and file names are not read (a data sheet's URL ends in
+    '-2a.pdf', a distributor's in '/4A'), and neither is a digit run that a part number or body size holds (0603A, 7028A)."""
+    return [round(float(n) * (1e-3 if m else 1.0), 6) for t in texts for n, m in _AMPS.findall(_LINK.sub(' ', str(t or '')))]
 
 
 def current_rating(*texts) -> float | None:
     """The current rating (A) a part's value and fields state ('10uH/2.2A', '500mA', '.5 A'): the lowest of those written,
-    as an inductor's is the lower of its saturation and its heating current. Links and file names are not read (a data
-    sheet's URL ends in '-2a.pdf', a distributor's in '/4A'). Only 0.05 to 100 A: outside it the text is no power part's
-    rating."""
-    v = [float(n) * (1e-3 if m else 1.0) for t in texts for n, m in _AMPS.findall(_LINK.sub(' ', str(t or '')))]
-    return min((round(x, 6) for x in v if 0.05 <= x <= 100), default=None)
+    as an inductor's is the lower of its saturation and its heating current. Only 0.05 to 100 A: outside it the text is no
+    power part's rating."""
+    return min((x for x in currents(*texts) if 0.05 <= x <= 100), default=None)
 
 
-_KINDS = {'capacitance': (_capacitance, 'F'), 'resistance': (_resistance, 'Ω'), 'inductance': (_inductance, 'H'),
+QUANTITIES = {'capacitance': (_capacitance, 'F'), 'resistance': (_resistance, 'Ω'), 'inductance': (_inductance, 'H'),
           'frequency': (_frequency, 'Hz'), 'rated_voltage': (_rated_voltage, 'V')}
+
+
+def quantity(kind: str, text: str | None) -> float | None:
+    """What the parser of a quantity (a key of QUANTITIES) reads in a text."""
+    return _pick(kind, QUANTITIES[kind][0], text)[0]
 
 
 def ambiguity(text: str | None, kind: str) -> dict | None:
@@ -498,7 +507,7 @@ def ambiguity(text: str | None, kind: str) -> dict | None:
     inductance, frequency, rated_voltage), else None: {'text', 'taken', 'why', 'other', 'other_why', 'what',
     'unit'}. what 'notation': '4,700pF' is 4.7 nF with a thousands comma (taken) and 4.7 pF with a decimal
     comma (other). what 'unit': '100' on a capacitor is 100 pF (taken) or 100 uF (other)."""
-    core, unit = _KINDS[kind]
+    core, unit = QUANTITIES[kind]
     a = _pick(kind, core, text)[1]
     return dict(a, unit=unit) if a else None
 
@@ -517,8 +526,9 @@ CLASS_VALUES = {
 
 def class_value(quantity: str, lib_id: str | None) -> tuple[float, float, float]:
     """(low, median, high) of a quantity of a part of unknown value, by its body (CLASS_VALUES)."""
+    from haslam.circuit import capacitors
     rows, p = CLASS_VALUES[quantity], package(lib_id)
-    return rows.get('polar' if p.polarized else 'tht' if p.through_hole else p.size or '') or rows['']
+    return rows.get('polar' if quantity == 'capacitance' and capacitors.of('', lib_id).polarized else 'tht' if p.through_hole else p.size or '') or rows['']
 
 
 # ------------------------------------------------------------------ net names
@@ -622,7 +632,6 @@ def net_voltage(name: str | None) -> tuple[float, str] | None:
 class Package:
     size: str | None          # imperial chip code ('0402') or None
     area_mm2: float | None    # body area for chip sizes
-    polarized: bool           # electrolytic or tantalum body
     through_hole: bool
     text: str                 # the footprint name it came from
 
@@ -639,9 +648,29 @@ def package(lib_id: str | None) -> Package:
         m = _IPC_RE.search(name) or _METRIC_RE.search(name)
         if m and m.group(1) in _METRIC_TO_IMPERIAL:
             size = _METRIC_TO_IMPERIAL[m.group(1)]
-    pol = re.search(r'CP_|_Elec|Elec_|Tantal|CPol|Radial.*CP|Electrolytic|SMD_Elec|PANASONIC_[A-Z]?\d|EEE-', lib, re.I) is not None
-    th = re.search(r'_THT|THT_|Radial|Axial|DIP-|TO-92|TO-220|_P\d+\.\d+mm_(Vertical|Horizontal)|Disc_', lib, re.I) is not None
-    return Package(size=size, area_mm2=_CHIP_AREA.get(size or ''), polarized=pol, through_hole=th, text=name)
+    th = re.search(r'_THT|THT_|^(?:[^:]*:)?(?:[^:]*[^A-Z:])?TH(?![A-Z])[^:]*$|^(?:[^:]*:)?E\d+(?:,\d)?-\d|Radial|Axial|DIP-|TO-92|TO-220|_P\d+\.\d+mm_(Vertical|Horizontal)|Disc_', lib, re.I) is not None
+    return Package(size=size, area_mm2=_CHIP_AREA.get(size or ''), through_hole=th, text=name)
+
+
+# the fields of a board that hold a part number, or a distributor's
+NUMBER_FIELDS = ('MPN', 'Manufacturer Part Number', 'Manufacturer_Part_Number', 'Part Number', 'PartNumber', 'MFR_PN', 'MFN', 'Mfr. No.', 'LCSC Part Number')
+
+
+def footprint_text(lib_id, fields) -> str:
+    """A footprint's identifier as a text to look a part up by: where the facts state the part (haslam.intent.facts.restated), without the other
+    part that its name spells. What it says of the body is read from the identifier itself."""
+    if not (fields and fields.get('facts.parts.mpn')):
+        return lib_id
+    from haslam.parts import identity
+    return identity.footprint(fields['facts.parts.mpn'], lib_id)
+
+
+def part_text(value, lib_id, fields) -> str:
+    """Value, footprint, description and part-number fields joined: the text keyword rules read."""
+    keys = ('Description', *NUMBER_FIELDS[:-1], 'Comment', 'Val')
+    stated = fields and fields.get('facts.parts.mpn')
+    extra = ' '.join(str(fields[k]) for k in keys if fields and fields.get(k) and not (k == 'MPN' and stated and f' {stated} ' in f' {value} '))
+    return f"{value} {footprint_text(lib_id, fields)} {extra}"
 
 
 def si(value: float | None, unit: str) -> str:

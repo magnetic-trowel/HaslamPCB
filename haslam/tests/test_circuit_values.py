@@ -3,7 +3,7 @@
 """Value, net-name and package parsers of haslam.circuit.values."""
 import pytest
 
-from haslam.circuit import values as V
+from haslam.circuit import capacitors, values as V
 
 
 @pytest.mark.parametrize('text,farads', [
@@ -70,9 +70,9 @@ def test_clean_net_names():
 def test_package():
     assert V.package('Capacitor_SMD:C_0402_1005Metric').size == '0402'
     assert V.package('Capacitors SMD:CAPC1608X90N').size == '0603'
-    assert V.package('Capacitor_THT:CP_Radial_D5.0mm_P2.00mm').polarized
-    assert V.package('Capacitor_SMD:CP_Elec_6.3x5.4').polarized
-    assert not V.package('Capacitor_SMD:C_0805_2012Metric').polarized
+    assert capacitors.of('', 'Capacitor_THT:CP_Radial_D5.0mm_P2.00mm').polarized
+    assert capacitors.of('', 'Capacitor_SMD:CP_Elec_6.3x5.4').polarized
+    assert not capacitors.of('', 'Capacitor_SMD:C_0805_2012Metric').polarized
 
 
 @pytest.mark.parametrize("fn,text,want", [

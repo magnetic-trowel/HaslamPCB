@@ -3,7 +3,7 @@
 """Component priors of haslam.excite.models: MLCC DC bias and ESR, polarized ESL and ESR (docs/research/physics/component-priors.md)."""
 import pytest
 
-from haslam.circuit import values as V
+from haslam.circuit import capacitors, values as V
 from haslam.excite import models as M
 
 
@@ -21,7 +21,7 @@ def test_mlcc_bias_factor_matches_vendor_points(C, v, size, lo, hi):
 
 def test_mlcc_bias_factor_physics():
     assert M.mlcc_bias_factor(10e-6, 0.0, "0402")[0] == 1.0
-    assert M.mlcc_bias_factor(1e-9, 12.0, "0402")[0] == 1.0             # unmarked 1 nF: class 1
+    assert M.mlcc_bias_factor(.68e-9, 12.0, "0402")[0] == 1.0          # unmarked below 1 nF: class 1
     assert M.mlcc_bias_factor(100e-9, 12.0, "0402", "C0G")[0] == 1.0
     ks = [M.mlcc_bias_factor(10e-6, 5.0, s)[0] for s in ("0402", "0603", "0805", "1206")]
     assert ks == sorted(ks)                                              # a bigger body loses less
@@ -48,8 +48,10 @@ def test_mlcc_esr_falls_with_capacitance():
 ])
 def test_polarized_models_by_body(lib, text, esl_nH, esr):
     pkg = V.package(lib)
-    assert pkg.polarized
-    l, r, why = M.polar_model(pkg, text)
+    is_a = capacitors.of(text, lib)
+    assert is_a.polarized
+    m = M.polar_model(pkg, is_a.tech, text)
+    l, r, why = m["ESL"], m["ESR"], m["basis"]
     assert l * 1e9 == pytest.approx(esl_nH) and r == pytest.approx(esr) and why
 
 
@@ -98,7 +100,7 @@ def test_an_unread_inductor_value_is_said(tmp_path, value):
         coil = bd.inductors["L1"]
         assert coil["source"] == "part_table"
         assert (coil["L"], coil["DCR"], coil["hi"]) == pytest.approx((2.2e-6, .0352, .0387))
-        assert not any("unread" in a for a in bd.assumptions)
+        assert any(a.startswith("L1: 2.2 uH from its") for a in bd.assumptions) and not any("unread" in a for a in bd.assumptions)
 
 
 def test_inductor_value_from_a_part_numbers_r_code():
@@ -114,13 +116,21 @@ def test_inductor_value_from_a_part_numbers_r_code():
 def test_inductor_body_side_from_the_footprint_name():
     from haslam.excite.models import body_side
     assert body_side("KiCad:INDPM7366X300N")[0] == pytest.approx((7.3 * 6.6) ** 0.5)
+    assert body_side("lib:INDPM108102X400N")[0] == pytest.approx((10.8 * 10.2) ** 0.5) and body_side("INDPM135125X650N")[0] == pytest.approx((13.5 * 12.5) ** 0.5)
+    assert body_side("INDP400400X250")[0] == 4.0                              # in 0.01 mm: no part is 40 mm wide and 2.5 mm high
+    assert body_side("lib:L2X1.6X1MM")[0] == pytest.approx(3.2 ** 0.5) and body_side("lib:IND_2P_0400x0400_0237CC")[0] is None
     assert body_side("Inductor_SMD:L_12x12mm_H6mm")[0] == 12.0
     assert body_side("Inductor_SMD:L_1210_3225Metric")[0] == pytest.approx((3.2 * 2.5) ** 0.5)
     assert body_side("Inductor_SMD:L_Wuerth_MAPI-4020") == (None, "")
+    # the body, not the pads for hand soldering; dimensions without "mm"; a chip's code; the series the records know
+    assert body_side("Inductor_SMD:L_0805_2012Metric_Pad1.15x1.40mm_HandSolder")[0] == pytest.approx((2.0 * 1.2) ** 0.5)
+    assert body_side("Inductor_SMD:L_6.3x6.3_H3")[0] == 6.3 and body_side("lib:L_0201_0603Metric")[0] == pytest.approx(0.18 ** 0.5)
+    assert body_side("lib:L0603")[0] == pytest.approx(1.28 ** 0.5)
+    assert body_side("Inductor_SMD:L_Bourns-SRN6045")[0] == 6.0 and body_side("Inductor_SMD:L_Bourns_SRR1210A")[0] == 12.0
 
 
 def test_inductor_dcr_prior_brackets_datasheet_parts():
-    """DCR = K L / a^2 (the series tables' fit): its 5-95 % range holds the fit's parts (Bourns SRP7028A-1R8M: 1.8 uH,
+    """The 5-95 % range over the library's inductors of one value and body holds the fit's parts (Bourns SRP7028A-1R8M: 1.8 uH,
     7 mm, 14 mOhm typ; Bourns SRN3015-4R7M: 4.7 uH, 3 mm, 136 mOhm; Murata's
     metal-alloy DFE252012F-1R0M, 33 mOhm at 2.5 x 2.0 mm, sits at the fit's low edge); a DCR written on the part wins."""
     from haslam.excite.models import inductor_dcr
@@ -130,6 +140,7 @@ def test_inductor_dcr_prior_brackets_datasheet_parts():
     assert d["source"] == "prior" and d["lo"] < 0.014 < d["hi"]
     d = inductor_dcr(4.7e-6, "4.7uH", 3.0)
     assert d["lo"] < 0.136 < d["hi"]
+    assert inductor_dcr(4.7e-6, "SRN3015-4R7M", 3.0)["DCR"] == pytest.approx(0.136)      # its record
     d = inductor_dcr(1e-6, "1uH", (2.5 * 2.0) ** 0.5)
     assert 0.9 * d["lo"] < 0.033 < d["DCR"]
     d = inductor_dcr(1e-6, "1uH DCR=30mOhm", 7.0)

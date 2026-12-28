@@ -33,15 +33,18 @@ from __future__ import annotations
 
 import math
 import re
+from dataclasses import replace
 
 from haslam.circuit import cellid
+from haslam.intent import facts as F
 from haslam.parts import board as part_records
 from haslam.parts import commutation
 from haslam.parts import ring as ring_form
 from haslam.physics import converter as CV
 from haslam.physics import criteria as CR
 
-from .beliefs import Param, charge_time, intent_value, lookup, part_text
+from . import generics
+from .beliefs import Param, Unknown, charge_time, intent_value, lookup, part_text
 
 FOM_RC = (4.0, 15.0)          # ohm pF: R_on x C_oss of low-voltage silicon power switches (class range)
 C_RECT = (30e-12, 300e-12)    # F: junction capacitance of a small Schottky rectifier at a few volts
@@ -62,23 +65,33 @@ def switch_fets(st, brief):
 
 
 def fet_on_resistance(q, intent=None):
-    """(typ, lo, hi, source, basis) of transistor q's on-resistance at 25 C: the facts' parts.<ref>.R_on_ohm, else its
-    library record, else its part table or package class (haslam.circuit.structures.fet_ron, x0.5 .. x2)."""
+    """(typ, lo, hi, source, basis, the unidentified part behind it or None) of transistor q's on-resistance at 25 C: the facts'
+    parts.<ref>.R_on_ohm, else its library record, else the range over comparable records where its text tells channel and ratings
+    (haslam.excite.generics), else its part table or package class (haslam.circuit.structures.fet_ron, x0.5 .. x2)."""
     from haslam.circuit.structures import fet_ron
     iv = intent_value(intent, "parts", q["ref"], "R_on_ohm")
     if iv:
-        return (*iv, "intent", "the intent file")
-    text = f"{q.get('value') or ''} {q.get('lib_id') or ''}"
-    tab = lookup(text, value=str(q.get("value") or ""))
+        return (*iv, "intent", "the intent file", None)
+    text = F.part_text(q, intent)
+    tab = lookup(text, value=F.part_name(q, intent))
     if "r_on_ohm" in tab:
         t, lo, hi, src = tab["r_on_ohm"]
-        return t, lo, hi, "part_table", src
+        return t, lo, hi, generics.source(src), src, _unknown(text, "r_on_ohm", tab, q["ref"])
     r, basis = fet_ron(text, q.get("lib_id") or "")
-    return r, 0.5 * r, 2 * r, "prior", f"{q['ref']}: {basis}; state parts.{q['ref']}.R_on_ohm"
+    basis = "; ".join(filter(None, (basis, generics.lacks_ratings(text))))
+    return r, 0.5 * r, 2 * r, "prior", f"{q['ref']}: {basis}; state parts.{q['ref']}.R_on_ohm", None
 
 
-def _p(L, subject, name, typ, lo, hi, unit, source, basis):
-    return L.add(Param(subject, name, typ, lo, hi, unit, source, basis))
+def _p(L, subject, name, typ, lo, hi, unit, source, basis, unknown=None):
+    return L.add(Param(subject, name, typ, lo, hi, unit, source, basis, unknown))
+
+
+def _unknown(text, fact, found, part, rest=(0.0, 0.0)):
+    """The unidentified part behind a looked-up fact (haslam.excite.beliefs.Unknown), None for a stated one and for a part that has a record."""
+    if fact not in found or not found[fact][3].startswith(generics.MARK) or found[fact][3].startswith(generics.GAP):
+        return None
+    got = generics.population(text).get(fact)
+    return got and Unknown(*got, text, part, rest)
 
 
 def _mag(v):
@@ -265,6 +278,17 @@ def _drive(bd, brief, st, ref, channel="N"):
     return part_text(parts[u]), ohms[u], max(volts, default=None)
 
 
+def _several(open_, co):
+    """The unidentified part behind the capacitance of a node of several switches, or None: that of the text most of them have (those are one purchase: its
+    capacitance times their number), with the ranges of the other parts beside it. open_: {text: [(index in co, Unknown)]}; co: every part's (typ, lo, hi)."""
+    if not open_:
+        return None
+    same = max(open_.values(), key=len)
+    at, u = {i for i, _ in same}, same[0][1]
+    rest = tuple(sum(c[k] for i, c in enumerate(co) if i not in at) for k in (1, 2))
+    return replace(u, scale=u.scale * len(same), rest=rest)
+
+
 def bus_known(P):
     """Whether a cell's bus voltage is stated or read from the board: False when it is assumed. P: its ledger parameters."""
     return "V" not in P or P["V"].source != "prior"
@@ -377,8 +401,9 @@ def _under_rating(v, lo, hi, rated):
     return min(v, hi), min(lo, hi), hi, f"; at most the switches' rating {hi:g} V"
 
 
-def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=None, fets=None):
-    """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}. text: the controller's;
+def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=None, fets=None, value=None):
+    """Add the parameters of commutation-cell source s to ledger L; returns {name: Param}. text: the controller's, value: the words of it that decide
+    which part it is (haslam.intent.facts.part_name);
     fets: the switches outside it (external_fets)."""
     fets = fets or {}
     sid = s.meta["cell"]
@@ -386,7 +411,7 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=N
     st = next((x for x in brief.get("structures") or [] if x.get("id") == sid), {})
     ex = st.get("excite") or {}
     evidence = getattr(bd, "controller_evidence", {}).get(sid, {})
-    tab = {**lookup(text, value=(brief.get("parts") or {}).get(st.get("controller"), {}).get("value") or None), **evidence}
+    tab = {**lookup(text, value=value or F.part_name((brief.get("parts") or {}).get(st.get("controller"), {}), intent) or None), **evidence}
     out = {}
     fi = cell_facts(intent, sid, (brief.get("parts") or {}).get(st.get("controller"), {}).get("ref"))
     cls = s.meta.get("cls") or ""
@@ -403,16 +428,17 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=N
         return (brief.get("parts") or {}).get(key,{})
     device = switch(main)
     device_ref = device.get("ref")
-    device_text = " ".join(str(device.get(k) or "") for k in ("value","lib_id"))
+    device_text, unknown_ron, measured = F.part_text(device, intent) if device else "", _unknown(text, "r_on_ohm", tab, sid), None
     ron = intent_value(intent,"parts",device_ref,"R_on_ohm") if device_ref else None
     if ron:
         if ron[1]<=0:
             raise ValueError(f"parts.{device_ref}.R_on_ohm must be positive")
         tab["r_on_ohm"] = (*ron,f"parts.{device_ref}.R_on_ohm (the intent file)")
     elif device_ref and "r_on_ohm" not in evidence:
-        measured = lookup(device_text, value=str(device.get("value") or "")).get("r_on_ohm")
+        found = lookup(device_text, value=F.part_name(device, intent))
+        measured = found.get("r_on_ohm")
         if measured:
-            tab["r_on_ohm"] = measured
+            tab["r_on_ohm"], unknown_ron = measured, _unknown(device_text, "r_on_ohm", found, device_ref)
     sync_ref = switch("low" if main=="high" else "high").get("ref")
     rsync = intent_value(intent,"parts",sync_ref,"R_on_ohm") if sync_ref else None
     if rsync:
@@ -604,28 +630,33 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=N
         s.meta["switch_R_on"] = rons        # each external switch's own, for its conduction loss (haslam.excite.heat)
         # external FETs: the switch node charges both switches' C_oss (each one's record, else R_on's figure of merit),
         # not the controller's or an integrated switch's
-        co, why, known = [], [], True
+        co, why, known, open_ = [], [], True, {}
         for r, q in outside.items():
-            f = lookup(f"{q.get('value') or ''} {q.get('lib_id') or ''}", value=str(q.get("value") or ""))
+            words = F.part_text(q, intent)
+            f = lookup(words, value=F.part_name(q, intent))
             if "c_sw_F" in f:
+                if u := _unknown(words, "c_sw_F", f, r):
+                    open_.setdefault(words, []).append((len(co), u))
+                known = known and generics.source(f["c_sw_F"][3]) != "prior"
                 co.append(f["c_sw_F"][:3])
                 why.append(f"{r} C_oss {f['c_sw_F'][0] * 1e12:.0f} pF ({f['c_sw_F'][3]})")
             else:
                 a, b = FOM_RC[0] / rons[r][2] * 1e-12, FOM_RC[1] / rons[r][1] * 1e-12
                 co.append((math.sqrt(a * b), a, b))
                 known = False
-                why.append(f"{r} C_oss {a * 1e12:.0f}-{b * 1e12:.0f} pF from its R_on by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF")
+                why.append(f"{r} C_oss {a * 1e12:.0f}-{b * 1e12:.0f} pF from its R_on by R_on C_oss in {FOM_RC[0]:g}-{FOM_RC[1]:g} ohm pF"
+                           + (f" ({no})" if (no := generics.lacks_ratings(words)) else ""))
         if rect_text:
             rt = lookup(rect_text, value=rect_value)
             cd = rt["cj_F"][:3] if "cj_F" in rt else (math.sqrt(C_RECT[0] * C_RECT[1]), *C_RECT)
-            known = known and "cj_F" in rt
+            known = known and "cj_F" in rt and generics.source(rt["cj_F"][3]) != "prior"
             co.append(cd)
             why.append(f"rectifier C_j {cd[1] * 1e12:.0f}-{cd[2] * 1e12:.0f} pF")
         t, lo, hi = (sum(c[i] for c in co) for i in range(3))
-        out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table" if known else "prior", "; ".join(why))
+        out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table" if known else "prior", "; ".join(why), _several(open_, co))
     elif "c_sw_F" in tab:
         t, lo, hi, src = tab["c_sw_F"]
-        out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", "part_table", src)
+        out["C_sw"] = _p(L, sid, "C_sw_F", t, lo, hi, "F", generics.source(src), src, _unknown(text, "c_sw_F", tab, sid))
     else:
         rt = lookup(rect_text, value=rect_value)
         if "r_on_ohm" in tab:
@@ -642,12 +673,15 @@ def cell(L, s, brief, bd, intent, text, rect_text="", vin_net=None, rect_value=N
         # derived by physics only where both halves rest on data (R_on from the part table, the rectifier's C_j);
         # a class range in either is a prior, and the ledger then asks for it (it sets the C V^2 f switching loss,
         # often the controller's largest term: 40 mW typical, 190 mW at its top, at 12 V and 1 MHz)
-        src = "physics" if "r_on_ohm" in tab and "cj_F" in rt else "prior"
-        out["C_sw"] = _p(L, sid, "C_sw_F", math.sqrt(lo * hi), lo, hi, "F", src, f"{cbasis}; {dbasis}")
+        src = "physics" if all(k in t and generics.source(t[k][3]) != "prior" for t, k in ((tab, "r_on_ohm"), (rt, "cj_F"))) else "prior"
+        # an estimate's own typical value: its wide range is not centred on its middle
+        typ = math.sqrt(co[0] * co[1]) + rt["cj_F"][0] if "cj_F" in rt and generics.source(rt["cj_F"][3]) == "prior" else math.sqrt(lo * hi)
+        out["C_sw"] = _p(L, sid, "C_sw_F", typ, lo, hi, "F", src, f"{cbasis}; {dbasis}",
+                         _unknown(rect_text, "cj_F", rt, f"{sid} rectifier", co))
     # with external FETs only the main one's own value, never the controller's table row
-    if "r_on_ohm" in tab and (not outside or device_ref in rons and rons[device_ref][3] != "prior"):
+    if "r_on_ohm" in tab and (not outside or device_ref in rons and (rons[device_ref][3] != "prior" or measured)):
         t, lo, hi, src = tab["r_on_ohm"]
-        out["R_on"] = _p(L, sid, "R_on_ohm", t, lo, hi, "ohm", "intent" if ron else "part_table", src)
+        out["R_on"] = _p(L, sid, "R_on_ohm", t, lo, hi, "ohm", "intent" if ron else generics.source(src), src, unknown_ron)
     if "r_sync_ohm" in tab:
         t,lo,hi,src = tab["r_sync_ohm"]
         out["R_sync"] = _p(L,sid,"R_sync_ohm",t,lo,hi,"ohm","intent" if rsync else "part_table",src)

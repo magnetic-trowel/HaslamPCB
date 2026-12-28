@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 
+from haslam.circuit import capacitors
 from haslam.circuit.values import NUM
 from haslam.circuit.names import GND_RE, PWR_RE
 
@@ -237,7 +238,7 @@ def provisional_brief(board):
     for j, p in enumerate(parts):
         txt = p['value'] + ' ' + p['lib']
         cls = None
-        if is_cap(p) and re.search(r'Elec|CP_|Polarized|Tantal', p['lib'], re.I) and 'Tantal' not in p['lib']:
+        if is_cap(p) and (capacitors.of(p['value'], p['lib']).tech or '').startswith('aluminium'):
             cls = 'electrolytic'
         elif SENS_RE.search(txt):
             cls = 'sensor'

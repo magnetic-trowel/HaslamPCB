@@ -19,10 +19,11 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from functools import cached_property
 
-from .values import NetName, clean_net, package
+from . import capacitors
+from .values import NetName, clean_net, package, part_text
 
 
 def _items(container):
@@ -50,6 +51,11 @@ def _netname(n) -> str | None:
         return n or None
     name = getattr(n, 'name', None)
     return name or None
+
+
+def _filed(fp):
+    """(value, fields) of the file where the facts state another part than the board (haslam.intent.facts), else None."""
+    return getattr(fp, 'board_says', None) if (getattr(fp, 'fields', None) or {}).get('facts.parts.mpn') else None
 
 
 def _sheet_of(fp) -> str | None:
@@ -124,6 +130,7 @@ class Part:
     uuid: str | None
     prefix: str = ''
     number: int | None = None
+    filed: tuple | None = None        # (value, fields) of the board file where the facts state another part (haslam.intent.facts.restated)
     nets: frozenset = frozenset()
     _by_net: dict = field(default_factory=dict, repr=False)
 
@@ -151,6 +158,11 @@ class Part:
         return package(self.lib_id)
 
     @property
+    def capacitor(self):
+        """What kind of capacitor its text and footprint name (haslam.circuit.capacitors.Kind)."""
+        return capacitors.of_footprint(self)
+
+    @property
     def dnp(self) -> bool:
         return 'dnp' in self.attrs
 
@@ -160,10 +172,15 @@ class Part:
 
     def text(self) -> str:
         """Value, footprint, description and part-number fields joined: the text keyword rules read."""
-        keys = ('Description', 'MPN', 'Manufacturer Part Number', 'Manufacturer_Part_Number', 'Part Number',
-                'PartNumber', 'MFR_PN', 'MFN', 'Mfr. No.', 'Comment', 'Val')
-        extra = ' '.join(str(self.fields[k]) for k in keys if self.fields.get(k))
-        return f"{self.value} {self.lib_id} {extra}"
+        return part_text(self.value, self.lib_id, self.fields)
+
+    def as_filed(self) -> 'Part':
+        """The part as the board file has it, where the facts state another one."""
+        return replace(self, value=self.filed[0], fields=self.filed[1], filed=None) if self.filed else self
+
+    def symbol_text(self) -> str:
+        """text(), with what the board file said where another part is stated: for rules on what the pins are called, as the symbol is the board's."""
+        return self.text() + (f" {self.as_filed().text()}" if self.filed else '')
 
     def pins_on(self, net: str) -> list:
         return self._by_net.get(net, [])
@@ -201,6 +218,16 @@ class Netlist:
         self.extent_mm = extent_mm      # (w, h) of the board outline's bounding box, or None
         self.stackup = stackup          # haslam.board.model.Stackup, or None
 
+    def as_filed(self) -> 'Netlist':
+        """The netlist with every part as the board file has it (Part.as_filed), its pins without what was inferred of them."""
+        parts, nets = {}, {n: NetView(v.name, v.nn, v.netclass) for n, v in self.nets.items()}
+        for key, part in self.parts.items():
+            parts[key] = replace(part.as_filed(), pins=[replace(p) for p in part.pins])
+            for p in parts[key].pins:
+                if p.net:
+                    nets[p.net].pins.append(p)
+        return Netlist(parts, nets, self.zone_layers, self.path, self.extent_mm, self.stackup)
+
     # ------------------------------------------------------------ construction
     @classmethod
     def from_board(cls, board) -> 'Netlist':
@@ -236,7 +263,7 @@ class Netlist:
             parts[key] = Part(ref=key, refdes=refdes, value=str(getattr(fp, 'value', '') or ''),
                               lib_id=str(getattr(fp, 'lib_id', '') or ''), fields=dict(getattr(fp, 'fields', None) or {}),
                               attrs=_attrs(getattr(fp, 'attrs', None)), pins=pins, npads=npads, sheet=_sheet_of(fp),
-                              uuid=getattr(fp, 'uuid', None))
+                              filed=_filed(fp), uuid=getattr(fp, 'uuid', None))
         nets: dict[str, NetView] = {}
         for p in parts.values():
             for pin in p.pins:
