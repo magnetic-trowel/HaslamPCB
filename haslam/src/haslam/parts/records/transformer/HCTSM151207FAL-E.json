@@ -1,0 +1,182 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCTSM151207FAL-E",
+ "manufacturer": "Bourns",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Push-pull transformer for the SN6501 and SN6505B, reinforced insulation, toroid core, ferrite (HCTSM151207FAL), turns 1:0.583, 400 µH, 7640 V between windings.",
+ "family": "Bourns HCTSM151207FAL, toroid, ferrite core, push-pull transformer, 15 mm clearance and creepage",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/HCTSM151207FAL.pdf",
+   "revision": "REV. 01/26",
+   "retrieved": "2026-12-25",
+   "sha256": "5ae3d10a07f05485dfb37ddc5edc6bcbd86e40a07a48ee57a3fa1c815213f83c"
+  }
+ ],
+ "package": {
+  "name": "SMT-6 (15.9 x 15.0 mm, HCTSM15)",
+  "body_mm": [
+   15.9,
+   15.0,
+   10.1
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -8.7,
+    -4.5,
+    2.2,
+    1.25
+   ],
+   [
+    "5",
+    -8.7,
+    0.0,
+    2.2,
+    1.25
+   ],
+   [
+    "6",
+    -8.7,
+    4.5,
+    2.2,
+    1.25
+   ],
+   [
+    "3",
+    8.7,
+    -4.5,
+    2.2,
+    1.25
+   ],
+   [
+    "2",
+    8.7,
+    0.0,
+    2.2,
+    1.25
+   ],
+   [
+    "1",
+    8.7,
+    4.5,
+    2.2,
+    1.25
+   ]
+  ],
+  "pins": {
+   "1": "primary a start (dot)",
+   "2": "primary tap",
+   "3": "primary b end",
+   "4": "secondary b end",
+   "5": "secondary tap",
+   "6": "secondary a start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: base 15.9 +0.3/-0.2 x 15.0 +-0.5 mm, height 9.6 +-0.5 mm (body_mm holds the maximum), 21.3 mm over the leads; layout with pin numbers: pads 2.2 x 1.25 mm, pitch 4.5 mm, 15.2 mm between the columns"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary_a",
+    "1",
+    "2",
+    0.5
+   ],
+   [
+    "primary_b",
+    "2",
+    "3",
+    0.5
+   ],
+   [
+    "secondary_a",
+    "6",
+    "5",
+    0.2915
+   ],
+   [
+    "secondary_b",
+    "5",
+    "4",
+    0.2915
+   ]
+  ],
+  "measured": [
+   "primary_a",
+   "primary_b"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 1 to 3 with the tap 2, secondary 6 to 4 with the tap 5, dots at 1, 2, 6 and 5; ratio (6-4) : (1-3) 0.583 +-5 %",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 400.0,
+   "cond": "pins 1 to 3, 100 kHz, 1 V, 0 A DC",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "leakage_inductance_uH": {
+   "max": 70.0,
+   "cond": "pins 1 to 3, 100 kHz, 0.1 V, pins 4, 5 and 6 shorted",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "isolation_kV": {
+   "min": 7.64,
+   "cond": "Vdc, 1 mA, 2 s, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 1500.0,
+   "cond": "pins 1 to 3",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_secondary_mohm": {
+   "max": 1000.0,
+   "cond": "pins 6 to 4",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "volt_time_V_us",
+   "reason": "The data sheet gives neither a volt-time product nor a saturation current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "isolation_kV"
+   ],
+   "says": "The specification table and the overview say 7640 VDC, the features say 7640 VAC for the same 1 mA and 2 s.",
+   "used": "The table: Vdc."
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TYS60284R7N-10",
+ "manufacturer": "Laird",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±30 % magnetically shielded ferrite wire wound power inductor (Laird TYS6028), 6 × 6 × 3 mm (height max), DCR 30/39 mΩ typ/max, Isat at 30 % drop 3 A, Irms at 40 °C rise 3.08 A; table values only.",
+ "family": "Laird TYS6028, low profile SMT power inductor, magnetic shielded, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.laird.com/sites/default/files/tys6028-series-datasheet.pdf",
+   "revision": "Laird TYS6028 series data sheet, Rev: A",
+   "retrieved": "2026-12-25",
+   "sha256": "304bcec259f90e3a6f4da5187f5866b9319f0b2fa4456e27637492ea822dd12f"
+  }
+ ],
+ "package": {
+  "name": "6028 (6 x 6 mm, TYS6028)",
+  "body_mm": [
+   6.0,
+   6.0,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.2,
+    0,
+    1.8,
+    5.7
+   ],
+   [
+    2,
+    2.2,
+    0,
+    1.8,
+    5.7
+   ]
+  ],
+  "loc": "p. 2 Mechanical & Dimensions: 6 × 6 mm nominal, height 3 mm max (body_mm: height maximum) and land pattern G, H, T (the terminal axis is put on x); land pattern: two 1.8 × 5.7 mm pads, 6.2 mm overall, 2.6 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, INDUCTANCE (uH)",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±30 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, General Specification below the table",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, General Specification below the table",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 30.0,
+   "max": 39.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, DCR(mΩ) TYP and Max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 3.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Isat(A) Typ.",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 3.08,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Irms(A) Typ.",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; typical PCB in still air"
+  },
+  "srf_MHz": {
+   "typ": 35.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, SRF MHz",
+   "cond": "self-resonant frequency; column not marked typ or min"
+  },
+  "isat_30pct_A": {
+   "typ": 3.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Isat(A) Typ.",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 3.08,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Irms(A) Typ.",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; typical PCB in still air"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Isat(A) Typ."
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Irms(A) Typ."
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications",
+   "cond": "including self-heating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications",
+   "cond": "including self-heating"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60284R7N-10, Isat(A) Typ.",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The panel under this part's name (p. 4) is empty. Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The panel under this part's name (p. 4) is empty."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "Inductance test: page 1 says 1 MHz, the specification below the table 100 kHz, 1 Vrms; the latter is used."
+ ]
+}

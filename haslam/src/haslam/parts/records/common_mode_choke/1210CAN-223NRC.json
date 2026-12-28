@@ -1,0 +1,811 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1210CAN-223NRC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN bus (1210CAN), turns 1:1, 22 µH, 600 mohm each winding, 0.3 A, 250 V between windings.",
+ "family": "Coilcraft 1210CAN, wire-wound chip, ferrite, for CAN bus",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/eb20d553-4081-4a6e-98fb-8c044d2292b2/1210can.pdf",
+   "revision": "Document 1524-1 Revised 03/22/24",
+   "retrieved": "2026-12-25",
+   "sha256": "713b6112b834d72d712093bb9ddd9c7aa6717d71b80fc0a9331bb63c1a6b8b0e"
+  }
+ ],
+ "package": {
+  "name": "1210 (3.25 x 2.67 mm, 1210CAN)",
+  "body_mm": [
+   3.25,
+   2.67,
+   2.8
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.41,
+    -0.785,
+    0.74,
+    1.32
+   ],
+   [
+    "3",
+    1.41,
+    -0.785,
+    0.74,
+    1.32
+   ],
+   [
+    "2",
+    1.41,
+    0.785,
+    0.74,
+    1.32
+   ],
+   [
+    "1",
+    -1.41,
+    0.785,
+    0.74,
+    1.32
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.25 x 2.67 x 2.8 mm max; land pattern: pads 0.74 x 1.32 mm, centres 2.82 x 1.57 mm apart; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 600.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row 1210CAN-223NR"
+  },
+  "rated_current_A": {
+   "max": 0.3,
+   "cond": "the same current in both windings, 25 C rise from 125 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row 1210CAN-223NR"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 22.0,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row 1210CAN-223NR"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row 1210CAN-223NR"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0091,
+     170.1
+    ],
+    [
+     1.2687,
+     213.3
+    ],
+    [
+     1.3389,
+     224.9
+    ],
+    [
+     1.6833,
+     282.0
+    ],
+    [
+     1.7297,
+     289.1
+    ],
+    [
+     2.2708,
+     370.4
+    ],
+    [
+     2.464,
+     399.0
+    ],
+    [
+     2.9408,
+     468.8
+    ],
+    [
+     3.6103,
+     561.8
+    ],
+    [
+     3.8665,
+     596.0
+    ],
+    [
+     4.4962,
+     678.9
+    ],
+    [
+     5.1572,
+     764.2
+    ],
+    [
+     6.5114,
+     934.5
+    ],
+    [
+     7.3568,
+     1033.0
+    ],
+    [
+     9.2646,
+     1250.0
+    ],
+    [
+     9.7812,
+     1307.0
+    ],
+    [
+     12.829,
+     1634.0
+    ],
+    [
+     13.545,
+     1709.0
+    ],
+    [
+     16.628,
+     2007.0
+    ],
+    [
+     18.549,
+     2187.0
+    ],
+    [
+     21.56,
+     2460.0
+    ],
+    [
+     27.201,
+     2953.0
+    ],
+    [
+     33.928,
+     3472.0
+    ],
+    [
+     36.354,
+     3653.0
+    ],
+    [
+     51.331,
+     4694.0
+    ],
+    [
+     53.475,
+     4820.0
+    ],
+    [
+     79.427,
+     6226.0
+    ],
+    [
+     103.59,
+     6950.0
+    ],
+    [
+     143.23,
+     6468.0
+    ],
+    [
+     171.98,
+     5862.0
+    ],
+    [
+     210.35,
+     5057.0
+    ],
+    [
+     233.65,
+     4596.0
+    ],
+    [
+     297.7,
+     3618.0
+    ],
+    [
+     355.29,
+     2978.0
+    ],
+    [
+     400.03,
+     2585.0
+    ],
+    [
+     410.71,
+     2505.0
+    ],
+    [
+     505.49,
+     1927.0
+    ],
+    [
+     539.05,
+     1772.0
+    ],
+    [
+     597.44,
+     1550.0
+    ],
+    [
+     675.17,
+     1323.0
+    ],
+    [
+     767.0,
+     1130.0
+    ],
+    [
+     928.9,
+     897.2
+    ],
+    [
+     1096.6,
+     743.5
+    ],
+    [
+     1204.6,
+     661.4
+    ],
+    [
+     1339.1,
+     563.5
+    ],
+    [
+     1364.8,
+     546.7
+    ],
+    [
+     1622.9,
+     401.8
+    ],
+    [
+     1692.9,
+     388.3
+    ],
+    [
+     1743.1,
+     412.7
+    ],
+    [
+     1859.0,
+     513.5
+    ],
+    [
+     1969.0,
+     547.2
+    ],
+    [
+     2152.7,
+     530.9
+    ],
+    [
+     2456.8,
+     447.6
+    ],
+    [
+     2708.5,
+     370.9
+    ],
+    [
+     2959.7,
+     312.7
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, 1210CAN-223NR",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0064,
+     1.472
+    ],
+    [
+     1.3548,
+     1.5
+    ],
+    [
+     1.8869,
+     1.639
+    ],
+    [
+     2.7392,
+     1.915
+    ],
+    [
+     3.2249,
+     2.085
+    ],
+    [
+     3.9549,
+     2.318
+    ],
+    [
+     4.6602,
+     2.556
+    ],
+    [
+     5.0587,
+     2.685
+    ],
+    [
+     7.3021,
+     3.381
+    ],
+    [
+     7.8135,
+     3.534
+    ],
+    [
+     11.132,
+     4.488
+    ],
+    [
+     12.417,
+     4.839
+    ],
+    [
+     14.036,
+     5.27
+    ],
+    [
+     18.663,
+     6.45
+    ],
+    [
+     18.917,
+     6.512
+    ],
+    [
+     25.113,
+     8.004
+    ],
+    [
+     28.325,
+     8.757
+    ],
+    [
+     33.646,
+     9.996
+    ],
+    [
+     39.002,
+     11.22
+    ],
+    [
+     48.604,
+     13.41
+    ],
+    [
+     53.45,
+     14.51
+    ],
+    [
+     67.056,
+     17.62
+    ],
+    [
+     71.68,
+     18.66
+    ],
+    [
+     84.445,
+     21.68
+    ],
+    [
+     99.483,
+     25.19
+    ],
+    [
+     105.05,
+     26.59
+    ],
+    [
+     136.05,
+     34.36
+    ],
+    [
+     145.74,
+     37.05
+    ],
+    [
+     169.58,
+     43.73
+    ],
+    [
+     197.0,
+     52.13
+    ],
+    [
+     205.13,
+     54.82
+    ],
+    [
+     234.77,
+     64.81
+    ],
+    [
+     274.4,
+     83.67
+    ],
+    [
+     312.65,
+     112.5
+    ],
+    [
+     347.93,
+     154.0
+    ],
+    [
+     378.93,
+     209.6
+    ],
+    [
+     381.88,
+     216.6
+    ],
+    [
+     404.71,
+     277.2
+    ],
+    [
+     438.78,
+     404.3
+    ],
+    [
+     447.2,
+     425.8
+    ],
+    [
+     474.92,
+     367.2
+    ],
+    [
+     499.49,
+     293.7
+    ],
+    [
+     515.24,
+     256.0
+    ],
+    [
+     528.71,
+     223.5
+    ],
+    [
+     554.91,
+     173.3
+    ],
+    [
+     585.0,
+     130.0
+    ],
+    [
+     608.46,
+     104.3
+    ],
+    [
+     629.04,
+     86.61
+    ],
+    [
+     634.77,
+     82.32
+    ],
+    [
+     648.35,
+     73.11
+    ],
+    [
+     682.53,
+     54.79
+    ],
+    [
+     695.03,
+     49.49
+    ],
+    [
+     708.0,
+     44.69
+    ],
+    [
+     735.73,
+     36.4
+    ],
+    [
+     738.09,
+     35.78
+    ],
+    [
+     781.88,
+     26.3
+    ],
+    [
+     824.87,
+     20.44
+    ],
+    [
+     860.97,
+     16.7
+    ],
+    [
+     933.54,
+     12.64
+    ],
+    [
+     956.79,
+     13.79
+    ],
+    [
+     966.75,
+     14.72
+    ],
+    [
+     999.84,
+     18.21
+    ],
+    [
+     1036.5,
+     23.47
+    ],
+    [
+     1074.0,
+     30.24
+    ],
+    [
+     1125.3,
+     42.33
+    ],
+    [
+     1130.6,
+     43.77
+    ],
+    [
+     1186.3,
+     61.3
+    ],
+    [
+     1238.4,
+     81.76
+    ],
+    [
+     1244.9,
+     84.59
+    ],
+    [
+     1288.4,
+     105.5
+    ],
+    [
+     1359.5,
+     139.9
+    ],
+    [
+     1412.4,
+     153.3
+    ],
+    [
+     1461.7,
+     137.8
+    ],
+    [
+     1514.8,
+     109.6
+    ],
+    [
+     1558.6,
+     86.32
+    ],
+    [
+     1618.7,
+     61.35
+    ],
+    [
+     1658.5,
+     49.36
+    ],
+    [
+     1692.9,
+     41.15
+    ],
+    [
+     1757.0,
+     31.21
+    ],
+    [
+     1822.5,
+     26.14
+    ],
+    [
+     1888.7,
+     25.28
+    ],
+    [
+     1951.7,
+     28.1
+    ],
+    [
+     1976.8,
+     30.45
+    ],
+    [
+     2012.4,
+     34.08
+    ],
+    [
+     2071.5,
+     43.68
+    ],
+    [
+     2136.9,
+     59.31
+    ],
+    [
+     2188.0,
+     74.83
+    ],
+    [
+     2247.4,
+     93.9
+    ],
+    [
+     2309.1,
+     109.9
+    ],
+    [
+     2374.4,
+     116.2
+    ],
+    [
+     2462.6,
+     109.8
+    ],
+    [
+     2527.2,
+     95.86
+    ],
+    [
+     2574.0,
+     79.26
+    ],
+    [
+     2641.5,
+     50.99
+    ],
+    [
+     2665.3,
+     44.62
+    ],
+    [
+     2677.2,
+     41.74
+    ],
+    [
+     2725.2,
+     35.83
+    ],
+    [
+     2794.3,
+     33.09
+    ],
+    [
+     2862.0,
+     33.14
+    ],
+    [
+     2906.9,
+     35.08
+    ],
+    [
+     2934.1,
+     38.35
+    ],
+    [
+     2968.4,
+     48.27
+    ],
+    [
+     2984.8,
+     47.65
+    ],
+    [
+     3014.4,
+     43.29
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, 1210CAN-223NR, normal mode",
+   "uncertainty": "read from the vector drawing to 0.4% of the frame height, 4.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

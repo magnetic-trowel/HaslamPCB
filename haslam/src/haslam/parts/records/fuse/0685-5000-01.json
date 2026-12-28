@@ -1,0 +1,143 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0685-5000-01",
+ "manufacturer": "Bel Fuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "0685-5000-01: fuse, very fast acting, ceramic chip, 5 A, 63 V, 1206.",
+ "family": "Bel Fuse C1Q, 1206 very fast acting chip fuse",
+ "variants": [
+  {
+   "mpn": "0685-1000-01",
+   "note": "own record"
+  },
+  {
+   "mpn": "0685-2000-01",
+   "note": "own record"
+  },
+  {
+   "mpn": "0685-5000-01",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/circuit-protection/ds-cp-c1q-series.pdf",
+   "revision": "Rev. C1Q May2025",
+   "retrieved": "2026-12-25",
+   "sha256": "0e5c31aa3b548d9016f4221a64c15633ae7e0808cc7c9b52c2b7458cb7f9f65c"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.4,
+   1.78,
+   0.78
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.33,
+    0,
+    1.14,
+    1.78
+   ],
+   [
+    2,
+    1.33,
+    0,
+    1.14,
+    1.78
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. Pads for reflow; the sheet has others for wave soldering.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 recommended pads, length, width and gap 1.14 1.78 1.52 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 63.0,
+   "cond": "DC; AC 125 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "DC, 63 V; AC 100 A at 125 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 22.0,
+   "cond": "cold, nominal",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "drop_mV": {
+   "typ": 154.0,
+   "cond": "at the rated current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 0.075,
+   "cond": "melting, nominal, at 10 times the rated current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 5.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Named C1Q and its ampere rating in the table of the sheet; the part number is formed by its ordering information (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

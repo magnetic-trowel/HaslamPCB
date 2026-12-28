@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GZ2012E800TF",
+ "manufacturer": "Sunlord",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Sunlord GZ chip ferrite bead for general use, material E, 80 ohm at 100 MHz, 1 A, 100 mohm maximum, 0805 (2012 metric)",
+ "family": "Sunlord GZ multilayer chip ferrite bead, material E",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ee1ae86058050beca731857aa44a9ba.pdf?productCode=C2992327",
+   "retrieved": "2026-12-25",
+   "sha256": "2b129da517b7d40414bc7049720b27b7297d95168325b5a0c1a9a7f5ee10588b",
+   "revision": "Sunlord catalogue \"Multilayer Chip Ferrite Bead - GZ Series\", 12 pages, revised 2024/6/19"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, GZ2012; body height: the maximum. The catalogue pages have no land pattern"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 60.0,
+   "typ": 80.0,
+   "max": 100.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, row GZ2012E800TF"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, row GZ2012E800TF"
+  },
+  "rated_current_A": {
+   "max": 1.0,
+   "cond": "DC; the sheet does not say which temperature rise it stands for; up to 85 °C, to be derated above (p. 5)",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, row GZ2012E800TF"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, end of the lines of the derating chart; the catalogue pages state no operating range",
+   "src": "sheet",
+   "loc": "p. 5 Rated Current, chart"
+  },
+  "srf_MHz": {
+   "typ": 649.0,
+   "cond": "frequency of the largest |Z|, 134 ohm",
+   "src": "sheet",
+   "loc": "p. 10 figure GZ2012E800TF, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 128.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 10 figure GZ2012E800TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2.6 ohm (1.6% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 1.9,
+   "typ": 2.0,
+   "max": 2.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ2012"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ2012"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 4 Specifications, thickness T"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     7.21,
+     6.46
+    ],
+    [
+     14.24,
+     13.3
+    ],
+    [
+     22.8,
+     22.6
+    ],
+    [
+     28.85,
+     30.5
+    ],
+    [
+     41.61,
+     47.0
+    ],
+    [
+     64.08,
+     65.0
+    ],
+    [
+     102.6,
+     83.2
+    ],
+    [
+     148.0,
+     97.1
+    ],
+    [
+     216.3,
+     110.0
+    ],
+    [
+     312.0,
+     122.0
+    ],
+    [
+     427.1,
+     130.0
+    ],
+    [
+     526.6,
+     133.0
+    ],
+    [
+     759.5,
+     134.0
+    ],
+    [
+     1067.0,
+     126.0
+    ],
+    [
+     1405.0,
+     115.0
+    ],
+    [
+     2000.0,
+     97.0
+    ],
+    [
+     2632.0,
+     82.3
+    ],
+    [
+     2810.0,
+     80.2
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 6.4 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 10 figure GZ2012E800TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2.6 ohm (1.6% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     36.51,
+     7.13
+    ],
+    [
+     46.81,
+     17.3
+    ],
+    [
+     54.77,
+     24.9
+    ],
+    [
+     72.09,
+     39.2
+    ],
+    [
+     112.5,
+     63.4
+    ],
+    [
+     162.2,
+     82.8
+    ],
+    [
+     210.7,
+     96.5
+    ],
+    [
+     281.0,
+     110.0
+    ],
+    [
+     360.3,
+     121.0
+    ],
+    [
+     438.5,
+     128.0
+    ],
+    [
+     540.5,
+     131.0
+    ],
+    [
+     554.9,
+     134.0
+    ],
+    [
+     739.9,
+     134.0
+    ],
+    [
+     759.5,
+     132.0
+    ],
+    [
+     912.2,
+     128.0
+    ],
+    [
+     1040.0,
+     122.0
+    ],
+    [
+     1299.0,
+     110.0
+    ],
+    [
+     1898.0,
+     86.6
+    ],
+    [
+     2402.0,
+     72.5
+    ],
+    [
+     2737.0,
+     65.0
+    ],
+    [
+     2810.0,
+     65.0
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 6.4 ohm not read; under the line of |Z| near resonance, where the two agree; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 10 figure GZ2012E800TF, curve R",
+   "method": "digitized",
+   "uncertainty": "+-2.6 ohm (1.6% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     37.48,
+     41.0
+    ],
+    [
+     52.66,
+     52.1
+    ],
+    [
+     74.0,
+     57.8
+    ],
+    [
+     106.7,
+     59.9
+    ],
+    [
+     150.0,
+     57.6
+    ],
+    [
+     200.0,
+     52.9
+    ],
+    [
+     277.4,
+     43.9
+    ],
+    [
+     384.7,
+     30.2
+    ],
+    [
+     462.0,
+     20.4
+    ],
+    [
+     513.0,
+     14.1
+    ],
+    [
+     569.6,
+     7.27
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 6.4 ohm not read; where it lies under the line of |Z| at low frequency it is not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 10 figure GZ2012E800TF, curve X",
+   "method": "digitized",
+   "uncertainty": "+-2.6 ohm (1.6% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue pages have no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The text on p. 5 asks for derating above 85 °C from 1 A on, but its chart has lines for 1.5, 2 and 2.2 A only, which end at 1 A at 125 °C.",
+  "Generated by partgen_sunlord_gz_bead.py."
+ ]
+}

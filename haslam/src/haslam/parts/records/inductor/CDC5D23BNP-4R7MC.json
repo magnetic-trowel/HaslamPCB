@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDC5D23BNP-4R7MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % magnetically unshielded ferrite drum core power inductor (Sumida CDC5D23B), 5.8 × 5.8 × 2.5 mm (height max), DCR 48/62 mΩ typ/max, rated 1.6 A (the lower of 10 % inductance drop and 40 °C rise); saturation and heating curves from the sheet.",
+ "family": "Sumida CDC5D23B, magnetically unshielded ferrite drum core power inductor (CDC5D23B data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CDC5D23B.pdf",
+   "revision": "Sumida CDC5D23B type data sheet, revision date 6-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "d801c366a2738ded66405a0e5b2936115242c2604344dbe9d23686551319d049"
+  }
+ ],
+ "package": {
+  "name": "5D23B (5.8 x 5.8 mm, CDC5D23B)",
+  "body_mm": [
+   5.8,
+   5.8,
+   2.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: body 5.8 × 5.8 mm nominal, height 2.5 mm max (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDC5D23BNP-4R7MC, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDC5D23BNP-4R7MC, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDC5D23BNP-4R7MC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 62.0,
+   "typ": 48.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDC5D23BNP-4R7MC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 1.6,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDC5D23BNP-4R7MC, Rated current (note 2)",
+   "cond": "DC current at which the inductance falls to 90 % of its initial value or the temperature rise is 40 °C, whichever is lower; Ta = 20 °C (note 2)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 0.215,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  },
+  "isat_10pct_figure_A": {
+   "typ": 2.08,
+   "src": "ds",
+   "loc": "p. 3, panel CDC5D23BNP-4R7MC, red curve, left axis",
+   "method": "digitized",
+   "cond": "where the plotted curve is 10 % below its own 0 A value, 20 °C; the drop of the sheet's current rating, which gives no saturation current of its own",
+   "note": "±0.02 A reading accuracy"
+  },
+  "irms_40K_figure_A": {
+   "typ": 2.08,
+   "src": "ds",
+   "loc": "p. 3, panel CDC5D23BNP-4R7MC, blue curve, right axis",
+   "method": "digitized",
+   "cond": "where the plotted temperature rise is 40 °C; the rise of the sheet's current rating, which gives no heating current of its own",
+   "note": "±0.02 A reading accuracy"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.585
+    ],
+    [
+     0.7968,
+     4.585
+    ],
+    [
+     1.395,
+     4.54
+    ],
+    [
+     1.598,
+     4.494
+    ],
+    [
+     1.897,
+     4.358
+    ],
+    [
+     1.994,
+     4.245
+    ],
+    [
+     2.197,
+     3.951
+    ],
+    [
+     2.302,
+     3.724
+    ],
+    [
+     2.346,
+     3.611
+    ],
+    [
+     2.399,
+     3.453
+    ],
+    [
+     2.452,
+     3.271
+    ],
+    [
+     2.517,
+     2.999
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel CDC5D23BNP-4R7MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.038 µH and ±0.02 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 2.517 A, 2.999 µH (34.6% below its own 0 A value of 4.585 µH, which is -2.4% from nominal). 10 % below at 2.08 A. 20 % below at 2.32 A. 30 % below at 2.47 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.2951,
+     0.142
+    ],
+    [
+     0.5943,
+     2.12
+    ],
+    [
+     0.7441,
+     3.82
+    ],
+    [
+     0.8937,
+     6.08
+    ],
+    [
+     1.043,
+     8.63
+    ],
+    [
+     1.193,
+     11.7
+    ],
+    [
+     1.492,
+     19.4
+    ],
+    [
+     1.642,
+     23.9
+    ],
+    [
+     1.791,
+     29.0
+    ],
+    [
+     2.1,
+     40.9
+    ],
+    [
+     2.179,
+     44.3
+    ],
+    [
+     2.399,
+     55.6
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel CDC5D23BNP-4R7MC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.02 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 2.399 A, 55.6 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 10 % drop at isat_10pct_figure_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (the lower of 10 % inductance drop and 40 °C rise): rated_current_A. The figure puts the 40 °C rise at irms_40K_figure_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet draws no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

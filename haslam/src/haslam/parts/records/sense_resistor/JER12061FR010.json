@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "JER12061FR010",
+ "manufacturer": "JIERR",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "JER12061FR010: current-sense resistor, metal alloy chip, 10 mohm, 1206.",
+ "family": "JIERR JER, metal alloy sense resistors",
+ "variants": [
+  {
+   "mpn": "JER12061FR010",
+   "note": "this record"
+  },
+  {
+   "mpn": "JER25123FR010",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/02ae4b20613551dea68a63964573e262.pdf?productCode=C49164950",
+   "revision": "PATCH RESISTOR",
+   "retrieved": "2026-12-25",
+   "sha256": "6c0d359d39546b438f6821b7c709fdc469aca08e893a298c0d29b08863684997",
+   "note": "copy of the maker's sheet kept by LCSC under C49164950"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.2,
+   1.6,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.65,
+    0,
+    1.7,
+    1.8
+   ],
+   [
+    2,
+    1.65,
+    0,
+    1.7,
+    1.8
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 5 recommended solder pads, length, width and gap 1.7 1.8 1.6 mm. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 10,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 part number key",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "esl_nH",
+   "reason": "The sheet gives no inductance."
+  },
+  {
+   "key": "emf_uV_C",
+   "reason": "The sheet gives no thermal EMF."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

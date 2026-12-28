@@ -1,0 +1,122 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASPI-0403S-220M-T",
+ "manufacturer": "Abracon",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % shielded ferrite power inductor (Abracon ASPI-0403S), 6.6 × 4.45 × 2.92 mm (height max), DCR 110 mΩ max, rated 0.7 A (definition not stated); table values only.",
+ "family": "Abracon ASPI-0403S, SMD shielded inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/679b5c078f2f256fbe358e8809aaefec.pdf?productCode=C187230",
+   "revision": "Abracon ASPI-0403S data sheet, revised 07.08.14, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "1a3c6dbcce95be33e259dd0cb35ca3d60e1c1b50d2ecf95b16955ecf3854f86e"
+  }
+ ],
+ "package": {
+  "name": "1608 (6.6 x 4.45 mm, ASPI-0403S)",
+  "body_mm": [
+   6.6,
+   4.45,
+   2.92
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.73,
+    0,
+    1.4,
+    3.56
+   ],
+   [
+    2,
+    2.73,
+    0,
+    1.4,
+    3.56
+   ]
+  ],
+  "loc": "p. 4 Outline dimension and Recommended land patterns: 6.60 mm max × 4.45 mm max, height 2.92 mm max (body_mm: all maximum); land pattern: two 1.4 × 3.56 mm pads, 6.86 mm overall, 4.06 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0403S-220M-T, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0403S-220M-T, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0403S-220M-T, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 110.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0403S-220M-T, RDC max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.7,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0403S-220M-T, IDC max.",
+   "cond": "IDC max. of the table, its definition not stated"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating temperature",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1 Operating temperature",
+   "cond": "operating"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (definition not stated): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (definition not stated): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current as small pictures for some values of the series; they were not read."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

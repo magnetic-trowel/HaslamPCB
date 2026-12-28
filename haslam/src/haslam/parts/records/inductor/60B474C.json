@@ -1,0 +1,141 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "60B474C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "470 µH ±15 % ferrite core surface mount power inductor (Murata 6000B series), 27 × 23.5 × 20 mm (height max), DCR 100 mΩ max, rated 3.5 A (25 % drop or 40 °C rise, whichever comes first); table values only.",
+ "family": "Murata 6000B series, high current surface mount power inductors",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_6000B_PDF_INDUCTOR",
+   "revision": "Murata 6000B series data sheet, KMP_6000B_B01",
+   "retrieved": "2026-12-25",
+   "sha256": "9266b3e5231962b74e932fd65e6c72ea1dfa745a15a573e318d2079937913298"
+  }
+ ],
+ "package": {
+  "name": "27x23.5 (20 mm high, 60BxxxC)",
+  "body_mm": [
+   27.0,
+   23.5,
+   20.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -10.4,
+    0,
+    3.0,
+    14.0
+   ],
+   [
+    2,
+    10.4,
+    0,
+    3.0,
+    14.0
+   ]
+  ],
+  "loc": "p. 1 Mechanical Dimensions: 27.0 mm max long, 23.5 mm max over the terminals, height 20.0 mm max (body_mm: all maximum) and Recommended Pad Layout (pad centres 20.8, pads 3 × 14 mm); land pattern: two 3 × 14 mm pads, 23.8 mm overall, 17.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 470.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, Inductance",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, test condition of the inductance",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 3.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 75 % of its nominal value or the temperature rises by 40 °C, whichever is sooner, at 25 °C"
+  },
+  "srf_MHz": {
+   "typ": 2.15,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 60B474C, SRF",
+   "cond": "self-resonant frequency; typical"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (25 % drop or 40 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against frequency and temperature against current (p. 2), not L against current."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 47, 220, 680 µH only (p. 2)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

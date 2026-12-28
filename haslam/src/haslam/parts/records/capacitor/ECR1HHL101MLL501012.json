@@ -1,0 +1,183 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECR1HHL101MLL501012",
+ "manufacturer": "Jianghai",
+ "class": "capacitor",
+ "technology": "aluminium electrolytic",
+ "status": "research record",
+ "summary": "Jianghai CD 269L aluminium electrolytic, radial leads, low impedance, 125 °C, 100 uF +-20 % 50 V, radial can 10 x 12.5 mm, 5 mm pitch, 180 mohm impedance at 100 kHz, 0.52 A ripple at 100kHz, 125 °C, 3000 h",
+ "family": "Jianghai CD 269L aluminium electrolytic, radial leads, low impedance, 125 °C",
+ "variants": [
+  "ECR1HHL101MCC501012 (leads cut to 4.5 mm)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://jianghai-europe.com/wp-content/uploads/JE26_CD_269L_HL.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "ecd2ddc6662082869cb3c78d3737f51bc160a51d0dc3762bd18f8cef3f98f80b",
+   "revision": "Jianghai CD 269L series data sheet, v2026.2"
+  }
+ ],
+ "package": {
+  "name": "radial can 10 x 12.5 mm, 5 mm pitch",
+  "body_mm": [
+   10.0,
+   10.0,
+   14.5
+  ],
+  "pins": {
+   "1": "anode (+)",
+   "2": "cathode (-)"
+  },
+  "src": "sheet",
+  "loc": "p. 5 \"Dimensions for loose, long-lead type\" and p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012; diameter nominal, +0.5 mm at most; body height: the maximum, length +2 mm; the longer lead is the anode"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 120.0,
+   "cond": "120 Hz, 20 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "rated voltage",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012"
+  },
+  "surge_V": {
+   "max": 63.0,
+   "cond": "surge voltage, printed in brackets below the rated voltage",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "category temperature",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.1,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012"
+  },
+  "impedance_100kHz_mohm": {
+   "max": 180.0,
+   "cond": "100 kHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012",
+   "shared_as": "50RX30100M10X12.5"
+  },
+  "impedance_100kHz_m10C_mohm": {
+   "max": 360.0,
+   "cond": "100 kHz, -10 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012"
+  },
+  "esr_120Hz_mohm": {
+   "max": 1330.0,
+   "cond": "120 Hz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012"
+  },
+  "ripple_current_100kHz_125C_A": {
+   "max": 0.52,
+   "cond": "100 kHz, 125 °C, rms",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012",
+   "shared_as": "50RX30100M10X12.5"
+  },
+  "leakage_current_uA": {
+   "max": 150.0,
+   "cond": "after 1 minute at the rated voltage, 20 °C",
+   "src": "sheet",
+   "loc": "p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012"
+  },
+  "endurance_s": {
+   "min": 10800000.0,
+   "cond": "3000 h, rated voltage with the rated ripple current at 125 °C",
+   "src": "sheet",
+   "loc": "p. 2 lifetime table"
+  },
+  "ripple_factor_50Hz_fraction": {
+   "typ": 0.6,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_120Hz_fraction": {
+   "typ": 0.7,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_1kHz_fraction": {
+   "typ": 0.85,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_10kHz_fraction": {
+   "typ": 0.95,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "ripple_factor_100kHz_fraction": {
+   "typ": 1.0,
+   "cond": "factor on the rated ripple current",
+   "src": "sheet",
+   "loc": "p. 2 \"Multiplier for ripple current\""
+  },
+  "impedance_ratio_m25C_ratio": {
+   "max": 2.0,
+   "cond": "Z(-25 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "impedance_ratio_m40C_ratio": {
+   "max": 4.0,
+   "cond": "Z(-40 °C)/Z(+20 °C) at 120 Hz",
+   "src": "sheet",
+   "loc": "p. 2 \"Characteristics\""
+  },
+  "lead_pitch_mm": {
+   "typ": 5.0,
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "straight leads",
+   "src": "sheet",
+   "loc": "p. 5 \"Dimensions for loose, long-lead type\""
+  },
+  "body_height_mm": {
+   "typ": 12.5,
+   "max": 14.5,
+   "cond": "length without the leads",
+   "src": "sheet",
+   "loc": "p. 5 \"Dimensions for loose, long-lead type\" and p. 3 ratings table, row ECR1HHL101M◊◊∆∆1012"
+  }
+ },
+ "notes": [
+  "Generated by partgen_bulkcap.py; the sheet gives no curve of impedance or ESR over frequency for this part."
+ ]
+}

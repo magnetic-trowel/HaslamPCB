@@ -1,0 +1,223 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0452005.MRL",
+ "manufacturer": "Littelfuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "0452005.MRL: fuse, slow blow, ceramic body with caps, 5 A, 125 V, 2410.",
+ "family": "Littelfuse 452/454, NANO2 Slo-Blo fuse",
+ "variants": [
+  {
+   "mpn": "0452002.MRL",
+   "note": "own record"
+  },
+  {
+   "mpn": "0452005.MRL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/607305244c5246049beba7738b19c097.pdf?productCode=C142852",
+   "revision": "November 4, 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "070cc72e4403b68ace5730d9414ad678d5d55769ffa52c91ecc635b69a0ac2b6",
+   "note": "copy of the maker's sheet kept by LCSC under C142852"
+  }
+ ],
+ "package": {
+  "name": "2410",
+  "body_mm": [
+   6.1,
+   2.69,
+   2.69
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.455,
+    0,
+    1.96,
+    3.15
+   ],
+   [
+    2,
+    2.455,
+    0,
+    1.96,
+    3.15
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 1.96 3.15 2.95 mm; nominal body, no tolerance given"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 5.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "rated_V": {
+   "max": 125,
+   "cond": "DC and AC",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "breaking_A": {
+   "max": 50,
+   "cond": "DC, 125 V and AC",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "resistance_mohm": {
+   "typ": 13.6,
+   "cond": "cold, nominal",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "i2t_A2s": {
+   "typ": 53.72,
+   "cond": "melting, nominal",
+   "src": "ds",
+   "loc": "p. 1 electrical specifications by item, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 60.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 product characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  },
+  "temperature_max_C": {
+   "max": 125,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 product characteristics, read from the rendered page, its text layer is garbled",
+   "method": "table"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     7.483,
+     999.9
+    ],
+    [
+     7.727,
+     494.9
+    ],
+    [
+     7.999,
+     244.9
+    ],
+    [
+     8.462,
+     85.71
+    ],
+    [
+     8.999,
+     30.0
+    ],
+    [
+     9.434,
+     14.49
+    ],
+    [
+     9.999,
+     7.0
+    ],
+    [
+     10.62,
+     3.92
+    ],
+    [
+     11.45,
+     2.2
+    ],
+    [
+     12.58,
+     1.238
+    ],
+    [
+     14.14,
+     0.7
+    ],
+    [
+     16.58,
+     0.3728
+    ],
+    [
+     20.0,
+     0.2
+    ],
+    [
+     26.26,
+     0.09231
+    ],
+    [
+     35.85,
+     0.04322
+    ],
+    [
+     42.49,
+     0.02976
+    ],
+    [
+     55.8,
+     0.01716
+    ],
+    [
+     74.81,
+     0.01
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Average Time Current Curves",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

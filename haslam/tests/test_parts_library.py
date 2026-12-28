@@ -311,6 +311,51 @@ class PartLib(unittest.TestCase):
             checked += 1
         self.assertGreater(checked,100)
 
+    def test_esl_of_film_parts_fits_their_length(self):
+        # A wound film capacitor is a conductor as long as its body and leads. KEMET's R76 sheet (F3034, p. 5) states "Max 1 nH per 1 mm lead
+        # and capacitor length", and Vishay's MKP1848C (p. 1) less than 1 nH per mm of pin spacing. The pin spacing alone does not bound the
+        # printed values: tall boxes (33 nH at 27.5 mm) and cans exceed 1 nH/mm of it, so the length is the longest side plus 2 mm for each lead,
+        # what R76 is measured with. Lowest printed in the ratings tables: 9 nH for a box of 57.5 mm with four leads (TDK B32678T, B32778T), 0.146 nH/mm.
+        checked = 0
+        for path in sorted((partlib.ROOT/'capacitor').glob('*.json')):
+            r = partlib.load(path)
+            p = r['params']
+            if 'esl_nH' not in p or not r.get('technology','').startswith('film '):
+                continue
+            esl = p['esl_nH'].get('typ',p['esl_nH'].get('max'))
+            length = max(r['package']['body_mm'])+2*2
+            with self.subTest(path.stem):
+                self.assertLessEqual(esl/length,1)
+                self.assertGreaterEqual(esl/length,.14)
+                if 'srf_MHz' in p:
+                    self.assertAlmostEqual(2*pi*p['srf_MHz']['typ']*1e6*(esl*1e-9*p['capacitance_uF']['typ']*1e-6)**.5,1,delta=.05)
+            checked += 1
+        self.assertGreater(checked,50)
+
+    def test_a_part_with_windings_cannot_be_read_as_an_inductor(self):
+        r = partlib.load(partlib.ROOT/'coupled_inductor'/'MSD1583-103MED.json')
+        self.assertEqual(partlib.check(r),[])
+        rows = lambda x:x['windings']['rows']
+        for change,says in ((lambda x:x.pop('windings'),'at least two rows'),
+                            (lambda x:rows(x).pop(),'at least two rows'),
+                            (lambda x:rows(x)[0].__setitem__(1,'9'),'pins of package.pins'),
+                            (lambda x:rows(x)[1].__setitem__(slice(1,3),['3','1']),'between the same pins'),
+                            (lambda x:x['windings'].update(dots='not printed'),'need a gap windings.dots'),
+                            (lambda x:x['params']['isat_A'].pop('type'),'which windings carry the current'),
+                            (lambda x:x['params']['inductance_uH'].update(cond='100 kHz'),'each winding'),
+                            (lambda x:x['params']['isolation_kV'].update(cond='one minute'),'Vrms or Vdc'),
+                            (lambda x:x['params']['coupling_ratio'].update(typ=98.),'at most 1'),
+                            (lambda x:x['params']['leakage_inductance_uH'].update(typ=10.),'of which it is a part'),
+                            (lambda x:x['params'].update(inductance_nH=dict(x['params']['inductance_uH'],typ=1e4)),'inductances are in uH'),
+                            (lambda x:x['windings'].update(parallel=[['l1']]),'windings.parallel'),
+                            (lambda x:x.update({'class':'transformer'}),'params.inductance_uH: not a key of a transformer'),
+                            (lambda x:x.update({'class':'common_mode_choke'}),'params.inductance_uH: not a key of a common_mode_choke'),
+                            (lambda x:x.update({'class':'inductor'}),'windings belongs to the classes'),
+                            (lambda x:x.update({'class':'inductor'}),'params.leakage_inductance_uH: a part with several windings')):
+            x = deepcopy(r)
+            change(x)
+            self.assertTrue(any(says in b for b in partlib.check(x)),says)
+
     def test_a_bridge_cannot_be_read_as_a_diode(self):
         r = partlib.load(partlib.ROOT/'bridge'/'MB6S.json')
         self.assertEqual(partlib.check(r),[])
@@ -351,6 +396,53 @@ class PartLib(unittest.TestCase):
             change(x)
             self.assertTrue(any(says in b for b in partlib.check(x)),says)
         self.foreign(r,'a JFET states',['rds_on_4V5_mohm','vds_max_V','coss_pF','qg_nC','id_A','vceo_max_V'])
+
+    def test_a_fuse_is_not_a_resettable_fuse(self):
+        folder = partlib.ROOT
+        r = partlib.load(folder/'fuse'/'0466002.NRHF.json')
+        self.assertEqual(partlib.check(r),[])
+        for key,word in (('ihold_A','rated_current_A'),('r1_mohm','resistance_mohm'),('resistance_ohm','resistance_mohm')):
+            bad = json.loads(json.dumps(r))
+            bad['params'][key] = dict(bad['params']['rated_current_A'])
+            self.assertTrue(any(word in x for x in partlib.check(bad)),key)
+        self.foreign(r,'a fuse states',['trip_s','trip_at_A','itrip_A','fault_max_A'])
+        r = partlib.load(folder/'resettable_fuse'/'MF-MSMF050-2.json')
+        self.assertEqual(partlib.check(r),[])
+        self.foreign(r,'a resettable_fuse states',['open_at_pct','open_s','breaking_A','i2t_A2s','drop_mV'])
+        for key,value,word in (('rated_current_A',dict(typ=.5),'ihold_A'),('itrip_A',dict(typ=.4),'above ihold_A'),('r1_mohm',dict(max=100),'not below')):
+            bad = json.loads(json.dumps(r))
+            bad['params'][key] = dict(value,cond='23 C',src='ds',loc='p. 1',method='table')
+            self.assertTrue(any(word in x for x in partlib.check(bad)),key)
+
+    def test_a_sensing_thermistor_is_not_an_inrush_limiter(self):
+        for kind,mpn,changes in (
+                ('ntc','NCP18XH103F03RB',((lambda x:x['params'].update(r_hot_ohm=x['params']['resistance_ohm']),'r_hot_ohm'),
+                                          (lambda x:x['params'].update(energy_J=x['params']['resistance_ohm']),'params.energy_J: here an inrush limiter'),
+                                          (lambda x:x['params'].update(b_K=x['params']['b25_50_K']),'b25_50_K or b25_85_K'),
+                                          (lambda x:x['params']['b_tolerance_pct'].update(cond='B'),'names the B value'),
+                                          (lambda x:x['params']['resistance_ohm'].update(typ=1e5),'at 25 C it is'),
+                                          (lambda x:x['curves']['resistance_vs_temperature']['points'][3].__setitem__(1,1),'falls as it warms'))),
+                ('inrush_limiter','B57236S0100M000',((lambda x:x['params'].update(rated_current_A=x['params']['imax_A']),'imax_A'),
+                                                     (lambda x:x['params']['r_hot_ohm'].update(typ=20),'below the cold'),
+                                                     (lambda x:x['params'].pop('cload_at_V'),'one without the other'),
+                                                     (lambda x:x['params']['temperature_min_C'].update(min=55),'25 C lies')))):
+            r = partlib.load(partlib.ROOT/kind/(mpn+'.json'))
+            self.assertEqual(partlib.check(r),[])
+            for change,says in changes:
+                x = deepcopy(r)
+                change(x)
+                self.assertTrue(any(says in b for b in partlib.check(x)),says)
+
+    def test_a_sense_resistor_says_where_its_rating_holds(self):
+        r = partlib.load(partlib.ROOT/'sense_resistor'/'CRA2512-FZ-R020ELF.json')
+        self.assertEqual(partlib.check(r),[])
+        for change,says in ((lambda x:x['params']['power_at_C'].update(cond='70 C'),'ambient or terminal'),
+                            (lambda x:x['params']['tempco_ppm_C'].pop('min'),'signed limits'),
+                            (lambda x:x['params'].update(dcr_mohm=x['params']['resistance_mohm']),'states resistance_mohm'),
+                            (lambda x:x['package']['pins'].update({'3':'3'}),'SENSE2')):
+            x = deepcopy(r)
+            change(x)
+            self.assertTrue(any(says in b for b in partlib.check(x)),says)
 
     def test_a_supervisor_says_what_its_output_does(self):
         r = partlib.load(partlib.ROOT/'supervisor'/'TPS3808G33DBVR.json')
@@ -401,6 +493,14 @@ class PartLib(unittest.TestCase):
         rgbw = part({'red':['1','2'],'white':['3','2']},{'1':'A','2':'K','3':'A'})
         self.assertEqual(partlib.led_missing(rgbw,lit|{'white_cct_K','red_wavelength_nm'}),[])
         self.assertEqual(partlib.led_missing(rgbw,lit|{'red_wavelength_nm'}),['wavelength_nm'])
+
+    def test_a_tuning_fork_slows_away_from_its_turnover(self):
+        r = partlib.load(partlib.ROOT/'crystal'/'ABS07-32.768KHZ-T.json')
+        self.assertEqual(partlib.crystal_problems(r),[])
+        for name in ('min','typ','max'):
+            bad = json.loads(json.dumps(r))
+            bad['params']['tempco_ppm_C2'][name] = .036
+            self.assertTrue(any('negative' in x for x in partlib.crystal_problems(bad)),name)
 
     def test_a_photodiode_is_no_rectifier(self):
         r = partlib.load(partlib.ROOT/'photodiode'/'BPW34.json')

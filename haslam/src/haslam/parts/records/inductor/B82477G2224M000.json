@@ -1,0 +1,136 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82477G2224M000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±20 % shielded ferrite drum core power inductor (TDK Electronics (EPCOS) B82477G2), 12.3 × 12.3 × 6 mm (height max), DCR 400 mΩ max, Irms at 40 °C rise 0.8 A; table values only.",
+ "family": "TDK Electronics (EPCOS) B82477G2, SMT power inductor, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82477g2.pdf",
+   "revision": "TDK Electronics B82477G2 data sheet, June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5ba9e2ae341cc102f32580364afd7ec12bc1d899826dc463bd081057dac71230"
+  }
+ ],
+ "package": {
+  "name": "12.3x12.3 (6 mm high, B82477G2)",
+  "body_mm": [
+   12.3,
+   12.3,
+   6.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -4.9,
+    0,
+    2.8,
+    5.4
+   ],
+   [
+    2,
+    4.9,
+    0,
+    2.8,
+    5.4
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 12.3 mm max square, height 6 mm max (body_mm: height maximum); land pattern: two 2.8 × 5.4 mm pads, 12.6 mm overall, 7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, LR",
+   "cond": "1 kHz, 0.1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, Tolerance and ordering code",
+   "cond": "1 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, fL and the measuring conditions on p. 4",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, fL and the measuring conditions on p. 4",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 400.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, Rmax",
+   "cond": "at 20 °C"
+  },
+  "irms_A": {
+   "max": 0.8,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, IR",
+   "cond": "DC current for a temperature rise of 40 °C, at 85 °C; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "max": 0.8,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, IR",
+   "cond": "DC current for a temperature rise of 40 °C, at 85 °C; test board not stated"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82477G2224M000, IR"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Storage conditions (mounted) and Climatic category",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category and p. 2 Features",
+   "cond": "upper category temperature, above 85 °C with derated current"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current, defined by the temperature rise, and no saturation current."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

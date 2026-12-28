@@ -1,0 +1,304 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "13R155C",
+ "manufacturer": "Murata",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1500 µH ±10 % unshielded ferrite bobbin core radial leaded inductor (Murata 1300R series), 9.5 × 9.5 × 13.5 mm (height max), DCR 3100 mΩ max, rated 0.28 A (10 % drop or 30 °C rise, whichever comes first); saturation and heating curves from the sheet.",
+ "family": "Murata 1300R series, radial lead inductors, ferrite bobbin core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pim.murata.com/asset/pim4/inductor/KMP_1300R_PDF_INDUCTOR",
+   "revision": "Murata 1300R series data sheet, KMP_1300RC_C01",
+   "retrieved": "2026-12-25",
+   "sha256": "0b1c852ca4c0770975a35fc2d617c53fd1cb87a3cccdf9c45ce0ca69e976a8cb"
+  }
+ ],
+ "package": {
+  "name": "radial (9.5 mm diameter, 13RxxxC)",
+  "body_mm": [
+   9.5,
+   9.5,
+   13.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 4 Mechanical Dimensions: radial leaded, diameter 9.50 mm max, height 13.5 mm max, lead pitch 5.0 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1500.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R155C, Inductance",
+   "cond": "1 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R155C, Inductance, tolerance",
+   "cond": "1 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R155C, test condition of the inductance",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R155C, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 3100.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R155C, DC Resistance Max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.28,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 13R155C, DC Current Max.",
+   "cond": "maximum DC current: the inductance falls to 90 % of its nominal value or the temperature rises by 30 °C, whichever is sooner, at 25 °C"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "operating free air temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, temperature ratings",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1527.0
+    ],
+    [
+     0.1136,
+     1527.0
+    ],
+    [
+     0.1261,
+     1531.0
+    ],
+    [
+     0.178,
+     1511.0
+    ],
+    [
+     0.2382,
+     1510.0
+    ],
+    [
+     0.2539,
+     1494.0
+    ],
+    [
+     0.2695,
+     1494.0
+    ],
+    [
+     0.2886,
+     1479.0
+    ],
+    [
+     0.3105,
+     1479.0
+    ],
+    [
+     0.331,
+     1447.0
+    ],
+    [
+     0.3402,
+     1447.0
+    ],
+    [
+     0.3661,
+     1401.0
+    ],
+    [
+     0.378,
+     1371.0
+    ],
+    [
+     0.4086,
+     1245.0
+    ],
+    [
+     0.4161,
+     1205.0
+    ],
+    [
+     0.4296,
+     1118.0
+    ],
+    [
+     0.4395,
+     1059.0
+    ],
+    [
+     0.4457,
+     993.3
+    ],
+    [
+     0.4538,
+     921.3
+    ],
+    [
+     0.4601,
+     845.5
+    ],
+    [
+     0.4665,
+     792.7
+    ],
+    [
+     0.4794,
+     639.4
+    ],
+    [
+     0.4905,
+     556.0
+    ]
+   ],
+   "cond": "DC bias; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 2, Inductance vs current, the curve labelled 1500 µH",
+   "method": "digitized",
+   "uncertainty": "±8.3% of the inductance and ±6.9% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.4905 A, 556 µH (63.6% below its own low-current value of 1527 µH, which is +1.8% from nominal). The figure's current axis is logarithmic and starts at 0.001 A; the 0 A point repeats the value there. 10 % below at 0.377 A. 20 % below at 0.413 A. 30 % below at 0.438 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.07378,
+     1.22
+    ],
+    [
+     0.1126,
+     2.7
+    ],
+    [
+     0.1436,
+     4.53
+    ],
+    [
+     0.1744,
+     6.74
+    ],
+    [
+     0.1999,
+     8.92
+    ],
+    [
+     0.2246,
+     11.6
+    ],
+    [
+     0.247,
+     14.7
+    ],
+    [
+     0.2792,
+     19.4
+    ],
+    [
+     0.3107,
+     24.1
+    ],
+    [
+     0.3372,
+     28.3
+    ],
+    [
+     0.3647,
+     33.0
+    ],
+    [
+     0.3851,
+     37.1
+    ],
+    [
+     0.412,
+     42.9
+    ],
+    [
+     0.4339,
+     48.4
+    ],
+    [
+     0.4527,
+     53.8
+    ],
+    [
+     0.47,
+     58.0
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 3, Temperature vs current, second panel, the curve labelled 1500 µH",
+   "method": "digitized",
+   "uncertainty": "±0.36 °C and ±0.003 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.47 A, 58 °C. The 0 A point is definitional."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 30 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 30 °C rise, whichever comes first): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives holes, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

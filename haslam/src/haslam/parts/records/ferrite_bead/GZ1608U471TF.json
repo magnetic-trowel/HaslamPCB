@@ -1,0 +1,397 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GZ1608U471TF",
+ "manufacturer": "Sunlord",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Sunlord GZ chip ferrite bead for general use, material U, 470 ohm at 100 MHz, 0.2 A, 400 mohm maximum, 0603 (1608 metric)",
+ "family": "Sunlord GZ multilayer chip ferrite bead, material U",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ee1ae86058050beca731857aa44a9ba.pdf?productCode=C2992327",
+   "retrieved": "2026-12-25",
+   "sha256": "2b129da517b7d40414bc7049720b27b7297d95168325b5a0c1a9a7f5ee10588b",
+   "revision": "Sunlord catalogue \"Multilayer Chip Ferrite Bead - GZ Series\", 12 pages, revised 2024/6/19"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, GZ1608; body height: the maximum. The catalogue pages have no land pattern"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 352.5,
+   "typ": 470.0,
+   "max": 587.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 3 Specifications, row GZ1608U471TF"
+  },
+  "dcr_mohm": {
+   "max": 400.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 3 Specifications, row GZ1608U471TF"
+  },
+  "rated_current_A": {
+   "max": 0.2,
+   "cond": "DC; the sheet does not say which temperature rise it stands for; the sheet derates only beads of 1 A and more (p. 5)",
+   "src": "sheet",
+   "loc": "p. 3 Specifications, row GZ1608U471TF"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, end of the lines of the derating chart; the catalogue pages state no operating range",
+   "src": "sheet",
+   "loc": "p. 5 Rated Current, chart"
+  },
+  "srf_MHz": {
+   "typ": 211.0,
+   "cond": "frequency of the largest |Z|, 523 ohm",
+   "src": "sheet",
+   "loc": "p. 9 figure GZ1608U471TF, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 230.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 9 figure GZ1608U471TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-9.6 ohm (1.6% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ1608"
+  },
+  "body_width_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, GZ1608"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 Specifications, thickness T"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.217,
+     24.6
+    ],
+    [
+     1.974,
+     46.6
+    ],
+    [
+     2.962,
+     64.8
+    ],
+    [
+     6.842,
+     110.0
+    ],
+    [
+     11.85,
+     174.0
+    ],
+    [
+     20.8,
+     242.0
+    ],
+    [
+     27.74,
+     282.0
+    ],
+    [
+     38.47,
+     332.0
+    ],
+    [
+     59.24,
+     396.0
+    ],
+    [
+     88.87,
+     451.0
+    ],
+    [
+     121.7,
+     489.0
+    ],
+    [
+     158.0,
+     512.0
+    ],
+    [
+     205.3,
+     523.0
+    ],
+    [
+     273.8,
+     510.0
+    ],
+    [
+     312.0,
+     494.0
+    ],
+    [
+     374.8,
+     461.0
+    ],
+    [
+     499.7,
+     394.0
+    ],
+    [
+     616.1,
+     341.0
+    ],
+    [
+     720.8,
+     302.0
+    ],
+    [
+     924.2,
+     246.0
+    ],
+    [
+     1139.0,
+     205.0
+    ],
+    [
+     1480.0,
+     162.0
+    ],
+    [
+     1873.0,
+     129.0
+    ],
+    [
+     2433.0,
+     99.1
+    ],
+    [
+     2810.0,
+     87.4
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 24 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure GZ1608U471TF, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-9.6 ohm (1.6% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     6.493,
+     24.3
+    ],
+    [
+     8.217,
+     39.8
+    ],
+    [
+     10.26,
+     67.8
+    ],
+    [
+     11.85,
+     84.3
+    ],
+    [
+     18.25,
+     139.0
+    ],
+    [
+     24.66,
+     182.0
+    ],
+    [
+     35.57,
+     247.0
+    ],
+    [
+     54.06,
+     331.0
+    ],
+    [
+     74.0,
+     392.0
+    ],
+    [
+     106.7,
+     459.0
+    ],
+    [
+     128.2,
+     484.0
+    ],
+    [
+     142.3,
+     493.0
+    ],
+    [
+     146.1,
+     506.0
+    ],
+    [
+     194.8,
+     522.0
+    ],
+    [
+     246.6,
+     502.0
+    ],
+    [
+     281.0,
+     478.0
+    ],
+    [
+     320.3,
+     444.0
+    ],
+    [
+     410.7,
+     361.0
+    ],
+    [
+     499.7,
+     291.0
+    ],
+    [
+     584.7,
+     240.0
+    ],
+    [
+     730.3,
+     178.0
+    ],
+    [
+     924.2,
+     129.0
+    ],
+    [
+     1185.0,
+     92.0
+    ],
+    [
+     1580.0,
+     63.8
+    ],
+    [
+     2107.0,
+     44.4
+    ],
+    [
+     2810.0,
+     32.5
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 24 ohm not read; under the line of |Z| near resonance, where the two agree; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure GZ1608U471TF, curve R",
+   "method": "digitized",
+   "uncertainty": "+-9.6 ohm (1.6% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     5.55,
+     91.6
+    ],
+    [
+     7.21,
+     107.0
+    ],
+    [
+     11.1,
+     148.0
+    ],
+    [
+     18.01,
+     177.0
+    ],
+    [
+     30.4,
+     200.0
+    ],
+    [
+     42.72,
+     202.0
+    ],
+    [
+     57.71,
+     189.0
+    ],
+    [
+     77.98,
+     162.0
+    ],
+    [
+     105.4,
+     116.0
+    ],
+    [
+     124.9,
+     82.3
+    ],
+    [
+     138.7,
+     57.3
+    ],
+    [
+     154.0,
+     28.8
+    ]
+   ],
+   "cond": "temperature not stated, DC bias not stated; parts of the curve below 24 ohm not read; where it lies under the line of |Z| at low frequency it is not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure GZ1608U471TF, curve X",
+   "method": "digitized",
+   "uncertainty": "+-9.6 ohm (1.6% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue pages have no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_sunlord_gz_bead.py."
+ ]
+}

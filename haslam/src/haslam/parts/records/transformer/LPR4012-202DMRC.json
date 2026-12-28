@@ -1,0 +1,184 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPR4012-202DMRC",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Step-up and flyback transformer, shielded, ferrite (LPR4012), turns 1:3, 2 µH, 1.74 A Isat, 100 V between windings.",
+ "family": "Coilcraft LPR4012, shielded, ferrite core, step-up and flyback transformer",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/92e0bb88-6d52-4797-af95-389405bc76a8/lpr4012.pdf",
+   "revision": "Document 713-2 Revised 12/13/21",
+   "retrieved": "2026-12-25",
+   "sha256": "6778a769e30be91939a49cfeb3438c141317bcf6c31f4183e320ad6cfd3c3a58"
+  }
+ ],
+ "package": {
+  "name": "4012 (3.94 x 3.94 mm, LPR4012)",
+  "body_mm": [
+   3.94,
+   3.94,
+   1.33
+  ],
+  "pins": {
+   "1": "primary start (dot)",
+   "2": "primary end",
+   "3": "secondary end",
+   "4": "secondary start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: case 3.94 +-0.076 x 3.94 +-0.076 x 1.10 +-0.10 mm without the terminations, which add up to 0.13 mm (body_mm: length and width of the case, height the maximum with both)"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "1",
+    "2",
+    1.0
+   ],
+   [
+    "secondary",
+    "4",
+    "3",
+    3.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 2 schematic: L1 between 1 and 2, L2 between 4 and 3, dots at 1 and 4; ratio L1 : L2 of the table",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 2.0,
+   "cond": "primary L1, 100 kHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "isolation_kV": {
+   "min": 0.1,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 240.0,
+   "cond": "L1, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "dcr_secondary_mohm": {
+   "max": 1150.0,
+   "cond": "L2, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "srf_MHz": {
+   "typ": 31.0,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "isat_10pct_A": {
+   "typ": 1.7,
+   "cond": "DC in L1, 25 C, 10 % inductance drop",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "isat_20pct_A": {
+   "typ": 1.73,
+   "cond": "DC in L1, 25 C, 20 % inductance drop",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "isat_30pct_A": {
+   "typ": 1.74,
+   "cond": "DC in L1, 25 C, 30 % inductance drop",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "irms_20K_A": {
+   "typ": 1.1,
+   "cond": "current in L1, 20 C rise from 25 C ambient; reference only",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "irms_A": {
+   "typ": 1.45,
+   "cond": "current in L1, 40 C rise from 25 C ambient; reference only",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "coupling_ratio": {
+   "typ": 0.95,
+   "cond": "the k of the features list, for the series",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isat_A": {
+   "typ": 1.74,
+   "cond": "DC in L1, 25 C, 30 % inductance drop; same value as isat_30pct_A",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "primary L1, 100 kHz, 0.1 Vrms, 0 Adc",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1 table, row LPR4012-202DMR"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The sheet gives only a coupling for the series: coupling_ratio."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern has four corner pads with their corners cut at 45 degrees (outer size 4.40 x 4.40 mm); rectangles do not describe them. See the drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

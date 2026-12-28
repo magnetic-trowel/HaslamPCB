@@ -1,0 +1,150 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTC5D-7",
+ "manufacturer": "RUILON",
+ "class": "inrush_limiter",
+ "status": "research record",
+ "summary": "NTC5D-7: NTC thermistor for inrush current, leaded disc, 5 ohm, 2 A, Radial, 5.0 mm pitch.",
+ "family": "RUILON NTC, inrush current limiter",
+ "variants": [
+  {
+   "mpn": "NTC5D-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "NTC5D-9",
+   "note": "own record"
+  },
+  {
+   "mpn": "NTC10D-11",
+   "note": "own record"
+  },
+  {
+   "mpn": "NTC10D-20",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7f29504875baeb48c230bb98fa54edfe.pdf?productCode=C53820",
+   "revision": "A8/2024-11-07",
+   "retrieved": "2026-12-25",
+   "sha256": "fc74e0b6865653cc44ddd9290506ca1c9666829015d053f866fa84820c457a5d",
+   "note": "copy of the maker's sheet kept by LCSC under C53820"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5.0 mm pitch",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 6 dimensions, disc of 9 mm and thickness 5 mm at most, no height"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 5.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "imax_A": {
+   "max": 2.0,
+   "cond": "continuous, r.m.s., 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "r_hot_ohm": {
+   "typ": 0.28,
+   "cond": "at imax_A, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cload_max_uF": {
+   "max": 100.0,
+   "cond": "at cload_at_V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "cload_at_V": {
+   "typ": 240.0,
+   "cond": "AC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 9.0,
+   "cond": "in air",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "time_constant_s": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 2700.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cload_vs_voltage": {
+   "x": "V_V",
+   "y": "cload_uF",
+   "points": [
+    [
+     120,
+     390.0
+    ],
+    [
+     240,
+     100.0
+    ]
+   ],
+   "cond": "largest capacitance to charge at this r.m.s. mains voltage",
+   "method": "table",
+   "loc": "p. 2 table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives pitch and diameter of the leads, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

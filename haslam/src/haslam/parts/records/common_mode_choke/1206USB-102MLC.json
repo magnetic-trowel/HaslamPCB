@@ -1,0 +1,170 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1206USB-102MLC",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for USB 2.0 lines (1206USB), turns 1:1, 0.066 µH, 140 mohm each winding, 0.85 A, 250 V between windings.",
+ "family": "Coilcraft 1206USB, wire-wound chip, ferrite, for USB 2.0 lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/cddf4f03-0777-4649-94b4-814c6a51571d/1206usb.pdf",
+   "revision": "Document 386-1 Revised 12/01/21",
+   "retrieved": "2026-12-25",
+   "sha256": "c22e0ffa5f86f03c1840d0c858a9246eee20455a16b0b34e65f35d548672bca1"
+  }
+ ],
+ "package": {
+  "name": "1206 (3.2 x 1.6 mm, 1206USB)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.93
+  ],
+  "lands_mm": [
+   [
+    "2",
+    -1.3,
+    -0.52,
+    0.97,
+    0.66
+   ],
+   [
+    "1",
+    1.3,
+    -0.52,
+    0.97,
+    0.66
+   ],
+   [
+    "4",
+    1.3,
+    0.52,
+    0.97,
+    0.66
+   ],
+   [
+    "3",
+    -1.3,
+    0.52,
+    0.97,
+    0.66
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 3.20 +-0.10 x 1.60 mm, height 1.83 +-0.10 mm (body_mm holds the maximum); land pattern: pads 0.97 x 0.66 mm, 1.63 mm and 0.38 mm between them; pins numbered in the land pattern"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 140.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-102ML"
+  },
+  "rated_current_A": {
+   "max": 0.85,
+   "cond": "in each winding, 20 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-102ML"
+  },
+  "isolation_kV": {
+   "min": 0.25,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 360.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-102ML"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 1900.0,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-102ML"
+  },
+  "differential_mode_cutoff_MHz": {
+   "typ": 2200.0,
+   "cond": "where the differential attenuation is 3 dB",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-102ML"
+  },
+  "common_mode_inductance_uH": {
+   "min": 0.066,
+   "cond": "each winding, 100 MHz",
+   "src": "ds",
+   "loc": "p. 1 table, row 1206USB-102ML"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "common_mode_impedance_vs_frequency",
+   "reason": "The figure on p. 2 draws only some of the values of the series, not this one."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The figure on p. 2 draws only some of the values of the series, not this one."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

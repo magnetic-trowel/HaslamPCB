@@ -1,0 +1,190 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRR1208-470YL",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±15 % shielded ferrite drum power inductor (Bourns SRR1208), 12.7 × 12.7 × 8.5 mm (height max), DCR 85 mΩ max, Isat at 10 % drop 3.1 A, Irms at 40 °C rise 2.2 A; table values only.",
+ "family": "Bourns SRR1208, shielded ferrite drum power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srr1208.pdf",
+   "revision": "Bourns SRR1208 series data sheet, REV. 01/17",
+   "retrieved": "2026-12-25",
+   "sha256": "2a20c9991e5698447326cab7689eeee0b6bbf37bc9d23d79f16ad7c784bbaf1f"
+  }
+ ],
+ "package": {
+  "name": "1208 (12.7 x 12.7 mm, SRR1208)",
+  "body_mm": [
+   12.7,
+   12.7,
+   8.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.0,
+    0,
+    4.0,
+    7.0
+   ],
+   [
+    2,
+    5.0,
+    0,
+    4.0,
+    7.0
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 12.7 ±0.3 × 12.7 ±0.3 mm, height 8.5 mm max (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 4 × 7 mm pads, 14 mm overall, 6 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, Inductance",
+   "cond": "1 kHz, 1 V; no DC bias; tolerance ±15 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -15,
+   "max": 15,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, Inductance, tolerance",
+   "cond": "1 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, table header and General Specifications",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, table header and General Specifications",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 3.1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "max": 2.2,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 24.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, Q",
+   "cond": "at 2520 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, Test Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 5.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, SRF",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_10pct_A": {
+   "typ": 3.1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "max": 2.2,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.1,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1208-470YL, I sat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

@@ -1,0 +1,313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CDRH127NP-102MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±20 % magnetically shielded ferrite drum core power inductor (Sumida CDRH127), 12 × 12 × 8 mm (height max), DCR 1400/1820 mΩ typ/max, Isat at 25 % drop 0.96 A typ, 0.77 A rated, Irms at 40 °C rise 0.7 A; saturation curve from the sheet.",
+ "family": "Sumida CDRH127, magnetically shielded ferrite drum core power inductor (CDRH127 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/CDRH127.pdf",
+   "revision": "Sumida CDRH127 type data sheet, revision date 2-Apr-20",
+   "retrieved": "2026-12-25",
+   "sha256": "96383a41e9d3e2931d6bb2cb4da4b3043e2cf8a404c3d664d897faf23cf96b4f"
+  }
+ ],
+ "package": {
+  "name": "127 (12 x 12 mm, CDRH127)",
+  "body_mm": [
+   12.0,
+   12.0,
+   8.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -4.95,
+    0,
+    2.9,
+    5.4
+   ],
+   [
+    2,
+    4.95,
+    0,
+    2.9,
+    5.4
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 12 × 12 mm nominal, height 8 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 2.9 × 5.4 mm pads, 12.8 mm overall, 7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 1820.0,
+   "typ": 1400.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 0.96,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its initial (0 A) value, at 20 °C; typical"
+  },
+  "isat_rated_A": {
+   "max": 0.77,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its initial (0 A) value, at 20 °C; the column's rated (maximum) figure"
+  },
+  "irms_A": {
+   "typ": 0.7,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_25pct_A": {
+   "typ": 0.96,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 25 % from its initial (0 A) value, at 20 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.7,
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 25,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Saturation current (note 2)"
+  },
+  "isat_rated_drop_pct": {
+   "typ": 25,
+   "cond": "inductance drop that defines isat_rated_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 3.6,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.96,
+     0.25
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row CDRH127NP-102MC, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     995.7
+    ],
+    [
+     0.1181,
+     1001.0
+    ],
+    [
+     0.238,
+     1001.0
+    ],
+    [
+     0.3579,
+     995.7
+    ],
+    [
+     0.536,
+     980.7
+    ],
+    [
+     0.5976,
+     970.6
+    ],
+    [
+     0.6559,
+     955.3
+    ],
+    [
+     0.7174,
+     930.2
+    ],
+    [
+     0.8065,
+     884.8
+    ],
+    [
+     0.8374,
+     864.7
+    ],
+    [
+     0.8956,
+     814.3
+    ],
+    [
+     0.9572,
+     753.8
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 5, panel CDRH127NP-102MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±9.6 µH and ±0.008 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.9572 A, 753.8 µH (24.3% below its own 0 A value of 995.7 µH, which is -0.4% from nominal). 10 % below at 0.783 A. 20 % below at 0.914 A. The table's saturation current (0.96 A for 25 %) is beyond the end of the curve."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     1006.0
+    ],
+    [
+     0.1181,
+     1006.0
+    ],
+    [
+     0.3579,
+     985.6
+    ],
+    [
+     0.4161,
+     975.6
+    ],
+    [
+     0.4777,
+     955.3
+    ],
+    [
+     0.5668,
+     915.1
+    ],
+    [
+     0.5976,
+     894.8
+    ],
+    [
+     0.6284,
+     869.7
+    ],
+    [
+     0.6559,
+     839.4
+    ],
+    [
+     0.7174,
+     758.8
+    ],
+    [
+     0.7483,
+     708.4
+    ],
+    [
+     0.8065,
+     582.4
+    ],
+    [
+     0.8374,
+     521.9
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 5, panel CDRH127NP-102MC, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±9.6 µH and ±0.008 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 0.8374 A, 521.9 µH (48.1% below its own 0 A value of 1006 µH). 10 % below at 0.582 A. 20 % below at 0.683 A. 30 % below at 0.75 A."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The temperature rise curve under this part's name was not taken; the reader refused it: curve starts at 0.077 A."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

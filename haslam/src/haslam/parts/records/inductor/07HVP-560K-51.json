@@ -1,0 +1,165 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "07HVP-560K-51",
+ "manufacturer": "Fastron",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "56 µH ±10 % ferrite drum core radial leaded power inductor (Fastron 07HVP), 8.3 × 8.3 × 10 mm (height max), DCR 130 mΩ max, Isat at 10 % drop 1.97 A, Irms at 40 °C rise 1.93 A; table values only.",
+ "family": "Fastron 07HVP, pluggable (pin type) inductor, ferrite drum core, for voltages up to 400 V DC",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/862/DOC027862737.pdf",
+   "revision": "Fastron 07HVP data sheet, revision date 25 Aug 2022, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "96405046432afb1f9d8aea56bbf83f742173cbcca4be78d598124bac28ed5451"
+  }
+ ],
+ "package": {
+  "name": "radial (8.3 mm diameter, 07HVP)",
+  "body_mm": [
+   8.3,
+   8.3,
+   10.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 4 drawing: radial leaded, diameter 8.3 mm max, height 10 mm max, lead pitch 5.0 mm; version without tube; 07HVP/T with tube is 9.2 mm in diameter and 10.5 mm high (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 56.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, L",
+   "cond": "1 kHz, 0.25 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Inductance, tolerance",
+   "cond": "1 kHz, 0.25 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, test condition of the inductance",
+   "cond": "0.25 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 130.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, DCR max",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 1.97,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Isat typ",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "max": 1.93,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Imax",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "srf_MHz": {
+   "typ": 5.97,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, SRF typ",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_10pct_A": {
+   "typ": 1.97,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Isat typ",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "max": 1.93,
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Imax",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Isat typ"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Imax"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including component self-heating",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including component self-heating",
+   "cond": "operating temperature"
+  },
+  "voltage_max_V": {
+   "max": 400.0,
+   "src": "ds",
+   "loc": "p. 4 title",
+   "cond": "DC; \"For High Voltages up to 400V DC\""
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.97,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 4, specification table, row 07HVP-560K-51, Isat typ",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 100, 680, 1000 µH only (p. 4). Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws impedance and L against frequency for a few values."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

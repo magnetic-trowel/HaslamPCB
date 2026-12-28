@@ -1,0 +1,137 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTCG104EF104FT1SX",
+ "manufacturer": "TDK",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "NTCG104EF104FT1SX: NTC thermistor for sensing, chip, 100 kohm, B 4250 K, 0402.",
+ "family": "TDK NTCG10, chip NTC thermistor for cars",
+ "variants": [
+  {
+   "mpn": "NTCG103JF103FT1S",
+   "note": "own record"
+  },
+  {
+   "mpn": "NTCG104EF104FT1SX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b6698457e60ec4c3098cd30f52a061a1.pdf?productCode=C5121989",
+   "revision": "June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "18a7003bb2e08a707350791aa8f3a31991d987306e1f12ac816f4ccd2a348232",
+   "note": "copy of the maker's sheet kept by LCSC under C5121989"
+  }
+ ],
+ "package": {
+  "name": "0402",
+  "body_mm": [
+   1.05,
+   0.55,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.4,
+    0,
+    0.4,
+    0.5
+   ],
+   [
+    2,
+    0.4,
+    0,
+    0.4,
+    0.5
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre. The sheet gives ranges, 0.35 to 0.45, 0.4 to 0.6 and 0.3 to 0.5 mm; these are their middles.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 7 recommended pads, length, width and gap 0.4 0.5 0.4 mm; body p. 7, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 100000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 4250.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 4308.0,
+   "cond": "25 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_50_K",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.125,
+   "cond": "25 C, 150 C type",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_constant_s",
+   "reason": "The catalogue gives no time constant."
+  },
+  {
+   "key": "resistance_vs_temperature",
+   "reason": "The catalogue refers to tables on the web site of the maker."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

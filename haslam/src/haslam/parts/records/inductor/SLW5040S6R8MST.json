@@ -1,0 +1,174 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SLW5040S6R8MST",
+ "manufacturer": "Sunltech",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "6.8 µH ±20 % magnetic-resin shielded wire wound power inductor (Sunltech SLW5040S), 5 × 5 × 4 mm (height max), DCR 43 mΩ typ, Isat at 30 % drop 3.8 A, Irms at 40 °C rise 2.4 A; table values only.",
+ "family": "Sunltech SLW5040S, SLW-S series SMD power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/16a34ec7a15bbf521004d23a01bc844f.pdf?productCode=C206393",
+   "revision": "Sunltech SLW-S series, Rev.01, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "3c0ecd2de40e8626a6aa8672f88296fadcf68827c78d0065bad6a29760b66336"
+  }
+ ],
+ "package": {
+  "name": "5040 (5 x 5 mm, SLW5040S)",
+  "body_mm": [
+   5.0,
+   5.0,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.5,
+    4.4
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.5,
+    4.4
+   ]
+  ],
+  "loc": "p. 2 Dimensions, SLW5040: 5 mm square, height 4 mm max (body_mm: height maximum); a, b, c of the table; land pattern: two 1.5 × 4.4 mm pads, 5.1 mm overall, 2.1 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 6.8,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, table head",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, table head",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 43.0,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, DC Resistance ±30%",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Saturation Current Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 2.4,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Heat Rating Current Irms",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "srf_MHz": {
+   "min": 21.0,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Min. Self-resonant Frequency",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_30pct_A": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Saturation Current Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 2.4,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Heat Rating Current Irms",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Saturation Current Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Heat Rating Current Irms"
+  },
+  "dcr_tolerance_pct": {
+   "min": -30.0,
+   "max": 30.0,
+   "src": "ds",
+   "loc": "table head, DC Resistance",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.8,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW5040S6R8MST, Saturation Current Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 1.5, 10, 47 µH only (p. 17). Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 1.5, 10, 47 µH only (p. 17)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

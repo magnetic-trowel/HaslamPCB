@@ -1,0 +1,217 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZC1658-AED",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for controllers without optocoupler (MAX17690), ferrite (ZC14xx and ZC16xx), turns 1:1:0.857, 65.8 µH, 1.5 A Isat, 1500 V between windings.",
+ "family": "Coilcraft ZC14xx and ZC16xx, ferrite core, flyback transformer for controllers without optocoupler (MAX17690)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/9ae39574-2d45-46d8-96f7-ded3a3a1fd1c/zc14xx_zc16xx.pdf",
+   "revision": "Document 1748 Revised 06/28/23",
+   "retrieved": "2026-12-25",
+   "sha256": "989905c18f37f1a509e4fa2d49af7bb1762a7283bdfcc1ac25da37ede5f5281a"
+  }
+ ],
+ "package": {
+  "name": "SMT-8 (10.30 x 8.1 mm, ZC14xx)",
+  "body_mm": [
+   10.3,
+   8.1,
+   5.97
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -5.4,
+    -3.0,
+    1.7,
+    1.6
+   ],
+   [
+    "2",
+    -5.4,
+    -1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "3",
+    -5.4,
+    1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "4",
+    -5.4,
+    3.0,
+    1.7,
+    1.6
+   ],
+   [
+    "8",
+    5.4,
+    -3.0,
+    1.7,
+    1.6
+   ],
+   [
+    "7",
+    5.4,
+    -1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "6",
+    5.4,
+    1.0,
+    1.7,
+    1.6
+   ],
+   [
+    "5",
+    5.4,
+    3.0,
+    1.7,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "primary2 end",
+   "2": "primary1 end",
+   "3": "primary2 start (dot)",
+   "4": "primary1 start (dot)",
+   "5": "secondary end",
+   "6": "not connected in the schematic",
+   "7": "not connected in the schematic",
+   "8": "secondary start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 10.30 mm max x 8.1 +-0.1 mm, height 5.97 mm max, 12.07 mm max over the leads; land pattern: pads 1.70 x 1.60 mm, pitch 2.00 mm, 9.10 mm between the columns, pin 1 at top left"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary1",
+    "4",
+    "2",
+    1.0
+   ],
+   [
+    "primary2",
+    "3",
+    "1",
+    1.0
+   ],
+   [
+    "secondary",
+    "8",
+    "5",
+    0.857
+   ]
+  ],
+  "measured": [
+   "primary1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primaries 4 to 2 and 3 to 1, secondary 8 to 5, dots at 4, 3 and 8",
+  "parallel": [
+   [
+    "primary1",
+    "primary2"
+   ]
+  ],
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 65.8,
+   "cond": "primary, 125 to 150 kHz as the table lists for each part, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED"
+  },
+  "leakage_inductance_uH": {
+   "max": 1.2,
+   "cond": "primary, all secondaries shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, one minute, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isat_A": {
+   "typ": 1.5,
+   "cond": "DC in the primary, 30 % inductance drop",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED"
+  },
+  "dcr_secondary_mohm": {
+   "max": 570.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED"
+  },
+  "dcr_primary1_mohm": {
+   "max": 792.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED",
+   "method": "computed",
+   "note": "2 times the 396 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "dcr_primary2_mohm": {
+   "max": 792.0,
+   "cond": "one of the windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED",
+   "method": "computed",
+   "note": "2 times the 396 mohm of the table, which is with the 2 windings in parallel as the sheet has them connected on the board"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 125 to 150 kHz as the table lists for each part, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row ZC1658-AED"
+  }
+ },
+ "notes": [
+  "The two primary windings go in parallel on the board; the sheet does not say so of the resistance, which is read as that of the pair.",
+  "The sheet draws the inductance over the primary current on p. 2; it was not digitized."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

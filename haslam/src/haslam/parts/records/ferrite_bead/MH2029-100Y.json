@@ -1,0 +1,551 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MH2029-100Y",
+ "manufacturer": "Bourns",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Bourns MH high-current chip ferrite bead, 10 ohm at 100 MHz, 6 A, 10 mohm maximum, 0805 (2012 metric)",
+ "family": "Bourns MH high-current multilayer chip ferrite bead",
+ "variants": [
+  "Bourns calls the size 2029"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/mh.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "f69bf75b28f61b1fbf2e624f4e79203a320b70bc79d697bccda720a08d7e989e",
+   "revision": "Bourns \"MH Series High Current Chip Ferrite Beads\", REV. 12/18"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.2,
+   1.1
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.0
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.0
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 5 Product Dimensions, 2029; Recommended Land Pattern: gap G 1, land length I 1, land width H 1 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 7.5,
+   "typ": 10.0,
+   "max": 12.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH2029-100Y"
+  },
+  "dcr_mohm": {
+   "max": 10.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH2029-100Y"
+  },
+  "rated_current_A": {
+   "max": 6.0,
+   "cond": "DC; temperature rise at most 40 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH2029-100Y; meaning: General Specifications, Rated Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Specifications"
+  },
+  "body_length_mm": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 2029, A"
+  },
+  "body_width_mm": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 2029, B"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 2029, C"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.0,
+     0.193
+    ],
+    [
+     1.211,
+     0.236
+    ],
+    [
+     1.465,
+     0.278
+    ],
+    [
+     1.774,
+     0.321
+    ],
+    [
+     2.147,
+     0.386
+    ],
+    [
+     2.599,
+     0.469
+    ],
+    [
+     3.147,
+     0.553
+    ],
+    [
+     3.809,
+     0.669
+    ],
+    [
+     4.611,
+     0.825
+    ],
+    [
+     5.582,
+     0.981
+    ],
+    [
+     6.757,
+     1.21
+    ],
+    [
+     8.179,
+     1.48
+    ],
+    [
+     9.901,
+     1.76
+    ],
+    [
+     11.99,
+     2.19
+    ],
+    [
+     14.51,
+     2.62
+    ],
+    [
+     17.56,
+     3.16
+    ],
+    [
+     21.26,
+     3.77
+    ],
+    [
+     25.74,
+     4.41
+    ],
+    [
+     31.15,
+     5.15
+    ],
+    [
+     37.71,
+     5.9
+    ],
+    [
+     45.65,
+     6.64
+    ],
+    [
+     55.26,
+     7.37
+    ],
+    [
+     66.9,
+     8.1
+    ],
+    [
+     80.98,
+     8.86
+    ],
+    [
+     98.03,
+     9.71
+    ],
+    [
+     118.7,
+     10.6
+    ],
+    [
+     143.7,
+     11.6
+    ],
+    [
+     173.9,
+     12.6
+    ],
+    [
+     210.5,
+     13.6
+    ],
+    [
+     254.8,
+     14.6
+    ],
+    [
+     308.5,
+     15.5
+    ],
+    [
+     373.4,
+     16.4
+    ],
+    [
+     452.0,
+     17.3
+    ],
+    [
+     547.2,
+     18.1
+    ],
+    [
+     662.4,
+     18.9
+    ],
+    [
+     801.8,
+     19.5
+    ],
+    [
+     970.6,
+     20.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 0.15 ohm not read",
+   "src": "sheet",
+   "loc": "p. 1 figure MH2029-100Y, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-3.5% of the value (0.5 % of a logarithmic axis of three decades)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     9.387,
+     0.162
+    ],
+    [
+     11.4,
+     0.236
+    ],
+    [
+     13.84,
+     0.383
+    ],
+    [
+     16.8,
+     0.677
+    ],
+    [
+     20.4,
+     1.1
+    ],
+    [
+     24.77,
+     1.68
+    ],
+    [
+     30.07,
+     2.32
+    ],
+    [
+     36.51,
+     2.98
+    ],
+    [
+     44.33,
+     3.66
+    ],
+    [
+     53.82,
+     4.37
+    ],
+    [
+     65.34,
+     5.11
+    ],
+    [
+     79.33,
+     5.88
+    ],
+    [
+     96.32,
+     6.7
+    ],
+    [
+     116.9,
+     7.6
+    ],
+    [
+     142.0,
+     8.61
+    ],
+    [
+     172.4,
+     9.66
+    ],
+    [
+     209.3,
+     10.7
+    ],
+    [
+     254.1,
+     11.8
+    ],
+    [
+     308.6,
+     12.9
+    ],
+    [
+     374.6,
+     13.9
+    ],
+    [
+     454.8,
+     14.8
+    ],
+    [
+     552.2,
+     15.7
+    ],
+    [
+     670.5,
+     16.4
+    ],
+    [
+     814.1,
+     16.9
+    ],
+    [
+     988.4,
+     17.2
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 0.15 ohm not read",
+   "src": "sheet",
+   "loc": "p. 1 figure MH2029-100Y, curve R",
+   "method": "digitized",
+   "uncertainty": "+-3.5% of the value (0.5 % of a logarithmic axis of three decades)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.005,
+     0.187
+    ],
+    [
+     1.217,
+     0.221
+    ],
+    [
+     1.475,
+     0.268
+    ],
+    [
+     1.787,
+     0.327
+    ],
+    [
+     2.164,
+     0.397
+    ],
+    [
+     2.622,
+     0.481
+    ],
+    [
+     3.176,
+     0.577
+    ],
+    [
+     3.847,
+     0.689
+    ],
+    [
+     4.66,
+     0.831
+    ],
+    [
+     5.645,
+     1.01
+    ],
+    [
+     6.838,
+     1.21
+    ],
+    [
+     8.283,
+     1.49
+    ],
+    [
+     10.03,
+     1.81
+    ],
+    [
+     12.15,
+     2.19
+    ],
+    [
+     14.72,
+     2.67
+    ],
+    [
+     17.84,
+     3.25
+    ],
+    [
+     21.6,
+     3.89
+    ],
+    [
+     26.17,
+     4.39
+    ],
+    [
+     31.7,
+     4.84
+    ],
+    [
+     38.4,
+     5.26
+    ],
+    [
+     46.52,
+     5.67
+    ],
+    [
+     56.35,
+     6.04
+    ],
+    [
+     68.26,
+     6.42
+    ],
+    [
+     82.69,
+     6.75
+    ],
+    [
+     100.2,
+     7.07
+    ],
+    [
+     121.3,
+     7.39
+    ],
+    [
+     147.0,
+     7.65
+    ],
+    [
+     178.1,
+     7.88
+    ],
+    [
+     215.7,
+     8.12
+    ],
+    [
+     261.3,
+     8.3
+    ],
+    [
+     316.5,
+     8.42
+    ],
+    [
+     383.4,
+     8.54
+    ],
+    [
+     464.4,
+     8.66
+    ],
+    [
+     562.6,
+     8.66
+    ],
+    [
+     681.5,
+     8.63
+    ],
+    [
+     825.5,
+     8.6
+    ],
+    [
+     1000.0,
+     8.57
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 0.15 ohm not read",
+   "src": "sheet",
+   "loc": "p. 1 figure MH2029-100Y, curve X",
+   "method": "digitized",
+   "uncertainty": "+-3.5% of the value (0.5 % of a logarithmic axis of three decades)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_bourns_bead.py."
+ ]
+}

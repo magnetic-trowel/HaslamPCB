@@ -1,0 +1,347 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCP1317NP-470M",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±20 % magnetically shielded ferrite drum core radial leaded power inductor (Sumida RCP1317), 13.5 × 13.5 × 17.5 mm (height max), DCR 55/69 mΩ typ/max, Isat at 35 % drop 4.3 A, Irms at 40 °C rise 3.3 A; saturation and heating curves from the sheet.",
+ "family": "Sumida RCP1317, magnetically shielded ferrite drum core radial leaded power inductor (RCP1317 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/RCP1317.pdf",
+   "revision": "Sumida RCP1317 type data sheet, revision date 10-Jan-17",
+   "retrieved": "2026-12-25",
+   "sha256": "b5d528f262d9b1909a9ab5de942b9dafb0acd9e585cb734957f893cd063ac37b"
+  }
+ ],
+ "package": {
+  "name": "radial (13.5 mm body, RCP1317)",
+  "body_mm": [
+   13.5,
+   13.5,
+   17.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: radial leaded, body φ13.5 mm max, height 17.5 mm max, two leads at 5.0 mm pitch (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 69.0,
+   "typ": 55.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 4.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 35 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 3.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_100C_A": {
+   "typ": 3.8,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Saturation current at 100 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 65 % of its nominal value, at 100 °C; column not marked typ or max"
+  },
+  "isat_35pct_A": {
+   "typ": 4.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 35 % from its nominal value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 3.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 35,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 8.9,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.3,
+     0.35
+    ]
+   ],
+   "cond": "drop relative to the nominal inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCP1317NP-470M, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     46.49
+    ],
+    [
+     0.7922,
+     46.3
+    ],
+    [
+     2.023,
+     45.37
+    ],
+    [
+     2.516,
+     44.63
+    ],
+    [
+     2.7,
+     44.07
+    ],
+    [
+     3.192,
+     43.13
+    ],
+    [
+     3.392,
+     42.58
+    ],
+    [
+     3.592,
+     41.83
+    ],
+    [
+     3.992,
+     39.97
+    ],
+    [
+     4.192,
+     38.66
+    ],
+    [
+     4.592,
+     35.49
+    ],
+    [
+     4.792,
+     33.63
+    ],
+    [
+     5.192,
+     29.53
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel RCP1317NP-470M, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 µH and ±0.048 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 5.192 A, 29.53 µH (36.5% below its own 0 A value of 46.49 µH, which is -1.1% from nominal). 10 % below at 3.59 A. 20 % below at 4.39 A. 30 % below at 4.9 A. At the table's saturation current (4.3 A for 35 %) the curve is 18.6% down."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     50.03
+    ],
+    [
+     0.7922,
+     50.03
+    ],
+    [
+     1.808,
+     49.29
+    ],
+    [
+     2.623,
+     47.61
+    ],
+    [
+     3.192,
+     45.0
+    ],
+    [
+     3.592,
+     42.2
+    ],
+    [
+     3.992,
+     38.29
+    ],
+    [
+     4.392,
+     33.07
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 3, panel RCP1317NP-470M, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 µH and ±0.048 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 4.392 A, 33.07 µH (33.9% below its own 0 A value of 50.03 µH). 10 % below at 3.19 A. 20 % below at 3.82 A. 30 % below at 4.24 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5001,
+     0.465
+    ],
+    [
+     0.9924,
+     1.21
+    ],
+    [
+     1.5,
+     4.57
+    ],
+    [
+     1.992,
+     9.59
+    ],
+    [
+     2.5,
+     15.7
+    ],
+    [
+     2.992,
+     23.4
+    ],
+    [
+     3.5,
+     33.1
+    ],
+    [
+     3.992,
+     45.0
+    ],
+    [
+     4.5,
+     58.4
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 3, panel RCP1317NP-470M, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.048 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 4.5 A, 58.4 °C. The 0 A point is definitional. At the table's heating current (3.3 A for 40 °C) the curve shows 29.3 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's heating current (3.3 A, defined at 40 °C rise) the plotted temperature rise is 29.3 °C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (4.3 A, defined at 35 % drop) the plotted curve is 18.6% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

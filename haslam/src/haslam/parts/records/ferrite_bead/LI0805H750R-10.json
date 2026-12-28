@@ -1,0 +1,263 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LI0805H750R-10",
+ "manufacturer": "Laird",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Laird LI low current chip ferrite bead, 75 ohm at 100 MHz, 0.8 A, 150 mohm maximum, 0805 (2012 metric)",
+ "family": "Laird LI low current multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c11c650469aba32ae4159abbde0e0bb.pdf?productCode=C2442196",
+   "retrieved": "2026-12-25",
+   "sha256": "9c6765661cf24f2dda7da8866b5b049631922e0c1fb6b61532b4dac03e521f9e",
+   "revision": "Laird Technologies catalogue \"EMI Filtering & RF Inductors\", SIP-CAT-EMI FILTERING RF 0413, 68 pages (April 2013)"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.9
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 30 Dimension, row (0805): A, B, C nominal, terminal length D 0.51 mm; \"dimension (height) may vary with current and impedance rating requirements\". The catalogue has no land pattern for chip beads"
+ },
+ "params": {
+  "impedance_25MHz_ohm": {
+   "typ": 31.0,
+   "cond": "25 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "impedance_100MHz_ohm": {
+   "typ": 75.0,
+   "cond": "100 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "impedance_500MHz_ohm": {
+   "typ": 128.0,
+   "cond": "500 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 130.0,
+   "cond": "1000 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "impedance_peak_ohm": {
+   "typ": 132.0,
+   "cond": "largest |Z|, at 769 MHz",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "srf_MHz": {
+   "typ": 769.0,
+   "cond": "frequency of the largest |Z|, 132 ohm",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "dcr_mohm": {
+   "max": 150.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "rated_current_A": {
+   "max": 0.8,
+   "cond": "DC, continuous; \"most current ratings are based upon a 40 °C temperature rise\" (p. 4 note); the catalogue gives no derating with ambient temperature",
+   "src": "sheet",
+   "loc": "p. 7 table for power lines, row LI0805H750R-10"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature, where no other is defined for the part",
+   "src": "sheet",
+   "loc": "p. 4 Test conditions"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, where no other is defined for the part",
+   "src": "sheet",
+   "loc": "p. 4 Test conditions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     6.124,
+     7.49
+    ],
+    [
+     10.81,
+     12.5
+    ],
+    [
+     16.79,
+     20.3
+    ],
+    [
+     30.28,
+     37.7
+    ],
+    [
+     44.56,
+     50.6
+    ],
+    [
+     84.82,
+     72.2
+    ],
+    [
+     137.4,
+     87.6
+    ],
+    [
+     247.9,
+     107.0
+    ],
+    [
+     380.8,
+     120.0
+    ],
+    [
+     514.2,
+     128.0
+    ],
+    [
+     724.8,
+     133.0
+    ],
+    [
+     978.8,
+     132.0
+    ]
+   ],
+   "cond": "no DC bias, temperature not stated; parts of the curve below 7 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 18 figure LI0805H750R-10, curve 0 A",
+   "method": "digitized",
+   "uncertainty": "+-2.1 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_frequency_dc0p6A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     22.43,
+     8.27
+    ],
+    [
+     31.95,
+     10.6
+    ],
+    [
+     82.13,
+     25.3
+    ],
+    [
+     158.4,
+     43.2
+    ],
+    [
+     245.3,
+     55.6
+    ]
+   ],
+   "cond": "0.6 A DC, temperature not stated; parts of the curve below 7 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 18 figure LI0805H750R-10, curve 0.6 A",
+   "method": "digitized",
+   "uncertainty": "+-2.1 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_frequency_dc0p8A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     29.33,
+     7.08
+    ],
+    [
+     64.17,
+     15.6
+    ],
+    [
+     123.5,
+     27.6
+    ],
+    [
+     240.1,
+     45.0
+    ],
+    [
+     482.2,
+     70.8
+    ],
+    [
+     806.9,
+     93.9
+    ],
+    [
+     978.8,
+     100.0
+    ]
+   ],
+   "cond": "0.8 A DC, temperature not stated; parts of the curve below 7 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 18 figure LI0805H750R-10, curve 0.8 A",
+   "method": "digitized",
+   "uncertainty": "+-2.1 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_dc_bias": {
+   "x": "dc_bias_A",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.0,
+     77.6
+    ],
+    [
+     0.6,
+     31.0
+    ],
+    [
+     0.8,
+     23.1
+    ]
+   ],
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 18 figure LI0805H750R-10, curves read at 100 MHz",
+   "method": "digitized",
+   "uncertainty": "+-2.1 ohm (1.5% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "resistance_vs_frequency",
+   "reason": "the catalogue draws |Z| only"
+  },
+  {
+   "key": "reactance_vs_frequency",
+   "reason": "the catalogue draws |Z| only"
+  }
+ ],
+ "notes": [
+  "Curves of the figure not recorded because they could not be told apart or read around 100 MHz: 0.1 A, 0.2 A, 0.4 A.",
+  "Generated by partgen_laird_bead.py."
+ ]
+}

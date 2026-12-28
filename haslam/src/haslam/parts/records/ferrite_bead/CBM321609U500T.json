@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBM321609U500T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBM multilayer chip ferrite ultra-high-current bead, 50 ohm at 100 MHz, 5 A, 20 mohm maximum, 1206 (3216 metric)",
+ "family": "Fenghua CBM multilayer chip ferrite ultra-high-current bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d94ccfd2fa739b84e6eaab7c3967af93.pdf?productCode=C62708",
+   "retrieved": "2026-12-25",
+   "sha256": "3d8301c995e8a19fc7bb2a441d85d8e3a1ac6b9dedababa2f8dd732777bb096e",
+   "revision": "Fenghua \"Multilayer Chip Ferrite Ultra-High Current Beads\", CBM series, version A3 (2025-12-01), 30 pages (file of 2025-12)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 321609; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 37.5,
+   "typ": 50.0,
+   "max": 62.5,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 5 Electrical Characteristics, row CBM321609U500T"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 5 Electrical Characteristics, row CBM321609U500T"
+  },
+  "rated_current_A": {
+   "max": 5.0,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated; up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 5 Electrical Characteristics, row CBM321609U500T; meaning: p. 2 Rated current"
+  },
+  "rated_current_125C_A": {
+   "max": 1.0,
+   "cond": "DC, operating temperature 125 °C; straight line from 5 A at 85 °C",
+   "src": "sheet",
+   "loc": "p. 15 derating chart, line 5 A",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 321609"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 321609"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 321609"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     4.547,
+     4.86
+    ],
+    [
+     10.67,
+     7.49
+    ],
+    [
+     14.81,
+     9.74
+    ],
+    [
+     20.07,
+     13.2
+    ],
+    [
+     35.62,
+     24.4
+    ],
+    [
+     54.11,
+     34.1
+    ],
+    [
+     77.6,
+     43.4
+    ],
+    [
+     102.3,
+     50.7
+    ],
+    [
+     135.4,
+     57.9
+    ],
+    [
+     175.5,
+     64.4
+    ],
+    [
+     288.4,
+     78.2
+    ],
+    [
+     358.6,
+     85.2
+    ],
+    [
+     436.3,
+     91.7
+    ],
+    [
+     574.2,
+     100.0
+    ],
+    [
+     727.2,
+     106.0
+    ],
+    [
+     1000.0,
+     113.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 24 figure CBM321609U500T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.2 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     22.34,
+     4.83
+    ],
+    [
+     32.11,
+     8.13
+    ],
+    [
+     49.82,
+     15.7
+    ],
+    [
+     68.01,
+     22.7
+    ],
+    [
+     94.79,
+     31.8
+    ],
+    [
+     140.4,
+     43.2
+    ],
+    [
+     175.5,
+     49.7
+    ],
+    [
+     220.7,
+     56.3
+    ],
+    [
+     358.6,
+     72.6
+    ],
+    [
+     486.8,
+     84.6
+    ],
+    [
+     633.2,
+     94.3
+    ],
+    [
+     815.0,
+     102.0
+    ],
+    [
+     1000.0,
+     107.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 24 figure CBM321609U500T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.2 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     8.285,
+     4.86
+    ],
+    [
+     13.05,
+     7.72
+    ],
+    [
+     17.56,
+     10.7
+    ],
+    [
+     27.84,
+     18.0
+    ],
+    [
+     36.37,
+     22.8
+    ],
+    [
+     48.91,
+     27.7
+    ],
+    [
+     66.89,
+     32.6
+    ],
+    [
+     84.04,
+     35.6
+    ],
+    [
+     105.7,
+     37.9
+    ],
+    [
+     168.1,
+     40.9
+    ],
+    [
+     321.1,
+     44.3
+    ],
+    [
+     438.8,
+     44.4
+    ],
+    [
+     601.8,
+     41.4
+    ],
+    [
+     1000.0,
+     33.9
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 4.8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 24 figure CBM321609U500T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.2 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The fitted circuit (haslam.parts.bead) misses the |Z| curve by up to 32%.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

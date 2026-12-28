@@ -1,0 +1,173 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UA8252-AED",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Push-pull transformer for the SN6501 and SN6505B, center-tapped windings, ferrite (UA825x), turns 1:1.076, 900 µH, 11.5 V us, 2500 V between windings.",
+ "family": "Coilcraft UA825x, ferrite core, push-pull transformer for the SN6501 and SN6505B, center-tapped windings",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/4ec07077-995f-40dc-869e-e8eda6407197/ua825x.pdf",
+   "revision": "Document 1610-1 Revised 09/30/24",
+   "retrieved": "2026-12-25",
+   "sha256": "4b186f670aec18e7d0643508e2eba7f29de33f1010573740b4ff590cf19ce898"
+  }
+ ],
+ "package": {
+  "name": "SMT-6 (10.0 x 6.8 mm with the leads, UA825x)",
+  "lands_mm": [
+   [
+    "1",
+    -4.5625,
+    -2.54,
+    1.125,
+    0.96
+   ],
+   [
+    "2",
+    -4.5625,
+    0.0,
+    1.125,
+    0.96
+   ],
+   [
+    "3",
+    -4.5625,
+    2.54,
+    1.125,
+    0.96
+   ],
+   [
+    "6",
+    4.5625,
+    -2.54,
+    1.125,
+    0.96
+   ],
+   [
+    "5",
+    4.5625,
+    0.0,
+    1.125,
+    0.96
+   ],
+   [
+    "4",
+    4.5625,
+    2.54,
+    1.125,
+    0.96
+   ]
+  ],
+  "pins": {
+   "1": "primary a start (dot)",
+   "2": "primary tap",
+   "3": "primary b end",
+   "4": "secondary b end",
+   "5": "secondary tap",
+   "6": "secondary a start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: 10.0 mm max over the leads x 6.8 mm max, height 4.3 mm max; land pattern: 10.25 mm over all, 8.0 mm between the columns, pads 0.96 mm high, pitch 2.54 mm; pin 1 at the dot, the others as in the schematic, counted round the body"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary_a",
+    "1",
+    "2",
+    0.5
+   ],
+   [
+    "primary_b",
+    "2",
+    "3",
+    0.5
+   ],
+   [
+    "secondary_a",
+    "6",
+    "5",
+    0.538
+   ],
+   [
+    "secondary_b",
+    "5",
+    "4",
+    0.538
+   ]
+  ],
+  "measured": [
+   "primary_a",
+   "primary_b"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 1 to 3 with tap 2, secondary 6 to 4 with tap 5, dots at 1, 2, 6 and 5",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 900.0,
+   "cond": "primary, pins 1 to 3, 10 kHz, 0.05 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row UA8252-AED"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.35,
+   "cond": "pins 1 to 3, 100 kHz, 0.1 Vrms, secondary pins shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row UA8252-AED"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "Vrms, one minute, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 165.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 320.0,
+   "cond": "pins 1 to 3, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row UA8252-AED"
+  },
+  "dcr_secondary_mohm": {
+   "max": 360.0,
+   "cond": "pins 6 to 4, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row UA8252-AED"
+  },
+  "volt_time_V_us": {
+   "max": 11.5,
+   "cond": "primary, pins 1 to 3; the sheet does not say minimum or maximum",
+   "src": "ds",
+   "loc": "p. 1 table, row UA8252-AED"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "package.body_mm",
+   "reason": "The sheet gives 10.0 mm max over the leads x 6.8 mm max and a height of 4.3 mm max, no length of the body without the leads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

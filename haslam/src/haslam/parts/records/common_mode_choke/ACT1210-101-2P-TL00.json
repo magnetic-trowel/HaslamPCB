@@ -1,0 +1,793 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACT1210-101-2P-TL00",
+ "manufacturer": "TDK",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound chip, ferrite, for CAN bus and FlexRay (ACT1210), turns 1:1, 100 µH, 1500 mohm each winding, 0.15 A.",
+ "family": "TDK ACT1210, wire-wound chip, ferrite, for CAN bus and FlexRay",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/93a0d214b62001041db87c4bd5f88509.pdf?productCode=C95572",
+   "revision": "20221024",
+   "retrieved": "2026-12-25",
+   "sha256": "1240ae2ed28db1595c5d2624fd038a65a5fe498f141b1bda71457472422b76e7",
+   "note": "copy of the maker's sheet kept by LCSC under C95572"
+  }
+ ],
+ "package": {
+  "name": "1210 (3.2 x 2.5 mm, ACT1210)",
+  "body_mm": [
+   3.2,
+   2.5,
+   2.5
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.525,
+    -0.5,
+    1.05,
+    0.6
+   ],
+   [
+    "4",
+    1.525,
+    -0.5,
+    1.05,
+    0.6
+   ],
+   [
+    "3",
+    1.525,
+    0.5,
+    1.05,
+    0.6
+   ],
+   [
+    "2",
+    -1.525,
+    0.5,
+    1.05,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawing: 3.2 +-0.2 x 2.5 +-0.2 mm, 3.9 mm max over the terminals, height 2.5 mm max; land pattern: 4.1 x 1.6 mm over all, 2.0 mm and 0.4 mm between the pads; pins numbered in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 3 circuit diagram: 1 to 4 and 2 to 3, \"no polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 1500.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT1210-101-2P-TL00"
+  },
+  "rated_current_A": {
+   "max": 0.15,
+   "cond": "DC, up to 125 C ambient; less above",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT1210-101-2P-TL00"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "leakage_inductance_uH": {
+   "typ": 0.13,
+   "cond": "stray inductance, 100 kHz, 100 mV",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT1210-101-2P-TL00"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_10MHz_ohm": {
+   "min": 2200.0,
+   "typ": 5100.0,
+   "cond": "10 MHz, 100 mV",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT1210-101-2P-TL00"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 100.0,
+   "cond": "each winding, 100 kHz, 100 mV",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT1210-101-2P-TL00"
+  },
+  "common_mode_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 50,
+   "cond": "each winding, 100 kHz, 100 mV",
+   "src": "ds",
+   "loc": "p. 1 table, row ACT1210-101-2P-TL00"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.99899,
+     476.8
+    ],
+    [
+     1.2701,
+     613.1
+    ],
+    [
+     1.3556,
+     654.9
+    ],
+    [
+     1.5911,
+     772.7
+    ],
+    [
+     1.6153,
+     784.7
+    ],
+    [
+     1.8958,
+     925.9
+    ],
+    [
+     2.1378,
+     1042.0
+    ],
+    [
+     2.3274,
+     1133.0
+    ],
+    [
+     2.4965,
+     1214.0
+    ],
+    [
+     2.801,
+     1359.0
+    ],
+    [
+     3.1586,
+     1521.0
+    ],
+    [
+     3.4219,
+     1644.0
+    ],
+    [
+     3.8203,
+     1823.0
+    ],
+    [
+     4.5516,
+     2139.0
+    ],
+    [
+     4.9555,
+     2313.0
+    ],
+    [
+     5.8458,
+     2658.0
+    ],
+    [
+     6.2081,
+     2809.0
+    ],
+    [
+     7.4335,
+     3293.0
+    ],
+    [
+     7.4707,
+     3306.0
+    ],
+    [
+     9.7891,
+     4142.0
+    ],
+    [
+     10.605,
+     4454.0
+    ],
+    [
+     12.699,
+     5215.0
+    ],
+    [
+     12.827,
+     5262.0
+    ],
+    [
+     15.283,
+     6019.0
+    ],
+    [
+     17.582,
+     6905.0
+    ],
+    [
+     20.95,
+     8018.0
+    ],
+    [
+     22.024,
+     8524.0
+    ],
+    [
+     23.86,
+     9228.0
+    ],
+    [
+     25.336,
+     9740.0
+    ],
+    [
+     29.588,
+     11120.0
+    ],
+    [
+     31.263,
+     11570.0
+    ],
+    [
+     37.064,
+     13640.0
+    ],
+    [
+     41.376,
+     14930.0
+    ],
+    [
+     46.663,
+     16060.0
+    ],
+    [
+     51.058,
+     16470.0
+    ],
+    [
+     56.716,
+     16460.0
+    ],
+    [
+     69.288,
+     15190.0
+    ],
+    [
+     72.483,
+     14410.0
+    ],
+    [
+     75.437,
+     14220.0
+    ],
+    [
+     78.521,
+     13240.0
+    ],
+    [
+     81.735,
+     13170.0
+    ],
+    [
+     92.163,
+     11290.0
+    ],
+    [
+     92.626,
+     11220.0
+    ],
+    [
+     99.857,
+     10320.0
+    ],
+    [
+     104.45,
+     9997.0
+    ],
+    [
+     117.18,
+     8612.0
+    ],
+    [
+     130.18,
+     7591.0
+    ],
+    [
+     156.67,
+     6102.0
+    ],
+    [
+     157.45,
+     6071.0
+    ],
+    [
+     184.8,
+     5114.0
+    ],
+    [
+     206.31,
+     4501.0
+    ],
+    [
+     219.09,
+     4213.0
+    ],
+    [
+     248.28,
+     3660.0
+    ],
+    [
+     249.52,
+     3638.0
+    ],
+    [
+     282.8,
+     3202.0
+    ],
+    [
+     333.59,
+     2681.0
+    ],
+    [
+     335.26,
+     2667.0
+    ],
+    [
+     393.49,
+     2240.0
+    ],
+    [
+     397.44,
+     2217.0
+    ],
+    [
+     492.86,
+     1766.0
+    ],
+    [
+     495.34,
+     1758.0
+    ],
+    [
+     578.49,
+     1622.0
+    ],
+    [
+     675.59,
+     1342.0
+    ],
+    [
+     682.42,
+     1325.0
+    ],
+    [
+     739.26,
+     1203.0
+    ],
+    [
+     829.52,
+     1043.0
+    ],
+    [
+     842.05,
+     1023.0
+    ],
+    [
+     930.68,
+     900.0
+    ],
+    [
+     935.36,
+     894.6
+    ],
+    [
+     997.56,
+     842.0
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ACT1210-101-2P-TL00",
+   "uncertainty": "read from the vector drawing to 0.3% of the frame height, 2.9% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     0.99792,
+     2.67
+    ],
+    [
+     1.8197,
+     2.965
+    ],
+    [
+     2.2228,
+     3.123
+    ],
+    [
+     2.718,
+     3.372
+    ],
+    [
+     3.3212,
+     3.711
+    ],
+    [
+     3.6705,
+     3.918
+    ],
+    [
+     5.1028,
+     4.797
+    ],
+    [
+     5.2063,
+     4.863
+    ],
+    [
+     7.6176,
+     6.41
+    ],
+    [
+     7.6942,
+     6.459
+    ],
+    [
+     10.283,
+     8.047
+    ],
+    [
+     10.596,
+     8.228
+    ],
+    [
+     13.47,
+     9.875
+    ],
+    [
+     14.888,
+     10.64
+    ],
+    [
+     20.307,
+     13.34
+    ],
+    [
+     21.137,
+     13.73
+    ],
+    [
+     26.884,
+     16.39
+    ],
+    [
+     27.985,
+     16.88
+    ],
+    [
+     35.244,
+     20.13
+    ],
+    [
+     38.184,
+     21.44
+    ],
+    [
+     45.715,
+     24.8
+    ],
+    [
+     54.712,
+     28.86
+    ],
+    [
+     62.377,
+     32.34
+    ],
+    [
+     66.939,
+     34.42
+    ],
+    [
+     81.853,
+     41.52
+    ],
+    [
+     83.509,
+     42.36
+    ],
+    [
+     99.97,
+     50.95
+    ],
+    [
+     110.41,
+     56.91
+    ],
+    [
+     121.87,
+     63.96
+    ],
+    [
+     133.29,
+     71.62
+    ],
+    [
+     138.66,
+     75.61
+    ],
+    [
+     159.0,
+     92.54
+    ],
+    [
+     180.57,
+     116.7
+    ],
+    [
+     188.24,
+     126.8
+    ],
+    [
+     203.93,
+     152.7
+    ],
+    [
+     220.14,
+     188.1
+    ],
+    [
+     223.57,
+     197.8
+    ],
+    [
+     236.63,
+     237.8
+    ],
+    [
+     255.6,
+     312.8
+    ],
+    [
+     260.44,
+     331.1
+    ],
+    [
+     268.85,
+     352.1
+    ],
+    [
+     278.12,
+     351.3
+    ],
+    [
+     286.29,
+     330.1
+    ],
+    [
+     288.74,
+     320.8
+    ],
+    [
+     302.15,
+     262.3
+    ],
+    [
+     315.78,
+     207.5
+    ],
+    [
+     332.2,
+     159.1
+    ],
+    [
+     340.13,
+     141.0
+    ],
+    [
+     343.59,
+     133.9
+    ],
+    [
+     355.47,
+     112.9
+    ],
+    [
+     377.97,
+     82.97
+    ],
+    [
+     384.47,
+     76.17
+    ],
+    [
+     397.73,
+     64.16
+    ],
+    [
+     416.43,
+     50.47
+    ],
+    [
+     426.28,
+     44.46
+    ],
+    [
+     431.77,
+     41.41
+    ],
+    [
+     459.08,
+     28.85
+    ],
+    [
+     470.96,
+     24.92
+    ],
+    [
+     477.52,
+     23.25
+    ],
+    [
+     484.65,
+     21.8
+    ],
+    [
+     492.46,
+     20.56
+    ],
+    [
+     502.24,
+     19.61
+    ],
+    [
+     511.76,
+     19.34
+    ],
+    [
+     520.97,
+     19.62
+    ],
+    [
+     529.83,
+     20.32
+    ],
+    [
+     546.25,
+     22.69
+    ],
+    [
+     568.64,
+     27.49
+    ],
+    [
+     595.59,
+     34.4
+    ],
+    [
+     615.37,
+     40.1
+    ],
+    [
+     641.67,
+     48.14
+    ],
+    [
+     667.48,
+     56.63
+    ],
+    [
+     694.8,
+     66.46
+    ],
+    [
+     756.34,
+     92.79
+    ],
+    [
+     790.31,
+     110.7
+    ],
+    [
+     822.04,
+     130.5
+    ],
+    [
+     845.72,
+     145.7
+    ],
+    [
+     859.25,
+     152.7
+    ],
+    [
+     873.58,
+     157.7
+    ],
+    [
+     888.44,
+     159.6
+    ],
+    [
+     903.53,
+     157.2
+    ],
+    [
+     918.56,
+     149.8
+    ],
+    [
+     953.53,
+     122.2
+    ],
+    [
+     1000.8,
+     83.83
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, ACT1210-101-2P-TL00, normal mode",
+   "uncertainty": "read from the vector drawing to 0.3% of the frame height, 2.9% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives an insulation resistance at the rated voltage but no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TYS60454R7M-10",
+ "manufacturer": "Laird",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % magnetically shielded ferrite wire wound power inductor (Laird TYS6045), 6 × 6 × 4.7 mm (height max), DCR 26/33.8 mΩ typ/max, Isat at 30 % drop 4.97 A, Irms at 40 °C rise 3.3 A; saturation and heating curves from the sheet.",
+ "family": "Laird TYS6045, low profile SMT power inductor, magnetic shielded, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.laird.com/sites/default/files/tys6045-series-datasheet.pdf",
+   "revision": "Laird TYS6045 series data sheet, Rev: A",
+   "retrieved": "2026-12-25",
+   "sha256": "907ab7fed10ce4b54126d54d3738d14bb8a502807a985bb7cc38d542e813f5d0"
+  }
+ ],
+ "package": {
+  "name": "6045 (6 x 6 mm, TYS6045)",
+  "body_mm": [
+   6.0,
+   6.0,
+   4.7
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.15,
+    0,
+    1.8,
+    5.7
+   ],
+   [
+    2,
+    2.15,
+    0,
+    1.8,
+    5.7
+   ]
+  ],
+  "loc": "p. 2 Mechanical & Dimensions: 6 × 6 mm nominal, height 4.7 mm max (body_mm: height maximum) and land pattern G, H, T (the terminal axis is put on x); land pattern: two 1.8 × 5.7 mm pads, 6.1 mm overall, 2.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, INDUCTANCE (uH)",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, General Specification below the table",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, General Specification below the table",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 26.0,
+   "max": 33.8,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, DCR(mΩ) TYP and Max",
+   "cond": "measuring temperature not stated",
+   "shared_as": "ASPI-6045S-4R7M-T"
+  },
+  "isat_A": {
+   "typ": 4.97,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Isat(A) Typ.",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 3.3,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Irms(A) Typ.",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; typical PCB in still air",
+   "shared_as": "ASPI-6045S-4R7M-T"
+  },
+  "srf_MHz": {
+   "typ": 24.0,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, SRF MHz",
+   "cond": "self-resonant frequency; column not marked typ or min"
+  },
+  "isat_30pct_A": {
+   "typ": 4.97,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Isat(A) Typ.",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 3.3,
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Irms(A) Typ.",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; typical PCB in still air"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Isat(A) Typ."
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Irms(A) Typ."
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications",
+   "cond": "including self-heating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Electrical Specifications",
+   "cond": "including self-heating"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     4.97,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 3, specification table, row TYS60454R7M-10, Isat(A) Typ.",
+   "method": "table",
+   "same_as": "ASPI-6045S-4R7M-T"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.65
+    ],
+    [
+     0.8802,
+     4.609
+    ],
+    [
+     1.635,
+     4.538
+    ],
+    [
+     2.264,
+     4.452
+    ],
+    [
+     3.332,
+     4.264
+    ],
+    [
+     4.024,
+     4.13
+    ],
+    [
+     5.03,
+     3.89
+    ],
+    [
+     6.413,
+     3.596
+    ],
+    [
+     8.041,
+     3.201
+    ]
+   ],
+   "cond": "DC bias; the figure states no temperature; the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel TYS60454R7M-10, blue curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.048 µH and ±0.064 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 8.041 A, 3.201 µH (31.2% below its own 0 A value of 4.65 µH, which is -1.1% from nominal). 10 % below at 3.75 A. 20 % below at 5.85 A. 30 % below at 7.83 A. At the table's saturation current (4.97 A for 30 %) the curve is 16.1% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.7041,
+     3.06
+    ],
+    [
+     1.157,
+     5.79
+    ],
+    [
+     1.509,
+     8.32
+    ],
+    [
+     1.961,
+     11.9
+    ],
+    [
+     2.213,
+     14.1
+    ],
+    [
+     2.415,
+     16.2
+    ],
+    [
+     2.616,
+     18.6
+    ],
+    [
+     2.867,
+     21.9
+    ],
+    [
+     3.471,
+     30.8
+    ],
+    [
+     4.074,
+     40.7
+    ],
+    [
+     4.619,
+     50.4
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 4, panel TYS60454R7M-10, red curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.4 °C and ±0.064 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 4.619 A, 50.4 °C. The 0 A point is definitional. At the table's heating current (3.3 A for 40 °C) the curve shows 28.2 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "irms_A",
+    "temperature_rise_vs_current"
+   ],
+   "says": "At the table's heating current (3.3 A, defined at 40 °C rise) the plotted temperature rise is 28.2 °C.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  },
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (4.97 A, defined at 30 % drop) the plotted curve is 16.1% below its own 0 A value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "Equal to the table of another maker: dcr_mohm, irms_A, inductance_drop_vs_current as ASPI-6045S-4R7M-T (Abracon). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as).",
+  "Inductance test: page 1 says 1 MHz, the specification below the table 100 kHz, 1 Vrms; the latter is used."
+ ]
+}

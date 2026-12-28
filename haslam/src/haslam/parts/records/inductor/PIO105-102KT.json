@@ -1,0 +1,141 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIO105-102KT",
+ "manufacturer": "Fenghua (FH)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1000 µH ±10 % unshielded ferrite drum core power inductor (Fenghua (FH) PIO105), 10 × 9 × 5.7 mm (height max), DCR 2600 mΩ max, Isat at 10 % drop 0.3 A; table values only.",
+ "family": "Fenghua (FH) PIO105, unshielded SMD power inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a168923ee1ffb361df5185061c4dc01.pdf?productCode=C316438",
+   "revision": "Fenghua PIO series, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "b1032ee13e32da9bc11035e485fc4b031d733afc5081821b952eea17abe718bc"
+  }
+ ],
+ "package": {
+  "name": "105 (10 x 9 mm, PIO105)",
+  "body_mm": [
+   10.0,
+   9.0,
+   5.7
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.125,
+    0,
+    3.75,
+    9.5
+   ],
+   [
+    2,
+    3.125,
+    0,
+    3.75,
+    9.5
+   ]
+  ],
+  "loc": "Shape and dimensions table, PIO series, PIO105: 10 × 9 mm, height 5.4 ±0.3 mm (body_mm: height maximum); land pattern: two 3.75 × 9.5 mm pads, 10 mm overall, 2.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1000.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, L",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 2600.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "isat_10pct_A": {
+   "typ": 0.3,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, Isat"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.3,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 7, specification table, row PIO105-102KT, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives the saturation current only, no heating current."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

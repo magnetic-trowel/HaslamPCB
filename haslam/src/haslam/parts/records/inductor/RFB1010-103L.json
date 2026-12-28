@@ -1,0 +1,248 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFB1010-103L",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10000 µH ±10 % unshielded ferrite drum core radial leaded power inductor (Coilcraft RFB1010), 11 × 11 × 11.5 mm (height max), DCR 19000 mΩ max, Isat at 10 % drop 0.19 A, Irms at 40 °C rise 0.18 A; saturation curve from the sheet.",
+ "family": "Coilcraft RFB1010, RFB series radial leaded power inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/aee5a84a-474c-4ccb-9d99-e17757a0098a/rfb.pdf",
+   "revision": "Coilcraft Document 277A, Revised 07/03/25",
+   "retrieved": "2026-12-25",
+   "sha256": "e99da6762f47020a7a7baf0b76730220c6fe8d0c823ddd99f27f3758eb2d7a5b"
+  }
+ ],
+ "package": {
+  "name": "radial (11 mm diameter, RFB1010)",
+  "body_mm": [
+   11.0,
+   11.0,
+   11.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing, RFB1010: radial leaded, diameter 11 mm max, height 11.5 mm max, lead pitch 6 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10000.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Inductance",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, note 2",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, note 2",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 19000.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, DCR max",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 0.19,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 0.18,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Irms 40 °C rise",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "srf_MHz": {
+   "typ": 0.6,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, SRF typ",
+   "cond": "self-resonant frequency; typical"
+  },
+  "irms_20K_rise_A": {
+   "typ": 0.13,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Irms 20 °C rise",
+   "cond": "DC current for a temperature rise of 20 °C, at 25 °C"
+  },
+  "isat_10pct_A": {
+   "typ": 0.19,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.18,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Irms 40 °C rise",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Irms 40 °C rise"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature (above 85 °C with derated current)",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature (above 85 °C with derated current)",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature (above 85 °C with derated current)",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.19,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-103L, Isat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     10690.0
+    ],
+    [
+     0.01001,
+     10690.0
+    ],
+    [
+     0.1396,
+     10030.0
+    ],
+    [
+     0.1572,
+     10050.0
+    ],
+    [
+     0.1739,
+     10020.0
+    ],
+    [
+     0.1892,
+     9937.0
+    ],
+    [
+     0.203,
+     9798.0
+    ],
+    [
+     0.215,
+     9605.0
+    ],
+    [
+     0.2252,
+     9361.0
+    ],
+    [
+     0.2336,
+     9068.0
+    ],
+    [
+     0.2406,
+     8730.0
+    ],
+    [
+     0.2463,
+     8352.0
+    ],
+    [
+     0.251,
+     7939.0
+    ],
+    [
+     0.2635,
+     6550.0
+    ],
+    [
+     0.2686,
+     6059.0
+    ],
+    [
+     0.2749,
+     5565.0
+    ],
+    [
+     0.2831,
+     5074.0
+    ]
+   ],
+   "cond": "DC bias; typical; temperature not stated in the figure",
+   "src": "ds",
+   "loc": "p. 4, Typical L vs Current, the curve labelled 10000 µH",
+   "method": "digitized",
+   "uncertainty": "±6.9% of the inductance and ±4.1% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.2831 A, 5074 µH (52.6% below its own low-current value of 1.069e+04 µH, which is +6.9% from nominal). The figure's current axis is logarithmic and starts at 0.01 A; the 0 A point repeats the value there. 10 % below at 0.214 A. 20 % below at 0.243 A. 30 % below at 0.255 A. At the table's saturation current (0.19 A for 10 %, typical column) the curve is 7.1% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws L against frequency for a few values."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

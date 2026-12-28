@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ERTJ1VR103J",
+ "manufacturer": "Panasonic",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "ERTJ1VR103J: NTC thermistor for sensing, chip, 10 kohm, B 4250 K, 0603.",
+ "family": "Panasonic ERTJ, multilayer chip NTC thermistor",
+ "variants": [
+  {
+   "mpn": "ERTJ1VG103FA",
+   "note": "own record"
+  },
+  {
+   "mpn": "ERTJ0EG103FA",
+   "note": "own record"
+  },
+  {
+   "mpn": "ERTJ1VR103J",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AUA0000/AUA0000C8.pdf",
+   "revision": "5-Jun-26",
+   "retrieved": "2026-12-25",
+   "sha256": "d57df18b4ee7e4165eba31ecbb205ba50d8389abcc224481eda50ae97bbebd82"
+  }
+ ],
+ "package": {
+  "name": "0603",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimensions, size column, no height"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 5.0,
+   "min": -5.0,
+   "cond": "25 C, by its code",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 4250.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "b25_85_K": {
+   "typ": 4300.0,
+   "cond": "25 to 85 C, for reference",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 2.0,
+   "min": -2.0,
+   "cond": "b25_50_K",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 3.0,
+   "cond": "glass epoxy board, 1.6 mm",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "resistance_vs_temperature": {
+   "x": "T_C",
+   "y": "resistance_kohm",
+   "points": [
+    [
+     -40.0,
+     431.0
+    ],
+    [
+     -35.0,
+     304.5
+    ],
+    [
+     -30.0,
+     217.6
+    ],
+    [
+     -25.0,
+     157.3
+    ],
+    [
+     -20.0,
+     114.8
+    ],
+    [
+     -15.0,
+     84.66
+    ],
+    [
+     -10.0,
+     63.0
+    ],
+    [
+     -5.0,
+     47.3
+    ],
+    [
+     0.0,
+     35.82
+    ],
+    [
+     5.0,
+     27.34
+    ],
+    [
+     10.0,
+     21.02
+    ],
+    [
+     15.0,
+     16.29
+    ],
+    [
+     20.0,
+     12.72
+    ],
+    [
+     25.0,
+     10.0
+    ],
+    [
+     30.0,
+     7.921
+    ],
+    [
+     35.0,
+     6.315
+    ],
+    [
+     40.0,
+     5.067
+    ],
+    [
+     45.0,
+     4.09
+    ],
+    [
+     50.0,
+     3.319
+    ],
+    [
+     55.0,
+     2.709
+    ],
+    [
+     60.0,
+     2.222
+    ],
+    [
+     65.0,
+     1.832
+    ],
+    [
+     70.0,
+     1.518
+    ],
+    [
+     75.0,
+     1.264
+    ],
+    [
+     80.0,
+     1.057
+    ],
+    [
+     85.0,
+     0.8873
+    ],
+    [
+     90.0,
+     0.7468
+    ],
+    [
+     95.0,
+     0.6307
+    ],
+    [
+     100.0,
+     0.5353
+    ],
+    [
+     105.0,
+     0.4568
+    ],
+    [
+     110.0,
+     0.3918
+    ],
+    [
+     115.0,
+     0.3374
+    ],
+    [
+     120.0,
+     0.2916
+    ],
+    [
+     125.0,
+     0.2527
+    ]
+   ],
+   "cond": "zero power, centre value",
+   "method": "computed",
+   "loc": "p. 5 ratio to the resistance at 25 C",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "The maker no longer recommends this series for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "time_constant_s",
+   "reason": "The sheet gives no time constant."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives a range of sizes only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

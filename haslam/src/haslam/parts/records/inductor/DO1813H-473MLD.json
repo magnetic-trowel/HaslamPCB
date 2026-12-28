@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DO1813H-473MLD",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "48.1 µH ±20 % unshielded ferrite drum core power inductor (Coilcraft DO1813H), 8.89 × 6.1 × 5 mm (height max), DCR 470 mΩ max, Isat at 30 % drop 0.87 A, Irms at 40 °C rise 0.72 A; saturation curve from the sheet.",
+ "family": "Coilcraft DO1813H, SMT power inductor, ferrite drum core on a base",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/eceb5548-303f-4cbf-872a-303f3b222949/do1813h.pdf",
+   "revision": "Coilcraft Document 207-1 and -2, Revised 08/05/15",
+   "retrieved": "2026-12-24",
+   "sha256": "c730bf0004e3082ee22487193f4cd3bbb4e8c0b4c917559ecf708a3524da52b6"
+  }
+ ],
+ "package": {
+  "name": "1813 (8.89 x 6.1 mm, DO1813H)",
+  "body_mm": [
+   8.89,
+   6.1,
+   5.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.49,
+    0,
+    1.91,
+    4.06
+   ],
+   [
+    2,
+    3.49,
+    0,
+    1.91,
+    4.06
+   ]
+  ],
+  "loc": "p. 2 drawing and Recommended Land Pattern: 8.89 mm max × 6.10 mm max, height 5.0 mm max (body_mm: height maximum); land pattern: two 1.91 × 4.06 mm pads, 8.89 mm overall, 5.07 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 48.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, L",
+   "cond": "100 kHz, 0.25 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Inductance, tolerance",
+   "cond": "100 kHz, 0.25 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, note 2",
+   "cond": "0.25 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.25,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, note 2",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 470.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, DCR max",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 0.87,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 0.72,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "srf_MHz": {
+   "typ": 15.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, SRF typ",
+   "cond": "self-resonant frequency; typical"
+  },
+  "isat_30pct_A": {
+   "typ": 0.87,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.72,
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Irms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Irms"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature",
+   "cond": "with Irms current"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Maximum part temperature",
+   "cond": "part temperature = ambient + self-heating"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.87,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, specification table, row DO1813H-473MLD, Isat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     45.76
+    ],
+    [
+     0.5949,
+     45.76
+    ],
+    [
+     0.6225,
+     45.72
+    ],
+    [
+     0.6779,
+     45.16
+    ],
+    [
+     0.7056,
+     44.65
+    ],
+    [
+     0.7604,
+     43.19
+    ],
+    [
+     0.7874,
+     42.25
+    ],
+    [
+     0.84,
+     40.01
+    ],
+    [
+     0.8655,
+     38.72
+    ],
+    [
+     0.9143,
+     35.87
+    ],
+    [
+     0.9597,
+     32.75
+    ],
+    [
+     1.001,
+     29.45
+    ]
+   ],
+   "cond": "DC bias; typical; temperature not stated in the figure",
+   "src": "ds",
+   "loc": "p. 2, Typical L vs Current, the curve labelled 48.1 µH",
+   "method": "digitized",
+   "uncertainty": "±5.5% of the inductance and ±4.1% of the current: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 1.001 A, 29.45 µH (35.6% below its own low-current value of 45.76 µH, which is -4.9% from nominal). The figure's current axis is logarithmic and starts at 0.01 A; the 0 A point repeats the value there. 10 % below at 0.814 A. 20 % below at 0.902 A. 30 % below at 0.969 A. At the table's saturation current (0.87 A for 30 %, typical column) the curve is 15.9% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws L against frequency for a few values."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (0.87 A, defined at 30 % drop) the plotted curve is 15.9% below its own low-current value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ],
+ "notes": [
+  "The part number carries the rounded reference inductance (L ref); inductance_uH is the table's typical value."
+ ]
+}

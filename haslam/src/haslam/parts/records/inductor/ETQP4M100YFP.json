@@ -1,0 +1,183 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ETQP4M100YFP",
+ "manufacturer": "Panasonic",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % magnetically shielded metal composite power choke coil, automotive grade (Panasonic PCC-M0540M), 5.5 × 5 × 4 mm (height max), DCR 95/104.5 mΩ typ/max, Isat at 30 % drop 3.9 A, Irms at 40 °C rise 2.5 A; table values only.",
+ "family": "Panasonic PCC-M0540M, high saturation M series, power choke coil (automotive grade), metal composite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/AGL0000/AGL0000C59.pdf",
+   "revision": "Panasonic AGL0000C59, 6-Nov-26",
+   "retrieved": "2026-12-25",
+   "sha256": "9588ab7f81de0a016f2282e1098c8a64bf20a571667325c0b99176ea69ee916f"
+  }
+ ],
+ "package": {
+  "name": "0540 (5.5 x 5 mm, PCC-M0540M)",
+  "body_mm": [
+   5.5,
+   5.0,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.35,
+    0,
+    2.5,
+    3.6
+   ],
+   [
+    2,
+    2.35,
+    0,
+    2.5,
+    3.6
+   ]
+  ],
+  "loc": "Dimensions page, PCC-M0540M: 5.5 × 5 mm, height 4 mm max (body_mm: height maximum); Recommended land pattern page; land pattern: two 2.5 × 3.6 mm pads, 7.2 mm overall, 2.2 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Inductance L0",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, note *1",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "typ": 95.0,
+   "max": 104.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, DCR Typ. (max.)",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 3.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △L = -30 %",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_A": {
+   "typ": 2.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △T = 40 K, in brackets",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; 4-layer FR4 board, 1.6 mm (condition A), note *3"
+  },
+  "irms_40K_rise_multilayer_board_A": {
+   "typ": 3.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △T = 40 K",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; multilayer board with high heat dissipation (condition B), note *2"
+  },
+  "isat_30pct_A": {
+   "typ": 3.9,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △L = -30 %",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 2.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △T = 40 K, in brackets",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; typical; 4-layer FR4 board, 1.6 mm (condition A), note *3"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △L = -30 %"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △T = 40 K, in brackets"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Temperature rating",
+   "cond": "case temperature, including self-temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "src": "ds",
+   "loc": "p. 1 Temperature rating",
+   "cond": "case temperature, including self-temperature rise"
+  },
+  "thermal_resistance_K_W": {
+   "typ": 48.0,
+   "src": "ds",
+   "loc": "note *2 below the table",
+   "cond": "approximate; multilayer board with high heat dissipation (condition B)"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.9,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 2, specification table, row ETQP4M100YFP, Rated current △L = -30 %",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet prints the L against current panel of this part as a picture; it was not read. Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet prints the temperature rise panel of this part as a picture; it was not read."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The catalogue gives no core-loss or AC-resistance data."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The code in the part number is rounded; inductance_uH is the table's L0."
+ ]
+}

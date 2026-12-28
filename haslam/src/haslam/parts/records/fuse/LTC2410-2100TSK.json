@@ -1,0 +1,143 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2410-2100TSK",
+ "manufacturer": "LUTE",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "LTC2410-2100TSK: fuse, time lag, ceramic body with caps, 10 A, 125 V, 2410.",
+ "family": "LUTE LTC2410TSK, 2410 time lag fuse",
+ "variants": [
+  {
+   "mpn": "LTC2410-1100TSK",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC2410-1200TSK",
+   "note": "own record"
+  },
+  {
+   "mpn": "LTC2410-2100TSK",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1763b7f6a681aa1ca8694eb41151b81b.pdf?productCode=C54824494",
+   "revision": "Revision 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "6210740881c8a5adf6d56bc29019c4a12005f9c038e1d94574062cdc5b6a6950",
+   "note": "copy of the maker's sheet kept by LCSC under C54824494"
+  }
+ ],
+ "package": {
+  "name": "2410",
+  "body_mm": [
+   6.3,
+   2.6,
+   2.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    0,
+    2.5,
+    3.0
+   ],
+   [
+    2,
+    2.75,
+    0,
+    2.5,
+    3.0
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 2.5 3.0 3.0 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 10.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 125.0,
+   "cond": "DC and AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 100.0,
+   "cond": "125 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 4.0,
+   "max": 5.3,
+   "cond": "cold",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "drop_mV": {
+   "min": 51.0,
+   "max": 66.0,
+   "cond": "at the rated current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 130.0,
+   "cond": "melting",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 120.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The axes of the figure could not be read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

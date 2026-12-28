@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FBMH3216HM221NTV",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden FBMH chip bead for power lines, 220 ohm at 100 MHz, 4 A, 20 mohm maximum, 1206 (3216 metric)",
+ "family": "Taiyo Yuden FB series M type chip bead for power lines, FBMH, material HM",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ae371c50a977fe05dd38f2651b631d38.pdf?productCode=C515365",
+   "retrieved": "2026-12-24",
+   "sha256": "114d376d1fa60467ccd35764628b61a3f669d59a85c41328c107bbf22f07d9c3",
+   "revision": "Taiyo Yuden catalogue section \"Chip bead inductors for power lines (FB series M type)\", hq_chipbeads_e-E07R01"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.8
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.8,
+    0,
+    1.4,
+    2.0
+   ],
+   [
+    2,
+    1.8,
+    0,
+    1.4,
+    2.0
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 recommended land patterns, row FB MH3216: pads A 1.4 long and C 2 wide, gap B 2.2 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 154.0,
+   "typ": 220.0,
+   "max": 286.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 5 part number table, row FB MH3216HM221NTV"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 5 part number table, row FB MH3216HM221NTV"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "cond": "DC, current that heats the bead by 40 °C; ambient up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 5 part number table, row FB MH3216HM221NTV, and the note under the table; p. 9 derating chart"
+  },
+  "rated_current_125C_A": {
+   "max": 2.0,
+   "cond": "DC, ambient temperature 125 °C; the chart ends there at 50 % of the rated current",
+   "src": "sheet",
+   "loc": "p. 9 \"Derating of rated current\"",
+   "method": "computed"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self-heating included; the operating environment is limited to 85 °C on the same page",
+   "src": "sheet",
+   "loc": "p. 3 \"Operating Temp.\""
+  },
+  "srf_MHz": {
+   "typ": 736.0,
+   "cond": "frequency of the largest |Z|, 309 ohm",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH3216HM221NTV, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 306.0,
+   "cond": "1 GHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH3216HM221NTV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)"
+  },
+  "body_length_mm": {
+   "min": 2.9,
+   "typ": 3.2,
+   "max": 3.5,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MH3216"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MH3216"
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 external dimensions, row FB MH3216"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     3.114,
+     14.3
+    ],
+    [
+     4.642,
+     21.2
+    ],
+    [
+     6.918,
+     31.8
+    ],
+    [
+     10.47,
+     47.6
+    ],
+    [
+     13.39,
+     60.3
+    ],
+    [
+     19.65,
+     85.4
+    ],
+    [
+     28.84,
+     117.0
+    ],
+    [
+     35.75,
+     137.0
+    ],
+    [
+     43.65,
+     156.0
+    ],
+    [
+     55.8,
+     178.0
+    ],
+    [
+     63.1,
+     188.0
+    ],
+    [
+     74.7,
+     201.0
+    ],
+    [
+     95.5,
+     218.0
+    ],
+    [
+     153.7,
+     245.0
+    ],
+    [
+     236.2,
+     269.0
+    ],
+    [
+     341.5,
+     288.0
+    ],
+    [
+     450.1,
+     300.0
+    ],
+    [
+     575.4,
+     306.0
+    ],
+    [
+     735.6,
+     309.0
+    ],
+    [
+     969.8,
+     307.0
+    ],
+    [
+     1240.0,
+     300.0
+    ],
+    [
+     1561.0,
+     290.0
+    ],
+    [
+     1935.0,
+     275.0
+    ],
+    [
+     2291.0,
+     260.0
+    ],
+    [
+     3020.0,
+     232.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 14 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH3216HM221NTV, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     13.25,
+     14.2
+    ],
+    [
+     19.95,
+     29.9
+    ],
+    [
+     23.94,
+     41.0
+    ],
+    [
+     30.87,
+     60.6
+    ],
+    [
+     38.06,
+     81.2
+    ],
+    [
+     49.72,
+     113.0
+    ],
+    [
+     70.45,
+     153.0
+    ],
+    [
+     85.63,
+     173.0
+    ],
+    [
+     104.1,
+     192.0
+    ],
+    [
+     139.3,
+     216.0
+    ],
+    [
+     168.5,
+     232.0
+    ],
+    [
+     199.3,
+     244.0
+    ],
+    [
+     291.8,
+     272.0
+    ],
+    [
+     391.3,
+     291.0
+    ],
+    [
+     522.2,
+     304.0
+    ],
+    [
+     655.5,
+     308.0
+    ],
+    [
+     827.9,
+     307.0
+    ],
+    [
+     1071.0,
+     297.0
+    ],
+    [
+     1272.0,
+     286.0
+    ],
+    [
+     1533.0,
+     269.0
+    ],
+    [
+     1858.0,
+     246.0
+    ],
+    [
+     2375.0,
+     209.0
+    ],
+    [
+     2612.0,
+     194.0
+    ],
+    [
+     2670.0,
+     188.0
+    ],
+    [
+     3013.0,
+     169.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 14 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH3216HM221NTV, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     3.218,
+     14.8
+    ],
+    [
+     6.121,
+     28.2
+    ],
+    [
+     9.949,
+     44.7
+    ],
+    [
+     18.27,
+     75.9
+    ],
+    [
+     26.52,
+     98.9
+    ],
+    [
+     39.05,
+     119.0
+    ],
+    [
+     54.9,
+     126.0
+    ],
+    [
+     68.94,
+     125.0
+    ],
+    [
+     86.72,
+     119.0
+    ],
+    [
+     129.5,
+     105.0
+    ],
+    [
+     175.5,
+     93.0
+    ],
+    [
+     226.3,
+     81.5
+    ],
+    [
+     283.0,
+     68.8
+    ],
+    [
+     360.3,
+     51.2
+    ],
+    [
+     411.3,
+     39.8
+    ],
+    [
+     482.5,
+     24.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 14 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 8 \"Electrical characteristics\", figure FB MH3216HM221NTV, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (0.5% of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue section has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

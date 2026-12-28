@@ -1,0 +1,110 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1120-4R7M-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "4.7 µH ±20 % unshielded ferrite bobbin core self-leaded power inductor (Bourns 1120), 20.57 × 20.57 × 21.34 mm (height max), DCR 5 mΩ max, rated 11.4 A (50 °C rise and 5 % drop together); table values only.",
+ "family": "Bourns 1120 (former J. W. Miller), high current choke, ferrite bobbin core, self-leaded",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/1120_series.pdf",
+   "revision": "Bourns 1120 series data sheet, REV. 12/16",
+   "retrieved": "2026-12-25",
+   "sha256": "a1e9acbe6a0a9ae17eb0046262e15558df7e7738e085d420c6a6a9ad95d5f115"
+  }
+ ],
+ "package": {
+  "name": "radial (20.6 mm diameter, 1120)",
+  "body_mm": [
+   20.57,
+   20.57,
+   21.34
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: radial, self-leaded, diameter 0.81 in max, height 0.84 in max, lead spacing in column C of the table; dimensions printed in inches, turned to mm here (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1120-4R7M-RC, L (µH)",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1120-4R7M-RC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1120-4R7M-RC, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 5.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1120-4R7M-RC, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 11.4,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1120-4R7M-RC, rated current",
+   "cond": "DC current that causes at most 50 °C temperature rise and at most 5 % inductance drop"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (50 °C rise and 5 % drop together): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (50 °C rise and 5 % drop together): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

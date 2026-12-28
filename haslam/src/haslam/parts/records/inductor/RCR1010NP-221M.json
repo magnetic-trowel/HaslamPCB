@@ -1,0 +1,361 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RCR1010NP-221M",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±20 % magnetically shielded ferrite drum core radial leaded power inductor (Sumida RCR1010), 10 × 10 × 10.5 mm (height max), DCR 250.5/313 mΩ typ/max, Isat at 20 % drop 1.25 A typ, 1 A rated, Irms at 40 °C rise 1.3 A; saturation and heating curves from the sheet.",
+ "family": "Sumida RCR1010, magnetically shielded ferrite drum core radial leaded power inductor (RCR1010 data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/RCR1010.pdf",
+   "revision": "Sumida RCR1010 type data sheet, revision date 2-Apr-22",
+   "retrieved": "2026-12-25",
+   "sha256": "cae679a9e879177da40caffd787515de332ada1c4fd125f4a56636e7b78a2fb4"
+  }
+ ],
+ "package": {
+  "name": "radial (10 mm body, RCR1010)",
+  "body_mm": [
+   10.0,
+   10.0,
+   10.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Dimensions: radial leaded, body φ10.0 ±0.5 mm, height 10.0 ±0.5 mm, two leads offset by 4.0 mm and 5.0 mm (body_mm: length and width nominal, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, note 1 (measuring frequency)",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 313.0,
+   "typ": 250.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, D.C.R.",
+   "cond": "at 20 °C"
+  },
+  "isat_A": {
+   "typ": 1.25,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 20 % from its nominal value, at 20 °C; typical"
+  },
+  "isat_rated_A": {
+   "max": 1.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 20 % from its nominal value, at 20 °C; the column's rated (maximum) figure"
+  },
+  "irms_A": {
+   "typ": 1.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_rated_105C_A": {
+   "max": 0.8,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current at 105 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 80 % of its nominal value, at 105 °C"
+  },
+  "isat_105C_A": {
+   "typ": 1.05,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current at 105 °C (note 2)",
+   "cond": "DC current at which the inductance falls to 80 % of its nominal value, at 105 °C; typical"
+  },
+  "isat_20pct_A": {
+   "typ": 1.25,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 20 % from its nominal value, at 20 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.3,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current (note 2)"
+  },
+  "isat_rated_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_rated_A, from the nominal value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 2.9,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.25,
+     0.2
+    ]
+   ],
+   "cond": "drop relative to the nominal inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RCR1010NP-221M, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     212.0
+    ],
+    [
+     0.2977,
+     211.4
+    ],
+    [
+     0.4977,
+     208.9
+    ],
+    [
+     0.6979,
+     205.3
+    ],
+    [
+     0.8979,
+     198.7
+    ],
+    [
+     0.9978,
+     193.9
+    ],
+    [
+     1.148,
+     184.8
+    ],
+    [
+     1.298,
+     171.0
+    ],
+    [
+     1.398,
+     158.9
+    ],
+    [
+     1.498,
+     144.4
+    ],
+    [
+     1.648,
+     118.5
+    ],
+    [
+     1.798,
+     89.54
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel RCR1010NP-221M, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±1.9 µH and ±0.016 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 1.798 A, 89.54 µH (57.8% below its own 0 A value of 212 µH, which is -3.7% from nominal). 10 % below at 1.05 A. 20 % below at 1.31 A. 30 % below at 1.47 A. At the table's saturation current (1.25 A for 20 %) the curve is 17.2% down."
+  },
+  "inductance_vs_current_100C": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     217.4
+    ],
+    [
+     0.2977,
+     216.8
+    ],
+    [
+     0.4977,
+     212.6
+    ],
+    [
+     0.5977,
+     208.9
+    ],
+    [
+     0.7478,
+     202.3
+    ],
+    [
+     0.8478,
+     195.1
+    ],
+    [
+     0.9478,
+     185.4
+    ],
+    [
+     1.048,
+     171.6
+    ],
+    [
+     1.098,
+     163.1
+    ],
+    [
+     1.175,
+     148.6
+    ],
+    [
+     1.22,
+     136.0
+    ],
+    [
+     1.248,
+     129.3
+    ],
+    [
+     1.271,
+     121.5
+    ],
+    [
+     1.298,
+     113.7
+    ],
+    [
+     1.398,
+     81.71
+    ]
+   ],
+   "cond": "DC bias, 100 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel RCR1010NP-221M, green curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±1.9 µH and ±0.016 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 1.398 A, 81.71 µH (62.4% below its own 0 A value of 217.4 µH). 10 % below at 0.84 A. 20 % below at 1.03 A. 30 % below at 1.16 A."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.1977,
+     0.977
+    ],
+    [
+     0.3977,
+     3.54
+    ],
+    [
+     0.5977,
+     8.06
+    ],
+    [
+     0.7979,
+     14.5
+    ],
+    [
+     0.9978,
+     23.4
+    ],
+    [
+     1.198,
+     35.0
+    ],
+    [
+     1.398,
+     50.3
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 4, panel RCR1010NP-221M, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.016 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 1.398 A, 50.3 °C. The 0 A point is definitional. At the table's heating current (1.3 A for 40 °C) the curve shows 42.8 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

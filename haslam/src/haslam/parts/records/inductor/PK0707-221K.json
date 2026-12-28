@@ -1,0 +1,149 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PK0707-221K",
+ "manufacturer": "Shunxiangnuo (SXN)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "220 µH ±10 % unshielded ferrite drum core radial leaded power inductor (Shunxiangnuo (SXN) PK0707), 8.5 × 8.5 × 9.5 mm (height max), DCR 720 mΩ max, Isat at 10 % drop 0.44 A, Irms at 40 °C rise 0.42 A; table values only.",
+ "family": "Shunxiangnuo (SXN) PK0707, PK series unshielded DIP power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24e75bd37036e844a998c8c6683d3c33.pdf?productCode=C400315",
+   "revision": "Shunxiangnuo (SXN) PK series unshielded DIP power inductors, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "3837c5ac4acc0d9e4e023334ab9e7c978f27fb494d19a5b44ff3c2fc0fb89143"
+  }
+ ],
+ "package": {
+  "name": "radial (8.5 mm diameter, PK0707)",
+  "body_mm": [
+   8.5,
+   8.5,
+   9.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimension table, PK0707: radial leaded, diameter 8.5 mm max, height 9.5 mm max, lead pitch 5 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 220.0,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Inductance @1 kHz",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 720.0,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, DCR Max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 0.44,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Saturation Current Max",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C"
+  },
+  "irms_A": {
+   "max": 0.42,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Temperature Rise Current Max",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "q_ratio": {
+   "min": 20.0,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Q Min",
+   "cond": "at 7960 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 7960.0,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Q Test Freq.",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 3.2,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, SRF Min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_10pct_A": {
+   "max": 0.44,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Saturation Current Max",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C"
+  },
+  "irms_40K_rise_A": {
+   "max": 0.42,
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Temperature Rise Current Max",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Saturation Current Max"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 6, specification table, row PK0707-221K, Temperature Rise Current Max"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including self-heating",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including self-heating",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "notes": [
+  "The table heads the two current columns with (A) but prints 6600 for small values: taken as mA, the unit the other sizes of the sheet are headed with."
+ ]
+}

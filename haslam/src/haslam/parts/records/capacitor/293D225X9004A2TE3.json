@@ -1,0 +1,176 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "293D225X9004A2TE3",
+ "manufacturer": "Vishay",
+ "class": "capacitor",
+ "technology": "tantalum",
+ "status": "research record",
+ "summary": "Vishay 293D molded tantalum (MnO2) chip, standard industrial grade, 2.2 uF +-10 % 4 V (2.7 V at 125 °C), 1206 (3216-18 metric, Vishay case A), 7600 mohm ESR at 100 kHz, 0.1 A ripple at 100kHz, 25 °C, 1000 h",
+ "family": "Vishay 293D molded tantalum (MnO2) chip, standard industrial grade",
+ "variants": [
+  "293D225X0004A2TE3 (+-20 %)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dfd4786115ae0394a0c41da18dec104c.pdf?productCode=C962577",
+   "retrieved": "2026-12-25",
+   "sha256": "8470cecc148a5e98e96845322339268c0208891c461c3aa4e774a97febe93949",
+   "revision": "Vishay 293D data sheet, document 40002, 30-Mar-2020"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216-18 metric, Vishay case A)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.8
+  ],
+  "pins": {
+   "1": "anode (+), polarity band",
+   "2": "cathode (-)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.525,
+    0,
+    1.7,
+    1.8
+   ],
+   [
+    2,
+    1.525,
+    0,
+    1.7,
+    1.8
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 2 \"Dimensions\", case A; body height: the maximum; pads p. 19 \"Pad Dimensions\": A 1.8 (minimum), B 1.7, C 1.35, D 4.75 mm; pin 1 is the anode by this record"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 1.98,
+   "typ": 2.2,
+   "max": 2.42,
+   "cond": "120 Hz, 25 °C; limits computed as nominal x (1 +- tolerance)",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -10.0,
+   "max": 10.0,
+   "cond": "tolerance code of the part number",
+   "src": "sheet",
+   "loc": "p. 1 \"Ordering Information\""
+  },
+  "rated_V": {
+   "max": 4.0,
+   "cond": "rated voltage up to 85 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2)"
+  },
+  "category_V": {
+   "max": 2.7,
+   "cond": "category voltage at 125 °C",
+   "src": "sheet",
+   "loc": "p. 3 heading of the group"
+  },
+  "surge_V": {
+   "max": 5.2,
+   "cond": "surge voltage at 85 °C",
+   "src": "sheet",
+   "loc": "p. 21 \"Typical Performance Characteristics\""
+  },
+  "surge_125C_V": {
+   "max": 3.4,
+   "cond": "surge voltage at 125 °C",
+   "src": "sheet",
+   "loc": "p. 21 \"Typical Performance Characteristics\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, at a reduced voltage above 85 °C",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "rated_temperature_C": {
+   "max": 85.0,
+   "cond": "highest temperature at the rated voltage",
+   "src": "sheet",
+   "loc": "p. 1 \"Performance / Electrical Characteristics\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.06,
+   "cond": "120 Hz, 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2)"
+  },
+  "esr_100kHz_mohm": {
+   "max": 7600.0,
+   "cond": "100 kHz, 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2)"
+  },
+  "ripple_current_100kHz_25C_A": {
+   "max": 0.1,
+   "cond": "100 kHz, 25 °C, rms",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2); temperature: p. 21 \"Typical Performance Characteristics\""
+  },
+  "ripple_current_100kHz_85C_A": {
+   "max": 0.09,
+   "cond": "100 kHz, 85 °C, rms; 0.9 x the value at 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2); temperature: p. 21 \"Typical Performance Characteristics\"",
+   "method": "computed"
+  },
+  "ripple_current_100kHz_125C_A": {
+   "max": 0.04,
+   "cond": "100 kHz, 125 °C, rms; 0.4 x the value at 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2); temperature: p. 21 \"Typical Performance Characteristics\"",
+   "method": "computed"
+  },
+  "leakage_current_uA": {
+   "max": 0.5,
+   "cond": "rated voltage, after 5 minutes through 1 kohm, 25 °C",
+   "src": "sheet",
+   "loc": "p. 3 \"Standard Ratings\", row 293D225(1)004A(2)"
+  },
+  "endurance_s": {
+   "min": 3600000.0,
+   "cond": "1000 h, rated voltage at 85 °C, or 2/3 of the rated voltage at 125 °C",
+   "src": "sheet",
+   "loc": "p. 23 life test"
+  },
+  "msl_count": {
+   "typ": 1,
+   "cond": "moisture sensitivity level",
+   "src": "sheet",
+   "loc": "p. 1 \"Features\""
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 \"Dimensions\", case A"
+  }
+ },
+ "notes": [
+  "The sheet shows typical curves of impedance and ESR over frequency for a few parts only (p. 12); they are not read into this record.",
+  "Leakage current: at most 10 times the listed value at 85 °C and 12 times at 125 °C (p. 22).",
+  "Generated by partgen_tantalum.py."
+ ]
+}

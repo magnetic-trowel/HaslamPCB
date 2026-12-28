@@ -1,0 +1,203 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBCP-14HY103B",
+ "manufacturer": "KEMET",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10000 µH ±10 % unshielded NiZn ferrite drum core radial leaded inductor (KEMET SBCP-14HY), 12 × 12 × 15 mm (height max), DCR 10860 mΩ max, Isat at 10 % drop 0.31 A, Irms at 20 °C rise 0.17 A; saturation curve from the sheet.",
+ "family": "KEMET SBCP-14HY, SBCP coils, through-hole inductors, nickel-zinc ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://content.kemet.com/datasheets/KEM_L9008_SBCP.pdf",
+   "revision": "KEMET L9008_SBCP, 3/12/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "10ce0131b4e6ef1f7f3b08be47bae361f394201f0a1b448c2b6c727afa1fb15a"
+  }
+ ],
+ "package": {
+  "name": "radial (12 mm diameter, SBCP-14HY)",
+  "body_mm": [
+   12.0,
+   12.0,
+   15.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 3 Dimensions, SBCP-14HY: radial leaded, diameter 12 mm max, height 15 mm max, lead pitch 5 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10000.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Inductance at 10 kHz, 1 mA",
+   "cond": "10 kHz, 1 mA; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Inductance, tolerance",
+   "cond": "10 kHz, 1 mA"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 10,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, test condition of the inductance",
+   "cond": "1 mA"
+  },
+  "dcr_mohm": {
+   "max": 10860.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, DC Resistance Maximum",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.31,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, L Change Rate -10%",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_A": {
+   "max": 0.17,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Rated Current ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.24,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Current (Reference Value) ΔT = 40 °C",
+   "cond": "DC current for a temperature rise of 40 °C, ambient temperature not stated; reference value"
+  },
+  "mass_g": {
+   "typ": 6.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Weight",
+   "cond": "column not marked typ or max"
+  },
+  "isat_10pct_A": {
+   "typ": 0.31,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, L Change Rate -10%",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_20K_rise_A": {
+   "max": 0.17,
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Rated Current ΔT = 20 °C",
+   "cond": "DC current for a temperature rise of 20 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, L Change Rate -10%"
+  },
+  "irms_rise_K": {
+   "typ": 20,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, Rated Current ΔT = 20 °C"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "src": "ds",
+   "loc": "p. 4 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 4 Performance Characteristics, including self-temperature rise",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.31,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 7, specification table, row SBCP-14HY103B, L Change Rate -10%",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     10150.0
+    ],
+    [
+     0.1583,
+     10120.0
+    ],
+    [
+     0.1977,
+     10070.0
+    ],
+    [
+     0.2287,
+     9989.0
+    ],
+    [
+     0.2603,
+     9851.0
+    ],
+    [
+     0.2893,
+     9654.0
+    ],
+    [
+     0.3131,
+     9386.0
+    ],
+    [
+     0.3353,
+     9028.0
+    ]
+   ],
+   "cond": "DC bias; 10 kHz, 1 mA; temperature not stated in the figure; the sheet does not mark the curves typical",
+   "src": "ds",
+   "loc": "p. 8, DC-Superposed Characteristics, SBCP-14HY, the curve labelled 10000 µH",
+   "method": "digitized",
+   "uncertainty": "±72 µH and ±0.0072 A: vector path, 0.6% of the length of each axis taken as the accuracy",
+   "note": "Curve ends at 0.3353 A, 9028 µH (11.0% below its own low-current value of 1.015e+04 µH, which is +1.5% from nominal). 10 % below at 0.33 A. At the table's saturation current (0.31 A for 10 %, the column) the curve is 7.1% down."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

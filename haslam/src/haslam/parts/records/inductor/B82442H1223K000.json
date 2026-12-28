@@ -1,0 +1,142 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82442H1223K000",
+ "manufacturer": "TDK Electronics (EPCOS)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±10 % unshielded ferrite drum core inductor, moulded (TDK Electronics (EPCOS) B82442H (SIMID)), 5.6 × 5 × 5.3 mm (height max), DCR 350 mΩ max, rated 0.67 A (10 % drop and 40 K rise at 85 °C together); table values only.",
+ "family": "TDK Electronics (EPCOS) B82442H, SIMID 2220-H series SMT inductor, ferrite drum core, laser-welded winding, flame-retardant moulding",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82442h.pdf",
+   "revision": "TDK Electronics B82442H data sheet, October 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "8b520e7224221f1a77d86bbecbb9ace6f62c014171d64e05e92113345b2857b0"
+  }
+ ],
+ "package": {
+  "name": "2220-H (5.6 x 5 mm, B82442H)",
+  "body_mm": [
+   5.6,
+   5.0,
+   5.3
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -3.0,
+    0,
+    2.0,
+    4.5
+   ],
+   [
+    2,
+    3.0,
+    0,
+    2.0,
+    4.5
+   ]
+  ],
+  "loc": "p. 3 Dimensional drawing and layout recommendation: 5.6 +0.3 × 5 +0.3 mm, height 5 +0.3 mm (body_mm: length and width nominal, height maximum); land pattern: two 2 × 4.5 mm pads, 8 mm overall, 4 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, LR",
+   "cond": "2520 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, Tolerance and ordering code",
+   "cond": "2520 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, fL; fQ",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, fL; fQ",
+   "cond": "rms not stated, at 2520 kHz"
+  },
+  "dcr_mohm": {
+   "max": 350.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, Rmax",
+   "cond": "at 20 °C"
+  },
+  "rated_current_A": {
+   "max": 0.67,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, IR",
+   "cond": "maximum permissible DC with an inductance decrease of at most 10 % and a temperature increase of at most 40 K, at 85 °C"
+  },
+  "q_ratio": {
+   "min": 10.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, Qmin",
+   "cond": "at 2520 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, fL; fQ",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 13.0,
+   "src": "ds",
+   "loc": "p. 5, specification table, row B82442H1223K000, fres,min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category 55/150/56",
+   "cond": "lower category temperature"
+  },
+  "temperature_max_C": {
+   "max": 150.0,
+   "src": "ds",
+   "loc": "p. 4 Climatic category 55/150/56 and p. 2 Features",
+   "cond": "upper category temperature; derated current above the rated temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop and 40 K rise at 85 °C together): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop and 40 K rise at 85 °C together): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 1, 10, 100, 1000, 10000 µH only (p. 7)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws |Z| and Q against frequency for a few values of the series."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

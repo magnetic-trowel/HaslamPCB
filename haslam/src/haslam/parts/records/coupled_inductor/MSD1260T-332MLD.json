@@ -1,0 +1,242 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSD1260T-332MLD",
+ "manufacturer": "Coilcraft",
+ "class": "coupled_inductor",
+ "status": "research record",
+ "summary": "Coupled inductor with two equal windings, shielded, ferrite (MSD1260T), turns 1:1, 3.3 µH, 20 mohm each winding, 14.1 A Isat, 500 V between windings.",
+ "family": "Coilcraft MSD1260T, shielded, ferrite core, coupled inductor 1:1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/4de7e021-08b8-40f0-b82e-775185215575/msd1260t.pdf",
+   "revision": "Document 703-1 Revised 08/09/24",
+   "retrieved": "2026-12-25",
+   "sha256": "8fe1c7ca91b6495c04554b8989d5c461436da173a87947f32b178f11bc005562"
+  }
+ ],
+ "package": {
+  "name": "1260 (12.3 x 12.3 mm, MSD1260T)",
+  "body_mm": [
+   12.3,
+   12.3,
+   6.2
+  ],
+  "lands_mm": [
+   [
+    "2",
+    -1.75,
+    -4.25,
+    2.0,
+    4.0
+   ],
+   [
+    "1",
+    1.75,
+    -4.25,
+    2.0,
+    4.0
+   ],
+   [
+    "4",
+    1.75,
+    4.25,
+    2.0,
+    4.0
+   ],
+   [
+    "3",
+    -1.75,
+    4.25,
+    2.0,
+    4.0
+   ]
+  ],
+  "pins": {
+   "1": "l1 start (dot)",
+   "2": "l2 start (dot)",
+   "3": "l1 end",
+   "4": "l2 end"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 12.3 x 12.3 mm max, height 6.0 +-0.2 mm (body_mm holds the maximum); land pattern: pads 2.0 x 4.0 mm, 5.5 mm over a pair, 4.5 mm between the rows"
+ },
+ "windings": {
+  "rows": [
+   [
+    "l1",
+    "1",
+    "3",
+    1
+   ],
+   [
+    "l2",
+    "2",
+    "4",
+    1
+   ]
+  ],
+  "measured": [
+   "l1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: L1 between 1 and 3, L2 between 2 and 4, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 3.3,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "isat_A": {
+   "typ": 14.1,
+   "cond": "DC, 25 C, 30 % inductance drop; same value as isat_30pct_A",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "irms_A": {
+   "typ": 3.6,
+   "cond": "equal current in both windings, 40 C rise from 25 C ambient; reference only",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "srf_MHz": {
+   "typ": 52.0,
+   "cond": "typical; with the windings in parallel the same value",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "isolation_kV": {
+   "min": 0.5,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 165.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "coupling_ratio": {
+   "typ": 0.97,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "leakage_inductance_uH": {
+   "typ": 0.2,
+   "cond": "typical, L1 with L2 shorted",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "isat_10pct_A": {
+   "typ": 11.5,
+   "cond": "DC, 25 C, 10 % inductance drop",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "isat_20pct_A": {
+   "typ": 12.9,
+   "cond": "DC, 25 C, 20 % inductance drop",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "isat_30pct_A": {
+   "typ": 14.1,
+   "cond": "DC, 25 C, 30 % inductance drop",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "irms_one_winding_A": {
+   "typ": 5.1,
+   "cond": "current in one winding only, 40 C rise from 25 C ambient; reference only",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "with the Irms current that gives 40 C rise",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "each winding, 100 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML"
+  }
+ },
+ "curves": {
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0,
+     3.3
+    ],
+    [
+     11.5,
+     2.97
+    ],
+    [
+     12.9,
+     2.64
+    ],
+    [
+     14.1,
+     2.31
+    ]
+   ],
+   "cond": "DC, 25 C, 30 % inductance drop",
+   "method": "computed",
+   "src": "ds",
+   "loc": "p. 2 table, row MSD1260T-332ML",
+   "note": "Computed: nominal inductance x (1 - drop) at the Isat currents of the table; the shape between the points was not read. The sheet draws the inductance over the current for example values on p. 3. The current is the sum of the windings."
+  }
+ },
+ "gaps": [
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core loss; Coilcraft offers an online calculator only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

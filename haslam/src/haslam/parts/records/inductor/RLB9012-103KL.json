@@ -1,0 +1,139 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RLB9012-103KL",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10000 µH ±10 % unshielded ferrite drum core radial leaded inductor (Bourns RLB9012), 9 × 9 × 12.2 mm (height max), DCR 25100 mΩ max, Isat at 5 % drop 0.17 A; table values only.",
+ "family": "Bourns RLB9012, radial lead inductor, ferrite drum core with shrink tube",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/rlb9012.pdf",
+   "revision": "Bourns RLB9012 data sheet",
+   "retrieved": "2026-12-25",
+   "sha256": "e73238f776d32fbe492e1019ca4cb362ec60887fecd84972bef68a17fef08c39"
+  }
+ ],
+ "package": {
+  "name": "radial (9 mm diameter, RLB9012)",
+  "body_mm": [
+   9.0,
+   9.0,
+   12.2
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 Product Dimensions: radial leaded, diameter 9.0 mm max, height 12.2 mm max, lead pitch 5.0 ±0.8 mm (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10000.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, Inductance @ 1 kHz",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 25100.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, RDC max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 0.17,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, IDC max",
+   "cond": "DC current at which the inductance falls 5 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "q_ratio": {
+   "typ": 15.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, Q ref.",
+   "cond": "at 79 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 79.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, Q Test freq.",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 0.32,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, SRF min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_5pct_A": {
+   "max": 0.17,
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, IDC max",
+   "cond": "DC current at which the inductance falls 5 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 5,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row RLB9012-103KL, IDC max"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current, defined by 5 % inductance drop, and no heating current."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

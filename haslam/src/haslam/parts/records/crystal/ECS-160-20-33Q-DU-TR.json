@@ -1,0 +1,156 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ECS-160-20-33Q-DU-TR",
+ "manufacturer": "ECS Inc.",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ECS-160-20-33Q-DU-TR: quartz crystal, 16 MHz, 20 pF, 3225 ceramic, 4 pads.",
+ "family": "ECS ECX-33Q",
+ "variants": [
+  {
+   "mpn": "ECS-80-20-33Q-DU-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-120-20-33Q-DU-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "ECS-160-20-33Q-DU-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "ECS-200-20-33Q-DU-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ecsxtal.com/store/pdf/ECX-33Q.pdf",
+   "revision": "Rev.2023",
+   "retrieved": "2026-12-25",
+   "sha256": "b002fab26d2eb4b7255d0c2a9ced7577fe207fb1726430d19888133f1ef1e01b"
+  }
+ ],
+ "package": {
+  "name": "3225 ceramic, 4 pads",
+  "body_mm": [
+   3.2,
+   2.5,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.15,
+    0.9,
+    1.3,
+    1.1
+   ],
+   [
+    2,
+    1.15,
+    0.9,
+    1.3,
+    1.1
+   ],
+   [
+    3,
+    1.15,
+    -0.9,
+    1.3,
+    1.1
+   ],
+   [
+    4,
+    -1.15,
+    -0.9,
+    1.3,
+    1.1
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "XTAL1",
+   "2": "GND",
+   "3": "XTAL2",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawings, land pattern pads 1.3 x 1.1, pitch 2.3 and 1.8 mm; nominal body, maximum height"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 16000000.0,
+   "cond": "frequency code 160",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "load_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "chosen by the part number",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 80.0,
+   "cond": "16.000 to 19.999 MHz",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 30.0,
+   "min": -30.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 100.0,
+   "min": -100.0,
+   "cond": "-55 to 125 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

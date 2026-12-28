@@ -1,0 +1,128 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MS127-222MT",
+ "manufacturer": "Fenghua (FH)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2200 µH ±20 % shielded ferrite drum core power inductor (Fenghua (FH) MS127), 12.2 × 12.2 × 7.8 mm (height max), DCR 2950 mΩ max, rated 0.3 A (20 % drop or 40 °C rise, whichever is smaller); table values only.",
+ "family": "Fenghua MS127, shielded SMD power inductor, NiZn ferrite drum and ring core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d09da94f3108d65a4acf8a5eac8f6fd0.pdf?productCode=C143229",
+   "revision": "Fenghua MS127 data sheet, version 22.01, 2022-01-28, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "06dbb768a8d15b8f4e56b8eb3f00d980ce911ebcc517286e8dc6a8e5ae2edf54"
+  }
+ ],
+ "package": {
+  "name": "127 (12.2 x 12.2 mm, MS127)",
+  "body_mm": [
+   12.2,
+   12.2,
+   7.8
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -4.9,
+    0,
+    2.8,
+    5.4
+   ],
+   [
+    2,
+    4.9,
+    0,
+    2.8,
+    5.4
+   ]
+  ],
+  "loc": "Shape and dimensions, MS127: 12.2 ±0.4 mm square, height 7.5 ±0.3 mm (body_mm: height maximum); land pattern: two 2.8 × 5.4 mm pads, 12.6 mm overall, 7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2200.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row MS127-222MT, L",
+   "cond": "1 kHz, 0.5 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 7, specification table, row MS127-222MT, Inductance, tolerance",
+   "cond": "1 kHz, 0.5 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 7, specification table, row MS127-222MT, test condition of the inductance",
+   "cond": "0.5 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.5,
+   "src": "ds",
+   "loc": "p. 7, specification table, row MS127-222MT, test condition of the inductance",
+   "cond": "rms not stated, at 1 kHz"
+  },
+  "dcr_mohm": {
+   "max": 2950.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row MS127-222MT, DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 0.3,
+   "src": "ds",
+   "loc": "p. 7, specification table, row MS127-222MT, IDC",
+   "cond": "DC current at which the inductance falls 20 % or the surface temperature rises 40 °C, whichever is smaller; ambient 20 °C; the column is not marked typ or max"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "operating temperature",
+   "cond": "including self-heating"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "operating temperature",
+   "cond": "including self-heating"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (20 % drop or 40 °C rise, whichever is smaller): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (20 % drop or 40 °C rise, whichever is smaller): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

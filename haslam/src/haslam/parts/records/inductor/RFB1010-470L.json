@@ -1,0 +1,172 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFB1010-470L",
+ "manufacturer": "Coilcraft",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±10 % unshielded ferrite drum core radial leaded power inductor (Coilcraft RFB1010), 11 × 11 × 11.5 mm (height max), DCR 82 mΩ max, Isat at 10 % drop 2.8 A, Irms at 40 °C rise 3.5 A; table values only.",
+ "family": "Coilcraft RFB1010, RFB series radial leaded power inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/aee5a84a-474c-4ccb-9d99-e17757a0098a/rfb.pdf",
+   "revision": "Coilcraft Document 277A, Revised 07/03/25",
+   "retrieved": "2026-12-25",
+   "sha256": "e99da6762f47020a7a7baf0b76730220c6fe8d0c823ddd99f27f3758eb2d7a5b"
+  }
+ ],
+ "package": {
+  "name": "radial (11 mm diameter, RFB1010)",
+  "body_mm": [
+   11.0,
+   11.0,
+   11.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing, RFB1010: radial leaded, diameter 11 mm max, height 11.5 mm max, lead pitch 6 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Inductance",
+   "cond": "100 kHz, 0.1 V; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Inductance, tolerance",
+   "cond": "100 kHz, 0.1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, note 2",
+   "cond": "0.1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 0.1,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, note 2",
+   "cond": "rms, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 82.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, DCR max",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 2.8,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_A": {
+   "typ": 3.5,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Irms 40 °C rise",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "srf_MHz": {
+   "typ": 9.5,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, SRF typ",
+   "cond": "self-resonant frequency; typical"
+  },
+  "irms_20K_rise_A": {
+   "typ": 2.4,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Irms 20 °C rise",
+   "cond": "DC current for a temperature rise of 20 °C, at 25 °C"
+  },
+  "isat_10pct_A": {
+   "typ": 2.8,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 3.5,
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Irms 40 °C rise",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Irms 40 °C rise"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature (above 85 °C with derated current)",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature (above 85 °C with derated current)",
+   "cond": "operating temperature"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Ambient temperature (above 85 °C with derated current)",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.8,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 4, specification table, row RFB1010-470L, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 10, 100, 1000, 10000 µH only (p. 4). Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data; it draws L against frequency for a few values."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

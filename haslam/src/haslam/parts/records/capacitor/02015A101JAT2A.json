@@ -1,0 +1,1788 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "02015A101JAT2A",
+ "manufacturer": "KYOCERA AVX",
+ "class": "capacitor",
+ "status": "research record",
+ "summary": "KYOCERA AVX 100 pF +-5 % 50 V C0G MLCC in 0201",
+ "family": "KYOCERA AVX 0201 C0G multilayer ceramic capacitor",
+ "variants": [
+  "KGM03ACG1H101JH"
+ ],
+ "sources": [
+  {
+   "id": "page",
+   "kind": "web",
+   "url": "https://spicat.kyocera-avx.com/api/Product/02015A101JAT2A",
+   "retrieved": "2026-12-25",
+   "sha256": "eefe4f5fac31d1a4fd23537b20c553d1117cc64a7a4a8d52c582f1da3baf562d",
+   "revision": "KYOCERA AVX SpiCat product record (JSON behind https://spicat.kyocera-avx.com/product/02015A101JAT2A)"
+  },
+  {
+   "id": "z",
+   "kind": "characterization",
+   "url": "https://spicat.kyocera-avx.com/api/Chart/20/20/02015A101JAT2A",
+   "retrieved": "2026-12-25",
+   "sha256": "ef5d5ed011e1295f15ecf90f47bebca43787832277e7d87ad15ef38db594297f",
+   "revision": "SpiCat chart data \"Impedance\""
+  },
+  {
+   "id": "esr",
+   "kind": "characterization",
+   "url": "https://spicat.kyocera-avx.com/api/Chart/20/21/02015A101JAT2A",
+   "retrieved": "2026-12-25",
+   "sha256": "24c03a69451e89240ff627c0e7dc65309cd003c071b04ee3901088594464cebd",
+   "revision": "SpiCat chart data \"ESR\""
+  },
+  {
+   "id": "temp",
+   "kind": "characterization",
+   "url": "https://spicat.kyocera-avx.com/api/Chart/20/22/02015A101JAT2A",
+   "retrieved": "2026-12-25",
+   "sha256": "d23e78ec470968a89bec9e88676a1e07782516834041b3dff9b0930a0a368c9f",
+   "revision": "SpiCat chart data \"Temperature\""
+  },
+  {
+   "id": "bias",
+   "kind": "characterization",
+   "url": "https://spicat.kyocera-avx.com/api/Chart/20/23/02015A101JAT2A",
+   "retrieved": "2026-12-25",
+   "sha256": "498377f6400a1ff2efb579474758740caa8e1b4aab9f77d3a87d06c11b5812e4",
+   "revision": "SpiCat chart data \"DC Bias\""
+  },
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://spicat.kyocera-avx.com/api/File/20/12/02015A101JAT2A/np0",
+   "retrieved": "2026-12-25",
+   "sha256": "be3074bc9db3da199216b4773746f7103b38fa9b4fb9eef2ccf9eaa8376c2ecc",
+   "revision": "KYOCERA AVX \"02015A101JAT2A Datasheet\", \"Updated: 04.04.2022\""
+  }
+ ],
+ "package": {
+  "name": "0201 (0603 metric)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.33
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "page",
+  "loc": "info.dimension; body height: the maximum; no land pattern in the documents"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 9.5e-05,
+   "typ": 0.0001,
+   "max": 0.000105,
+   "cond": "1 MHz, 1 Vrms, 25 °C, no DC bias (level: data sheet p. 1)",
+   "src": "page",
+   "loc": "parameters \"Capacitance\" = 100 p, parameters \"Tolerance\" = ± 5 %; limits computed as nominal x (1 +- tolerance)",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -5.0,
+   "max": 5.0,
+   "cond": "25 °C, no DC bias",
+   "src": "page",
+   "loc": "parameters \"Tolerance\" = ± 5 %"
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "rated DC voltage",
+   "src": "page",
+   "loc": "parameters \"Voltage\" = 50"
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.001,
+   "cond": "1 MHz, 1 Vrms",
+   "src": "ds",
+   "loc": "p. 1 Basic Specifications \"DF\""
+  },
+  "insulation_resistance_Mohm": {
+   "min": 100000.0,
+   "cond": "50 Vdc; t =60 ± 5 s; printed without min. or max., read as the least value",
+   "src": "ds",
+   "loc": "p. 1 Basic Specifications \"IR\""
+  },
+  "dielectric_withstanding_test_V": {
+   "typ": 125.0,
+   "cond": "test voltage, I ≤ 50mA, t ≤ 5 s",
+   "src": "ds",
+   "loc": "p. 1 Basic Specifications \"DWV\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 Basic Specifications \"Operating Temperature\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 Basic Specifications \"Operating Temperature\""
+  },
+  "body_length_mm": {
+   "min": 0.57,
+   "typ": 0.6,
+   "max": 0.63,
+   "cond": "",
+   "src": "page",
+   "loc": "info.dimension \"L\""
+  },
+  "body_width_mm": {
+   "min": 0.27,
+   "typ": 0.3,
+   "max": 0.33,
+   "cond": "",
+   "src": "page",
+   "loc": "info.dimension \"W\""
+  },
+  "body_thickness_mm": {
+   "max": 0.33,
+   "cond": "T max.",
+   "src": "page",
+   "loc": "info.dimension \"T max.\""
+  },
+  "band_width_mm": {
+   "min": 0.1,
+   "typ": 0.15,
+   "max": 0.2,
+   "cond": "termination band",
+   "src": "page",
+   "loc": "info.dimension \"t\""
+  },
+  "srf_MHz": {
+   "typ": 918.0,
+   "cond": "frequency of the smallest |Z|, 70 mohm, 0 V DC, 25 °C",
+   "src": "z",
+   "loc": "Impedance chart data, lowest of 4049 vendor points",
+   "method": "vendor-data"
+  },
+  "esl_nH": {
+   "typ": 0.302,
+   "src": "z",
+   "method": "computed",
+   "cond": "series inductance just above resonance, 0 V, 25 °C: L = (Im Z + 1/(2 pi f C))/(2 pi f), median of the 6 curve points from 1.16e+03 to 1.8e+03 MHz (0.301 to 0.302 nH), C = 9.92e-05 uF from the same curve at 0.2 to 0.5 x SRF; 1/(2 pi sqrt(L C)) = 920 MHz against the SRF of 918 MHz",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
+  },
+  "esr_100kHz_mohm": {
+   "typ": 823.0,
+   "cond": "100 kHz, 0 V DC, 25 °C",
+   "src": "esr",
+   "loc": "ESR chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_400kHz_mohm": {
+   "typ": 809.0,
+   "cond": "400 kHz, 0 V DC, 25 °C",
+   "src": "esr",
+   "loc": "ESR chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 801.0,
+   "cond": "500 kHz, 0 V DC, 25 °C",
+   "src": "esr",
+   "loc": "ESR chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_600kHz_mohm": {
+   "typ": 792.0,
+   "cond": "600 kHz, 0 V DC, 25 °C",
+   "src": "esr",
+   "loc": "ESR chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_1MHz_mohm": {
+   "typ": 743.0,
+   "cond": "1000 kHz, 0 V DC, 25 °C",
+   "src": "esr",
+   "loc": "ESR chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_2MHz_mohm": {
+   "typ": 593.0,
+   "cond": "2000 kHz, 0 V DC, 25 °C",
+   "src": "esr",
+   "loc": "ESR chart data, interpolated (log-log)",
+   "method": "vendor-data"
+  },
+  "esr_at_srf_mohm": {
+   "typ": 76.6,
+   "cond": "ESR at the self-resonance of the record, 910 MHz, 0 V DC, 25 °C",
+   "src": "page",
+   "loc": "parameters \"ESR at SRF\" = 76.6 m"
+  },
+  "capacitance_bias_3p3V_uF": {
+   "typ": 0.0001,
+   "cond": "3.3 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 3.3 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_5V_uF": {
+   "typ": 0.0001,
+   "cond": "5 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 5 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_9V_uF": {
+   "typ": 0.0001,
+   "cond": "9 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 9 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_12V_uF": {
+   "typ": 0.0001,
+   "cond": "12 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 12 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_16V_uF": {
+   "typ": 0.0001,
+   "cond": "16 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 16 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_24V_uF": {
+   "typ": 0.0001,
+   "cond": "24 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 24 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_36V_uF": {
+   "typ": 0.0001,
+   "cond": "36 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 36 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  },
+  "capacitance_bias_48V_uF": {
+   "typ": 0.0001,
+   "cond": "48 V DC, 25 °C",
+   "src": "bias",
+   "loc": "nominal capacitance x (1 + DC Bias chart change at 48 V / 100): assumes the 0 V value equals the nominal",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     10.0,
+     258500.0
+    ],
+    [
+     11.0,
+     213700.0
+    ],
+    [
+     12.0,
+     179700.0
+    ],
+    [
+     13.4,
+     144300.0
+    ],
+    [
+     14.6,
+     121700.0
+    ],
+    [
+     16.2,
+     98990.0
+    ],
+    [
+     17.6,
+     83990.0
+    ],
+    [
+     19.6,
+     67890.0
+    ],
+    [
+     21.4,
+     57080.0
+    ],
+    [
+     23.6,
+     47080.0
+    ],
+    [
+     25.8,
+     39530.0
+    ],
+    [
+     28.6,
+     32320.0
+    ],
+    [
+     31.2,
+     27290.0
+    ],
+    [
+     34.6,
+     22340.0
+    ],
+    [
+     37.8,
+     18850.0
+    ],
+    [
+     42.0,
+     15430.0
+    ],
+    [
+     45.8,
+     13110.0
+    ],
+    [
+     50.8,
+     10810.0
+    ],
+    [
+     55.4,
+     9218.0
+    ],
+    [
+     61.4,
+     7657.0
+    ],
+    [
+     67.0,
+     6563.0
+    ],
+    [
+     74.2,
+     5503.0
+    ],
+    [
+     81.0,
+     4750.0
+    ],
+    [
+     89.6,
+     4033.0
+    ],
+    [
+     97.8,
+     3517.0
+    ],
+    [
+     108.0,
+     3032.0
+    ],
+    [
+     118.0,
+     2674.0
+    ],
+    [
+     130.0,
+     2348.0
+    ],
+    [
+     144.0,
+     2066.0
+    ],
+    [
+     158.0,
+     1856.0
+    ],
+    [
+     174.0,
+     1675.0
+    ],
+    [
+     192.0,
+     1523.0
+    ],
+    [
+     210.0,
+     1408.0
+    ],
+    [
+     232.0,
+     1302.0
+    ],
+    [
+     254.0,
+     1223.0
+    ],
+    [
+     306.0,
+     1099.0
+    ],
+    [
+     370.0,
+     1012.0
+    ],
+    [
+     448.0,
+     952.1
+    ],
+    [
+     542.0,
+     911.4
+    ],
+    [
+     656.0,
+     883.6
+    ],
+    [
+     792.0,
+     864.8
+    ],
+    [
+     958.0,
+     851.8
+    ],
+    [
+     1160.0,
+     842.9
+    ],
+    [
+     1400.0,
+     836.9
+    ],
+    [
+     1700.0,
+     832.7
+    ],
+    [
+     2040.0,
+     829.9
+    ],
+    [
+     2480.0,
+     827.9
+    ],
+    [
+     3000.0,
+     826.6
+    ],
+    [
+     3620.0,
+     825.7
+    ],
+    [
+     4380.0,
+     825.1
+    ],
+    [
+     5300.0,
+     824.7
+    ],
+    [
+     6420.0,
+     824.4
+    ],
+    [
+     7760.0,
+     824.2
+    ],
+    [
+     9380.0,
+     824.0
+    ],
+    [
+     11400.0,
+     823.9
+    ],
+    [
+     13800.0,
+     823.9
+    ],
+    [
+     16600.0,
+     823.8
+    ],
+    [
+     20000.0,
+     823.8
+    ],
+    [
+     24200.0,
+     823.7
+    ],
+    [
+     29400.0,
+     823.7
+    ],
+    [
+     35400.0,
+     823.6
+    ],
+    [
+     43000.0,
+     823.6
+    ],
+    [
+     52000.0,
+     823.5
+    ],
+    [
+     62800.0,
+     823.4
+    ],
+    [
+     76000.0,
+     823.2
+    ],
+    [
+     91800.0,
+     823.0
+    ],
+    [
+     112000.0,
+     822.6
+    ],
+    [
+     134000.0,
+     822.1
+    ],
+    [
+     162000.0,
+     821.3
+    ],
+    [
+     196000.0,
+     820.2
+    ],
+    [
+     238000.0,
+     818.5
+    ],
+    [
+     288000.0,
+     816.1
+    ],
+    [
+     348000.0,
+     812.6
+    ],
+    [
+     420000.0,
+     807.7
+    ],
+    [
+     508000.0,
+     800.5
+    ],
+    [
+     614000.0,
+     790.4
+    ],
+    [
+     744000.0,
+     776.1
+    ],
+    [
+     898000.0,
+     756.8
+    ],
+    [
+     1080000.0,
+     731.6
+    ],
+    [
+     1200000.0,
+     713.9
+    ],
+    [
+     1320000.0,
+     695.8
+    ],
+    [
+     1580000.0,
+     655.9
+    ],
+    [
+     1920000.0,
+     604.7
+    ],
+    [
+     2320000.0,
+     548.8
+    ],
+    [
+     2820000.0,
+     487.8
+    ],
+    [
+     3400000.0,
+     428.9
+    ],
+    [
+     4120000.0,
+     370.9
+    ],
+    [
+     4980000.0,
+     317.6
+    ],
+    [
+     6020000.0,
+     269.2
+    ],
+    [
+     7280000.0,
+     226.2
+    ],
+    [
+     8800000.0,
+     188.7
+    ],
+    [
+     10600000.0,
+     157.0
+    ],
+    [
+     12800000.0,
+     129.7
+    ],
+    [
+     15600000.0,
+     105.8
+    ],
+    [
+     18800000.0,
+     87.16
+    ],
+    [
+     20800000.0,
+     78.48
+    ],
+    [
+     22800000.0,
+     71.41
+    ],
+    [
+     25200000.0,
+     64.53
+    ],
+    [
+     27600000.0,
+     58.98
+    ],
+    [
+     33200000.0,
+     49.63
+    ],
+    [
+     40200000.0,
+     42.34
+    ],
+    [
+     48600000.0,
+     37.13
+    ],
+    [
+     58800000.0,
+     33.56
+    ],
+    [
+     71200000.0,
+     31.35
+    ],
+    [
+     86200000.0,
+     30.32
+    ],
+    [
+     94600000.0,
+     30.2
+    ],
+    [
+     104000000.0,
+     30.32
+    ],
+    [
+     126000000.0,
+     31.28
+    ],
+    [
+     152000000.0,
+     33.08
+    ],
+    [
+     184000000.0,
+     35.66
+    ],
+    [
+     222000000.0,
+     38.75
+    ],
+    [
+     246000000.0,
+     40.57
+    ],
+    [
+     270000000.0,
+     42.28
+    ],
+    [
+     326000000.0,
+     45.77
+    ],
+    [
+     360000000.0,
+     47.61
+    ],
+    [
+     394000000.0,
+     49.28
+    ],
+    [
+     436000000.0,
+     51.16
+    ],
+    [
+     476000000.0,
+     52.82
+    ],
+    [
+     528000000.0,
+     54.86
+    ],
+    [
+     576000000.0,
+     56.67
+    ],
+    [
+     640000000.0,
+     59.06
+    ],
+    [
+     698000000.0,
+     61.23
+    ],
+    [
+     742000000.0,
+     62.91
+    ],
+    [
+     782000000.0,
+     64.46
+    ],
+    [
+     800000000.0,
+     65.17
+    ],
+    [
+     816000000.0,
+     65.81
+    ],
+    [
+     830000000.0,
+     66.37
+    ],
+    [
+     844000000.0,
+     66.94
+    ],
+    [
+     860000000.0,
+     67.6
+    ],
+    [
+     876000000.0,
+     68.26
+    ],
+    [
+     886000000.0,
+     68.67
+    ],
+    [
+     894000000.0,
+     69.01
+    ],
+    [
+     904000000.0,
+     69.43
+    ],
+    [
+     908000000.0,
+     69.6
+    ],
+    [
+     912000000.0,
+     69.76
+    ],
+    [
+     916000000.0,
+     69.93
+    ],
+    [
+     918000000.0,
+     70.02
+    ],
+    [
+     920000000.0,
+     70.1
+    ],
+    [
+     924000000.0,
+     70.27
+    ],
+    [
+     928000000.0,
+     70.45
+    ],
+    [
+     934000000.0,
+     70.7
+    ],
+    [
+     940000000.0,
+     70.96
+    ],
+    [
+     952000000.0,
+     71.48
+    ],
+    [
+     960000000.0,
+     71.83
+    ],
+    [
+     970000000.0,
+     72.26
+    ],
+    [
+     980000000.0,
+     72.7
+    ],
+    [
+     992000000.0,
+     73.24
+    ],
+    [
+     1020000000.0,
+     74.49
+    ],
+    [
+     1040000000.0,
+     75.4
+    ],
+    [
+     1060000000.0,
+     76.32
+    ],
+    [
+     1100000000.0,
+     78.18
+    ],
+    [
+     1160000000.0,
+     81.06
+    ],
+    [
+     1240000000.0,
+     85.02
+    ],
+    [
+     1360000000.0,
+     91.23
+    ],
+    [
+     1500000000.0,
+     98.82
+    ],
+    [
+     1640000000.0,
+     106.7
+    ],
+    [
+     1800000000.0,
+     116.0
+    ],
+    [
+     2180000000.0,
+     138.7
+    ],
+    [
+     2640000000.0,
+     166.2
+    ],
+    [
+     3180000000.0,
+     197.0
+    ],
+    [
+     3860000000.0,
+     232.1
+    ],
+    [
+     4660000000.0,
+     267.3
+    ],
+    [
+     5640000000.0,
+     302.3
+    ],
+    [
+     6820000000.0,
+     334.3
+    ],
+    [
+     8260000000.0,
+     362.5
+    ],
+    [
+     9980000000.0,
+     385.4
+    ]
+   ],
+   "cond": "0 V DC, 25 °C (as the chart data say); the reference plane is not stated",
+   "src": "esr",
+   "loc": "ESR chart data, 166 of 4049 vendor points",
+   "method": "vendor-data"
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     10.0,
+     160500000000.0
+    ],
+    [
+     11.0,
+     145900000000.0
+    ],
+    [
+     12.0,
+     133800000000.0
+    ],
+    [
+     13.4,
+     119800000000.0
+    ],
+    [
+     14.6,
+     109900000000.0
+    ],
+    [
+     16.2,
+     99080000000.0
+    ],
+    [
+     17.6,
+     91200000000.0
+    ],
+    [
+     19.6,
+     81890000000.0
+    ],
+    [
+     21.4,
+     75000000000.0
+    ],
+    [
+     23.6,
+     68010000000.0
+    ],
+    [
+     25.8,
+     62210000000.0
+    ],
+    [
+     28.6,
+     56120000000.0
+    ],
+    [
+     31.2,
+     51440000000.0
+    ],
+    [
+     34.6,
+     46390000000.0
+    ],
+    [
+     37.8,
+     42460000000.0
+    ],
+    [
+     42.0,
+     38220000000.0
+    ],
+    [
+     45.8,
+     35050000000.0
+    ],
+    [
+     50.8,
+     31600000000.0
+    ],
+    [
+     55.4,
+     28970000000.0
+    ],
+    [
+     61.4,
+     26140000000.0
+    ],
+    [
+     67.0,
+     23960000000.0
+    ],
+    [
+     74.2,
+     21630000000.0
+    ],
+    [
+     81.0,
+     19820000000.0
+    ],
+    [
+     89.6,
+     17910000000.0
+    ],
+    [
+     97.8,
+     16410000000.0
+    ],
+    [
+     108.0,
+     14860000000.0
+    ],
+    [
+     118.0,
+     13600000000.0
+    ],
+    [
+     130.0,
+     12350000000.0
+    ],
+    [
+     144.0,
+     11150000000.0
+    ],
+    [
+     158.0,
+     10160000000.0
+    ],
+    [
+     174.0,
+     9225000000.0
+    ],
+    [
+     192.0,
+     8360000000.0
+    ],
+    [
+     210.0,
+     7643000000.0
+    ],
+    [
+     232.0,
+     6918000000.0
+    ],
+    [
+     254.0,
+     6319000000.0
+    ],
+    [
+     306.0,
+     5245000000.0
+    ],
+    [
+     370.0,
+     4338000000.0
+    ],
+    [
+     448.0,
+     3583000000.0
+    ],
+    [
+     542.0,
+     2961000000.0
+    ],
+    [
+     656.0,
+     2447000000.0
+    ],
+    [
+     792.0,
+     2027000000.0
+    ],
+    [
+     958.0,
+     1675000000.0
+    ],
+    [
+     1160.0,
+     1384000000.0
+    ],
+    [
+     1400.0,
+     1146000000.0
+    ],
+    [
+     1700.0,
+     944200000.0
+    ],
+    [
+     2040.0,
+     786800000.0
+    ],
+    [
+     2480.0,
+     647200000.0
+    ],
+    [
+     3000.0,
+     535000000.0
+    ],
+    [
+     3620.0,
+     443400000.0
+    ],
+    [
+     4380.0,
+     366500000.0
+    ],
+    [
+     5300.0,
+     302800000.0
+    ],
+    [
+     6420.0,
+     250000000.0
+    ],
+    [
+     7760.0,
+     206800000.0
+    ],
+    [
+     9380.0,
+     171100000.0
+    ],
+    [
+     11400.0,
+     140800000.0
+    ],
+    [
+     13800.0,
+     116300000.0
+    ],
+    [
+     16600.0,
+     96690000.0
+    ],
+    [
+     20000.0,
+     80250000.0
+    ],
+    [
+     24200.0,
+     66330000.0
+    ],
+    [
+     29400.0,
+     54590000.0
+    ],
+    [
+     35400.0,
+     45340000.0
+    ],
+    [
+     43000.0,
+     37330000.0
+    ],
+    [
+     52000.0,
+     30870000.0
+    ],
+    [
+     62800.0,
+     25560000.0
+    ],
+    [
+     76000.0,
+     21120000.0
+    ],
+    [
+     91800.0,
+     17480000.0
+    ],
+    [
+     112000.0,
+     14330000.0
+    ],
+    [
+     134000.0,
+     11980000.0
+    ],
+    [
+     162000.0,
+     9908000.0
+    ],
+    [
+     196000.0,
+     8189000.0
+    ],
+    [
+     238000.0,
+     6744000.0
+    ],
+    [
+     288000.0,
+     5573000.0
+    ],
+    [
+     348000.0,
+     4612000.0
+    ],
+    [
+     420000.0,
+     3822000.0
+    ],
+    [
+     508000.0,
+     3160000.0
+    ],
+    [
+     614000.0,
+     2614000.0
+    ],
+    [
+     744000.0,
+     2158000.0
+    ],
+    [
+     898000.0,
+     1788000.0
+    ],
+    [
+     1080000.0,
+     1486000.0
+    ],
+    [
+     1200000.0,
+     1338000.0
+    ],
+    [
+     1320000.0,
+     1216000.0
+    ],
+    [
+     1580000.0,
+     1016000.0
+    ],
+    [
+     1920000.0,
+     836300.0
+    ],
+    [
+     2320000.0,
+     692200.0
+    ],
+    [
+     2820000.0,
+     569500.0
+    ],
+    [
+     3400000.0,
+     472400.0
+    ],
+    [
+     4120000.0,
+     389900.0
+    ],
+    [
+     4980000.0,
+     322600.0
+    ],
+    [
+     6020000.0,
+     266900.0
+    ],
+    [
+     7280000.0,
+     220700.0
+    ],
+    [
+     8800000.0,
+     182600.0
+    ],
+    [
+     10600000.0,
+     151600.0
+    ],
+    [
+     12800000.0,
+     125600.0
+    ],
+    [
+     15600000.0,
+     103000.0
+    ],
+    [
+     18800000.0,
+     85500.0
+    ],
+    [
+     20800000.0,
+     77280.0
+    ],
+    [
+     22800000.0,
+     70500.0
+    ],
+    [
+     25200000.0,
+     63780.0
+    ],
+    [
+     27600000.0,
+     58220.0
+    ],
+    [
+     33200000.0,
+     48380.0
+    ],
+    [
+     40200000.0,
+     39940.0
+    ],
+    [
+     48600000.0,
+     33000.0
+    ],
+    [
+     58800000.0,
+     27240.0
+    ],
+    [
+     71200000.0,
+     22450.0
+    ],
+    [
+     86200000.0,
+     18490.0
+    ],
+    [
+     94600000.0,
+     16820.0
+    ],
+    [
+     104000000.0,
+     15260.0
+    ],
+    [
+     126000000.0,
+     12520.0
+    ],
+    [
+     152000000.0,
+     10280.0
+    ],
+    [
+     184000000.0,
+     8378.0
+    ],
+    [
+     222000000.0,
+     6809.0
+    ],
+    [
+     246000000.0,
+     6056.0
+    ],
+    [
+     270000000.0,
+     5429.0
+    ],
+    [
+     326000000.0,
+     4300.0
+    ],
+    [
+     360000000.0,
+     3770.0
+    ],
+    [
+     394000000.0,
+     3320.0
+    ],
+    [
+     436000000.0,
+     2848.0
+    ],
+    [
+     476000000.0,
+     2462.0
+    ],
+    [
+     528000000.0,
+     2032.0
+    ],
+    [
+     576000000.0,
+     1687.0
+    ],
+    [
+     640000000.0,
+     1288.0
+    ],
+    [
+     698000000.0,
+     969.9
+    ],
+    [
+     742000000.0,
+     750.9
+    ],
+    [
+     782000000.0,
+     565.6
+    ],
+    [
+     800000000.0,
+     486.0
+    ],
+    [
+     816000000.0,
+     417.3
+    ],
+    [
+     830000000.0,
+     358.6
+    ],
+    [
+     844000000.0,
+     301.3
+    ],
+    [
+     860000000.0,
+     238.0
+    ],
+    [
+     876000000.0,
+     177.5
+    ],
+    [
+     886000000.0,
+     142.0
+    ],
+    [
+     894000000.0,
+     115.7
+    ],
+    [
+     904000000.0,
+     88.04
+    ],
+    [
+     908000000.0,
+     79.66
+    ],
+    [
+     912000000.0,
+     73.6
+    ],
+    [
+     916000000.0,
+     70.41
+    ],
+    [
+     918000000.0,
+     70.02
+    ],
+    [
+     920000000.0,
+     70.45
+    ],
+    [
+     924000000.0,
+     73.67
+    ],
+    [
+     928000000.0,
+     79.64
+    ],
+    [
+     934000000.0,
+     92.46
+    ],
+    [
+     940000000.0,
+     108.4
+    ],
+    [
+     952000000.0,
+     144.9
+    ],
+    [
+     960000000.0,
+     171.1
+    ],
+    [
+     970000000.0,
+     204.6
+    ],
+    [
+     980000000.0,
+     238.5
+    ],
+    [
+     992000000.0,
+     279.4
+    ],
+    [
+     1020000000.0,
+     374.4
+    ],
+    [
+     1040000000.0,
+     441.4
+    ],
+    [
+     1060000000.0,
+     507.5
+    ],
+    [
+     1100000000.0,
+     637.0
+    ],
+    [
+     1160000000.0,
+     824.7
+    ],
+    [
+     1240000000.0,
+     1064.0
+    ],
+    [
+     1360000000.0,
+     1403.0
+    ],
+    [
+     1500000000.0,
+     1775.0
+    ],
+    [
+     1640000000.0,
+     2128.0
+    ],
+    [
+     1800000000.0,
+     2514.0
+    ],
+    [
+     2180000000.0,
+     3374.0
+    ],
+    [
+     2640000000.0,
+     4351.0
+    ],
+    [
+     3180000000.0,
+     5443.0
+    ],
+    [
+     3860000000.0,
+     6770.0
+    ],
+    [
+     4660000000.0,
+     8290.0
+    ],
+    [
+     5640000000.0,
+     10120.0
+    ],
+    [
+     6820000000.0,
+     12290.0
+    ],
+    [
+     8260000000.0,
+     14930.0
+    ],
+    [
+     9980000000.0,
+     18060.0
+    ]
+   ],
+   "cond": "0 V DC, 25 °C (as the chart data say); the reference plane is not stated",
+   "src": "z",
+   "loc": "Impedance chart data, 166 of 4049 vendor points",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_dc_bias": {
+   "x": "dc_bias_V",
+   "y": "capacitance_uF",
+   "points": [
+    [
+     0.0,
+     0.0001
+    ],
+    [
+     12.0,
+     0.0001
+    ],
+    [
+     25.0,
+     0.0001
+    ],
+    [
+     37.0,
+     0.0001
+    ],
+    [
+     50.0,
+     0.0001
+    ]
+   ],
+   "cond": "25 °C; AC level and frequency not stated",
+   "src": "bias",
+   "loc": "DC Bias chart data, thinned from 51 vendor points; the change is 0 % at every one",
+   "method": "vendor-data",
+   "note": "KYOCERA AVX gives the change from the 0 V value in percent; converted to uF with the nominal 0.0001 uF at 0 V."
+  },
+  "capacitance_vs_temperature": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     -55.0,
+     -0.12
+    ],
+    [
+     -35.0,
+     -0.09
+    ],
+    [
+     -15.0,
+     -0.06
+    ],
+    [
+     5.0,
+     -0.03
+    ],
+    [
+     20.0,
+     -0.0075
+    ],
+    [
+     25.0,
+     0.0
+    ],
+    [
+     35.0,
+     0.015
+    ],
+    [
+     45.0,
+     0.03
+    ],
+    [
+     65.0,
+     0.06
+    ],
+    [
+     85.0,
+     0.09
+    ],
+    [
+     105.0,
+     0.12
+    ],
+    [
+     125.0,
+     0.15
+    ]
+   ],
+   "cond": "0 V DC; change relative to 25 °C; one of the two lines that bound \"Typical Cap.Change\", the other is X2",
+   "src": "temp",
+   "loc": "Temperature chart data, line X1, all vendor points",
+   "method": "vendor-data"
+  },
+  "capacitance_vs_temperature_line2": {
+   "x": "temperature_C",
+   "y": "capacitance_change_pct",
+   "points": [
+    [
+     -55.0,
+     0.12
+    ],
+    [
+     -35.0,
+     0.09
+    ],
+    [
+     -15.0,
+     0.06
+    ],
+    [
+     5.0,
+     0.03
+    ],
+    [
+     20.0,
+     0.0075
+    ],
+    [
+     25.0,
+     0.0
+    ],
+    [
+     35.0,
+     -0.015
+    ],
+    [
+     45.0,
+     -0.03
+    ],
+    [
+     65.0,
+     -0.06
+    ],
+    [
+     85.0,
+     -0.09
+    ],
+    [
+     105.0,
+     -0.12
+    ],
+    [
+     125.0,
+     -0.15
+    ]
+   ],
+   "cond": "0 V DC; change relative to 25 °C; one of the two lines that bound \"Typical Cap.Change\", the other is X1",
+   "src": "temp",
+   "loc": "Temperature chart data, line X2, all vendor points",
+   "method": "vendor-data"
+  }
+ },
+ "models": [
+  {
+   "kind": "s-parameter",
+   "url": "https://spicat.kyocera-avx.com/product/02015A101JAT2A",
+   "note": "SpiCat offers series and shunt S-parameters, not read. The product record (info.components) holds the elements of its equivalent circuits for |Z| and ESR; they are not used here, the curves come from the chart data."
+  }
+ ],
+ "gaps": [],
+ "notes": [
+  "KYOCERA AVX calls this a historical part number; KGM03ACG1H101JH is the new one, \"No change in form, fit or function\".",
+  "Land pattern not in these documents.",
+  "Generated by partgen_avx.py."
+ ]
+}

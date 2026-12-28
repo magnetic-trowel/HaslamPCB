@@ -1,0 +1,313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLP2016S4R7MT0S1",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "TDK MLP2016 multilayer ferrite power inductor, 4.7 uH ±20 %, 0.8 A, 270 mohm typical, 0806 (2016 metric)",
+ "family": "TDK MLP2016 multilayer ferrite power inductor",
+ "variants": [
+  "MLP2016S4R7MT0S1: tolerance code M"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/66c6231aee6273f64393c298c0193cd9.pdf?productCode=C87544",
+   "retrieved": "2026-12-25",
+   "sha256": "cf1abf664e4b3d46250126221e4cc3aad8b472b3bd0b2157076590a307a1e2d1",
+   "revision": "TDK MLP2016 series data sheet, 20230426 (6 pages)"
+  }
+ ],
+ "package": {
+  "name": "0806 (2016 metric)",
+  "body_mm": [
+   2.0,
+   1.6,
+   1.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    0,
+    0.8,
+    1.6
+   ],
+   [
+    2,
+    0.9,
+    0,
+    0.8,
+    1.6
+   ]
+  ],
+  "loc": "p. 5 Shape & Dimensions, Recommended Land Pattern; body: nominal length and width, largest height"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 4.7,
+   "cond": "2 MHz, temperature not stated; nominal value, tolerance ±20 %",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLP2016S4R7MT0S1"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "±20 %, tolerance code M",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLP2016S4R7MT0S1"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 2000.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLP2016S4R7MT0S1"
+  },
+  "dcr_mohm": {
+   "typ": 270.0,
+   "cond": "DC, temperature not stated; the sheet gives ±30 %",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLP2016S4R7MT0S1"
+  },
+  "irms_A": {
+   "max": 0.8,
+   "cond": "the temperature has risen by 40 °C at most; board not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLP2016S4R7MT0S1; meaning: note below the table"
+  },
+  "irms_rise_K": {
+   "typ": 40.0,
+   "cond": "temperature rise that defines irms_A",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLP2016S4R7MT0S1; meaning: note below the table"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, own temperature rise included",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "body_thickness_mm": {
+   "min": 0.7,
+   "typ": 0.85,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Shape & Dimensions, height"
+  }
+ },
+ "curves": {
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     4.595
+    ],
+    [
+     0.15000000000000002,
+     4.604
+    ],
+    [
+     0.2,
+     4.599
+    ],
+    [
+     0.30000000000000004,
+     4.583
+    ],
+    [
+     0.5,
+     4.55
+    ],
+    [
+     0.7000000000000001,
+     4.526
+    ],
+    [
+     1.0,
+     4.5
+    ],
+    [
+     1.5,
+     4.475
+    ],
+    [
+     2.0,
+     4.462
+    ],
+    [
+     3.0,
+     4.455
+    ],
+    [
+     5.0,
+     4.467
+    ],
+    [
+     7.0,
+     4.528
+    ],
+    [
+     10.0,
+     4.713
+    ],
+    [
+     15.0,
+     5.13
+    ],
+    [
+     20.0,
+     5.515
+    ],
+    [
+     30.0,
+     6.156
+    ],
+    [
+     34.13,
+     6.296
+    ]
+   ],
+   "cond": "typical, no DC current stated",
+   "src": "sheet",
+   "loc": "p. 4 figure, curve of MLP2016S4R7MT0S1",
+   "method": "digitized",
+   "uncertainty": "+-0.07 uH (1 % of the axis)"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     4.718
+    ],
+    [
+     0.01,
+     4.695
+    ],
+    [
+     0.02,
+     4.674
+    ],
+    [
+     0.03,
+     4.654
+    ],
+    [
+     0.04,
+     4.635
+    ],
+    [
+     0.05,
+     4.615
+    ],
+    [
+     0.06,
+     4.594
+    ],
+    [
+     0.08,
+     4.541
+    ],
+    [
+     0.1,
+     4.47
+    ],
+    [
+     0.12,
+     4.372
+    ],
+    [
+     0.15,
+     4.184
+    ],
+    [
+     0.2,
+     3.88
+    ],
+    [
+     0.25,
+     3.603
+    ],
+    [
+     0.3,
+     3.329
+    ],
+    [
+     0.4,
+     2.824
+    ],
+    [
+     0.5,
+     2.405
+    ],
+    [
+     0.6,
+     2.067
+    ],
+    [
+     0.7,
+     1.838
+    ],
+    [
+     0.8,
+     1.66
+    ],
+    [
+     0.9,
+     1.463
+    ],
+    [
+     1.0,
+     1.315
+    ],
+    [
+     1.2,
+     1.09
+    ],
+    [
+     1.5,
+     0.8119
+    ]
+   ],
+   "cond": "typical, DC bias; temperature and test frequency not stated",
+   "src": "sheet",
+   "loc": "p. 4 figure, curve of MLP2016S4R7MT0S1",
+   "method": "digitized",
+   "uncertainty": "+-0.07 uH (1 % of the axis)",
+   "note": "Below the 0 A value 4.718 µH by: 10 % at 0.14 A, 20 % at 0.219 A, 30 % at 0.305 A, 50 % at 0.514 A."
+  }
+ },
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "the table gives no self-resonant frequency"
+  },
+  {
+   "key": "isat_A",
+   "reason": "the core is ferrite, but the sheet rates no saturation current"
+  },
+  {
+   "key": "loss_model",
+   "reason": "no loss at large signals is published"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_small_inductors.py."
+ ]
+}

@@ -1,0 +1,728 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UPB321611T-181Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin UPB multilayer chip ferrite bead, 180 ohm at 100 MHz, 4.5 A, 20 mohm maximum, 1206 (3216 metric)",
+ "family": "Chilisin UPB multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/673/DOC012673330.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "2c14e9cb467c0ca3871a6e580501210a78745c2fabc88cc088cc54664874781d",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", UPB series, 8 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    1.35,
+    1.2
+   ],
+   [
+    2,
+    1.675,
+    0,
+    1.35,
+    1.2
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 321611; Recommended Pattern: gap A 2, overall B 4.2 to 5.2, width C 1.2 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 135.0,
+   "typ": 180.0,
+   "max": 225.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 7 table, row UPB321611T-181Y-N"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 7 table, row UPB321611T-181Y-N"
+  },
+  "rated_current_A": {
+   "max": 4.5,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 7 table, row UPB321611T-181Y-N and note Rate Current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 7 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 7 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 136.0,
+   "cond": "frequency of the largest |Z|, 186 ohm",
+   "src": "sheet",
+   "loc": "p. 7 figure UPB321611T-181Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  },
+  "body_thickness_mm": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     3.104,
+     8.54
+    ],
+    [
+     3.211,
+     10.4
+    ],
+    [
+     4.233,
+     12.1
+    ],
+    [
+     4.86,
+     15.4
+    ],
+    [
+     5.199,
+     15.4
+    ],
+    [
+     6.855,
+     20.6
+    ],
+    [
+     7.846,
+     25.6
+    ],
+    [
+     8.42,
+     25.6
+    ],
+    [
+     9.318,
+     30.8
+    ],
+    [
+     11.45,
+     36.0
+    ],
+    [
+     15.09,
+     47.9
+    ],
+    [
+     16.75,
+     49.6
+    ],
+    [
+     21.28,
+     61.6
+    ],
+    [
+     25.27,
+     70.2
+    ],
+    [
+     27.97,
+     73.5
+    ],
+    [
+     32.11,
+     83.8
+    ],
+    [
+     35.64,
+     87.3
+    ],
+    [
+     42.33,
+     101.0
+    ],
+    [
+     46.85,
+     106.0
+    ],
+    [
+     51.99,
+     116.0
+    ],
+    [
+     57.72,
+     121.0
+    ],
+    [
+     68.55,
+     139.0
+    ],
+    [
+     73.33,
+     142.0
+    ],
+    [
+     87.08,
+     159.0
+    ],
+    [
+     93.18,
+     162.0
+    ],
+    [
+     103.4,
+     173.0
+    ],
+    [
+     107.0,
+     174.0
+    ],
+    [
+     110.7,
+     178.0
+    ],
+    [
+     118.8,
+     180.0
+    ],
+    [
+     135.9,
+     186.0
+    ],
+    [
+     167.5,
+     185.0
+    ],
+    [
+     179.2,
+     180.0
+    ],
+    [
+     191.7,
+     178.0
+    ],
+    [
+     198.9,
+     174.0
+    ],
+    [
+     212.8,
+     168.0
+    ],
+    [
+     220.1,
+     162.0
+    ],
+    [
+     227.7,
+     159.0
+    ],
+    [
+     236.2,
+     157.0
+    ],
+    [
+     252.7,
+     150.0
+    ],
+    [
+     270.4,
+     140.0
+    ],
+    [
+     290.2,
+     132.0
+    ],
+    [
+     321.1,
+     123.0
+    ],
+    [
+     344.6,
+     113.0
+    ],
+    [
+     368.7,
+     106.0
+    ],
+    [
+     381.3,
+     104.0
+    ],
+    [
+     468.5,
+     83.8
+    ],
+    [
+     502.6,
+     82.1
+    ],
+    [
+     537.8,
+     75.2
+    ],
+    [
+     577.2,
+     71.9
+    ],
+    [
+     596.9,
+     68.5
+    ],
+    [
+     638.7,
+     66.7
+    ],
+    [
+     758.5,
+     58.1
+    ],
+    [
+     870.8,
+     53.1
+    ],
+    [
+     900.8,
+     53.1
+    ],
+    [
+     981.7,
+     49.6
+    ],
+    [
+     1000.0,
+     46.2
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 7 figure UPB321611T-181Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     11.88,
+     8.54
+    ],
+    [
+     14.1,
+     12.1
+    ],
+    [
+     15.61,
+     17.1
+    ],
+    [
+     16.75,
+     17.1
+    ],
+    [
+     19.17,
+     24.0
+    ],
+    [
+     21.28,
+     25.6
+    ],
+    [
+     26.14,
+     35.9
+    ],
+    [
+     30.01,
+     42.7
+    ],
+    [
+     32.11,
+     47.9
+    ],
+    [
+     34.46,
+     49.6
+    ],
+    [
+     35.64,
+     53.1
+    ],
+    [
+     38.13,
+     56.4
+    ],
+    [
+     40.93,
+     63.3
+    ],
+    [
+     45.29,
+     68.5
+    ],
+    [
+     55.63,
+     88.9
+    ],
+    [
+     59.7,
+     94.1
+    ],
+    [
+     68.55,
+     113.0
+    ],
+    [
+     75.85,
+     121.0
+    ],
+    [
+     84.2,
+     137.0
+    ],
+    [
+     87.08,
+     144.0
+    ],
+    [
+     93.18,
+     149.0
+    ],
+    [
+     100.0,
+     159.0
+    ],
+    [
+     103.4,
+     162.0
+    ],
+    [
+     110.7,
+     173.0
+    ],
+    [
+     118.8,
+     176.0
+    ],
+    [
+     131.4,
+     185.0
+    ],
+    [
+     135.9,
+     186.0
+    ],
+    [
+     156.1,
+     186.0
+    ],
+    [
+     161.4,
+     185.0
+    ],
+    [
+     179.2,
+     174.0
+    ],
+    [
+     191.7,
+     169.0
+    ],
+    [
+     212.8,
+     154.0
+    ],
+    [
+     227.7,
+     140.0
+    ],
+    [
+     244.3,
+     135.0
+    ],
+    [
+     261.4,
+     121.0
+    ],
+    [
+     270.4,
+     116.0
+    ],
+    [
+     279.6,
+     109.0
+    ],
+    [
+     290.2,
+     104.0
+    ],
+    [
+     310.4,
+     99.2
+    ],
+    [
+     344.6,
+     83.8
+    ],
+    [
+     356.4,
+     80.4
+    ],
+    [
+     368.7,
+     77.0
+    ],
+    [
+     394.5,
+     73.5
+    ],
+    [
+     437.8,
+     63.3
+    ],
+    [
+     577.2,
+     49.6
+    ],
+    [
+     685.5,
+     46.2
+    ],
+    [
+     758.5,
+     42.7
+    ],
+    [
+     841.9,
+     42.7
+    ],
+    [
+     931.8,
+     39.4
+    ],
+    [
+     981.7,
+     39.4
+    ],
+    [
+     1000.0,
+     37.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 7 figure UPB321611T-181Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     3.104,
+     8.54
+    ],
+    [
+     3.211,
+     10.4
+    ],
+    [
+     4.233,
+     12.1
+    ],
+    [
+     4.86,
+     15.4
+    ],
+    [
+     5.772,
+     17.1
+    ],
+    [
+     6.855,
+     20.6
+    ],
+    [
+     7.846,
+     25.6
+    ],
+    [
+     8.42,
+     25.6
+    ],
+    [
+     9.008,
+     29.1
+    ],
+    [
+     10.7,
+     32.5
+    ],
+    [
+     11.88,
+     37.7
+    ],
+    [
+     13.14,
+     39.4
+    ],
+    [
+     15.61,
+     46.2
+    ],
+    [
+     17.33,
+     47.9
+    ],
+    [
+     19.17,
+     53.1
+    ],
+    [
+     22.77,
+     56.4
+    ],
+    [
+     25.27,
+     61.6
+    ],
+    [
+     27.04,
+     61.6
+    ],
+    [
+     30.01,
+     66.7
+    ],
+    [
+     35.64,
+     70.2
+    ],
+    [
+     42.33,
+     77.0
+    ],
+    [
+     45.29,
+     77.0
+    ],
+    [
+     51.99,
+     80.4
+    ],
+    [
+     68.55,
+     82.1
+    ],
+    [
+     78.46,
+     78.7
+    ],
+    [
+     84.2,
+     73.5
+    ],
+    [
+     93.18,
+     68.5
+    ],
+    [
+     103.4,
+     56.4
+    ],
+    [
+     107.0,
+     51.3
+    ],
+    [
+     110.7,
+     44.5
+    ],
+    [
+     118.8,
+     39.4
+    ],
+    [
+     127.0,
+     25.6
+    ],
+    [
+     131.4,
+     17.1
+    ],
+    [
+     135.9,
+     10.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 8 ohm not read",
+   "src": "sheet",
+   "loc": "p. 7 figure UPB321611T-181Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

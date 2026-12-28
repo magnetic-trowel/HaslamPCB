@@ -1,0 +1,124 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PK0810-470M",
+ "manufacturer": "Shunxiangnuo (SXN)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "47 µH ±20 % unshielded ferrite drum core radial leaded power inductor (Shunxiangnuo (SXN) PK0810), 10 × 10 × 13 mm (height max), DCR 100 mΩ max, rated 1.5 A (10 % drop or 40 °C rise, whichever is smaller); table values only.",
+ "family": "Shunxiangnuo (SXN) PK0810, PK series unshielded DIP power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24e75bd37036e844a998c8c6683d3c33.pdf?productCode=C400315",
+   "revision": "Shunxiangnuo (SXN) PK series unshielded DIP power inductors, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "3837c5ac4acc0d9e4e023334ab9e7c978f27fb494d19a5b44ff3c2fc0fb89143"
+  }
+ ],
+ "package": {
+  "name": "radial (10 mm diameter, PK0810)",
+  "body_mm": [
+   10.0,
+   10.0,
+   13.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 2 dimension table, PK0810: radial leaded, diameter 10 mm max, height 13 mm max, lead pitch 5 ±0.5 mm (body_mm: diameter twice, all maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 47.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, Inductance @1 kHz",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, DCR Max",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 1.5,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, Rated Current Max",
+   "cond": "DC current at which the inductance falls 10 % or the temperature rises 40 °C, whichever is smaller; ambient 25 °C"
+  },
+  "q_ratio": {
+   "min": 40.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, Q Min",
+   "cond": "at 2520 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 2520.0,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, Q Test Freq.",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "min": 6.7,
+   "src": "ds",
+   "loc": "p. 7, specification table, row PK0810-470M, SRF Min",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including self-heating",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature, including self-heating",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 40 °C rise, whichever is smaller): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (10 % drop or 40 °C rise, whichever is smaller): rated_current_A."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

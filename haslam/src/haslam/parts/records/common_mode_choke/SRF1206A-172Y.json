@@ -1,0 +1,611 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF1206A-172Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, shielded, ferrite, for power lines (SRF1206A), turns 1:1, 17 µH, 1100/1700 ohm at 100 MHz, 21 mohm each winding, 4.8 A, 500 V between windings.",
+ "family": "Bourns SRF1206A, shielded, ferrite, for power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRF1206A.pdf",
+   "revision": "REV. 07/25",
+   "retrieved": "2026-12-25",
+   "sha256": "594621644c6f20f167b869b9bad4279eae0a47c0980f4a2beaaacf85f2b21cdb"
+  }
+ ],
+ "package": {
+  "name": "1206 (12 x 11 mm, SRF1206A)",
+  "body_mm": [
+   12.0,
+   11.0,
+   6.0
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -5.4,
+    -2.6,
+    3.2,
+    2.7
+   ],
+   [
+    "4",
+    5.4,
+    -2.6,
+    3.2,
+    2.7
+   ],
+   [
+    "3",
+    5.4,
+    2.6,
+    3.2,
+    2.7
+   ],
+   [
+    "2",
+    -5.4,
+    2.6,
+    3.2,
+    2.7
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n2 start (dot)",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 12.00 +-0.3 x 11.00 +-0.3 mm (nominal in body_mm), height 6.00 mm max; land pattern: pads 3.20 x 2.70 mm, 14.00 mm over all, 7.60 mm between, pitch 5.20 mm"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 2 schematic: N1 between 1 and 4, N2 between 2 and 3, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 21.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF1206A-172Y"
+  },
+  "rated_current_A": {
+   "max": 4.8,
+   "cond": "DC, 40 C rise at most",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF1206A-172Y"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.5,
+   "cond": "Vrms, one second, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "min": 1100.0,
+   "typ": 1700.0,
+   "cond": "100 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF1206A-172Y"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 17.0,
+   "cond": "each winding, reference value, 100 kHz, 0.1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF1206A-172Y"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     120.7
+    ],
+    [
+     1.2406,
+     146.5
+    ],
+    [
+     1.3468,
+     157.7
+    ],
+    [
+     1.5079,
+     174.5
+    ],
+    [
+     1.9293,
+     217.6
+    ],
+    [
+     2.0958,
+     232.1
+    ],
+    [
+     2.4732,
+     264.0
+    ],
+    [
+     3.0419,
+     310.0
+    ],
+    [
+     3.2705,
+     328.0
+    ],
+    [
+     4.2362,
+     401.0
+    ],
+    [
+     4.8894,
+     438.6
+    ],
+    [
+     6.0012,
+     498.5
+    ],
+    [
+     6.856,
+     541.7
+    ],
+    [
+     8.1603,
+     603.9
+    ],
+    [
+     10.223,
+     695.1
+    ],
+    [
+     12.57,
+     760.0
+    ],
+    [
+     16.446,
+     853.5
+    ],
+    [
+     18.617,
+     900.5
+    ],
+    [
+     26.184,
+     1043.0
+    ],
+    [
+     44.202,
+     1150.0
+    ],
+    [
+     68.736,
+     1248.0
+    ],
+    [
+     178.58,
+     1095.0
+    ],
+    [
+     259.08,
+     883.5
+    ],
+    [
+     278.52,
+     847.5
+    ],
+    [
+     349.63,
+     743.4
+    ],
+    [
+     443.46,
+     648.3
+    ],
+    [
+     507.12,
+     551.5
+    ],
+    [
+     556.47,
+     493.1
+    ],
+    [
+     568.07,
+     481.0
+    ],
+    [
+     677.0,
+     389.3
+    ],
+    [
+     691.11,
+     379.8
+    ],
+    [
+     840.8,
+     299.8
+    ],
+    [
+     849.52,
+     296.1
+    ],
+    [
+     1012.4,
+     239.7
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF1206A-172Y",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 8.8% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     16.17
+    ],
+    [
+     1.2868,
+     20.57
+    ],
+    [
+     1.4535,
+     23.13
+    ],
+    [
+     1.694,
+     26.88
+    ],
+    [
+     1.9743,
+     31.23
+    ],
+    [
+     2.4213,
+     38.18
+    ],
+    [
+     2.6272,
+     41.4
+    ],
+    [
+     2.9997,
+     47.22
+    ],
+    [
+     3.4252,
+     53.85
+    ],
+    [
+     3.8712,
+     60.8
+    ],
+    [
+     4.3803,
+     68.78
+    ],
+    [
+     5.2723,
+     82.76
+    ],
+    [
+     5.4377,
+     85.36
+    ],
+    [
+     6.3459,
+     99.59
+    ],
+    [
+     6.6812,
+     104.8
+    ],
+    [
+     7.7988,
+     122.4
+    ],
+    [
+     8.1277,
+     127.6
+    ],
+    [
+     9.9918,
+     157.0
+    ],
+    [
+     11.666,
+     183.5
+    ],
+    [
+     13.341,
+     210.0
+    ],
+    [
+     16.055,
+     253.2
+    ],
+    [
+     19.322,
+     305.4
+    ],
+    [
+     21.416,
+     338.9
+    ],
+    [
+     23.966,
+     379.9
+    ],
+    [
+     27.907,
+     443.9
+    ],
+    [
+     31.204,
+     497.5
+    ],
+    [
+     34.189,
+     546.2
+    ],
+    [
+     37.822,
+     606.7
+    ],
+    [
+     42.259,
+     681.4
+    ],
+    [
+     46.757,
+     761.3
+    ],
+    [
+     52.282,
+     867.6
+    ],
+    [
+     54.973,
+     927.4
+    ],
+    [
+     61.391,
+     1074.0
+    ],
+    [
+     64.629,
+     1158.0
+    ],
+    [
+     68.037,
+     1250.0
+    ],
+    [
+     74.622,
+     1439.0
+    ],
+    [
+     80.167,
+     1618.0
+    ],
+    [
+     85.246,
+     1788.0
+    ],
+    [
+     99.907,
+     2382.0
+    ],
+    [
+     115.02,
+     3166.0
+    ],
+    [
+     115.97,
+     3219.0
+    ],
+    [
+     124.08,
+     3759.0
+    ],
+    [
+     132.74,
+     4391.0
+    ],
+    [
+     146.43,
+     5722.0
+    ],
+    [
+     155.33,
+     6779.0
+    ],
+    [
+     160.64,
+     7414.0
+    ],
+    [
+     165.42,
+     7852.0
+    ],
+    [
+     170.09,
+     8036.0
+    ],
+    [
+     180.96,
+     7535.0
+    ],
+    [
+     198.92,
+     5918.0
+    ],
+    [
+     211.39,
+     5043.0
+    ],
+    [
+     212.81,
+     4963.0
+    ],
+    [
+     229.03,
+     4164.0
+    ],
+    [
+     230.57,
+     4098.0
+    ],
+    [
+     241.42,
+     3695.0
+    ],
+    [
+     270.58,
+     2878.0
+    ],
+    [
+     278.87,
+     2698.0
+    ],
+    [
+     297.08,
+     2367.0
+    ],
+    [
+     319.79,
+     2040.0
+    ],
+    [
+     345.96,
+     1752.0
+    ],
+    [
+     393.83,
+     1411.0
+    ],
+    [
+     397.69,
+     1390.0
+    ],
+    [
+     452.22,
+     1174.0
+    ],
+    [
+     508.49,
+     1001.0
+    ],
+    [
+     523.48,
+     962.5
+    ],
+    [
+     613.23,
+     774.7
+    ],
+    [
+     664.25,
+     694.0
+    ],
+    [
+     719.63,
+     621.6
+    ],
+    [
+     818.22,
+     521.1
+    ],
+    [
+     834.5,
+     507.1
+    ],
+    [
+     914.77,
+     447.4
+    ],
+    [
+     1012.4,
+     390.6
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF1206A-172Y, normal mode",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 8.8% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "common_mode_impedance_100MHz_ohm"
+   ],
+   "says": "At 100 MHz the table gives 1700 ohm typical, the curve (p. 2 figure of impedance against frequency, SRF1206A-172Y) 1200 ohm.",
+   "used": "Both: the table in params, the figure in curves."
+  }
+ ]
+}

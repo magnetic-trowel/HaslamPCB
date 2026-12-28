@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLP2012SR82TT0S1",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "TDK MLP2012 multilayer ferrite power inductor, 820 nH ±20 %, 1.2 A, 130 mohm typical, 0805 (2012 metric)",
+ "family": "TDK MLP2012 multilayer ferrite power inductor",
+ "variants": [
+  "MLP2012SR82TT0S1: tolerance code M"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/435d3defdecf84d80bd4cd23025d2080.pdf?productCode=C107322",
+   "retrieved": "2026-12-25",
+   "sha256": "fb10b781bb63916c6a06c4ef78d9f443d84cac1de6ce81762da894f9529b4f5d",
+   "revision": "TDK MLP2012 series data sheet, 20231128 (9 pages)"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   0.55
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "lands_mm": [
+   [
+    1,
+    -0.9,
+    0,
+    0.8,
+    1.2
+   ],
+   [
+    2,
+    0.9,
+    0,
+    0.8,
+    1.2
+   ]
+  ],
+  "loc": "p. 8 Shape & Dimensions, Recommended Land Pattern; body: nominal length and width, largest height"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 0.82,
+   "cond": "2 MHz, temperature not stated; nominal value, tolerance ±20 %",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLP2012SR82TT0S1"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "±20 %, tolerance code M",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLP2012SR82TT0S1"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 2000.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLP2012SR82TT0S1"
+  },
+  "dcr_mohm": {
+   "typ": 130.0,
+   "cond": "DC, temperature not stated; the sheet gives ±30 %",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLP2012SR82TT0S1"
+  },
+  "irms_A": {
+   "max": 1.2,
+   "cond": "the temperature has risen by 40 °C at most; board not stated",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLP2012SR82TT0S1; meaning: note below the table"
+  },
+  "irms_rise_K": {
+   "typ": 40.0,
+   "cond": "temperature rise that defines irms_A",
+   "src": "sheet",
+   "loc": "p. 2 table, row MLP2012SR82TT0S1; meaning: note below the table"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, own temperature rise included",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "body_thickness_mm": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 8 Shape & Dimensions, height"
+  }
+ },
+ "curves": {
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.1,
+     0.8451
+    ],
+    [
+     0.15000000000000002,
+     0.8488
+    ],
+    [
+     0.2,
+     0.8443
+    ],
+    [
+     0.30000000000000004,
+     0.8375
+    ],
+    [
+     0.5,
+     0.8349
+    ],
+    [
+     0.7000000000000001,
+     0.8305
+    ],
+    [
+     1.0,
+     0.8272
+    ],
+    [
+     1.5,
+     0.8248
+    ],
+    [
+     2.0,
+     0.8235
+    ],
+    [
+     3.0,
+     0.8215
+    ],
+    [
+     5.0,
+     0.8205
+    ],
+    [
+     7.0,
+     0.8244
+    ],
+    [
+     10.0,
+     0.8408
+    ],
+    [
+     15.0,
+     0.868
+    ],
+    [
+     17.79,
+     0.873
+    ],
+    [
+     20.0,
+     0.8703
+    ],
+    [
+     30.0,
+     0.8169
+    ],
+    [
+     50.0,
+     0.6817
+    ],
+    [
+     70.0,
+     0.5554
+    ]
+   ],
+   "cond": "typical, no DC current stated",
+   "src": "sheet",
+   "loc": "p. 6 figure, curve of MLP2012SR82TT0S1",
+   "method": "digitized",
+   "uncertainty": "+-0.03 uH (1 % of the axis)"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     0.8274
+    ],
+    [
+     0.01,
+     0.8218
+    ],
+    [
+     0.02,
+     0.8162
+    ],
+    [
+     0.03,
+     0.8106
+    ],
+    [
+     0.04,
+     0.8052
+    ],
+    [
+     0.05,
+     0.7997
+    ],
+    [
+     0.06,
+     0.7943
+    ],
+    [
+     0.08,
+     0.7835
+    ],
+    [
+     0.1,
+     0.7726
+    ],
+    [
+     0.12,
+     0.7616
+    ],
+    [
+     0.15,
+     0.7446
+    ],
+    [
+     0.2,
+     0.7142
+    ],
+    [
+     0.25,
+     0.6803
+    ],
+    [
+     0.3,
+     0.6437
+    ],
+    [
+     0.4,
+     0.5711
+    ],
+    [
+     0.5,
+     0.5044
+    ],
+    [
+     0.6,
+     0.4411
+    ],
+    [
+     0.7,
+     0.3798
+    ],
+    [
+     0.8,
+     0.3261
+    ],
+    [
+     0.9,
+     0.2858
+    ],
+    [
+     1.0,
+     0.256
+    ],
+    [
+     1.2,
+     0.2251
+    ]
+   ],
+   "cond": "typical, DC bias; temperature and test frequency not stated",
+   "src": "sheet",
+   "loc": "p. 6 figure, curve of MLP2012SR82TT0S1",
+   "method": "digitized",
+   "uncertainty": "+-0.03 uH (1 % of the axis)",
+   "note": "Below the 0 A value 0.8274 µH by: 10 % at 0.15 A, 20 % at 0.275 A, 30 % at 0.389 A, 50 % at 0.645 A."
+  }
+ },
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "the table gives no self-resonant frequency"
+  },
+  {
+   "key": "isat_A",
+   "reason": "the core is ferrite, but the sheet rates no saturation current"
+  },
+  {
+   "key": "loss_model",
+   "reason": "no loss at large signals is published"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_small_inductors.py."
+ ]
+}

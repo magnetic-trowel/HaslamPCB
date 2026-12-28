@@ -1,0 +1,227 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SF-1206F050-2",
+ "manufacturer": "Bourns",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "SF-1206F050-2: fuse, fast acting, thin film chip, 0.5 A, 63 V, 1206.",
+ "family": "Bourns SF-1206F, SinglFuse thin film chip fuse",
+ "variants": [
+  {
+   "mpn": "SF-1206F050-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "SF-1206F100-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "SF-1206F200-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "SF-1206F400-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/sf-1206f.pdf",
+   "revision": "REV. J 04/21",
+   "retrieved": "2026-12-25",
+   "sha256": "883c2e01a128242695ed9fd5903573387263c76df1a09188d84e6aca3b3579a3"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.2,
+   1.65,
+   0.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.725,
+    0,
+    1.25,
+    1.65
+   ],
+   [
+    2,
+    1.725,
+    0,
+    1.25,
+    1.65
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended pads, length, width and gap 1.25 1.65 2.2 mm; largest body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 0.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 63.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 50.0,
+   "cond": "DC, 63 V",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 517.0,
+   "cond": "cold, at a tenth of the rated current or less, 25 C, within 25 %",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 0.011,
+   "cond": "melting, at 10 times the rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 60.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     0.859,
+     99.17
+    ],
+    [
+     1.515,
+     0.09913
+    ],
+    [
+     1.638,
+     0.03979
+    ],
+    [
+     1.648,
+     0.03349
+    ],
+    [
+     1.656,
+     0.03009
+    ],
+    [
+     1.669,
+     0.02682
+    ],
+    [
+     1.685,
+     0.02396
+    ],
+    [
+     1.706,
+     0.02168
+    ],
+    [
+     1.801,
+     0.01455
+    ],
+    [
+     1.879,
+     0.009612
+    ],
+    [
+     1.923,
+     0.00761
+    ],
+    [
+     1.992,
+     0.0055
+    ],
+    [
+     2.064,
+     0.004208
+    ],
+    [
+     2.153,
+     0.003534
+    ],
+    [
+     2.309,
+     0.002729
+    ],
+    [
+     2.528,
+     0.002008
+    ],
+    [
+     2.768,
+     0.001557
+    ],
+    [
+     3.061,
+     0.001166
+    ],
+    [
+     3.347,
+     0.001002
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 Average Pre-Arcing Time vs. Current Curves",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "drop_mV",
+   "reason": "The sheet gives no voltage drop at the rated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

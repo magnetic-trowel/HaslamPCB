@@ -1,0 +1,571 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EXC14CX400U",
+ "manufacturer": "Panasonic",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, multilayer chip, ferrite, for high-speed differential data lines (EXC14CX), turns 1:1, 40 ohm at 100 MHz, 4000 mohm each winding, 0.1 A.",
+ "family": "Panasonic EXC14CX, multilayer chip, ferrite, for high-speed differential data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b3ecf96d57bb92f19035298b35f4352.pdf?productCode=C178761",
+   "revision": "02 Sep. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1d844e04e4f10a8597e955e16c0656d1e68dd0326f4ee385922eba54563d7689",
+   "note": "copy of the maker's sheet kept by LCSC under C178761"
+  }
+ ],
+ "package": {
+  "name": "0302 (0.85 x 0.65 mm, EXC14CX)",
+  "body_mm": [
+   0.85,
+   0.65,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "3",
+    0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "2",
+    0.25,
+    0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "1",
+    -0.25,
+    0.3,
+    0.3,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 19 drawing: 0.85 +-0.05 x 0.65 +-0.05 mm, height 0.45 +-0.05 mm (body_mm holds the maximum); p. 40 land pattern: 0.80 to 1.00 x 0.80 mm over all, pads 0.25 to 0.35 mm long and 0.30 mm wide, middle of the ranges; pins as in the circuit configuration"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 19 circuit configuration: 1 to 4 and 2 to 3, \"No Polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 4000.0,
+   "cond": "each winding",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX400U"
+  },
+  "rated_current_A": {
+   "max": 0.1,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX400U"
+  },
+  "rated_V": {
+   "max": 5.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX400U"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "category temperature",
+   "src": "ds",
+   "loc": "p. 20 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 40.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX400U"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX400U"
+  },
+  "differential_mode_impedance_100MHz_ohm": {
+   "max": 30.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX400U"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.99789,
+     1.417
+    ],
+    [
+     1.5547,
+     1.514
+    ],
+    [
+     2.1804,
+     1.672
+    ],
+    [
+     2.6282,
+     1.817
+    ],
+    [
+     3.1673,
+     1.99
+    ],
+    [
+     3.9534,
+     2.309
+    ],
+    [
+     4.1417,
+     2.348
+    ],
+    [
+     4.2897,
+     2.406
+    ],
+    [
+     5.1696,
+     2.77
+    ],
+    [
+     6.2313,
+     3.241
+    ],
+    [
+     6.6833,
+     3.407
+    ],
+    [
+     8.7393,
+     4.259
+    ],
+    [
+     9.3732,
+     4.627
+    ],
+    [
+     9.8218,
+     4.742
+    ],
+    [
+     12.695,
+     6.079
+    ],
+    [
+     13.3,
+     6.284
+    ],
+    [
+     16.6,
+     7.725
+    ],
+    [
+     17.804,
+     8.324
+    ],
+    [
+     20.72,
+     9.501
+    ],
+    [
+     24.971,
+     11.4
+    ],
+    [
+     28.063,
+     12.69
+    ],
+    [
+     30.099,
+     13.79
+    ],
+    [
+     36.272,
+     16.27
+    ],
+    [
+     37.561,
+     16.96
+    ],
+    [
+     50.883,
+     22.83
+    ],
+    [
+     53.306,
+     23.6
+    ],
+    [
+     68.9,
+     30.5
+    ],
+    [
+     71.362,
+     31.79
+    ],
+    [
+     89.073,
+     39.75
+    ],
+    [
+     96.652,
+     42.47
+    ],
+    [
+     120.61,
+     53.54
+    ],
+    [
+     128.61,
+     56.73
+    ],
+    [
+     150.55,
+     66.93
+    ],
+    [
+     157.75,
+     69.76
+    ],
+    [
+     203.9,
+     92.41
+    ],
+    [
+     213.66,
+     96.33
+    ],
+    [
+     266.69,
+     125.5
+    ],
+    [
+     302.45,
+     150.1
+    ],
+    [
+     317.67,
+     159.5
+    ],
+    [
+     374.02,
+     204.5
+    ],
+    [
+     377.77,
+     208.4
+    ],
+    [
+     415.4,
+     249.4
+    ],
+    [
+     450.74,
+     294.2
+    ],
+    [
+     483.43,
+     352.9
+    ],
+    [
+     506.57,
+     386.7
+    ],
+    [
+     543.31,
+     467.6
+    ],
+    [
+     556.1,
+     508.0
+    ],
+    [
+     603.41,
+     614.5
+    ],
+    [
+     654.75,
+     678.6
+    ],
+    [
+     702.24,
+     656.4
+    ],
+    [
+     789.05,
+     520.7
+    ],
+    [
+     817.25,
+     463.7
+    ],
+    [
+     908.72,
+     348.9
+    ],
+    [
+     942.71,
+     318.3
+    ],
+    [
+     984.88,
+     287.0
+    ],
+    [
+     1056.3,
+     245.3
+    ],
+    [
+     1187.2,
+     194.6
+    ],
+    [
+     1430.7,
+     139.8
+    ],
+    [
+     1724.1,
+     109.9
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 20 figure of impedance against frequency, EXC14CX400U",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     0.99789,
+     5.69
+    ],
+    [
+     7.0016,
+     5.785
+    ],
+    [
+     15.299,
+     6.284
+    ],
+    [
+     23.282,
+     6.997
+    ],
+    [
+     31.539,
+     7.92
+    ],
+    [
+     33.82,
+     8.187
+    ],
+    [
+     40.757,
+     9.117
+    ],
+    [
+     49.127,
+     10.24
+    ],
+    [
+     55.2,
+     11.12
+    ],
+    [
+     57.173,
+     11.49
+    ],
+    [
+     68.9,
+     13.23
+    ],
+    [
+     83.05,
+     15.48
+    ],
+    [
+     89.073,
+     16.54
+    ],
+    [
+     100.08,
+     18.12
+    ],
+    [
+     120.61,
+     21.73
+    ],
+    [
+     140.37,
+     24.6
+    ],
+    [
+     178.31,
+     31.27
+    ],
+    [
+     196.86,
+     34.25
+    ],
+    [
+     231.13,
+     40.08
+    ],
+    [
+     266.69,
+     45.76
+    ],
+    [
+     328.95,
+     57.67
+    ],
+    [
+     374.02,
+     65.3
+    ],
+    [
+     450.74,
+     80.3
+    ],
+    [
+     543.31,
+     102.1
+    ],
+    [
+     556.1,
+     107.3
+    ],
+    [
+     632.16,
+     124.5
+    ],
+    [
+     678.01,
+     133.0
+    ],
+    [
+     702.24,
+     134.1
+    ],
+    [
+     753.17,
+     134.1
+    ],
+    [
+     856.19,
+     128.7
+    ],
+    [
+     886.78,
+     129.7
+    ],
+    [
+     984.88,
+     138.6
+    ],
+    [
+     1020.1,
+     143.3
+    ],
+    [
+     1106.9,
+     155.6
+    ],
+    [
+     1318.5,
+     201.1
+    ],
+    [
+     1430.7,
+     231.5
+    ],
+    [
+     1607.5,
+     270.9
+    ],
+    [
+     1724.1,
+     317.0
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 20 figure of impedance against frequency, EXC14CX400U, normal mode",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet gives the pin numbers for reference only; the part is symmetrical and has no polarity."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_inductance_uH",
+   "reason": "The data sheet gives the impedance only."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,722 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PBY321611T-601Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin PBY multilayer chip ferrite bead, 600 ohm at 100 MHz, 2 A, 100 mohm maximum, 1206 (3216 metric)",
+ "family": "Chilisin PBY multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/664/DOC012664257.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "5a923312990f15980eb81c40638b347bd8cc893dc0729527ef670c20c2991de4",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", PBY series, 10 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216 metric)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.675,
+    0,
+    1.35,
+    1.2
+   ],
+   [
+    2,
+    1.675,
+    0,
+    1.35,
+    1.2
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 321611; Recommended Pattern: gap A 2, overall B 4.2 to 5.2, width C 1.2 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 450.0,
+   "typ": 600.0,
+   "max": 750.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 9 table, row PBY321611T-601Y-N"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 9 table, row PBY321611T-601Y-N",
+   "shared_as": "BBPY00321611601Y00"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 9 table, row PBY321611T-601Y-N and note Rate Current",
+   "shared_as": "BBPY00321611601Y00"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 9 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 9 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 71.0,
+   "cond": "frequency of the largest |Z|, 670 ohm",
+   "src": "sheet",
+   "loc": "p. 9 figure PBY321611T-601Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  },
+  "body_thickness_mm": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 321611"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     2.251,
+     33.9
+    ],
+    [
+     3.09,
+     41.0
+    ],
+    [
+     3.944,
+     54.4
+    ],
+    [
+     4.09,
+     61.5
+    ],
+    [
+     5.238,
+     74.9
+    ],
+    [
+     6.037,
+     95.4
+    ],
+    [
+     7.19,
+     109.0
+    ],
+    [
+     7.991,
+     130.0
+    ],
+    [
+     8.285,
+     130.0
+    ],
+    [
+     9.548,
+     150.0
+    ],
+    [
+     11.79,
+     191.0
+    ],
+    [
+     13.11,
+     205.0
+    ],
+    [
+     18.59,
+     273.0
+    ],
+    [
+     21.42,
+     314.0
+    ],
+    [
+     23.04,
+     321.0
+    ],
+    [
+     28.46,
+     390.0
+    ],
+    [
+     31.62,
+     410.0
+    ],
+    [
+     39.05,
+     499.0
+    ],
+    [
+     41.85,
+     513.0
+    ],
+    [
+     46.52,
+     554.0
+    ],
+    [
+     48.24,
+     574.0
+    ],
+    [
+     51.7,
+     602.0
+    ],
+    [
+     55.59,
+     615.0
+    ],
+    [
+     57.45,
+     629.0
+    ],
+    [
+     61.77,
+     643.0
+    ],
+    [
+     63.85,
+     656.0
+    ],
+    [
+     66.22,
+     656.0
+    ],
+    [
+     70.96,
+     670.0
+    ],
+    [
+     76.3,
+     670.0
+    ],
+    [
+     87.93,
+     643.0
+    ],
+    [
+     94.24,
+     615.0
+    ],
+    [
+     101.0,
+     602.0
+    ],
+    [
+     106.7,
+     581.0
+    ],
+    [
+     116.4,
+     533.0
+    ],
+    [
+     120.7,
+     520.0
+    ],
+    [
+     124.7,
+     499.0
+    ],
+    [
+     138.6,
+     465.0
+    ],
+    [
+     149.1,
+     424.0
+    ],
+    [
+     159.7,
+     396.0
+    ],
+    [
+     165.7,
+     376.0
+    ],
+    [
+     180.8,
+     356.0
+    ],
+    [
+     227.4,
+     266.0
+    ],
+    [
+     243.7,
+     260.0
+    ],
+    [
+     262.0,
+     232.0
+    ],
+    [
+     280.8,
+     219.0
+    ],
+    [
+     291.2,
+     205.0
+    ],
+    [
+     323.6,
+     191.0
+    ],
+    [
+     399.7,
+     150.0
+    ],
+    [
+     460.6,
+     136.0
+    ],
+    [
+     511.9,
+     116.0
+    ],
+    [
+     609.7,
+     109.0
+    ],
+    [
+     653.4,
+     95.4
+    ],
+    [
+     702.6,
+     89.0
+    ],
+    [
+     753.0,
+     89.0
+    ],
+    [
+     836.9,
+     74.9
+    ],
+    [
+     982.1,
+     68.5
+    ],
+    [
+     1000.0,
+     61.5
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 32 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 figure PBY321611T-601Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1 % of the axis)",
+   "same_as": "BBPY00321611601Y00"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     9.868,
+     33.9
+    ],
+    [
+     10.23,
+     33.9
+    ],
+    [
+     10.97,
+     48.0
+    ],
+    [
+     12.64,
+     61.5
+    ],
+    [
+     15.61,
+     102.0
+    ],
+    [
+     17.99,
+     123.0
+    ],
+    [
+     19.28,
+     143.0
+    ],
+    [
+     20.73,
+     157.0
+    ],
+    [
+     21.42,
+     171.0
+    ],
+    [
+     23.81,
+     191.0
+    ],
+    [
+     25.61,
+     219.0
+    ],
+    [
+     26.46,
+     225.0
+    ],
+    [
+     29.41,
+     266.0
+    ],
+    [
+     31.62,
+     287.0
+    ],
+    [
+     35.14,
+     342.0
+    ],
+    [
+     39.05,
+     396.0
+    ],
+    [
+     43.4,
+     431.0
+    ],
+    [
+     46.52,
+     492.0
+    ],
+    [
+     50.02,
+     533.0
+    ],
+    [
+     51.7,
+     561.0
+    ],
+    [
+     55.59,
+     581.0
+    ],
+    [
+     59.58,
+     622.0
+    ],
+    [
+     63.85,
+     650.0
+    ],
+    [
+     68.65,
+     663.0
+    ],
+    [
+     76.3,
+     663.0
+    ],
+    [
+     78.87,
+     656.0
+    ],
+    [
+     84.79,
+     629.0
+    ],
+    [
+     94.24,
+     567.0
+    ],
+    [
+     101.0,
+     540.0
+    ],
+    [
+     104.7,
+     513.0
+    ],
+    [
+     112.2,
+     451.0
+    ],
+    [
+     124.7,
+     369.0
+    ],
+    [
+     134.1,
+     342.0
+    ],
+    [
+     143.7,
+     294.0
+    ],
+    [
+     154.1,
+     253.0
+    ],
+    [
+     165.7,
+     219.0
+    ],
+    [
+     177.5,
+     205.0
+    ],
+    [
+     204.6,
+     150.0
+    ],
+    [
+     227.4,
+     123.0
+    ],
+    [
+     243.7,
+     116.0
+    ],
+    [
+     280.8,
+     89.0
+    ],
+    [
+     301.0,
+     81.9
+    ],
+    [
+     346.8,
+     68.5
+    ],
+    [
+     373.0,
+     68.5
+    ],
+    [
+     385.5,
+     61.5
+    ],
+    [
+     414.5,
+     61.5
+    ],
+    [
+     428.4,
+     54.4
+    ],
+    [
+     632.2,
+     48.0
+    ],
+    [
+     653.4,
+     41.0
+    ],
+    [
+     982.1,
+     41.0
+    ],
+    [
+     1000.0,
+     33.9
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 32 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 figure PBY321611T-601Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1 % of the axis)",
+   "same_as": "BBPY00321611601Y00"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     2.251,
+     33.9
+    ],
+    [
+     3.09,
+     41.0
+    ],
+    [
+     3.944,
+     54.4
+    ],
+    [
+     4.09,
+     61.5
+    ],
+    [
+     5.238,
+     74.9
+    ],
+    [
+     6.037,
+     95.4
+    ],
+    [
+     7.991,
+     123.0
+    ],
+    [
+     8.881,
+     143.0
+    ],
+    [
+     9.868,
+     150.0
+    ],
+    [
+     11.79,
+     184.0
+    ],
+    [
+     12.64,
+     184.0
+    ],
+    [
+     14.57,
+     212.0
+    ],
+    [
+     16.73,
+     225.0
+    ],
+    [
+     17.99,
+     239.0
+    ],
+    [
+     18.59,
+     239.0
+    ],
+    [
+     20.73,
+     260.0
+    ],
+    [
+     24.69,
+     273.0
+    ],
+    [
+     26.46,
+     287.0
+    ],
+    [
+     30.5,
+     294.0
+    ],
+    [
+     31.62,
+     301.0
+    ],
+    [
+     37.66,
+     301.0
+    ],
+    [
+     39.05,
+     294.0
+    ],
+    [
+     41.85,
+     294.0
+    ],
+    [
+     46.52,
+     266.0
+    ],
+    [
+     50.02,
+     239.0
+    ],
+    [
+     51.7,
+     219.0
+    ],
+    [
+     55.59,
+     198.0
+    ],
+    [
+     60.67,
+     130.0
+    ],
+    [
+     62.8,
+     98.9
+    ],
+    [
+     66.22,
+     48.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 32 ohm not read",
+   "src": "sheet",
+   "loc": "p. 9 figure PBY321611T-601Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-8 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R.",
+   "same_as": "BBPY00321611601Y00"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Equal to the table of another maker: dcr_mohm, rated_current_A, impedance_vs_frequency, resistance_vs_frequency, reactance_vs_frequency as BBPY00321611601Y00 (Yageo). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as).",
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

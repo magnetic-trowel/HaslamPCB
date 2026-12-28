@@ -1,0 +1,410 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF0504-302Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, wire-wound, ferrite core (SRF0504), turns 1:1, 6 µH, 3000 ohm at 100 MHz, 200 mohm each winding, 0.5 A, 125 V between windings.",
+ "family": "Bourns SRF0504, wire-wound, ferrite core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srf0504.pdf",
+   "revision": "REV. 01/17",
+   "retrieved": "2026-12-25",
+   "sha256": "d9c5cf5099ae63ba2c216ea9347a9d260cdc703035ee201e88408b305f3ca3af"
+  }
+ ],
+ "package": {
+  "name": "0504 (5 x 4.8 mm, SRF0504)",
+  "body_mm": [
+   5.0,
+   4.8,
+   4.7
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.2,
+    -1.65,
+    1.6,
+    2.3
+   ],
+   [
+    "3",
+    1.2,
+    -1.65,
+    1.6,
+    2.3
+   ],
+   [
+    "2",
+    1.2,
+    1.65,
+    1.6,
+    2.3
+   ],
+   [
+    "1",
+    -1.2,
+    1.65,
+    1.6,
+    2.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 5.00 +-0.2 x 4.80 +-0.2 mm (3.50 +-0.2 mm for -402Y), nominal in body_mm, height 4.8 mm max for -191Y and -351Y, 4.7 mm max for the others; land pattern: pads 1.60 x 2.30 mm, 0.80 mm and 1.00 mm between them; pins numbered in the view from below"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 200.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0504-302Y"
+  },
+  "rated_current_A": {
+   "max": 0.5,
+   "cond": "20 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0504-302Y"
+  },
+  "rated_V": {
+   "max": 50.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.125,
+   "cond": "Vdc, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 6.0,
+   "cond": "each winding, 100 kHz, 0.1 V, reference value",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0504-302Y"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 3000.0,
+   "cond": "100 MHz, 20 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0504-302Y"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -50.0,
+   "max": 50.0,
+   "cond": "100 MHz, 20 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF0504-302Y"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     30.15
+    ],
+    [
+     1.2335,
+     37.49
+    ],
+    [
+     1.3328,
+     40.58
+    ],
+    [
+     1.5785,
+     48.04
+    ],
+    [
+     1.7799,
+     54.65
+    ],
+    [
+     2.0709,
+     64.04
+    ],
+    [
+     2.2235,
+     68.26
+    ],
+    [
+     2.6904,
+     83.49
+    ],
+    [
+     2.8478,
+     88.05
+    ],
+    [
+     3.5448,
+     110.0
+    ],
+    [
+     4.0518,
+     125.0
+    ],
+    [
+     4.7516,
+     145.0
+    ],
+    [
+     5.7323,
+     175.5
+    ],
+    [
+     6.4415,
+     197.2
+    ],
+    [
+     7.4679,
+     226.4
+    ],
+    [
+     7.7489,
+     233.7
+    ],
+    [
+     9.921,
+     295.6
+    ],
+    [
+     10.506,
+     314.5
+    ],
+    [
+     12.674,
+     376.8
+    ],
+    [
+     14.033,
+     413.6
+    ],
+    [
+     15.867,
+     465.8
+    ],
+    [
+     17.182,
+     507.1
+    ],
+    [
+     21.694,
+     633.7
+    ],
+    [
+     22.721,
+     663.8
+    ],
+    [
+     26.775,
+     783.4
+    ],
+    [
+     28.425,
+     835.1
+    ],
+    [
+     35.583,
+     1054.0
+    ],
+    [
+     38.7,
+     1169.0
+    ],
+    [
+     45.316,
+     1404.0
+    ],
+    [
+     50.058,
+     1562.0
+    ],
+    [
+     55.455,
+     1700.0
+    ],
+    [
+     71.017,
+     1972.0
+    ],
+    [
+     84.957,
+     1812.0
+    ],
+    [
+     99.907,
+     1578.0
+    ],
+    [
+     110.99,
+     1404.0
+    ],
+    [
+     127.25,
+     1199.0
+    ],
+    [
+     129.48,
+     1175.0
+    ],
+    [
+     162.06,
+     902.3
+    ],
+    [
+     167.11,
+     868.4
+    ],
+    [
+     195.28,
+     726.1
+    ],
+    [
+     219.49,
+     629.7
+    ],
+    [
+     232.48,
+     586.2
+    ],
+    [
+     250.33,
+     534.7
+    ],
+    [
+     252.47,
+     529.7
+    ],
+    [
+     293.43,
+     444.4
+    ],
+    [
+     295.7,
+     440.4
+    ],
+    [
+     356.63,
+     351.8
+    ],
+    [
+     401.65,
+     304.5
+    ],
+    [
+     408.1,
+     298.8
+    ],
+    [
+     485.22,
+     242.4
+    ],
+    [
+     574.35,
+     193.1
+    ],
+    [
+     614.59,
+     176.2
+    ],
+    [
+     671.55,
+     156.2
+    ],
+    [
+     765.47,
+     137.5
+    ],
+    [
+     811.8,
+     130.8
+    ],
+    [
+     1000.0,
+     111.2
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 figure of impedance against frequency, SRF0504-302Y",
+   "uncertainty": "read from the vector drawing to 1.2% of the frame height, 8.9% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws one curve for each part, the common-mode impedance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "common_mode_impedance_100MHz_ohm"
+   ],
+   "says": "At 100 MHz the table gives 3000 ohm typical, the curve (p. 3 figure of impedance against frequency, SRF0504-302Y) 1600 ohm.",
+   "used": "Both: the table in params, the figure in curves."
+  }
+ ]
+}

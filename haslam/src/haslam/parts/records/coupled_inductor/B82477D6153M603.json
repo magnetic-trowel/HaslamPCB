@@ -1,0 +1,198 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B82477D6153M603",
+ "manufacturer": "TDK (EPCOS)",
+ "class": "coupled_inductor",
+ "status": "research record",
+ "summary": "Coupled inductor with two equal windings, shielded, ferrite (B82477D6), turns 1:1, 15 µH, 29.6/35 mohm each winding, 7.5/8.7 A Isat, 500 V between windings.",
+ "family": "TDK (EPCOS) B82477D6, shielded, ferrite core, double choke",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tdk-electronics.tdk.com/inf/30/db/ind_2008/b82477d6.pdf",
+   "revision": "June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "91f1817bcdd2fc672110b438951e9cf0cca0ea9acda23a5c00eb0ad6e5af6c3b"
+  }
+ ],
+ "package": {
+  "name": "12105 (12.5 x 12.5 mm, B82477D6)",
+  "body_mm": [
+   12.5,
+   12.5,
+   10.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -1.75,
+    -4.95,
+    2.3,
+    3.1
+   ],
+   [
+    "3",
+    1.75,
+    -4.95,
+    2.3,
+    3.1
+   ],
+   [
+    "2",
+    1.75,
+    4.95,
+    2.3,
+    3.1
+   ],
+   [
+    "1",
+    -1.75,
+    4.95,
+    2.3,
+    3.1
+   ]
+  ],
+  "pins": {
+   "1": "l1 start",
+   "2": "l2 start",
+   "3": "l1 end",
+   "4": "l2 end"
+  },
+  "src": "ds",
+  "loc": "p. 3 drawing (a picture, read by eye): body 12.5 x 12.5 mm max, height 10.5 mm max; layout: 5.8 mm over a pair with 1.2 mm between, 13 mm over both rows with 6.8 mm between, so pads 2.3 x 3.1 mm. The pin numbers stand on the view from below, the mark of pin 1 at bottom left on the view from above; lands_mm is seen from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "l1",
+    "1",
+    "3",
+    1
+   ],
+   [
+    "l2",
+    "2",
+    "4",
+    1
+   ]
+  ],
+  "measured": [
+   "l1"
+  ],
+  "dots": "not printed",
+  "loc": "p. 3 circuit diagram: windings between 1 and 3 and between 2 and 4, no dots",
+  "src": "ds"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 15.0,
+   "cond": "each winding, 0.1 MHz, 0.1 V, room temperature",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "dcr_mohm": {
+   "typ": 29.6,
+   "max": 35.0,
+   "cond": "each winding, room temperature",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "isat_A": {
+   "min": 7.5,
+   "typ": 8.7,
+   "cond": "DC in one winding, or in both together in parallel; inductance drop approximately 10 %; same value as isat_10pct_A",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "irms_A": {
+   "max": 3.479,
+   "cond": "equal current in both windings, 40 K rise",
+   "type": "each winding",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes",
+   "method": "computed",
+   "note": "IR/sqrt(2), from the rule of the sheet I1^2 + I2^2 = IR^2"
+  },
+  "isolation_kV": {
+   "min": 0.5,
+   "cond": "Vdc or Vrms, the sheet says only 500 V: 0.4 s for every part, 3 s at qualification; functional",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "operating temperature range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "coupling_ratio": {
+   "typ": 0.99,
+   "cond": "typical",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "isat_10pct_A": {
+   "min": 7.5,
+   "typ": 8.7,
+   "cond": "DC in one winding, or in both together in parallel; inductance drop approximately 10 %",
+   "type": "sum of the windings",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "irms_one_winding_A": {
+   "max": 4.92,
+   "cond": "DC, 40 K rise; the total of both windings, I1^2 + I2^2 = IR^2",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "cond": "each winding, 0.1 MHz, 0.1 V, room temperature",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 5 characteristics and ordering codes"
+  }
+ },
+ "gaps": [
+  {
+   "key": "windings.dots",
+   "reason": "The data sheet marks no dots. The starts are taken as 1 and 2, where the windings begin side by side in the circuit diagram: check the polarity on a sample."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core loss."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no figure of it; the one point it gives is isat_A at 10 % drop."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

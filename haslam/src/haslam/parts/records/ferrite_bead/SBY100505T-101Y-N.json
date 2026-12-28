@@ -1,0 +1,606 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SBY100505T-101Y-N",
+ "manufacturer": "Chilisin",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Chilisin SBY multilayer chip ferrite bead, 100 ohm at 100 MHz, 0.5 A, 250 mohm maximum, 0402 (1005 metric)",
+ "family": "Chilisin SBY multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20170415/1492238390250.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "b433f7baad3ea393528f80232b09133890cac6eb0261f5fdc76fd3b8b229ac18",
+   "revision": "Chilisin \"SMD Multilayer Ferrite Chip Beads\", SBY/SBK series, 11 pages, no revision printed (file of 2012-10)"
+  }
+ ],
+ "package": {
+  "name": "0402 (1005 metric)",
+  "body_mm": [
+   1.0,
+   0.5,
+   0.6
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.425,
+    0,
+    0.45,
+    0.5
+   ],
+   [
+    2,
+    0.425,
+    0,
+    0.45,
+    0.5
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Shape and Dimensions, type 100505; Recommended Pattern: gap A 0.4, overall B 1.2 to 1.4, width C 0.5 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 75.0,
+   "typ": 100.0,
+   "max": 125.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 3 table, row SBY100505T-101Y-N"
+  },
+  "dcr_mohm": {
+   "max": 250.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 3 table, row SBY100505T-101Y-N",
+   "shared_as": "BBSY00100505101Y00"
+  },
+  "rated_current_A": {
+   "max": 0.5,
+   "cond": "DC; temperature rise at most 30 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 3 table, row SBY100505T-101Y-N and note Rate Current",
+   "shared_as": "BBSY00100505101Y00"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 3 note Operating temperature range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including self-heating",
+   "src": "sheet",
+   "loc": "p. 3 note Operating temperature range"
+  },
+  "srf_MHz": {
+   "typ": 570.0,
+   "cond": "frequency of the largest |Z|, 160 ohm",
+   "src": "sheet",
+   "loc": "p. 4 figure SBY100505T-101Y-N, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.1,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 100505"
+  },
+  "body_width_mm": {
+   "min": 0.4,
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 100505"
+  },
+  "body_thickness_mm": {
+   "min": 0.4,
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Shape and Dimensions, type 100505"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     3.809,
+     7.73
+    ],
+    [
+     4.541,
+     7.73
+    ],
+    [
+     7.19,
+     12.4
+    ],
+    [
+     9.523,
+     17.0
+    ],
+    [
+     10.99,
+     21.8
+    ],
+    [
+     12.65,
+     23.3
+    ],
+    [
+     15.62,
+     31.1
+    ],
+    [
+     16.75,
+     31.1
+    ],
+    [
+     19.97,
+     38.8
+    ],
+    [
+     23.06,
+     41.9
+    ],
+    [
+     28.46,
+     51.1
+    ],
+    [
+     30.53,
+     52.8
+    ],
+    [
+     39.04,
+     63.7
+    ],
+    [
+     41.88,
+     65.2
+    ],
+    [
+     51.86,
+     74.5
+    ],
+    [
+     55.64,
+     76.0
+    ],
+    [
+     64.03,
+     82.2
+    ],
+    [
+     68.69,
+     87.0
+    ],
+    [
+     73.69,
+     88.5
+    ],
+    [
+     94.22,
+     99.3
+    ],
+    [
+     105.0,
+     102.0
+    ],
+    [
+     108.8,
+     106.0
+    ],
+    [
+     125.2,
+     112.0
+    ],
+    [
+     134.3,
+     113.0
+    ],
+    [
+     160.0,
+     121.0
+    ],
+    [
+     165.8,
+     124.0
+    ],
+    [
+     177.8,
+     126.0
+    ],
+    [
+     228.1,
+     137.0
+    ],
+    [
+     244.7,
+     138.0
+    ],
+    [
+     302.1,
+     147.0
+    ],
+    [
+     372.9,
+     155.0
+    ],
+    [
+     444.5,
+     158.0
+    ],
+    [
+     570.3,
+     160.0
+    ],
+    [
+     590.6,
+     158.0
+    ],
+    [
+     633.6,
+     158.0
+    ],
+    [
+     782.1,
+     154.0
+    ],
+    [
+     810.1,
+     154.0
+    ],
+    [
+     932.3,
+     147.0
+    ],
+    [
+     982.7,
+     147.0
+    ],
+    [
+     1000.0,
+     143.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 7.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure SBY100505T-101Y-N, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (1 % of the axis)",
+   "same_as": "BBSY00100505101Y00"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     16.18,
+     7.73
+    ],
+    [
+     17.35,
+     7.73
+    ],
+    [
+     19.97,
+     12.4
+    ],
+    [
+     24.73,
+     17.0
+    ],
+    [
+     28.46,
+     23.3
+    ],
+    [
+     30.53,
+     24.9
+    ],
+    [
+     39.04,
+     35.7
+    ],
+    [
+     41.88,
+     37.2
+    ],
+    [
+     48.35,
+     43.4
+    ],
+    [
+     51.86,
+     48.1
+    ],
+    [
+     57.64,
+     51.1
+    ],
+    [
+     59.69,
+     54.4
+    ],
+    [
+     66.31,
+     59.0
+    ],
+    [
+     68.69,
+     62.1
+    ],
+    [
+     76.31,
+     65.2
+    ],
+    [
+     87.82,
+     74.5
+    ],
+    [
+     105.0,
+     82.2
+    ],
+    [
+     120.8,
+     91.6
+    ],
+    [
+     144.1,
+     99.3
+    ],
+    [
+     160.0,
+     107.0
+    ],
+    [
+     184.2,
+     113.0
+    ],
+    [
+     190.8,
+     116.0
+    ],
+    [
+     228.1,
+     127.0
+    ],
+    [
+     244.7,
+     129.0
+    ],
+    [
+     271.9,
+     137.0
+    ],
+    [
+     291.7,
+     140.0
+    ],
+    [
+     302.1,
+     143.0
+    ],
+    [
+     324.1,
+     144.0
+    ],
+    [
+     347.7,
+     149.0
+    ],
+    [
+     400.1,
+     155.0
+    ],
+    [
+     429.2,
+     157.0
+    ],
+    [
+     570.3,
+     160.0
+    ],
+    [
+     590.6,
+     158.0
+    ],
+    [
+     633.6,
+     158.0
+    ],
+    [
+     782.1,
+     152.0
+    ],
+    [
+     932.3,
+     144.0
+    ],
+    [
+     982.7,
+     140.0
+    ],
+    [
+     1000.0,
+     137.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 7.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure SBY100505T-101Y-N, curve R",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (1 % of the axis)",
+   "same_as": "BBSY00100505101Y00"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     3.809,
+     7.73
+    ],
+    [
+     5.429,
+     9.28
+    ],
+    [
+     9.523,
+     17.0
+    ],
+    [
+     9.864,
+     18.7
+    ],
+    [
+     10.99,
+     20.2
+    ],
+    [
+     11.79,
+     23.3
+    ],
+    [
+     12.65,
+     23.3
+    ],
+    [
+     15.08,
+     29.5
+    ],
+    [
+     17.97,
+     32.6
+    ],
+    [
+     21.42,
+     38.8
+    ],
+    [
+     23.06,
+     38.8
+    ],
+    [
+     27.48,
+     45.0
+    ],
+    [
+     31.63,
+     48.1
+    ],
+    [
+     43.37,
+     54.4
+    ],
+    [
+     55.64,
+     57.5
+    ],
+    [
+     57.64,
+     59.0
+    ],
+    [
+     120.8,
+     62.1
+    ],
+    [
+     125.2,
+     60.6
+    ],
+    [
+     144.1,
+     60.6
+    ],
+    [
+     165.8,
+     57.5
+    ],
+    [
+     184.2,
+     57.5
+    ],
+    [
+     197.6,
+     54.4
+    ],
+    [
+     244.7,
+     49.6
+    ],
+    [
+     302.1,
+     40.3
+    ],
+    [
+     324.1,
+     38.8
+    ],
+    [
+     347.7,
+     34.1
+    ],
+    [
+     372.9,
+     28.0
+    ],
+    [
+     400.1,
+     23.3
+    ],
+    [
+     429.2,
+     20.2
+    ],
+    [
+     460.4,
+     13.9
+    ],
+    [
+     495.5,
+     7.73
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 7.2 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure SBY100505T-101Y-N, curve X",
+   "method": "digitized",
+   "uncertainty": "+-1.8 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R.",
+   "same_as": "BBSY00100505101Y00"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_current_vs_temperature",
+   "reason": "the sheet gives no derating of the rated current"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "Equal to the table of another maker: dcr_mohm, rated_current_A, impedance_vs_frequency, resistance_vs_frequency, reactance_vs_frequency as BBSY00100505101Y00 (Yageo). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as).",
+  "Generated by partgen_chilisin_bead.py."
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HNTC0603-103F3950FB",
+ "manufacturer": "R+O",
+ "class": "ntc",
+ "status": "research record",
+ "summary": "HNTC0603-103F3950FB: NTC thermistor for sensing, chip, 10 kohm, B 3950 K, 0603.",
+ "family": "R+O HNTC0603, chip NTC thermistor",
+ "variants": [
+  {
+   "mpn": "HNTC0603-103F3950FB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6ea2ec0f2b685628ad2dd329f9426af5.pdf?productCode=C49247666",
+   "revision": "Rev:1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "8e164be5b418e4284a0ef98fe7205f8354f7a54653325093784f0e169c4566c2",
+   "note": "copy of the maker's sheet kept by LCSC under C49247666"
+  }
+ ],
+ "package": {
+  "name": "0603",
+  "body_mm": [
+   1.75,
+   0.95,
+   0.95
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10000.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "b25_50_K": {
+   "typ": 3950.0,
+   "cond": "25 to 50 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "b_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "b25_50_K",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "time_constant_s": {
+   "max": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 0.1,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "resistance_vs_temperature": {
+   "x": "T_C",
+   "y": "resistance_kohm",
+   "points": [
+    [
+     -40.0,
+     345.275
+    ],
+    [
+     -35.0,
+     247.816
+    ],
+    [
+     -30.0,
+     180.032
+    ],
+    [
+     -25.0,
+     132.284
+    ],
+    [
+     -20.0,
+     98.185
+    ],
+    [
+     -15.0,
+     73.626
+    ],
+    [
+     -10.0,
+     55.744
+    ],
+    [
+     -5.0,
+     42.592
+    ],
+    [
+     0.0,
+     32.814
+    ],
+    [
+     5.0,
+     25.497
+    ],
+    [
+     10.0,
+     19.958
+    ],
+    [
+     15.0,
+     15.742
+    ],
+    [
+     20.0,
+     12.504
+    ],
+    [
+     25.0,
+     10.0
+    ],
+    [
+     30.0,
+     8.049
+    ],
+    [
+     35.0,
+     6.52
+    ],
+    [
+     40.0,
+     5.313
+    ],
+    [
+     45.0,
+     4.354
+    ],
+    [
+     50.0,
+     3.588
+    ],
+    [
+     55.0,
+     2.973
+    ],
+    [
+     60.0,
+     2.476
+    ],
+    [
+     65.0,
+     2.072
+    ],
+    [
+     70.0,
+     1.742
+    ],
+    [
+     75.0,
+     1.472
+    ],
+    [
+     80.0,
+     1.249
+    ],
+    [
+     85.0,
+     1.065
+    ],
+    [
+     90.0,
+     0.911
+    ],
+    [
+     95.0,
+     0.783
+    ],
+    [
+     100.0,
+     0.675
+    ],
+    [
+     105.0,
+     0.585
+    ],
+    [
+     110.0,
+     0.508
+    ],
+    [
+     115.0,
+     0.443
+    ],
+    [
+     120.0,
+     0.388
+    ],
+    [
+     125.0,
+     0.341
+    ]
+   ],
+   "cond": "zero power, centre value",
+   "method": "table",
+   "loc": "pp. 5-8 resistance-temperature table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "b25_85_K",
+   "reason": "The sheet gives B between 25 and 50 C only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

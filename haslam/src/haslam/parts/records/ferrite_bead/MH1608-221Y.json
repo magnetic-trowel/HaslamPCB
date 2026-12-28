@@ -1,0 +1,423 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MH1608-221Y",
+ "manufacturer": "Bourns",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Bourns MH high-current chip ferrite bead, 220 ohm at 100 MHz, 2 A, 100 mohm maximum, 0603 (1608 metric)",
+ "family": "Bourns MH high-current multilayer chip ferrite bead",
+ "variants": [
+  "Bourns calls the size 1608"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/mh.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "f69bf75b28f61b1fbf2e624f4e79203a320b70bc79d697bccda720a08d7e989e",
+   "revision": "Bourns \"MH Series High Current Chip Ferrite Beads\", REV. 12/18"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   1.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.7,
+    0.7
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.7,
+    0.7
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 5 Product Dimensions, 1608; Recommended Land Pattern: gap G 0.7, land length I 0.7, land width H 0.7 mm; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 165.0,
+   "typ": 220.0,
+   "max": 275.0,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH1608-221Y"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH1608-221Y",
+   "shared_as": "HCB1608KF-221T20"
+  },
+  "rated_current_A": {
+   "max": 2.0,
+   "cond": "DC; temperature rise at most 40 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Specifications, row MH1608-221Y; meaning: General Specifications, Rated Current",
+   "shared_as": "HCB1608KF-221T20"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Specifications"
+  },
+  "srf_MHz": {
+   "typ": 280.0,
+   "cond": "frequency of the largest |Z|, 339 ohm",
+   "src": "sheet",
+   "loc": "p. 4 figure MH1608-221Y, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.45,
+   "typ": 1.6,
+   "max": 1.75,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 1608, A"
+  },
+  "body_width_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 1608, B"
+  },
+  "body_thickness_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Product Dimensions, 1608, C"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     5.031,
+     18.3
+    ],
+    [
+     7.599,
+     30.0
+    ],
+    [
+     11.15,
+     46.6
+    ],
+    [
+     15.5,
+     69.0
+    ],
+    [
+     22.18,
+     101.0
+    ],
+    [
+     33.94,
+     141.0
+    ],
+    [
+     43.57,
+     165.0
+    ],
+    [
+     53.73,
+     185.0
+    ],
+    [
+     77.63,
+     222.0
+    ],
+    [
+     111.3,
+     260.0
+    ],
+    [
+     159.4,
+     300.0
+    ],
+    [
+     207.8,
+     325.0
+    ],
+    [
+     242.6,
+     335.0
+    ],
+    [
+     280.3,
+     339.0
+    ],
+    [
+     322.1,
+     337.0
+    ],
+    [
+     370.0,
+     328.0
+    ],
+    [
+     426.9,
+     314.0
+    ],
+    [
+     497.3,
+     293.0
+    ],
+    [
+     631.5,
+     254.0
+    ],
+    [
+     719.9,
+     230.0
+    ],
+    [
+     851.4,
+     196.0
+    ],
+    [
+     982.5,
+     172.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 16 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure MH1608-221Y, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (0.5 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     18.27,
+     17.7
+    ],
+    [
+     24.61,
+     37.6
+    ],
+    [
+     32.69,
+     70.3
+    ],
+    [
+     40.03,
+     96.0
+    ],
+    [
+     48.23,
+     120.0
+    ],
+    [
+     59.25,
+     148.0
+    ],
+    [
+     82.89,
+     194.0
+    ],
+    [
+     112.9,
+     237.0
+    ],
+    [
+     153.0,
+     280.0
+    ],
+    [
+     195.3,
+     313.0
+    ],
+    [
+     219.0,
+     324.0
+    ],
+    [
+     240.1,
+     330.0
+    ],
+    [
+     271.9,
+     333.0
+    ],
+    [
+     300.9,
+     332.0
+    ],
+    [
+     331.2,
+     326.0
+    ],
+    [
+     362.6,
+     315.0
+    ],
+    [
+     394.7,
+     300.0
+    ],
+    [
+     432.4,
+     279.0
+    ],
+    [
+     500.7,
+     243.0
+    ],
+    [
+     592.2,
+     201.0
+    ],
+    [
+     684.0,
+     166.0
+    ],
+    [
+     788.3,
+     135.0
+    ],
+    [
+     835.4,
+     124.0
+    ],
+    [
+     885.4,
+     112.0
+    ],
+    [
+     982.5,
+     96.6
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 16 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure MH1608-221Y, curve R",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (0.5 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     4.63,
+     17.4
+    ],
+    [
+     7.075,
+     30.2
+    ],
+    [
+     10.83,
+     48.6
+    ],
+    [
+     15.76,
+     70.6
+    ],
+    [
+     22.47,
+     92.7
+    ],
+    [
+     29.52,
+     109.0
+    ],
+    [
+     39.39,
+     124.0
+    ],
+    [
+     51.29,
+     134.0
+    ],
+    [
+     74.53,
+     141.0
+    ],
+    [
+     96.66,
+     138.0
+    ],
+    [
+     121.1,
+     128.0
+    ],
+    [
+     130.8,
+     121.0
+    ],
+    [
+     147.0,
+     110.0
+    ],
+    [
+     173.5,
+     84.7
+    ],
+    [
+     202.5,
+     54.9
+    ],
+    [
+     220.1,
+     38.7
+    ],
+    [
+     241.4,
+     20.2
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 16 ohm not read",
+   "src": "sheet",
+   "loc": "p. 4 figure MH1608-221Y, curve X",
+   "method": "digitized",
+   "uncertainty": "+-2 ohm (0.5 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The |Z| curve gives 249 ohm at 100 MHz, the table 220 ohm: both are Bourns', the difference is inside the tolerance.",
+  "Equal to the table of another maker: dcr_mohm, rated_current_A as HCB1608KF-221T20 (Tai-Tech). One of them took it over, or both sell one chip: it is one piece of evidence (shared_as, same_as).",
+  "Generated by partgen_bourns_bead.py."
+ ]
+}

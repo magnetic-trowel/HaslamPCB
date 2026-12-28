@@ -1,0 +1,635 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EXC14CX280U",
+ "manufacturer": "Panasonic",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, multilayer chip, ferrite, for high-speed differential data lines (EXC14CX), turns 1:1, 28 ohm at 100 MHz, 3000 mohm each winding, 0.1 A.",
+ "family": "Panasonic EXC14CX, multilayer chip, ferrite, for high-speed differential data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b3ecf96d57bb92f19035298b35f4352.pdf?productCode=C178761",
+   "revision": "02 Sep. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1d844e04e4f10a8597e955e16c0656d1e68dd0326f4ee385922eba54563d7689",
+   "note": "copy of the maker's sheet kept by LCSC under C178761"
+  }
+ ],
+ "package": {
+  "name": "0302 (0.85 x 0.65 mm, EXC14CX)",
+  "body_mm": [
+   0.85,
+   0.65,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "3",
+    0.25,
+    -0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "2",
+    0.25,
+    0.3,
+    0.3,
+    0.3
+   ],
+   [
+    "1",
+    -0.25,
+    0.3,
+    0.3,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 19 drawing: 0.85 +-0.05 x 0.65 +-0.05 mm, height 0.45 +-0.05 mm (body_mm holds the maximum); p. 40 land pattern: 0.80 to 1.00 x 0.80 mm over all, pads 0.25 to 0.35 mm long and 0.30 mm wide, middle of the ranges; pins as in the circuit configuration"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 19 circuit configuration: 1 to 4 and 2 to 3, \"No Polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 3000.0,
+   "cond": "each winding",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX280U"
+  },
+  "rated_current_A": {
+   "max": 0.1,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX280U"
+  },
+  "rated_V": {
+   "max": 5.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX280U"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "category temperature",
+   "src": "ds",
+   "loc": "p. 20 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 28.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX280U"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -25.0,
+   "max": 25.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX280U"
+  },
+  "differential_mode_impedance_100MHz_ohm": {
+   "max": 25.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 20 table, row EXC14CX280U"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     1.004
+    ],
+    [
+     1.1569,
+     1.012
+    ],
+    [
+     1.5147,
+     1.082
+    ],
+    [
+     1.5666,
+     1.064
+    ],
+    [
+     1.6201,
+     1.091
+    ],
+    [
+     1.7528,
+     1.119
+    ],
+    [
+     1.9607,
+     1.138
+    ],
+    [
+     2.4541,
+     1.258
+    ],
+    [
+     2.655,
+     1.268
+    ],
+    [
+     2.9369,
+     1.367
+    ],
+    [
+     3.5944,
+     1.498
+    ],
+    [
+     3.8445,
+     1.588
+    ],
+    [
+     4.1593,
+     1.642
+    ],
+    [
+     4.7159,
+     1.803
+    ],
+    [
+     5.8247,
+     2.144
+    ],
+    [
+     6.7386,
+     2.37
+    ],
+    [
+     8.1553,
+     2.823
+    ],
+    [
+     8.436,
+     2.895
+    ],
+    [
+     10.209,
+     3.42
+    ],
+    [
+     10.92,
+     3.687
+    ],
+    [
+     12.245,
+     4.041
+    ],
+    [
+     15.292,
+     5.019
+    ],
+    [
+     15.994,
+     5.147
+    ],
+    [
+     19.356,
+     6.182
+    ],
+    [
+     20.703,
+     6.664
+    ],
+    [
+     24.024,
+     7.616
+    ],
+    [
+     29.32,
+     9.224
+    ],
+    [
+     31.36,
+     9.944
+    ],
+    [
+     39.25,
+     12.25
+    ],
+    [
+     41.059,
+     12.77
+    ],
+    [
+     46.972,
+     14.59
+    ],
+    [
+     57.007,
+     17.53
+    ],
+    [
+     66.522,
+     20.37
+    ],
+    [
+     68.798,
+     21.23
+    ],
+    [
+     83.261,
+     25.3
+    ],
+    [
+     86.109,
+     26.37
+    ],
+    [
+     116.6,
+     35.61
+    ],
+    [
+     121.95,
+     36.81
+    ],
+    [
+     150.93,
+     46.11
+    ],
+    [
+     170.78,
+     51.39
+    ],
+    [
+     188.91,
+     57.76
+    ],
+    [
+     213.75,
+     65.45
+    ],
+    [
+     236.49,
+     73.55
+    ],
+    [
+     255.8,
+     79.29
+    ],
+    [
+     286.15,
+     91.37
+    ],
+    [
+     301.58,
+     96.15
+    ],
+    [
+     374.66,
+     126.5
+    ],
+    [
+     433.44,
+     157.1
+    ],
+    [
+     484.97,
+     193.5
+    ],
+    [
+     507.21,
+     206.8
+    ],
+    [
+     561.18,
+     254.8
+    ],
+    [
+     607.13,
+     303.5
+    ],
+    [
+     627.89,
+     329.9
+    ],
+    [
+     656.69,
+     358.6
+    ],
+    [
+     702.39,
+     427.2
+    ],
+    [
+     759.73,
+     504.9
+    ],
+    [
+     785.89,
+     530.7
+    ],
+    [
+     821.93,
+     544.1
+    ],
+    [
+     850.05,
+     526.2
+    ],
+    [
+     889.04,
+     496.4
+    ],
+    [
+     951.1,
+     409.8
+    ],
+    [
+     1017.3,
+     341.2
+    ],
+    [
+     1112.7,
+     288.7
+    ],
+    [
+     1190.4,
+     240.4
+    ],
+    [
+     1255.0,
+     214.6
+    ],
+    [
+     1331.7,
+     191.9
+    ],
+    [
+     1377.2,
+     173.6
+    ],
+    [
+     1506.8,
+     149.4
+    ],
+    [
+     1527.2,
+     146.5
+    ],
+    [
+     1724.1,
+     122.3
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 20 figure of impedance against frequency, EXC14CX280U",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     4.177
+    ],
+    [
+     7.2903,
+     4.284
+    ],
+    [
+     14.783,
+     4.656
+    ],
+    [
+     20.018,
+     5.019
+    ],
+    [
+     23.425,
+     5.276
+    ],
+    [
+     28.034,
+     5.688
+    ],
+    [
+     33.927,
+     6.233
+    ],
+    [
+     37.952,
+     6.664
+    ],
+    [
+     43.916,
+     7.305
+    ],
+    [
+     53.149,
+     8.415
+    ],
+    [
+     61.501,
+     9.303
+    ],
+    [
+     76.976,
+     11.27
+    ],
+    [
+     83.261,
+     11.95
+    ],
+    [
+     93.159,
+     13.31
+    ],
+    [
+     100.76,
+     14.11
+    ],
+    [
+     116.6,
+     16.26
+    ],
+    [
+     121.95,
+     16.82
+    ],
+    [
+     157.89,
+     21.41
+    ],
+    [
+     163.29,
+     22.32
+    ],
+    [
+     213.75,
+     28.67
+    ],
+    [
+     228.67,
+     30.91
+    ],
+    [
+     286.21,
+     38.38
+    ],
+    [
+     299.34,
+     39.69
+    ],
+    [
+     374.66,
+     50.13
+    ],
+    [
+     387.47,
+     52.26
+    ],
+    [
+     433.53,
+     58.25
+    ],
+    [
+     468.93,
+     63.84
+    ],
+    [
+     484.97,
+     67.12
+    ],
+    [
+     526.59,
+     73.28
+    ],
+    [
+     561.18,
+     79.29
+    ],
+    [
+     607.13,
+     87.63
+    ],
+    [
+     627.89,
+     92.9
+    ],
+    [
+     726.42,
+     112.5
+    ],
+    [
+     785.89,
+     123.4
+    ],
+    [
+     850.05,
+     130.8
+    ],
+    [
+     889.04,
+     131.8
+    ],
+    [
+     1017.3,
+     126.5
+    ],
+    [
+     1112.7,
+     127.5
+    ],
+    [
+     1151.0,
+     130.8
+    ],
+    [
+     1331.7,
+     151.9
+    ],
+    [
+     1506.8,
+     181.0
+    ],
+    [
+     1611.6,
+     201.7
+    ],
+    [
+     1724.1,
+     232.5
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 20 figure of impedance against frequency, EXC14CX280U, normal mode",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet gives the pin numbers for reference only; the part is symmetrical and has no polarity."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_inductance_uH",
+   "reason": "The data sheet gives the impedance only."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

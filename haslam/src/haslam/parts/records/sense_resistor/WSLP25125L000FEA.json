@@ -1,0 +1,145 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WSLP25125L000FEA",
+ "manufacturer": "Vishay",
+ "class": "sense_resistor",
+ "status": "research record",
+ "summary": "WSLP25125L000FEA: current-sense resistor, welded metal strip, 5 mohm, 2512.",
+ "family": "Vishay Dale WSLP, Power Metal Strip resistors of high power",
+ "variants": [
+  {
+   "mpn": "WSLP0805R0200FEA",
+   "note": "own record"
+  },
+  {
+   "mpn": "WSLP12061L000FEA",
+   "note": "own record"
+  },
+  {
+   "mpn": "WSLP25125L000FEA",
+   "note": "this record"
+  },
+  {
+   "mpn": "WSLP2512R0100FEA",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/13753479395c34f70aea779528dd025f.pdf?productCode=C844496",
+   "revision": "09-Aug-2022",
+   "retrieved": "2026-12-25",
+   "sha256": "01437de91de717b740eceeba45d8b9412d3a200fb5861946bf95106c2a81f6dc",
+   "note": "copy of the maker's sheet kept by LCSC under C844496"
+  }
+ ],
+ "package": {
+  "name": "2512",
+  "body_mm": [
+   6.35,
+   3.18,
+   0.889
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.645,
+    0,
+    2.11,
+    3.68
+   ],
+   [
+    2,
+    2.645,
+    0,
+    2.11,
+    3.68
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 2 recommended solder pads, length, width and gap 2.11 3.68 3.18 mm. Body nominal, height maximum"
+ },
+ "params": {
+  "resistance_mohm": {
+   "typ": 5,
+   "cond": "nominal at 25 C, the value code of the part number",
+   "src": "ds",
+   "loc": "p. 1 global part number information",
+   "method": "computed"
+  },
+  "resistance_tolerance_pct": {
+   "max": 1.0,
+   "min": -1.0,
+   "cond": "at 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "max": 110.0,
+   "min": -110.0,
+   "cond": "component, including the terminals, -55 to 155 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "esl_nH": {
+   "min": 0.5,
+   "max": 5.0,
+   "cond": "the sheet states a range for the whole series",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "emf_uV_C": {
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 3.0,
+   "cond": "continuous, at power_at_C and below",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "power_at_C": {
+   "max": 70.0,
+   "cond": "ambient, full power up to here",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "power_zero_C": {
+   "max": 170.0,
+   "cond": "the derating line reaches no power",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -65.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

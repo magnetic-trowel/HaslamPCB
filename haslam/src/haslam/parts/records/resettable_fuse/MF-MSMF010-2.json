@@ -1,0 +1,198 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MF-MSMF010-2",
+ "manufacturer": "Bourns",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "MF-MSMF010-2: resettable fuse, polymer PTC, 0.1 A hold, 60 V, 1812.",
+ "family": "Bourns MF-MSMF, 1812 resettable fuse",
+ "variants": [
+  {
+   "mpn": "MF-MSMF010-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "MF-MSMF020-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-MSMF050-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-MSMF110/16-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/mf-msmf.pdf",
+   "revision": "REV. BE, 09/26",
+   "retrieved": "2026-12-25",
+   "sha256": "50d80228581842471d563e28ba0f1b67ab095ee95dfac4079f4a49f7f7bbf3c8"
+  }
+ ],
+ "package": {
+  "name": "1812",
+  "body_mm": [
+   4.73,
+   3.41,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.1,
+    0,
+    1.5,
+    3.2
+   ],
+   [
+    2,
+    2.1,
+    0,
+    1.5,
+    3.2
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 7 recommended pads, length, width and gap 1.5 3.2 2.7 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.1,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 0.3,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 60.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 40.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 700.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 15000.0,
+   "cond": "the sheet does not say when it is measured, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 0.5,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 1.5,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.8,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.16
+    ],
+    [
+     -20,
+     0.14
+    ],
+    [
+     0,
+     0.12
+    ],
+    [
+     23,
+     0.1
+    ],
+    [
+     40,
+     0.08
+    ],
+    [
+     50,
+     0.07
+    ],
+    [
+     60,
+     0.06
+    ],
+    [
+     70,
+     0.05
+    ],
+    [
+     85,
+     0.03
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 9 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "Its curve in the figure runs into that of the next part; they were not told apart."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

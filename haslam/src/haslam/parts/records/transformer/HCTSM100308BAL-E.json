@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HCTSM100308BAL-E",
+ "manufacturer": "Bourns",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Push-pull transformer for the SN6501 and SN6505B, reinforced insulation, toroid core, ferrite (HCTSM100308BAL), turns 0.38:1, 300 µH, 4000 V between windings.",
+ "family": "Bourns HCTSM100308BAL, toroid, ferrite core, push-pull transformer, 10 mm clearance and creepage",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/HCTSM100308BAL.pdf",
+   "revision": "REV. 01/26",
+   "retrieved": "2026-12-25",
+   "sha256": "96890f69622351cbd82a58743b25da727e2ca0b75178ee811c757cd3b4f6ab29"
+  }
+ ],
+ "package": {
+  "name": "SMT-8 (11.0 x 10.8 mm, HCTSM10)",
+  "body_mm": [
+   11.0,
+   10.8,
+   8.0
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -6.4,
+    -3.75,
+    2.0,
+    1.0
+   ],
+   [
+    "2",
+    -6.4,
+    -1.25,
+    2.0,
+    1.0
+   ],
+   [
+    "3",
+    -6.4,
+    1.25,
+    2.0,
+    1.0
+   ],
+   [
+    "4",
+    -6.4,
+    3.75,
+    2.0,
+    1.0
+   ],
+   [
+    "8",
+    6.4,
+    -3.75,
+    2.0,
+    1.0
+   ],
+   [
+    "7",
+    6.4,
+    -1.25,
+    2.0,
+    1.0
+   ],
+   [
+    "6",
+    6.4,
+    1.25,
+    2.0,
+    1.0
+   ],
+   [
+    "5",
+    6.4,
+    3.75,
+    2.0,
+    1.0
+   ]
+  ],
+  "pins": {
+   "1": "primary a start (dot)",
+   "2": "primary b start (dot)",
+   "3": "primary a end",
+   "4": "primary b end",
+   "5": "secondary b end",
+   "6": "secondary a end",
+   "7": "secondary b start (dot)",
+   "8": "secondary a start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: base 11.0 mm (reference) x 10.8 +-0.4 mm, height 7.5 +-0.5 mm (body_mm holds the maximum), 15.7 mm over the leads; layout: pads 2 x 1 mm, pitch 2.5 mm, 10.8 mm between the columns"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary_a",
+    "1",
+    "3",
+    0.19
+   ],
+   [
+    "primary_b",
+    "2",
+    "4",
+    0.19
+   ],
+   [
+    "secondary_a",
+    "8",
+    "6",
+    0.5
+   ],
+   [
+    "secondary_b",
+    "7",
+    "5",
+    0.5
+   ]
+  ],
+  "measured": [
+   "primary_a",
+   "primary_b"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 1 to 3 and 2 to 4, secondary 8 to 6 and 7 to 5, dots at 1, 2, 8 and 7; ratio (1-4) : (8-5) 0.38 +-5 %",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "min": 300.0,
+   "cond": "primary, 100 kHz, 1 V; the pins are not named, taken as 1 to 4 with 2 and 3 joined, as for the leakage",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.7,
+   "cond": "100 kHz, 0.1 V, pins 2 and 3 joined, secondary pins shorted",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "isolation_kV": {
+   "min": 4.0,
+   "cond": "Vdc, 1 mA, 60 s, primary to secondary",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_a_mohm": {
+   "max": 200.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_primary_b_mohm": {
+   "max": 200.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_secondary_a_mohm": {
+   "max": 450.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_secondary_b_mohm": {
+   "max": 450.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  }
+ },
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "volt_time_V_us",
+   "reason": "The data sheet gives neither a volt-time product nor a saturation current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,859 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EXCX4CE600U",
+ "manufacturer": "Panasonic",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, multilayer chip, ferrite, for high-speed differential data lines (EXCX4CE), turns 1:1, 60 ohm at 100 MHz, 2400 mohm each winding, 0.1 A.",
+ "family": "Panasonic EXCX4CE, multilayer chip, ferrite, for high-speed differential data lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b3ecf96d57bb92f19035298b35f4352.pdf?productCode=C178761",
+   "revision": "03 Oct. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1d844e04e4f10a8597e955e16c0656d1e68dd0326f4ee385922eba54563d7689",
+   "note": "copy of the maker's sheet kept by LCSC under C178761"
+  }
+ ],
+ "package": {
+  "name": "0202 (0.65 x 0.5 mm, EXCX4CE)",
+  "body_mm": [
+   0.65,
+   0.5,
+   0.35
+  ],
+  "lands_mm": [
+   [
+    "4",
+    -0.225,
+    -0.275,
+    0.225,
+    0.3
+   ],
+   [
+    "3",
+    0.225,
+    -0.275,
+    0.225,
+    0.3
+   ],
+   [
+    "2",
+    0.225,
+    0.275,
+    0.225,
+    0.3
+   ],
+   [
+    "1",
+    -0.225,
+    0.275,
+    0.225,
+    0.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start",
+   "2": "n2 start",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 8 drawing: 0.65 +-0.05 x 0.50 +-0.05 mm, height 0.30 +-0.05 mm (body_mm holds the maximum); p. 40 land pattern: 0.80 to 0.90 x 0.60 to 0.75 mm over all, pads 0.30 mm long and 0.20 to 0.25 mm wide, middle of the ranges; pins as in the circuit configuration"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "by function",
+  "loc": "p. 8 circuit configuration: 1 to 4 and 2 to 3, \"No Polarity\"; the two run side by side, so 1 and 2 are the starts for common-mode current",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "typ": 2400.0,
+   "cond": "each winding, +-30 %",
+   "src": "ds",
+   "loc": "p. 9 table, row EXCX4CE600U"
+  },
+  "rated_current_A": {
+   "max": 0.1,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 9 table, row EXCX4CE600U"
+  },
+  "rated_V": {
+   "max": 5.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 9 table, row EXCX4CE600U"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "category temperature",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "typ": 60.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 9 table, row EXCX4CE600U"
+  },
+  "common_mode_impedance_100MHz_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 9 table, row EXCX4CE600U"
+  },
+  "differential_mode_impedance_100MHz_ohm": {
+   "max": 18.0,
+   "cond": "100 MHz",
+   "src": "ds",
+   "loc": "p. 9 table, row EXCX4CE600U"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     1.706
+    ],
+    [
+     1.1397,
+     1.75
+    ],
+    [
+     1.3345,
+     1.889
+    ],
+    [
+     1.4061,
+     1.889
+    ],
+    [
+     1.5609,
+     2.039
+    ],
+    [
+     1.6443,
+     2.039
+    ],
+    [
+     1.7787,
+     2.174
+    ],
+    [
+     1.8258,
+     2.202
+    ],
+    [
+     1.9234,
+     2.202
+    ],
+    [
+     2.6343,
+     2.773
+    ],
+    [
+     3.2467,
+     3.151
+    ],
+    [
+     3.333,
+     3.316
+    ],
+    [
+     3.9027,
+     3.676
+    ],
+    [
+     4.3326,
+     4.072
+    ],
+    [
+     4.565,
+     4.176
+    ],
+    [
+     5.3397,
+     4.868
+    ],
+    [
+     5.6261,
+     4.994
+    ],
+    [
+     6.8808,
+     6.08
+    ],
+    [
+     6.9412,
+     6.132
+    ],
+    [
+     7.3135,
+     6.29
+    ],
+    [
+     8.7801,
+     7.522
+    ],
+    [
+     9.2511,
+     7.725
+    ],
+    [
+     10.279,
+     8.556
+    ],
+    [
+     10.552,
+     9.002
+    ],
+    [
+     12.023,
+     9.72
+    ],
+    [
+     12.343,
+     10.23
+    ],
+    [
+     13.008,
+     10.49
+    ],
+    [
+     13.348,
+     11.04
+    ],
+    [
+     14.44,
+     11.64
+    ],
+    [
+     14.824,
+     12.24
+    ],
+    [
+     18.285,
+     14.27
+    ],
+    [
+     19.266,
+     15.4
+    ],
+    [
+     23.744,
+     17.97
+    ],
+    [
+     25.018,
+     19.41
+    ],
+    [
+     27.078,
+     20.42
+    ],
+    [
+     27.797,
+     21.49
+    ],
+    [
+     30.86,
+     22.62
+    ],
+    [
+     31.673,
+     23.81
+    ],
+    [
+     34.273,
+     25.07
+    ],
+    [
+     35.177,
+     26.39
+    ],
+    [
+     40.09,
+     28.48
+    ],
+    [
+     41.146,
+     29.97
+    ],
+    [
+     42.24,
+     30.75
+    ],
+    [
+     44.543,
+     31.55
+    ],
+    [
+     45.718,
+     33.2
+    ],
+    [
+     52.102,
+     35.84
+    ],
+    [
+     53.476,
+     37.77
+    ],
+    [
+     56.344,
+     38.74
+    ],
+    [
+     57.842,
+     39.75
+    ],
+    [
+     59.367,
+     41.83
+    ],
+    [
+     73.259,
+     48.76
+    ],
+    [
+     85.691,
+     56.87
+    ],
+    [
+     105.61,
+     66.29
+    ],
+    [
+     111.27,
+     71.57
+    ],
+    [
+     123.64,
+     75.3
+    ],
+    [
+     144.62,
+     87.88
+    ],
+    [
+     160.55,
+     92.49
+    ],
+    [
+     182.93,
+     105.1
+    ],
+    [
+     225.74,
+     119.4
+    ],
+    [
+     237.85,
+     129.0
+    ],
+    [
+     293.13,
+     146.6
+    ],
+    [
+     308.86,
+     158.2
+    ],
+    [
+     380.97,
+     184.7
+    ],
+    [
+     401.41,
+     199.3
+    ],
+    [
+     434.18,
+     209.8
+    ],
+    [
+     445.62,
+     220.8
+    ],
+    [
+     469.52,
+     226.5
+    ],
+    [
+     534.99,
+     257.4
+    ],
+    [
+     579.4,
+     292.6
+    ],
+    [
+     643.22,
+     324.3
+    ],
+    [
+     677.72,
+     358.9
+    ],
+    [
+     714.07,
+     368.4
+    ],
+    [
+     792.73,
+     429.8
+    ],
+    [
+     835.25,
+     440.9
+    ],
+    [
+     857.27,
+     463.9
+    ],
+    [
+     903.26,
+     476.0
+    ],
+    [
+     1030.3,
+     476.0
+    ],
+    [
+     1205.1,
+     408.4
+    ],
+    [
+     1337.9,
+     341.1
+    ],
+    [
+     1373.1,
+     316.0
+    ],
+    [
+     1524.4,
+     271.2
+    ],
+    [
+     1608.2,
+     232.3
+    ],
+    [
+     1785.3,
+     194.3
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 figure of impedance against frequency, EXCX4CE600U",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     7.522
+    ],
+    [
+     2.8494,
+     7.522
+    ],
+    [
+     3.0022,
+     7.725
+    ],
+    [
+     4.0056,
+     7.725
+    ],
+    [
+     4.112,
+     7.924
+    ],
+    [
+     4.565,
+     7.924
+    ],
+    [
+     4.6853,
+     8.128
+    ],
+    [
+     5.2014,
+     8.128
+    ],
+    [
+     5.3397,
+     7.924
+    ],
+    [
+     5.9341,
+     7.924
+    ],
+    [
+     6.0906,
+     8.128
+    ],
+    [
+     6.9412,
+     8.128
+    ],
+    [
+     7.3135,
+     7.924
+    ],
+    [
+     22.536,
+     7.924
+    ],
+    [
+     23.744,
+     8.128
+    ],
+    [
+     29.301,
+     8.128
+    ],
+    [
+     30.86,
+     8.339
+    ],
+    [
+     35.177,
+     8.339
+    ],
+    [
+     37.064,
+     8.556
+    ],
+    [
+     40.09,
+     8.556
+    ],
+    [
+     41.146,
+     8.776
+    ],
+    [
+     44.543,
+     8.776
+    ],
+    [
+     45.718,
+     9.002
+    ],
+    [
+     49.45,
+     9.002
+    ],
+    [
+     56.344,
+     9.476
+    ],
+    [
+     59.367,
+     9.476
+    ],
+    [
+     64.2,
+     9.972
+    ],
+    [
+     73.259,
+     10.23
+    ],
+    [
+     77.188,
+     10.76
+    ],
+    [
+     81.329,
+     10.76
+    ],
+    [
+     97.638,
+     11.93
+    ],
+    [
+     105.61,
+     12.24
+    ],
+    [
+     111.27,
+     12.88
+    ],
+    [
+     133.7,
+     14.27
+    ],
+    [
+     137.26,
+     15.02
+    ],
+    [
+     144.62,
+     15.8
+    ],
+    [
+     152.37,
+     16.21
+    ],
+    [
+     169.16,
+     17.97
+    ],
+    [
+     208.74,
+     20.42
+    ],
+    [
+     237.85,
+     23.2
+    ],
+    [
+     250.6,
+     23.81
+    ],
+    [
+     257.27,
+     24.42
+    ],
+    [
+     264.05,
+     25.72
+    ],
+    [
+     293.13,
+     27.06
+    ],
+    [
+     300.92,
+     28.48
+    ],
+    [
+     308.86,
+     29.22
+    ],
+    [
+     325.42,
+     29.97
+    ],
+    [
+     334.07,
+     30.75
+    ],
+    [
+     343.17,
+     32.36
+    ],
+    [
+     361.58,
+     33.2
+    ],
+    [
+     391.01,
+     35.84
+    ],
+    [
+     401.41,
+     37.77
+    ],
+    [
+     422.94,
+     38.74
+    ],
+    [
+     434.18,
+     39.75
+    ],
+    [
+     445.62,
+     41.83
+    ],
+    [
+     469.52,
+     42.91
+    ],
+    [
+     494.71,
+     45.16
+    ],
+    [
+     507.75,
+     47.52
+    ],
+    [
+     534.99,
+     48.76
+    ],
+    [
+     549.2,
+     51.31
+    ],
+    [
+     643.22,
+     59.88
+    ],
+    [
+     660.18,
+     62.99
+    ],
+    [
+     714.07,
+     68.03
+    ],
+    [
+     732.9,
+     71.57
+    ],
+    [
+     772.37,
+     73.41
+    ],
+    [
+     792.73,
+     77.3
+    ],
+    [
+     835.25,
+     81.31
+    ],
+    [
+     857.27,
+     85.68
+    ],
+    [
+     903.26,
+     90.17
+    ],
+    [
+     927.26,
+     94.89
+    ],
+    [
+     952.51,
+     102.4
+    ],
+    [
+     1003.6,
+     107.8
+    ],
+    [
+     1030.3,
+     113.5
+    ],
+    [
+     1057.4,
+     122.6
+    ],
+    [
+     1114.2,
+     132.4
+    ],
+    [
+     1205.1,
+     162.4
+    ],
+    [
+     1236.9,
+     180.0
+    ],
+    [
+     1303.2,
+     184.7
+    ],
+    [
+     1337.9,
+     204.5
+    ],
+    [
+     1373.1,
+     244.6
+    ],
+    [
+     1446.8,
+     285.4
+    ],
+    [
+     1524.4,
+     350.0
+    ],
+    [
+     1566.9,
+     358.9
+    ],
+    [
+     1608.2,
+     429.8
+    ],
+    [
+     1694.5,
+     540.7
+    ],
+    [
+     1785.3,
+     440.9
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 figure of impedance against frequency, EXCX4CE600U, normal mode",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 3.4% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "notes": [
+  "The table gives the DC resistance without saying of what; read as that of each winding, an assumption.",
+  "The sheet gives the pin numbers for reference only; the part is symmetrical and has no polarity."
+ ],
+ "gaps": [
+  {
+   "key": "common_mode_inductance_uH",
+   "reason": "The data sheet gives the impedance only."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "isolation_kV",
+   "reason": "The data sheet gives no withstanding voltage."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0ZCJ0110AF2C",
+ "manufacturer": "Bel Fuse",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "0ZCJ0110AF2C: resettable fuse, polymer PTC, 1.1 A hold, 16 V, 1206.",
+ "family": "Bel Fuse 0ZCJ, 1206 resettable fuse",
+ "variants": [
+  {
+   "mpn": "0ZCJ0020FF2E",
+   "note": "own record"
+  },
+  {
+   "mpn": "0ZCJ0050FF2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "0ZCJ0110AF2C",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/circuit-protection/ds-cp-0zcj-series.pdf",
+   "revision": "Rev. 0ZCJ Sep2025",
+   "retrieved": "2026-12-25",
+   "sha256": "907b94c3649e5394b2287886f16dc783d499803fd072276604d70a5bb5b1dce6"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.5,
+   1.8,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.5,
+    0,
+    1.0,
+    1.9
+   ],
+   [
+    2,
+    1.5,
+    0,
+    1.0,
+    1.9
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 recommended pads, length, width and gap 1.00 1.90 2.00 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 1.1,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 2.2,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 16.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 100.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 40.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 180.0,
+   "cond": "1 h after a trip or after soldering, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 8.0,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 0.3,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.8,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     1.595
+    ],
+    [
+     -20,
+     1.441
+    ],
+    [
+     0,
+     1.276
+    ],
+    [
+     23,
+     1.1
+    ],
+    [
+     30,
+     1.034
+    ],
+    [
+     40,
+     0.946
+    ],
+    [
+     50,
+     0.847
+    ],
+    [
+     60,
+     0.759
+    ],
+    [
+     70,
+     0.66
+    ],
+    [
+     85,
+     0.528
+    ]
+   ],
+   "cond": "still air",
+   "method": "computed",
+   "loc": "p. 3 temperature derating table, percent of the hold current",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "time_vs_current",
+   "reason": "The figure is a picture without lines to read."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

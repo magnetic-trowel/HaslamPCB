@@ -1,0 +1,129 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASPI-0428S-100M-T",
+ "manufacturer": "Abracon",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±20 % shielded ferrite power inductor (Abracon ASPI-0428S), 4.7 × 4.7 × 3 mm (height max), DCR 128.3 mΩ max, rated 1 A (definition not stated); table values only.",
+ "family": "Abracon ASPI-0428S, SMD shielded power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e697d661014cbe37d4b66c1439d38ec6.pdf?productCode=C187292",
+   "revision": "Abracon ASPI-0428S data sheet, revised 01.11.11, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "e7a036b5306ed67c6d15b36f72640e5ba952c3d839671d25ab3fd45aca268ab8"
+  }
+ ],
+ "package": {
+  "name": "0428 (4.7 x 4.7 mm, ASPI-0428S)",
+  "body_mm": [
+   4.7,
+   4.7,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.7,
+    0,
+    1.9,
+    5.3
+   ],
+   [
+    2,
+    1.7,
+    0,
+    1.9,
+    5.3
+   ]
+  ],
+  "loc": "p. 3 Outline drawing: 4.7 ±0.3 mm square, height 3.0 mm max (body_mm: height maximum); land pattern: two 1.9 × 5.3 mm pads, 5.3 mm overall, 1.5 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0428S-100M-T, Inductance",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0428S-100M-T, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0428S-100M-T, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 128.3,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0428S-100M-T, RDC max.",
+   "cond": "measuring temperature not stated"
+  },
+  "rated_current_A": {
+   "max": 1.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-0428S-100M-T, IDC max.",
+   "cond": "IDC max. of the table, its definition not stated"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating temperature",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1 Operating temperature",
+   "cond": "operating"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "src": "ds",
+   "loc": "p. 1 Storage temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "isat_A",
+   "reason": "The sheet gives one rated current only (definition not stated): rated_current_A."
+  },
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives one rated current only (definition not stated): rated_current_A."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for five values of the series, without scales that can be read safely; it was not read."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

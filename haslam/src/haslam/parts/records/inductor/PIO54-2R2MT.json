@@ -1,0 +1,141 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIO54-2R2MT",
+ "manufacturer": "Fenghua (FH)",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "2.2 µH ±20 % unshielded ferrite drum core power inductor (Fenghua (FH) PIO54), 5.8 × 5.2 × 4.8 mm (height max), DCR 28 mΩ max, Isat at 10 % drop 3.2 A; table values only.",
+ "family": "Fenghua (FH) PIO54, unshielded SMD power inductor, ferrite drum core",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9a168923ee1ffb361df5185061c4dc01.pdf?productCode=C316438",
+   "revision": "Fenghua PIO series, distributor copy, undated",
+   "retrieved": "2026-12-25",
+   "sha256": "b1032ee13e32da9bc11035e485fc4b031d733afc5081821b952eea17abe718bc"
+  }
+ ],
+ "package": {
+  "name": "54 (5.8 x 5.2 mm, PIO54)",
+  "body_mm": [
+   5.8,
+   5.2,
+   4.8
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.925,
+    0,
+    2.15,
+    5.5
+   ],
+   [
+    2,
+    1.925,
+    0,
+    2.15,
+    5.5
+   ]
+  ],
+  "loc": "Shape and dimensions table, PIO series, PIO54: 5.8 × 5.2 mm, height 4.5 ±0.3 mm (body_mm: height maximum); land pattern: two 2.15 × 5.5 mm pads, 6 mm overall, 1.7 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, L",
+   "cond": "100 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, Inductance, tolerance",
+   "cond": "100 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 28.0,
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 3.2,
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "isat_10pct_A": {
+   "typ": 3.2,
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, Isat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, Isat"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.2,
+     0.1
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 4, specification table, row PIO54-2R2MT, Isat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "irms_A",
+   "reason": "The sheet gives the saturation current only, no heating current."
+  },
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure. Known: the 10 % drop point of the table."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

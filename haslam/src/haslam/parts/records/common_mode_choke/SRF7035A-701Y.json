@@ -1,0 +1,605 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRF7035A-701Y",
+ "manufacturer": "Bourns",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, shielded, ferrite, for power lines (SRF7035A), turns 1:1, 7 µH, 500/700 ohm at 100 MHz, 15 mohm each winding, 4 A, 500 V between windings.",
+ "family": "Bourns SRF7035A, shielded, ferrite, for power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/SRF7035A.pdf",
+   "revision": "10/21",
+   "retrieved": "2026-12-25",
+   "sha256": "17c9099a18dca5088b8d5320a7b62bb34761d598e598d9c0d028254b6ea64607"
+  }
+ ],
+ "package": {
+  "name": "7035 (7 x 6 mm, SRF7035A)",
+  "body_mm": [
+   7.0,
+   6.0,
+   3.5
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.25,
+    -1.7,
+    2.5,
+    1.3
+   ],
+   [
+    "4",
+    3.25,
+    -1.7,
+    2.5,
+    1.3
+   ],
+   [
+    "3",
+    3.25,
+    1.7,
+    2.5,
+    1.3
+   ],
+   [
+    "2",
+    -3.25,
+    1.7,
+    2.5,
+    1.3
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n2 start (dot)",
+   "3": "n2 end",
+   "4": "n1 end"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: body 7.00 +-0.2 x 6.00 +-0.2 mm (nominal in body_mm), height 3.50 mm max; land pattern: 9.00 mm over all, 4.00 mm between the columns, 4.70 mm over the rows, pads 1.30 mm high"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "4",
+    1
+   ],
+   [
+    "n2",
+    "2",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: N1 between 1 and 4, N2 between 2 and 3, dots at 1 and 2",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 15.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF7035A-701Y"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "cond": "rms, 40 C rise",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF7035A-701Y"
+  },
+  "rated_V": {
+   "max": 80.0,
+   "cond": "Vdc",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 0.5,
+   "cond": "Vrms, one second, withstanding voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_100MHz_ohm": {
+   "min": 500.0,
+   "typ": 700.0,
+   "cond": "100 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF7035A-701Y"
+  },
+  "common_mode_inductance_uH": {
+   "typ": 7.0,
+   "cond": "each winding, reference value, 100 kHz, 0.1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row SRF7035A-701Y"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range, temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     9.513
+    ],
+    [
+     1.3764,
+     12.92
+    ],
+    [
+     1.4196,
+     13.3
+    ],
+    [
+     1.7627,
+     16.36
+    ],
+    [
+     1.8368,
+     17.02
+    ],
+    [
+     2.2573,
+     20.74
+    ],
+    [
+     2.5551,
+     23.66
+    ],
+    [
+     2.9525,
+     27.6
+    ],
+    [
+     3.24,
+     30.48
+    ],
+    [
+     4.0247,
+     38.4
+    ],
+    [
+     4.1086,
+     39.26
+    ],
+    [
+     4.8971,
+     47.34
+    ],
+    [
+     4.9993,
+     48.39
+    ],
+    [
+     6.4015,
+     62.82
+    ],
+    [
+     7.023,
+     69.26
+    ],
+    [
+     8.5405,
+     85.11
+    ],
+    [
+     9.3698,
+     93.83
+    ],
+    [
+     10.07,
+     101.2
+    ],
+    [
+     12.246,
+     124.4
+    ],
+    [
+     16.529,
+     164.3
+    ],
+    [
+     17.77,
+     175.7
+    ],
+    [
+     21.628,
+     210.8
+    ],
+    [
+     22.309,
+     216.9
+    ],
+    [
+     27.153,
+     260.3
+    ],
+    [
+     29.192,
+     278.4
+    ],
+    [
+     31.06,
+     290.5
+    ],
+    [
+     40.638,
+     349.8
+    ],
+    [
+     41.06,
+     352.3
+    ],
+    [
+     52.081,
+     415.2
+    ],
+    [
+     62.087,
+     468.8
+    ],
+    [
+     70.287,
+     510.8
+    ],
+    [
+     86.341,
+     548.4
+    ],
+    [
+     96.684,
+     570.2
+    ],
+    [
+     170.23,
+     693.2
+    ],
+    [
+     413.06,
+     627.2
+    ],
+    [
+     528.66,
+     529.2
+    ],
+    [
+     568.11,
+     503.6
+    ],
+    [
+     662.83,
+     452.8
+    ],
+    [
+     734.6,
+     421.9
+    ],
+    [
+     1000.0,
+     341.1
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF7035A-701Y",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 7.0% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  },
+  "differential_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "differential_mode_impedance_ohm",
+   "points": [
+    [
+     1.0,
+     5.327
+    ],
+    [
+     1.2273,
+     6.594
+    ],
+    [
+     1.4021,
+     7.575
+    ],
+    [
+     1.4758,
+     7.991
+    ],
+    [
+     1.7033,
+     9.278
+    ],
+    [
+     2.0492,
+     11.18
+    ],
+    [
+     2.2961,
+     12.43
+    ],
+    [
+     2.9126,
+     15.5
+    ],
+    [
+     3.0356,
+     16.11
+    ],
+    [
+     4.0134,
+     20.88
+    ],
+    [
+     4.3151,
+     22.28
+    ],
+    [
+     5.363,
+     27.08
+    ],
+    [
+     5.6479,
+     28.37
+    ],
+    [
+     7.0194,
+     34.48
+    ],
+    [
+     7.785,
+     37.84
+    ],
+    [
+     9.1832,
+     44.0
+    ],
+    [
+     11.281,
+     53.31
+    ],
+    [
+     11.397,
+     53.83
+    ],
+    [
+     14.145,
+     65.86
+    ],
+    [
+     16.676,
+     76.79
+    ],
+    [
+     18.293,
+     83.73
+    ],
+    [
+     21.125,
+     97.25
+    ],
+    [
+     25.159,
+     116.6
+    ],
+    [
+     25.419,
+     117.9
+    ],
+    [
+     30.586,
+     142.9
+    ],
+    [
+     33.208,
+     155.7
+    ],
+    [
+     38.349,
+     180.8
+    ],
+    [
+     47.16,
+     233.5
+    ],
+    [
+     49.662,
+     248.9
+    ],
+    [
+     56.808,
+     293.8
+    ],
+    [
+     57.996,
+     301.4
+    ],
+    [
+     67.727,
+     365.1
+    ],
+    [
+     69.142,
+     374.6
+    ],
+    [
+     76.675,
+     425.6
+    ],
+    [
+     88.156,
+     529.5
+    ],
+    [
+     93.705,
+     582.6
+    ],
+    [
+     107.74,
+     724.8
+    ],
+    [
+     113.52,
+     786.7
+    ],
+    [
+     120.67,
+     865.5
+    ],
+    [
+     137.53,
+     1062.0
+    ],
+    [
+     142.41,
+     1122.0
+    ],
+    [
+     148.95,
+     1235.0
+    ],
+    [
+     162.93,
+     1495.0
+    ],
+    [
+     175.95,
+     1762.0
+    ],
+    [
+     185.21,
+     1966.0
+    ],
+    [
+     207.85,
+     2516.0
+    ],
+    [
+     237.79,
+     3354.0
+    ],
+    [
+     239.32,
+     3400.0
+    ],
+    [
+     251.5,
+     3870.0
+    ],
+    [
+     258.22,
+     3983.0
+    ],
+    [
+     265.42,
+     4010.0
+    ],
+    [
+     281.55,
+     3827.0
+    ],
+    [
+     300.43,
+     3400.0
+    ],
+    [
+     323.01,
+     2843.0
+    ],
+    [
+     344.1,
+     2426.0
+    ],
+    [
+     352.11,
+     2298.0
+    ],
+    [
+     386.03,
+     1850.0
+    ],
+    [
+     405.76,
+     1663.0
+    ],
+    [
+     437.24,
+     1418.0
+    ],
+    [
+     465.59,
+     1255.0
+    ],
+    [
+     472.49,
+     1221.0
+    ],
+    [
+     516.09,
+     1035.0
+    ],
+    [
+     546.42,
+     941.1
+    ],
+    [
+     551.22,
+     928.4
+    ],
+    [
+     639.74,
+     736.6
+    ],
+    [
+     792.34,
+     569.0
+    ],
+    [
+     1000.0,
+     469.8
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 2 figure of impedance against frequency, SRF7035A-701Y, normal mode",
+   "uncertainty": "read from the vector drawing to 0.7% of the frame height, 7.0% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

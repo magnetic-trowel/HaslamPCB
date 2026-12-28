@@ -1,0 +1,837 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "742792605",
+ "manufacturer": "Würth Elektronik",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Würth Elektronik WE-CBF multilayer chip ferrite bead (high speed), 33 ohm at 100 MHz, 0.5 A, 100 mohm maximum, 0603 (1608 metric)",
+ "family": "Würth Elektronik WE-CBF multilayer chip ferrite bead",
+ "variants": [
+  "742792605: order code"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1fe4/A700000006420260.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "ea5a56ef3150625a8741ddf45e841a63e19e93f2dd4ced07741c366472ffad07",
+   "revision": "Würth Elektronik 742792605 data sheet, revision 005.009, 2019-04-09 (6 pages)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   1.0
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -0.725,
+    0,
+    0.75,
+    0.7
+   ],
+   [
+    2,
+    0.725,
+    0,
+    0.75,
+    0.7
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 1 Dimensions; Recommended Land Pattern with W = 2.2 mm for the type High Speed; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 24.75,
+   "typ": 33.0,
+   "max": 41.25,
+   "cond": "100 MHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Properties"
+  },
+  "impedance_peak_ohm": {
+   "typ": 50.0,
+   "cond": "largest impedance, at 1000 MHz, 20 °C",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Properties"
+  },
+  "dcr_mohm": {
+   "max": 100.0,
+   "cond": "DC, 20 °C",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Properties"
+  },
+  "rated_current_A": {
+   "max": 0.5,
+   "cond": "DC; temperature rises by 20 K, board not stated",
+   "src": "sheet",
+   "loc": "p. 1 Electrical Properties"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Information"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1 General Information"
+  },
+  "body_length_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions"
+  },
+  "body_width_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 0.6,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 Dimensions"
+  },
+  "srf_MHz": {
+   "typ": 954.0,
+   "cond": "frequency of the largest |Z|, 48.1 ohm",
+   "src": "sheet",
+   "loc": "p. 2 Typical Impedance Characteristics, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1.924,
+     1.032
+    ],
+    [
+     2.154,
+     1.189
+    ],
+    [
+     2.61,
+     1.4
+    ],
+    [
+     3.162,
+     1.709
+    ],
+    [
+     3.831,
+     2.096
+    ],
+    [
+     4.642,
+     2.561
+    ],
+    [
+     5.623,
+     3.093
+    ],
+    [
+     6.813,
+     3.885
+    ],
+    [
+     8.254,
+     4.716
+    ],
+    [
+     10.0,
+     5.843
+    ],
+    [
+     12.12,
+     7.168
+    ],
+    [
+     14.68,
+     8.666
+    ],
+    [
+     17.78,
+     10.32
+    ],
+    [
+     21.54,
+     12.11
+    ],
+    [
+     26.1,
+     13.97
+    ],
+    [
+     31.62,
+     16.0
+    ],
+    [
+     38.31,
+     18.1
+    ],
+    [
+     46.42,
+     20.33
+    ],
+    [
+     56.23,
+     22.63
+    ],
+    [
+     68.13,
+     24.99
+    ],
+    [
+     82.54,
+     27.36
+    ],
+    [
+     100.0,
+     29.72
+    ],
+    [
+     121.2,
+     32.06
+    ],
+    [
+     146.8,
+     34.37
+    ],
+    [
+     177.8,
+     36.6
+    ],
+    [
+     215.4,
+     38.86
+    ],
+    [
+     261.0,
+     40.85
+    ],
+    [
+     316.2,
+     42.75
+    ],
+    [
+     383.1,
+     44.48
+    ],
+    [
+     464.2,
+     45.94
+    ],
+    [
+     562.3,
+     47.02
+    ],
+    [
+     646.0,
+     47.52
+    ],
+    [
+     678.2,
+     47.59
+    ],
+    [
+     681.3,
+     47.59
+    ],
+    [
+     712.2,
+     47.79
+    ],
+    [
+     747.8,
+     47.89
+    ],
+    [
+     785.2,
+     47.96
+    ],
+    [
+     824.4,
+     47.95
+    ],
+    [
+     825.4,
+     47.96
+    ],
+    [
+     865.6,
+     48.1
+    ],
+    [
+     908.9,
+     48.04
+    ],
+    [
+     954.4,
+     48.12
+    ],
+    [
+     1000.0,
+     47.95
+    ],
+    [
+     1002.0,
+     47.94
+    ],
+    [
+     1052.0,
+     47.88
+    ],
+    [
+     1105.0,
+     48.0
+    ],
+    [
+     1160.0,
+     47.96
+    ],
+    [
+     1212.0,
+     47.82
+    ],
+    [
+     1218.0,
+     47.78
+    ],
+    [
+     1279.0,
+     47.62
+    ],
+    [
+     1343.0,
+     47.59
+    ],
+    [
+     1410.0,
+     47.37
+    ],
+    [
+     1468.0,
+     47.47
+    ],
+    [
+     1778.0,
+     46.81
+    ],
+    [
+     2001.0,
+     46.82
+    ]
+   ],
+   "cond": "typical, 20 °C, no DC bias stated",
+   "src": "sheet",
+   "loc": "p. 2 Typical Impedance Characteristics, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-3 % (vector lines on logarithmic axes)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     12.31,
+     1.178
+    ],
+    [
+     14.68,
+     1.89
+    ],
+    [
+     17.78,
+     3.0
+    ],
+    [
+     21.54,
+     4.421
+    ],
+    [
+     26.1,
+     6.146
+    ],
+    [
+     31.62,
+     7.96
+    ],
+    [
+     38.31,
+     10.01
+    ],
+    [
+     46.42,
+     12.28
+    ],
+    [
+     56.23,
+     14.7
+    ],
+    [
+     68.13,
+     17.44
+    ],
+    [
+     82.54,
+     20.26
+    ],
+    [
+     100.0,
+     23.1
+    ],
+    [
+     121.2,
+     26.03
+    ],
+    [
+     146.8,
+     28.95
+    ],
+    [
+     177.8,
+     31.85
+    ],
+    [
+     215.4,
+     34.61
+    ],
+    [
+     261.0,
+     37.37
+    ],
+    [
+     316.2,
+     39.96
+    ],
+    [
+     383.1,
+     42.26
+    ],
+    [
+     464.2,
+     44.32
+    ],
+    [
+     562.3,
+     45.82
+    ],
+    [
+     681.3,
+     46.9
+    ],
+    [
+     751.8,
+     47.37
+    ],
+    [
+     789.4,
+     47.54
+    ],
+    [
+     825.4,
+     47.55
+    ],
+    [
+     828.9,
+     47.57
+    ],
+    [
+     870.3,
+     47.69
+    ],
+    [
+     913.9,
+     47.76
+    ],
+    [
+     959.5,
+     47.89
+    ],
+    [
+     1000.0,
+     47.82
+    ],
+    [
+     1008.0,
+     47.82
+    ],
+    [
+     1058.0,
+     47.82
+    ],
+    [
+     1111.0,
+     47.91
+    ],
+    [
+     1166.0,
+     47.68
+    ],
+    [
+     1212.0,
+     47.54
+    ],
+    [
+     1225.0,
+     47.54
+    ],
+    [
+     1286.0,
+     47.54
+    ],
+    [
+     1350.0,
+     47.4
+    ],
+    [
+     1418.0,
+     47.37
+    ],
+    [
+     1468.0,
+     47.42
+    ],
+    [
+     1489.0,
+     47.39
+    ],
+    [
+     1563.0,
+     47.18
+    ],
+    [
+     1641.0,
+     46.98
+    ],
+    [
+     1778.0,
+     46.8
+    ],
+    [
+     2001.0,
+     46.65
+    ]
+   ],
+   "cond": "typical, 20 °C, no DC bias stated",
+   "src": "sheet",
+   "loc": "p. 2 Typical Impedance Characteristics, curve R",
+   "method": "digitized",
+   "uncertainty": "+-3 % (vector lines on logarithmic axes)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     1.943,
+     1.031
+    ],
+    [
+     2.154,
+     1.165
+    ],
+    [
+     2.61,
+     1.387
+    ],
+    [
+     3.162,
+     1.676
+    ],
+    [
+     3.831,
+     2.032
+    ],
+    [
+     4.642,
+     2.562
+    ],
+    [
+     5.623,
+     3.11
+    ],
+    [
+     6.813,
+     3.836
+    ],
+    [
+     8.254,
+     4.671
+    ],
+    [
+     10.0,
+     5.806
+    ],
+    [
+     12.12,
+     7.047
+    ],
+    [
+     14.68,
+     8.449
+    ],
+    [
+     17.78,
+     9.902
+    ],
+    [
+     21.54,
+     11.27
+    ],
+    [
+     26.1,
+     12.55
+    ],
+    [
+     31.62,
+     13.85
+    ],
+    [
+     38.31,
+     15.14
+    ],
+    [
+     46.42,
+     16.17
+    ],
+    [
+     56.23,
+     17.2
+    ],
+    [
+     68.13,
+     17.87
+    ],
+    [
+     73.31,
+     18.08
+    ],
+    [
+     76.98,
+     18.29
+    ],
+    [
+     80.83,
+     18.38
+    ],
+    [
+     82.54,
+     18.39
+    ],
+    [
+     84.87,
+     18.49
+    ],
+    [
+     89.11,
+     18.6
+    ],
+    [
+     93.57,
+     18.63
+    ],
+    [
+     98.24,
+     18.66
+    ],
+    [
+     100.0,
+     18.67
+    ],
+    [
+     103.2,
+     18.68
+    ],
+    [
+     108.3,
+     18.8
+    ],
+    [
+     113.7,
+     18.74
+    ],
+    [
+     119.4,
+     18.73
+    ],
+    [
+     121.2,
+     18.69
+    ],
+    [
+     125.4,
+     18.73
+    ],
+    [
+     131.7,
+     18.76
+    ],
+    [
+     138.2,
+     18.77
+    ],
+    [
+     145.2,
+     18.6
+    ],
+    [
+     146.8,
+     18.57
+    ],
+    [
+     152.4,
+     18.54
+    ],
+    [
+     160.0,
+     18.39
+    ],
+    [
+     177.8,
+     18.16
+    ],
+    [
+     215.4,
+     17.58
+    ],
+    [
+     261.0,
+     16.56
+    ],
+    [
+     316.2,
+     15.32
+    ],
+    [
+     383.1,
+     13.73
+    ],
+    [
+     464.2,
+     12.04
+    ],
+    [
+     562.3,
+     10.09
+    ],
+    [
+     681.3,
+     7.93
+    ],
+    [
+     825.4,
+     5.941
+    ],
+    [
+     1000.0,
+     4.14
+    ],
+    [
+     1212.0,
+     2.5
+    ],
+    [
+     1468.0,
+     1.26
+    ],
+    [
+     1542.0,
+     1.024
+    ]
+   ],
+   "cond": "typical, 20 °C, no DC bias stated",
+   "src": "sheet",
+   "loc": "p. 2 Typical Impedance Characteristics, curve XL",
+   "method": "digitized",
+   "uncertainty": "+-3 % (vector lines on logarithmic axes)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  },
+  "rated_current_vs_temperature": {
+   "x": "ambient_temperature_C",
+   "y": "rated_current_ratio",
+   "points": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     84.3,
+     0.999
+    ],
+    [
+     90.0,
+     0.868
+    ],
+    [
+     95.0,
+     0.744
+    ],
+    [
+     100.0,
+     0.62
+    ],
+    [
+     105.0,
+     0.496
+    ],
+    [
+     110.0,
+     0.372
+    ],
+    [
+     115.0,
+     0.248
+    ],
+    [
+     120.0,
+     0.125
+    ],
+    [
+     125.0,
+     0.0
+    ]
+   ],
+   "cond": "share of the rated current",
+   "src": "sheet",
+   "loc": "p. 2 Derating Curve",
+   "method": "digitized",
+   "uncertainty": "+-0.02"
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet also rates 2.2 A for a temperature rise of 40 K.",
+  "Generated by partgen_wuerth_bead.py."
+ ]
+}

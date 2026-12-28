@@ -1,0 +1,390 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CMA1910-105LD",
+ "manufacturer": "Coilcraft",
+ "class": "common_mode_choke",
+ "status": "research record",
+ "summary": "Common-mode choke, two equal windings, surface-mount toroid, ferrite, for power lines (CMA1910), turns 1:1, 650/1000 µH, 29 mohm each winding, 4 A, 1500 V between windings.",
+ "family": "Coilcraft CMA1910, surface-mount toroid, ferrite, for power lines",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/a249af09-4f22-49f5-866b-04a003df5274/cma.pdf",
+   "revision": "Document 1832-1 Revised 11/19/26",
+   "retrieved": "2026-12-25",
+   "sha256": "8de3784fda79896d85d051e7fb466a1f3eee24429aa15f2b454c69729910ed10"
+  }
+ ],
+ "package": {
+  "name": "1910 (19.56 x 17.75 mm, CMA1910)",
+  "body_mm": [
+   19.56,
+   17.75,
+   9.9
+  ],
+  "lands_mm": [
+   [
+    "2",
+    -5.65,
+    -8.38,
+    4.45,
+    1.52
+   ],
+   [
+    "1",
+    5.65,
+    -8.38,
+    4.45,
+    1.52
+   ],
+   [
+    "4",
+    5.65,
+    8.38,
+    4.45,
+    1.52
+   ],
+   [
+    "3",
+    -5.65,
+    8.38,
+    4.45,
+    1.52
+   ]
+  ],
+  "pins": {
+   "1": "n1 start (dot)",
+   "2": "n1 end",
+   "3": "n2 end",
+   "4": "n2 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 4 drawing: 19.56 x 17.75 x 9.9 mm max; land pattern: pads 4.45 x 1.52 mm, centres 11.30 x 16.76 mm apart; pins as in the view from above"
+ },
+ "windings": {
+  "rows": [
+   [
+    "n1",
+    "1",
+    "2",
+    1
+   ],
+   [
+    "n2",
+    "4",
+    "3",
+    1
+   ]
+  ],
+  "measured": [
+   "n1"
+  ],
+  "dots": "printed",
+  "loc": "p. 4 schematic: N1 between 1 and 2, N2 between 4 and 3, dots at 1 and 4",
+  "src": "ds"
+ },
+ "params": {
+  "dcr_mohm": {
+   "max": 29.0,
+   "cond": "each winding, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1910-105LD"
+  },
+  "rated_current_A": {
+   "max": 4.0,
+   "cond": "both windings in series, 40 C rise from 25 C ambient",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1910-105LD"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, one minute, winding to winding",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 155.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "common_mode_impedance_peak_ohm": {
+   "typ": 3600.0,
+   "cond": "typical highest common-mode impedance",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1910-105LD"
+  },
+  "common_mode_impedance_peak_MHz": {
+   "typ": 1.8,
+   "cond": "where the common-mode impedance is highest",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1910-105LD"
+  },
+  "common_mode_inductance_uH": {
+   "min": 650.0,
+   "typ": 1000.0,
+   "cond": "each winding, 10 kHz, 5 mV, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row CMA1910-105LD"
+  },
+  "ambient_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "with rated current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "curves": {
+  "common_mode_impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "common_mode_impedance_ohm",
+   "points": [
+    [
+     0.099721,
+     593.7
+    ],
+    [
+     0.13155,
+     762.9
+    ],
+    [
+     0.13888,
+     799.7
+    ],
+    [
+     0.17727,
+     986.5
+    ],
+    [
+     0.20563,
+     1113.0
+    ],
+    [
+     0.22599,
+     1202.0
+    ],
+    [
+     0.29669,
+     1472.0
+    ],
+    [
+     0.38178,
+     1742.0
+    ],
+    [
+     0.39205,
+     1773.0
+    ],
+    [
+     0.44378,
+     1907.0
+    ],
+    [
+     0.60104,
+     2252.0
+    ],
+    [
+     0.64399,
+     2332.0
+    ],
+    [
+     0.92789,
+     2740.0
+    ],
+    [
+     0.9791,
+     2803.0
+    ],
+    [
+     1.3174,
+     3069.0
+    ],
+    [
+     1.7388,
+     3198.0
+    ],
+    [
+     2.2644,
+     3194.0
+    ],
+    [
+     2.9267,
+     3076.0
+    ],
+    [
+     3.7761,
+     2877.0
+    ],
+    [
+     5.3025,
+     2547.0
+    ],
+    [
+     5.8254,
+     2455.0
+    ],
+    [
+     7.0364,
+     2276.0
+    ],
+    [
+     8.1669,
+     2142.0
+    ],
+    [
+     11.002,
+     1886.0
+    ],
+    [
+     11.459,
+     1854.0
+    ],
+    [
+     16.505,
+     1570.0
+    ],
+    [
+     21.607,
+     1375.0
+    ],
+    [
+     28.01,
+     1192.0
+    ],
+    [
+     29.19,
+     1164.0
+    ],
+    [
+     33.492,
+     1076.0
+    ],
+    [
+     45.257,
+     889.3
+    ],
+    [
+     48.451,
+     849.4
+    ],
+    [
+     64.474,
+     695.1
+    ],
+    [
+     68.052,
+     666.0
+    ],
+    [
+     75.815,
+     611.3
+    ],
+    [
+     85.611,
+     555.1
+    ],
+    [
+     102.2,
+     476.6
+    ],
+    [
+     117.3,
+     418.8
+    ],
+    [
+     127.4,
+     387.6
+    ],
+    [
+     155.31,
+     317.8
+    ],
+    [
+     159.2,
+     309.2
+    ],
+    [
+     194.0,
+     248.2
+    ],
+    [
+     243.33,
+     188.5
+    ],
+    [
+     264.63,
+     168.8
+    ],
+    [
+     278.87,
+     157.5
+    ],
+    [
+     355.22,
+     112.7
+    ],
+    [
+     379.84,
+     103.0
+    ],
+    [
+     391.1,
+     99.19
+    ],
+    [
+     409.87,
+     94.16
+    ],
+    [
+     427.47,
+     90.87
+    ],
+    [
+     442.37,
+     89.71
+    ],
+    [
+     457.74,
+     90.6
+    ],
+    [
+     465.26,
+     91.55
+    ],
+    [
+     499.56,
+     98.7
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 figure of impedance against frequency, CMA1910-105LD",
+   "uncertainty": "read from the vector drawing to 0.5% of the frame height, 4.3% of the value; straight lines between the points, over the frequency or its logarithm, stay within 2.0% of the line"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rated_V",
+   "reason": "The data sheet rates the isolation between the windings but no working voltage."
+  },
+  {
+   "key": "leakage_inductance_uH",
+   "reason": "The data sheet gives no leakage (stray) inductance."
+  },
+  {
+   "key": "differential_mode_impedance_vs_frequency",
+   "reason": "The sheet draws the attenuation in differential mode, not the impedance."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

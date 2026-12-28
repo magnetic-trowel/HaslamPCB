@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLZ1608N220LT000",
+ "manufacturer": "TDK",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "TDK MLZ1608 multilayer ferrite chip inductor for decoupling, 22 uH ±20 %, 0.19 A, 1650 mohm typical, 0603 (1608 metric)",
+ "family": "TDK MLZ1608 multilayer ferrite chip inductor for decoupling",
+ "variants": [
+  "MLZ1608N220LT000: tolerance code M"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e509de56baff45f8205b34b96f35b973.pdf?productCode=C194437",
+   "retrieved": "2026-12-25",
+   "sha256": "d7819130705b89f9ae0250ebcda2fcf8def492b2fb4624372816cff739cf8fbe",
+   "revision": "TDK MLZ1608 series data sheet, 20201224 (6 pages)"
+  }
+ ],
+ "package": {
+  "name": "0603 (1608 metric)",
+  "body_mm": [
+   1.6,
+   0.8,
+   0.95
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    0,
+    0.6,
+    0.8
+   ],
+   [
+    2,
+    0.7,
+    0,
+    0.6,
+    0.8
+   ]
+  ],
+  "loc": "p. 5 Shape & Dimensions, Recommended Land Pattern; body: nominal length and width, largest height"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "cond": "2 MHz, temperature not stated; nominal value, tolerance ±20 %",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "±20 %, tolerance code M",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 2000.0,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000"
+  },
+  "dcr_mohm": {
+   "typ": 1650.0,
+   "cond": "DC, temperature not stated; the sheet gives ±30 %",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000"
+  },
+  "irms_A": {
+   "typ": 0.19,
+   "cond": "the temperature has risen by 20 °C (typical, reference value; ambient up to 105 °C); board not stated",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000; meaning: note below the table"
+  },
+  "isat_A": {
+   "max": 0.05,
+   "cond": "DC; inductance is lower by 50 % at most",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000; meaning: note below the table"
+  },
+  "isat_drop_pct": {
+   "typ": 50.0,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000; meaning: note below the table"
+  },
+  "irms_rise_K": {
+   "typ": 20.0,
+   "cond": "temperature rise that defines irms_A",
+   "src": "sheet",
+   "loc": "p. 1 table, row MLZ1608N220LT000; meaning: note below the table"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, own temperature rise included",
+   "src": "sheet",
+   "loc": "p. 1, operating temperature"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 5 Shape & Dimensions, height"
+  }
+ },
+ "curves": {
+  "inductance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "inductance_uH",
+   "points": [
+    [
+     1.0,
+     22.17
+    ],
+    [
+     1.5,
+     22.16
+    ],
+    [
+     2.0,
+     22.19
+    ],
+    [
+     3.0,
+     22.28
+    ],
+    [
+     5.0,
+     22.69
+    ],
+    [
+     7.0,
+     23.38
+    ],
+    [
+     10.0,
+     25.17
+    ],
+    [
+     15.0,
+     30.31
+    ],
+    [
+     20.0,
+     35.75
+    ],
+    [
+     22.59,
+     37.09
+    ]
+   ],
+   "cond": "typical, no DC current stated",
+   "src": "sheet",
+   "loc": "p. 2 figure, curve of MLZ1608N220LT000",
+   "method": "digitized",
+   "uncertainty": "+-3 %"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     22.65
+    ],
+    [
+     0.01,
+     22.6
+    ],
+    [
+     0.02,
+     20.86
+    ],
+    [
+     0.03,
+     18.71
+    ],
+    [
+     0.04,
+     16.09
+    ],
+    [
+     0.05,
+     13.53
+    ],
+    [
+     0.06,
+     11.18
+    ],
+    [
+     0.08,
+     7.922
+    ],
+    [
+     0.1,
+     5.831
+    ]
+   ],
+   "cond": "typical, DC bias; temperature and test frequency not stated",
+   "src": "sheet",
+   "loc": "p. 3 figure, curve of MLZ1608N220LT000",
+   "method": "digitized",
+   "uncertainty": "+-3 %",
+   "note": "Below the 0 A value 22.65 µH by: 10 % at 0.0222 A, 20 % at 0.0323 A, 30 % at 0.0409 A, 50 % at 0.0594 A."
+  }
+ },
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "the table gives no self-resonant frequency"
+  },
+  {
+   "key": "loss_model",
+   "reason": "no loss at large signals is published"
+  }
+ ],
+ "notes": [
+  "Generated by partgen_small_inductors.py."
+ ]
+}

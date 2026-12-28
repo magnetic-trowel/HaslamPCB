@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ABL-4.000MHZ-B2",
+ "manufacturer": "Abracon",
+ "class": "crystal",
+ "status": "research record",
+ "summary": "ABL-4.000MHZ-B2: quartz crystal, 4 MHz, 18 pF, HC-49/US, radial, 4.88 mm pitch.",
+ "family": "Abracon ABL",
+ "variants": [
+  {
+   "mpn": "ABL-8.000MHZ-B2",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABL-12.000MHZ-B2",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABL-16.000MHZ-B2",
+   "note": "own record"
+  },
+  {
+   "mpn": "ABL-4.000MHZ-B2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://abracon.com/Resonators/ABL.pdf",
+   "revision": "03-31-23",
+   "retrieved": "2026-12-25",
+   "sha256": "412043173c868c25cae7dc86f3bf1bfe88494c2d6e5ac04c4d30b671eae20a91"
+  }
+ ],
+ "package": {
+  "name": "HC-49/US, radial, 4.88 mm pitch",
+  "body_mm": [
+   11.5,
+   5.0,
+   3.5
+  ],
+  "pins": {
+   "1": "XTAL1",
+   "2": "XTAL2"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions; maximum body, height without leads"
+ },
+ "params": {
+  "frequency_Hz": {
+   "typ": 4000000.0,
+   "cond": "the frequency in the part number, in MHz",
+   "src": "ds",
+   "loc": "p. 3 part identification",
+   "method": "computed"
+  },
+  "load_capacitance_pF": {
+   "typ": 18.0,
+   "cond": "standard",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "esr_ohm": {
+   "max": 180.0,
+   "cond": "3.579 to 4.999 MHz, fundamental",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "shunt_capacitance_pF": {
+   "max": 7.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "drive_level_uW": {
+   "typ": 100.0,
+   "max": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "frequency_tolerance_ppm": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C, option 2",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -20.0,
+   "cond": "operating, option B",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 70.0,
+   "cond": "operating, option B",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "frequency_stability_ppm": {
+   "max": 50.0,
+   "min": -50.0,
+   "cond": "over the operating range against 25 C, standard",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The leads carry no numbers in the sheet; the crystal is symmetrical."
+ ],
+ "gaps": [
+  {
+   "key": "motional_capacitance_fF",
+   "reason": "The sheet prints no motional capacitance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives leads of 0.457 mm at 4.88 mm pitch, no pads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

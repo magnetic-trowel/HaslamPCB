@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "POE13P-50LD",
+ "manufacturer": "Coilcraft",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer for PoE, 13 W, 36 to 72 V in, bias winding (POE13P), turns 1:0.5:0.25:0.25, 127 µH, 1 A Isat, 1500 V between windings.",
+ "family": "Coilcraft POE13P, ferrite core, flyback transformer for PoE",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.coilcraft.com/getmedia/17806600-c691-4260-960c-34ad5e7a1dd1/poe_ep.pdf",
+   "revision": "Document 460-1 Revised 11/04/20",
+   "retrieved": "2026-12-25",
+   "sha256": "cddce3974df1fc8a7be7761e5839d53b048d557aee23f3d7bb24dd3f506c9f3c"
+  }
+ ],
+ "package": {
+  "name": "EP (13.46 x 13 mm, POE13P)",
+  "body_mm": [
+   13.46,
+   13.0,
+   12.7
+  ],
+  "lands_mm": [
+   [
+    "5",
+    -8.51,
+    -5.0,
+    2.03,
+    1.27
+   ],
+   [
+    "4",
+    -8.51,
+    -2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "3",
+    -8.51,
+    0.0,
+    2.03,
+    1.27
+   ],
+   [
+    "2",
+    -8.51,
+    2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "1",
+    -8.51,
+    5.0,
+    2.03,
+    1.27
+   ],
+   [
+    "6",
+    8.51,
+    -5.0,
+    2.03,
+    1.27
+   ],
+   [
+    "7",
+    8.51,
+    -2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "8",
+    8.51,
+    0.0,
+    2.03,
+    1.27
+   ],
+   [
+    "9",
+    8.51,
+    2.5,
+    2.03,
+    1.27
+   ],
+   [
+    "10",
+    8.51,
+    5.0,
+    2.03,
+    1.27
+   ]
+  ],
+  "pins": {
+   "1": "bias end",
+   "2": "bias start (dot)",
+   "3": "primary start (dot)",
+   "4": "primary end",
+   "5": "not used",
+   "6": "not used",
+   "7": "secondary2 start (dot)",
+   "8": "secondary1 start (dot)",
+   "9": "secondary2 end",
+   "10": "secondary1 end"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: bobbin 13.46 mm max x 13 mm, height 12.7 mm max, 17.75 mm max over the leads; land pattern: pads 2.03 x 1.27 mm, pitch 2.50 mm, 14.99 mm between the columns, pin 1 at bottom left. The other numbers follow from the view from below, 1 to 5 in one column"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "3",
+    "4",
+    1.0
+   ],
+   [
+    "bias",
+    "2",
+    "1",
+    0.5
+   ],
+   [
+    "secondary1",
+    "8",
+    "10",
+    0.25
+   ],
+   [
+    "secondary2",
+    "7",
+    "9",
+    0.25
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 3 to 4, bias 2 to 1, secondaries 8 to 10 and 7 to 9, dots at 3, 2, 8 and 7; ratios with the secondaries in parallel, which goes for each",
+  "parallel": [
+   [
+    "secondary1",
+    "secondary2"
+   ]
+  ],
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 127.0,
+   "cond": "primary, 250 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "leakage_inductance_uH": {
+   "max": 0.95,
+   "cond": "pins 3 to 4, all other pins shorted",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "Vrms, one minute, primary and bias to secondary; 500 Vrms between the other windings",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "part temperature, ambient plus temperature rise",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "magnetizing_inductance_at_isat_uH": {
+   "min": 114.3,
+   "cond": "primary, at the peak current Ipk (isat_A)",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "dcr_primary_mohm": {
+   "max": 222.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "dcr_bias_mohm": {
+   "max": 348.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "dcr_secondary1_mohm": {
+   "max": 39.0,
+   "cond": "one of the two windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "dcr_secondary2_mohm": {
+   "max": 39.0,
+   "cond": "one of the two windings that go in parallel, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "isat_A": {
+   "min": 1.0,
+   "cond": "Ipk of the primary at the least input voltage; the inductance there is at least 90 % of the value without current",
+   "type": "one winding",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "cond": "primary, 250 kHz, 0.1 Vrms, 0 Adc, 25 C",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1 table, row POE13P-50L"
+  }
+ },
+ "notes": [
+  "Both secondaries are meant to be connected in parallel on the board; the resistance of the pair is half of one."
+ ],
+ "gaps": [
+  {
+   "key": "isolation_capacitance_pF",
+   "reason": "The data sheet does not give it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

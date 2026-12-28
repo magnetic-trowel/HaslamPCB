@@ -1,0 +1,298 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBM322513U100T",
+ "manufacturer": "Fenghua",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Fenghua CBM multilayer chip ferrite ultra-high-current bead, 10 ohm at 100 MHz, 6 A, 20 mohm maximum, 1210 (3225 metric)",
+ "family": "Fenghua CBM multilayer chip ferrite ultra-high-current bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d94ccfd2fa739b84e6eaab7c3967af93.pdf?productCode=C62708",
+   "retrieved": "2026-12-25",
+   "sha256": "3d8301c995e8a19fc7bb2a441d85d8e3a1ac6b9dedababa2f8dd732777bb096e",
+   "revision": "Fenghua \"Multilayer Chip Ferrite Ultra-High Current Beads\", CBM series, version A3 (2025-12-01), 30 pages (file of 2025-12)"
+  }
+ ],
+ "package": {
+  "name": "1210 (3225 metric)",
+  "body_mm": [
+   3.2,
+   2.5,
+   1.5
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 2 Dimension, type 322513; body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "100 MHz, 50 mV, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 6 Electrical Characteristics, row CBM322513U100T"
+  },
+  "dcr_mohm": {
+   "max": 20.0,
+   "cond": "DC, 15 °C to 35 °C",
+   "src": "sheet",
+   "loc": "p. 6 Electrical Characteristics, row CBM322513U100T"
+  },
+  "rated_current_A": {
+   "max": 6.0,
+   "cond": "DC; surface temperature rise at most 40 °C, board not stated; up to 85 °C, derated above",
+   "src": "sheet",
+   "loc": "p. 6 Electrical Characteristics, row CBM322513U100T; meaning: p. 2 Rated current"
+  },
+  "rated_current_125C_A": {
+   "max": 1.0,
+   "cond": "DC, operating temperature 125 °C; straight line from 6 A at 85 °C",
+   "src": "sheet",
+   "loc": "p. 15 derating chart, line 6 A",
+   "method": "digitized",
+   "uncertainty": "+-0.05 A"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, including the temperature rise of the surface",
+   "src": "sheet",
+   "loc": "Reliability Test Method, item 1 Operating Temperature Range"
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 322513"
+  },
+  "body_width_mm": {
+   "min": 2.3,
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 322513"
+  },
+  "body_thickness_mm": {
+   "min": 1.1,
+   "typ": 1.3,
+   "max": 1.5,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 2 Dimension, type 322513"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     19.07,
+     1.4
+    ],
+    [
+     40.15,
+     2.97
+    ],
+    [
+     51.57,
+     3.88
+    ],
+    [
+     69.37,
+     5.39
+    ],
+    [
+     94.79,
+     8.06
+    ],
+    [
+     130.4,
+     11.9
+    ],
+    [
+     160.5,
+     14.4
+    ],
+    [
+     205.6,
+     16.9
+    ],
+    [
+     268.4,
+     19.1
+    ],
+    [
+     401.2,
+     22.1
+    ],
+    [
+     574.2,
+     24.8
+    ],
+    [
+     764.8,
+     27.2
+    ],
+    [
+     1000.0,
+     29.4
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 1.4 ohm not read",
+   "src": "sheet",
+   "loc": "p. 26 figure CBM322513U100T, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-0.35 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     112.3,
+     1.42
+    ],
+    [
+     137.9,
+     3.43
+    ],
+    [
+     158.0,
+     5.21
+    ],
+    [
+     188.1,
+     7.66
+    ],
+    [
+     218.2,
+     9.72
+    ],
+    [
+     248.3,
+     11.4
+    ],
+    [
+     318.5,
+     14.4
+    ],
+    [
+     401.2,
+     16.9
+    ],
+    [
+     520.0,
+     19.6
+    ],
+    [
+     652.1,
+     22.0
+    ],
+    [
+     815.0,
+     24.5
+    ],
+    [
+     1000.0,
+     26.7
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 1.4 ohm not read",
+   "src": "sheet",
+   "loc": "p. 26 figure CBM322513U100T, curve R",
+   "method": "digitized",
+   "uncertainty": "+-0.35 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     19.07,
+     1.4
+    ],
+    [
+     37.37,
+     2.76
+    ],
+    [
+     62.49,
+     4.77
+    ],
+    [
+     85.3,
+     7.0
+    ],
+    [
+     115.0,
+     10.2
+    ],
+    [
+     137.9,
+     12.1
+    ],
+    [
+     165.6,
+     13.5
+    ],
+    [
+     203.1,
+     14.3
+    ],
+    [
+     273.4,
+     14.5
+    ],
+    [
+     491.7,
+     13.9
+    ],
+    [
+     727.2,
+     13.3
+    ],
+    [
+     1000.0,
+     12.3
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 1.4 ohm not read",
+   "src": "sheet",
+   "loc": "p. 26 figure CBM322513U100T, curve X",
+   "method": "digitized",
+   "uncertainty": "+-0.35 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R."
+  }
+ },
+ "gaps": [
+  {
+   "key": "lands_mm",
+   "reason": "the sheet recommends no land pattern"
+  },
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the sheet has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The sheet prints the same curves for CBM322513U110T, CBM322513U000T.",
+  "The |Z| curve gives 8.66 ohm at 100 MHz, the table 10 ohm: both are from the sheet, the difference is inside the tolerance.",
+  "Generated by partgen_fenghua_bead.py."
+ ]
+}

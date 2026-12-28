@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "5800-100-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "10 µH ±10 % unshielded ferrite bobbin core axial leaded power inductor (Bourns 5800), 17.78 × 6.99 × 6.99 mm (height max), DCR 32 mΩ max, Isat at 10 % drop 3.6 A, Irms at 35 °C rise 2.1 A; table values only.",
+ "family": "Bourns 5800 (former J. W. Miller), high current choke, ferrite bobbin core, axial leads",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/5800_series.pdf",
+   "revision": "Bourns 5800 series data sheet, REV. 09/17",
+   "retrieved": "2026-12-25",
+   "sha256": "574c40366d598d0e1a8de23d8ccf0906b0ea1489e2ea6e82aefc510dbac7e221"
+  }
+ ],
+ "package": {
+  "name": "axial (17.8 x 7.0 mm body, 5800)",
+  "body_mm": [
+   17.78,
+   6.99,
+   6.99
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: axial leaded, body 0.7 in long max, 0.275 in diameter max, leads 1.12 ±0.12 in; dimensions printed in inches, turned to mm here (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 10.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, L (µH)",
+   "cond": "1 kHz; no DC bias; tolerance ±10 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -10,
+   "max": 10,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 32.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 3.6,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_A": {
+   "max": 2.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, I rated",
+   "cond": "DC current for a temperature rise of 35 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_10pct_A": {
+   "max": 3.6,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, I sat",
+   "cond": "DC current at which the inductance falls 10 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_35K_rise_A": {
+   "max": 2.1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, I rated",
+   "cond": "DC current for a temperature rise of 35 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 10,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 35,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 5800-100-RC, I rated"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

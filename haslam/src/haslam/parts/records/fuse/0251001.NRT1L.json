@@ -1,0 +1,189 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "0251001.NRT1L",
+ "manufacturer": "Littelfuse",
+ "class": "fuse",
+ "status": "research record",
+ "summary": "0251001.NRT1L: fuse, very fast acting, axial leads, 1 A, 125 V, Axial.",
+ "family": "Littelfuse 251/253, PICO II very fast acting fuse",
+ "variants": [
+  {
+   "mpn": "0251001.NRT1L",
+   "note": "this record"
+  },
+  {
+   "mpn": "0251002.NRT1L",
+   "note": "own record"
+  },
+  {
+   "mpn": "0251005.NRT1L",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4b8d22bb9f8b78d5d090015811d29def.pdf?productCode=C178921",
+   "revision": "10/10/16",
+   "retrieved": "2026-12-25",
+   "sha256": "46e872a3d80d0f33955037b03a5605c96688e9860c94c7a9664ab2f5f61abab2",
+   "note": "copy of the maker's sheet kept by LCSC under C178921"
+  }
+ ],
+ "package": {
+  "name": "Axial",
+  "body_mm": [
+   7.11,
+   2.8,
+   2.8
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 4 dimensions, length and largest diameter of the body"
+ },
+ "params": {
+  "rated_current_A": {
+   "typ": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 125.0,
+   "cond": "DC and AC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "breaking_A": {
+   "max": 300.0,
+   "cond": "DC, 125 V; AC 50 A at 125 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "typ": 128.0,
+   "cond": "cold, at a tenth of the rated current or less, 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "drop_mV": {
+   "typ": 194.0,
+   "cond": "at the rated current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "i2t_A2s": {
+   "typ": 0.256,
+   "cond": "melting, nominal",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "open_at_pct": {
+   "typ": 200.0,
+   "cond": "percent of the rated current, opens within open_s",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "open_s": {
+   "max": 1.0,
+   "cond": "at open_at_pct, longest, 25 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     1.448,
+     100.0
+    ],
+    [
+     1.473,
+     0.4989
+    ],
+    [
+     1.558,
+     0.2768
+    ],
+    [
+     1.628,
+     0.2066
+    ],
+    [
+     1.779,
+     0.1339
+    ],
+    [
+     2.0,
+     0.08746
+    ],
+    [
+     2.242,
+     0.06287
+    ],
+    [
+     2.551,
+     0.04544
+    ],
+    [
+     3.4,
+     0.024
+    ],
+    [
+     4.854,
+     0.01146
+    ],
+    [
+     6.999,
+     0.0055
+    ],
+    [
+     10.84,
+     0.002339
+    ],
+    [
+     16.97,
+     0.001
+    ]
+   ],
+   "cond": "average, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 3 Average Time Current Curves",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Axial leaded part: the sheet gives the wire diameter, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

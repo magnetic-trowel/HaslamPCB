@@ -1,0 +1,348 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BK2125LM751-T",
+ "manufacturer": "Taiyo Yuden",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Taiyo Yuden BK LM multilayer chip ferrite bead (for about 200 MHz), 750 ohm at 100 MHz, 0.4 A, 300 mohm maximum, 0805 (2012 metric)",
+ "family": "Taiyo Yuden BK LM multilayer chip ferrite bead",
+ "variants": [
+  "BK2125LM751: the table leaves out the packing code -T (tape)"
+ ],
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://nonprod.docs.rs-online.com/ca0c/0900766b80c1db6e.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "12d896d0050dc61b1fcf7e5f537bb18d2ef944878a19d449d45edc75eebf3b6d",
+   "revision": "Taiyo Yuden 2009 catalogue, \"Multilayer Ferrite Chip Beads, BK Series\" (information as of October 2008), printed pages 218 to 256; page numbers here are those of the file"
+  }
+ ],
+ "package": {
+  "name": "0805 (2012 metric)",
+  "body_mm": [
+   2.0,
+   1.25,
+   1.05
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.0,
+    0,
+    1.0,
+    1.25
+   ],
+   [
+    2,
+    1.0,
+    0,
+    1.0,
+    1.25
+   ]
+  ],
+  "src": "sheet",
+  "loc": "p. 3 External Dimensions, BK2125; thickness p. 6; p. 21 land dimensions for reflow-soldering, type 2125: gap A 0.8 to 1.2, length B 0.8 to 1.2, width C 0.9 to 1.6 mm (middle of the ranges); body height: the maximum"
+ },
+ "params": {
+  "impedance_100MHz_ohm": {
+   "min": 562.5,
+   "typ": 750.0,
+   "max": 937.5,
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK2125LM751"
+  },
+  "dcr_mohm": {
+   "max": 300.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK2125LM751"
+  },
+  "rated_current_A": {
+   "max": 0.4,
+   "cond": "DC; temperature of the element rises by at most 20 °C, board and ambient temperature not stated",
+   "src": "sheet",
+   "loc": "p. 6 Part Numbers, row BK2125LM751; meaning: p. 17 Definition of rated current"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 2 Operating Temp."
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature",
+   "src": "sheet",
+   "loc": "p. 2 Operating Temp."
+  },
+  "srf_MHz": {
+   "typ": 160.0,
+   "cond": "frequency of the largest |Z|, 942 ohm",
+   "src": "sheet",
+   "loc": "p. 14 figure BK2125LM751, maximum of curve Z",
+   "method": "digitized",
+   "uncertainty": "+-10 % (flat maximum)"
+  },
+  "body_length_mm": {
+   "min": 1.9,
+   "typ": 2.0,
+   "max": 2.3,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK2125; thickness p. 6"
+  },
+  "body_width_mm": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.45,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK2125; thickness p. 6"
+  },
+  "body_thickness_mm": {
+   "min": 0.65,
+   "typ": 0.85,
+   "max": 1.05,
+   "cond": "",
+   "src": "sheet",
+   "loc": "p. 3 External Dimensions, BK2125; thickness p. 6"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     18.54,
+     83.0
+    ],
+    [
+     25.22,
+     124.0
+    ],
+    [
+     32.44,
+     187.0
+    ],
+    [
+     41.71,
+     279.0
+    ],
+    [
+     56.69,
+     407.0
+    ],
+    [
+     76.9,
+     609.0
+    ],
+    [
+     94.55,
+     747.0
+    ],
+    [
+     109.2,
+     832.0
+    ],
+    [
+     131.8,
+     910.0
+    ],
+    [
+     159.9,
+     942.0
+    ],
+    [
+     194.9,
+     912.0
+    ],
+    [
+     225.3,
+     832.0
+    ],
+    [
+     291.9,
+     659.0
+    ],
+    [
+     321.3,
+     604.0
+    ],
+    [
+     360.4,
+     537.0
+    ],
+    [
+     444.4,
+     436.0
+    ],
+    [
+     543.3,
+     354.0
+    ],
+    [
+     654.2,
+     290.0
+    ],
+    [
+     770.3,
+     240.0
+    ],
+    [
+     970.7,
+     182.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 80 ohm not read",
+   "src": "sheet",
+   "loc": "p. 14 figure BK2125LM751, curve Z",
+   "method": "digitized",
+   "uncertainty": "+-20 ohm (1 % of the axis)"
+  },
+  "resistance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "resistance_ohm",
+   "points": [
+    [
+     52.0,
+     92.0
+    ],
+    [
+     63.12,
+     182.0
+    ],
+    [
+     73.12,
+     297.0
+    ],
+    [
+     79.93,
+     391.0
+    ],
+    [
+     89.03,
+     511.0
+    ],
+    [
+     95.8,
+     591.0
+    ],
+    [
+     109.5,
+     721.0
+    ],
+    [
+     139.8,
+     898.0
+    ],
+    [
+     156.7,
+     937.0
+    ],
+    [
+     167.3,
+     941.0
+    ],
+    [
+     190.8,
+     906.0
+    ],
+    [
+     202.5,
+     860.0
+    ],
+    [
+     225.7,
+     706.0
+    ],
+    [
+     246.3,
+     597.0
+    ],
+    [
+     278.2,
+     478.0
+    ],
+    [
+     326.1,
+     356.0
+    ],
+    [
+     398.2,
+     242.0
+    ],
+    [
+     508.2,
+     145.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 80 ohm not read",
+   "src": "sheet",
+   "loc": "p. 14 figure BK2125LM751, curve R",
+   "method": "digitized",
+   "uncertainty": "+-20 ohm (1 % of the axis)"
+  },
+  "reactance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "reactance_ohm",
+   "points": [
+    [
+     56.69,
+     407.0
+    ],
+    [
+     69.87,
+     488.0
+    ],
+    [
+     84.89,
+     515.0
+    ],
+    [
+     101.4,
+     495.0
+    ],
+    [
+     118.9,
+     439.0
+    ],
+    [
+     133.8,
+     365.0
+    ],
+    [
+     152.7,
+     247.0
+    ],
+    [
+     166.4,
+     129.0
+    ]
+   ],
+   "cond": "temperature and DC bias not stated; parts of the curve below 80 ohm not read",
+   "src": "sheet",
+   "loc": "p. 14 figure BK2125LM751, curve X",
+   "method": "digitized",
+   "uncertainty": "+-20 ohm (1 % of the axis)",
+   "note": "The figure shows positive (inductive) reactance only; above the zero crossing the size follows from |Z| and R. The drawing of X starts at 56.7 MHz, where it leaves the line of |Z|."
+  }
+ },
+ "gaps": [
+  {
+   "key": "impedance_vs_dc_bias",
+   "reason": "the catalogue has no curve or value under DC current"
+  }
+ ],
+ "notes": [
+  "The catalogue is of 2009: ask the maker whether the part is still made.",
+  "Generated by partgen_taiyo_bead.py."
+ ]
+}

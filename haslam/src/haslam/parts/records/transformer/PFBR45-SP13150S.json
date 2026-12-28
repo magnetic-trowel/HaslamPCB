@@ -1,0 +1,199 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PFBR45-SP13150S",
+ "manufacturer": "Bourns",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer of a power-line modem supply, reinforced insulation, 0.45 W, 15 V, ferrite (PFBR45-SP), turns 2:2, 1150 µH, 11 V us, 4500 V between windings.",
+ "family": "Bourns PFBR45-SP, EP13, ferrite core, transformer for ST8500 power-line modems",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/PFB.pdf",
+   "revision": "REV. 05/22",
+   "retrieved": "2026-12-25",
+   "sha256": "8b886572978cd153276aa41570445922ddc8203ae734bac4551c02e6b5ae8b41"
+  }
+ ],
+ "package": {
+  "name": "EP13 SMT-9 (24.7 x 14.5 mm with the leads, PFBR45-SP13)",
+  "lands_mm": [
+   [
+    "1",
+    -5.4,
+    11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "2",
+    -2.7,
+    11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "3",
+    0.0,
+    11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "4",
+    2.7,
+    11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "5",
+    5.4,
+    11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "9",
+    -5.25,
+    -11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "8",
+    -1.75,
+    -11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "7",
+    1.75,
+    -11.825,
+    1.2,
+    2.05
+   ],
+   [
+    "6",
+    5.25,
+    -11.825,
+    1.2,
+    2.05
+   ]
+  ],
+  "pins": {
+   "1": "secondary a start (dot)",
+   "2": "secondary b start (dot)",
+   "3": "not connected in the schematic",
+   "4": "secondary a end",
+   "5": "secondary b end",
+   "6": "primary end",
+   "7": "not connected in the schematic",
+   "8": "primary tap",
+   "9": "primary start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 24.7 +-0.5 mm over the leads x 14.5 mm max, height 12.7 mm max; layout: pads 1.2 mm wide, 25.7 mm over both rows and 21.6 mm between them, so 2.05 mm long; five pads at a pitch of 2.7 mm, four at 3.5 mm"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "9",
+    "6",
+    2.0
+   ],
+   [
+    "secondary_a",
+    "1",
+    "4",
+    1.0
+   ],
+   [
+    "secondary_b",
+    "2",
+    "5",
+    1.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 9 to 6, secondary 1 from 1 to 4, secondary 2 from 2 to 5, dots at 9, 1 and 2; ratios (9-6) : (1-4) and (9-6) : (2-5) 2 : 1 +-3 %. The primary also has a tap, pin 8, of which the sheet gives no turns",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 1150.0,
+   "cond": "pins 9 to 6, 100 kHz, 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "leakage_inductance_uH": {
+   "max": 1.3,
+   "cond": "pins 9 to 6, 100 kHz, 1 V, all secondary pins shorted",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "isolation_kV": {
+   "min": 4.5,
+   "cond": "Vrms (4500 Vac, 1 s, 1 mA), pins 9 to 1 with 2 and 4 joined; 625 Vac between the secondaries",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "max": 30.0,
+   "cond": "primary to secondaries, 50 kHz",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 500.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_secondary_mohm": {
+   "max": 350.0,
+   "cond": "both secondaries in series, pins 1 to 5 with 2 and 4 joined, 25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "volt_time_V_us": {
+   "max": 11.0,
+   "cond": "the sheet does not say minimum or maximum, nor the winding",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 30,
+   "cond": "pins 9 to 6, 100 kHz, 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.body_mm",
+   "reason": "The sheet gives 24.7 +-0.5 mm over the leads x 14.5 mm max and a height of 12.7 mm max, no length of the body without the leads."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

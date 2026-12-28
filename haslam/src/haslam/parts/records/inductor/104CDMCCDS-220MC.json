@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "104CDMCCDS-220MC",
+ "manufacturer": "Sumida",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % magnetically shielded power inductor (Sumida 104CDMCCDS), 11.5 × 10 × 4 mm (height max), DCR 58/66 mΩ typ/max, Isat at 30 % drop 6.5 A typ, 5.5 A rated, Irms at 40 °C rise 5 A; saturation and heating curves from the sheet.",
+ "family": "Sumida 104CDMCCDS, magnetically shielded power inductor (104CDMCCDS data sheet)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://products.sumida.com/products/pdf/104CDMCCDS.pdf",
+   "revision": "Sumida 104CDMCCDS type data sheet, revision date 6-Jul-22",
+   "retrieved": "2026-12-25",
+   "sha256": "b9d1ba75d6c42d3e2fcc7c7ad14890626db74cd5e21b1a7d5d88c2ea1c6e4ca8"
+  }
+ ],
+ "package": {
+  "name": "104CDMCCDS (11.5 x 10 mm, 104CDMCCDS)",
+  "body_mm": [
+   11.5,
+   10.0,
+   4.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -4.75,
+    0,
+    4.1,
+    4.1
+   ],
+   [
+    2,
+    4.75,
+    0,
+    4.1,
+    4.1
+   ]
+  ],
+  "loc": "p. 1 Dimensions: body 11.5 × 10 mm nominal, height 4 mm max (body_mm: length and width nominal, height maximum) and Land Pattern (the terminal axis is put on x); land pattern: two 4.1 × 4.1 mm pads, 13.6 mm overall, 5.4 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, note 1 (measuring frequency)",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, note 1 (measuring frequency)",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "max": 66.0,
+   "typ": 58.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, D.C.R.",
+   "cond": "at 25 °C"
+  },
+  "isat_A": {
+   "typ": 6.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "isat_rated_A": {
+   "max": 5.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; the column's rated (maximum) figure"
+  },
+  "irms_A": {
+   "typ": 5.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_30pct_A": {
+   "typ": 6.5,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Saturation current (note 2)",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 25 °C; typical"
+  },
+  "irms_40K_rise_A": {
+   "typ": 5.0,
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Temperature rise current (note 3)",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; typical; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Saturation current (note 2)"
+  },
+  "isat_rated_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_rated_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Saturation current (note 2)"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Temperature rise current (note 3)"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Operating temperature range",
+   "cond": "including the coil's own temperature rise"
+  },
+  "storage_temperature_C": {
+   "min": -55.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1, Storage temperature range",
+   "cond": "storage"
+  },
+  "mass_g": {
+   "typ": 2.2,
+   "src": "ds",
+   "loc": "p. 1, Product weight",
+   "cond": "reference value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.5,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 2, specification table, row 104CDMCCDS-220MC, Saturation current (note 2)",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     22.04
+    ],
+    [
+     0.3855,
+     22.04
+    ],
+    [
+     0.7842,
+     21.94
+    ],
+    [
+     1.183,
+     21.73
+    ],
+    [
+     1.98,
+     21.09
+    ],
+    [
+     3.176,
+     19.82
+    ],
+    [
+     3.575,
+     19.3
+    ],
+    [
+     5.196,
+     17.5
+    ],
+    [
+     5.595,
+     16.97
+    ],
+    [
+     7.19,
+     15.28
+    ]
+   ],
+   "cond": "DC bias, 20 °C (legend of the page); the sheet does not mark the curve typical",
+   "src": "ds",
+   "loc": "p. 4, panel 104CDMCCDS-220MC, red curve, left axis",
+   "method": "digitized",
+   "uncertainty": "±0.19 µH and ±0.064 A: vector path, axes running evenly between the frame edges, 0.8% of each axis taken as the accuracy",
+   "note": "Curve ends at 7.19 A, 15.28 µH (30.7% below its own 0 A value of 22.04 µH, which is +0.2% from nominal). 10 % below at 3.16 A. 20 % below at 5.07 A. 30 % below at 7.05 A. At the table's saturation current (6.5 A for 30 %) the curve is 27.4% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.5446,
+     0.924
+    ],
+    [
+     1.103,
+     2.51
+    ],
+    [
+     1.661,
+     4.88
+    ],
+    [
+     2.219,
+     8.33
+    ],
+    [
+     2.777,
+     13.1
+    ],
+    [
+     3.336,
+     18.9
+    ],
+    [
+     3.894,
+     25.8
+    ],
+    [
+     4.479,
+     34.2
+    ],
+    [
+     5.036,
+     44.3
+    ],
+    [
+     5.595,
+     55.9
+    ]
+   ],
+   "cond": "DC; ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 4, panel 104CDMCCDS-220MC, blue curve, right axis",
+   "method": "digitized",
+   "uncertainty": "±0.48 °C and ±0.064 A: vector path, axes running evenly between the frame edges",
+   "note": "Curve ends at 5.595 A, 55.9 °C. The 0 A point is definitional. At the table's heating current (5 A for 40 °C) the curve shows 43.6 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

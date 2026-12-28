@@ -1,0 +1,194 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SRR1210A-471M",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "470 µH ±20 % shielded ferrite drum power inductor (Bourns SRR1210A), 12 × 12 × 10 mm (height max), DCR 820 mΩ max, Isat at 20 % drop 1 A, Irms at 40 °C rise 1.2 A; table values only.",
+ "family": "Bourns SRR1210A, shielded ferrite drum power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/srr1210a.pdf",
+   "revision": "Bourns SRR1210A series data sheet, REV. 09/24",
+   "retrieved": "2026-12-25",
+   "sha256": "43134643f380988d2c4923d5482db80c002f88c4db7d55e232f991971e83dd2f"
+  }
+ ],
+ "package": {
+  "name": "1210A (12 x 12 mm, SRR1210A)",
+  "body_mm": [
+   12.0,
+   12.0,
+   10.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -5.05,
+    0,
+    2.8,
+    5.3
+   ],
+   [
+    2,
+    5.05,
+    0,
+    2.8,
+    5.3
+   ]
+  ],
+  "loc": "p. 1 Product Dimensions: 12.0 ±0.5 × 12.0 ±0.5 mm, height 10.0 mm max (body_mm: height maximum) and Recommended Layout (the terminal axis is put on x); land pattern: two 2.8 × 5.3 mm pads, 12.9 mm overall, 7.3 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 470.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, Inductance",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, table header and General Specifications",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 820.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, RDC / DCR",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I sat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "q_ratio": {
+   "typ": 12.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, Q",
+   "cond": "at 796 kHz"
+  },
+  "q_test_frequency_kHz": {
+   "typ": 796.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, Test Frequency",
+   "cond": "test frequency of q_ratio"
+  },
+  "srf_MHz": {
+   "typ": 0.85,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, SRF",
+   "cond": "self-resonant frequency; column not marked typ or min"
+  },
+  "core_flux_k_factor_G_per_uH_A": {
+   "typ": 4.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, K-Factor",
+   "cond": "Bp-p (gauss) = K x L (µH) x ΔI (A, peak to peak)"
+  },
+  "isat_20pct_A": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I sat",
+   "cond": "DC current at which the inductance falls 20 % from its initial (0 A) value, at 25 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.2,
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I rms",
+   "cond": "DC current for a temperature rise of 40 °C, at 25 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 20,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I sat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I rms"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Operating Temperature",
+   "cond": "temperature rise included"
+  },
+  "storage_temperature_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 General Specifications, Storage Temperature",
+   "cond": "storage"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     0.2
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 25 °C",
+   "src": "ds",
+   "loc": "p. 1, Electrical Specifications @ 25 °C table, row SRR1210A-471M, I sat",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 4.7, 22, 100, 1000 µH only (p. 2). Known: the 20 % drop point of the table."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 4.7, 22, 100, 1000 µH only (p. 2)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The sheet has a core loss against flux density figure and a K-factor per part (core_flux_k_factor_G_per_uH_A); the figure was not digitized. No AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

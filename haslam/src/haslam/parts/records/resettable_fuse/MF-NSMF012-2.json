@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MF-NSMF012-2",
+ "manufacturer": "Bourns",
+ "class": "resettable_fuse",
+ "status": "research record",
+ "summary": "MF-NSMF012-2: resettable fuse, polymer PTC, 0.12 A hold, 30 V, 1206.",
+ "family": "Bourns MF-NSMF, 1206 resettable fuse",
+ "variants": [
+  {
+   "mpn": "MF-NSMF012-2",
+   "note": "this record"
+  },
+  {
+   "mpn": "MF-NSMF050-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-NSMF110-2",
+   "note": "own record"
+  },
+  {
+   "mpn": "MF-NSMF200-2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/mf-nsmf.pdf",
+   "revision": "REV. AF, 09/26",
+   "retrieved": "2026-12-25",
+   "sha256": "1e98bb9b863b43db0264681e6fd7683c0ecd033b63683fd8e3d7cab3e9c69bcb"
+  }
+ ],
+ "package": {
+  "name": "1206",
+  "body_mm": [
+   3.4,
+   1.8,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.5,
+    0,
+    1.0,
+    1.6
+   ],
+   [
+    2,
+    1.5,
+    0,
+    1.0,
+    1.6
+   ]
+  ],
+  "note": "Top view, y down, origin at the pattern centre.",
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 8 recommended pads, length, width and gap 1.0 1.6 2.0 mm; largest body"
+ },
+ "params": {
+  "ihold_A": {
+   "typ": 0.12,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "itrip_A": {
+   "typ": 0.29,
+   "cond": "23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rated_V": {
+   "max": 30.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "fault_max_A": {
+   "max": 10.0,
+   "cond": "at the rated voltage",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "resistance_mohm": {
+   "min": 1350.0,
+   "cond": "new part, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "r1_mohm": {
+   "max": 8500.0,
+   "cond": "1 h after reflow soldering, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_at_A": {
+   "typ": 1.0,
+   "cond": "23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "trip_s": {
+   "max": 0.2,
+   "cond": "at trip_at_A, 23 C",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "pd_W": {
+   "typ": 0.6,
+   "cond": "tripped, 23 C, still air",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_max_C": {
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "time_vs_current": {
+   "x": "I_A",
+   "y": "time_s",
+   "points": [
+    [
+     0.2907,
+     2.29
+    ],
+    [
+     0.3587,
+     0.8752
+    ],
+    [
+     0.4608,
+     0.3518
+    ],
+    [
+     0.6125,
+     0.1484
+    ],
+    [
+     0.8375,
+     0.06553
+    ],
+    [
+     1.171,
+     0.03022
+    ],
+    [
+     1.665,
+     0.01451
+    ],
+    [
+     2.392,
+     0.007246
+    ],
+    [
+     3.452,
+     0.00375
+    ]
+   ],
+   "cond": "typical, 23 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 4 Typical Time to Trip at 23 C",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "ihold_vs_temperature": {
+   "x": "T_C",
+   "y": "ihold_A",
+   "points": [
+    [
+     -40,
+     0.19
+    ],
+    [
+     -20,
+     0.17
+    ],
+    [
+     0,
+     0.15
+    ],
+    [
+     23,
+     0.12
+    ],
+    [
+     40,
+     0.11
+    ],
+    [
+     50,
+     0.1
+    ],
+    [
+     60,
+     0.09
+    ],
+    [
+     70,
+     0.08
+    ],
+    [
+     85,
+     0.07
+    ]
+   ],
+   "cond": "still air",
+   "method": "table",
+   "loc": "p. 3 thermal derating table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

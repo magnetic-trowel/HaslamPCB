@@ -1,0 +1,170 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ASPI-6045S-220M-T",
+ "manufacturer": "Abracon",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "22 µH ±20 % magnetically shielded wire wound power inductor (Abracon ASPI-6045S), 6 × 6 × 4.5 mm (height max), DCR 89 mΩ typ, Isat at 30 % drop 2.05 A, Irms at 40 °C rise 1.8 A; table values only.",
+ "family": "Abracon ASPI-6045S, wire wound magnetically shielded SMD power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74fde652dacecf3c4999115cb8868595.pdf?productCode=C187458",
+   "revision": "Abracon ASPI-6045S data sheet, revised 06/22/2016, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "c50d9e437bf0588c5fdf9bbceaf54fd1b8b40de8ade77bc552b717c73b98fc4f"
+  }
+ ],
+ "package": {
+  "name": "6045 (6 x 6 mm, ASPI-6045S)",
+  "body_mm": [
+   6.0,
+   6.0,
+   4.5
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -2.25,
+    0,
+    1.7,
+    5.7
+   ],
+   [
+    2,
+    2.25,
+    0,
+    1.7,
+    5.7
+   ]
+  ],
+  "loc": "p. 3 Outline dimensions and Recommended Land Pattern: 6.0 ±0.3 mm square, height 4.5 mm max (body_mm: height maximum); land pattern: two 1.7 × 5.7 mm pads, 6.2 mm overall, 2.8 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 22.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Inductance",
+   "cond": "test frequency not stated; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Inductance, tolerance",
+   "cond": "test frequency not stated"
+  },
+  "dcr_mohm": {
+   "typ": 89.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, DC Resistance (±30%)",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 2.05,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Saturation Current",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 1.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Temperature Rise Current",
+   "cond": "DC current for a temperature rise of 40 °C, test conditions 20 ±15 °C; column not marked typ or max; test board not stated"
+  },
+  "srf_MHz": {
+   "min": 10.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Min. Self resonant frequency",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_30pct_A": {
+   "typ": 2.05,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Saturation Current",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, ambient temperature not stated; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 1.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Temperature Rise Current",
+   "cond": "DC current for a temperature rise of 40 °C, test conditions 20 ±15 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Saturation Current"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Temperature Rise Current"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature",
+   "cond": "operating"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "src": "ds",
+   "loc": "p. 1 Operating Temperature",
+   "cond": "operating"
+  },
+  "dcr_tolerance_pct": {
+   "min": -30.0,
+   "max": 30.0,
+   "src": "ds",
+   "loc": "p. 1 table head, DC Resistance",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     2.05,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, ambient temperature not stated",
+   "src": "ds",
+   "loc": "p. 1, specification table, row ASPI-6045S-220M-T, Saturation Current",
+   "method": "table"
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "inductance_vs_current",
+   "reason": "The sheet draws L against current for 3.6, 10, 47 µH only (p. 2). Known: the 30 % drop point of the table."
+  },
+  {
+   "key": "temperature_rise_vs_current",
+   "reason": "The sheet draws the temperature rise against current for 3.6, 10, 47 µH only (p. 2)."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}

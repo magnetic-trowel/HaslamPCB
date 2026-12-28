@@ -1,0 +1,1212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "T525A106M010ATE080",
+ "manufacturer": "KEMET (YAGEO)",
+ "class": "capacitor",
+ "technology": "tantalum polymer",
+ "status": "research record",
+ "summary": "KEMET T525 tantalum polymer, 125 °C, 10 uF +-20 % 10 V (6.7 V at 125 °C), 1206 (3216-18 metric, KEMET case A), 80 mohm at 100 kHz, 1.2 A ripple at 100kHz, 45 °C",
+ "family": "KEMET T525 tantalum polymer, 125 °C",
+ "sources": [
+  {
+   "id": "spec",
+   "kind": "datasheet",
+   "url": "https://search.kemet.com/component-documentation/download/specsheet/T525A106M010ATE080",
+   "retrieved": "2026-12-25",
+   "sha256": "8baf9086c64ac868e6801b7a4648b40a54e9d90f178cd6e6f946c0274ea06227",
+   "revision": "KEMET (YAGEO) specification sheet of T525A106M010ATE080, \"Generated 12/25/2026\""
+  },
+  {
+   "id": "family",
+   "kind": "datasheet",
+   "url": "https://content.kemet.com/datasheets/KEM_T2076_T52X-530.pdf",
+   "retrieved": "2026-12-25",
+   "sha256": "3e09ebf0eae98b94ae866603ddacfbbf74e45ce105d23728017f5bd46efd52ac",
+   "revision": "KEMET family data sheet T2076_T52X-530 (2026-12-03)"
+  }
+ ],
+ "package": {
+  "name": "1206 (3216-18 metric, KEMET case A)",
+  "body_mm": [
+   3.2,
+   1.6,
+   1.8
+  ],
+  "pins": {
+   "1": "anode (+), stripe end",
+   "2": "cathode (-)"
+  },
+  "lands_mm": [
+   [
+    1,
+    -1.31,
+    0,
+    1.8,
+    1.23
+   ],
+   [
+    2,
+    1.31,
+    0,
+    1.8,
+    1.23
+   ]
+  ],
+  "src": "family",
+  "loc": "p. 37 Table 2 Land Dimensions, density level B, case A: pad W 1.23, L 1.8, gap S 0.82 mm; body from the specification sheet p. 1; pin 1 is the anode by this record; body height: the maximum"
+ },
+ "params": {
+  "capacitance_uF": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "120 Hz, 25 °C (family sheet p. 4); limits computed as nominal x (1 +- tolerance)",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Capacitance\", \"Tolerance\"",
+   "method": "computed"
+  },
+  "capacitance_tolerance_pct": {
+   "min": -20.0,
+   "max": 20.0,
+   "cond": "120 Hz, 25 °C (family sheet p. 4)",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Tolerance\""
+  },
+  "rated_V": {
+   "max": 10.0,
+   "cond": "rated DC voltage up to 105 °C",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Voltage DC\""
+  },
+  "category_V": {
+   "max": 6.7,
+   "cond": "highest DC voltage at 125 °C",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Voltage DC\""
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "cond": "operating temperature",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Temperature Range\""
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature; at reduced voltage above 105 °C",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Temperature Range\""
+  },
+  "surge_V": {
+   "max": 13.0,
+   "cond": "peak surge voltage, -55 to 105 °C, 1000 cycles through 33 ohm; not for periodic charging",
+   "src": "family",
+   "loc": "p. 36 \"Surge Voltage\", row 10 V"
+  },
+  "surge_125C_V": {
+   "max": 8.7,
+   "cond": "peak surge voltage up to 125 °C, 1000 cycles through 33 ohm; not for periodic charging",
+   "src": "family",
+   "loc": "p. 36 \"Surge Voltage\", row 10 V, \"Category Surge Voltage\""
+  },
+  "rated_temperature_C": {
+   "max": 105.0,
+   "cond": "highest temperature at the rated voltage",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Rated Temperature\""
+  },
+  "msl_count": {
+   "typ": 3,
+   "cond": "moisture sensitivity level",
+   "src": "spec",
+   "loc": "p. 1 \"MSL\""
+  },
+  "dissipation_factor_fraction": {
+   "max": 0.08,
+   "cond": "120 Hz 25 °C",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Dissipation Factor\""
+  },
+  "esr_100kHz_mohm": {
+   "max": 80.0,
+   "cond": "100 kHz, 25 °C; the sheet gives no min/typ/max, read as the limit",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"ESR\""
+  },
+  "ripple_current_100kHz_45C_A": {
+   "max": 1.2,
+   "cond": "100 kHz, 45 °C, rms",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Ripple Current\""
+  },
+  "ripple_current_100kHz_85C_A": {
+   "max": 0.84,
+   "cond": "100 kHz, 85 °C, rms",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Ripple Current\""
+  },
+  "ripple_current_100kHz_125C_A": {
+   "max": 0.3,
+   "cond": "100 kHz, 125 °C, rms",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Ripple Current\""
+  },
+  "leakage_current_uA": {
+   "max": 10.0,
+   "cond": "after 5 min at 25 °C; the voltage is not on the sheet nor in the family sheet",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Leakage Current\""
+  },
+  "endurance_s": {
+   "min": 7200000.0,
+   "cond": "2000 h at 125 °C",
+   "src": "spec",
+   "loc": "p. 1 Specifications \"Life\""
+  },
+  "body_length_mm": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 Dimensions"
+  },
+  "body_width_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 Dimensions"
+  },
+  "body_thickness_mm": {
+   "min": 1.4,
+   "typ": 1.6,
+   "max": 1.8,
+   "cond": "",
+   "src": "spec",
+   "loc": "p. 1 Dimensions"
+  },
+  "esr_100kHz_model_mohm": {
+   "typ": 43.7,
+   "cond": "100 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-3.2 % (1.5 pixel)"
+  },
+  "esr_500kHz_mohm": {
+   "typ": 42.8,
+   "cond": "500 kHz, simulated typical part",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-3.2 % (1.5 pixel)"
+  },
+  "esr_1MHz_mohm": {
+   "min": 40.3,
+   "max": 43.8,
+   "cond": "1000 kHz, simulated typical part; the ESR line is hidden under the impedance line, limits from |Z| there",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\"",
+   "method": "digitized",
+   "uncertainty": "+-3.2 % (1.5 pixel)"
+  },
+  "esl_100MHz_nH": {
+   "typ": 1.24,
+   "src": "spec",
+   "method": "computed",
+   "uncertainty": "+-3 % (reading error of the two curves)",
+   "cond": "series inductance at 100 MHz, bias and temperature not on the sheet, component only: (Im Z + 1/(2 pi f C))/(2 pi f) with the rated C = 10 uF",
+   "loc": "computed from impedance_vs_frequency and esr_vs_frequency, Im Z = sqrt(|Z|^2 - ESR^2)"
+  },
+  "esl_nH": {
+   "typ": 1.14,
+   "cond": "series inductance above the resonance, L of L - 1/(w^2 C) fitted to the picture over 2 to 10 times the frequency where it begins; simulated typical part; bias and temperature not on the sheet; component only",
+   "src": "spec",
+   "loc": "p. 2 \"Inductance\"",
+   "method": "digitized",
+   "uncertainty": "+-7 % (spread against the inductances from |Z| and ESR of the parts that have both)"
+  }
+ },
+ "curves": {
+  "esr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "esr_mohm",
+   "points": [
+    [
+     106.4,
+     1980.0
+    ],
+    [
+     124.1,
+     1730.0
+    ],
+    [
+     150.4,
+     1410.0
+    ],
+    [
+     175.4,
+     1230.0
+    ],
+    [
+     212.5,
+     1030.0
+    ],
+    [
+     247.8,
+     879.0
+    ],
+    [
+     289.0,
+     743.0
+    ],
+    [
+     350.2,
+     621.0
+    ],
+    [
+     408.4,
+     553.0
+    ],
+    [
+     476.2,
+     472.0
+    ],
+    [
+     577.1,
+     395.0
+    ],
+    [
+     672.9,
+     352.0
+    ],
+    [
+     726.7,
+     320.0
+    ],
+    [
+     815.4,
+     297.0
+    ],
+    [
+     950.9,
+     256.0
+    ],
+    [
+     1109.0,
+     228.0
+    ],
+    [
+     1344.0,
+     197.0
+    ],
+    [
+     1567.0,
+     172.0
+    ],
+    [
+     1899.0,
+     153.0
+    ],
+    [
+     1973.0,
+     144.0
+    ],
+    [
+     2214.0,
+     135.0
+    ],
+    [
+     2582.0,
+     121.0
+    ],
+    [
+     3129.0,
+     108.0
+    ],
+    [
+     3648.0,
+     98.3
+    ],
+    [
+     4255.0,
+     90.4
+    ],
+    [
+     5156.0,
+     81.3
+    ],
+    [
+     6012.0,
+     76.4
+    ],
+    [
+     6492.0,
+     73.2
+    ],
+    [
+     8495.0,
+     66.6
+    ],
+    [
+     8828.0,
+     68.7
+    ],
+    [
+     12000.0,
+     58.1
+    ],
+    [
+     15710.0,
+     53.9
+    ],
+    [
+     16960.0,
+     53.4
+    ],
+    [
+     19780.0,
+     51.7
+    ],
+    [
+     23070.0,
+     50.1
+    ],
+    [
+     27950.0,
+     49.1
+    ],
+    [
+     32600.0,
+     47.5
+    ],
+    [
+     38010.0,
+     47.0
+    ],
+    [
+     46060.0,
+     46.1
+    ],
+    [
+     53710.0,
+     45.6
+    ],
+    [
+     65090.0,
+     44.6
+    ],
+    [
+     75900.0,
+     44.6
+    ],
+    [
+     88510.0,
+     43.7
+    ],
+    [
+     107300.0,
+     43.7
+    ],
+    [
+     125100.0,
+     43.7
+    ],
+    [
+     151600.0,
+     42.8
+    ],
+    [
+     176700.0,
+     42.8
+    ],
+    [
+     206100.0,
+     42.8
+    ],
+    [
+     249700.0,
+     42.8
+    ],
+    [
+     291200.0,
+     42.8
+    ],
+    [
+     339600.0,
+     42.8
+    ],
+    [
+     411500.0,
+     42.8
+    ],
+    [
+     479900.0,
+     42.8
+    ],
+    [
+     581500.0,
+     41.9
+    ],
+    [
+     678100.0,
+     41.9
+    ],
+    [
+     790700.0,
+     41.9
+    ],
+    [
+     958200.0,
+     41.9
+    ],
+    [
+     995700.0,
+     41.9
+    ],
+    [
+     3276000.0,
+     39.3
+    ],
+    [
+     3677000.0,
+     39.3
+    ],
+    [
+     4287000.0,
+     38.9
+    ],
+    [
+     5195000.0,
+     38.9
+    ],
+    [
+     6058000.0,
+     38.9
+    ],
+    [
+     7065000.0,
+     38.9
+    ],
+    [
+     8561000.0,
+     38.9
+    ],
+    [
+     9983000.0,
+     39.3
+    ],
+    [
+     12100000.0,
+     39.3
+    ],
+    [
+     14110000.0,
+     40.2
+    ],
+    [
+     16450000.0,
+     41.0
+    ],
+    [
+     19930000.0,
+     42.3
+    ],
+    [
+     23240000.0,
+     43.2
+    ],
+    [
+     28170000.0,
+     45.1
+    ],
+    [
+     32850000.0,
+     47.0
+    ],
+    [
+     38300000.0,
+     49.6
+    ],
+    [
+     46420000.0,
+     52.3
+    ],
+    [
+     54130000.0,
+     55.7
+    ],
+    [
+     63120000.0,
+     59.9
+    ],
+    [
+     76480000.0,
+     65.2
+    ],
+    [
+     89190000.0,
+     70.9
+    ],
+    [
+     108100000.0,
+     79.7
+    ],
+    [
+     126000000.0,
+     88.5
+    ],
+    [
+     147000000.0,
+     96.3
+    ],
+    [
+     178100000.0,
+     115.0
+    ],
+    [
+     207700000.0,
+     127.0
+    ],
+    [
+     251700000.0,
+     151.0
+    ],
+    [
+     293500000.0,
+     168.0
+    ],
+    [
+     342200000.0,
+     193.0
+    ],
+    [
+     414700000.0,
+     231.0
+    ],
+    [
+     483600000.0,
+     265.0
+    ],
+    [
+     563900000.0,
+     307.0
+    ],
+    [
+     683300000.0,
+     355.0
+    ],
+    [
+     796800000.0,
+     421.0
+    ],
+    [
+     894200000.0,
+     458.0
+    ],
+    [
+     965600000.0,
+     509.0
+    ],
+    [
+     1126000000.0,
+     589.0
+    ],
+    [
+     1313000000.0,
+     662.0
+    ],
+    [
+     1591000000.0,
+     800.0
+    ],
+    [
+     1855000000.0,
+     947.0
+    ],
+    [
+     2248000000.0,
+     1110.0
+    ],
+    [
+     2336000000.0,
+     1190.0
+    ],
+    [
+     2622000000.0,
+     1300.0
+    ],
+    [
+     2831000000.0,
+     1440.0
+    ],
+    [
+     3057000000.0,
+     1490.0
+    ],
+    [
+     3705000000.0,
+     1860.0
+    ],
+    [
+     4320000000.0,
+     2130.0
+    ],
+    [
+     5038000000.0,
+     2520.0
+    ],
+    [
+     5653000000.0,
+     2740.0
+    ],
+    [
+     6105000000.0,
+     3050.0
+    ],
+    [
+     7119000000.0,
+     3460.0
+    ],
+    [
+     8627000000.0,
+     4220.0
+    ],
+    [
+     8965000000.0,
+     4500.0
+    ],
+    [
+     10060000000.0,
+     4790.0
+    ]
+   ],
+   "cond": "simulated typical part (\"These are simulations\"); temperature and DC bias not stated on the sheet",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\", light line",
+   "method": "digitized",
+   "uncertainty": "+-3.2 % (1.5 pixel)",
+   "note": "No points where the ESR line lies under the impedance line: 0.996 to 3.28 MHz. There the ESR is at most |Z| and less than 8 % below it."
+  },
+  "impedance_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "impedance_mohm",
+   "points": [
+    [
+     106.4,
+     151000.0
+    ],
+    [
+     124.1,
+     127000.0
+    ],
+    [
+     150.4,
+     105000.0
+    ],
+    [
+     175.4,
+     92900.0
+    ],
+    [
+     189.4,
+     83600.0
+    ],
+    [
+     212.5,
+     76000.0
+    ],
+    [
+     247.8,
+     64200.0
+    ],
+    [
+     289.0,
+     55900.0
+    ],
+    [
+     350.2,
+     46300.0
+    ],
+    [
+     408.4,
+     39500.0
+    ],
+    [
+     476.2,
+     33700.0
+    ],
+    [
+     577.1,
+     27300.0
+    ],
+    [
+     672.9,
+     24000.0
+    ],
+    [
+     726.7,
+     21600.0
+    ],
+    [
+     815.4,
+     20100.0
+    ],
+    [
+     950.9,
+     16600.0
+    ],
+    [
+     1109.0,
+     14600.0
+    ],
+    [
+     1344.0,
+     12100.0
+    ],
+    [
+     1567.0,
+     10100.0
+    ],
+    [
+     1899.0,
+     8360.0
+    ],
+    [
+     2214.0,
+     7360.0
+    ],
+    [
+     2582.0,
+     6150.0
+    ],
+    [
+     3129.0,
+     5090.0
+    ],
+    [
+     3648.0,
+     4480.0
+    ],
+    [
+     3940.0,
+     3990.0
+    ],
+    [
+     4255.0,
+     3740.0
+    ],
+    [
+     5156.0,
+     3060.0
+    ],
+    [
+     6012.0,
+     2670.0
+    ],
+    [
+     7285.0,
+     2180.0
+    ],
+    [
+     8495.0,
+     1900.0
+    ],
+    [
+     9907.0,
+     1610.0
+    ],
+    [
+     12000.0,
+     1300.0
+    ],
+    [
+     14000.0,
+     1150.0
+    ],
+    [
+     15120.0,
+     1030.0
+    ],
+    [
+     16960.0,
+     959.0
+    ],
+    [
+     19780.0,
+     801.0
+    ],
+    [
+     23070.0,
+     698.0
+    ],
+    [
+     27950.0,
+     577.0
+    ],
+    [
+     32600.0,
+     488.0
+    ],
+    [
+     38010.0,
+     425.0
+    ],
+    [
+     46060.0,
+     351.0
+    ],
+    [
+     53710.0,
+     306.0
+    ],
+    [
+     65090.0,
+     248.0
+    ],
+    [
+     75900.0,
+     216.0
+    ],
+    [
+     88510.0,
+     186.0
+    ],
+    [
+     107300.0,
+     156.0
+    ],
+    [
+     125100.0,
+     133.0
+    ],
+    [
+     151600.0,
+     111.0
+    ],
+    [
+     176700.0,
+     100.0
+    ],
+    [
+     206100.0,
+     87.2
+    ],
+    [
+     249700.0,
+     76.8
+    ],
+    [
+     291200.0,
+     67.7
+    ],
+    [
+     339600.0,
+     62.8
+    ],
+    [
+     411500.0,
+     56.5
+    ],
+    [
+     479900.0,
+     53.1
+    ],
+    [
+     581500.0,
+     49.3
+    ],
+    [
+     678100.0,
+     47.2
+    ],
+    [
+     790700.0,
+     45.3
+    ],
+    [
+     958200.0,
+     44.3
+    ],
+    [
+     1117000.0,
+     43.0
+    ],
+    [
+     1354000.0,
+     42.1
+    ],
+    [
+     1579000.0,
+     41.2
+    ],
+    [
+     1841000.0,
+     40.7
+    ],
+    [
+     1988000.0,
+     40.3
+    ],
+    [
+     2231000.0,
+     40.3
+    ],
+    [
+     2602000.0,
+     40.3
+    ],
+    [
+     3153000.0,
+     40.7
+    ],
+    [
+     3677000.0,
+     42.5
+    ],
+    [
+     4287000.0,
+     44.8
+    ],
+    [
+     5195000.0,
+     49.8
+    ],
+    [
+     6058000.0,
+     54.2
+    ],
+    [
+     7065000.0,
+     59.6
+    ],
+    [
+     8561000.0,
+     69.8
+    ],
+    [
+     9983000.0,
+     79.3
+    ],
+    [
+     12100000.0,
+     93.9
+    ],
+    [
+     14110000.0,
+     110.0
+    ],
+    [
+     16450000.0,
+     130.0
+    ],
+    [
+     19930000.0,
+     153.0
+    ],
+    [
+     23240000.0,
+     177.0
+    ],
+    [
+     28170000.0,
+     216.0
+    ],
+    [
+     31610000.0,
+     240.0
+    ],
+    [
+     32850000.0,
+     259.0
+    ],
+    [
+     38300000.0,
+     294.0
+    ],
+    [
+     41360000.0,
+     326.0
+    ],
+    [
+     46420000.0,
+     351.0
+    ],
+    [
+     54130000.0,
+     425.0
+    ],
+    [
+     63120000.0,
+     482.0
+    ],
+    [
+     65590000.0,
+     520.0
+    ],
+    [
+     76480000.0,
+     590.0
+    ],
+    [
+     89190000.0,
+     691.0
+    ],
+    [
+     108100000.0,
+     853.0
+    ],
+    [
+     126000000.0,
+     969.0
+    ],
+    [
+     131000000.0,
+     1040.0
+    ],
+    [
+     147000000.0,
+     1120.0
+    ],
+    [
+     178100000.0,
+     1400.0
+    ],
+    [
+     207700000.0,
+     1640.0
+    ],
+    [
+     251700000.0,
+     1950.0
+    ],
+    [
+     293500000.0,
+     2330.0
+    ],
+    [
+     342200000.0,
+     2730.0
+    ],
+    [
+     414700000.0,
+     3230.0
+    ],
+    [
+     483600000.0,
+     3820.0
+    ],
+    [
+     542600000.0,
+     4160.0
+    ],
+    [
+     563900000.0,
+     4480.0
+    ],
+    [
+     683300000.0,
+     5250.0
+    ],
+    [
+     796800000.0,
+     6220.0
+    ],
+    [
+     965600000.0,
+     7600.0
+    ],
+    [
+     1126000000.0,
+     8630.0
+    ],
+    [
+     1313000000.0,
+     10200.0
+    ],
+    [
+     1591000000.0,
+     12400.0
+    ],
+    [
+     1718000000.0,
+     13700.0
+    ],
+    [
+     1855000000.0,
+     14200.0
+    ],
+    [
+     2248000000.0,
+     17900.0
+    ],
+    [
+     2622000000.0,
+     20300.0
+    ],
+    [
+     2725000000.0,
+     21800.0
+    ],
+    [
+     3057000000.0,
+     23500.0
+    ],
+    [
+     3705000000.0,
+     29400.0
+    ],
+    [
+     4320000000.0,
+     34400.0
+    ],
+    [
+     5038000000.0,
+     39100.0
+    ],
+    [
+     6105000000.0,
+     48200.0
+    ],
+    [
+     6851000000.0,
+     52500.0
+    ],
+    [
+     7119000000.0,
+     56500.0
+    ],
+    [
+     8627000000.0,
+     66200.0
+    ],
+    [
+     9316000000.0,
+     72800.0
+    ],
+    [
+     10060000000.0,
+     73600.0
+    ]
+   ],
+   "cond": "simulated typical part (\"These are simulations\"); temperature and DC bias not stated on the sheet",
+   "src": "spec",
+   "loc": "p. 2 \"Impedance and ESR\", dark line",
+   "method": "digitized",
+   "uncertainty": "+-3.2 % (1.5 pixel)"
+  }
+ },
+ "models": [
+  {
+   "kind": "spice",
+   "url": "https://ksim3.kemet.com/?pn=T525A106M010ATE080",
+   "note": "K-SIM, the simulator behind the pictures; its numbers and models are served to a form (HTTP POST) and were not read."
+  }
+ ],
+ "gaps": [],
+ "notes": [
+  "The sheet draws the capacitance change with DC bias as zero: no curve is recorded.",
+  "Generated by partgen_kemet.py."
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LI0201C560R-10",
+ "manufacturer": "Laird",
+ "class": "ferrite_bead",
+ "status": "research record",
+ "summary": "Laird LI low current chip ferrite bead, 56 ohm at 100 MHz, 0.3 A, 600 mohm maximum, 0201 (0603 metric)",
+ "family": "Laird LI low current multilayer chip ferrite bead",
+ "sources": [
+  {
+   "id": "sheet",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c11c650469aba32ae4159abbde0e0bb.pdf?productCode=C2442196",
+   "retrieved": "2026-12-25",
+   "sha256": "9c6765661cf24f2dda7da8866b5b049631922e0c1fb6b61532b4dac03e521f9e",
+   "revision": "Laird Technologies catalogue \"EMI Filtering & RF Inductors\", SIP-CAT-EMI FILTERING RF 0413, 68 pages (April 2013)"
+  }
+ ],
+ "package": {
+  "name": "0201 (0603 metric)",
+  "body_mm": [
+   0.6,
+   0.3,
+   0.3
+  ],
+  "pins": {
+   "1": "terminal (no polarity; pin numbering is this record's convention)",
+   "2": "terminal"
+  },
+  "src": "sheet",
+  "loc": "p. 30 Dimension, row (0201): A, B, C nominal, terminal length D 0.15 mm; \"dimension (height) may vary with current and impedance rating requirements\". The catalogue has no land pattern for chip beads"
+ },
+ "params": {
+  "impedance_25MHz_ohm": {
+   "typ": 11.0,
+   "cond": "25 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "impedance_100MHz_ohm": {
+   "typ": 56.0,
+   "cond": "100 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "impedance_500MHz_ohm": {
+   "typ": 186.0,
+   "cond": "500 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "impedance_1GHz_ohm": {
+   "typ": 252.0,
+   "cond": "1000 MHz, typical, no DC bias, temperature not stated; the sheet gives no tolerance",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "impedance_peak_ohm": {
+   "typ": 268.0,
+   "cond": "largest |Z|, at 1347 MHz",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "srf_MHz": {
+   "typ": 1347.0,
+   "cond": "frequency of the largest |Z|, 268 ohm",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "dcr_mohm": {
+   "max": 600.0,
+   "cond": "DC, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "rated_current_A": {
+   "max": 0.3,
+   "cond": "DC, continuous; \"most current ratings are based upon a 40 °C temperature rise\" (p. 4 note); the catalogue gives no derating with ambient temperature",
+   "src": "sheet",
+   "loc": "p. 5 table for signal lines, row LI0201C560R-10"
+  },
+  "temperature_min_C": {
+   "min": -40.0,
+   "cond": "operating temperature, where no other is defined for the part",
+   "src": "sheet",
+   "loc": "p. 4 Test conditions"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, where no other is defined for the part",
+   "src": "sheet",
+   "loc": "p. 4 Test conditions"
+  }
+ },
+ "curves": {
+  "impedance_vs_frequency": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     1533.0,
+     270.0
+    ],
+    [
+     2133.0,
+     251.0
+    ],
+    [
+     2592.0,
+     218.0
+    ],
+    [
+     3104.0,
+     196.0
+    ],
+    [
+     3150.0,
+     185.0
+    ]
+   ],
+   "cond": "no DC bias, temperature not stated; parts of the curve below 15 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure LI0201C560R-10, curve 0 A",
+   "method": "digitized",
+   "uncertainty": "+-4.5 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_frequency_dc0p12A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     42.53,
+     16.2
+    ],
+    [
+     79.85,
+     30.2
+    ],
+    [
+     147.7,
+     58.9
+    ],
+    [
+     337.0,
+     127.0
+    ],
+    [
+     569.8,
+     175.0
+    ],
+    [
+     992.5,
+     232.0
+    ],
+    [
+     1423.0,
+     257.0
+    ]
+   ],
+   "cond": "0.12 A DC, temperature not stated; parts of the curve below 15 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure LI0201C560R-10, curve 0.12 A",
+   "method": "digitized",
+   "uncertainty": "+-4.5 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_frequency_dc0p18A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     55.71,
+     17.4
+    ],
+    [
+     116.2,
+     35.9
+    ],
+    [
+     185.0,
+     57.9
+    ],
+    [
+     403.5,
+     117.0
+    ],
+    [
+     692.5,
+     167.0
+    ],
+    [
+     1188.0,
+     233.0
+    ],
+    [
+     1557.0,
+     261.0
+    ],
+    [
+     1653.0,
+     263.0
+    ]
+   ],
+   "cond": "0.18 A DC, temperature not stated; parts of the curve below 15 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure LI0201C560R-10, curve 0.18 A",
+   "method": "digitized",
+   "uncertainty": "+-4.5 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_frequency_dc0p24A": {
+   "x": "frequency_MHz",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     60.05,
+     15.0
+    ],
+    [
+     147.7,
+     36.9
+    ],
+    [
+     312.7,
+     78.1
+    ],
+    [
+     672.0,
+     143.0
+    ],
+    [
+     1224.0,
+     221.0
+    ],
+    [
+     1557.0,
+     252.0
+    ],
+    [
+     1892.0,
+     263.0
+    ]
+   ],
+   "cond": "0.24 A DC, temperature not stated; parts of the curve below 15 ohm not read; straight lines between the points, over f or log f, keep the uncertainty",
+   "src": "sheet",
+   "loc": "p. 9 figure LI0201C560R-10, curve 0.24 A",
+   "method": "digitized",
+   "uncertainty": "+-4.5 ohm (1.5% of the axis)"
+  },
+  "impedance_vs_dc_bias": {
+   "x": "dc_bias_A",
+   "y": "impedance_ohm",
+   "points": [
+    [
+     0.0,
+     44.7
+    ],
+    [
+     0.12,
+     39.3
+    ],
+    [
+     0.18,
+     31.0
+    ],
+    [
+     0.24,
+     25.1
+    ]
+   ],
+   "cond": "100 MHz, temperature not stated",
+   "src": "sheet",
+   "loc": "p. 9 figure LI0201C560R-10, curves read at 100 MHz",
+   "method": "digitized",
+   "uncertainty": "+-4.5 ohm (1.5% of the axis)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "resistance_vs_frequency",
+   "reason": "the catalogue draws |Z| only"
+  },
+  {
+   "key": "reactance_vs_frequency",
+   "reason": "the catalogue draws |Z| only"
+  }
+ ],
+ "notes": [
+  "The curve could be read from 1533 MHz to 3150 MHz only; the largest |Z| of the table, 268 ohm, lies at 1347 MHz.",
+  "Curves of the figure not recorded because they could not be told apart or read around 100 MHz: 0.06 A, 0.3 A.",
+  "The recorded bias data end at 0.24 A, below the rated 0.3 A.",
+  "Generated by partgen_laird_bead.py."
+ ]
+}

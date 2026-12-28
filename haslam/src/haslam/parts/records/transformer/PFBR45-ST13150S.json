@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PFBR45-ST13150S",
+ "manufacturer": "Bourns",
+ "class": "transformer",
+ "status": "research record",
+ "summary": "Flyback transformer of a power-line modem supply, 0.45 W, 15 V, ferrite (PFBR45-ST), turns 2:1:1, 1000 µH, 2000 V between windings.",
+ "family": "Bourns PFBR45-ST, EP13, ferrite core, transformer for ST8500 power-line modems",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/Product-Datasheets/PFB.pdf",
+   "revision": "REV. 05/22",
+   "retrieved": "2026-12-25",
+   "sha256": "8b886572978cd153276aa41570445922ddc8203ae734bac4551c02e6b5ae8b41"
+  }
+ ],
+ "package": {
+  "name": "EP13 SMT-8 (14 x 13.9 mm, PFBR45-ST13)",
+  "body_mm": [
+   14.0,
+   13.9,
+   13.5
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.75,
+    6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "2",
+    -1.25,
+    6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "3",
+    1.25,
+    6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "4",
+    3.75,
+    6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "8",
+    -3.75,
+    -6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "7",
+    -1.25,
+    -6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "6",
+    1.25,
+    -6.55,
+    1.3,
+    2.5
+   ],
+   [
+    "5",
+    3.75,
+    -6.55,
+    1.3,
+    2.5
+   ]
+  ],
+  "pins": {
+   "1": "primary start (dot)",
+   "2": "not connected in the schematic",
+   "3": "not connected in the schematic",
+   "4": "primary end",
+   "5": "secondary2 end",
+   "6": "secondary1 end",
+   "7": "secondary2 start (dot)",
+   "8": "secondary1 start (dot)"
+  },
+  "src": "ds",
+  "loc": "p. 2 drawing: 14 x 13.9 mm max, height 13.5 mm max, 15.4 mm max over the leads; layout with pin numbers: pads 1.3 mm wide, pitch 2.5 mm, 15.6 mm over both rows and 10.6 mm between them, so 2.5 mm long"
+ },
+ "windings": {
+  "rows": [
+   [
+    "primary",
+    "1",
+    "4",
+    2.0
+   ],
+   [
+    "secondary1",
+    "8",
+    "6",
+    1.0
+   ],
+   [
+    "secondary2",
+    "7",
+    "5",
+    1.0
+   ]
+  ],
+  "measured": [
+   "primary"
+  ],
+  "dots": "printed",
+  "loc": "p. 1 schematic: primary 1 to 4, secondary 1 from 8 to 6, secondary 2 from 7 to 5, dots at 1, 8 and 7; ratios (1-4) : (8-6) and (1-4) : (7-5) 2 : 1 +-3 %",
+  "src": "ds"
+ },
+ "params": {
+  "magnetizing_inductance_uH": {
+   "typ": 1000.0,
+   "cond": "pins 1 to 4, 100 kHz, 1 V, +35/-30 %, 25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "leakage_inductance_uH": {
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "pins 1 to 4, 100 kHz, 1 V, all secondary pins shorted",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "isolation_kV": {
+   "min": 2.0,
+   "cond": "Vrms (2000 Vac, 1 s, 1 mA), pins 1 to 8 with 6 and 7 joined",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "isolation_capacitance_pF": {
+   "max": 30.0,
+   "cond": "primary to secondaries, 50 kHz",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "temperature_max_C": {
+   "max": 125.0,
+   "cond": "operating temperature, self temperature rise included",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "dcr_primary_mohm": {
+   "max": 215.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_secondary1_mohm": {
+   "max": 105.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "dcr_secondary2_mohm": {
+   "max": 115.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  },
+  "magnetizing_inductance_tolerance_pct": {
+   "min": -30,
+   "max": 35,
+   "cond": "pins 1 to 4, 100 kHz, 1 V",
+   "src": "ds",
+   "loc": "p. 1 specifications"
+  }
+ },
+ "gaps": [
+  {
+   "key": "volt_time_V_us",
+   "reason": "The data sheet gives a volt-time product for PFBR45-SP13150S only, and no saturation current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

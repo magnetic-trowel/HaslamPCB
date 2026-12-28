@@ -1,0 +1,437 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SLW4030S101MST",
+ "manufacturer": "Sunltech",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "100 µH ±20 % magnetic-resin shielded wire wound power inductor (Sunltech SLW4030S), 4 × 4 × 3 mm (height max), DCR 1150 mΩ typ, Isat at 30 % drop 0.6 A, Irms at 40 °C rise 0.45 A; saturation and heating curves from the sheet.",
+ "family": "Sunltech SLW4030S, SLW-S series SMD power inductor",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/16a34ec7a15bbf521004d23a01bc844f.pdf?productCode=C206393",
+   "revision": "Sunltech SLW-S series, Rev.01, distributor copy",
+   "retrieved": "2026-12-25",
+   "sha256": "3c0ecd2de40e8626a6aa8672f88296fadcf68827c78d0065bad6a29760b66336"
+  }
+ ],
+ "package": {
+  "name": "4030 (4 x 4 mm, SLW4030S)",
+  "body_mm": [
+   4.0,
+   4.0,
+   3.0
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "lands_mm": [
+   [
+    1,
+    -1.5,
+    0,
+    1.1,
+    3.7
+   ],
+   [
+    2,
+    1.5,
+    0,
+    1.1,
+    3.7
+   ]
+  ],
+  "loc": "p. 2 Dimensions, SLW4030: 4 mm square, height 3 mm max (body_mm: height maximum); a, b, c of the table; land pattern: two 1.1 × 3.7 mm pads, 4.1 mm overall, 1.9 mm between them"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 100.0,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Inductance",
+   "cond": "100 kHz, 1 V; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Inductance, tolerance",
+   "cond": "100 kHz, 1 V"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 100,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, table head",
+   "cond": "1 V"
+  },
+  "inductance_test_level_V": {
+   "typ": 1.0,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, table head",
+   "cond": "rms not stated, at 100 kHz"
+  },
+  "dcr_mohm": {
+   "typ": 1150.0,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, DC Resistance ±30%",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "typ": 0.6,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Saturation Current Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_A": {
+   "typ": 0.45,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Heat Rating Current Irms",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "srf_MHz": {
+   "min": 5.6,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Min. Self-resonant Frequency",
+   "cond": "self-resonant frequency; minimum"
+  },
+  "isat_30pct_A": {
+   "typ": 0.6,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Saturation Current Isat",
+   "cond": "DC current at which the inductance falls 30 % from its initial (0 A) value, at 20 °C; column not marked typ or max"
+  },
+  "irms_40K_rise_A": {
+   "typ": 0.45,
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Heat Rating Current Irms",
+   "cond": "DC current for a temperature rise of 40 °C, at 20 °C; column not marked typ or max; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 30,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Saturation Current Isat"
+  },
+  "irms_rise_K": {
+   "typ": 40,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Heat Rating Current Irms"
+  },
+  "dcr_tolerance_pct": {
+   "min": -30.0,
+   "max": 30.0,
+   "src": "ds",
+   "loc": "table head, DC Resistance",
+   "cond": "about the table value"
+  }
+ },
+ "curves": {
+  "inductance_drop_vs_current": {
+   "x": "current_A",
+   "y": "drop_fraction",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.6,
+     0.3
+    ]
+   ],
+   "cond": "drop relative to the initial (0 A) inductance, at 20 °C",
+   "src": "ds",
+   "loc": "p. 9, specification table, row SLW4030S101MST, Saturation Current Isat",
+   "method": "table"
+  },
+  "inductance_vs_current": {
+   "x": "current_A",
+   "y": "inductance_uH",
+   "points": [
+    [
+     0.0,
+     100.0
+    ],
+    [
+     0.02263,
+     100.0
+    ],
+    [
+     0.023,
+     95.41
+    ],
+    [
+     0.3693,
+     95.41
+    ],
+    [
+     0.3754,
+     91.03
+    ],
+    [
+     0.593,
+     91.03
+    ],
+    [
+     0.6028,
+     86.85
+    ],
+    [
+     0.6127,
+     86.85
+    ],
+    [
+     0.6228,
+     82.86
+    ],
+    [
+     0.6434,
+     82.86
+    ],
+    [
+     0.6648,
+     75.43
+    ],
+    [
+     0.6982,
+     75.43
+    ],
+    [
+     0.7214,
+     68.66
+    ],
+    [
+     0.7576,
+     59.64
+    ],
+    [
+     0.7956,
+     55.58
+    ],
+    [
+     0.8087,
+     51.79
+    ],
+    [
+     0.8356,
+     47.15
+    ],
+    [
+     0.8493,
+     43.94
+    ],
+    [
+     0.8633,
+     40.0
+    ],
+    [
+     0.8775,
+     37.28
+    ],
+    [
+     0.9067,
+     30.89
+    ],
+    [
+     0.9216,
+     29.47
+    ],
+    [
+     0.9838,
+     19.31
+    ],
+    [
+     1.016,
+     16.77
+    ],
+    [
+     1.033,
+     16.0
+    ],
+    [
+     1.05,
+     16.0
+    ],
+    [
+     1.103,
+     13.89
+    ],
+    [
+     1.158,
+     13.89
+    ],
+    [
+     1.177,
+     13.26
+    ],
+    [
+     1.257,
+     13.26
+    ],
+    [
+     1.278,
+     12.65
+    ],
+    [
+     1.409,
+     12.65
+    ]
+   ],
+   "cond": "DC bias; typical (page title); temperature not stated in the figure",
+   "src": "ds",
+   "loc": "p. 16, Inductance vs. DC Current Characteristics, the curve labelled 100 µH",
+   "method": "digitized",
+   "uncertainty": "±4.7% of the inductance and ±1.6% of the current: picture, one pixel taken as the accuracy",
+   "note": "Curve ends at 1.409 A, 12.65 µH (87.4% below its own low-current value of 100 µH, which is +0.0% from nominal). The figure's current axis is logarithmic and starts at 0.01 A; the 0 A point repeats the value there. 10 % below at 0.595 A. 20 % below at 0.651 A. 30 % below at 0.717 A. At the table's saturation current (0.6 A for 30 %, the column) the curve is 12.0% down."
+  },
+  "temperature_rise_vs_current": {
+   "x": "current_A",
+   "y": "temperature_rise_K",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.00716,
+     0.415
+    ],
+    [
+     0.02864,
+     0.415
+    ],
+    [
+     0.0358,
+     0.829
+    ],
+    [
+     0.179,
+     0.829
+    ],
+    [
+     0.1862,
+     3.81
+    ],
+    [
+     0.1933,
+     6.22
+    ],
+    [
+     0.2649,
+     12.4
+    ],
+    [
+     0.2864,
+     16.4
+    ],
+    [
+     0.3294,
+     21.3
+    ],
+    [
+     0.3437,
+     22.4
+    ],
+    [
+     0.358,
+     26.3
+    ],
+    [
+     0.3795,
+     28.8
+    ],
+    [
+     0.4153,
+     34.0
+    ],
+    [
+     0.4296,
+     36.7
+    ],
+    [
+     0.4368,
+     37.3
+    ],
+    [
+     0.4439,
+     40.0
+    ],
+    [
+     0.4511,
+     41.0
+    ],
+    [
+     0.4726,
+     46.0
+    ],
+    [
+     0.4797,
+     46.8
+    ],
+    [
+     0.4869,
+     50.2
+    ],
+    [
+     0.494,
+     51.6
+    ],
+    [
+     0.5012,
+     53.9
+    ],
+    [
+     0.5155,
+     57.4
+    ],
+    [
+     0.5227,
+     58.4
+    ],
+    [
+     0.5298,
+     63.0
+    ],
+    [
+     0.5442,
+     65.9
+    ]
+   ],
+   "cond": "DC, typical (page title); ambient and test board of the figure not stated",
+   "src": "ds",
+   "loc": "p. 16, Temperature vs. DC Current Characteristics, the curve labelled 100 µH",
+   "method": "digitized",
+   "uncertainty": "±0.41 °C and ±0.0072 A: picture, one pixel taken as the accuracy",
+   "note": "Curve ends at 0.5442 A, 65.9 °C. The 0 A point is definitional. At the table's heating current (0.45 A for 40 °C) the curve shows 40.9 °C."
+  }
+ },
+ "models": [],
+ "gaps": [
+  {
+   "key": "temperature_max_C",
+   "reason": "The data sheet states no operating temperature range."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "isat_A",
+    "inductance_vs_current"
+   ],
+   "says": "At the table's saturation current (0.6 A, defined at 30 % drop) the plotted curve is 12.0% below its own low-current value.",
+   "used": "both, as printed: params hold the table, curves the figure. Neither is corrected."
+  }
+ ]
+}

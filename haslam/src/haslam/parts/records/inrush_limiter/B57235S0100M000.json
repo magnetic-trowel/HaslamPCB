@@ -1,0 +1,148 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "B57235S0100M000",
+ "manufacturer": "TDK Electronics",
+ "class": "inrush_limiter",
+ "status": "research record",
+ "summary": "B57235S0100M000: NTC thermistor for inrush current, leaded disc, 10 ohm, 3 A, Radial, 5.0 mm pitch.",
+ "family": "TDK Electronics B57235 (S235), inrush current limiter",
+ "variants": [
+  {
+   "mpn": "B57235S0509M000",
+   "note": "own record"
+  },
+  {
+   "mpn": "B57235S0100M000",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24295b31c5073ea5cc63fe1b8574c551.pdf?productCode=C125457",
+   "revision": "2021-04-08",
+   "retrieved": "2026-12-25",
+   "sha256": "ae9fbb5b6929298d5e95fe11faf7c4c2bc7ad8ea771fe22d679b8b358f1615fc",
+   "note": "copy of the maker's sheet kept by LCSC under C125457"
+  }
+ ],
+ "package": {
+  "name": "Radial, 5.0 mm pitch",
+  "body_mm": [
+   9.5,
+   6.0,
+   14.0
+  ],
+  "pins": {
+   "1": "1",
+   "2": "2"
+  },
+  "src": "ds",
+  "loc": "p. 3 dimensions, largest body"
+ },
+ "params": {
+  "resistance_ohm": {
+   "typ": 10.0,
+   "cond": "25 C, zero power",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "resistance_tolerance_pct": {
+   "max": 20.0,
+   "min": -20.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "imax_A": {
+   "max": 3.0,
+   "cond": "continuous, r.m.s., 0 to 65 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "r_hot_ohm": {
+   "typ": 0.206,
+   "cond": "at imax_A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cload_max_uF": {
+   "max": 200.0,
+   "cond": "at cload_at_V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "cload_at_V": {
+   "typ": 230.0,
+   "cond": "AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dissipation_mW_K": {
+   "typ": 9.0,
+   "cond": "in air",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "time_constant_s": {
+   "typ": 60.0,
+   "cond": "cooling",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "temperature_min_C": {
+   "min": -55,
+   "cond": "climatic category 55/170/21",
+   "src": "ds",
+   "loc": "p. 2 general technical data, the first number of the category",
+   "method": "computed"
+  },
+  "temperature_max_C": {
+   "max": 170.0,
+   "cond": "climatic category",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "pd_W": {
+   "max": 1.8,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "curves": {
+  "cload_vs_voltage": {
+   "x": "V_V",
+   "y": "cload_uF",
+   "points": [
+    [
+     110,
+     800.0
+    ],
+    [
+     230,
+     200.0
+    ]
+   ],
+   "cond": "largest capacitance to charge at this r.m.s. mains voltage",
+   "method": "table",
+   "loc": "p. 3 table",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives pitch and diameter of the leads, no holes."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,132 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "1140-1R8M-RC",
+ "manufacturer": "Bourns",
+ "class": "inductor",
+ "status": "research record",
+ "summary": "1.8 µH ±20 % unshielded ferrite bobbin core self-leaded power inductor (Bourns 1140), 38.1 × 38.1 × 26.2 mm (height max), DCR 2 mΩ max, Isat at 5 % drop 80 A, Irms at 50 °C rise 34.5 A; table values only.",
+ "family": "Bourns 1140 (former J. W. Miller), high current choke, epoxy coated ferrite bobbin core, self-leaded",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bourns.com/docs/product-datasheets/1140_series.pdf",
+   "revision": "Bourns 1140 series data sheet",
+   "retrieved": "2026-12-25",
+   "sha256": "7cb8e0c74b7a1ccdff5cf3f21ae81db58bae88cf2849d86b35571b2a40275755"
+  }
+ ],
+ "package": {
+  "name": "radial (38.1 mm diameter, 1140)",
+  "body_mm": [
+   38.1,
+   38.1,
+   26.2
+  ],
+  "pins": {
+   "1": "winding terminal (pin numbering is this record's convention)",
+   "2": "winding terminal"
+  },
+  "src": "ds",
+  "loc": "p. 1 drawing: radial, self-leaded, diameter 38.1 mm max, height 26.2 mm max, lead spacing in column C of the table (body_mm: length and width or diameter twice, height maximum)"
+ },
+ "params": {
+  "inductance_uH": {
+   "typ": 1.8,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, L (µH)",
+   "cond": "1 kHz; no DC bias; tolerance ±20 %"
+  },
+  "inductance_tolerance_pct": {
+   "min": -20,
+   "max": 20,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Inductance, tolerance",
+   "cond": "1 kHz"
+  },
+  "inductance_test_frequency_kHz": {
+   "typ": 1,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, test condition of the inductance",
+   "cond": "test level not stated"
+  },
+  "dcr_mohm": {
+   "max": 2.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, DCR max",
+   "cond": "measuring temperature not stated"
+  },
+  "isat_A": {
+   "max": 80.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Isat",
+   "cond": "DC current at which the inductance falls 5 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_A": {
+   "max": 34.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Irms",
+   "cond": "DC current for a temperature rise of 50 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_5pct_A": {
+   "max": 80.0,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Isat",
+   "cond": "DC current at which the inductance falls 5 % from its initial (0 A) value, ambient temperature not stated"
+  },
+  "irms_50K_rise_A": {
+   "max": 34.5,
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Irms",
+   "cond": "DC current for a temperature rise of 50 °C, ambient temperature not stated; test board not stated"
+  },
+  "isat_drop_pct": {
+   "typ": 5,
+   "cond": "inductance drop that defines isat_A, from the zero-current value",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Isat"
+  },
+  "irms_rise_K": {
+   "typ": 50,
+   "cond": "temperature rise that defines irms_A",
+   "src": "ds",
+   "loc": "p. 1, specification table, row 1140-1R8M-RC, Irms"
+  },
+  "temperature_min_C": {
+   "min": -55.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  },
+  "temperature_max_C": {
+   "max": 105.0,
+   "src": "ds",
+   "loc": "p. 1 Special Features",
+   "cond": "operating temperature"
+  }
+ },
+ "curves": {},
+ "models": [],
+ "gaps": [
+  {
+   "key": "srf_MHz",
+   "reason": "Not published in the data sheet."
+  },
+  {
+   "key": "inductance_vs_current",
+   "reason": "The data sheet has no L against current figure."
+  },
+  {
+   "key": "loss_model",
+   "reason": "The data sheet gives no core-loss or AC-resistance data and no model."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Leaded part: the sheet gives the leads, no land pattern."
+  },
+  {
+   "key": "stock",
+   "reason": "Distributor stock was not looked up."
+  }
+ ]
+}
