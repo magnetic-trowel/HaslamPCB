@@ -41,14 +41,14 @@ def validate(spec, compact, loops):
     for net, row in spec["nodes"].items():
         if net not in compact:
             raise ValueError(f"identify switching node {net} in compact_nets")
-        if not isinstance(row,dict) or set(row)-{"observations","explore_width","explore_path"} != {
+        if not isinstance(row,dict) or set(row)-{"observations","explore_width","explore_path","explore_vias"} != {
                 "drive","corners","source","assumptions"}:
             raise ValueError("each switch net needs drive, corners, source and assumptions")
-        for key in ("explore_width","explore_path"):
+        for key in ("explore_width","explore_path","explore_vias"):
             if key in row and type(row[key]) is not bool:
                 raise ValueError(key+" must be a boolean")
-        if row.get("explore_path") and "observations" not in row:
-            raise ValueError("identify sensitive nets and followers before exploring replacement paths")
+        if (row.get("explore_path") or row.get("explore_vias")) and "observations" not in row:
+            raise ValueError("identify sensitive nets and followers before exploring replacement paths or vias")
         if "observations" in row:
             obs = row["observations"]
             if (not isinstance(obs,dict) or set(obs)!={"followers","victims","source","assumptions"}

@@ -463,6 +463,11 @@ def stage(snapshot, report, key, destination):
     if handoff["trial"]["kind"] in ("branch-width","branch-paired"):
         from .branch_width import available as branch_access
         available = branch_access(live,report,handoff)
+    if handoff["trial"]["kind"]=="branch-vias":
+        from .branch_vias import replay
+        node = replay(live,report,handoff)
+        available = available | {node}
+        compact = compact - {node}
     widths = _widths(live.board,request,available)
     edits, end, priority = _source_edits(text, widths, remove)
     counts = Counter(resize=len(widths))

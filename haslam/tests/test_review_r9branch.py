@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from haslam.review import assist,branch_path,branch_width
+from haslam.review import assist,branch_path,branch_vias,branch_width
 from haslam.review.__main__ import inspect
 from haslam.review.dc import Snapshot
 from haslam.review.stage import _source_edits,stage
@@ -19,7 +19,7 @@ from test_review_r8assist import EDGE
 cases = pytest.mark.parametrize
 
 
-def scene(tmp_path,extra=""):
+def scene(tmp_path,extra="",*,parallel=False,width=True):
     def route(text,n):
         return text[:-1]+f'(uuid "abc{n:05d}-abcd-1234-bcde-0123456789ab"))'
     def via(x):
@@ -34,7 +34,7 @@ def scene(tmp_path,extra=""):
         dict(board=dict(design_settings=dict(rules=settings)))))
     s = Snapshot(path)
     loads = {"V":{"A.1":1.,"B.1":-1.},"Z":{"C.1":-1.,"D.1":1.}}
-    node = dict(drive="main",explore_width=True,explore_path=True,
+    node = dict(drive="main",explore_width=width,explore_path=True,explore_vias=parallel,
                 observations=dict(victims=[],followers=[]))
     checks = dict(compact_nets=["V"],switching=dict(nodes={"V":node}))
     policy = assist.intent(s,loads,checks)
@@ -42,7 +42,8 @@ def scene(tmp_path,extra=""):
     report = inspect(s,loads,pitch=.5)
     report["checks_sha256"] = policy["checks_sha256"]
     report["checks"] = dict(compact_nets={"V":dict(compact=True)},
-        switching={"V":{"request":node}},loops={"main":{"drive":{"legs":[
+        switching={"V":dict(request=node,operating="run",corners=dict(run=dict(legs=[])))},
+        loops={"main":{"drive":{"legs":[
             dict(source="C.1",sink="D.1",net="Z")]}}})
     report["assist"] = dict(schema="haslam.review.assist/1",policy=policy,variants=[],pending=[])
     return s,report,policy
@@ -72,6 +73,46 @@ def test_replay_and_idempotence(tmp_path,module):
         assert "error" not in check
         if net=="V":
             assert check["loss_W"]<row["loss_W"]
+
+
+@cases("width",[True,False])
+def test_authorized_crossings_are_independent_and_both_share_current(tmp_path,width):
+    s,r,policy = scene(tmp_path,parallel=True,width=width)
+    options = list(branch_vias.proposed(s,r,policy))
+    assert len(options)==2
+    assert len(s.board.vias)==2
+    assert [len(item["request"]["geometry"]["vias"]) for item in options]==[2,4]
+    original = r["results"]["V"]
+    for i,trial in enumerate(options):
+        assert bool(trial["request"]["tracks"]) == width
+        # Recheck exact persisted geometry. No new proposal is authorized
+        # by simply recalculating the ID on a modified request.
+        saved = tmp_path/str(i)
+        stage_trial(s,r,trial,saved)
+        child = Snapshot(saved/"board.kicad_pcb")
+        result = child.solve("V",original["injection_A"],pitch=.25)
+        assert len(result["vias"]) == 4+2*i
+        assert max(abs(v[3]) for v in result["vias"]) < 1.
+        assert sum(v[4] for v in result["vias"]) < sum(v[4] for v in original["vias"])
+        altered = deepcopy(trial)
+        altered["request"]["geometry"]["vias"][0]["at"][1] += .001
+        with pytest.raises(ValueError,match="unverified switch transition"):
+            stage_trial(s,r,altered,tmp_path/"bad")
+    policy.pop("branch_vias_sha256")
+    assert list(branch_vias.proposed(s,r,policy))==[]
+
+
+def test_via_opt_in_does_not_override_locks_or_protected_copper(tmp_path):
+    s,r,p = scene(tmp_path)
+    assert not list(branch_vias.proposed(s,r,p))
+    node = r["checks"]["switching"]["V"]["request"]
+    node["explore_vias"] = True
+    p["branch_vias_sha256"] = digest({"V":node})
+    p["preserve_nets"] = ["V"]
+    assert not list(branch_vias.proposed(s,r,p))
+    p["preserve_nets"] = []
+    s.board.vias[0].locked = True
+    assert not list(branch_vias.proposed(s,r,p))
 
 
 @cases("module",[branch_path,branch_width])

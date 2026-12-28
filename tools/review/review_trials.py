@@ -195,7 +195,7 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer=None, exe=
     roles = assist.intent(source,loads,checks)
     if any(policy.get(k)!=roles.get(k) for k in (
             "compact_nets", "preserve_nets", "compact_declared",
-            "branch_widths_sha256", "branch_paths_sha256")):
+            "branch_widths_sha256", "branch_paths_sha256", "branch_vias_sha256")):
         raise ValueError("saved policy does not match the supplied roles")
     protected = policy["preserve_nets"]
     old = assembly(source,protected)

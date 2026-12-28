@@ -84,8 +84,11 @@ haslam-review --report run.json --variant all
   where a proposed pour would displace another rail.
 - With permission, add `"explore_width":true` inside the selected node for
   trials that widen a loaded switch branch. Add `"explore_path":true`
-  for a replacement path on a supported two-terminal branch. Path trials
-  need explicit `observations`. Keep deliberate necks, RF, controlled
+  for a replacement path on a supported two-terminal branch.
+  `"explore_vias":true` allows parallel through-vias with local access
+  tracks at loaded switch transitions. Check the actual currents at each
+  barrel after refill. A nearby idle via may do little. Via and path
+  trials need explicit `observations`. Keep deliberate necks, RF, controlled
   impedance, reference and sensitive copper in `preserve_nets`. Naming an
   observation alone does not protect a net from other edit types.
 - Read `costs_uW` as a screen. Proposed changes use resistance and area

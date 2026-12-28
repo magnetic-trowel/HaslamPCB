@@ -127,6 +127,9 @@ def intent(snapshot, loads, checks):
     paths = {k:v for k,v in nodes.items() if v.get("explore_path") is True}
     if paths:
         result["branch_paths_sha256"] = digest(paths)
+    vias = {k:v for k,v in nodes.items() if v.get("explore_vias") is True}
+    if vias:
+        result["branch_vias_sha256"] = digest(vias)
     return result
 
 
@@ -255,7 +258,7 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
             from . import commutate
             import shapely as sh
             try:
-                for trial in commutate.propose(snapshot,report,loads,policy,pitch):
+                for trial in commutate.propose(snapshot,report,loads,policy,pitch,skipped=response["skipped"]):
                     add(trial["kind"],trial["edit"],**{k:v for k,v in trial.items() if k not in ("kind","edit")})
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["pulse"] = str(exc)
@@ -329,6 +332,9 @@ def options(report):
             changed.add(item["branch"]["net"])
             row["branch"] = item["branch"]
             row["scope"] = "Permitted widened power branch. Verify node area, capacitance and return after refill."
+            if item["kind"]=="branch-vias":
+                row["scope"] = ("Parallel transition at current-carrying crossings. Verify barrel sharing, "
+                                "mask, return, charge and pickup on this saved copy.")
             if item["kind"]=="branch-path":
                 row["scope"] = ("Full branch replacement on a copy. Review all removals, tap, drill and "
                                 "clearance, then refill, check connectivity and remeasure switched copper.")

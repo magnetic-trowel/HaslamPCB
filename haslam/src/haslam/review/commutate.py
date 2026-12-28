@@ -63,6 +63,59 @@ def _corridors(snapshot, report, loads, pulses, order, compact, pitch):
     return wants
 
 
+def _fan(p,q,share,side):
+    """An asymmetric spreading region between two loaded electrodes.
+
+    Use the geometric mean of terminal size and path length as the trial
+    width. The existing width, obstacle contours, contacts and plane
+    connectivity still apply. Neither side is privileged.
+    """
+    line = sh.LineString([p.centroid,q.centroid])
+    terminal = math.sqrt(min(p.area,q.area))
+    depth = share*math.sqrt(terminal*line.length)/2
+    if depth < D._GRID:
+        return
+    return line.buffer(side*depth,single_sided=True).buffer(terminal/2)
+
+
+def _transfers(snapshot,report,wants,pulses,order,rails):
+    """Open part of a yielding sheet even if the entire corridor cuts it.
+
+    Keep original metal and a one-sided region linking active contacts.
+    A loaded barrel and its opposite-side pad can be endpoints too. Let
+    _donor check the union of cuts and _compose add a legal parallel via
+    in the released area. Re-solve all displaced sheets in the screen.
+    """
+    planes = {(z.net,z.layer) for z in snapshot.saved.layers
+              if z.net in rails and z.status=="saved_unverified"}
+    if not planes:
+        return
+    owners = {n for n,_ in planes}
+    layers = {l for _,l in planes}
+    ordered = sorted(order,key=lambda n:n in owners)
+    windows = defaultdict(list)
+    for n in rails:
+        if n in owners:
+            continue
+        states = [report["results"][n]]
+        if n in pulses:
+            states.append(pulses[n])
+        for state in states:
+            for l,p,q,share in R._contacts(snapshot,n,state):
+                if l in layers and (n,l) in wants:
+                    windows[n,l].append((p,q,share))
+    if not windows:
+        return
+    for side,kind in ((1,"pulse-left"),(-1,"pulse-right")):
+        clipped = dict(wants)
+        for (n,l),pairs in windows.items():
+            fans = [g for p,q,share in pairs if (g:=_fan(p,q,share,side)) is not None]
+            if fans:
+                existing = [g for net,g,_ in snapshot._shapes[l] if net==n]
+                clipped[n,l] = wants[n,l].intersection(sh.union_all(existing+fans))
+        yield kind,ordered,clipped
+
+
 def _donor(room, wants, order, cuts=None):
     claims = defaultdict(dict)
     pours = []
@@ -130,12 +183,15 @@ def _reserve_branch(snapshot, branch):
             shape = R._reserve(larger)
             solid[t.layer].append(shape)
             view._shapes[t.layer].append((t.net,shape,None))
+    if "geometry" in branch["request"]:
+        from .branch_vias import reserve
+        reserve(view,branch["request"]["geometry"],solid)
     added = 0.
     for layer,parts in solid.items():
         moved = sh.union_all(parts)
         net = branch["branch"]["net"]
         occupied = [g for n,g,_ in snapshot._shapes[layer] if n==net]
-        occupied += [g for _,g in snapshot._plated.get(layer,())]+list(snapshot._holes)
+        occupied += [g for _,g in view._plated.get(layer,())]+list(view._holes)
         added += moved.difference(sh.union_all(occupied)).area
         for other in branch["exposed_planes"]:
             existing = view.fills.get(other,{}).get(layer,())
@@ -169,8 +225,13 @@ def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses):
         item["exposed_planes"] = sorted(exposed.union(item["exposed_planes"]))
     else:
         view = reserved
-        item = dict(kind="branch-width",edit=branch["request"],nets=sorted(active),
+        item = dict(kind="branch-width",edit=dict(branch["request"]),nets=sorted(active),
                     exposed_planes=sorted(exposed))
+    if "geometry" in branch["request"]:
+        item["kind"] = "branch-vias"
+        if paired:
+            for kind,group in branch["request"]["geometry"].items():
+                item["edit"]["geometry"].setdefault(kind,[]).extend(group)
     item.update(branch=branch["branch"],pending=branch["pending"])
     return view,item,area
 
@@ -205,11 +266,11 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
                  estimated_charge_W=charge, estimated_layout_W=dc+pulse+charge,
                  model="Trial screen using sheet resistance ratios per pulse leg and node area ratio. "
                        "Rerun projected AC and capacitance after actual refill.")
-    for p in trial["edit"]["geometry"].get("pours", []):
+    for p in trial["edit"].get("geometry",{}).get("pours", []):
         p["board_clearance"] = True
     return trial
 
-def propose(snapshot, report, loads, policy, pitch):
+def propose(snapshot, report, loads, policy, pitch, *, skipped=None):
     """Make a full envelope and a held-node alternative with a common input."""
     switched = report["checks"]["switching"]
     if len(switched)!=1:
@@ -236,26 +297,43 @@ def propose(snapshot, report, loads, policy, pitch):
     room = D._Room(snapshot, set(rails), board_clearance=True)
     widths, width_cuts = R._released_widths(snapshot,report,set(rails),fixed,compact)
     seen = set()
+    def screened(view,item,growth=0.):
+        try:
+            trial = _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch,growth)
+            key = digest(trial["edit"])
+            if key not in seen:
+                seen.add(key)
+                yield trial
+        except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
+            if skipped is None:
+                raise
+            skipped[item["kind"]] = str(exc)
     if obs["request"].get("explore_width"):
         from .branch_width import propose as branches
         for branch in branches(snapshot,report,policy):
             view,item,growth = _joint(snapshot,branch,rails,wants,report,fixed,compact,pulses)
-            seen.add(digest(item["edit"]))
-            yield _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch,growth)
-    for kind, selected in (("pulse-envelope", order), ("pulse-held", rails), ("pulse-share", order)):
+            yield from screened(view,item,growth)
+    if obs["request"].get("explore_vias"):
+        from .branch_vias import proposed
+        for branch in proposed(snapshot,report,policy):
+            view,item,growth = _joint(snapshot,branch,rails,wants,report,fixed,compact,pulses)
+            yield from screened(view,item,growth)
+    def alternatives():
+        yield "pulse-envelope", order, wants
+        yield "pulse-held", rails, wants
+        yield "pulse-share", order, wants
+        yield from _transfers(snapshot,report,wants,pulses,order,rails)
+    for kind, selected, regions in alternatives():
         cuts = dict(width_cuts)
-        donor = _donor(room,wants,selected,cuts if kind=="pulse-share" else None)
+        share = kind not in ("pulse-envelope","pulse-held")
+        donor = _donor(room,regions,selected,cuts if share else None)
         built = R._compose(snapshot, report, rails, widths, cuts, donor,
                            compact.intersection(selected), "paired", ({},{}), pulsed=pulses)
         if not built:
             continue
         view, item = built
         item["kind"] = kind
-        key = digest(item["edit"])
-        if key in seen:
-            continue
-        seen.add(key)
-        yield _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch)
+        yield from screened(view,item)
 
 
 def prioritize(variants):

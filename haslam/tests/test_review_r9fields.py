@@ -18,6 +18,22 @@ from test_review_r8reinforce import wire
 from test_review_r9switching import specimen, stimulus
 
 
+def test_directional_spread_tracks_current_and_contact_rotation():
+    from haslam.review.commutate import _fan
+    from shapely import Point
+    from shapely.affinity import rotate
+    p,q = Point(0,0).buffer(.35), Point(15,0).buffer(.5)
+    a = _fan(p,q,1.,1)
+    b = _fan(p,q,1.,-1)
+    assert a.centroid.y>0>b.centroid.y
+    assert a.area == pytest.approx(b.area)
+    assert a.symmetric_difference(_fan(q,p,1.,-1)).area < 1.e-9
+    assert _fan(p,q,.5,1).area < a.area
+    assert _fan(p,p,1.,1) is None and _fan(p,q,0.,1) is None
+    turn = lambda g: rotate(g,22.5,origin=(0,0))
+    assert turn(a).symmetric_difference(_fan(turn(p),turn(q),1.,1)).area < 1.e-9
+
+
 def test_dc_pulse_and_current_density_reuse_a_mesh(tmp_path):
     path,loads = specimen(tmp_path)
     snap = Snapshot(path)

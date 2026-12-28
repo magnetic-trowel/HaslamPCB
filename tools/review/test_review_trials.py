@@ -490,7 +490,7 @@ class TrialHost(unittest.TestCase):
         self.assertEqual(new,dict(count=1,example_mm=[[4.,1],[10.,1]]))
 
     def test_report_cannot_authorize_additional_switch_branch_edits(self):
-        for key in ("branch_widths_sha256","branch_paths_sha256"):
+        for key in ("branch_widths_sha256","branch_paths_sha256","branch_vias_sha256"):
             with self.subTest(key=key):
                 report = deepcopy(self.report)
                 policy = report["assist"]["policy"]
