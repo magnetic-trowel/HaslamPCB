@@ -248,7 +248,7 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
                   r'\bATF1[56]|\bGAL\d|\bPAL\d|\bAGL\d|\bA3P\d|\bT20F|\bTi60|\bCCGM|\bS5933|\bXC4\d{3}')),
     ('mcu', rx(r'\bSTM32|\bSTM8|\bATMEGA|\bATTINY|\bATXMEGA|\bAVR\d{2,3}[A-Z]{2}|\bAT90|\bPIC1\d|\bPIC2\d|\bPIC_\d|\bdsPIC|\bRP2040|\bRP2350|'
                  r'\bESP32(?!-[A-Z0-9]+-(MINI|WROOM|WROVER))|\bESP8266|\bnRF5\d|\bnRF9\d|\bSAM[DEGLCV]\d|\bATSAM|\bMCF52|\bCH55\d|\bCH32V|\bEFM32|'
-                 r'\bEFR32|\bGD32|\bPIC32|\bMSPM0|\bMCIMX\d|\bLPC\d{3,4}|\bMSP430|\bCY8C|\bMKL\d|\bMK\d{2}|\bK\d{2}F|\bR7FA|\bRA[246][A-Z]\d|\bTM4C|\bF1C100|\bT113|'
+                 r'\bEFR32|\bEFM8|\bAT89|\bGD32|\bPIC32|\bMSPM0|\bMCIMX\d|\bLPC\d{3,4}|\bMSP430|\bCY8C|\bMKL\d|\bMK\d{2}|\bK\d{2}F|\bR7FA|\bRA[246][A-Z]\d|\bTM4C|\bF1C100|\bT113|'
                  r'\bZ80|\bW806|\bCC2(?!5[029]\d)\d{3}|\bCC13\d{2}|\bCC26\d{2}|\bAPM32|\bMIMXRT|\bIMXRT|\bi\.MX|\bSTM32H|\bMyra|\bBM1362|\bmicrocontroller')),
     ('memory', rx(r'\bXC17[0-9S]\d|\bXCF\d{2}[SP]|\bW25[QNX]\d|\bMX25|\bMX66|\bS25FL|\bIS25|\bGD25|\bAT25|\bAT24|\b24C\d|\b24AA|\b24LC|\bM24C|\bM24\d|\b93C\d|\bMT4[17]|\bMT48|'
                     r'\bMT29|\bMT25|\bMT60|\bMT53|\bIS6[1-6]|\bIS4[2-6]|\bIDT61|\bSST\d{2}|\bAPS6404|\bS27K|\beMMC|\bMB85|\bFM25|\bFM24|'
@@ -301,7 +301,7 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
                                r'\bLT3(?!0(0[7-9]|[1-9]\d))\d{3}|\bLT1373|\bLT1930|\bLT1935|\bMAX1503\d|\bMAX1750\d|\bMIC2(?!9)\d{4}|\bMIC28\d{3}|\bNCP3\d{3}|\bADP2\d{3}|\bADP1[68]\d{2}(?!\d)|'
                                r'\bST1S\d|\bL5973|\bBD9\w+|\bSC4\d{2}|\bJW5\d|\bETA\d{4}|\bLM27313|\bLM2731|\bLM2735|\bMCP16\d{2}|\bNCP1402|'
                                r'\bBL8530|\bCE8301|\bRT9266|\bHT77\d\d|\bACT4\d{3}|\bSGM61\d{2}|\bLM5\d{3}|\bLM3478|\bMAX1724|\bMIC2250|'
-                               r'\bME2108|\bME2188|\bXC9[1-3]\d{2}|\bXC63[67]\d|\bLT8364|\bLM25119|\bTPS55340|\bLM2842|\bLM2853|\bAP3211|\bMIC28517|\bR7\d{3}|\bbuck\b|\bboost\b|'
+                               r'\bHT746\d|\bME2108|\bME2188|\bXC9[1-3]\d{2}|\bXC63[67]\d|\bLT8364|\bLM25119|\bTPS55340|\bLM2842|\bLM2853|\bAP3211|\bMIC28517|\bR7\d{3}|\bbuck\b|\bboost\b|'
                                r'step.?down|step.?up|switching regulator|\bDC-?DC\b|DC/DC')),
     # TLV7: TI's TLV70x/TLV73x-TLV76x LDOs, but TLV7011-TLV7044 are comparators (opendrone whoop TLV7031
     # made its push-pull output /OSD_SYNC a rail)
@@ -703,7 +703,7 @@ IDENTITY_FILE = Path(__file__).with_name('part_kinds.json')
 # the IC subtypes a datasheet-library identity admits as a refinement of its own subtype (a switching regulator the
 # name rules call a module, PMIC or charge pump is still one)
 IDENTITY_ADMITS = {'regulator_switching': ('regulator_switching', 'regulator_module', 'pmic', 'charge_pump'),
-                   'charger': ('charger', 'pmic')}
+                   'charger': ('charger', 'pmic'), 'gate_driver': ('gate_driver', 'motor_driver')}      # (DRV8300: gates of a motor's bridge)
 
 
 @lru_cache(maxsize=1)
@@ -724,21 +724,29 @@ def library_identity(part: Part) -> dict | None:
 
 
 def ic_subtype(part: Part) -> tuple[str | None, str, list]:
-    """(subtype, what named it, evidence) for a part read as an IC: named_subtype. Where the facts state another part than the board names: what its
-    record is (haslam.parts.identity.kind_of), which a naming rule on the stated number may refine; else what that rule says; else the board's."""
-    if not part.filed or MODULE_LIB.search(part.lib_id):
+    """(subtype, what named it, evidence) for a part read as an IC: what the record of its part number is (haslam.parts.identity.kind_of), which a naming
+    rule may refine; else what the rules say (named_subtype); else, where the facts state another part than the board names, the board's."""
+    if MODULE_LIB.search(part.lib_id):
         return named_subtype(part)
-    number = stated_number(part)
-    sub, name, evs = named_subtype(part, number)
+    number = part_number_text(part)
+    sub, name, evs = named_subtype(part, number if part.filed else None)
     rec = identity.kind_of(number)
+    refines = lambda rsub: bool(sub) and (rec.coarse or sub in IDENTITY_ADMITS.get(rsub, (rsub,)))
+    if not part.filed:
+        rsub = rec.subtype if rec and rec.kind in ('ic', 'module') else None
+        if not rsub or part.npads == 0 or subtype_veto(part, rsub):
+            return sub, name, evs
+        evs = evs + [ev('table', f"record {rec.who}: {rsub}", STRONG)]
+        if refines(rsub):
+            return sub, name, evs
+        return rsub, rec.who, evs + ([ev('table', f"'{name}' also reads as {sub}", -MODERATE)] if sub else [])
     if rec:
         kind, rsub, who = rec.kind, rec.subtype, rec.who
         if kind not in ('ic', 'module'):
             return (rsub if rsub == 'esd_array' else None), who, [ev('table', f"record {who}", STRONG)]
         if rsub:
-            refines = bool(sub) and (rec.coarse or sub in IDENTITY_ADMITS.get(rsub, (rsub,)))
-            evs = [e for e in evs if e.weight > 0 and refines] + [ev('table', f"record {who}: {rsub}", STRONG)]
-            return (sub, name, evs) if refines else (rsub, who, evs)
+            evs = [e for e in evs if e.weight > 0 and refines(rsub)] + [ev('table', f"record {who}: {rsub}", STRONG)]
+            return (sub, name, evs) if refines(rsub) else (rsub, who, evs)
     if sub:
         return sub, name, evs
     sub, name, evs = ic_subtype(part.as_filed())
@@ -802,8 +810,12 @@ def stated_number(part: Part) -> str:
 def part_number_text(part: Part) -> str:
     """Value and part-number fields only: no footprint name, Description or datasheet, whose
     pitches, body sizes, current ratings and input ranges ('P0.5mm', '3.9x4.9mm', '1.8A',
-    'VIN 0.5-5.5 V') are not an output voltage. The part number the facts state, where they do, and nothing else."""
-    return stated_number(part) or ' '.join([part.value] + [str(part.fields[k]) for k in PART_NUMBER_FIELDS if part.fields.get(k)])
+    'VIN 0.5-5.5 V') are not an output voltage. A field that names another part than a recorded one in the value is
+    left out (identity.names_another). The part number the facts state, where they do, and nothing else."""
+    if number := stated_number(part):
+        return number
+    texts = [str(part.fields[k]) for k in PART_NUMBER_FIELDS if part.fields.get(k)]
+    return ' '.join([part.value] + [t for t in texts if not identity.names_another(part.value, t)])
 
 
 # negative-output linear regulators (datasheets: TI TPS723xx and TPS7A30/33, ADI LT1964, LT3090, LT3015 and ADP7182,
@@ -1018,7 +1030,7 @@ def _classify(part: Part) -> tuple[str, str | None, float, list]:
         add('ferrite', 4.0, ev('value', f"value '{val}' names a bead", 4.0))
         sc['inductor'] -= 1.5
     fq = V.frequency(val)
-    if fq is not None and re.search(r'hz|\dk\d|\dM\b', val, re.I):
+    if fq is not None and re.search(r'hz', val, re.I) or fq is not None and part.npads <= 4 and re.search(r'\dk\d|\dM\b', val, re.I):          # ('2k2' of a resistor array)
         add('crystal', 1.0, ev('value', f"value '{val}' reads as {V.si(fq, 'Hz')}", 1.0))
         add('oscillator', 0.6, ev('value', f"value '{val}' reads as {V.si(fq, 'Hz')}", 0.6))
     # pins
@@ -1074,13 +1086,17 @@ def _classify(part: Part) -> tuple[str, str | None, float, list]:
         add('graphic', 1.0, ev('attr', 'board_only with no pads', 1.0))
     # IC subtype: a part number that names a regulator, MCU, ... is itself evidence of an IC
     isub, imatch = _ic_subtype(part)
+    rec = identity.kind_of(part_number_text(part))
+    coarse = bool(rec) and rec.coarse and imatch == rec.who
     if isub == 'esd_array':
         add('diode', 2.5, ev('table', f"ESD array part number '{imatch}'", 2.5))
         sub['diode'] = ('esd_array', 9.0)
         sc['ic'] -= 2.0
     elif isub == 'reference' and n_act >= 2:
         add('ic', 3.0, ev('table', f"voltage reference part number '{imatch}'", 3.0))
-    elif isub and n_act >= 3 and not (sc.get('module', 0) >= 3.0 and isub in ('mcu', 'rf')):
+    elif isub and n_act >= 3 and not (sc.get('module', 0) >= 3.0 and isub in ('mcu', 'rf')) and not (
+            coarse and any(e.kind in ('value', 'field') and w > 0 for k, w in sc.items() if k != 'ic' for e in evs[k]) or
+            coarse and any(e.kind == 'refdes' for e in evs.get('connector', ()))):          # (a microphone is a sensor too; the title 'HLW8032 Click' on a socket's J2)
         add('ic', 1.5, ev('table', f"part number '{imatch}' ({isub})", 1.5))
     if sc.get('mounting_hole', 0) >= 3.5 and part.npads <= 1 or (sc.get('mounting_hole', 0) >= 3.5 and
                                                                   len({p.net for p in part.pins}) <= 1):

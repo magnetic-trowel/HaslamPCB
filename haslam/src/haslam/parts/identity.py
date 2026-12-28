@@ -191,7 +191,7 @@ def same(a,b):
 def own(number,value,fields=(),lib_id=''):
     """Whether `number` is the part that the board names already: every number in the value is it, or only the family that it is of (LM2596); where the
     value has none or a family, those of the part-number fields, then those that the footprint spells. Beside it a word that the library does not
-    know may stand (MCP1703T-3302 LDO 72dB-PSRR); a second part that it knows (BQ24298 / BQ24195L) makes the number a choice."""
+    know may stand (MCP1703T-3302 LDO 72dB-PSRR); a second part that it knows (1N5819/SS14) makes the number a choice."""
     number = str(number)
     if plain(number) in {plain(t) for t in (value,*fields) if t}-{''}:
         return True
@@ -234,6 +234,25 @@ def records_of(text):
         return tuple(map(library.load,paths))
     hit = best_match(lookuptable.candidates(text),lambda e:e['match'],text) if text else None
     return (library.load(board.ROOT/f"{hit['name']}.json"),) if hit else ()
+
+
+@lru_cache(maxsize=65536)
+def names_another(value,text):
+    """Whether a field's text names a recorded part of another kind than the one that the board's value names: a library symbol copied from another part
+    keeps that one's number in a field (DS90LV027AQMA in the value, REF5030AID in 'Part Number'; IRLML2803 and MMBT2222AT). Two parts of one kind are
+    equivalents, and the field may say more than the value (LM1117 with AMS1117-3.3: its output voltage). A value that starts with a quantity
+    (10u 50V X7R TPS56637 VIN) names the part that this one serves, not itself."""
+    first = (value or '').split()
+    if not first or not any(names_a_part(w) for w in (first[0],*WORD.findall(first[0]))):
+        return False
+    mine,other = records_of(value),records_of(text or '')
+    if not mine or not other or {r['mpn'] for r in mine}&{r['mpn'] for r in other}:
+        return False
+    words = lambda t:[plain(w) for x in t.split() for w in dict.fromkeys((x,*WORD.findall(x))) if names_a_part(w)]     # D_BAT54C: also BAT54C
+    if any(a.startswith(b) or b.startswith(a) for a in words(value) for b in words(text)) or any(re.search(r['match'],text) for r in mine if r.get('match')):
+        return False
+    a,b = ((k.kind,k.subtype) if (k := kind_of(t)) else None for t in (value,text))
+    return a!=b if a is None or b is None else a[0]!=b[0] or None not in (a[1],b[1]) and a[1]!=b[1]
 
 
 def orders_of(records):

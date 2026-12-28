@@ -121,20 +121,20 @@ Anything else (a bool, a string, NaN, another length) raises `FactsError` naming
 
 ## A4b. Core sources: `parts.<ref>.core*`
 
-An IC of a clocked class (`excite/sources.DIGITAL`, or a radio) and a clocked module get one transient "core" source per supply rail (`excite/sources.add_all`): a current step I with edge t and repetition f, priced by `supply.peak` and the pickup observers. Its ledger parameters (`excite/params.py:generic`, subject `core:<ref>:<rail>`) read:
+An IC with a clocked core (`excite/sources.clocked`: a processor, an FPGA, a radio; a synchronous memory, a converter, a USB bridge, a CAN controller or a PHY whose pins, crystal or part number show a clock; an isolator with a DC/DC converter inside; a PHY that shows nothing and is no line driver, noted as assumed), an IC whose facts give a core, and a clocked module get one transient "core" source per supply rail (`excite/sources.add_all`): a current step I with edge t and repetition f, priced by `supply.peak` and the pickup observers. Its ledger parameters (`excite/params.py:generic`, subject `core:<ref>:<rail>`) read:
 
 | Parameter | Fact (value form A4a) | Without the fact |
 |---|---|---|
-| — | `parts.<ref>.core: false` | the part has no core source (a passive I²C switch, a level shifter): `add_all` skips it and notes it in `assumptions` |
+| — | `parts.<ref>.core: false` | the part has no core source: `add_all` skips it and notes it in `assumptions`. Gates, analog switches, level shifters, I²C switches and port expanders, reset supervisors, serial and static memories and line transceivers have none without it. The clock that reaches a serial or quad memory is a `clk:` source whatever role its net has; `core: true` or any `core_*` value gives a part one |
 | `I_A` | `parts.<ref>.core_I_A`: the core's current step on each supply rail | class value I₀ (`sources.DYNAMIC`: 10 mA generic, 50 mA MCU, `MODULE_I` 50 mA) x/3 .. x3 |
 | `t_i_s` | `parts.<ref>.core_t_s`: the step's edge | class t₀ /2 .. x3 |
-| `f_sw_Hz` | `parts.<ref>.core_f_Hz`: the step's repetition (core clock) | class 50 MHz (`CORE_F`) /2 .. x2 |
+| `f_sw_Hz` | `parts.<ref>.core_f_Hz`: the step's repetition (core clock) | class 50 MHz (`CORE_F`) /2 .. x2; the oscillator of an isolator with a converter inside where its record states it |
 
 A stated supply draw `parts.<ref>.I_A` (an average) does not bound the core's current step: a clocked core's edge currents are far above its mean draw, so a cap by `I_A` (tried in 6379503) understated supply noise on every board that states `I_A`, and was removed. Only `core_I_A` (with `core_t_s`, `core_f_Hz`) or `core: false` replace the class value; the parameter's `basis` names the fact (source `intent`) or the class value (source `prior`).
 
 Parts whose supply draw, core source or cell current rests on a class prior: `python -m haslam.intent priors BOARD [--intent F] [--json]` (`haslam.excite.prior_parts.parts_on_priors`; the same ledger the evaluator builds, no field solve), one line per part with the fact key that would replace the prior.
 
-Measured on bme280-array (routed board A1 s0, `evaluate --no-cells`; F48), the TCA9548A U4's core source and its worst `supply.peak` on +1V8:
+Measured on bme280-array (routed board A1 s0, `evaluate --no-cells`; F48), the TCA9548A U4's core source and its worst `supply.peak` on +1V8 (the first row is from before `clocked`: an I²C switch now has no core source without a fact):
 
 | U4 facts | core I (source) | `supply.peak` from core:U4 | worst `supply.peak` of the board | U4 T_j |
 |---|---|---|---|---|

@@ -319,6 +319,21 @@ def test_the_boards_own_number_changes_nothing():
     from haslam.parts import identity as I
     assert not I.own("XL1509-3.3E1", "XL1509-5.0E1") and not I.own("1N5819", "1N5819/SS14") and not I.own("LM2596S-5.0", "LM2596")
     assert I.own("LM2596S-5.0", "LM2596", ["LM2596S-5.0"])
+    assert I.own("MCP1703T-3302", "MCP1703T-3302 LDO 72dB-PSRR")
+
+
+def test_a_controller_that_only_its_record_names_is_recognised_from_the_boards_own_text():
+    """No naming rule knows it; the class of its record does, for the board's own text as for a stated number."""
+    from haslam.circuit.netlist import Netlist
+    from haslam.circuit.roles import named_subtype
+    from haslam.parts import identity as I, library
+    part = lambda number: Netlist.from_board(_buck(number)).parts["U1"]
+    numbers = [library.load(p)["mpn"] for p in sorted((library.ROOT / "controller").glob("*.json"))[::60]]
+    unnamed = [n for n in numbers if " " not in n and (I.kind_of(n) or ("", ""))[1] == "regulator_switching" and named_subtype(part(n))[0] is None]
+    assert unnamed
+    for number in unnamed:
+        kind, cells, nodes, rows, _ = _shape(_buck(number))
+        assert kind == ("ic", "regulator_switching") and cells and nodes == ["SW"] and not rows, number
 
 
 def test_a_sample_of_all_controller_records_keeps_or_makes_the_cell():
@@ -376,6 +391,15 @@ def test_a_stated_converter_that_contradicts_its_circuit_is_told(number, what):
     assert cells == ["buck"]
     told = [r["basis"] for r in rows if "the cell is kept, so the number or the circuit is wrong" in r["basis"]]
     assert bool(told) == bool(what) and (not what or f"says {what}, the board's circuit around it is a buck cell" in told[0])
+
+
+def test_the_function_word_of_a_board_record_does_not_outvote_a_kind_that_the_text_names():
+    from circuit_fixtures import board, fp
+    from haslam.circuit import brief
+    from haslam.parts import identity as I
+    pins = [("1", "SD", "SD", "output"), ("2", "+3V3", "VDD", "power_in"), ("3", "GND", "GND", "power_in"), ("4", "SCK", "SCK", "input"), ("5", "WS", "WS", "input")]
+    part = lambda ref, value: next(iter(brief.build(board([fp(ref, value, "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm" if ref == "MK1" else "", pins)]), facts=False)["parts"].values()))
+    assert (I.kind_of("ICS-43434").subtype, I.kind_of("ICS-43434").coarse) == ("sensor", True) and part("MK1", "ICS-43434")["kind"] == "microphone"
 
 
 @pytest.mark.parametrize("number, turned", (("TPS61023DRLR", True), ("MT3608", True), ("TPS61088RHLR", True), ("TPS62130", False), ("NOPART99", False)))
