@@ -11,7 +11,7 @@ from . import arcs
 
 def links(pc, net, pads, tracks, spec, cfg, inj):
     """Grow one group per terminal. All supporting copper must exist in this candidate."""
-    from .copper_opt import barrels_for, doubling
+    from .copper_opt import LINK_VIAS, barrels_for, doubling
     from .stage_fill import HeldFill
     sp = pc.sp
     held = HeldFill(sp, pc.fills)
@@ -47,7 +47,7 @@ def links(pc, net, pads, tracks, spec, cfg, inj):
             opposite = [g for l, g in copper.items() if l != layer and (inside or l in fills or layer in fills)]
             if not opposite:
                 continue
-            limit = barrels_for(abs(inj[token]) * spec["amps"], d, spec)
+            limit = barrels_for(abs(inj[token]) * spec["amps"], d, spec, LINK_VIAS)
             x, y = pad.centroid.coords[0]
             x0, y0, x1, y1 = pad.bounds
             if inside:

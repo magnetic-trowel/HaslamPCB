@@ -369,6 +369,7 @@ def test_a_second_via_close_by_does_not_stop_the_net(board):
 def test_a_via_within_its_share_or_without_current_asks_for_no_more(board):
     obj = planner(opposite_side(board), dict(nets={"VIN": LIMITS}))
     assert not _row(obj, {})[1]
+    assert not _row(obj, {(119., 106.): .5})[1]
     assert not _row(obj, {(119., 106.): 5.}, dict(max_parallel_vias=1))[1]
 
 

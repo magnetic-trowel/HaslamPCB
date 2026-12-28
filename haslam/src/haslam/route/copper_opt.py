@@ -22,7 +22,7 @@ from . import arcs
 
 
 GAP = 0.1              # mm: raster of the search for single sites between obstacles
-LINK_VIAS = 4          # vias offered per junction when the current alone asks for fewer (more copper in parallel)
+LINK_VIAS = 4          # vias offered from a pad to a parallel plane when the current alone asks for fewer
 
 
 def _positive(value, field, zero=False):
@@ -389,12 +389,12 @@ def _direct(pc, ts, items, pads, spec, vias):
             return
 
 
-def barrels_for(amps, drill, spec):
+def barrels_for(amps, drill, spec, least=1):
     """Through vias to offer a current of `amps` between two layers, the existing one included: the policy's own
-    max_parallel_vias, else the count the current needs (critical_physics.vias_needed) and at least LINK_VIAS. An
+    max_parallel_vias, else the count the current needs (critical_physics.vias_needed) and at least `least`. An
     offer, not a verdict: the sheet solve prices every row with the holes it cuts, and keeps the cheapest."""
     from .critical_physics import vias_needed
-    return spec.get("max_parallel_vias") or max(LINK_VIAS, vias_needed(amps, drill))
+    return spec.get("max_parallel_vias") or max(least, vias_needed(amps, drill))
 
 
 def doubling(rows, legal):
@@ -417,8 +417,8 @@ def _arrays(pc, own, pieces, vias, flows, spec):
     own: {layer: the net's copper} of the candidate; flows: {(x, y): A} each via carries. A new via's whole land lies
     in the same pieces of copper as the via it relieves, on at least two of the layers that via joins, so it needs no
     stub, whatever meets there: two track ends, several, or one and a pour. No via-in-pad assumption.
-    Spacing is tested on all layers and between the prospective holes. A via that carries no more than one barrel's
-    share asks for none, so a second pass adds nothing to a row."""
+    Spacing is tested on all layers and between the prospective holes. A via that carries no more than one barrel
+    may asks for none: neither a board's many lightly loaded vias nor a second pass over a row grows more."""
     from .stage_fill import HeldFill
     if any(v.locked for v in vias):
         return
