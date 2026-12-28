@@ -40,6 +40,18 @@ changes might help. Ask for one next step or compare several alternatives.
 The program can stage a separate board. Refill pours and verify native design
 rules and mechanics in an editor before accepting a change.
 
+With known currents and critical nets, use the [load and check format](plugins/haslam/skills/review-pcb/references/checks.md).
+
+```sh
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --assist > run.json
+haslam-review --report run.json --next
+```
+
+The saved report keeps the detailed measurements local. The agent can
+ask for a single action, a competing proposal or every measured trade-off.
+See [the comparison with unaided edits and human layouts](docs/research/physics/review-r8.md)
+for the accuracy, runtime and limits of the screen.
+
 ### Run the full design pipeline
 
 You need Ubuntu 22.04 or 24.04 on a 64-bit Intel or AMD computer. On anything else, use [Docker](#docker).

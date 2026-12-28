@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Read only model sessions. Only JSON requests go back to the local editor.
-param([Parameter(Mandatory)][string]$Folder, [int]$Workers=3)
+param([Parameter(Mandatory)][string]$Folder, [ValidateRange(1,16)][int]$Workers=3, [switch]$SingleTurn)
 $ErrorActionPreference='Stop'
 $homeDir=(Resolve-Path -LiteralPath $Folder).Path
 $exe=(Get-Command codex -CommandType Application|Select-Object -First 1).Source
@@ -9,6 +9,10 @@ $exe=(Get-Command codex -CommandType Application|Select-Object -First 1).Source
     $worker=$_
     $manifest=Get-Content -Raw -LiteralPath (Join-Path $using:homeDir '../manifest.json') | ConvertFrom-Json
     $base=$using:homeDir
+    if ($using:SingleTurn) {
+        $digests=Get-Content -Raw -LiteralPath (Join-Path $base '../digests.json') | ConvertFrom-Json -AsHashtable
+        if ($manifest.Count -ne $digests.Count) {throw 'mismatched input set'}
+    }
     $app=$using:exe
     $OutputEncoding=[Text.UTF8Encoding]::new($false)
     while (!(Test-Path -LiteralPath "$base/STOP")){
@@ -20,6 +24,7 @@ $exe=(Get-Command codex -CommandType Application|Select-Object -First 1).Source
             $index=[array]::IndexOf($manifest,$key)
             if ($index -lt 0 -or ($index % $using:Workers) -ne ($worker-1)){continue}
             $step=[int]$Matches[2]
+            if($using:SingleTurn -and $step -ne 1){throw 'unexpected followup in single-turn trial'}
             $work="$base/$key.$step"
             [IO.File]::Move($f.FullName,"$work.in")
             if (![IO.File]::Exists("$work.in")){continue}
@@ -30,7 +35,11 @@ $exe=(Get-Command codex -CommandType Application|Select-Object -First 1).Source
             $clock=[Diagnostics.Stopwatch]::StartNew()
             $response=@{duration=0;error='no final answer'}
             try {
-                $request=[IO.File]::ReadAllText("$work.in")
+                $inputBytes=[IO.File]::ReadAllBytes("$work.in")
+                if($using:SingleTurn -and [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($inputBytes)) -ne $digests[$key]){
+                    throw 'brief content changed'
+                }
+                $request=[Text.UTF8Encoding]::new($false,$true).GetString($inputBytes)
                 $common=@('exec','--skip-git-repo-check','--no-subagents','--no-read-memories','--web-search','disabled','-s','read-only','-m','gpt-6.3-astra','--effort','medium','-c','features.shell_tool=false','--json','-')
                 if($step -gt 1){
                     $thread=[IO.File]::ReadAllText("$dir/thread")
@@ -59,6 +68,9 @@ $exe=(Get-Command codex -CommandType Application|Select-Object -First 1).Source
             Set-Location -LiteralPath $base
             break
         }
-        if(!$worked){Start-Sleep -Milliseconds 750}
+        if(!$worked){
+            if($using:SingleTurn){break}
+            Start-Sleep -Milliseconds 750
+        }
     }
 } -ThrottleLimit $Workers

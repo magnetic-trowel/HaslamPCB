@@ -1,7 +1,8 @@
 # Haslam Review development
 
-See [R7](review-r7.md) for the standalone workflow, paired Astra 6.3
-campaign and the separate replay of requested placements.
+Start with [R8](review-r8.md) for the current offline workflow, the
+matched editing and placement studies, and independent field checks.
+See [R7](review-r7.md) for the original routed starting set.
 
 ## R1.1 — Saved copper
 
@@ -183,3 +184,14 @@ The [Astra 6.3 roadmap](review-r7-plan.md) separates whole-board authoring
 from shared-draft editing and specifies the comparison against unassisted
 and human layouts. Replay the R6 electrical diagnostic with
 `python tools/review/audit_r6.py PATH/TO/R6-boards.zip`.
+
+## R7 and R8
+
+The [144-session R7 study](review-r7.md) tested placement and authoring.
+The [R8 plan](review-r8-plan.md) separates circuit interpretation, placement,
+precision editing and comparison. See the [R8 results](review-r8.md),
+[replay instructions](../../../tools/review/campaign/R8.md) and
+[independent DC audit](../../../tools/review/campaign/fv8-results.md).
+The [review skill](../../../plugins/haslam/skills/review-pcb/SKILL.md)
+and [standalone reviewer](../../../tools/review/README.md) are the
+user-facing entry points.
