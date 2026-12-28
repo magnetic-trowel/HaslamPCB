@@ -202,5 +202,8 @@ def trouting(board, workdir, *, cpu_s, setups=4, jobs=1, log=print):
                seconds=round(sum(r["seconds"] for r in steps), 2), cpu_s=round(sum(r["cpu_s"] for r in steps), 2), summary=summary)
     res["board"] = str(out) if out.exists() and not res["rc"] else None
     res["ok"] = res["board"] is not None
+    if not res["ok"]:       # its own last word when it failed; else no setup ended within the budget
+        said = [ln for ln in lg.read_text(errors="replace").splitlines() if ln.strip()]
+        res["error"] = said[-1][:300] if res["rc"] and said else "no setup ended within the budget"
     log(f"trouting: rc={res['rc']} {res['seconds']:.0f} s wall, {res['cpu_s']:.0f} s CPU, {summary}")
     return res

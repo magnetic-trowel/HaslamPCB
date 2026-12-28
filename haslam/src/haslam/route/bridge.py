@@ -485,7 +485,7 @@ def route(input_path, output_path, seed=0, time_s=600.0, workdir=None, opts=None
             t0 += (clock_now() - tb) - budget
             ext["router_share_s"] = round(budget, 1)
             if not ext["ok"]:       # the rounds below would be our own router on an unrouted board
-                raise external.ExternalRouterError(f"trouting wrote no board within its budget (rc {ext['rc']}, killed {ext['killed']})")
+                raise external.ExternalRouterError(f"trouting wrote no board (rc {ext['rc']}, killed {ext['killed']}): {ext['error']}")
             report["status"] = "routed"
             publish(ext["board"], output_path)
             from .critical_write import routing
