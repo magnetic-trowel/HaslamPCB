@@ -1,7 +1,9 @@
 # SPDX-FileCopyrightText: 2026 HaslamPCB contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The pure rules of haslam.route.power_copper: width choice, spacing, runs, via candidates, net classes."""
+import itertools
 import math
+import random
 
 import numpy as np
 
@@ -64,6 +66,33 @@ def test_runs_take_minimum_and_merge_short():
     for x0, x1, wr in pc.runs(w4, xs, 0.25, 1.0):
         cov = [wi for xi, wi in zip(xs, w4) if x0 - 1e-9 <= xi <= x1 + 1e-9]
         assert wr <= min(cov) + 1e-9
+
+
+def test_runs_climb_a_corridor_that_opens_gradually():
+    # each width holds for less than min_run: the wide end stays wide, in steps of min_run
+    w = [0.2] * 7 + [0.3] * 2 + [0.4] * 2 + [0.5] * 2 + [0.6] * 4 + [0.8] * 3 + [1.0] * 2 + [1.2] * 4 + [1.5] * 7
+    xs = [i * 0.1 for i in range(len(w))]
+    r = pc.runs(w, xs, 0.2, 1.0)
+    assert r[0][2] == 0.2 and r[-1][2] >= 1.0
+    assert all(b - a >= 1.0 - 1e-9 for a, b, wr in r if wr > 0.2)
+
+
+def test_runs_have_the_least_resistance_of_all_partitions():
+    rng = random.Random(1)
+    levels = [0.2, 0.4, 0.6, 1.0]
+    for _ in range(100):
+        n, m = rng.randint(2, 7), rng.randint(0, 4)
+        w = [rng.choice(levels) for _ in range(n)]
+
+        def legal(seg):
+            near = [[seg[j][1] for j in (i - 1, i + 1) if 0 <= j < len(seg)] for i in range(len(seg))]
+            return all(wr <= 0.2 or k - 1 >= m or all(wr < x for x in nb) for (k, wr), nb in zip(seg, near))
+        best = min(sum(1 / x for x in c) for c in itertools.product(*[[v for v in levels if v <= x] for x in w])
+                   if legal([(len(list(g)), k) for k, g in itertools.groupby(c)]))
+        r = pc.runs(w, [float(i) for i in range(n)], 0.2, m)
+        got = [next(wr for a, b, wr in r if a <= i <= b) for i in range(n)]
+        assert all(a <= b for a, b in zip(got, w))
+        assert sum(1 / x for x in got) == pytest.approx(best)
 
 
 def test_runs_short_track_widened_whole():

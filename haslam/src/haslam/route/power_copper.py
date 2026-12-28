@@ -662,50 +662,89 @@ def signal_gap(base, victim_w, clr_mult=DEFAULTS["signal_clr_mult"], w_mult=DEFA
 
 
 def runs(widths, xs, orig, min_run):
-    """Group per-sample widths along a track into runs [(x0, x1, w)].
+    """Group per-sample widths along a track into runs [(x0, x1, w)] of the least resistance.
 
-    widths[i] is the widest legal width at abscissa xs[i] (orig where none is). A run's width is
-    the minimum over its samples, so every point of a run is legal at it. Runs shorter than
-    `min_run` (other than orig ones) are lowered to the narrower neighbour and merged, until none
-    is left. Adjacent runs share their end point."""
+    widths[i] is the widest legal width at abscissa xs[i] (orig where none is), xs evenly spaced. A run is no
+    wider than any of its samples, so every point of a run is legal at it. A run wider than a run beside it is at
+    least `min_run` long; one narrower than both neighbours (a pinch) and one at the original width have any length.
+    Among those partitions the one whose copper resists least, sum of dx / w, is taken (dynamic programming over the
+    samples), so a corridor that opens gradually is climbed in steps of min_run: lowering each short run to its
+    narrower neighbour in turn took such a track down to its narrowest point from end to end.
+    Adjacent runs share their end point."""
     n = len(widths)
     if n == 0:
         return []
-    seg = []
-    i = 0
-    while i < n:
-        j = i
-        while j + 1 < n and abs(widths[j + 1] - widths[i]) < 1e-9:
-            j += 1
-        seg.append([i, j, widths[i]])
-        i = j + 1
-
-    def length(s):
-        return xs[s[1]] - xs[s[0]]
-
-    changed = True
-    while changed and len(seg) > 1:
-        changed = False
-        for k, s in enumerate(seg):
-            if s[2] <= orig + 1e-9 or length(s) >= min_run:
-                continue
-            nb = [seg[x] for x in (k - 1, k + 1) if 0 <= x < len(seg)]
-            lo = min(nb, key=lambda t: t[2])
-            if lo[2] >= s[2] - 1e-9:
-                continue            # a short pinch between wider runs: legal as it is
-            s[2] = lo[2]
-            changed = True
-            break
-        # merge neighbours of equal width
-        out = [seg[0]]
-        for s in seg[1:]:
-            if abs(s[2] - out[-1][2]) < 1e-9:
-                out[-1][1] = s[1]
+    w_at = np.maximum(np.asarray(widths, float), 1e-9)
+    lv = np.unique(np.append(w_at, min(orig, w_at.min())))
+    if len(lv) == 1 or w_at.max() - w_at.min() < 1e-9:
+        seg = [[0, n - 1, widths[0]]]
+    else:
+        # a state: the run's width lv[k], its length so far in sample steps (m: min_run or more), and whether it was
+        # entered from a narrower run (up); free: a run at the original width ends at any length
+        K = len(lv)
+        m = max(0, int(math.ceil(min_run / ((xs[-1] - xs[0]) / (n - 1)) - 1e-6)))
+        free = lv <= orig + 1e-9
+        ok = lv[None, :] <= w_at[:, None] + 1e-9
+        step = 1.0 / lv + 0.0
+        tie = 1e-9 / lv[-1]                     # of two equal partitions the one with fewer runs
+        cost = np.full((K, m + 1, 2), np.inf)
+        cost[:, 0, 0] = np.where(ok[0], step, np.inf)
+        wider = lv[:, None] > lv[None, :]       # [to, from]
+        came = []                               # per sample: (the full state was full before, entry's previous state)
+        for i in range(1, n):
+            # leaving a run: at full length or the original width to any other, else only a pinch, up to a wider one
+            done = cost.copy()
+            done[~free, :m, :] = np.inf
+            full = done.reshape(K, -1)
+            pinch = cost[:, :, 0]
+            fa, pa = full.argmin(1), pinch.argmin(1)
+            fc, pc_ = full[np.arange(K), fa], pinch[np.arange(K), pa]
+            into = np.full((K, 2), np.inf)
+            src = np.zeros((K, 2, 3), int)
+            for up in (0, 1):
+                ways = np.where(wider if up else wider.T, fc[None, :], np.inf)
+                if up:
+                    short = np.where(wider, pc_[None, :], np.inf)
+                    use = short < ways
+                    ways = np.minimum(ways, short)
+                q = ways.argmin(1)
+                into[:, up] = ways[np.arange(K), q]
+                for k in range(K):
+                    if up and use[k, q[k]]:
+                        src[k, up] = q[k], pa[q[k]], 0
+                    else:
+                        src[k, up] = q[k], *divmod(int(fa[q[k]]), 2)
+            new = np.full_like(cost, np.inf)
+            stay = np.zeros((K, 2), bool)
+            if m:
+                new[:, 1:, :] = cost[:, :-1, :]
+                stay = cost[:, m, :] < new[:, m, :]
+                new[:, m, :] = np.minimum(new[:, m, :], cost[:, m, :])
+                new[:, 0, :] = into + tie
             else:
-                out.append(s)
-        seg = out
-    if len(seg) == 1 and seg[0][2] > orig + 1e-9 and length(seg[0]) < min_run and xs[-1] - xs[0] >= min_run:
-        seg[0][2] = orig
+                stay = cost[:, 0, :] <= into + tie
+                new[:, 0, :] = np.minimum(cost[:, 0, :], into + tie)
+            cost = np.where(ok[i][:, None, None], new + step[:, None, None], np.inf)
+            came.append((stay, src))
+        end = cost.copy()
+        end[~free, :m, 1] = np.inf              # a run wider than the one before it, cut short by the track's end
+        k, a, up = (int(v) for v in np.unravel_index(end.argmin(), end.shape))
+        at = [k]
+        for stay, src in reversed(came):
+            if a == m and stay[k, up]:
+                pass
+            elif a > 0:
+                a -= 1
+            else:
+                k, a, up = (int(v) for v in src[k, up])
+            at.append(k)
+        at.reverse()
+        seg = [[0, 0, float(lv[at[0]])]]
+        for i in range(1, n):
+            if at[i] == at[i - 1]:
+                seg[-1][1] = i
+            else:
+                seg.append([i, i, float(lv[at[i]])])
     res = []
     for k, (a, b, w) in enumerate(seg):
         x0 = xs[a] if k == 0 else res[-1][1]
