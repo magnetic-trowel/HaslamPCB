@@ -1,0 +1,75 @@
+{
+ "slug": "flat-48v-to-24v-bus-halver",
+ "title": "Flat 48 V to 24 V bus halver for a robot, 500 W without a big inductor",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-02",
+ "length_band": "medium",
+ "summary": "Unregulated 2:1 switched-capacitor converter, 42-58.8 V in, 21 A out, in a 6 mm high slot.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/7820fc.pdf",
+   "what": "not opened (server refused); search summary only: fixed-ratio inductorless controller, 48 V to 24 V divider, 500 W+, 99 % peak, pre-balance against inrush"
+  },
+  {
+   "url": "https://www.analog.com/en/resources/evaluation-hardware-and-software/evaluation-boards-kits/dc2543b.html",
+   "what": "search summary only: 36-60 V in, half-voltage out at up to 20 A"
+  },
+  {
+   "url": "https://wcm-cce.cldnet.analog.com/media/en/technical-documentation/design-notes/high-efficiency-density-switched-capacitor-converter.pdf",
+   "what": "search summary only: 480 W 48-to-24 V divider using sixteen 10 uF 1210 flying capacitors"
+  },
+  {
+   "url": "https://hackaday.com/2025/08/10/coping-with-disappearing-capacitance-in-a-buck-converter/",
+   "what": "ceramic capacitance loss under DC bias in real converters"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "thermal",
+  "hot-swap",
+  "mechanical-constraint",
+  "gate-drive"
+ ],
+ "distinct_because": "No inductor limits current, so start-up, shorts and capacitor derating set the design, inside a 6 mm total height.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "42-58.8 V in; 21-29.4 V out; gate-drive and 3.3 V logic rails",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "Bring flying and output capacitors up in a controlled way (series disconnect or pre-balance) before full switching, on every restart including partly charged capacitors",
+  "Size flying capacitance from biased, hot values, include charge-sharing loss 1/(4fC) in the 97.5 % budget, and check ripple current per capacitor at 21 A total and 30 A peak",
+  "Detect output short in hardware fast enough to protect the FETs and latch off",
+  "Protect the 24 V bus against pack voltage after a single FET failure (output overvoltage detection plus an input disconnect that is independent of the switching FETs)",
+  "Keep every part, joint and solder tail within 6 mm including the board and thermal pad",
+  "Conduct about 13 W to the tray through an electrically insulating pad, with hot parts of compatible height",
+  "Let regenerated current pass back through converter and disconnect",
+  "Provide correct floating gate drive for all four stacked switches, including at start-up"
+ ],
+ "traps": [
+  "Using nominal ceramic values; half or more can be gone at 29 V",
+  "Enabling into the drives' 2,200 uF with no pre-charge",
+  "Input ideal diode that blocks regeneration and lets the bus rise",
+  "Terminals, electrolytics or connectors taller than the slot"
+ ],
+ "left_open": [
+  "controller chip or discrete drivers",
+  "frequency and flying-capacitor count",
+  "small resonant inductor or none",
+  "form of over-voltage protection",
+  "layers and copper weight",
+  "reverse-polarity protection at the hand-made pack connection"
+ ],
+ "arithmetic": [
+  "500 W / 24 V = 20.8 A; 21 A x 24 V = 504 W",
+  "Output 42/2 = 21 V to 58.8/2 = 29.4 V, inside 18-32 V",
+  "97.5 %: 504/0.975 - 504 = 12.9 W loss",
+  "Two FETs in series at 21 A, 2 mohm each: 1.8 W conduction, so target feasible",
+  "Charging 2,200 uF to 24 V: 0.63 J, similar energy lost in a ramped series element; 2 A ramp takes 26 ms",
+  "40 uF effective at 300 kHz: ripple 21/(2 x 300k x 40u) = 0.9 V, and charge-sharing resistance 1/(4fC) = 21 mohm, i.e. 9 W at 21 A. With 1.8 W conduction that nearly uses the 12.9 W budget; about 100 uF effective (3.7 W) or resonant operation gives margin",
+  "100 uA x 720 h = 72 mAh a month",
+  "LTC7820 showed zero stock at JLCPCB (Dec 2026), hence no part is named; discrete half-bridge drivers plus small MCU is a viable route"
+ ]
+}

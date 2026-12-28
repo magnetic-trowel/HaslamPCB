@@ -1,0 +1,73 @@
+{
+ "slug": "four-tube-realtime-pcr-pcb-heater",
+ "title": "Pocket DNA copier with the heater built into the board",
+ "domain": "src-crowdfunding",
+ "idea_id": "src-crowdfunding-06",
+ "audience": "education",
+ "length_band": "medium",
+ "summary": "Classroom real-time PCR cycler with a copper-trace block heater, hot lid, fan and four picoamp-level fluorescence channels, run from USB PD.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2020/01/26/put-the-power-of-pcr-in-your-pocket-with-this-open-source-thermal-cycler/",
+   "what": "precedent with PCB heating elements, fan and PID; 99 euro"
+  },
+  {
+   "url": "https://openpcr.org/",
+   "what": "bench cycler: +/-0.5 C, 1 C/s average ramp, heated lid to 120 C"
+  },
+  {
+   "url": "https://gaudi.ch/PocketPCR/index.php/qpocketpcr-quantitative-real-time-pcr/",
+   "what": "real-time version powered by USB PD, about 497 nm excitation and 520 nm emission, separately controlled heated lid"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "thermal-isolation",
+  "photodiode",
+  "picoamp",
+  "usb-pd",
+  "odd-outline"
+ ],
+ "distinct_because": "A board region cycled by 35 C at several degrees per second doubles as mechanical mount for picoamp optics, unlike an isothermal reader.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "USB PD 9-20 V in; 5 V, 3.3 V",
+ "max_current_A": 3.0,
+ "named_parts": [],
+ "good_design_must": [
+  "PD contract selected so that heater, lid, fan and logic stay within a 27-30 W source, with a clear low-power refusal",
+  "Heater trace resistance matched to the contract voltage, allowing for copper tempco (about +12 % from 60 to 95 C, +29 % from 20 to 95 C)",
+  "Slots or narrow bridges around the heated zone, with heater feed current still carried safely",
+  "Photodiode amplifiers with picoamp bias current, guarded inputs and dark/light subtraction for each reading",
+  "Heater, fan and lid switching quiet during the optical reading",
+  "Independent over-temperature cutout that removes power from both heaters and survives a shorted heater switch",
+  "Board laminate rated well above 115 C",
+  "No rigid or large ceramic parts on the thermal boundary"
+ ],
+ "traps": [
+  "Heater sized at 25 C resistance that cannot reach the ramp rate when hot",
+  "Photodiode dark current doubling every 10 C near the block, hidden by averaging instead of subtraction",
+  "Solid copper planes running under the block and into the electronics",
+  "Sensor in the board reading the heater rather than the block"
+ ],
+ "left_open": [
+  "PD voltage and controller",
+  "heater geometry and layers",
+  "block and lid temperature sensing",
+  "photodiode and amplifier scheme, multiplexed or parallel",
+  "MCU and display type",
+  "lid sensor type",
+  "shape of the thermal break",
+  "light path into and out of each tube, including the holes to be drilled in the block"
+ ],
+ "arithmetic": [
+  "Block 5 g x 0.9 J/gK = 4.5 J/K; four 50 ul samples 0.84 J/K; heated board area 40 x 20 x 1.6 mm with copper about 3 J/K (half that at 0.8 mm); total 8.3 J/K x 2 C/s = 17 W, plus about 3 W losses",
+  "Peak: 20 W block + 5 W lid + 1.5 W logic and lights = 26.5 W with the fan off while heating; just fits 9 V x 3 A = 27 W, easier if the lid idles during ramps or at 15 V x 2 A = 30 W",
+  "Cooling 95 to 60 C at 1 C/s average = 35 s, needs about 8.3 W removed; at mean 52 C above ambient that is 0.16 W/K, demanding but feasible with fins and fan",
+  "Cycle: 35 s cool + 15 s hold + 6 s heat + 20 s hold + 12 s heat + 5 s hold = 93 s; x 35 = 54 min plus about 2 min initial hold, under 60 min",
+  "Heater: 720 mm2 usable at 0.4 mm pitch gives 1.8 m; 0.25 mm wide 1 oz copper = 7200 squares x 0.5 mohm = 3.6 ohm; 9 V gives 22 W cold, about 17 W at 95 C, so 9 V needs a slightly lower resistance; two layers or finer trace suit higher voltage",
+  "Signal 1 nA full, 10 pA resolution = 1 %; with 1 Gohm that is 10 mV, with 100 Mohm 1 mV",
+  "1 nA is an order-of-magnitude figure, not from a source"
+ ]
+}

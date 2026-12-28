@@ -1,0 +1,67 @@
+{
+ "slug": "analog-mass-spring-damper-trainer",
+ "title": "Electronic mass, spring and damper for a control teaching lab",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-21",
+ "length_band": "medium",
+ "summary": "All-analogue real-time mass-spring-damper plant with calibrated independent parameter dials, sticking dry friction, dead zone and protected +/-10 V outputs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13187592/fullTextXML",
+   "what": "Read: published analogue emulator, same governing equation, knobs for mass, damping, stiffness, friction and two dead-zone limits, teaching need, offset and saturation caveats, +/-10 V acquisition"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "through-hole",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "An analogue computer loop judged by its own dynamics: integrator phase and offsets become false damping and creep, and a near-discontinuous sign function sits inside the loop.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "24 V in; split analogue rails near +/-15 V; +/-10 V signals",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Loop solves the stated equation with correct signs and unit scaling at all dial corners; mass divides total force only",
+  "Damping, stiffness, friction and mass set independently, with settings buffered out as 0-10 V",
+  "Low-leakage film or C0G integrator capacitors and low-offset amplifiers; error budget for the 20 mV rest offset",
+  "Residual phase error keeps damping ratio within 0 to 0.005 up to 7 Hz, so a deliberate small positive loss may be included",
+  "Friction function has a steep but finite slope around zero velocity (about 2 mm/s or less at full output) with bandwidth that avoids chatter",
+  "Clean split rails from 24 V with converter ripple kept out of integrators and headroom for +/-10 V outputs",
+  "Outputs stable into 5 m coax and protected against shorts and 15 V back-drive unpowered; input protected likewise",
+  "Overload detection and integrator recovery without latch-up; hold switch sets position to +50 mm and velocity to zero without a jump",
+  "Controls and BNCs aligned to one panel plane"
+ ],
+ "traps": [
+  "A bare comparator as sign function: it chatters around zero velocity instead of sticking",
+  "Mass pot placed so that it scales one term only, altering static deflection",
+  "Clamp diodes that feed 15 V from a BNC into unpowered rails",
+  "Ignoring multiplier offset: tens of millivolts at the force sum shift the rest position"
+ ],
+ "arithmetic": [
+  "Natural frequency: sqrt(100/5) = 4.47 rad/s = 0.71 Hz; sqrt(1000/0.5) = 44.7 rad/s = 7.1 Hz",
+  "10 N / 100 N/m = 100 mm = 10 V, exactly full scale at the softest spring",
+  "Critical damping 2*sqrt(k*m) = 14.1 to 141 N s/m; 50 N s/m gives damping ratio 0.35 to 3.5",
+  "5 N step undamped at 100 N/m: peak 100 mm; at 0.5 kg peak velocity 5/sqrt(50) = 0.71 m/s = 7.1 V; larger steps overload, hence the light",
+  "Peak acceleration 10 N / 0.5 kg = 20 m/s2",
+  "Rest offset: 20 mV = 0.2 mm; at 100 N/m that is 0.02 N = 20 mV referred to the force input",
+  "Creep: half friction gives v = 0.5 x slope width, so a 2 mm/s width gives 1 mm/s = 10 mV; width must be slightly less",
+  "Friction slope 2 N per 2 mm/s = 1000 N s/m; with 0.5 kg a 2000 rad/s = 318 Hz pole, easy for op-amps",
+  "Stiction legitimately parks the mass up to F/k = 2/100 = 20 mm (2 V) off centre, so the 20 mV zero applies with friction at zero",
+  "Damping ratio 0.005 at 100 N/m and 0.5 kg is 0.07 N s/m, 0.14 % of the damping dial's span, so residual feedthrough at the zero end of the dial matters as much as integrator phase"
+ ],
+ "left_open": [
+  "multipliers versus pots as coefficients",
+  "internal scaling and sign convention",
+  "friction shaping circuit",
+  "rail generation from 24 V",
+  "settings connector pin order",
+  "single or two-board mechanical build"
+ ],
+ "notes": "Precision analogue multipliers in SO-8 (AD633 type, 507 in stock for one variant at JLCPCB) suit the job but are not fixed. Knob potentiometers and BNCs are hand soldered. The free mass without a spring was left out because integrator drift would run away."
+}

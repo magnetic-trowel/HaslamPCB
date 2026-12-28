@@ -1,0 +1,73 @@
+{
+ "slug": "dip28-batteryless-score-ram",
+ "title": "Battery-free replacement for the 8K score RAM in old pinball machines",
+ "domain": "retro-gaming",
+ "summary": "Plug-in nonvolatile replacement for a battery-backed 6264 that tolerates level-held chip enables, TTL levels and slow power loss.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-FM16W08_64-Kbit_(8_K_8)_Wide_Voltage_Bytewide_F-RAM_Memory-DataSheet-v07_00-EN.pdf",
+   "what": "address latched on CE falling edge, 60 ns precharge, 130 ns cycle, VIH 0.7 x VDD, 10 ms power-up delay, pin 26 not connected"
+  },
+  {
+   "url": "https://pinwiki.com/wiki/index.php/Williams_WPC",
+   "what": "search result only: 6264 or 62256 fitted by jumper, NVRAM swap practice"
+  },
+  {
+   "url": "https://pinside.com/pinball/forum/topic/fs-6264-nvram-adapters-no-batteries-15",
+   "what": "search result only: hobbyists buy 6264 NVRAM adapters to get rid of batteries"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "level-shifting",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "Turns an edge-latched ferroelectric memory into a level-sensitive SRAM lookalike with TTL thresholds and power-fail lock-out, inside a DIP footprint.",
+ "size_class": "S",
+ "est_parts": 18,
+ "est_layers": 4,
+ "voltages": "4.2-5.25 V from the socket",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "6264 socket pinout"
+ ],
+ "good_design_must": [
+  "If the memory latches its address on an enable edge: a fresh edge for every access, including address changes with the socket enable held low, with at least its precharge time high; or a memory that is truly level-sensitive",
+  "Glitches on the enable or strobes unable to start a false access or corrupt a byte; address stable before any generated edge",
+  "TTL-compatible input thresholds on address, data and control where the memory needs CMOS levels",
+  "Total access time within the original 150 ns RAM's, including glue delay",
+  "Pin 26 honoured as active-high enable with a defined high state when open",
+  "Supply supervisor that blocks new cycles below a safe threshold (under 4.2 V) and after power-up, without truncating a cycle in progress",
+  "No bus input exceeding the memory's supply by more than its rating when socket VCC is a diode drop low",
+  "Slim round or flat pins on 0.6 inch rows and correct pin 1 marking"
+ ],
+ "traps": [
+  "Wiring FRAM straight to the socket because the pinout matches",
+  "Setting the supervisor at 4.5 V or higher, so the board never runs on diode-fed sockets",
+  "Gating chip enable asynchronously with the reset signal, cutting an access short",
+  "Using square header pins that ruin the socket"
+ ],
+ "length_band": "short",
+ "idea_id": "retro-gaming-18",
+ "left_open": [
+  "memory part and technology",
+  "how accesses are detected and enable edges made",
+  "level translation or tolerant inputs",
+  "supervisor threshold and delay",
+  "pin type",
+  "how the memory is sourced",
+  "edge-latched FRAM with address-change detection, or a level-sensitive memory such as 3.3 V parallel MRAM with translation"
+ ],
+ "arithmetic": [
+  "FM16W08 VIH = 0.7 x 5.0 = 3.5 V, against a TTL output guarantee of 2.4 V",
+  "At 2 MHz a bus cycle is 500 ns; memory needs 130 ns cycle including 60 ns precharge, plus logic delay",
+  "150 ns target less 70 ns chip-enable access leaves about 80 ns for edge generation and translators",
+  "5.25 V bus minus 4.2 V supply = 1.05 V over supply, beyond the 0.3 V allowed",
+  "10 ms memory power-up delay fits in 100 ms reset",
+  "JLCPCB lookup: FM16W08, FM1608B and FM1808B zero stock; FM18W08 50 pieces",
+  "0.6 inch rows are 15.24 mm apart; a wide SOIC-28 about 10.3 x 18 mm fits between them",
+  "JLCPCB lookup: MR256A08B 3.3 V MRAM also zero stock, so it would be bought elsewhere"
+ ]
+}

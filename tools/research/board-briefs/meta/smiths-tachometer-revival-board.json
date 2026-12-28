@@ -1,0 +1,75 @@
+{
+ "slug": "smiths-tachometer-revival-board",
+ "title": "Replacement electronics for 1960s and 70s Smiths rev counters",
+ "domain": "automotive",
+ "idea_id": "automotive-01",
+ "length_band": "terse",
+ "summary": "Tiny in-case board that senses coil current or coil voltage and drives an original moving-coil tachometer on either earth polarity.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.clocks4classics.com/unitacho-repair-kit",
+   "what": "existing repair kit: 25 x 35 mm, push-button 4 point calibration, 4/6/8 cylinders, either earth, no CDI or multispark"
+  },
+  {
+   "url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/tach_2D00_1410.pdf",
+   "what": "RVC 1410 analysis: 72 ohm, 24 mA full-scale movement; coil terminal pulses close to 300 V"
+  },
+  {
+   "url": "https://volvo1800pictures.com/document/Tachometer/SMITHS%20SERVICE%20INSTRUCTIONS%20IMPULSE%20TACHOMETER%20(RVI.1000%20SERIES).pdf",
+   "what": "RVI operation: series pulse transformer, one-shot, thermistor compensation, pulse when points open"
+  },
+  {
+   "url": "https://www.gglotus.org/ggtech/smith-tach/body-smith.htm",
+   "what": "RVI versus RVC; failures with electronic ignition; 300 V regularly across points, 1000 V occasionally"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snva717/snva717.pdf",
+   "what": "automotive transients, load dump and reverse polarity"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "automotive-transient",
+  "mechanical-constraint",
+  "surge-esd",
+  "creepage"
+ ],
+ "distinct_because": "One count must be extracted from either a current step or a bipolar several-hundred-volt ringing node with a board reference that may be either side of the car battery, on a board smaller than a matchbox.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "8-16 V working, reversed and load-dump transients; 300 V+ pulse input; 3.3 V or 5 V logic",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Voltage input rated for several hundred volts (allowing for about 1 kV peaks) using a series string or parts with sufficient voltage rating and creepage",
+  "Accept coil-terminal swings of either polarity relative to board ground, since on positive-earth cars the kick is negative",
+  "Pickup that carries the loop wire off the PCB copper and still detects the interruption when high revs leave the coil well short of 3 A",
+  "Hold-off longer than ringing but shorter than 1.875 ms",
+  "Closed-loop current drive into the movement, so winding resistance drift does not matter",
+  "Compliance for 1.73 V plus margin at 8 V in",
+  "Isolated mounting holes and no exposed net able to touch the case",
+  "Reverse and load-dump protection, non-volatile calibration"
+ ],
+ "traps": [
+  "Assuming negative earth, so the pulse input never crosses threshold on positive-earth cars",
+  "Voltage drive of the meter: copper changes 0.39 %/K, about 27 % over 70 K",
+  "Fixed hold-off too long for a V8 at 8000 rpm",
+  "A mounting screw tying board ground to the case"
+ ],
+ "left_open": [
+  "MCU or analogue one-shot plus calibration store",
+  "pickup type",
+  "meter drive and filtering",
+  "how input mode is chosen",
+  "behaviour below 8 V during cranking",
+  "component height, within what the instrument case allows"
+ ],
+ "arithmetic": [
+  "4 cylinders at 500 rpm: 500/60 x 2 = 16.7 Hz; V8 at 8000 rpm: 8000/60 x 4 = 533 Hz, 1.875 ms period",
+  "24 mA x 72 ohm = 1.73 V, 42 mW",
+  "Copper 0.39 %/K x 70 K = 27 % resistance change",
+  "Typical coil 8 mH / 3 ohm: L/R 2.7 ms, so with about 1.2 ms dwell at 533 Hz the current reaches only about a third of its final value"
+ ]
+}

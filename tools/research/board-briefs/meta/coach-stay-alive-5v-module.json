@@ -1,0 +1,61 @@
+{
+ "slug": "coach-stay-alive-5v-module",
+ "title": "Stay-alive 5 V module for model railway coaches",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-23",
+ "length_band": "terse",
+ "summary": "14 mm wide module that makes 5 V at 150 mA from DC or DCC track power and rides through 0.5 s dropouts without loading the booster when it recharges.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.nmra.org/sites/default/files/standards/sandrp/DCC/S/s-9.1_electrical_standards_for_digital_command_control.pdf",
+   "what": "DCC is a bipolar square wave, 58 us half bit for a one; decoder voltage range from 7 V to 24 or 27 V peak depending on scale"
+  },
+  {
+   "url": "https://www.ti.com/product/LM5164",
+   "what": "example of a small wide-input buck with 50 ns minimum on-time; shows the input range is easy for ordinary parts"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "mechanical-constraint",
+  "surge-esd",
+  "hot-swap"
+ ],
+ "distinct_because": "The ride-through energy must be available even at 8 V track, where a capacitor on the rectified rail holds almost nothing usable, while recharge current is capped; a fixed 5 V module, not a cuttable LED bar.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "8-22 V DC or DCC in (27 V survive); 5 V out",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Full-wave rectifier fast enough for DCC, with low drop so 8 V track still leaves regulator headroom",
+  "Reservoir sized for 0.375 J delivered plus conversion loss at 8 V track, with end-of-life capacitance and ESR allowed for",
+  "Reservoir isolated from the track side by a charge limiter that holds 50 mA or less even at zero volts",
+  "5 V output starts from the track without waiting for the reservoir",
+  "Changeover to the reservoir without a dip below 4.75 V",
+  "Input parts and clamp survive 27 V and repeated contact bounce; only small capacitance directly behind the rectifier (10 uF at 15 V is 150 uC, gone well inside 1 ms)",
+  "If supercapacitors are used in series, cell voltage is limited and shared"
+ ],
+ "traps": [
+  "Bulk electrolytic on the rectified rail: works at 22 V, holds almost nothing at 8 V",
+  "Limiter that burns full track voltage at 50 mA in a tiny resistor with an empty reservoir",
+  "Counting only the reservoir and forgetting the converter's constant-power current rise as input falls"
+ ],
+ "left_open": [
+  "reservoir chemistry and voltage",
+  "where the storage sits relative to the converter",
+  "charge limiter",
+  "behaviour after the half second, though a clean shutdown is wise",
+  "reverse and surge clamp"
+ ],
+ "arithmetic": [
+  "5 V x 0.15 A = 0.75 W; x 0.5 s = 0.375 J, about 0.45 J with 85 % conversion",
+  "Capacitor on the rail at 8 V track (about 7.2 V after rectifier, down to 5.5 V): 0.45 = C/2 x (51.8-30.3) gives 42 mF, too big for 14 x 45 x 10 mm",
+  "Two 1 F 2.7 V cells in series, 0.5 F from 5.0 to 3.5 V hold 3.2 J, ample even when aged",
+  "50 mA into the reservoir at 5 V is 0.25 W: about 2 s for the energy used; a completely flat 0.5 F bank takes 0.5 x 5 / 0.05 = 50 s through a linear limiter, inside the one minute allowed",
+  "Input at 85 %: 0.88 W, 59 mA at 15 V; twenty coaches 1.2 A plus 1.0 A charging = 2.2 A against a 3 A booster",
+  "Loss about 0.15-0.25 W per module"
+ ]
+}

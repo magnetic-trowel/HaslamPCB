@@ -1,0 +1,65 @@
+{
+ "slug": "oxygen-cell-pressure-pot-tester",
+ "title": "Six-cell oxygen sensor checker for a pressure pot",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-03",
+ "length_band": "medium",
+ "summary": "Bench data logger that tests six galvanic oxygen cells for linearity up to 2 bar in a wet metal pot, with isolation, self-check and leakage detection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electro-galvanic_oxygen_sensor",
+   "what": "7-28 mV at 0.21 bar, load resistor and temperature compensation, 6-15 s response, current-limited failure, pressure vessel testing to 2 bar"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "isolation-signal",
+  "ground-partition",
+  "usb-fs",
+  "harsh-environment"
+ ],
+ "distinct_because": "The tester has to prove that its own loading, multiplexing and leakage are not the fault it is looking for, across six floating millivolt sources in one damp earthed pot.",
+ "size_class": "M",
+ "est_parts": 110,
+ "voltages": "5 V USB; isolated 5 V and 3.3 V; 5 V transmitter supply",
+ "max_current_A": 0.25,
+ "good_design_must": [
+  "Differential, bipolar-capable reading of each cell with at least 1 Mohm loading and defined common mode",
+  "Switch leakage and input bias small enough that current through 100 kohm paths and cell resistance stays under 0.2 %",
+  "Ratiometric reading of the pressure transmitter against its own supply",
+  "Galvanic isolation of USB data and power from the measuring side",
+  "Zero check with input shorted and gain check against a second, independent reference",
+  "A leakage test between cells and to the pot",
+  "10 complete scans a second including settling after each channel change",
+  "Open, shorted, missing and reversed cell detection that does not disturb the reading"
+ ],
+ "traps": [
+  "Tying all cell negatives to one ground, so wet leakage forms a common path",
+  "Burn-out detection currents left on while measuring",
+  "Multiplexer charge injection into slow, high-value input filters",
+  "Self-checking gain with the same reference the converter uses"
+ ],
+ "left_open": [
+  "converter count and type",
+  "multiplexer",
+  "isolation parts",
+  "microcontroller",
+  "independent reference",
+  "load switching device",
+  "cell connector type and pinout",
+  "whether the pot wall is connected to the measuring side"
+ ],
+ "arithmetic": [
+  "28 mV x 2.0/0.21 = 267 mV maximum; 7 mV minimum in air",
+  "0.2 % of 7 mV = 14 uV; with 267 mV full scale that is about 1 part in 19000",
+  "1.6 bar scaling: 53-213 mV; a 3 % shortfall is 1.6-6.4 mV",
+  "Transmitter typical 0.25 % of 3 bar = 7.5 mbar, board 3 mbar, cell 0.2 %: worst case 0.86 % at 1.6 bar and 1.25 % at a 1.0 bar reference point. A straight line uses both, so worst sum about 2.1 %, root-sum-square about 1 %: inside the 3 % reject limit, but not by much",
+  "6 cells + 6 thermistors + pressure = 13 channels x 10 = 130 conversions/s plus settling, or fewer with several converters",
+  "100 kohm leak against a source of a few hundred ohm shifts a reading by tenths of a percent"
+ ],
+ "notes": "Idea said to apply a load per cell; common dive cells carry their own load and compensation, so the brief asks for high impedance plus a switchable 10 kohm load. That and the 10 kohm figure are engineering knowledge, not opened in a datasheet (maker pages blocked or without data).",
+ "est_layers": 4,
+ "named_parts": []
+}

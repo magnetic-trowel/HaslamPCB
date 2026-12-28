@@ -1,0 +1,82 @@
+{
+ "slug": "stirling-cryocooler-linear-motor-drive",
+ "title": "Drive board for second-hand free-piston Stirling cryocoolers",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-09",
+ "length_band": "medium",
+ "summary": "48 V sine-wave drive for 80-150 W salvaged Stirling cryocoolers with sensorless stroke limiting, cold-tip temperature control and hardware trips.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/tag/cryocooler/",
+   "what": "opened: cooler salvaged from a superconducting RF filter reaching 77 K quickly, forced-air cooling, diode thermometers at the cold end"
+  },
+  {
+   "url": "https://blackgem.science.ru.nl/redmine/attachments/download/4/Doc0095.pdf",
+   "what": "opened: commercial cooler family at 80, 160 and 240 W input, moving-magnet linear motor with spring resonance, piston amplitude reconstructed and controlled electrically, 0.1 K control, controllers from 24 Vdc upward"
+  },
+  {
+   "url": "https://www.gb.nrao.edu/electronics/edir/edir322.pdf",
+   "what": "search result only, page did not load: 48 VDC, 10 A supply recommended for a 240 W cooler controller; a 60 Hz sinusoidal drive also works"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cryocooler",
+   "what": "opened: pistons driven by AC magnetic fields, flexure bearings"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "gate-drive",
+  "high-current",
+  "mixed-signal",
+  "safety-interlock",
+  "emi-source"
+ ],
+ "distinct_because": "The load is a resonant moving mass whose stroke must be inferred from the inverter's own output, with a DC-offset limit and a destructive failure if the estimate is wrong.",
+ "size_class": "L",
+ "est_parts": 145,
+ "est_layers": 4,
+ "voltages": "22-56 V in; 0-28 V rms sine out; 12 V, 5 V, 3.3 V",
+ "max_current_A": 9.0,
+ "named_parts": [
+  "Pt100 or silicon diode cold-tip sensor"
+ ],
+ "good_design_must": [
+  "Full bridge plus LC filter rated for 9 A peak and 56 V input with margin, inductors not saturating at trip current",
+  "Bulk capacitance sized for ripple current at twice drive frequency",
+  "Measure output voltage and current with enough bandwidth, phase match and synchronous sampling to compute back-EMF",
+  "Low-offset current sensing and a loop that nulls DC output current below 50 mA",
+  "Latched hardware shutdown of gate drive from thermostat, fan failure and overcurrent, defaulting to off at reset",
+  "Four-wire Pt100 and 10 uA diode excitation with filtered high-resolution measurement kept apart from the bridge",
+  "USB isolated, or the grounding with an earthed laptop shown to be safe",
+  "12 V 1 A fan supply from up to 56 V"
+ ],
+ "traps": [
+  "Assuming a 24 V bus can deliver 28 V rms",
+  "AC-only current sensing that cannot see DC offset",
+  "Fan or thermostat trip handled only in code",
+  "Filter resonance or current-sense delay corrupting the stroke estimate",
+  "Undersized DC-link capacitors overheating from 90-130 Hz ripple",
+  "Letting the average 4 A hide supply peaks near 8 A that trip a 5 A supply"
+ ],
+ "left_open": [
+  "bridge devices and switching frequency",
+  "filter",
+  "stroke estimator",
+  "current sensing method",
+  "processor",
+  "USB isolation method",
+  "fan supply",
+  "board size"
+ ],
+ "arithmetic": [
+  "44 V bus: 44/1.414 = 31.1 V rms maximum, so 28 V rms leaves 10% for drops",
+  "28 V x 6.5 A x pf 0.83 = 151 W; peak 6.5 x 1.414 = 9.2 A",
+  "24 V bus: about 15.5 V rms x 6.5 A x 0.83 = 84 W, enough for the 80 W size",
+  "Input 150 W/0.92 + 12 W fan = 175 W; /44 V = 4.0 A, under 5 A",
+  "0.3 K is about 0.6 mV on the diode, or 0.12 ohm on Pt100 (0.12 mV at 1 mA)",
+  "Bridge conduction with 15 mohm devices: 2 x 0.015 x 6.5^2 = 1.3 W",
+  "182 VA at 45 Hz: 4.1 A peak ripple at 90 Hz on 44 V; 10 mF alone leaves 0.7 V peak to peak"
+ ],
+ "notes": "Coil voltage, current and power factor are design estimates; surplus coolers vary. The idea's 24 V at 150 W does not hold, so 48 V is the main supply and 24 V is reduced power."
+}

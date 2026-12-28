@@ -1,0 +1,76 @@
+{
+ "slug": "twenty-cell-braille-line-driver",
+ "title": "Driver for a 20-cell piezo braille line, powered from USB",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-01",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "USB-powered driver giving 160 independent 200 V outputs for a 20-cell piezo braille line, with 22 keys and safe discharge.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Refreshable_braille_display",
+   "what": "Opened: one piezo element per dot, eight per cell, cursor-routing switches per cell, high cost"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005845A.pdf",
+   "what": "Opened: HV507, 64 push-pull outputs, 60-300 V, about 1 mA per output at 35 V drop, 5 V logic with VIH of VDD-0.9 V, supply sequencing, 0-70 C"
+  },
+  {
+   "url": "https://www.metec-ag.de/B12.pdf",
+   "what": "Search result only (site blocks direct access): 6.42 mm cell spacing, 200 V drive, 240 V absolute maximum, 24 ms dot rise time"
+  },
+  {
+   "url": "https://hackaday.io/project/10849-refreshable-braille-display",
+   "what": "Opened: makers complaining about cost of commercial displays"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "creepage",
+  "dense-connector-pinout",
+  "usb-fs",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "160 separately switched 200 V capacitive loads must fan out beside a touched surface next to low-voltage keys, all inside a 2.5 W port budget.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "5 V USB; 200 V; 5 V and 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "At least 160 push-pull outputs rated above 230 V, off at power-up",
+  "High-voltage converter regulated near 200 V with an overvoltage limit below 230 V, and input current held under 500 mA during a full refresh",
+  "Passive or fail-safe discharge of the 200 V rail and reeds below 30 V within 2 s without firmware, on unplug",
+  "Spacing and coating or slots suited to 200 V between neighbouring outputs, and larger spacing to keys, USB shell and logic",
+  "Driver logic levels met from the processor (5 V CMOS thresholds if applicable)",
+  "Driver supply sequencing respected at plug-in, unplug and suspend",
+  "160 reed holes plus 20 commons in 6.42 mm groups, with 20 routing keys at the same pitch",
+  "USB suspend turns the converter off and stays within 2.5 mA"
+ ],
+ "traps": [
+  "Bleeding only the bulk capacitor while the raised reeds stay charged",
+  "Driving 5 V CMOS inputs directly from 3.3 V",
+  "Large 200 V reservoir added to mask the refresh surge, making a fault more dangerous",
+  "A free-running light-load burst mode that whines"
+ ],
+ "left_open": [
+  "driver chip family",
+  "boost topology",
+  "staggering of dot changes",
+  "coating or slots",
+  "pad pattern within each cell",
+  "key scan method",
+  "discharge circuit"
+ ],
+ "arithmetic": [
+  "20 cells x 8 = 160 outputs; 20 x 6.42 mm = 128.4 mm, inside 150 mm",
+  "160 x 20 nF = 3.2 uF; raising all dots from the 200 V rail takes CV^2 = 128 mJ",
+  "150 - 25 ms mechanical = 125 ms: 1.02 W at 200 V, about 1.5 W from USB at 70 % efficiency, inside 2.5 W with logic and driver load",
+  "Worst case five full rises per second = 0.64 W out, about 0.9 W in",
+  "One output at 1 mA charges 20 nF to 200 V in 4 ms",
+  "Reeds alone hold 0.5 x 3.2 uF x 200^2 = 64 mJ after a full line; 200 V to 30 V in 2 s needs a time constant below 1.05 s"
+ ],
+ "notes": "Reed capacitance of 20 nF is an assumed customer measurement. HV507 stock was 95 at JLCPCB, so the driver is not named; the customer can supply it."
+}

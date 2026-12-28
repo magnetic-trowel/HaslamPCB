@@ -1,0 +1,75 @@
+{
+ "slug": "m2-timing-network-card-pps",
+ "title": "M.2 network card with pulse-per-second in and out",
+ "domain": "ethernet-poe",
+ "summary": "M.2 2280 PCIe 2.5G Ethernet card whose controller timing pins are brought out as protected PPS input and 50 ohm PPS output, with the RJ45 on a cabled bracket board.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/M.2",
+   "what": "2280 size, 0.8 mm board, 1.5 mm component height class, 3.3 V supply at 0.5 A per pin, keying"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/torvalds/linux/master/drivers/net/ethernet/intel/igc/igc_ptp.c",
+   "what": "Linux igc driver: four SDP pins, external timestamps and periodic outputs"
+  },
+  {
+   "url": "https://www.tindie.com/products/timebeat/intel-i226-t1-with-sdp-headers",
+   "what": "search result only: users retrofit SDP headers and U.FL PPS breakout to Intel i226-T1 cards"
+  },
+  {
+   "url": "https://hackaday.com/tag/ptp/",
+   "what": "interest in hardware-timestamped PTP servers"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "pcie",
+  "clock-jitter",
+  "mechanical-constraint",
+  "fine-pitch",
+  "thermal"
+ ],
+ "distinct_because": "A 2.5G MDI must leave a 1.5 mm high, single-sided M.2 card on a cable to off-card magnetics while two PPS lines tolerate foreign 5 V sources with the host off.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "3.3 V slot supply; controller core rails; 5 V tolerant PPS input",
+ "max_current_A": 1,
+ "named_parts": [
+  "Intel I226 family"
+ ],
+ "good_design_must": [
+  "Choose an I226 variant whose datasheet confirms the 1588 clock and SDP pins (I226-V was the only one in stock at JLCPCB when checked)",
+  "Single-sided assembly; every part and mated connector within 1.5 mm",
+  "0.8 mm board with 85 ohm PCIe and 100 ohm MDI pairs, AC coupling on the card's transmit pair",
+  "PPS input with selectable 50 ohm load rated for 5 V at 50 % duty and a threshold well below 1.6 V",
+  "Input buffer tolerates 5 V unpowered without back-feeding 3.3 V",
+  "PPS output driver delivers at least 1.5 V into 50 ohm (30 mA) with controlled source impedance",
+  "25 MHz reference placed away from controller heat, or temperature compensated",
+  "Heat path from the controller exposed pad into copper and the mounting screw end"
+ ],
+ "traps": [
+  "Using ordinary U.FL plugs whose mated height exceeds 1.5 mm",
+  "Placing an on-card LAN transformer that is too tall",
+  "Clamp diodes from the PPS input into 3.3 V back-powering the PC",
+  "Assuming a 3.3 V CMOS threshold works with a source divided to 1.65 V"
+ ],
+ "left_open": [
+  "controller variant",
+  "MDI cable type and pinout",
+  "how the termination is selected",
+  "crystal or compensated oscillator",
+  "configuration memory"
+ ],
+ "arithmetic": [
+  "3.3 V source with 50 ohm output into 50 ohm: 1.65 V",
+  "5 V across 50 ohm: 0.5 W, 0.25 W at 50 % duty",
+  "1.5 V into 50 ohm: 30 mA; a series-matched 3.3 V driver gives 1.65 V, or 1.57 V with the slot 5 % low, so total source resistance must not exceed about 54 ohm",
+  "About 2 W at 3.3 V is 0.6 A, under the 0.5 A per pin of a multi-pin supply",
+  "One PCIe Gen2 lane, 4 Gbit/s after coding, exceeds 2.5 Gbit/s"
+ ],
+ "notes": "The I226 datasheet could not be opened (access denied); SDP functions rest on the Linux driver, which does not split them by variant in the file read. The brief makes the designer verify.",
+ "length_band": "medium",
+ "idea_id": "ethernet-poe-20"
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "sunrise-lamp-moonlight-to-30w",
+ "title": "Sunrise lamp driver, from moonlight to 30 W",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-13",
+ "length_band": "short",
+ "summary": "Two-channel LED current driver with clock that ramps silently and steplessly from about 3 mW to 30 W over 30 minutes.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2022/12/19/io-connected-radio-alarm-clock/",
+   "what": "Opened: alarm clock whose RTC keeps time from a coin cell when unplugged"
+  },
+  {
+   "url": "https://www.ti.com/product/TPS62933",
+   "what": "Opened: buck family offering an out-of-audio variant, showing that light-load switching in the audible band is a recognised problem"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "power-buck",
+  "thermal",
+  "emi-source"
+ ],
+ "distinct_because": "10,000:1 dimming with no visible step at the bottom and no audible energy anywhere in the range, a few hand-widths from a sleeper.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "24 V in; about 18 V LED strings; 3.3 V logic; coin cell backup",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "A dimming scheme that really reaches 1:10,000, such as current and duty dimming combined or a separate low-level path, with a smooth handover",
+  "Brightness resolution at the bottom fine enough that steps are invisible, about 1-2 % of the present level",
+  "No audible switching, burst or dimming noise at any level; dimming inside 20 Hz-20 kHz only at currents too small to excite parts, and fast enough not to flicker",
+  "LED outputs held off by hardware during power-up, reset and programming",
+  "Real-time clock with its own backup cell and a crystal or compensated source good to about 20 ppm",
+  "Losses below 4 W at 30 W, spread so no part overheats in a closed wooden base",
+  "An LED lead left unplugged does not damage the driver",
+  "Low-acoustic choices: shielded or moulded inductors, limited ripple on ceramic capacitors"
+ ],
+ "traps": [
+  "Relying on PWM alone above 20 kHz, where 1:10,000 needs pulses of 5 ns or less",
+  "Driver whose analog dimming offset switches it fully off below about 1 %",
+  "Skip or burst mode at low light that sings",
+  "Microcontroller pin floating at reset and turning the driver fully on"
+ ],
+ "left_open": [
+  "driver topology and parts",
+  "dimming method and handover",
+  "microcontroller",
+  "clock chip or MCU clock, and cell type",
+  "connectors",
+  "adapter protection"
+ ],
+ "arithmetic": [
+  "0.83 A x 18 V = 15 W; two = 30 W; at 90 % the input is 33.3 W, 1.39 A at 24 V, loss 3.3 W; 4 W budget needs 88 %",
+  "24 V less 5 % = 22.8 V, leaving 4.8 V over an 18 V string",
+  "30 W / 10,000 = 3 mW, roughly 0.3 lm",
+  "ln(10,000) / 1800 s = 0.51 % per second, so 1 % steps need about one update every 2 s and very fine levels near the bottom (1 part in 1,000,000 of full)",
+  "20 kHz PWM: 50 us / 10,000 = 5 ns",
+  "1 minute per 30 days = 23 ppm"
+ ]
+}

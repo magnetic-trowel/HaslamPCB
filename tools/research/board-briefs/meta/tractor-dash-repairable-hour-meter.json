@@ -1,0 +1,69 @@
+{
+ "slug": "tractor-dash-repairable-hour-meter",
+ "title": "Repairable replacement dash for older tractors",
+ "domain": "agriculture",
+ "idea_id": "agriculture-19",
+ "length_band": "terse",
+ "summary": "Hand-repairable 12 V tractor instrument cluster reading resistive senders and alternator tach, with a tamper-resistant, power-cut-proof hour count.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/02/03/fixing-a-tractor-dashboard-from-over-10000-miles-away/",
+   "what": "Case dash killed by a dead 93LC46B; mostly through-hole construction made it repairable; hour reading had to be corrected"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Load dump up to 120 V, up to 400 ms decay, typically clamped to 40 V where a clamp exists"
+  },
+  {
+   "url": "https://forums.yesterdaystractors.com/threads/311-gauge-cluster-hook-up-questions.743313/",
+   "what": "Search result only: 33-240 ohm and 0-90 ohm sender families; poor tank ground mimics a dead gauge"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "through-hole",
+  "display-interface",
+  "surge-esd",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "Every input is an unprotected chassis-referenced vehicle wire, and the board must be repairable with a hand iron while keeping a trustworthy hour count through power cuts.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 2,
+ "voltages": "12 V nominal (6 V crank to 120 V load dump); 5 V logic and display",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Supply input rides through 120 V / 400 ms unclamped source on both ignition and permanent feeds, plus reverse battery, by disconnect or adequate clamp energy",
+  "Logic keeps running or hours are saved safely at 6 V cranking",
+  "Sender measurement cancels a chassis ground shift of a few hundred mV, for example by differencing readings with excitation on and off (a ratiometric reading alone does not); open and shorted senders detected",
+  "Tach input accepts 1 V to tens of volts, 50 Hz to 1.5 kHz, with hysteresis and limiting",
+  "Warning inputs tolerate 12 V back-feed without lighting other lamps or powering the logic",
+  "Sender curves and pulses per rev can be set for different tractor models",
+  "Hour record written redundantly with integrity check and wear spreading; power-fail hold-up covers a write",
+  "All parts through-hole, programmed ICs socketed",
+  "Sunlight-readable LED current with dimming from the panel lamp feed, and display heat handled at 70 C"
+ ],
+ "traps": [
+  "Small TVS sized for ISO 7637 short pulses that burns out in a 400 ms load dump",
+  "Single EEPROM location rewritten every tick, corrupted by a power cut",
+  "Surface-mount-only regulator or MCU",
+  "Measuring senders against display-current-laden board ground"
+ ],
+ "left_open": [
+  "Sender excitation and calibration method",
+  "Digit type, size and multiplexing",
+  "How the installer selects sender curve and pulses per rev",
+  "Connectors to the varied harnesses",
+  "MCU and hour storage technology",
+  "How the once-only hour setting is enforced"
+ ],
+ "arithmetic": [
+  "12-pole alternator gives 6 pulses/rev per phase; 3:1 pulley, 2200 rpm engine: 2200*3/60*6 = 660 Hz; 700 rpm idle: 210 Hz; inside 50-1500 Hz",
+  "6 min = 0.1 h; 10,000 h at 0.1 h = 100,000 writes, so spread wear for a 100k-cycle EEPROM",
+  "1 mA x 24 h x 90 d = 2.2 Ah, small against a tractor battery",
+  "5 mA into 300 ohm = 1.5 V and into 33 ohm = 165 mV, so 300 mV of ground shift is larger than the low-end signal"
+ ]
+}

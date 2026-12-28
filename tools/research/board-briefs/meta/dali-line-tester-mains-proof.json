@@ -1,0 +1,71 @@
+{
+ "slug": "dali-line-tester-mains-proof",
+ "title": "Pocket DALI line tester that shrugs off 230 V",
+ "domain": "industrial-comms",
+ "summary": "Battery handheld DALI tester whose two leads block 230 V mains indefinitely yet load, power and talk on a 16 V bus.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Digital_Addressable_Lighting_Interface",
+   "what": "16 V typical, 22.5 V maximum, 250 mA limit, 2 mA per device, 1200 bit/s, shared mains cable, FELV and insulation requirements"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slaa422a/slaa422a.pdf",
+   "what": "interface supply 11.5 to 22.5 V, isolated physical layer, system failure level"
+  },
+  {
+   "url": "https://www.tridonic.com/com/en/download/technical/DALI-manual_en.pdf",
+   "what": "a shorted or interrupted line sends fittings to their system failure level; fault finding by voltage measurement"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "isolation-signal",
+  "battery-charging",
+  "surge-esd",
+  "display-interface"
+ ],
+ "distinct_because": "The same two terminals must block 373 V of either polarity, even when it arrives mid-conduction, and pass 250 mA with under 1 V loss.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "single Li cell; 16 V bus supply; up to 264 V AC at leads",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectional blocking rated well above 373 V plus transients, not a single transistor with a body diode",
+  "Current limit and turn-off in hardware, fast enough to keep the switch inside its safe area when mains arrives while on",
+  "Mains detection from a high-impedance path that works with the main switch open, before any low-impedance connection",
+  "Pickup distinguished from real mains, for example by a brief known load",
+  "Reinforced creepage and clearance from lead side to battery, USB, buttons and display, kept clear on all layers",
+  "Load pulse limited in time by hardware or watchdog and its heat absorbed",
+  "Bus supply current limited at 50 mA and tolerant of continuous shorting by DALI transmitters",
+  "Sense resistor chain split over several parts for voltage rating"
+ ],
+ "traps": [
+  "Relying on firmware to open the switch when mains appears",
+  "A clamp or TVS across the leads that conducts continuously at 264 V",
+  "Isolating the data path but charging the battery from USB on the lead side",
+  "Showing \"no mains\" as \"safe\": if both control wires sit on the same phase, a two-lead tool reads nothing between them, so only the insulation protects the user"
+ ],
+ "length_band": "short",
+ "idea_id": "industrial-comms-09",
+ "left_open": [
+  "where the isolation barrier sits",
+  "switch type",
+  "how pickup is told from mains",
+  "MCU and display",
+  "cell size",
+  "wireless link or not",
+  "fault-current method for the 250 mA test"
+ ],
+ "arithmetic": [
+  "264 V x 1.414 = 373 V peak",
+  "22.5 V x 0.25 A = 5.6 W during the load pulse; 0.56 J in 100 ms",
+  "12 fittings x 2 mA = 24 mA, inside 50 mA",
+  "16 V x 50 mA = 0.8 W, about 1.1 W from the cell with isolation loss; 2 h = 2.2 Wh, 0.6 Ah at 3.7 V",
+  "Pickup: about 100 pF/m x 100 m = 10 nF, 0.32 megohm at 50 Hz, 0.7 mA maximum",
+  "Half bit at 1200 bit/s = 417 us"
+ ]
+}

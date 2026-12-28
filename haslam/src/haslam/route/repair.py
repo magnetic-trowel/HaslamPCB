@@ -46,6 +46,7 @@ import shutil
 import time
 from pathlib import Path
 
+from haslam import budget as _budget
 from haslam.board import pcbnew_io
 from haslam.drc_items import item_nets
 from haslam.proc import publish
@@ -1266,7 +1267,8 @@ def input_errors(input_path, wd, deadline):
     """{type: count} of the error-level violations the board had before routing (its footprints,
     outline, fixed copper and placement), by KiCad's DRC with its project rules; cached per file.
     Routing cannot remove them, so the last mile and its error rip-out count only errors beyond
-    these. {} when the check fails (then every error counts, as before)."""
+    these. None when the check fails: unknown, so nothing says which errors are the input's, and a board is kept only
+    with no more errors in all. A check KiCad stalled on is not run again."""
     p = Path(input_path).resolve()
     key = (str(p), p.stat().st_mtime_ns, p.stat().st_size)
     if key not in _BASE:
@@ -1275,8 +1277,11 @@ def input_errors(input_path, wd, deadline):
             rep = drc.run(drc.stage_board(p, p, d), d / "drc.json",
                           timeout=max(10, time_left(deadline) - 60))
             _BASE[key] = drc.summary(rep)["by_type"]
-        except (drc.DrcError, OSError):
-            return {}
+        except (drc.DrcError, OSError) as e:
+            _budget.event("input_errors_unknown", what=p.name, why=str(e)[:300])
+            if not isinstance(e, drc.DrcStalled):
+                return None
+            _BASE[key] = None
     return _BASE[key]
 
 

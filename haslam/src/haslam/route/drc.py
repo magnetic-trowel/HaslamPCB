@@ -29,6 +29,10 @@ class DrcError(RuntimeError):
     pass
 
 
+class DrcStalled(DrcError):
+    """KiCad ceased to work on the board (haslam.proc.StallWatch): it will again, so the result stays unknown."""
+
+
 @functools.lru_cache(maxsize=None)
 def kicad_cli():
     v = os.environ.get("HASLAM_KICAD_CLI")
@@ -80,6 +84,8 @@ def run(board, out_json, timeout=None, cache=True):
             canonical_unconnected(rep, (got or {}).get("items"))
         if len(rep.get("unconnected_items") or []) >= DRC_UNCONNECTED_CAP or unconnected_ignored(board):
             # the count copper_items took on the same refill, else pcbnew's own run
+            if got and got.get("stalled"):          # pcbnew's own run would stall again, and the capped count is no count
+                raise DrcStalled(got["stalled"])
             n = got["unconnected"] if got and got.get("unconnected") is not None else uncapped_unconnected(judged, timeout)
             if n is not None:
                 rep["unconnected_count"] = n
@@ -107,10 +113,14 @@ def _run(board, out_json, timeout, cache, mb):
         if cache and stepcache.enabled():   # HASLAM_STEP_CACHE: a board DRC'd before, with the same rules, replays its report
             r = stepcache.run("kicad-drc", cmd, inputs=stepcache.kicad_inputs(board), outputs={"report": out_json},
                               wd=board.parent, timeout=timeout, tool=stepcache.kicad_version(kicad_cli()),
-                              cwd=board.parent, runner=lambda *a, **k: proc.run(None, *a, **k))
+                              cwd=board.parent, runner=lambda *a, **k: proc.run(None, *a, stall=True, **k))
         else:
             r = proc.run(None, cmd, capture_output=True, text=True, timeout=timeout, cwd=board.parent,
-                         errors="replace")
+                         errors="replace", stall=True)
+    except proc.Stalled as exc:
+        raise DrcStalled(f"DRC of {board} stalled: kicad-cli was alive but did no work for {exc.timeout:.0f}s, and was "
+                       "stopped. Zones of different nets that overlap with one priority and one uuid do this (KiCad 4 "
+                       "boards: tstamp 0); give them different priorities") from exc
     except subprocess.TimeoutExpired as exc:
         # proc.run can impose a much tighter enclosing reservation.
         raise DrcError(f"DRC timed out after {exc.timeout}s") from exc
@@ -208,11 +218,13 @@ def _map_uuids(rep, back):
 
 def _copper_items(board, timeout):
     """pcbnew_io.copper_items of `board` with clusters ({items, unconnected}), None when KiCad's Python
-    cannot give them."""
-    from haslam.board.pcbnew_io import PcbnewError, copper_items
+    cannot give them, {stalled: message} when it ceased to work on them."""
+    from haslam.board.pcbnew_io import PcbnewError, PcbnewStalled, copper_items
     try:
         got = copper_items(board, clusters=True, timeout=timeout)
         return got if isinstance(got.get("items"), list) else None
+    except PcbnewStalled as e:
+        return dict(stalled=str(e))
     except (PcbnewError, OSError, KeyError, TypeError, AttributeError):
         return None
 
@@ -455,12 +467,15 @@ def _content_key(v):
 
 
 def uncapped_unconnected(board, timeout=None):
-    """pcbnew's unconnected count of `board` after a zone fill (no cap), None when it cannot run."""
+    """pcbnew's unconnected count of `board` after a zone fill (no cap), None when it cannot run. DrcStalled when it
+    ceases to work."""
     from haslam.board.pcbnew_io import PcbnewError, _charge, kicad_python
     try:
         r = proc.run("pcbnew-unconnected", [*kicad_python(), "-c", UNCONNECTED_PY, str(board)], capture_output=True,
-                     text=True, timeout=budget.wall_timeout(timeout), cwd=Path(board).parent, errors="replace")
+                     text=True, timeout=budget.wall_timeout(timeout), cwd=Path(board).parent, errors="replace", stall=True)
         return int(json.loads(r.stdout.strip().splitlines()[-1])["unconnected"])
+    except proc.Stalled as e:
+        raise DrcStalled(f"unconnected count of {board} stalled: KiCad was alive but did no work for {e.timeout:.0f}s") from e
     except (PcbnewError, OSError, subprocess.TimeoutExpired, ValueError, IndexError, KeyError):
         return None
     finally:

@@ -1,0 +1,71 @@
+{
+ "slug": "pwm-compressor-500-series",
+ "title": "Pulse-width compressor on a 500-series card",
+ "domain": "audio-analog",
+ "idea_id": "audio-analog-06",
+ "length_band": "terse",
+ "summary": "Mono analogue compressor card for 500-series racks whose gain element is a duty-cycle-controlled audio chopper.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.barryrudolph.com/recall/manuals/api_vpr_%20500_spec.pdf",
+   "what": "opened: API 500 module spec with 15-pin 0.156 in edge pinout, stereo link on pin 6, 130 mA per 16 V rail, panel and depth"
+  },
+  {
+   "url": "https://thatcorp.com/datashts/THAT_4301_Datasheet.pdf",
+   "what": "opened: conventional VCA alternative, THD below 0.03 % headline figure"
+  },
+  {
+   "url": "https://www.vishay.com/docs/70051/dg417.pdf",
+   "what": "opened: a common +/-15 V analog switch takes about 100 ns to turn on with 60 pC charge injection, too slow and dirty here"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "mixed-signal",
+  "emi-source",
+  "fast-pulse",
+  "mechanical-constraint",
+  "low-noise-analog"
+ ],
+ "distinct_because": "The gain element is a switch whose pulse timing sets gain, so nanosecond edges and charge injection act directly on a studio-level audio path.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "+/-16 V from rack; low-voltage switch and logic rails derived on card",
+ "max_current_A": 0.13,
+ "named_parts": [],
+ "good_design_must": [
+  "Edge fingers, card outline and pinout to the 500-series standard, using the +4 level pins",
+  "Balanced input attenuated or split so +24 dBu does not clip on +/-16 V rails",
+  "Chopper switch with nanosecond-class, matched transitions; not a 100 ns +/-15 V switch",
+  "Reconstruction filter flat to 20 kHz with strong rejection at the chop rate, and input band limiting against aliasing",
+  "Charge-injection compensation or differential chopping so offset does not follow duty",
+  "Total draw under 130 mA per rail with derived rails counted",
+  "Link bus that shares the control signal without loading errors or ground offset between cards",
+  "Chopper supply current filtered so it does not return onto the rack rails"
+ ],
+ "traps": [
+  "Putting a slow high-voltage analog switch in the chopper",
+  "Passing +24 dBu single-ended on +/-16 V rails",
+  "Duty generator nonlinearity ruining link tracking",
+  "Carrier residue leaking to neighbouring cards"
+ ],
+ "left_open": [
+  "chop frequency above 200 kHz",
+  "peak or RMS detection, feed-forward or feedback",
+  "control law and ranges of the panel controls",
+  "internal signal level",
+  "meter style",
+  "relay or electronic bypass",
+  "transformer or electronic balancing"
+ ],
+ "arithmetic": [
+  "+24 dBu = 0.775 x 10^(24/20) = 12.3 V RMS = 17.4 V peak, above a 16 V rail",
+  "30 dB = 3.16 % duty; at 200 kHz (5 us) that is 158 ns, at 250 kHz 126 ns",
+  "0.5 dB = 5.9 %; at 20 dB (10 % duty) and 250 kHz the 400 ns pulse must match within 24 ns",
+  "A 5 V switch handles about 1.77 V RMS, 17 dB below 12.3 V; 5 uV RMS noise there becomes 35 uV = -87 dBu, so -80 dBu is attainable",
+  "130 mA x 32 V = 4.2 W maximum per card",
+  "Idea's 40 dB range eased to 30 dB: 40 dB would need 40 ns pulses at 250 kHz"
+ ]
+}

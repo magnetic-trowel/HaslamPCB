@@ -1,0 +1,75 @@
+{
+ "slug": "pockels-q-switch-driver-ndyag",
+ "title": "Replacement Q-switch driver for an old lamp-pumped Nd:YAG laser",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-22",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Series-switched driver that drops a KD*P Pockels cell from about 3.3 kV to zero in under 10 ns after an adjustable delay, with a lamp-permit interlock.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pockels_effect",
+   "what": "Opened: cell as capacitor, 1-10 kV, drive edges below 10 ns, acoustic waves after a step"
+  },
+  {
+   "url": "https://www.repairfaq.org/sam/lasercps.htm",
+   "what": "Opened: home-built pulsed solid-state lasers from surplus parts"
+  },
+  {
+   "url": "https://www.thorlabs.com/catalogpages/obsolete/2023/EO-PC-1064.pdf",
+   "what": "Search result, not opened: KD*P cell, 6.6 kV half-wave at 1064 nm, 8 pF"
+  },
+  {
+   "url": "https://www.physics.utoronto.ca/~astummer/Archives/2005%20n-Pulse%20Selector/Docs/Linos%20BBO%20Pockels%20Cells%20from%20catalogue.pdf",
+   "what": "Search result, not opened: continuous high voltage degrades KD*P; off-switching suits flashlamp-pumped lasers"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "fast-pulse",
+  "gate-drive",
+  "creepage",
+  "emi-source",
+  "safety-interlock"
+ ],
+ "distinct_because": "Series devices must share 4 kV dynamically during a nanosecond edge into a few picofarads, and the zero-volt state is the optically unsafe one.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "24 V in; 2.5-4 kV adjustable; low-voltage logic",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Switch rated well above 4 kV; if devices are in series, static and dynamic voltage sharing",
+  "Isolated gate drive with nanosecond matching between levels",
+  "Loop inductance and damping that keep the cell within 3 % of zero after the edge",
+  "High voltage gated on by the pre-trigger and off after the shot",
+  "Isolated lamp-permit output dependent on measured cell voltage and arm loop, in hardware, valid within the 5 ms before each flash",
+  "Passive or fail-safe discharge below 50 V in 2 s",
+  "Inputs filtered or isolated and blanked against lamp and self-generated noise",
+  "Creepage and clearance for 4 kV in dusty air, unpotted"
+ ],
+ "traps": [
+  "Treating 0 V as the safe state",
+  "A mechanical relay for the per-shot permit: too slow for the 5 ms window and worn out in days at 20 Hz",
+  "Balancing resistors only, with no dynamic sharing",
+  "Output and stray capacitance several times the 8 pF cell",
+  "A slow divider or bleeder that pulls the voltage off by more than 1 %"
+ ],
+ "left_open": [
+  "switch technology and number of levels",
+  "high-voltage generator",
+  "analogue, logic or microcontroller delay",
+  "noise immunity method",
+  "layer count"
+ ],
+ "arithmetic": [
+  "KD*P quarter-wave at 1064 nm = lambda/(4 n^3 r63) = 3.0-3.4 kV for r63 26.4-23.6 pm/V",
+  "About 20 pF with leads: 0.8 x 3.3 kV x 20 pF / 8 ns = 6.6 A, plus device capacitance",
+  "Energy 0.5 x 20 pF x (4 kV)^2 = 0.16 mJ, 3 mW at 20 Hz",
+  "Permit: 20 operations/s = 72 000 per hour, so 10 million relay operations last about 140 h",
+  "Duty: 5.4 ms at 20 Hz = 11 % of the time under voltage",
+  "2.64 kV / 8 ns = 330 V/ns",
+  "1700 V SiC MOSFETs: 215 pF input, 19 pF output, 5 A class listed in stock at JLCPCB in TO-247; four give 6.8 kV rating against 4 kV; may need two paths or pulse rating check"
+ ]
+}

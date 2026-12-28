@@ -1,0 +1,76 @@
+{
+ "slug": "scope-tube-clock-drive-board",
+ "title": "Drive board for 3RP1 oscilloscope-tube clocks",
+ "domain": "video-display",
+ "summary": "12 V powered board providing deflection, bias, heater and burn-in protection for a 3RP1 electrostatic oscilloscope tube in museum clocks.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://frank.pocnet.net/sheets/137/3/3RP1.pdf",
+   "what": "Opened Sylvania 3RP1 data: heater 6.3 V 0.6 A, final anode not below 1500 V, 2000 V typical, focus 330-620 V, cutoff -135 V, heater-cathode 140 V max, deflection factors, plate capacitances"
+  },
+  {
+   "url": "https://labguysworld.com/ES_CRT_DEFLECTION.htm",
+   "what": "Opened: working 0-3 V to 0-300 V differential amplifiers, 4 mA at 300 V, overshoot tuning, smearing blamed on converter noise"
+  },
+  {
+   "url": "https://mysite.du.edu/~etuttle/electron/elect29.htm",
+   "what": "Opened: divider with anode and plates near ground and cathode far negative, control insulation, slow capacitor discharge"
+  },
+  {
+   "url": "https://bunkerofdoom.com/lit/crtplay/CRT%20stuff/presentation.pdf",
+   "what": "Opened: final anode often kept within 300 V of the plate average"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "power-boost",
+  "low-noise-analog",
+  "emi-sensitive",
+  "safety-interlock"
+ ],
+ "distinct_because": "Fast 300 V plate amplifiers share a board with a heater, grid and focus group floating near -1700 V and must protect an irreplaceable tube from a stationary spot.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "12 V in; about +320 V, about -1700 V with grid to about -1840 V; floating 6.3 V heater",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "3RP1 cathode-ray tube"
+ ],
+ "good_design_must": [
+  "Total accelerating voltage about 1850 V with final anode biased near the plate average",
+  "Heater supply isolated for at least 1700 V working plus margin and referenced to cathode within 140 V",
+  "Differential plate amplifiers with about 300 V swing per plate into 25 pF, settling in 15 us without overshoot",
+  "DC-correct blanking crossing the 1700 V barrier in under 1 us, failing to the blanked state",
+  "Independent X/Y motion detector that blanks a stationary beam, and blanking held during rise and decay of supplies",
+  "Creepage, slots and strings of series resistors and capacitors suited to 1.8 kV in dust",
+  "Brightness and focus controls at low voltage or with insulated shafts and guarded access",
+  "Bleeders reaching 50 V in ten seconds, high-voltage lamp, current limit or shutdown on every output, soft heater start"
+ ],
+ "traps": [
+  "Building for about 1 kV, which leaves this tube dim and defocused",
+  "AC-coupled blanking that drifts during long blank periods",
+  "Focus and brightness trimmers floating at -1.5 kV under a metal screwdriver",
+  "Supplies that die in an order leaving the beam on with no deflection"
+ ],
+ "length_band": "short",
+ "idea_id": "video-display-01",
+ "left_open": [
+  "converter topology and number of converters",
+  "amplifier topology",
+  "method of crossing to cathode potential",
+  "heater drive",
+  "adjustment method"
+ ],
+ "arithmetic": [
+  "Cathode -1700 V to anode +150 V = 1850 V, above the 1500 V minimum and under the 2750 V maximum",
+  "Worst deflection factor 198 V/in at 2000 V scales to 183 V/in at 1850 V; 2.75 in needs 504 V differential, under 600 V available",
+  "Datasheet plate capacitance 7-11 pF plus wiring gives about 25 pF; 75 kohm loads give 1.9 us, 5.8 time constants to 0.3 % = 11 us",
+  "Plate amplifiers 8 mA x 320 V = 2.6 W; heater 3.8 W; high-voltage divider and beam 1 mA x 1850 V = 1.9 W; at 75-80 % efficiency about 10.5 W = 0.9 A at 12 V, under 1.5 A",
+  "Grid cutoff -135 V at 2000 V is about -125 V at 1850 V, so grid supply reaches about -1840 V with margin",
+  "Discharge from 1700 V to 50 V is 3.5 time constants, so below 2.8 s; 22 nF with 10 Mohm is 0.22 s"
+ ],
+ "notes": "The idea's figure of up to about 1 kV cathode supply was raised because the 3RP1 data sheet says the final anode should not be below 1500 V. The tube socket is off-board and salvaged."
+}

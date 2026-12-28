@@ -1,0 +1,70 @@
+{
+ "domain": "gap-serdes-video",
+ "idea_id": "gap-serdes-video-04",
+ "length_band": "short",
+ "summary": "Small inline four-lane D-PHY retimer with flat-flex in and out that also feeds the camera a drop-compensated supply over a 60 cm cable.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn65dphy440ss.pdf",
+   "what": "Opened: D-PHY 1.1, 4 lanes + clock, 1.5 Gbit/s, 1.8 V, 150 mW, EQ 0/2.5/5 dB, 28-pin 0.5 mm 3.5x5.5 mm, reset sequencing, flow-through pinout"
+  },
+  {
+   "url": "https://e2e.ti.com/support/interface-group/interface/f/interface-forum/1354077/sn65dphy440ss-query-regarding-part-number-sn65dphy440ss-for-lengthy-mipi-dsi-routing",
+   "what": "Opened: support reply gives 4 dB at 500 MHz, 5 dB at 750 MHz RX EQ, 2.5 dB TX pre-emphasis, cascade if loss is higher"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/cm5/cm5io-datasheet.pdf",
+   "what": "Opened: CM5IO has two 22-pin 0.5 mm MIPI CSI/DSI flat-flex connectors"
+  }
+ ],
+ "challenges": [
+  "mipi",
+  "flex-interface",
+  "fine-pitch",
+  "long-cable",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "D-PHY retiming between two flat-flex connectors on a stamp-size board, where connector orientation, lane order and cable supply drop decide success.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 4,
+ "voltages": "5 V in; 1.8 V retimer; about 3.5 V camera feed; host 3.3 V sensed only",
+ "max_current_A": 0.45,
+ "named_parts": [
+  "SN65DPHY440SS (suggested)",
+  "22-way 0.5 mm Raspberry Pi camera pinout"
+ ],
+ "good_design_must": [
+  "Host sees standard 22-way order pin for pin; connector contact side and rotation worked out for the same-side cables so lanes are not mirrored",
+  "All five pairs 100 ohm differential, intra-pair and lane-to-clock skew controlled, reference plane unbroken under them",
+  "Camera feed regulated near 3.5 V, set so worst-case tolerance stays within 3.0-3.6 V from 0 to 300 mA",
+  "No backfeed into host 3.3 V, including through the I2C and GPIO lines from a camera fed slightly above it, and feed gated by host power",
+  "Retimer reset held until 1.8 V is stable and strap pins have settled",
+  "EQ, pre-emphasis and swing straps selectable by resistor options",
+  "Input side equaliser faces the long cable"
+ ],
+ "traps": [
+  "Two identical connectors on opposite edges of one side mirror the pin order",
+  "Passing host 3.3 V straight through: 2.94 V or less at the camera",
+  "Using a USB/HDMI-type redriver that breaks LP signalling",
+  "Splitting the plane under the lanes for the camera supply"
+ ],
+ "left_open": [
+  "LDO or switcher for each rail",
+  "connector faces and contact side, given same-side cables",
+  "strap values and how they are changed",
+  "retimer part"
+ ],
+ "arithmetic": [
+  "Loss 4 dB < 5 dB RX equalisation at 750 MHz (Nyquist of 1.5 Gbit/s)",
+  "Drop 0.3 A x 1.2 ohm = 0.36 V: 3.3 V gives 2.94 V (fail); 3.5 V +/-2% gives 3.43-0.36 = 3.07 V at peak and 3.57 V at no load, 3.50 V at 60 mA (pass)",
+  "Retimer 150 mW/1.8 V = 83 mA at 1 Gbit/s, more at 1.5: allow 125 mA; from 5 V linear 0.4 W, so a switcher or a stepped supply is attractive at 60 C",
+  "LDO heat 5.25 V to 3.5 V at 0.3 A = 0.53 W peak, 0.35 W streaming",
+  "5 V input about 0.3 + 0.125 = 0.43 A with linear regulators",
+  "Connector body about 17 mm of 30 mm width"
+ ],
+ "notes": "JLCPCB lookup 2026-12-25: SN65DPHY440SSRHRR C2652790, stock 3139. Cable loss and resistance are plausible assumed customer measurements, not from a source. Camera reference clock dropped: the standard pinout has none. The 22-way signal order was not read from an official table; verify against the host schematic.",
+ "slug": "mipi-camera-60cm-retimer",
+ "title": "Four-lane camera link booster for a 60 cm flat cable"
+}

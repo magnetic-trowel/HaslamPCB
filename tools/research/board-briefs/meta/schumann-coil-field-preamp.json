@@ -1,0 +1,80 @@
+{
+ "slug": "schumann-coil-field-preamp",
+ "title": "Amplifier for a buried coil that listens to the Earth's 7.8 Hz hum",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-18",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Battery-powered processor-free 5-35 Hz preamp for a 5 kohm, 200 H induction coil, with strong mains rejection and a balanced 50 m line output.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Schumann_resonances",
+   "what": "Opened: mode spacing, about 20 % line width, about 1 pT magnetic amplitude, coils of tens to hundreds of thousands of turns on high-permeability cores"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1707.03573",
+   "what": "Opened: receiver with 40,000 turns on a 25 mm x 300 mm mu-metal rod; signals of some tenths of a pT; 118 dB overall gain"
+  },
+  {
+   "url": "https://jwcn-eurasipjournals.springeropen.com/articles/10.1186/s13638-018-1157-7",
+   "what": "Search result only (page returned 503): portable ELF receiver, 2.88 nV/rtHz input noise, 112 dB gain, hardware 50 Hz notch"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa188.pdf",
+   "what": "Opened: 8.8 nV/rtHz, 0.25 uVpp 0.1-10 Hz, 7 fA/rtHz at 1 kHz, 510 uA max: shows the noise and battery targets are reachable together"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa227.pdf",
+   "what": "Opened: 3 nV/rtHz but 0.4 pA/rtHz and 3.7 mA per amplifier: fails on current noise and battery life"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "emi-sensitive",
+  "long-cable",
+  "battery-ultra-low-power",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The source is a 200 H inductor, so current noise times rising impedance, not shorted-input voltage noise, decides the first stage, and the coil magnetically hears its own amplifier.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "4-6 D cells, 4 to 9.6 V total, split or mid-rail",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "First-stage voltage noise plus current noise through 5 kohm + j2*pi*f*200 H stays within 15 nV/rtHz from 5 to 35 Hz, 1/f included",
+  "First-stage gain leaves headroom for 5 mV rms mains before the notch at end-of-life battery voltage",
+  "Notch at least 40 dB over +/-0.3 Hz with stated component tolerance or trim, and under 1 dB total loss at 35 Hz; low-pass above 35 Hz keeps mains harmonics, including any lifted by the 250 Hz coil resonance, from clipping the output",
+  "Average supply current about 2 mA (2.5 mA at the very most), allowing for reduced alkaline capacity near 0 C",
+  "No switching converter, no inductor, ferrite bead or magnetic connector plating near the coil end",
+  "Output driver stable into 50 m of cable capacitance, balanced and series-terminated",
+  "Leakage- and noise-conscious input clamps for lightning transients; long-cable output also protected",
+  "Low-impedance, low-area supply current paths so signal current does not couple to the coil"
+ ],
+ "traps": [
+  "Choosing a bipolar 3 nV op-amp whose 0.4 pA current noise gives about 18 nV/rtHz at 35 Hz before 1/f",
+  "All the gain ahead of the notch, so mains clips the amplifier",
+  "Standard-tolerance notch parts that land the null 0.5 Hz or more off",
+  "Input clamps or a bias resistor whose noise exceeds the coil's"
+ ],
+ "left_open": [
+  "split or mid-rail supply and number of cells",
+  "notch and low-pass topology",
+  "chopper versus JFET front end",
+  "input single-ended or differential",
+  "damping of the coil resonance",
+  "connectors and board length"
+ ],
+ "arithmetic": [
+  "EMF = 2*pi*7.83 Hz x 1 pT x (40000 x 4.9e-4 m2 x effective permeability about 200) = 0.19 uV",
+  "5 kohm thermal noise 9 nV/rtHz; 0.2 uV over a 1.6 Hz line is about 160 nV/rtHz, weak lines about 40 nV/rtHz",
+  "Reactance at 35 Hz = 2*pi*35*200 = 44 kohm",
+  "5 mV rms / 0.2 uV = 25,000; 5 mV x 10,000 = 50 V rms, minus 40 dB = 0.5 V rms",
+  "Two Q=5 notches: 0.3 Hz off gives 24 dB each, 48 dB total; at 35 Hz about 0.3 dB each on 50 Hz",
+  "Six months = 4380 h x 2.5 mA = 11 Ah, inside an alkaline D cell at low drain",
+  "OPA188 class differential pair: 12.4 nV/rtHz, about 1 mA",
+  "Two switchable 50/60 Hz notches, low-pass, gain, balanced driver and protection: about 60 parts, not 38"
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-17",
+ "length_band": "terse",
+ "summary": "500 mm board that is the playing surface of a ribbon controller with held pitch CV and pressure CV.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Trautonium",
+   "what": "resistive wire over a plate; position sets pitch"
+  },
+  {
+   "url": "https://www.doepfer.de/r2m.htm",
+   "what": "commercial 50 cm ribbon with pressure strip and two CV outputs; production ended"
+  },
+  {
+   "url": "https://www.sparkfun.com/products/8681",
+   "what": "500 mm membrane potentiometer, up to 10 kohm"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-assembly-capabilities",
+   "what": "assembly limit 470 x 500 mm economic, 460 x 500 mm standard"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "bare two-layer boards up to 670 x 600 mm"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "picoamp",
+  "odd-outline",
+  "audio-analog",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The PCB is a half-metre sensor touched by the player, and the last valid position must be kept exactly at the moment contact vanishes.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "+/-12 V in; 0-4 V and 0-8 V out",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Film is driven so end-to-end tolerance is trimmed out and the pickup is loaded lightly enough that contact resistance does not shift pitch",
+  "Release is detected before contact is lost and the held value comes from before the lift",
+  "Hold droop under 1.7 mV in 30 s, by low-leakage analogue storage or digital storage",
+  "Pitch output is accurate into 100 kohm (output resistance corrected or inside feedback) and stable with 2 m of cable",
+  "Mains pickup filtered without slowing trills; touched surface referenced sensibly",
+  "Finger static discharge into film and jacks survived",
+  "Components, solder and screw heads kept out of the playing area; end contacts for film provided",
+  "Board length at or below 500 mm"
+ ],
+ "traps": [
+  "1 kohm series output resistor uncorrected: 1% into 100 kohm, 48 cents over four octaves",
+  "Sampling on contact loss, capturing the swoop",
+  "10-12 bit conversion giving audible steps",
+  "Solder mask or silkscreen edges and exposed vias under the film making bumps and false contacts",
+  "Ignoring that the copper shorts the film across the width of the fingertip: with a fixed voltage across the film, a 6 mm contact patch shifts pitch by about 28 cents near the ends and nothing in the middle, so pressing harder bends the note"
+ ],
+ "left_open": [
+  "analogue hold or microcontroller with DAC",
+  "stack order and excitation scheme",
+  "board width and thickness",
+  "surface finish of the contact copper",
+  "pressure curve and whether pressure falls to zero on release",
+  "whether to correct the pressure-dependent pitch shift from contact width",
+  "power connector"
+ ],
+ "arithmetic": [
+  "48 semitones x 10 mm = 480 mm; 1 V/oct: 2 cents = 1.67 mV = 0.2 mm",
+  "Hold: 1.67 mV in 30 s on 100 nF = 5.6 pA total leakage; on 1 uF 56 pA",
+  "2 cents of 4 V is 1 part in 2400, so 12 bits (0.98 mV) is marginal, 16 bits is 0.06 mV",
+  "480 mm of film on a 500 mm board leaves only 20 mm at the ends, so electronics go behind the strip, making the board wider",
+  "Film excitation at 4 V / 10 kohm = 0.4 mA; whole board well below 50 mA per rail",
+  "Contact patch w on film L: V/Vfull = (x-w/2)/(L-w); w=6 mm, x=20 mm gives -28 cents, w=10 mm gives -47 cents"
+ ],
+ "slug": "half-metre-ribbon-pitch-pressure",
+ "title": "Fretless ribbon, half a metre, that knows how hard I press"
+}

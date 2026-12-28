@@ -1,0 +1,74 @@
+{
+ "slug": "cordless-blower-drive-100krpm",
+ "title": "Drive board for a 100,000 rpm cordless blower",
+ "domain": "motor-bldc",
+ "summary": "Sensorless 600 W burst drive for a two-pole 100,000 rpm turbine motor, in a duct-mounted strip cooled only by the motor's own air.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduej4",
+   "what": "Opened. 6-33.6 V, 500 W typical, 900 W max, 20-30 A rms; test motor 2 poles, 7 uH, 0.04 ohm, 25 A, 100,000 rpm = 1667 Hz; compactness and bulk capacitor concerns"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010031",
+   "what": "Opened. 22 uA standby and up to 3 kHz electrical claims"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/mct8329a.pdf",
+   "what": "Opened. Sensorless gate driver to 3 kHz electrical and 100 kHz PWM, showing a non-MCU route exists"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "gate-drive",
+  "emi-source",
+  "odd-outline",
+  "thermal"
+ ],
+ "distinct_because": "Microsecond back-EMF sensing windows at 1.67 kHz electrical on a 7 uH motor, on a narrow strip whose cooling disappears in the very fault it must survive.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "18-33.6 V in; gate supply, 3.3 V",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "Detect rotor position with filtering delay small against the 100 us step (or compensated) and sampling placed clear of switching edges",
+  "Choose PWM frequency against ripple at 7 uH and switching loss",
+  "Size bulk capacitance and its ripple rating for 600 W behind 30 cm of battery wire within the 15 mm height",
+  "Survive live plug-in overshoot above 33.6 V with suitably rated FETs, driver and clamp",
+  "Limit phase and pack current in hardware or cycle by cycle, and detect a stall",
+  "Sense FET temperature on the board and derate or stop when airflow is lost",
+  "Reach 30 uA total off current including dividers, trigger, regulator and gate driver",
+  "Route 30 A end to end on a 36 mm strip with adequate copper and wire pads",
+  "Hold the motor to 100,000 rpm when the pack is above 25 V (up to 33.6 V)"
+ ],
+ "traps": [
+  "RC filters on the back-EMF dividers tuned at low speed that add too many degrees at 100,000 rpm",
+  "Assuming 40 V parts are safe because 8S is 33.6 V, ignoring hot-plug ringing",
+  "Leaving bus voltage dividers permanently connected and missing the standby target",
+  "One fixed 18 V cut-off, which would take an 8S pack down to 2.25 V per cell"
+ ],
+ "length_band": "terse",
+ "idea_id": "motor-bldc-05",
+ "left_open": [
+  "controller: MCU or dedicated sensorless driver",
+  "PWM frequency and modulation",
+  "current sensing",
+  "how airflow loss is detected",
+  "programming/diagnostic connector (not mentioned by the customer)",
+  "ambient temperature range",
+  "braking or coasting on trigger release",
+  "how the flat-pack cut-off is set for 6S, 7S or 8S (pack size detection or a setting); 18 V is right for 6S only"
+ ],
+ "arithmetic": [
+  "100,000 rpm / 60 x 1 pole pair = 1667 Hz; six steps give 100 us each; 5 PWM periods at 50 kHz",
+  "600 W at 22 V = 27.3 A, inside the 30 A pack limit; at 18 V 30 A gives 540 W",
+  "Ripple estimate at 25 V, 50 % duty, 50 kHz, 7 uH lead to lead: 25 x 0.25 / (7e-6 x 50e3) = 18 A p-p",
+  "Conduction: two FETs in series at 3 mohm hot, 27 A: 4.4 W; about 10-15 W total loss with switching",
+  "30 uA on a 2.5 Ah pack = 83,000 h, so self-discharge dominates",
+  "15 mm x 36 mm section diagonal is 39 mm, which fits the 40 mm bore",
+  "Motor reaches 100,000 rpm on about 25 V (TI test pack 25.2 V nominal), so an 8S pack at 33.6 V could overspeed it by about a third without a limit; below 25 V full speed falls in proportion"
+ ]
+}

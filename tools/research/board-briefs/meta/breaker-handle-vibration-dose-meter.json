@@ -1,0 +1,75 @@
+{
+ "slug": "breaker-handle-vibration-dose-meter",
+ "title": "Personal vibration dose meter that clips to a breaker handle",
+ "domain": "wearables",
+ "summary": "Handle-clipped personal hand-arm vibration dosimeter with ISO 5349 weighting, overload detection and week-long battery life.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.hse.gov.uk/pubns/priced/l140.pdf",
+   "what": "exposure points (100 at action value, 400 at limit), trigger time over-estimated by operators, breakers 7-18 m/s2 with 14 recommended"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577229",
+   "what": "hand-attached accelerometers read 2.3-14.6 m/s2 lower than tool-attached ones; ISO 5349-2 prefers the handle"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hand_arm_vibrations",
+   "what": "legal values, tool levels, criticism of the weighting"
+  }
+ ],
+ "challenges": [
+  "harsh-environment",
+  "sensor-placement",
+  "mechanical-constraint",
+  "low-noise-analog",
+  "battery-charging",
+  "display-interface"
+ ],
+ "distinct_because": "Shock energy far outside the band creates false low-frequency signal exactly where the weighting is strongest, so mounting, overload and aliasing set the design.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; 3.0-4.2 V cell; 3.3/1.8 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Triaxial sensing with at least +/-150 g guaranteed range and usable response to about 1,250 Hz",
+  "Anti-aliasing or a sampling rate justified against the energy above band, not only against the 1,250 Hz limit",
+  "Overload detected per axis and stored with the data",
+  "Sensor mounted beside a rigid board fixing at the clamp-rail side, away from cell and connectors",
+  "Stiff, well-supported board with first resonance well above 1,250 Hz and low, light components",
+  "Daily total written to nonvolatile memory often enough to survive sudden power loss",
+  "Motion-gated power states with a budget meeting five shifts",
+  "Sealed USB port with ESD protection and safe charging limits for the cell temperature"
+ ],
+ "traps": [
+  "Using a low-range IMU because the weighted level is only about 1.5 g",
+  "Sensor in the middle of a flexing board or next to the cell",
+  "Averaging clipped samples into the dose",
+  "Treating carrying and drops as trigger time",
+  "A Bluetooth antenna enclosed by the aluminium housing: needs the plug, window or an honest decision to omit it",
+  "A sunlight-legible indicator lit continuously, which alone empties the battery in a shift or two"
+ ],
+ "length_band": "medium",
+ "idea_id": "wearables-18",
+ "left_open": [
+  "digital MEMS, analogue MEMS or piezo sensing",
+  "processor and radio",
+  "cell size and retention",
+  "LEDs or other indicator",
+  "charging current",
+  "mechanical isolation of the shock spectrum"
+ ],
+ "arithmetic": [
+  "Points n = 100*(a/2.5)^2*T/8: at 14 m/s2, 392 points/h, so 100 in 15 min and 400 in 61 min",
+  "14 m/s2 weighted = 1.4 g against 150 g peaks: about 40 dB below full scale",
+  "Inside the block 54 x 34 x 16 mm: room for a 48 x 28 mm board and a 200-250 mAh cell",
+  "Estimate: 15 h running at 8 mA = 120 mAh, 35 h armed at 0.5 mA = 18 mAh, remainder of the week negligible; total about 140 mAh",
+  "MEMS noise about 5 mg/rtHz (recalled, not re-checked) over roughly 25 Hz weighted noise bandwidth = 25 mg = 0.25 m/s2, acceptable at 2 m/s2",
+  "30 days x 180 min x about 80 bytes = 430 kB",
+  "ADXL375 class +/-200 g triaxial digital parts are stocked at JLCPCB (C662206, 548 pcs when checked); wider-range single-axis parts were scarce",
+  "Indicator: 20 mA lit continuously for 50 h would be 1,000 mAh, far beyond the cell; flashed at 2 % it is 20 mAh, giving about 160 mAh in total",
+  "Mass: walls 52.8 - 29.4 = 23.4 cm3 of aluminium = 63 g, leaving about 57 g for board, cell, rail and plug"
+ ]
+}

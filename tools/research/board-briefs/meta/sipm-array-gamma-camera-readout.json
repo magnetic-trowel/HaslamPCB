@@ -1,0 +1,86 @@
+{
+ "slug": "sipm-array-gamma-camera-readout",
+ "title": "Readout board for a handheld gamma camera with an 8 x 8 SiPM array",
+ "domain": "imaging-sensing",
+ "summary": "Battery-powered board that reduces a 64-pixel SiPM array to four matched channels giving position and energy for each gamma event.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/arrayj-series-d.pdf",
+   "what": "64-pixel array: 50.44 mm board, two QTE 80-way connectors, mating QSE type, common cathodes, standard and fast outputs"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/microj-series-d.pdf",
+   "what": "breakdown 24.2-24.7 V, 21.5 mV/C, 4140 pF, 50 kHz/mm2 dark rate, gain 2.9e6, dark current at +2.5 V"
+  },
+  {
+   "url": "https://github.com/OpenGammaProject/Open-Gamma-Detector",
+   "what": "single-SiPM spectrometer without imaging: bias range, about 10 us dead time, up to 7 % at 662 keV"
+  },
+  {
+   "url": "https://patents.google.com/patent/US10451748",
+   "what": "dark noise and pulse-shape penalties when SiPM outputs are multiplexed without buffering"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1811.05469",
+   "what": "64-pixel SiPM readout; a resistor network cannot select channels per event"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "low-noise-analog",
+  "photodiode",
+  "mixed-signal",
+  "dense-connector-pinout",
+  "battery-charging"
+ ],
+ "distinct_because": "Position is encoded in the ratio of four charges drawn from 64 large capacitances, so the sharing network sets noise, pulse shape and image distortion together.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 26-28.5 V bias; analog and 3.3 V rails",
+ "max_current_A": 2,
+ "named_parts": [
+  "onsemi ARRAYJ-60035-64P-PCB",
+  "Samtec QSE-040 series mates"
+ ],
+ "good_design_must": [
+  "Present low impedance to each pixel or buffer rows/columns so pulse shape varies little with position",
+  "Digitise or integrate four channels simultaneously with matched gain and shaping, using low-drift matched parts",
+  "Match integration time to GAGG decay, roughly 0.5-1 us, and handle the DC or baseline shift from dark current",
+  "Handle 0.1-5 nC per event at 2.5 V over (about 50:1), with gain margin for about 1.5 times more charge at 3.5 V over, without clipping at the top or losing the bottom",
+  "Filter the bias heavily, limit its current to about 1 mA, and compensate +21.5 mV/C from a sensor at the array",
+  "Place both QSE connectors to the exact array drawing, with orientation and height clearance checked",
+  "Fit all rails, radio and charging into about 1.5 W, with power-path operation while charging",
+  "Keep boost, charger and radio away from the array end"
+ ],
+ "traps": [
+  "High-value resistor chain with nF pixels, giving position-dependent rise time and ballistic deficit",
+  "Integrating for tens of microseconds and burying low energies in summed dark counts",
+  "Temperature sensor beside the charger instead of the array",
+  "Mirroring the paired board-to-board connector pinout"
+ ],
+ "length_band": "long",
+ "idea_id": "imaging-sensing-02",
+ "left_open": [
+  "charge-sharing network",
+  "peak-hold, gated integrator or streaming ADC",
+  "processor and radio",
+  "bias topology and adjustment",
+  "trigger scheme",
+  "rail plan"
+ ],
+ "arithmetic": [
+  "64 x 4.14 nF = 265 nF",
+  "Dark rate 64 x 36.8 mm2 x 50 kHz = 118 MHz; 118 counts in 1 us, rms about 11",
+  "30 keV: 1500 photons x 0.5 collection x 0.3 PDE = 225 pe x 2.9e6 = 0.10 nC; 1500 keV = 5.2 nC",
+  "At 30 keV dark position noise about 4/225 = 1.8 % rms, 4.2 % FWHM, against 14 % pixel pitch: allowed, so 60 keV separation is conservative",
+  "5000/s x 10 us = 5 % dead",
+  "Dark current 64 x 0.9 = 58 uA at 21 C, doubling per 10 C gives about 215 uA at 40 C typical, 300 uA at maximum figures",
+  "21.5 mV / 2.5 V = 0.86 %/C",
+  "3.4 Ah x 3.6 V = 12.2 Wh x 0.8 = 9.8 Wh / 6 h = 1.6 W",
+  "11250 pe in one 22292-cell pixel compresses about 22 % at 1500 keV: a software correction",
+  "At 3.5 V over: gain about 4e6 and PDE up about 10 %, so about 1.5 x the charge; dark current about 1.8 uA typical per pixel interpolated, 115 uA cool, about 430 uA at 40 C, inside the 1 mA limit (4 V over at maximum figures would have reached it)"
+ ],
+ "notes": "JLCPCB lookup: QSE-040-01-L-D-A showed 34 in stock, the -F-D-A version 2. Array and crystals fitted by customer. GAGG yield, collection and PDE are engineering estimates."
+}

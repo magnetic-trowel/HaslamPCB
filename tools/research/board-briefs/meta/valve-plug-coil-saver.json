@@ -1,0 +1,62 @@
+{
+ "slug": "valve-plug-coil-saver",
+ "title": "Coil saver that fits inside a solenoid valve plug",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-06",
+ "length_band": "terse",
+ "challenges": [
+  "inductive-load",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "est_layers": 2,
+ "size_class": "S",
+ "summary": "Two-wire peak-and-hold current reducer for 12/24 V DC solenoid valves, self-powered from the switched supply and small enough for a DIN form A plug.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/document-viewer/lit/html/SLVAE59A/GUID-BD0F9298-8C58-49CA-A628-4AD04AD3CF2E",
+   "what": "Opened: hold current far below peak current, coil heating raises resistance, example drop-out about 10 ms"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv120.pdf",
+   "what": "Opened: integrated solenoid driver with settable peak, hold and peak time, 6-28 V supply"
+  }
+ ],
+ "distinct_because": "The controller has no supply or command of its own: it must wake, time, chop and release from the same two polarity-free wires, in a plug.",
+ "est_parts": 24,
+ "voltages": "10.8-26.4 V DC, either polarity",
+ "max_current_A": 0.95,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-drop polarity correction so total loss at 0.83 A stays under 1 V",
+  "Full drive for about 100 ms from each application of supply at both 12 V and 24 V",
+  "Timing element resets within 200 ms of supply removal",
+  "Fast current decay on release while hold mode still freewheels efficiently",
+  "Small input capacitance so a 0.5 A PLC output is not tripped, yet enough to carry the chopping ripple",
+  "Off-state PLC leakage cannot energise the coil or upset timing",
+  "Chopping above the audible range with low switching and freewheel loss at 70 C",
+  "Fits 24 x 24 x 12 mm with strain-tolerant wire pads"
+ ],
+ "traps": [
+  "Silicon bridge rectifier dropping nearly 2 V on a 12 V coil",
+  "Plain freewheel diode that holds the valve in after the switch opens",
+  "Large reservoir capacitor that delays release and keeps the timer from resetting",
+  "Integrated driver whose current limit is below 0.83 A"
+ ],
+ "left_open": [
+  "fixed duty or regulated current for hold",
+  "controller type",
+  "polarity-correction method",
+  "how the coil energy is absorbed at release",
+  "indicator",
+  "surge protection level"
+ ],
+ "arithmetic": [
+  "10 W: 0.83 A and 14.4 ohm at 12 V, 0.42 A and 57.6 ohm at 24 V; 0.83 x 1.1 = 0.92 A at high supply",
+  "One third current gives one ninth power: 1.1 W instead of 10 W",
+  "Average supply current in hold about 1.1/24 = 46 mA or 1.1/12 = 93 mA plus losses",
+  "1 V at 0.83 A = 0.83 W, but only for 100 ms",
+  "Hold current 0.28 A at 12 V: two Schottky drops of 0.35 V on the 93 mA average input lose about 65 mW; freewheel drop 0.4 V x 0.28 A x 0.67 = 75 mW"
+ ]
+}

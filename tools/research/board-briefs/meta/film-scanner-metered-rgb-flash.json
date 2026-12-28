@@ -1,0 +1,78 @@
+{
+ "slug": "film-scanner-metered-rgb-flash",
+ "title": "Red, green and blue flash unit for a film scanner, metered by light",
+ "domain": "video-display",
+ "summary": "Capacitor-fed three-channel 10 A LED flash driver that ends each 20-200 us flash on integrated photodiode charge, for a continuous-motion film scanner.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.kinograph.cc/",
+   "what": "Opened. Open-source 16/35 mm film scanner project and its aims"
+  },
+  {
+   "url": "https://forums.kinograph.cc/t/2302.json",
+   "what": "Opened. Builder's RGB strobe with integrating sphere: fixed 1 ms pulses, 6-7 frames/s because of too little light, and the need for shorter, overdriven flashes at 24 frames/s"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "what": "Opened. 7.5 mm2 PIN photodiode, 70 uA at 1 klx, 25-70 pF, 2 nA dark current, 3.2 mm tall leaded package"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "led-high-power",
+  "photodiode",
+  "high-current",
+  "low-noise-analog",
+  "sensor-placement"
+ ],
+ "distinct_because": "Flash length is set by integrated light, so a nanocoulomb charge measurement must be right during and just after a 10 A edge on the same small board.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "24 V in; local storage near 24 V; 5 V, 3.3 V, clean analog supply",
+ "max_current_A": 10,
+ "named_parts": [
+  "BPW34-size photodiode (or similar)"
+ ],
+ "good_design_must": [
+  "Local storage and low-inductance feed for 10 A pulses with enough voltage left for a 16 V string at the end of a 200 us flash",
+  "Inrush and recharge current limiting that keeps the input current smooth at 72 flashes/s",
+  "Pass device safe operating area checked for about 13 V at 10 A for 250 us",
+  "Integrator reset or baseline subtraction just before each flash, with a comparator cutoff path whose delay is repeatable to well under 100 ns",
+  "Photodiode node and integrator physically and by return path separated from the pulse loop, photodiode centred and facing the ball",
+  "Per-colour light setpoint and gain covering 10:1, resolved well below 0.5 %",
+  "Hardware 250 us limit and rate limit independent of firmware, with gates held off at reset",
+  "Isolated trigger input and camera lines tolerant of 5-24 V, with jitter under 2 us"
+ ],
+ "traps": [
+  "Metering with the MCU ADC and an interrupt, which cannot resolve 100 ns",
+  "Switching inductor-based LED drivers whose ramp and ripple are too slow for 20 us flashes",
+  "Counting capacitance alone and forgetting ESR and LED voltage headroom",
+  "Letting the board or neighbouring parts shade the photodiode's view through the hole",
+  "Pass transistor chosen by continuous current rating instead of pulsed linear operation"
+ ],
+ "length_band": "long",
+ "idea_id": "video-display-23",
+ "left_open": [
+  "linear or other current control",
+  "one shared or three separate storage banks",
+  "integrator topology and setpoint DAC",
+  "how the shut-off acts on the LEDs",
+  "MCU",
+  "isolation parts",
+  "analog supply arrangement",
+  "connectors"
+ ],
+ "arithmetic": [
+  "16 mm: 7.62 mm pitch x 24/s = 183 mm/s; 30 us = 5.5 um, 200 us = 37 um, so long flashes only suit about 2-3 frames/s (3/s: 4.6 um)",
+  "3 flashes x 24 = 72 per second, 13.9 ms apart",
+  "10 A x 200 us = 2 mC; 1 V droop needs 2000 uF; 30 us needs only 0.3 mC",
+  "Average input at full speed: 0.3 mC x 72 = 22 mA; at 3 frames/s with 200 us: 2 mC x 9 = 18 mA, about 0.5 W from 24 V",
+  "Pass device on red: (24 - 11) V x 10 A = 130 W for up to 250 us = 33 mJ",
+  "Loop of 150 mm leads, roughly 0.2 uH: with 8 V headroom di/dt = 40 A/us, 10 A in 0.25 us",
+  "1 mA x 20 us = 20 nC, blue about 7 nC at the bottom of the range (20 us at 10 A); ten times that, 200 and 70 nC, at 200 us; 0.5 % of 7 nC = 35 pC",
+  "0.5 % of 20 us = 100 ns; 2 us trigger wander x 183 mm/s = 0.4 um"
+ ],
+ "notes": "The idea's 200 us at 24 frames/s would smear 37 um, so long flashes are tied to slow running. LED string voltages and photodiode current are customer estimates. JLCPCB stock seen: BPW34 (leaded) 7898, BPW34S-Z (SMD) 851."
+}

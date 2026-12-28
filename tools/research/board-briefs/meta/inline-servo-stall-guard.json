@@ -1,0 +1,72 @@
+{
+ "slug": "inline-servo-stall-guard",
+ "title": "In-line guard for a hobby servo that stalls",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "A 12 mm wide in-line stick that passes servo start bursts, cuts a servo stalled for a second, and retries, without a processor.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.arduino.cc/t/power-requirements-for-18-mg996r-servos/1157351",
+   "what": "18-servo builder worried about total stall current; 1.5 A at 5 V and 2.5 A at 6 V quoted per servo"
+  },
+  {
+   "url": "https://www.electronicoscaldas.com/datasheet/MG996R_Tower-Pro.pdf",
+   "what": "MG996R running current 500-900 mA and stall 2.5 A at 6 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25940.pdf",
+   "what": "example electronic fuse: 2.7-18 V, 42 mohm, adjustable limit; shows the drop target is reachable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+   "what": "example electronic fuse: 28 mohm typical, 0.5-6 A limit, adjustable overcurrent blanking timer, fast trip at about twice the limit, built-in retry only 110 ms"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "high-current",
+  "hot-swap"
+ ],
+ "distinct_because": "Protection has three time scales (instant short, 100 ms burst, 1 s stall) without firmware, on a stick as wide as its connector.",
+ "size_class": "S",
+ "est_parts": 18,
+ "est_layers": 2,
+ "voltages": "6 V pass-through",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "MG996R servo (load)"
+ ],
+ "good_design_must": [
+  "Switch the positive side, so the pulse keeps its ground reference",
+  "Switch and any shunt together under 100 mohm",
+  "Pass 2.5 A for 100 ms; trip level between 0.9 and 2.5 A with margin on both sides, after roughly 0.5-2 s",
+  "Separate fast short-circuit cut-off that acts in microseconds, set above the 2.5 A start burst",
+  "Automatic retry after about 5 s using an analogue or logic timer",
+  "LED distinguishes powered from tripped through clear heatshrink",
+  "Polarity and pin order marked at both ends, 12 mm wide or less"
+ ],
+ "traps": [
+  "An electronic fuse that simply limits near running current starves the servo at every start",
+  "Fast trip tied to about twice the overcurrent setting, which cuts the start burst if the setting is near 1.2 A",
+  "Relying on a chip's built-in retry of about 0.1 s, which leaves a jammed servo powered some 90 % of the time",
+  "A polyfuse has too much drop and too vague a trip time"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-motor-dc-servo-bldc-17",
+ "left_open": [
+  "electronic fuse chip or discrete MOSFET and comparator",
+  "exact trip current",
+  "timer circuit",
+  "board length",
+  "pin header or soldered lead at each end"
+ ],
+ "arithmetic": [
+  "100 mV / 1 A = 100 mohm for switch and shunt; at 2.5 A stall that is 0.63 W for about 1 s, average 0.1 W",
+  "Trip near 1.5-1.7 A sits well above 0.9 A running and below 2.5 A stall; with a fast trip at twice the setting, 1.5 A gives 3.0 A, above the start burst",
+  "Example timer: 1.2 uF x 1.51 V / 1.8 uA = 1.0 s; the datasheet spread (1.29-1.74 V, 1.2-2.5 uA) gives 0.6-1.7 s, inside the 0.5-2 s allowed",
+  "18 stalled servos at 2.5 A = 45 A; one is 2.5 A x 6 V = 15 W of heat in the servo",
+  "Retry duty while jammed 1 s in 6 s: average 2.5 W in the servo instead of 15 W",
+  "The MG996R is rated 4.8-7.2 V, so 6 V is right",
+  "The drop target excludes connectors, since two mated servo connectors can use tens of mohm by themselves"
+ ]
+}

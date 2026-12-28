@@ -1,0 +1,69 @@
+{
+ "slug": "pack-pyro-disconnect-firing-board",
+ "title": "Firing board for a battery pack's pyrotechnic disconnect",
+ "domain": "ev-charging",
+ "summary": "Hardware overcurrent trip and energy-backed squib driver for a certified pyrotechnic battery disconnect in a 400 V pack.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv3901-q1.pdf",
+   "what": "squib driver for pyro-fuses: hardware trigger, 1.2 A/2 ms and 1.75 A/0.5 ms profiles, about 60 us trigger delay in one setting, reservoir capacitor diagnostics"
+  },
+  {
+   "url": "https://www.autoliv.com/sites/autoliv/files/2025-08/PSS-4_500V_1000J.pdf",
+   "what": "disconnect data: 1.7-2.5 ohm initiator, 1.75 A/0.5 ms fire, 0.4 A no-fire, diagnostic current below 100 mA, slope above 8 mA/us, breaks 10 kA at 490 V and 20 uH"
+  },
+  {
+   "url": "https://www.st.com/resource/en/application_note/an6194-single-channel-pyrofuse-driver--stmicroelectronics.pdf",
+   "what": "energy reserve sizing, two parallel capacitors of about 330 uF, ESR diagnostics, EMC capacitors at the outputs"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "fast-pulse",
+  "automotive-transient",
+  "emi-sensitive",
+  "redundancy",
+  "isolation-signal"
+ ],
+ "distinct_because": "A one-shot actuator must fire within 100 us after supply loss yet never through any single fault, with the sensing on the far side of a high-voltage barrier.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "6-16 V in (35 V transient); isolated shunt-side supply; logic rail; 450 V pack-side potential",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Two independent series switches in the firing path (high and low side), with separate control so one fault cannot fire",
+  "Reservoir charge covers 50 ms of operation plus a firing pulse at worst 6-8 V starting voltage, with a blocking diode and redundancy against one open capacitor",
+  "Isolated shunt front end whose supply and signal path survive the loss of 12 V",
+  "Hardware comparator and filter that rejects under 20 us and fires within 100 us including driver delay; two independent trip decisions, or an equivalent, so one failed comparator cannot fire",
+  "Diagnostic current limited passively far below 0.4 A under single faults",
+  "Reinforced creepage between the pack and vehicle domains",
+  "ESD and RF filtering at the initiator connector, with an arming plug that shorts or opens the initiator",
+  "Defined non-firing state through power-up, brown-out and reset"
+ ],
+ "traps": [
+  "Choosing a driver whose trigger delay uses up the 100 us budget",
+  "Holding up only the firing capacitor and letting the shunt-side supply die",
+  "A resistance test circuit whose failed transistor can pass firing current",
+  "Ignoring shunt inductance: at 20 A/us each nanohenry adds 20 mV to a 75 mV threshold"
+ ],
+ "length_band": "short",
+ "idea_id": "ev-charging-13",
+ "left_open": [
+  "integrated or discrete squib driver",
+  "isolated comparator, amplifier or modulator",
+  "reservoir at 12 V or boosted",
+  "whether to use a processor",
+  "arming plug wiring"
+ ],
+ "arithmetic": [
+  "1500 A x 50 uohm = 75 mV; at 600 A 30 mV and 18 W in the off-board shunt during peaks",
+  "400 V / 20 uH = 20 A/us; 1500 A reached in 75 us, up to +2000 A more in a 100 us decision, below the 10 kA class of such disconnects",
+  "1.93 A x 0.64 ms = 1.24 mC, 3.7 V drop on 330 uF; 2 A x (2.5 + about 1 ohm) = 7 V so a low battery needs a boosted or pre-charged reservoir",
+  "assumed 50 mA x 50 ms = 2.5 mC hold-up for the electronics",
+  "DRV3901-Q1 showed zero JLCPCB stock on 2026-12-25, so no chip is named; consigned or discrete drivers are possible",
+  "20 A/us x 1 nH = 20 mV, 27 % of the 75 mV trip level, so the front end must compensate or filter it"
+ ]
+}

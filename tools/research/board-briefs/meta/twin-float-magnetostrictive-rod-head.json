@@ -1,0 +1,75 @@
+{
+ "slug": "twin-float-magnetostrictive-rod-head",
+ "title": "Replacement head for a twin-float magnetostrictive tank rod",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-08",
+ "length_band": "terse",
+ "audience": "industrial",
+ "summary": "Narrow replacement electronics for a 3 m magnetostrictive level rod: 2 A pulse, millivolt pickup, two-float timing, RS-485.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Level_sensor",
+   "what": "Opened: magnet in a float on a stem containing a magnetostrictive wire, position by time of flight of the returning pulse"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Delay-line_memory",
+   "what": "Opened: torsional waves launched and received magnetostrictively on wire"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tdc7200.pdf",
+   "what": "Opened: 55 ps resolution, up to five stops, 250 ns to 8 ms range, stop masking; shows that analog walk rather than clock resolution limits accuracy"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "low-noise-analog",
+  "industrial-24v",
+  "rs485-can",
+  "surge-esd",
+  "odd-outline"
+ ],
+ "distinct_because": "A 2 A pulse and a one-millivolt echo share one end of one wire, and the arrival time must not walk as echo amplitude drops fivefold.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "18-30 V in; pulse store above 24 V; 3.3-5 V analog and logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Pulse supply with enough voltage for 10 ohm and 4 uH at 2 A regardless of an 18 V input",
+  "Pulse energy taken from local storage so the 100 m cable sees only average current",
+  "Pickup amplifier clamped or blanked and recovered within about 25 us",
+  "Amplitude-independent timing such as zero crossing with an arming threshold, or digitised waveform fitting",
+  "Rejection of the end echo and separate capture of two floats 60 mm apart",
+  "Surge, reverse and miswire protection on both the supply and RS-485 pins",
+  "Board no wider than fits a 32 mm bore with component height included",
+  "Clock and timing resolution well below 70 ns with a stable reference over 0-60 C"
+ ],
+ "traps": [
+  "Plain threshold comparator whose trip time shifts with echo height",
+  "Driving the wire straight from the 18-30 V input, so pulse amplitude follows the cable drop",
+  "Amplifier saturated by the launch pulse and still recovering when the top float echo arrives",
+  "Buck converter ripple in the pickup band during the listening window"
+ ],
+ "left_open": [
+  "pulse circuit and storage voltage",
+  "time-to-digital converter, fast timer or ADC capture",
+  "averaging",
+  "how each rod is calibrated and where the constants are kept",
+  "Modbus baud rate and register map",
+  "processor",
+  "temperature compensation of wave speed",
+  "connectors and address setting",
+  "bus termination and isolation"
+ ],
+ "arithmetic": [
+  "3 m / 2800 m/s = 1.07 ms, so 10 readings/s leaves room to average tens of shots or let echoes die",
+  "0.2 mm / 2800 m/s = 71 ns; 1 mm = 357 ns",
+  "75 mm = 26.8 us; 60 mm float gap = 21 us",
+  "2 A x 10 ohm = 20 V plus 4 uH x 2 A / 0.5 us = 16 V, about 36 V for a fast edge, above the 18-30 V input",
+  "Pulse energy 36 V x 2 A x 2 us = 0.14 mJ; at 500 shots/s only 72 mW",
+  "1 mm in 3 m is 0.033 %, so wave-speed drift and crystal error (tens of ppm) both need checking",
+  "Noise: 200 ohm coil in 300 kHz is about 1 uV rms, so 1 mV peak is limited by the amplifier and by rectifier pickup, not by the coil",
+  "Speed check: sqrt(65 GPa / 8100 kg/m3) = 2830 m/s"
+ ]
+}

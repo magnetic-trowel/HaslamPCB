@@ -1,0 +1,70 @@
+{
+ "slug": "liquid-nitrogen-sipm-preamp",
+ "title": "Preamplifier for a 1 cm² SiPM, submerged in liquid nitrogen",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-07",
+ "length_band": "short",
+ "summary": "Sensor board with a 1 cm2 SiPM die, bias filter and SiGe transimpedance amplifier that resolves single photons while submerged at 77 K.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/1706.04213",
+   "what": "cryogenic LMH6629 amplifier: gain bandwidth, bias current, supply limits, 40 mW, C0G/PPS parts, 540 ns recharge, 250 photoelectron range"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1706.04220",
+   "what": "sensor 4.2 nF and 61 ohm at 77 K, dies on FR4 with silver epoxy and wedge bonds"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmh6629.pdf",
+   "what": "LMH6629 supply range, 0.69 nV/rtHz, minimum stable gain options by package"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "photodiode",
+  "harsh-environment",
+  "emi-sensitive",
+  "thermal",
+  "double-sided"
+ ],
+ "distinct_because": "The amplifier must be stable at both 300 K and 77 K with a nanofarad source, using only parts that survive and keep their value in liquid nitrogen.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "4-5 V amplifier supply; 20-40 V sensor bias",
+ "max_current_A": 0.03,
+ "named_parts": [
+  "LMH6629"
+ ],
+ "good_design_must": [
+  "Use C0G/NP0 or PPS film capacitors throughout, including supply and bias filtering, with adequate voltage rating",
+  "Metal film resistors with damping at the amplifier inputs for stability when cold",
+  "Run the amplifier at 4 V or more, not 3 V",
+  "Choose package and compensation for a stable noise gain with 4.2 nF at both temperatures",
+  "50 ohm back-terminated output",
+  "Low feedback stray capacitance and a low-inductance sensor return",
+  "Test input that behaves as a small current source and is quiet when open",
+  "Sensor alone on one face with bondable gold pads; small ceramic case sizes or strain relief"
+ ],
+ "traps": [
+  "X7R bulk or bias filter capacitors that vanish at 77 K",
+  "Voltage regulator or reference on the cold board that stops working",
+  "Stability checked only in room temperature simulation; the vendor model underestimates cold bandwidth",
+  "DC level set by bias current that changes from 15 uA to about zero"
+ ],
+ "left_open": [
+  "gain and bandwidth",
+  "amplifier package",
+  "supply voltage and biasing scheme",
+  "cable connectors or solder joints",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Gain 1e6-1.5e6 * 1.6e-19 C = 0.16-0.24 pC per photon",
+  "4 V supply gives about 2.1 Vpp at 77 K, about 1 V for one polarity, so 200 photons need under 5 mV each at the amplifier",
+  "Published 77 K power about 43 mW at 4 V, 60 mW at 5 V, so the 60 mW limit steers to about 4 V",
+  "Published filtered signal-to-noise 30 at gain 1e6 and above 40 at best, versus 20 asked",
+  "1206 100 nF 50 V C0G parts are stocked at JLCPCB; LMH6629 stock was 1318 (SOT-23-5) and 122 (WSON-8)"
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "mirror-field-heliostat-node",
+ "title": "Heliostat node for a 100-mirror solar furnace",
+ "domain": "solar-power",
+ "summary": "Solar and supercapacitor powered two-axis mirror controller on a 600 m, 100-node field bus, with a stored-energy move off target when anything fails.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar_tracker",
+   "what": "Opened. High-concentration systems need about +/-0.1 degree tracking"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Heliostat",
+   "what": "Opened. Mirror normal follows the bisector of sun and target, usually computed and sent to motors, frequently repeated"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/RS-485",
+   "what": "Opened. At least 32 unit loads, about 1200 m at low speeds, rate times length rule of thumb"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "long-cable",
+  "rs485-can",
+  "surge-esd",
+  "energy-harvesting",
+  "safety-interlock"
+ ],
+ "distinct_because": "The safe state is a movement, not a stop, so stored energy and an independent supervisor must be able to drive a motor after power, bus or processor has failed.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "12 V-class panel, about 17-22 V in; supercapacitor bank; 12 V motor; 3.3 V",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bus transceiver loading of 1/8 unit or less so 100 nodes fit, with fail-safe biasing and termination only at the ends",
+  "Bus tolerates large earth differences, by galvanic isolation or an equally justified scheme, with staged surge protection and a defined shield connection",
+  "Supercapacitor bank sized for a full 20 s move over temperature and ageing, with cell balancing, charge limiting and inrush control",
+  "Defocus happens on bus silence, falling panel power and processor hang, through a watchdog or hardware path that can still move a motor",
+  "Reserve is measured, and tracking is inhibited when it is too low",
+  "Motor drive survives a 2 A stall, detects it, and cannot run both axes at once beyond the supply's ability",
+  "Tilt sensor with low temperature drift, placed away from mounting stress and motor driver heat",
+  "Protection on motor, encoder and end-stop leads"
+ ],
+ "traps": [
+  "Resetting to a stopped state on watchdog, leaving the beam parked",
+  "Using standard one-unit-load transceivers",
+  "Sizing the capacitors by voltage rating and ignoring the minimum converter input voltage",
+  "Counting on a consumer accelerometer whose offset drift alone exceeds 0.1 degree"
+ ],
+ "length_band": "terse",
+ "idea_id": "solar-power-21",
+ "left_open": [
+  "processor",
+  "bus standard and data rate",
+  "isolation or other ground-offset scheme",
+  "capacitor bank voltage and boost or buck motor supply",
+  "tilt sensor",
+  "board size",
+  "how the safe move is driven and ended when the processor is dead"
+ ],
+ "arithmetic": [
+  "Safe move: 12 V x 0.6 A = 7.2 W x 20 s = 144 J, about 180 J at 80 % efficiency",
+  "Example bank: six 25 F cells in series = 4.2 F; from 16 V to 10 V stores 325 J; ageing margin included",
+  "Tracking duty: up to 4 s of 7.2 W per minute = 0.48 W average, well inside a 5 W panel",
+  "10 degrees in 20 s = 0.5 degree/s; sun moves 0.25 degree/min and the mirror half that, so about a second of motion per minute per axis is generous",
+  "100 nodes / 32 unit loads needs at most 0.32 unit load each, so 1/4 or 1/8 load parts",
+  "600 m at 115.2 kb/s = 6.9e7, below the 1e8 rate-length rule; 100 nodes x 1 broadcast a second is a light load",
+  "0.1 degree = 1.75 mg of tilt; over 60 C that allows about 0.03 mg/C uncompensated, hence the calibration clause"
+ ],
+ "notes": "Tilt measures only the elevation axis; the other axis relies on encoder and end-stop. Motor figures are design assumptions. ADXL355BEZ (821 in stock) and SCL3300 (110) at JLCPCB are candidates, not named in the brief; their drift figures were not checked against the datasheet."
+}

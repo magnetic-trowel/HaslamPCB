@@ -1,0 +1,77 @@
+{
+ "slug": "antweight-spinner-robot-single-board",
+ "title": "One board to run a 150 g arena robot",
+ "domain": "robotics",
+ "summary": "Single 6 g board with on-board 2.4 GHz receiver, two brushed drives and a sensorless spinner inverter for a 150 g arena sport robot.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://robotwars101.org/ants/rules.htm",
+   "what": "150 g and 4 inch cube limits, external power link, failsafe stop on loss of transmitter, permitted radio bands"
+  },
+  {
+   "url": "https://hackaday.com/tag/combat-robot/",
+   "what": "150 g platforms, combined receiver/controller in use, weight pressure"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/MarkR42/malenki-nano/master/README.md",
+   "what": "existing combined receiver and brushed controller"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/ExpressLRS/ExpressLRS/master/README.md",
+   "what": "open 2.4 GHz link based on SX1280-family radio plus Espressif or STM32 processor"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "motor-drive",
+  "gate-drive",
+  "high-current",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A receiver, a 15 A inverter and a flywheel's braking energy share 7.7 square centimetres and 6 g, with no room for bulk capacitance.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "6-12.6 V in; 3.3 V",
+ "max_current_A": 15,
+ "named_parts": [
+  "ExpressLRS 2.4 GHz link"
+ ],
+ "good_design_must": [
+  "Spinner stage with low-resistance FETs and shunt or back-EMF sensing suited to 15 A for a second",
+  "Failsafe path independent of the motor firmware that cuts the drive motors and also actively brakes the disc within five seconds; merely disabling the gates lets it coast",
+  "Braking dissipated in the motor or a clamp, not pumped into a disconnected supply",
+  "Supply transient protection rated between 12.6 V and the weakest part's limit",
+  "Radio supply filtered and held up through spin-up dips",
+  "Antenna and radio at the end away from the inverter and battery wires",
+  "Radio and firmware architecture compatible with ExpressLRS",
+  "Low, light parts on both sides and large wire pads with mechanical strength"
+ ],
+ "traps": [
+  "Relying on ceramics to absorb 3.5 J",
+  "Regenerative braking with the battery link pulled",
+  "Failsafe that only turns the spinner bridge off, so the disc freewheels past five seconds", "Single hung processor holding both failsafe and motor drive",
+  "Heavy electrolytic or inductor sheared off"
+ ],
+ "length_band": "terse",
+ "idea_id": "robotics-17",
+ "left_open": [
+  "radio chip and whether receiver and motor control share a processor (SX1281 has JLCPCB stock; A7105 has none)",
+  "antenna type",
+  "how the disc is braked on failsafe, and spinner direction control",
+  "drive current limit on 3S with low-voltage motors",
+  "low-battery behaviour",
+  "firmware update connector",
+  "battery voltage telemetry"
+ ],
+ "arithmetic": [
+  "20 g disc, 25 mm radius, 10,000 rpm: 0.5 x 6.25e-6 x 1047^2 = 3.4 J",
+  "3.4 J into 470 uF from 12.6 V would reach about 121 V, so capacitors cannot absorb it",
+  "Stopping in 5 s averages 0.7 W, 1 s would be 3.4 W, fine in the motor winding",
+  "15 A with 2 x 5 mohm FETs = 2.3 W for 1 s; 5 A = 0.25 W",
+  "32 x 24 x 1 mm FR-4 is about 1.4 g, leaving 4.6 g for copper, parts and solder",
+  "Peak pack current about 15 + 2 x 1.5 = 18 A worst case"
+ ]
+}

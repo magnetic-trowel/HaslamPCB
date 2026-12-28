@@ -1,0 +1,74 @@
+{
+ "slug": "bench-lcr-meter-2mhz-four-terminal",
+ "title": "LCR meter main board, 50 Hz to 2 MHz, four BNC inputs",
+ "domain": "lab-instruments",
+ "idea_id": "lab-instruments-12",
+ "length_band": "short",
+ "summary": "USB-powered bench LCR meter board with four-terminal-pair BNC front end, 0.1% basic accuracy to 100 kHz and 1% at 2 MHz.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.elektormagazine.com/labs/remake-lcr-meter",
+   "what": "opened: 50 Hz-2 MHz, 0.1-1 V levels, 5 V bias, separate amplifier per range to avoid switch capacitance, op-amp limits the top frequency, USB powered, front panel makeup"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/sboa496",
+   "what": "opened: auto-balancing bridge, range resistor switching, instability with capacitive DUT, more than 60 dB open-loop gain rule of thumb at test frequency"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "high-impedance",
+  "mixed-signal",
+  "clock-jitter",
+  "surge-esd"
+ ],
+ "distinct_because": "Ratio and phase of two channels must track to about a nanosecond over 4.5 decades of frequency while a virtual ground holds against an arbitrary capacitive load.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; low-noise analog rails, drive side must reach about +6.4 V peak (5 V bias plus 1 V rms) unless bias is applied another way; 3.3 V",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "four BNCs at 22 mm pitch"
+ ],
+ "good_design_must": [
+  "BNC pitch 22 mm with shells joined in the measurement return as four-terminal-pair operation requires",
+  "Current converter with adequate loop gain at 2 MHz, or an approach that measures its residual error, stable with capacitive DUT on every range",
+  "Range switching with low off-capacitance and no range-dependent uncorrected phase",
+  "Matched voltage and current channels sampled or demodulated from one clock",
+  "Clamp and energy path for 59 mJ with low leakage and capacitance or bootstrapping at sense nodes",
+  "Quiet split supplies with converter frequencies chosen or synchronised away from test frequencies",
+  "Test source low-pass filtered, 100 ohm source, bias injection that does not add error"
+ ],
+ "traps": [
+  "Analog multiplexers with tens of pF at the summing node",
+  "TVS diodes with nonlinear capacitance or leakage on sense inputs",
+  "Tying BNC shells to ground at random points so shield current adds a shared impedance",
+  "Buying a fast ADC but mismatching the anti-alias filters",
+  "+/-5 V drive rails that clip once 5 V bias is added to the test signal"
+ ],
+ "left_open": [
+  "bridge topology",
+  "DDS or DAC source",
+  "synchronous detection or direct sampling",
+  "processor",
+  "rail scheme",
+  "range count",
+  "bias injection",
+  "board outline",
+  "accuracy at 0.1 and 0.3 V and with 1 m leads"
+ ],
+ "arithmetic": [
+  "D 0.001 at 100 kHz: 0.001/(2 pi 100e3) = 1.6 ns; D 0.01 at 2 MHz: 0.8 ns (the lead's 80 ps applies to D 0.001 at 2 MHz, relaxed to match 1% accuracy)",
+  "1 V rms / 100 ohm = 10 mA rms maximum; 100 mohm then gives 1 mV rms",
+  "1 V across 10 Mohm = 100 nA rms",
+  "10 pF at 2 MHz = 8 kohm, so stray pF matter at the 10 kohm limit",
+  "0.5 x 47 uF x 50^2 = 59 mJ",
+  "5 V x 1 A = 5 W; six fast op amps at 15 mA on 10 V = 0.9 W, plus display and processor about 1 W: fits",
+  "5 V bias + 1.41 V peak = 6.4 V at the high drive terminal, so +/-5 V rails are not enough there",
+  "0.1% of 100 kohm at 10 kHz, or of 10 kohm at 100 kHz, = 160 fF residual drift, hence accuracy tied to 1 V and a fixture, not cables (100 kohm at 100 kHz would be 16 fF, beyond a board of this class)"
+ ],
+ "notes": "22 mm BNC pitch is the usual bench LCR fixture spacing, stated from general knowledge. Part numbers left open. Inductor current bias dropped to keep the scope sound. BNC order low drive to high drive, left to right, is the usual bench instrument order, also from general knowledge."
+}

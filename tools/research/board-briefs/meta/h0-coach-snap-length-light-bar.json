@@ -1,0 +1,64 @@
+{
+ "slug": "h0-coach-snap-length-light-bar",
+ "title": "Snap-to-length light bar for H0 coaches",
+ "domain": "music-stage-art",
+ "summary": "Long snap-off LED strip for H0 coaches with hold-up storage, capped input current and constant brightness from DCC or DC.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.opendcc.de/elektronik/booster/booster.html",
+   "what": "coaches with diagonal pickup go dark at booster gaps; booster trips at roughly 3-4 A"
+  },
+  {
+   "url": "https://www.nmra.org/sites/default/files/s-91-2004-07.pdf",
+   "what": "DCC track limits: 7 V minimum, 22 V peak maximum, 27 V DC withstand above N scale; bit timing"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "led-matrix",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The circuit must stay correct after the user breaks off up to half the board, while hold-up energy fits a 30 x 10 x 10 mm corner under a 50 mA input cap.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "8-22 V DCC or DC either polarity, survives 27 V; low-voltage LED/storage rail",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Per-LED current unaffected by how many sections remain (individual regulation or a regulated rail, no single shared current source)",
+  "No return path, sense line or series string that depends on a removable section",
+  "Break lines keep copper clear of the edge apart from the few crossings needed, and the cut trace ends left exposed there are harmless if a metal roof bridges them (spacing, current limiting or what they carry)",
+  "Total input current limited to 50 mA including the charging of all storage",
+  "Storage sits behind the rectifier and current limit, not across the track",
+  "LED path powered directly at start while storage charges; charging heat at 22 V kept low enough for a closed plastic roof",
+  "At least 3 s at full current from storage that fits 30 x 10 x 10 mm, with cell voltage limits respected",
+  "Input parts rated above 27 V; dimming by current, or by PWM too fast for cameras"
+ ],
+ "traps": [
+  "One current source feeding all LEDs in parallel, so the rest brighten when sections go",
+  "Bulk capacitance at track voltage: about 5000 uF at 25 V does not fit",
+  "Limiting inrush with a resistor alone and then losing the headroom at 8 V",
+  "LEDs or ceramics placed across a snap line where bending cracks them"
+ ],
+ "length_band": "short",
+ "idea_id": "music-stage-art-05",
+ "left_open": [
+  "storage type and voltage",
+  "linear or switching LED drive",
+  "rectifier type",
+  "break style (V-score or perforation)",
+  "fixing in the roof",
+  "order-panel arrangement"
+ ],
+ "arithmetic": [
+  "10 LEDs x 24 mm = 240 mm; removing 5 leaves 120 mm",
+  "10 x 1.5 mA = 15 mA; 3 s = 45 mC. From 15 V down to 6 V needs 5000 uF at 25 V, too large (1000 uF 25 V is 10 x 12-17 mm); on a 5 V rail with 1.5 V usable droop needs 30 mF, a small supercapacitor stack",
+  "20 coaches x 50 mA = 1 A, against a 3 A booster",
+  "15 mA linear at 22 V = 0.33 W worst, spread or reduced by switching",
+  "DCC one-bit about 58 us per half, about 8.6 kHz; minimum 8 V less two diode drops leaves about 6.6 V",
+  "charging at the full 50 mA cap from 22 V through a linear path would burn up to 1.1 W, so charge current or topology must respect heat in the closed roof"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "soccer-robot-capacitor-kicker",
+ "title": "Kicker board for a small-size league soccer robot",
+ "domain": "robotics",
+ "idea_id": "robotics-14",
+ "length_band": "short",
+ "summary": "200 V, 1000 uF capacitor charger and dual solenoid pulser for a RoboCup small-size robot, with fail-safe discharge.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://robocup-ssl.github.io/ssl-rules/sslrules.html",
+   "what": "robot fits 0.18 m x 0.15 m cylinder; 0.046 kg ball; 6.5 m/s limit; high voltage or visible arc named as unsafe"
+  },
+  {
+   "url": "https://ssl.robocup.org/wp-content/uploads/2025/04/2025_ETDP_ER-Force.pdf",
+   "what": "kicker efficiency about 4.6 %; teams use 0.47-6.6 mF at 100-300 V; IGBT low-side switch with freewheel; coil 3 ohm, 360 turns"
+  },
+  {
+   "url": "https://ssl.robocup.org/wp-content/uploads/2023/02/2023_TDP_RoboFEI.pdf",
+   "what": "6 ms kick, about 60 A estimated coil current, two 1000 uF capacitors"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "inductive-load",
+  "fast-pulse",
+  "safety-interlock",
+  "isolation-signal"
+ ],
+ "distinct_because": "A 20 J bank must charge, fire a 90 A pulse within 100 us of a beam break and empty itself unpowered, beside logic that must not notice.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 2,
+ "voltages": "18-25.2 V in; 200 V bank; gate supply; 3.3 V logic",
+ "max_current_A": 90,
+ "named_parts": [],
+ "good_design_must": [
+  "Current-limited charger with an independent hardware overvoltage stop at or below 210 V",
+  "Two independent discharge paths, each default-on without power and each alone taking 200 V to 30 V in 10 s, with pulse-rated resistors",
+  "Switches rated for 90 A pulses with margin above 200 V, freewheel path for coil energy, desaturation or current-trip protection",
+  "Hardware interlock against both coils on and a maximum pulse length timer",
+  "Bank protected from reverse voltage when an underdamped pulse runs long",
+  "Isolation or a robust return scheme between control cable and pulse circuit, including the voltage readback",
+  "Creepage for 200 V plus slots or cover at accessible areas, live-bank indicator powered from the bank",
+  "Beam-break path to gate in hardware or interrupt within 100 us with ambient and noise rejection"
+ ],
+ "traps": [
+  "Discharge that needs the logic supply to work",
+  "Reverse-biasing the electrolytics at the end of a full pulse",
+  "Kick return current shared with logic ground",
+  "Bleeder resistor sized for average rather than pulse power"
+ ],
+ "left_open": [
+  "charger topology",
+  "IGBT or MOSFET",
+  "microcontroller or not",
+  "control interface",
+  "isolation method",
+  "capacitor count and connectors"
+ ],
+ "arithmetic": [
+  "Ball: 0.5 x 0.046 x 6.5^2 = 0.97 J; at about 5 % = 20 J = 1000 uF at 200 V",
+  "20 J / 3 s = 6.7 W, about 9 W at 75 % efficiency, 0.5 A at 18 V: inside 1 A",
+  "1 mH, 1.5 ohm, 940 uF at 200 V: simulated peak 87 A at 1.07 ms (fixed inductance)",
+  "Coil energy at 90 A: 4 J to freewheel",
+  "200 to 30 V in 10 s: RC = 5.3 s, about 5.3 kohm, 7.6 W initial, needed from each redundant path alone; one left permanently connected still fits the 18 W input",
+  "Two 470 uF 250 V snap-ins of 25 x 30 mm fit 40 mm height"
+ ]
+}

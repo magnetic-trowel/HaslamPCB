@@ -1,0 +1,70 @@
+{
+ "slug": "reflashable-serial-server-behind-jack",
+ "title": "Drop-in network jack with a serial server I can reflash",
+ "domain": "gap-tiny-dense",
+ "summary": "Reprogrammable 10/100 Ethernet to UART module that fits the hole pattern of a jack-sized device server, with jack, magnetics, PHY and processor in about 42 x 16 x 18 mm.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://cdn.lantronix.com/wp-content/uploads/pdf/900-310M_XPort_IG_10042022.pdf",
+   "what": "integration guide: pin functions, hole pattern, 33.9 x 16.26 x 13.5 mm body, 224 mA typical at 3.14-3.46 V, 5 V tolerant serial 300-921600 bit/s, shield used as heat sink and chassis ground"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/DS_LAN8742_00001989A.pdf",
+   "what": "example 10/100 PHY: about 59 mA chip, 102 mA with magnetics in 100BASE-TX traffic with 3.3 V regulator use"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "mechanical-constraint",
+  "double-sided",
+  "surge-esd",
+  "thermal",
+  "fine-pitch"
+ ],
+ "distinct_because": "A complete Ethernet node must share the footprint of its own jack and hit a legacy staggered pin pattern, so jack pins, host pins, isolation barrier and heat compete for the same few square centimetres.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 4,
+ "voltages": "3.3 V in (3.14-3.46 V); any core rail on board",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "Lantronix XPort (part being replaced; footprint only)"
+ ],
+ "good_design_must": [
+  "Host pins and shield tabs at the stated positions and in the stated order, not mirrored",
+  "Board width no more than 16.3 mm, length no more than 42 mm, assembled height no more than 18 mm including jack, underside parts and pins",
+  "Jack contacts and shield posts that do not collide with the host pins 17-20 mm behind the front face",
+  "Isolation clearance kept through all layers between cable side and logic, with shell treated as chassis and coupled to ground through high-voltage capacitance",
+  "True 5 V tolerance on serial inputs, including when the module is unpowered if possible",
+  "External or internal flash for two 512 KB images plus a bootloader, and accessible programming pads",
+  "Heat path from processor and PHY into inner copper, ground pin and tabs; parts rated for the roughly 95 C local temperature that results (105 C grade)",
+  "3.3 V input filtering that works directly at 3.14 V without a dropout-hungry regulator"
+ ],
+ "traps": [
+  "Hole pattern mirrored because it was read from the bottom view",
+  "A through-hole MagJack whose pins land where the host pins must go",
+  "Processor with a 10 Mbit/s-only internal PHY",
+  "Shell discharge current returning through logic ground beside the crystal"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-tiny-dense-07",
+ "left_open": [
+  "jack and magnetics",
+  "whether to use the host's two 3.25 mm locating-peg holes, 10.85 mm from the front (not mentioned in the text)",
+  "processor and PHY split",
+  "how the shell couples to signal ground",
+  "programming access",
+  "source of a unique MAC address",
+  "layer count and board thickness",
+  "single board versus overhang around the jack"
+ ],
+ "arithmetic": [
+  "Power 0.225 A x 3.3 V = 0.74 W; limit 0.25 A = 0.83 W",
+  "PHY plus magnetics about 100 mA, processor with MAC about 80-100 mA, LEDs and flash 10-20 mA: about 200-220 mA",
+  "Board area 42 x 16 mm = 6.7 cm2 per side; jack about 16 x 16 to 21 mm on top leaves 21-26 mm of top plus most of the underside",
+  "Example parts: magnetics about 12.7 x 10 mm, PHY 4 x 4, processor 7 x 7 to 8 x 8, crystal 3.2 x 2.5 mm: fits on two sides",
+  "Height: jack 13 mm + board 1 mm + underside parts 2.5 mm = 16.5 mm",
+  "Estimated 40-50 K/W without copper help gives about 35 K rise over 60 C"
+ ]
+}

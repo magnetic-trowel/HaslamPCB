@@ -1,0 +1,67 @@
+{
+ "slug": "thirty-volt-proof-classroom-uno",
+ "title": "Uno-shaped teaching board that shrugs off 30 V on any pin",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-06",
+ "length_band": "medium",
+ "summary": "3.3 V Uno-format board with twenty I/O pins that survive continuous +/-30 V and shorts, yet source 15 mA and read 12-bit analog, with a hardware fault light per pin.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.rugged-circuits.com/10-ways-to-destroy-an-arduino",
+   "what": "Failure modes (pin shorts, overvoltage, reversed VIN, back-fed 5V/3V3); per-pin 30 mA resettable fuse of about 220 ohm with zener, protection quoted to 24 V"
+  },
+  {
+   "url": "https://docs.arduino.cc/hardware/uno-rev3",
+   "what": "Uno Rev3 product page, the form factor to match"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "safety-interlock",
+  "precision-adc",
+  "mechanical-constraint",
+  "thermal",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Twenty copies of a channel that must be low-resistance and low-leakage in use but block 30 V of either polarity without cooking, all inside a fixed shield outline.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 4,
+ "voltages": "5 V USB; 7-24 V barrel in; 5 V, 3.3 V; +/-30 V faults",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectional blocking element per pin rated with real margin over +/-30 V (60 V class), off or folded back when the board is unpowered",
+  "Total resistance in the output path, including the driver, about 50 ohm or less for VOH and 40 ohm or less for VOL at 15 mA",
+  "Fault current goes to ground or is interrupted; the 3.3 V rail does not rise",
+  "Disconnect, foldback or low duty cycle so all twenty pins at 30 V stay within the touch temperature",
+  "Clamp and switch leakage on analog pins well under 1 uA at 40 C (1 uA through 2.5 kohm already takes the whole 3 counts)",
+  "Power-path isolation: 5V and 3V3 header pins blocked in both directions from USB VBUS, VIN reverse protected",
+  "Fault LEDs driven by comparators or the limiter itself, not firmware, with thresholds above 5 V logic and below ground",
+  "Microcontroller total I/O current respected with eight pins at 15 mA (120 mA), or buffered"
+ ],
+ "traps": [
+  "Series resistor or PTC only: survives but fails 15 mA drive",
+  "Clamping to 3.3 V through diodes, lifting the rail",
+  "Counting on a constant 20 mA limiter: 12 W with twenty pins faulted",
+  "Protecting the signal pins but leaving 5V, 3V3, AREF or RESET open to 30 V"
+ ],
+ "arithmetic": [
+  "220 ohm x 15 mA = 3.3 V, all of the logic supply",
+  "(3.3 - 2.4) V / 15 mA = 60 ohm total source path at nominal rail; 0.6 / 15 mA = 40 ohm sink",
+  "30 V x 20 mA = 0.6 W per pin, 12 W for twenty; hence limiting must be followed by cut-off",
+  "3.3 V / 4096 = 0.81 mV; 3 counts = 2.4 mV; 10 kohm pot has at most 2.5 kohm source resistance, so 1 uA gives 2.5 mV",
+  "8 pins x 15 mA = 120 mA + shields 250 mA + board about 60 mA = 430 mA, inside 500 mA USB",
+  "24 V jack linear to 5 V at 0.43 A would burn 8 W, so a switching step-down is needed",
+  "4 MHz SPI: 60 ohm x 50 pF = 3 ns, not limiting"
+ ],
+ "left_open": [
+  "Microcontroller",
+  "Limiter topology and recovery timing",
+  "Power path",
+  "Whether the board grows by 30 mm",
+  "LED placement",
+  "USB connector type"
+ ]
+}

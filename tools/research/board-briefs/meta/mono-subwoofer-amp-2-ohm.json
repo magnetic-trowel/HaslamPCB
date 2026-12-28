@@ -1,0 +1,73 @@
+{
+ "slug": "mono-subwoofer-amp-2-ohm",
+ "title": "Mono subwoofer amplifier module, 400 W into 2 ohms",
+ "domain": "audio-digital",
+ "idea_id": "audio-digital-07",
+ "length_band": "medium",
+ "summary": "Mono class-D subwoofer module on one TPA3255 in parallel bridge mode, 48 V in, 400 W bursts into 2 ohms, balanced input and protection signals to an external DSP.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3255.pdf",
+   "what": "Opened: PBTL power (495 W at 1 %, 51 V, 2 ohm), 53.5 V limit, 1.7 ohm minimum load, supply currents, 21.5 dB gain, 500 ns clip pulses, 250 ms reset advice, decoupling warning, top-side pad"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/posts/6214054",
+   "what": "Scout search result on a TPA3255 failure with burst ceramics; the direct fetch returned no useful text"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "high-current",
+  "thermal",
+  "emi-source",
+  "ground-partition",
+  "audio-analog"
+ ],
+ "distinct_because": "Tens of amps commutated beside a millivolt balanced input, with bridge outputs that must share current and a top-side heatsink that dictates component heights.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "48-51 V in; about 12 V gate/logic supply; low-voltage analog and 3.3 V",
+ "max_current_A": 20,
+ "named_parts": [
+  "TPA3255"
+ ],
+ "good_design_must": [
+  "Low-inductance ceramic decoupling at each PVDD pin group, rated 100 V, with bulk capacitance shared evenly between the two half-bridge pairs",
+  "Mode pins and unused inputs set for parallel bridge mode, with paralleled outputs symmetrical",
+  "Output inductors still above the 5 uH minimum at over-current level and not saturating at 20 A peak plus ripple",
+  "On-board lower supply rated for the 51 V input plus transients, covering about 120 mA at 12 V for the chip",
+  "Reset held at least 250 ms after PVDD and pulled low quickly on supply loss",
+  "Bulk capacitance sized for the bass current pulses above the 14 A supply limit, with the remaining droop and its effect on 20 Hz power stated",
+  "Balanced input with real common-mode rejection and gain set so 2 V RMS gives about 28.3 V RMS",
+  "Latching over-current behaviour and local thermal shutdown independent of the DSP",
+  "Pulse stretcher on the clip flag, separated from the over-temperature meaning of the shared pin",
+  "Heatsink contact, pedestal height and grounding stated"
+ ],
+ "traps": [
+  "Choosing ceramics by nominal value and ignoring DC bias loss, ripple heating and overshoot at 51 V",
+  "Assuming the chip cools through the board",
+  "Using the self-clearing current limit where a latched shutdown was asked for",
+  "Placing tall filter parts under the flat heatsink"
+ ],
+ "left_open": [
+  "one filter after paralleling or a filter per half-bridge",
+  "lower supply topology",
+  "input stage",
+  "hot-heatsink protection method",
+  "board size",
+  "connector types"
+ ],
+ "arithmetic": [
+  "400 W in 2 ohm: 14.1 A RMS, 20 A peak, 28.3 V RMS, 40 V peak",
+  "Datasheet 495 W at 51 V scales by (48/51)^2 to about 438 W, so 400 W at 48 V is realistic and the 480 W claim is not",
+  "400 W at 90 % efficiency: 44 W heat, 444 W in, 9.3 A average from 48 V, inside a 12 A supply",
+  "Input current at full output is about 9.3 A x (1 - cos 2wt), peaking near 18.5 A; above a 14 A limit at 20 Hz that leaves about 25 mC per pulse, or 2.5 V droop on 10 mF",
+  "Gain 28.3/2 = 14.2 (23 dB); chip gives 21.5 dB (11.9), leaving about 1.5 dB for the input stage",
+  "100 W average with about 18 W loss and a 35 K rise from 40 to 75 C needs about 1.9 K/W",
+  "Chip output noise 70 uV typical against a 200 uV limit",
+  "Two half-bridges per leg at a nominal 13-17 A limit each give 26-34 A, above 20 A peak"
+ ],
+ "notes": "TPA3255DDVR stock 3359 at JLCPCB when checked. Full power reduced from the idea because 480 W needs 51 V."
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "club-photo-finish-line-camera",
+ "title": "Photo-finish line camera for club athletics meets",
+ "domain": "gap-memory-compute",
+ "summary": "Line-scan finish camera with a 2048-pixel CCD, low-noise digitiser, FPGA, 512 MB buffer, gigabit Ethernet, 0.5 ppm timebase and an isolated 150 m start-gun input.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Photo_finish",
+   "what": "line-scan principle, timing to hundredths or thousandths, line rates up to 10,000-20,000/s"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7cd811378fe774b3320b94d7c70a4e35.pdf",
+   "what": "TCD1209DG datasheet: 2048 px, 14 um square, 2 V saturation, 0.6 mV noise, 0.06 lx.s, 11.4-13.0 V supply, 200 pF 5 V clocks, 20 MHz max"
+  },
+  {
+   "url": "https://www.finishlynx.com/about-us/what-is-fully-automatic-timing/",
+   "what": "search result: fully automatic timing needs a zero-control test; vendor cameras about 1,000 lines/s and up"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "ddr",
+  "fpga-bga",
+  "ethernet",
+  "long-cable"
+ ],
+ "distinct_because": "A 0.6 mV CCD video signal is digitised continuously while DDR, gigabit Ethernet and 5 V CCD clocks run, and coherent interference is visible as stripes; absolute time over 30 minutes also matters.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 6,
+ "voltages": "10.5-15 V battery in; clean 12 V CCD, 5 V clocks/AFE, 3.3 V, memory and FPGA core rails",
+ "max_current_A": 1,
+ "named_parts": [
+  "TCD1209DG"
+ ],
+ "good_design_must": [
+  "Regulate the CCD 12 V rail inside 11.4-13.0 V for the whole 10.5-15 V battery range (needs boost or buck-boost plus a quiet post-regulator)",
+  "Drive the two ~200 pF phase clocks at 5 V levels with proper drivers and controlled edges; FPGA 3.3 V outputs are not enough (4.5 V minimum high)",
+  "Use correlated double sampling or an equivalent CCD front end at 8.5 MHz or more pixel rate",
+  "Lock switching converters to the line/pixel timing or filter them well below 0.6 mV at the video node",
+  "Provide at least 492 MB of buffer, e.g. one 4 Gbit x16 DDR3 with correct termination and length matching",
+  "Use a TCXO of 0.5 ppm or better over 0-55 C at the board, and provide a calibration trim, since initial tolerance and ageing use up the 0.56 ppm on their own",
+  "Isolate and surge-protect the start loop, with supervision current that distinguishes open, idle and closed",
+  "Protect against reversed battery clips"
+ ],
+ "traps": [
+  "Feeding the CCD from the battery through an LDO, which drops out below 12 V",
+  "Unsynchronised buck ripple producing stripes in the image",
+  "An RC debounce on the start input whose delay varies with cable length",
+  "Putting the FPGA, PHY or converters behind the CCD: box air is already 55 C and the sensor is rated to 60 C"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-memory-compute-22",
+ "left_open": [
+  "FPGA family, memory type and AFE chip",
+  "start-loop supervision scheme",
+  "whether to synchronise converters",
+  "exposure control beyond line rate and lens iris",
+  "layer count"
+ ],
+ "arithmetic": [
+  "10 m / 2048 = 4.9 mm per pixel; 10 m/s x 0.5 ms = 5 mm, so 2,000 lines/s is matched",
+  "200 um / 14 um x 4.9 mm = 70 mm smear with tall pixels",
+  "4,000 x 2048 x 16 bit = 131 Mbit/s; 2,000 x 60 x 4096 B = 491.5 MB, fits in 4 Gbit (536.9 MB)",
+  "(2048 + about 40 dummy) / (250 us - 2.5 us) = 8.4 MHz pixel clock, below the 20 MHz limit",
+  "1 ms / 1800 s = 0.56 ppm",
+  "Floodlit 500 lx, reflectance 0.8, f/1.4: about 51 lx at sensor x 0.5 ms = 0.026 lx.s vs 0.06 saturation = 43 % before lens loss",
+  "Idea's 10,000 lines/s colour sensor dropped: colour rows see different planes, and the rate exceeds the optics",
+  "JLC stock seen: TCD1209DG 759, CCD AFE AD9826 1323, 4 Gbit DDR3 1502, Artix-7 35T over 100. The CCD is through-hole and hand soldered",
+  "0.5 ppm x 1800 s = 0.9 ms, just inside 1 ms; JLC lists 0.5 ppm TCXOs rated -40 to 85 C in the thousands"
+ ]
+}

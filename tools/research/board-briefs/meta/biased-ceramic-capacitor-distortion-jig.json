@@ -1,0 +1,66 @@
+{
+ "slug": "biased-ceramic-capacitor-distortion-jig",
+ "title": "Test jig for ceramic capacitor distortion under DC bias",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-12",
+ "length_band": "medium",
+ "summary": "Analog jig that biases a clamped MLCC to +/-50 V, drives it with an audio tone and outputs voltage, current and a fundamental-nulled residue to an audio analyser.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/build-log-measuring-distortion-of-ceramic-capacitors-(mlcc)-with-a-qa403/",
+   "what": "measured -45 dBc third harmonic, 20 dB model error, hum trouble, planned -50 to +50 V bias"
+  },
+  {
+   "url": "https://highsnr.org/lab-notes/mlcc-distortion-meter-functional-architecture",
+   "what": "architecture problems: differential DUT voltage, current shunt, coupling capacitor linearity, bias loading, fault protection"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "audio-analog",
+  "high-impedance",
+  "emi-sensitive",
+  "power-boost"
+ ],
+ "distinct_because": "The jig must superimpose +/-50 V bias and up to 50 mA of tone on the part while adding less than -100 dBc itself, then null the fundamental in amplitude and phase.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "12 V in; about +/-15 V analog; -50 to +50 V bias",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Bias blocking element is film or otherwise linear and rated above 50 V, or bias is applied by a scheme without one",
+  "No class II ceramic capacitor in any signal path",
+  "DUT voltage sensed differentially at the clamp with inputs that withstand 50 V common mode",
+  "Current ranges spanning 60 dB with low-tempco linear resistors and range switches outside the sensitive contact path",
+  "Null network with separate amplitude and phase control, stable enough for 1 % vector error",
+  "Input and output clamps sized for the stored charge at 50 V, with low nonlinear capacitance or leakage in normal use",
+  "Bias supply filtered for under 10 uV and converters synchronised or placed well above audio",
+  "Active discharge plus an indicator sensing actual clamp voltage"
+ ],
+ "traps": [
+  "Protection diodes whose voltage-dependent capacitance adds the very distortion being measured",
+  "Electrolytic or X7R coupling capacitors",
+  "Ground loop between plug-in supply, analyser USB ground and BNC shields",
+  "Potentiometers or switches with poor contacts carrying test current"
+ ],
+ "left_open": [
+  "bias injection topology",
+  "driver and op-amps",
+  "null network topology",
+  "clamp or pogo mechanics and whether contacts are four-wire",
+  "converter topologies",
+  "residue gain"
+ ],
+ "arithmetic": [
+  "10 uF at 20 Hz = 796 ohm; 0.4 V gives 0.50 mA; at 20 kHz 1 V would be 1.26 A, hence the 50 mA limit (reached near 800 Hz at 1 V)",
+  "1 uF, 20 Hz, 0.4 V = 50 uA: smallest current; 50 uA to 50 mA = 60 dB",
+  "40 dB null needs vector error under 1 %, e.g. 0.7 % amplitude and 0.4 degree",
+  "-100 dBc of 400 mV = 4 uV; -45 dBc = 2.25 mV; residue gain 100 gives 0.4 mV and 225 mV, and leftover fundamental of 400 mV",
+  "10 uF at 50 V = 12.5 mJ; discharge 50 to 5 V is 2.3 tau, so 2 s allows about 43 kohm with 20 uF total",
+  "50 mA rms from +/-15 V: about 0.7 W average per driver supply pair; total under 5 W against 12 W available",
+  "Class II parts drift by more than 1 % for minutes after a bias change, so the ten-minute null hold is asked only with a film part"
+ ]
+}

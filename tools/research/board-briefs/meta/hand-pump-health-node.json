@@ -1,0 +1,77 @@
+{
+ "slug": "hand-pump-health-node",
+ "title": "Hand-pump condition monitor for a steel pump head",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-10",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Five-year cellular monitor for a village hand pump that counts strokes and senses water height through a plastic wall to reveal worn seals and falling delivery.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/India_Mark_II",
+   "what": "Opened: 0.40 L per 125 mm stroke, 0.8 m3/h, 50-80 m lift, poor maintenance and broken pumps"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0067/0249/7890/files/ELE-ER34615-BAK.pdf",
+   "what": "Opened: bobbin D cell, 19 Ah at 3 mA, 200 mA maximum continuous, 400 mA for 0.1 s pulses, about 15 Ah at 0.2 mA"
+  },
+  {
+   "url": "https://tadiranbat.com/products/tl-5930/",
+   "what": "Opened (PDF): 19 Ah at 4 mA, 230 mA continuous, 9 Ah if drained at about 100 mA, 15.4 Ah at about 200 uA"
+  },
+  {
+   "url": "https://ultralifecorporation.com/wp-content/uploads/2025/12/TDS_UHR-ER34615-X.pdf",
+   "what": "Opened: the spiral alternative, 1800 mA continuous but only 10-14.5 Ah"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "rf-cellular",
+  "sensor-placement",
+  "high-impedance",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Picofarad liquid sensing with a floating reference and a cellular transmitter share one narrow board half inside a steel casting, on a cell that cannot feed the transmitter.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "3.6 V primary cell; module supply about 3.3-4.3 V; low-voltage logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Electrode array over the 120 mm span with a stated rule for telling film from column, such as reference or differently spaced electrodes",
+  "Defined return path for the capacitance measurement despite a battery-floating board",
+  "Shield or guard on the outward side against hands on the cover",
+  "Pulse buffer sized for 2 A bursts and 250 mA average for 20 s from a 200 mA cell, with leakage in the sleep budget",
+  "Module supply stays above its minimum voltage at end of cell life",
+  "Motion wake that counts the first stroke",
+  "Antenna in the proud plastic area with matching provision and ground clearance, or a coax connector for one there",
+  "Water sensing not sampled during transmission",
+  "ESD-protected SIM and mechanically secured heavy parts"
+ ],
+ "traps": [
+  "Electrodes tested with a grounded bench supply, then losing signal on battery",
+  "Supercapacitor sized for one 577 us burst and not the whole session",
+  "Printed antenna placed behind steel",
+  "Buffer leakage or passivation making the first report after months fail",
+  "Swapping to a spiral cell for its current: 10-14.5 Ah nominal leaves no margin over the 11.8 Ah budget"
+ ],
+ "left_open": [
+  "capacitive sensing method and electrode count",
+  "film rejection method",
+  "buffer type",
+  "printed or cabled antenna",
+  "processor",
+  "motion sensor",
+  "potting limits"
+ ],
+ "arithmetic": [
+  "0.8 m3/h / 0.4 L = 2000 strokes/h = 33 per minute",
+  "32 mm bore x 50 m = 40 L = 100 strokes",
+  "Electrode 20 x 12 mm, 3 mm wall, er 2.9: 2.05 pF; 2 mm of height is 0.34 pF",
+  "Five years = 1826 days: use 200 uA x 10 h = 2 mAh/day = 3.65 Ah; sleep 20 uA x 43,800 h = 0.88 Ah; radio 4 mAh/day = 7.3 Ah; total 11.8 Ah of 13 Ah",
+  "Radio 250 mA x 20 s = 1.4 mAh, leaving about 2.6 mAh for search and registration",
+  "Correction to the idea: the head tank empties through the spout, so leak-back is inferred from strokes to first water against rest time, not from a falling level"
+ ]
+}

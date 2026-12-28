@@ -1,0 +1,73 @@
+{
+ "slug": "pi5-roof-remote-feed",
+ "title": "Feeding a Raspberry Pi 5 on a barn roof",
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-03",
+ "length_band": "terse",
+ "summary": "Converter at the end of 30 m of thin 24 V cable that holds 5.1 V within 2 % at a Raspberry Pi 5 header at up to 5 A.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://kevinboone.me/rpi_undervoltage.html",
+   "what": "Opened: cable and supply resistance as the cause of Pi undervoltage; recommends a higher-voltage feed and a converter near the Pi"
+  },
+  {
+   "url": "https://forum.pololu.com/t/low-voltage-on-pi-5-with-pololu-d36v50f5-step-down-voltage-regulator/29212",
+   "what": "Opened: Pi 5 low-voltage warnings while the regulator itself measured 5.06-5.07 V; thin wires and connectors suspected"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "Opened: official documentation source; all models need 5.1 V, Pi 5 recommended supply capacity 5.0 A"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-product-brief.pdf",
+   "what": "Opened: Pi 5 product brief, 5 V/5 A input"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "long-cable",
+  "thermal",
+  "surge-esd"
+ ],
+ "distinct_because": "Regulation is specified past a connector, so the sensing point and the behaviour with a broken sense wire decide the design.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "24 V nominal supply, about 21 V at the board at full load; 5.1 V out",
+ "max_current_A": 5,
+ "named_parts": [
+  "Raspberry Pi 5"
+ ],
+ "good_design_must": [
+  "Senses 5.1 V at the header end of the lead, on both supply and return, or otherwise corrects the lead drop",
+  "Output stays below 5.5 V with any one power or sense wire open, using local fallback sensing and an independent clamp or cut-off as needed",
+  "Input parts rated and clamped for live plug-in ringing toward twice 24 V and for induced surges on 30 m of cable",
+  "At least about 91 % efficient at 25.5 W out from 21 V, with heat spread for 60 C still air",
+  "Output capacitance and loop response keep a 1 A to 4 A step above 4.9 V, stable with the lead and the Pi's own capacitors",
+  "Uses both 5 V pins and several ground pins of the header, and parts that carry 2.5 A per 5 V pin at 60 C",
+  "Current limit and input undervoltage behaviour that start cleanly through 2.1 ohms of cable"
+ ],
+ "traps": [
+  "Regulating at the converter's own output and losing 0.1 V in the lead",
+  "Remote sense that drives the output high when the sense wire opens",
+  "Input rated 28-30 V with only ceramic capacitors, destroyed on live plug-in"
+ ],
+ "left_open": [
+  "how the lead drop is dealt with",
+  "board size and mounting in the box",
+  "overvoltage protection method",
+  "input connector and surge parts",
+  "switching frequency and part",
+  "whether there is a status light",
+  "supply rating on the ground, which must exceed 30 W"
+ ],
+ "arithmetic": [
+  "5.1 V x 5 A = 25.5 W; with 2 W loss 27.5 W in, at the 2.5 W limit 28 W in",
+  "0.0175 x 60 / 0.5 = 2.1 ohm; solving I(24 - 2.1 I) = 27.5 gives 1.29 A and 21.3 V at the board, cable loss 3.5 W; at 28 W in it is 1.32 A and 21.2 V, so about 32 W from the ground supply",
+  "2.5 W loss at 25.5 W out means at least 91 % efficiency",
+  "20 milliohm x 5 A = 0.1 V, equal to the whole 2 % tolerance band on one side",
+  "Both header 5 V pins: 2.5 A each"
+ ]
+}

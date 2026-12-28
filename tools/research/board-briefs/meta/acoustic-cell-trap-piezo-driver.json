@@ -1,0 +1,66 @@
+{
+ "slug": "acoustic-cell-trap-piezo-driver",
+ "title": "Resonance-tracking 7.5 MHz driver for an acoustic cell trap",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-13",
+ "length_band": "terse",
+ "summary": "Fanless 5-10 MHz, 24 Vpp sine driver for a 1 nF piezo disc that measures V/I phase and tracks the chip resonance.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10232849/fullTextXML",
+   "what": "Trap at 7.5 MHz and 23.7 Vpp, lost at +/-0.1 MHz or below 8 Vpp; separate generator, ADA4870 amplifier and supply; disc type"
+  },
+  {
+   "url": "https://a.storyblok.com/f/290156928914344/79004f41a4/pryy-datasheet-en.pdf",
+   "what": "That disc is 5 mm diameter, 0.25 mm thick, 0.992 nF"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "thermal",
+  "emi-source",
+  "mixed-signal",
+  "low-noise-analog"
+ ],
+ "distinct_because": "A linear HF power stage into a nearly pure 1 nF load that must also measure its own V/I phase to a degree at the disc frequency.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "24 V in; split or single about 30 V amplifier supply; 3.3/5 V logic and analog",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Output stage able to deliver 0.75 A peak at 10 MHz with 24 Vpp and adequate slew rate (about 750 V/us)",
+  "Amplifier stable into 1 nF plus cable, and with open or shorted output",
+  "Heat path for about 6-8 W without a fan",
+  "Matched voltage and current measuring paths with a calibration route for residual phase",
+  "Frequency source with kHz or finer steps and low spurious content",
+  "Switching supplies filtered from the amplifier and measuring paths",
+  "Coax connector and shielding approach that keep the HF loop current contained",
+  "Lock-loss contact that opens when unpowered"
+ ],
+ "traps": [
+  "Choosing an amplifier by voltage and bandwidth but not reactive current and dissipation",
+  "Isolation resistor at the output causing uncounted phase and amplitude error at the disc",
+  "24 V supply used directly with no headroom for 24 Vpp",
+  "Following the bare capacitive phase instead of the resonance dip"
+ ],
+ "left_open": [
+  "amplifier device and supply rails, including the need to exceed 24 V",
+  "phase detection method",
+  "matching or tuning inductor",
+  "controller",
+  "measurement point and cable compensation",
+  "coax connector",
+  "board size and heatsink",
+  "frequency step"
+ ],
+ "arithmetic": [
+  "1/(2 pi x 7.5 MHz x 0.992 nF) = 21.4 ohm; 12 V peak = 0.56 A; 0.75 A at 10 MHz",
+  "Class-B dissipation on +/-15 V rails into a reactance: 30 V x 0.56 A/pi = 5.4 W, plus about 1 W idle, = 6.3 W at 7.5 MHz; about 8 W at 10 MHz",
+  "Slew: 2 pi x 10 MHz x 12 V = 754 V/us",
+  "1 degree at 7.5 MHz = 133 ns/360 = 370 ps",
+  "Input about 10-12 W with conversion loss = 0.5 A at 24 V"
+ ]
+}

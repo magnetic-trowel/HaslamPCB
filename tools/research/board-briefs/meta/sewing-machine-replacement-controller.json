@@ -1,0 +1,77 @@
+{
+ "slug": "sewing-machine-replacement-controller",
+ "title": "Replacement controller for orphaned electronic sewing machines",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-07",
+ "length_band": "long",
+ "audience": "professional",
+ "summary": "Universal sewing-machine controller with a DC main motor, two needle-synchronised steppers and a hardware pedal interlock.",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/repair/bernina-440-sewing-machine-pcb-repair-help!/",
+   "what": "Opened: unobtainable control board, CPU sees pedal but PWM stays low, FET H-bridge with separate direction logic, advice on interlock switches, oxidised contacts and cracked joints"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/1353669/Brother-Pe770.html?page=17",
+   "what": "Search result only: needle position sensor sets the timing of the pulse motors"
+  },
+  {
+   "url": "https://www.manualslib.com/manual/847645/Brother-Xr9000.html",
+   "what": "Search result only: separate width (Z) and feed (F) pulse motors"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "safety-interlock",
+  "mixed-signal",
+  "emi-source",
+  "surge-esd"
+ ],
+ "distinct_because": "Stepper moves are gated by a shaft sensor sharing a harness with a motor that cycles from stall to unloaded every stitch, under a single-fault-safe hardware interlock.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "36 V in; 12 V lamp; 5 V; 3.3 V",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "A second disconnect in series with the motor bridge, driven by the pedal contact in hardware with a non-software limit of 1 s for needle parking, so one shorted transistor cannot drive the motor",
+  "Interlock logic with foot-down and bobbin exception and a release-before-start latch independent of firmware",
+  "Bridge and current sensing sized for 8 A for 1 s at 45 C without a fan, with current limiting",
+  "Braking energy absorbed by a dump load or controlled braking so the 36 V rail stays inside ratings",
+  "Shaft and encoder inputs filtered with hysteresis for a noisy 60 cm shared harness while passing 4 kHz",
+  "Wetting current of several mA for contacts, with states readable for diagnosis",
+  "USB VBUS not back-fed and not used to run the board",
+  "Mechanically retained, mutually exclusive connectors along one long side with ESD protection at pedal, panel, USB and harness"
+ ],
+ "traps": [
+  "Relying on the bridge enable pin alone as the safety cutoff",
+  "Regenerating the machine's 5 J into small bulk capacitors",
+  "Heavy filtering that delays the needle sensor and eats the 27 ms window",
+  "Interlock that cuts at once on pedal release, so the needle coasts and stops in the cloth, or a parking delay timed only by firmware"
+ ],
+ "left_open": [
+  "processor",
+  "integrated or discrete motor bridge",
+  "stepper drivers and stepping mode",
+  "braking method",
+  "form of the series disconnect",
+  "rail generation",
+  "harness connectors",
+  "lamp driver type",
+  "pattern memory"
+ ],
+ "arithmetic": [
+  "8 A x 1.2 ohm = 9.6 V, 77 W at stall; + 15 W steppers + 5 W lamp + about 2 W logic = 99 W of 108 W",
+  "2.2 A x 36 V = 79 W running",
+  "900/min = 15/s, 67 ms per stitch, 40 % window = 27 ms",
+  "15/s x 8 = 120 motor rev/s = 7200 rpm; x 32 lines = 3.84 kHz",
+  "20 steps in 27 ms from rest: 740 steps/s mean, about 1500 steps/s peak",
+  "Stepper copper 2 phases x 0.8^2 x 6 ohm = 7.7 W each, 15 W for two",
+  "5 J into 1000 uF at 36 V: sqrt(36^2 + 2 x 5 / 0.001) = 106 V, so a dump or controlled brake is needed",
+  "Motor voltage, current and inertia are plausible values set by the writer, not taken from a machine",
+  "No-pulse cutoff: 100 ms without an edge means under 10 edges/s, below 0.1 motor rev/s even at 4 edges per line, against 1024 edges/s at 60 stitches/min, so slow pushing does not trip it but a dead stall does",
+  "5 J at 754 rad/s; 16 motor turns in two stitches allow about 0.27 s to stop, average about 19 W"
+ ]
+}

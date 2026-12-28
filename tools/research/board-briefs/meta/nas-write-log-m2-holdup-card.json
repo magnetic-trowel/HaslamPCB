@@ -1,0 +1,77 @@
+{
+ "slug": "nas-write-log-m2-holdup-card",
+ "title": "PCIe card that keeps two M.2 drives alive after the power dies",
+ "domain": "datacenter-server",
+ "summary": "Low-profile PCIe x8 card carrying two M.2 NVMe drives with stored-energy holdup, early warning and reset isolation when host power fails.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/M.2",
+   "what": "3.3 V drive supply, 0.5 A per connector pin"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/PCI_Express",
+   "what": "x4 and wider cards limited to 25 W and 2.1 A at 12 V; PERST# and slot pin list"
+  },
+  {
+   "url": "https://quarch.com/?p=4100",
+   "what": "PLN# and PLA_S3# are fourth-revision M.2 signals; sidebands may be 1.8 V"
+  },
+  {
+   "url": "https://www.ssstc.com/technology/industrial-features-stability/stability-pln/",
+   "what": "what a drive does on power-loss notification: flush cache, update map, finish writes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61094.pdf",
+   "what": "checked and rejected as too small: 2 A typical inductor valley limit"
+  }
+ ],
+ "challenges": [
+  "pcie",
+  "power-buckboost",
+  "power-buck",
+  "redundancy",
+  "hot-swap"
+ ],
+ "distinct_because": "A PCIe drive carrier whose 3.3 V, reset and sidebands must outlive the host for ten seconds without back-feeding it.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "12 V slot in; 3.3 V drives; storage voltage free",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reverse blocking on the slot 12 V and any slot 3.3 V used, fast enough that the store does not discharge into the host",
+  "Usable energy of at least 38 J at the drives after end-of-life capacitance and ESR, with converter losses",
+  "3.3 V at each M.2 connector within 5 % through an 8 W step and through source changeover, connector drop included",
+  "Reset gated so a power-fail PERST# is withheld until the holdup ends, while a normal host reset passes",
+  "Total slot draw limited to 25 W with both drives busy during charging",
+  "One slot 100 MHz clock fanned out to two drives with a PCIe-grade buffer",
+  "Sidebands and clock request lines blocked from back-powering the dead host",
+  "Gen 3 pairs at the target differential impedance, with clean reference under them past the converters"
+ ],
+ "traps": [
+  "Sizing the store by energy only and ignoring ESR droop at 16 W",
+  "Letting PERST# reset the drives at the moment of failure",
+  "Connecting the 12 V fall detector on the held-up side of the blocking device"
+ ],
+ "length_band": "terse",
+ "idea_id": "datacenter-server-13",
+ "left_open": [
+  "storage chemistry, voltage and cell balancing",
+  "converter topology",
+  "how a dying host is told from an ordinary reboot",
+  "power-loss threshold",
+  "clock buffer",
+  "layer count",
+  "warning-pin signalling level and jumpering",
+  "what happens if power returns during holdup"
+ ],
+ "arithmetic": [
+  "8 W / 3.3 V = 2.4 A per drive, 4.8 A for both",
+  "16 W x 0.5 s + 3 W x 10 s = 8 + 30 = 38 J delivered",
+  "Example: three 10 F cells in series, 8.1 V to 4 V: 0.5 x 3.33 x (65.6 - 16) = 83 J, leaving room for loss and ageing",
+  "Slot 25 W - 16 W / 0.9 = 7 W for charging; about 110 J stored (3.33 F at 8.1 V) in under 30 s, so two minutes is easy",
+  "Two 22 mm drives fit across a low-profile card (69 mm) with 80 mm length"
+ ]
+}

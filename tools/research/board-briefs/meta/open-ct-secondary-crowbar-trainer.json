@@ -1,0 +1,67 @@
+{
+ "slug": "open-ct-secondary-crowbar-trainer",
+ "title": "Guard module for an opened 5 A current transformer",
+ "domain": "src-field-engineers",
+ "summary": "Supply-free bidirectional crowbar that shorts an accidentally opened 5 A CT secondary, lights a lamp from the fault current and remembers the event.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Current_transformer",
+   "what": "Opened. Open-secondary hazard and burden classes such as B-0.2 = 0.2 ohm"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/tn5050h-12wy.pdf",
+   "what": "Opened as feasibility proof: 1200 V thyristor in TO-247, 580 A surge for 10 ms, 1680 A2s, 0.3 C/W junction to case, 100 mA maximum holding current, 1.55 V maximum at 100 A"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "high-current",
+  "thermal",
+  "energy-harvesting",
+  "creepage",
+  "safety-interlock"
+ ],
+ "distinct_because": "A crowbar across a current source: it must be powered only by the fault, fail shorted, ride through 28 V peaks and then shed 5 W forever.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "0-28 V peak normal; clamps below 100 V peak; no supply",
+ "max_current_A": 100,
+ "named_parts": [],
+ "good_design_must": [
+  "Transient clamp plus antiparallel thyristors (or triac) triggered from the terminal voltage, trip level between about 30 V and 60 V",
+  "Devices and copper rated for 100 A rms for 1 s and 5 A continuous, with a heatsink path for about 5 W at 35 C",
+  "Re-fires every half-cycle and releases when the burden returns",
+  "No fuse, link or thin trace in the shunt path; terminals carry fault current directly; power device fails shorted",
+  "Lamp fed from the shorted path drop or a series element that cannot open the path",
+  "Bistable memory set from the fault energy alone, reset by hand (a 12 V bench supply may be clipped on for that, never needed for protection)",
+  "Leakage of clamp and trigger network under 100 uA at 5 V when hot",
+  "Spacing suited to a mains-connected circuit and the clamped voltage"
+ ],
+ "traps": [
+  "Trip level so low that the 100 A test trips it",
+  "Trigger circuit that depends on a supply",
+  "Clamp left carrying 5 A continuously because the thyristor never latches at low current",
+  "Narrow copper that opens during the 100 A second"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-field-engineers-11",
+ "left_open": [
+  "trip voltage",
+  "triac or two thyristors",
+  "heatsinking",
+  "memory element",
+  "energy source for lamp and memory",
+  "behaviour well below 1 A, where holding current dominates (not mentioned to the customer)"
+ ],
+ "arithmetic": [
+  "100 A x 0.2 ohm = 20 V rms = 28 V peak: trip above 30 V",
+  "5 A rms sine: average 4.5 A x 1.1 V = 5 W",
+  "Clamp duty: 7 A peak x 60 V x 10 us = 4 mJ per event at 5 A; 141 A x 80 V x 10 us = 113 mJ at 100 A",
+  "100 A rms for 1 s: each antiparallel device sees about 45 A average, 71 A rms: 0.9 x 45 + 0.006 x 71^2 = 70 W, x 0.3 C/W = 21 C above case",
+  "Copper: about 0.7 mm2 fuses near 1 s at 100 A (rule of thumb), so use several times that",
+  "100 uA against 0.25 A (5 % load) = 0.04 %, small beside a 0.2 % meter"
+ ],
+ "notes": "Changed from a field product to a training bench: across a relaying CT a crowbar could blind protection during a real fault, since 100 A into a 1 ohm burden is 141 V peak. Off-board heatsink or a metal DIN housing is likely."
+}

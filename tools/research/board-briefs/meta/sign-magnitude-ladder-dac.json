@@ -1,0 +1,74 @@
+{
+ "slug": "sign-magnitude-ladder-dac",
+ "title": "Stereo resistor-ladder DAC I can actually measure",
+ "domain": "audio-digital",
+ "idea_id": "audio-digital-05",
+ "summary": "Isolated-I2S stereo sign-magnitude discrete R-2R DAC with stored digital trim and 2 V RMS outputs.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lv595a.pdf",
+   "what": "Opened: VOH 3.8 V at 16 mA and VOL 0.55 V at 16 mA with 4.5 V supply, so worst-case switch resistance about 44 / 34 ohm and unequal high/low"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/threads/discrete-dac.63599",
+   "what": "Search result only (page not readable): resistor precision and thermal matching debate"
+  },
+  {
+   "url": "https://www.diyaudio.com/community/goto/post?id=5696644",
+   "what": "Search result: one of the forum hits on discrete ladders; the combined results reported shift-register impedance adding to reference ripple, skew from paralleled registers, and a glitch estimated at 10x monolithic parts"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "low-noise-analog",
+  "clock-jitter",
+  "isolation-signal",
+  "thermal",
+  "matrix-routing"
+ ],
+ "distinct_because": "The converter itself is built from discrete switches and resistors, so linearity comes from switch resistance, thermal symmetry, latch skew and stored trim.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 4,
+ "voltages": "12 V in; bipolar analogue rails, quiet 5 V-class references, 3.3 V logic; isolated 3.3 V from source",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Isolate BCLK, LRCLK, data and MCLK with parts rated for 24.576 MHz, source side powered only from the ribbon",
+  "Retime the final latch strobe from the clean-side master clock and distribute it with matched skew to every register",
+  "Use a ladder resistance high enough, or a segmented top, that driver resistance and its high/low difference are small or trimmable",
+  "Give the bit weights enough redundancy (overlapping segments or a sub-binary ratio) that measured errors never leave a gap the digital correction cannot fill",
+  "Separate or very low impedance references per channel so one ladder does not modulate the other",
+  "Let each large step be held static for the owner's 6.5-digit meter, hold corrections in non-volatile memory and apply them in logic with extra low-order bits",
+  "Mute in hardware on power-up, power-down and loss of clock",
+  "Keep regulators and logic heat away from, or symmetric about, the ladders"
+ ],
+ "traps": [
+  "Assuming 0.1 % resistors give 16-bit linearity without segmentation or trim",
+  "Latching from the isolated, jittery clock or chaining the latch through long unequal routes",
+  "Sharing one reference trace between channels",
+  "Placing a regulator at one end of a ladder"
+ ],
+ "arithmetic": [
+  "LV595A at 4.5 V: (4.5-3.8)/16 mA = 44 ohm, 0.55/16 mA = 34 ohm worst case; 44 ohm in a 20 kohm leg = 0.22 %, comparable with 0.1 % resistors",
+  "16-bit half LSB on the top bit is about 15 ppm of the output, so 0.1 % (1000 ppm) parts need trim",
+  "0.003 % = -90.5 dB",
+  "192 kHz x 64 = 12.288 MHz bit clock; 24.576 MHz = 128 x 192 kHz",
+  "2 V RMS = 5.66 V p-p; bipolar rails needed for a DC-coupled output",
+  "-90 dBFS within 0.5 dB: 6 % of 31.6 ppm = 1.9 ppm of full scale, so roughly 18-19 bits of fine resolution, or dither, near zero",
+  "-90 dBFS is 63 uV RMS at the output; a 20 kohm source gives about 2.6 uV RMS in 20 kHz, so ladder noise is not the limit"
+ ],
+ "length_band": "terse",
+ "left_open": [
+  "Bit count and segmentation",
+  "Logic device",
+  "Rails and references",
+  "Clocking and reclock scheme at the isolator",
+  "Output coupling and mute method",
+  "Board size and layer count",
+  "0.01 % resistors showed almost no JLCPCB stock, hence 0.1 % plus digital trim",
+  "Load assumed on the RCA jacks",
+  "Whether to oversample or filter images"
+ ]
+}

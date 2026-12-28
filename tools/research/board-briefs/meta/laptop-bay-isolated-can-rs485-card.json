@@ -1,0 +1,69 @@
+{
+ "slug": "laptop-bay-isolated-can-rs485-card",
+ "title": "CAN FD and RS-485 adapter that fits inside a Framework laptop",
+ "domain": "sbc-carriers",
+ "summary": "Isolated USB to CAN FD and RS-485 adapter on a 26 x 30 mm slide-in laptop card.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/FrameworkComputer/ExpansionCards",
+   "what": "KiCad template and OpenSCAD model: board 26 x 30 x 0.8 mm, shell 30 x 32 x 6.8 mm, board seated at 3.05 mm, plug cutout and M2 holes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc33420.pdf",
+   "what": "Class of part available: 1 mm high isolated converter, about 59 % efficient, more than 4.1 mm creepage"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32g0b1cb.pdf",
+   "what": "USB 2.0 full-speed device without crystal and two FDCAN controllers"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "rs485-can",
+  "usb-fs",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "A full data and power isolation barrier has to share a 26 x 30 mm board and under 3 mm of height with a fixed plug, two screws and grounded metal on both sides.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V; isolated 5 V",
+ "max_current_A": 0.35,
+ "named_parts": [
+  "STM32G0B1 (or similar)",
+  "Framework expansion card outline"
+ ],
+ "good_design_must": [
+  "Use the published 26 x 30 mm, 0.8 mm outline with the mid-mount USB-C plug and both M2 holes",
+  "Unbroken barrier through all copper layers, consistent with the isolators' own creepage, screw heads and shell edge included",
+  "All parts within about 2.9 mm above and 1.5 mm below, field connector included",
+  "Isolated 5 V supply good for at least 120 mA with thermal estimate",
+  "USB-C plug identified as a device, with ESD protection on the data pair",
+  "Field supply switched off and under 2.5 mA total in USB suspend",
+  "Termination switched by software, open when unpowered, bus pins protected against surge and ESD to field ground"
+ ],
+ "traps": [
+  "Choosing an isolated converter brick or JST GH style connector more than 4 mm tall",
+  "Letting inner-layer copper or an M2 screw bridge the barrier",
+  "A stitching capacitor for emissions that is not rated for the barrier voltage",
+  "Termination switches that cannot handle negative or common-mode bus voltage",
+  "Ignoring that the shell is open on top, so field-side parts face the laptop's grounded metal with no plastic between"
+ ],
+ "length_band": "short",
+ "idea_id": "sbc-carriers-21",
+ "left_open": [
+  "field connector type",
+  "integrated isolated transceivers or separate isolators and supply",
+  "firmware loading method",
+  "how the barrier divides the board"
+ ],
+ "arithmetic": [
+  "Shell 6.8 mm - (3.05 + 0.8) = 2.95 mm above the board to the outer face; 3.05 - 1.5 mm wall = 1.55 mm below; the published shell has no top wall, and adding the 1.5 mm lid would leave only 1.45 mm",
+  "Isolated load: CAN about 70 mA dominant + RS-485 about 50 mA into 54 ohm = 120 mA, 0.6 W",
+  "At 50-59 % efficiency input is 1.0-1.2 W (up to 0.24 A) and loss 0.4-0.6 W, plus transceiver and logic heat; within USB 500 mA",
+  "Availability: 1 W isolated converters in a 4 x 5 mm LGA (MIE1W0505 class, 2.5 kV) are listed at JLCPCB but with almost no stock, so the converter may have to be a consigned or pre-ordered part; none is named"
+ ]
+}

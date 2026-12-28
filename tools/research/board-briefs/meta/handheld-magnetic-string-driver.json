@@ -1,0 +1,64 @@
+{
+ "slug": "handheld-magnetic-string-driver",
+ "title": "Hand-held bow that keeps one guitar string ringing",
+ "domain": "audio-analog",
+ "idea_id": "audio-analog-16",
+ "length_band": "medium",
+ "summary": "Palm-held 9 V string sustainer with on-board sense and drive coils, levelled feedback amplifier, normal and harmonic modes.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/EBow",
+   "what": "Read: pickup plus magnetic feedback on a 9 V battery, one string at a time, normal and harmonic modes"
+  },
+  {
+   "url": "https://theawesomepowerofrockets.blogspot.com/2012/02/little-diy-how-to-make-your-own.html",
+   "what": "Read via fetch: DIY driver coil of 8 ohm, about 160 turns, on a quarter-watt 386 amplifier; weak sustain on some strings; polarity must be swappable"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "inductive-load",
+  "mechanical-constraint",
+  "odd-outline",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A deliberate acoustic-magnetic feedback loop whose drive and sense coils are parts of the same tiny board, so magnetic crosstalk sets the usable gain.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "6.5-9.6 V battery; internal analogue rail or mid-supply",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil geometry (spacing, orientation, shielding or cancellation) that lowers direct drive-to-sense coupling, not gain alone",
+  "Phase of coil current against sensed string velocity managed from 82 Hz to 1.3 kHz, including drive-coil L/R lag",
+  "AGC or limiter whose maximum gain stays below the coil-to-coil loop-gain limit, quiet with no string present",
+  "Mode switch inverts loop polarity without a large thump",
+  "Low quiescent supply so about 45 mA average is met, working at 6.5 V",
+  "Loss-less reverse battery protection such as a series MOSFET rather than a costly diode drop",
+  "Drive and battery current paths with small loop area away from the sense coil",
+  "If switched output is used, carrier well above audio and filtered before the coil"
+ ],
+ "traps": [
+  "Gain set for the weakest string exceeds direct magnetic coupling margin and squeals",
+  "Voltage drive into an inductive coil gives late, weak push on the top strings",
+  "AGC pumps gain to maximum when lifted off the guitar",
+  "Battery leads routed beside the sense coil close a second feedback path"
+ ],
+ "left_open": [
+  "coil impedance and turns",
+  "linear or switched output",
+  "voltage or current drive of the coil",
+  "AGC method",
+  "crosstalk reduction method",
+  "board outline"
+ ],
+ "arithmetic": [
+  "High E open 329.6 Hz x 4 = 1319 Hz at fret 24",
+  "Alkaline 9 V: Energizer 522 datasheet gives about 450 mAh at 50 mA to 4.8 V; roughly 80 % of the life lies above 6.5 V, so about 360 mAh / 45 mA = 8 h",
+  "Case length 105 mm - 55 mm battery with snap = 50 mm; 35 mm centres + 10 mm bobbin = 45 mm, 5 mm spare",
+  "Depth 24 mm: board lies over the 17.5 mm battery with the coils (up to 18 mm) hanging beside it; 18 + 1.6 mm leaves about 4.4 mm above the board for parts",
+  "Class-B sine at 30 mA average supply current is 94 mA peak, 35 mW in 8 ohm; a higher-impedance coil uses the 9 V better"
+ ]
+}

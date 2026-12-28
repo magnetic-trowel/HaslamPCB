@@ -1,0 +1,76 @@
+{
+ "slug": "vault-geophone-digitiser",
+ "title": "Three-channel geophone digitiser for buried seismic vaults",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-01",
+ "length_band": "long",
+ "summary": "Low-power vault digitiser for three passive geophones with GNSS-traceable 250 sps sampling, Ethernet and microSD.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://manual.raspberryshake.org/specifications.html",
+   "what": "NTP timing of +/-10 ms; host computer RF noise appearing as low-frequency spikes"
+  },
+  {
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/SM-24%20Brochure.pdf",
+   "what": "Geophone coil 375 ohm, 28.8 V per m/s, damping against shunt resistance (10 Hz element)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1282.pdf",
+   "what": "PGA 5 nV/rtHz, SNR against gain at 250 SPS, SYNC input: evidence that the noise target is reachable"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "precision-adc",
+  "rf-gnss",
+  "ethernet",
+  "long-cable"
+ ],
+ "distinct_because": "Periodic GNSS, Ethernet and SD activity falls inside a sub-microvolt measurement band and is revealed by stacking, not hidden by averaging.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "9-30 V in over spare pairs; low-noise analogue supplies; 3.3 V digital; 3.3 V antenna bias",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "STM32 with built-in Ethernet MAC (family)"
+ ],
+ "good_design_must": [
+  "Three simultaneous converters or channels sharing one clock and sync",
+  "Input noise budget including coil, damping and protection resistance under 100 nV rms",
+  "GNSS time pulse captured by hardware timer against the sampling clock, with a stable oscillator for holdover",
+  "Analogue supply and reference isolated from GNSS, PHY and SD load steps",
+  "Low-leakage input protection that does not dominate noise",
+  "Surge protection on Ethernet, spare-pair power and antenna, with a defined discharge path away from the geophone ground",
+  "Replaceable damping resistors and a switchable calibration current into each coil",
+  "Reverse polarity and 30 V tolerance; total consumption at or below 1.5 W",
+  "Input section thermally quiet with room for a cover"
+ ],
+ "traps": [
+  "One multiplexed ADC for three axes",
+  "PSU or PHY return current through the input ground",
+  "Phase jumps when GNSS lock returns",
+  "Treating the spare-pair power as standard PoE",
+  "Test current circuit leaking noise into the coil when idle"
+ ],
+ "left_open": [
+  "converter and gain stage",
+  "steered clock or timestamp and resample",
+  "supply isolation",
+  "board size inside the envelope",
+  "surge scheme",
+  "console port type",
+  "terminal style"
+ ],
+ "arithmetic": [
+  "ADS1282 at 250 SPS, gain 16: full scale 110 mV rms, 125 dB gives 62 nV rms; coil in parallel with 1 kohm (273 ohm) is 2.1 nV/rtHz, 21 nV in 100 Hz; about 66 nV total against 100 nV",
+  "Loaded sensitivity 28 x 1000/1375 = 20 V per m/s, so 100 nV is about 5 nm/s",
+  "30 mm/s gives 0.84 V open, 0.61 V loaded: needs a low gain setting (+/-1.25 V at gain 2)",
+  "1 s stacks for a day: 100 nV / sqrt(86400) = 0.34 nV, so a 10 nV periodic error is measurable",
+  "1 ms in 1 h = 0.28 ppm, needs a TCXO-class oscillator with offset learned from GNSS",
+  "3 x 250 x 4 B = 3 kB/s = 259 MB/day, 3.6 GB in two weeks; 30 s = 90 kB RAM",
+  "40 m Cat5e, doubled conductors: loop about 3.4 ohm, 0.15 A gives 0.5 V drop from 10.5 V"
+ ]
+}

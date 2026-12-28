@@ -1,0 +1,81 @@
+{
+ "slug": "laser-head-blue-diode-modulation",
+ "title": "Laser-head board with DC to 100 MHz current modulation, for infrared and blue diodes",
+ "domain": "physics-lab",
+ "summary": "Laser-diode carrier that sums a ±5 mA, DC-100 MHz correction into a remote bias current at anode voltages up to 7 V and shorts the diode when unplugged or unpowered.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/TU-Darmstadt-APQ/Laser_Backplane_DVI/master/README.md",
+   "what": "opened: 100 MHz bandwidth, 90 degrees at 25 MHz, 2.4 V compliance limit, latching-relay protection"
+  },
+  {
+   "url": "https://arxiv.org/abs/2203.06097",
+   "what": "paper text read: metre-long bias cable reflects modulation and causes resonances; compliance and termination trade-offs"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ths3091.pdf",
+   "what": "opened: example of a ±15 V, over 200 MHz amplifier, showing feasibility"
+  },
+  {
+   "url": "https://www.findchips.com/detail/pl450b/Laser-Components-USA-Inc",
+   "what": "search result, not opened: 450 nm diode, 7 V maximum forward voltage"
+  },
+  {
+   "url": "https://www.repairfaq.org/sam/laserdio.htm",
+   "what": "background on laser diode handling and drive"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "emi-sensitive",
+  "surge-esd",
+  "mechanical-constraint",
+  "long-cable",
+  "thermal"
+ ],
+ "distinct_because": "A DC-coupled 100 MHz bipolar current source must reach 7 V compliance into a few ohms while fail-safe protection and a 2 m bias cable load the same node.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 4,
+ "voltages": "±15 V in; diode anode 1.5-7 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Bipolar ±5 mA drive with compliance to 7 V plus margin",
+  "Response checked with 2-20 ohm diode resistance, package inductance and the cable attached",
+  "Bias path isolated or terminated at RF without adding drift or much voltage drop",
+  "Default-shorted diode with stored energy or a normally shorted path that acts on sudden supply loss and unplugging",
+  "Low-leakage, low-capacitance reverse protection",
+  "Controlled release of the short with no current spike",
+  "50 ohm input termination and offset low enough not to shift the bias",
+  "Quiescent heat below 0.6 W including local regulation",
+  "Enable line fails to the shorted state when low, floating or unplugged",
+  "Anode, cathode and case pins selectable for different diode pinouts without a long path in the 100 MHz loop"
+ ],
+ "traps": [
+  "Symmetrical Howland stage that halves the available swing and runs out near 6 V",
+  "Large TVS or relay loop inductance on the modulation node",
+  "Latching relay that stays open when power disappears",
+  "Ignoring modulation current lost into the bias cable"
+ ],
+ "length_band": "short",
+ "idea_id": "physics-lab-01",
+ "left_open": [
+  "current-source topology",
+  "single wideband path or split DC and fast paths",
+  "shorting device and hold-up",
+  "cable connector and unplug detection",
+  "diode socket or soldered",
+  "local regulation",
+  "how the diode pinout is selected"
+ ],
+ "arithmetic": [
+  "±1 V into 50 ohm for ±5 mA = 5 mA/V; input heat at 1 V DC is 20 mW, whereas a ±5 V input would put 0.5 W into the termination",
+  "90 degrees at 25 MHz = 10 ns total delay",
+  "10 nH at 100 MHz = 6.3 ohm, comparable with the diode",
+  "10 mA quiescent at 30 V = 0.3 W, inside 0.6 W",
+  "±15 V amplifier swinging about ±13 V in an equal-resistor Howland gives about 6.5 V compliance, so 7 V needs a changed ratio or topology",
+  "200 ohm transconductance: 2 nV/200 ohm = 10 pA/√Hz, resistor 9 pA/√Hz, amplifier current noise about 15 pA/√Hz; 100 is achievable"
+ ]
+}

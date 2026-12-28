@@ -1,0 +1,67 @@
+{
+ "slug": "series-loop-led-insert-driver",
+ "title": "LED driver for a 6.6 A series street-lighting loop",
+ "domain": "lighting",
+ "idea_id": "lighting-15",
+ "length_band": "short",
+ "summary": "Current-fed LED driver harvesting under 30 W from a 6.6 A AC series loop, dimming with loop current and failing to a permanent short.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Street_light",
+   "what": "Read: 6.6 A series street circuits, why they were used, isolation transformers at each lamp"
+  },
+  {
+   "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/150_5345_47C.pdf",
+   "what": "Read: 30/45 W 6.6/6.6 A isolation transformer: 25 V rms maximum open circuit, 6.6-7.1 A shorted, 80 % minimum efficiency, must run indefinitely open or shorted"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "thermal",
+  "led-high-power",
+  "surge-esd",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The source is a current, so input voltage is only a few volts, regulation means diverting current, and the safe state is a short instead of an open.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "about 4.5-5 V rms at 6.6 A in, 25 V rms (about 80 V peak) open; 33-37 V LED",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a low-loss rectifier (synchronous or bridgeless with shunt switches) so conduction loss at 6.6 A rms is about 1-2 W at most",
+  "Regulate the internal bus by shunting or shorting the input, never by opening it",
+  "Crowbar that conducts both half-cycles, self-powered or normally closed, triggered by overvoltage independently of the controller",
+  "Crowbar heat path to the tray sized for continuous 7.1 A with no time limit",
+  "Power semiconductors and bus capacitors rated above the crowbar trip level and the open-circuit peaks",
+  "Controller start-up from the loop at 2.8 A with chopped waveform",
+  "Surge parts line to line and line to tray for 6 kV / 3 kA, with line-to-tray parts that stay off at the 2.1 kV peak of the 1500 V AC withstand test, and matching creepage",
+  "Bus storage chosen for 120 Hz ripple and 15-year life at 60 C"
+ ],
+ "traps": [
+  "Fuse, series switch or inrush limiter at the input, which opens the source and makes voltage rise",
+  "Silicon bridge losing about 9-10 W",
+  "Crowbar needing a live gate supply, or a TRIAC with no heat sinking",
+  "MOVs to the tray that fail the withstand test"
+ ],
+ "left_open": [
+  "rectifier and shunt topology",
+  "LED converter topology",
+  "crowbar device",
+  "MCU or analog control",
+  "dimming law between end points"
+ ],
+ "arithmetic": [
+  "30 W / 6.6 A = 4.5 V rms at unity power factor, 5.05 V rms at 0.9 (a constant bus behind a rectifier gives a square voltage and PF 0.90)",
+  "37 V x 0.65 A = 24 W LED; 24 / 30 = 80 % required overall efficiency",
+  "Average of rectified 6.6 A rms sine = 5.94 A; two 0.8 V drops = 9.5 W",
+  "SCR-type crowbar at 7.1 A rms: 6.4 A avg x about 1.2 V = 7.7 W continuous; a normally closed contact is far lower",
+  "30 W is inside the 45 W transformer rating (45 W / 6.6 A = 6.8 V)",
+  "15 % light at 2.8 A: about 3.6 W LED, about 6 W in = 2.1 V rms",
+  "80 V open-circuit peak is a scenario assumption for a saturating core, not from the transformer spec",
+  "1500 V AC = 2121 V peak, the floor for any clamp from line to tray; the 6 kV / 3 kA level is a scenario assumption"
+ ]
+}

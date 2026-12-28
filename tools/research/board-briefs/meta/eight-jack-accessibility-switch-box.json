@@ -1,0 +1,60 @@
+{
+ "slug": "eight-jack-accessibility-switch-box",
+ "title": "Switch box: eight 3.5 mm jacks to USB",
+ "domain": "input-devices",
+ "summary": "USB-C HID adapter with eight 3.5 mm assistive-switch jacks, mode slide switch and adjustable hold time.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Xbox_Adaptive_Controller",
+   "what": "Opened: launch price 99.99 USD, 3.5 mm jack per function, price concern about assistive hardware"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Switch_access",
+   "what": "Opened: kinds of switch and the need for an interface between switch and computer"
+  }
+ ],
+ "challenges": [
+  "usb-fs",
+  "surge-esd",
+  "mechanical-constraint",
+  "long-cable",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The job is mechanical and human: eight yanked, static-struck jacks that must tolerate mono, stereo and half-inserted plugs without a stuck key.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "5 V USB; 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Clamp every tip and ring at its jack, with series resistance before the MCU, and a low-impedance discharge path to the USB shell or ground",
+  "Never put a supply on a jack contact without current limiting, so ring-to-sleeve and half-inserted shorts are harmless",
+  "Handle ring permanently shorted to sleeve (mono plug) without reporting a held key, by hardware detection, firmware learning or ignoring the ring",
+  "Bias the tip positive with roughly 1 mA through closed contacts",
+  "Fit correct USB-C CC pull-downs and USB data ESD protection",
+  "Stay under 100 mA with eight LEDs lit and declare it",
+  "Use through-hole or anchored jacks at about 16 mm pitch with strain taken by the board or panel",
+  "Recover from an ESD upset by watchdog and brown-out reset, and offer reflashing over USB"
+ ],
+ "traps": [
+  "Wiring the ring as a normal second input so every mono plug holds a key down",
+  "Relying on tiny weak internal pull-ups that neither wet old contacts nor resist noise on 3 m leads",
+  "Counting on the MCU pin diodes for ESD"
+ ],
+ "length_band": "short",
+ "idea_id": "input-devices-20",
+ "left_open": [
+  "MCU",
+  "jacks on one edge or two",
+  "whether stereo plugs give a second input or the ring is ignored",
+  "hold-time control type",
+  "case grounding approach"
+ ],
+ "arithmetic": [
+  "8 contacts x 1 mA + 8 LEDs x 3 mA + MCU about 30 mA = 62 mA, under 100 mA (70 mA if rings are biased too)",
+  "8 jacks at 16 mm pitch: 7 x 16 = 112 mm between outer centres, about 128 mm of front, inside a 145 mm box",
+  "Cost: eight generic through-hole 3.5 mm jacks plus a low-cost USB MCU fits below 20 USD at batch of 20 (estimate, not quoted)"
+ ]
+}

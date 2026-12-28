@@ -1,0 +1,77 @@
+{
+ "slug": "xray-line-detector-strip-128",
+ "title": "128-element X-ray line detector strip, tileable",
+ "domain": "imaging-sensing",
+ "summary": "Tileable 102.4 mm X-ray line detector strip with 128 photodiode elements, charge-integrating readout and a daisy-chained LVDS link.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ddc264.pdf",
+   "what": "Opened. Feasibility yardstick: 64 inputs, 12.5-150 pC ranges, 160 us minimum integration, noise versus sensor capacitance table, +/-5 pA max bias, 3 mW/channel"
+  },
+  {
+   "url": "https://shop.amstechnologies.com/media/2c/38/5a/1720717707/VTA0832H-Series-Linear-Photodiode-Array-Excelitas-Datasheet.pdf",
+   "what": "Opened. 32 elements at 0.8 mm, 0.5 mm2 each, 10 pA max dark at -1 V, 100 pF max at 0 V, scintillator options, pinned FR-4 carrier"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/s11212_series_kmpd1127e.pdf",
+   "what": "Opened. X-ray signal scale: 3.5 nA per 1.175 x 2.0 mm element at 120 kV, 1 mA, 830 mm"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "photodiode",
+  "precision-adc",
+  "lvds",
+  "mechanical-constraint",
+  "odd-outline"
+ ],
+ "distinct_because": "128 picoamp nodes must each travel tens of millimetres from an end-to-end sensor row to shielded converters, with nothing allowed past the board ends.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "12 V in; 5 V analog, 3.3 V digital, about 4.1 V reference",
+ "max_current_A": 0.85,
+ "named_parts": [
+  "Excelitas VTA0832H (or equivalent)"
+ ],
+ "good_design_must": [
+  "Array row fits within 102.4 mm with board outline tolerance held short, and no component, connector or panel tab remains on the two butting ends",
+  "All semiconductors other than arrays at least 25 mm from the beam line and under 12 mm tall, connectors on the far long edge",
+  "Input lines guarded or shielded from digital and supply copper on every adjacent layer, similar in length and capacitance, with surface leakage controlled by guarding, cleaning and coating",
+  "Full scale covers at least 20 pC per 4 ms line and noise including array plus trace capacitance is shown to be 2 fC or less",
+  "Continuous dual-integrator or equivalent capture with common conversion timing across strips",
+  "Readout clocking kept quiet or fixed relative to the integration boundaries so residual coupling is constant",
+  "Low-noise analog supply and reference derived from the 12 V with switching noise filtered",
+  "Termination and chain direction defined for LVDS so any number from one to four strips works; automatic position detection"
+ ],
+ "traps": [
+  "Placing converters under or beside the arrays, where scattered and direct beam reaches them",
+  "An indicator LED inside the light-tight housing, which the photodiodes see",
+  "Counting only photodiode capacitance and forgetting the long trace in the noise budget",
+  "Connectors or mounting holes at the board ends that prevent tiling"
+ ],
+ "length_band": "medium",
+ "idea_id": "imaging-sensing-03",
+ "left_open": [
+  "converter family and count",
+  "local controller or FPGA, or direct chain timing",
+  "LVDS framing and position scheme",
+  "guarding and layer use",
+  "connectors",
+  "supply chain"
+ ],
+ "arithmetic": [
+  "4 x 32 x 0.8 mm = 102.4 mm; four strips 409.6 mm",
+  "0.2 m/s / 0.8 mm = 250 lines/s = 4 ms",
+  "5 nA x 4 ms = 20 pC, inside the DDC264 50 pC range",
+  "DDC264 table at 100 pF, 50 pC range: 21 ppm = about 1.1 fC; at 270 pF 2.3 fC, so 2 fC is achievable only if trace capacitance stays moderate; 2 fC / 4 ms = 0.5 pA",
+  "1 % of 100 pA = 1 pA, twice the noise; offset drift is therefore held to the same 1 pA (4 fC per line)",
+  "DDC264 typical drifts: bias 0.01 pA/degC, offset 0.5 ppm/degC of 50 pC = 0.025 fC, so 1 pA is limited by board leakage and diode dark current, not the converter",
+  "Array carrier is 25.4 mm long, so four at 25.6 mm spacing leave 0.2 mm gaps and fit 102.4 mm",
+  "Signal scale: 3.5 nA x 0.5/2.35 mm2 = 0.74 nA at 120 kV, 1 mA, 830 mm; shorter distance and higher tube current reach a few nA (estimate)",
+  "128 x 24 bit x 250 = 768 kb/s per strip, 3.1 Mb/s for four",
+  "128 channels x 3 mW = 0.4 W; 4 x 2.5 W = 10 W = 0.83 A at 12 V",
+  "DDC264, DDC232 showed zero stock at JLCPCB, so the brief states the requirement and allows consignment; arrays also consigned"
+ ]
+}

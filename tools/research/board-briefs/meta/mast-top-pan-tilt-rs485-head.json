@@ -1,0 +1,70 @@
+{
+ "domain": "easy-motor-dc-servo-bldc",
+ "idea_id": "easy-motor-dc-servo-bldc-11",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Two-axis 12 V worm-gear pan-tilt controller with potentiometer feedback, fed by 24 V AC or DC and commanded by RS-485 over 100 m of cable.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8871.pdf",
+   "what": "brushed bridge class check: 6.5-45 V, 3.6 A peak, 565 mohm, built-in current regulation"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slla272d/slla272d.pdf",
+   "what": "RS-485 -7 to +12 V common-mode range; remote ground potential differences must be assumed on long links"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "long-cable",
+  "surge-esd",
+  "motor-drive",
+  "power-buck",
+  "harsh-environment"
+ ],
+ "distinct_because": "Rectified 24 V AC from an earthed transformer moves the board ground away from the RS-485 reference while the cable resistance caps the available stall power.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "24 V AC +/-15% or 24-30 V DC in; 12 V motors; 5 or 3.3 V logic",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "Everything ahead of the 12 V rail rated well above the 39 V peak plus the surge clamp voltage (60 V class or more)",
+  "Data link tolerates the rectified supply ground offset: isolated transceiver and supply, or an equivalent sound arrangement",
+  "Bulk capacitance sized for 50/60 Hz ripple with both motors running at low line and cable drop",
+  "Motor current limited per axis and overall so the cable voltage does not collapse",
+  "Potentiometers and ADC share a reference, with filtering against motor PWM pickup",
+  "Open or shorted potentiometer wire detected and the axis stopped",
+  "Surge protection on both power and data referred to the earth terminal",
+  "Stored views and last view in nonvolatile memory"
+ ],
+ "traps": [
+  "40 V converter or capacitors on the rectified rail",
+  "Tying the transceiver ground to the bridge negative and to the hut reference",
+  "Treating both motors stalling as a harmless 6 A",
+  "Wiper pull missing, so a broken wire reads as a valid angle"
+ ],
+ "left_open": [
+  "microcontroller",
+  "motor drivers",
+  "converter",
+  "isolation method",
+  "surge parts",
+  "current limit value",
+  "command format"
+ ],
+ "arithmetic": [
+  "24 x 1.15 x 1.414 = 39.0 V peak",
+  "Copper loop 200 m x 0.0172 / 1.5 = 2.3 ohm",
+  "Running: 2 x 0.8 A x 12 V = 19.2 W, about 22-23 W in, about 1.0 A at 24 V DC, 2.4 V drop",
+  "Both stalled: 72 W out, about 82 W in; the most a 24 V source can deliver through 2.3 ohm is 24^2 / (4 x 2.3) = 62.6 W",
+  "Low-line AC, 20.4 V rms behind 2.3 ohm: at most 45 W even into a resistive load and less through a rectifier, so one motor held at the full 3 A (41 W in) is not sustainable there; a limit below 3 A but well above 0.8 A is needed",
+  "One stalled: 36 W out, 41 W in, 2.1 A, 19 V left at the head",
+  "0.5 degree in 300 is 1 in 600; 12 bits gives 0.073 degree",
+  "Heat while moving: rectifier 1.5 W, buck 2-3 W, bridges 0.7 W, about 5 W for short moves",
+  "Full bridge on an earthed secondary: board negative swings up to about -39 V from hut earth, outside -7 to +12 V"
+ ],
+ "slug": "mast-top-pan-tilt-rs485-head",
+ "title": "Pan-tilt controller, mast top, 100 m from the hut"
+}

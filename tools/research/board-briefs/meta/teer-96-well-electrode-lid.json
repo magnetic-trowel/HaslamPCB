@@ -1,0 +1,75 @@
+{
+ "slug": "teer-96-well-electrode-lid",
+ "title": "Electrode lid that follows barrier resistance in 96 wells overnight",
+ "domain": "backplanes-interconnect",
+ "idea_id": "backplanes-interconnect-19",
+ "length_band": "long",
+ "audience": "lab",
+ "summary": "Plate-lid board with 384 electrode contacts that measures four-terminal 12.5 Hz resistance of cell layers in 96 wells inside a humid incubator over one USB cable.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Microplate",
+   "what": "Opened: footprint 127.76 x 85.48 mm, 9 mm pitch, well-bottom heights not standardised"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4652793/",
+   "what": "Opened: review of barrier-resistance methods; DC harms cells and electrodes, 12.5 Hz AC, 1-9999 ohm instrument range, handling and electrode-position errors, typical tissue values"
+  },
+  {
+   "url": "https://doaj.org/article/a609b454386141629841489eac1b65f4",
+   "what": "Search result only: 96-well automated instrument validated over 10 to 2050 ohm cm2"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "microvolt",
+  "high-impedance",
+  "harsh-environment",
+  "mechanical-constraint",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "384 electrode contacts on a fixed 9 mm grid must be multiplexed for a four-terminal millivolt AC measurement with almost no DC, on a board that forms the roof over warm salt water.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "5 V USB in; low-voltage analog rails",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate force and sense multiplexing for all 384 contacts, with sense inputs that draw negligible current through 5-20 kohm contacts",
+  "Holes at the stated 9 mm grid and pin offsets, all fitting the plate outline, with no parts on the underside",
+  "DC blocked or actively nulled on the force path, and a passive safe state at power-up, crash and unplug",
+  "Mux off/on leakage at 37 C and bias currents summed against the 50 nA limit for waiting wells as well as the active one",
+  "Synchronous or DFT detection over whole cycles that rejects 50/60 Hz and gives quadrature",
+  "Leakage barriers or driven guards around contacts and a moisture-check channel",
+  "On-board reference resistors measured through the same path",
+  "Average dissipation below 0.3 W, with heat sources kept off the well area where possible"
+ ],
+ "traps": [
+  "Two-terminal measurement that includes kilohms of contact and switch resistance",
+  "Single-supply bias left on electrodes through the multiplexer",
+  "Treating the wells on the lid like a dry PCB, so surface films read as leaky cells",
+  "Too few cycles per well after switching, so settling of the contact capacitance corrupts the result"
+ ],
+ "left_open": [
+  "multiplexer topology and part count",
+  "excitation waveform and detector",
+  "converter and MCU",
+  "how moisture is detected",
+  "guarding and coating scheme",
+  "layer count",
+  "connector or potted pigtail",
+  "isolation of USB",
+  "how much board edge the frame may grip"
+ ],
+ "arithmetic": [
+  "10 uA x 100 ohm = 1 mV; 10 uA x 5 ohm = 50 uV; 10 uA x 10 kohm = 100 mV",
+  "Pin 0.8 mm dia, 3 mm immersed: 0.075 cm2 x ~20 uF/cm2 (assumed) = 1.5 uF, 8.5 kohm at 12.5 Hz; compliance (10k + 2 x 20k) x 10 uA = 0.5 V",
+  "96 wells x 1 s = 96 s, about 12 cycles per well, inside 2 min and the 5 min interval",
+  "490 kohm directly across a 10 kohm layer gives 2 %; between the two current pins, ahead of 2 x 20 kohm contacts, the loop is 50 kohm and 2.5 Mohm already diverts 2 % of the current",
+  "Insert bore 4.3 mm = 0.145 cm2, so 100 ohm-10 kohm = 14.5-1450 ohm cm2",
+  "Cell capacitance 1 uF/cm2 (assumed) x 0.145 = 0.145 uF, 88 kohm at 12.5 Hz, 6.5 deg phase at 10 kohm",
+  "Outer pin at 2.8,2.8 mm is 3.96 mm from centre; clears a ~5.3 mm OD insert by 0.9 mm and the 8 mm square wall by 0.8 mm",
+  "0.3 W over 2 x 109 cm2 at 10 W/m2K = 1.4 K rise"
+ ]
+}

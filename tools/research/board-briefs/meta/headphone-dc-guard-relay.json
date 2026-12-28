@@ -1,0 +1,63 @@
+{
+ "slug": "headphone-dc-guard-relay",
+ "title": "Headphone guard: mute delay and DC trip",
+ "domain": "easy-analog-no-mcu",
+ "summary": "Relay board for homemade headphone amps that mutes at switch-on, drops out within 20 ms of supply loss and trips at about 70 mV DC.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.amb.org/audio/epsilon12/overview_v2.shtml",
+   "what": "existing headphone protector trips near 70 mV versus over 600 mV for speaker units; needs +/-12 V or more; amplifier types"
+  },
+  {
+   "url": "https://www.amb.org/audio/epsilon12/schematic_v2.shtml",
+   "what": "relay coil current into a virtual ground shifted it in an earlier version"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "safety-interlock",
+  "inductive-load"
+ ],
+ "distinct_because": "Must find 70 mV of DC under volts of bass, against a common that may be supply negative or a weak mid-supply ground, on any 9-24 V single supply.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "9-24 V DC single supply",
+ "max_current_A": 0.75,
+ "named_parts": [],
+ "good_design_must": [
+  "Each channel filtered and tested separately in both polarities, referred to headphone common",
+  "Offset and bias-current errors small against 70 mV",
+  "Sensing works when headphone common equals supply negative, including negative DC",
+  "Switch-off detection relative to the running supply, valid at 9 V and 24 V",
+  "Delay capacitor discharged fully on a short dip",
+  "Relay with gold or bifurcated low-level contacts also able to break about 0.75 A",
+  "Coil current kept off headphone common and coil supply workable at 9 and 24 V within 30 mA",
+  "Release time includes relay dropout, not slowed excessively by the coil clamp"
+ ],
+ "traps": [
+  "Fixed low-supply threshold that never releases in time on 24 V",
+  "Summing the channels so opposite offsets cancel",
+  "Using supply negative as the reference in virtual-ground amps",
+  "Filter so slow that a hard DC fault takes over 50 ms"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-analog-no-mcu-01",
+ "left_open": [
+  "relay type and coil drive",
+  "comparator arrangement",
+  "supply-loss detection",
+  "how negative DC is sensed when common is supply negative",
+  "terminal type"
+ ],
+ "arithmetic": [
+  "3 V RMS = 4.24 V peak; to stay under 70 mV needs 61:1 at 20 Hz, first-order corner about 0.33 Hz, tau 0.48 s",
+  "Through that filter 100 mV reaches 70 mV in 0.58 s; 4.5 V in 7.5 ms; 1 V in 35 ms",
+  "12 V / 16 ohm = 0.75 A fault current",
+  "30 mA at 9 V = 270 mW, enough for a 140 mW signal relay",
+  "Small signal relays are often specified at 100 mohm maximum contact resistance, so 0.1 ohm in total was not reachable with them; 0.2 ohm is",
+  "Coil from a linear supply draws its rated current whatever the input: 100 mW at 5 V is 21 mA, 140 mW at 5 V is 28 mA of the 30 mA"
+ ]
+}

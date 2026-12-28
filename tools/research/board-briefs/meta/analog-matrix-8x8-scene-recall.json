@@ -1,0 +1,65 @@
+{
+ "slug": "analog-matrix-8x8-scene-recall",
+ "title": "8 x 8 analog matrix mixer with stored scenes",
+ "domain": "src-dense-monsters",
+ "idea_id": "src-dense-monsters-18",
+ "length_band": "medium",
+ "summary": "1U analog 8 x 8 line matrix with 64 electronically set crosspoints, MIDI/USB/button scene recall and click-free fades.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Matrix_mixer",
+   "what": "8x8 rack example with 64 pots; loudspeaker zones, foyer and overflow uses; analog path with digital control exists"
+  },
+  {
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf",
+   "what": "Quad current-in/current-out VCA: noise -96 dBu at 20 kohm class AB, -100 dB max attenuation, 0.05 % THD, control feedthrough -60 dB, 6 mA per rail typical"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "matrix-routing",
+  "low-noise-analog",
+  "mixed-signal",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "A true crossing grid of 64 gain cells where picofarads at crossings and control-voltage noise set how silent an off point is.",
+ "size_class": "XL",
+ "est_parts": 650,
+ "est_layers": 4,
+ "voltages": "24 V DC in; about +/-15 V audio, 5 V, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Current-summing (virtual-earth) buses or equivalent so coupling at crossings lands on a low impedance",
+  "Inputs and buses on separate layers with ground between, crossing at right angles, repeated regularly",
+  "Per-cell control filtering at the cell and a fine, fast enough update (12 bits or more over 100 dB, or firmware interpolation)",
+  "Balanced receivers and line drivers with +20 dBu headroom and stable into 80 m of cable",
+  "DC blocking so patched loops cannot integrate offset, and bandwidth limiting so ultrasonic oscillation is not sustained",
+  "Hardware mute at outputs that defaults to muted at power-up, power loss and processor hang",
+  "Quiet bipolar supplies of roughly 300-400 mA per rail with converter ripple outside and well below the audio band",
+  "MIDI input opto-isolated and correct Tascam DB-25 pinout"
+ ],
+ "traps": [
+  "Voltage-mode buses with series resistors that pick up neighbours",
+  "Sample-and-hold control multiplexing whose droop and refresh tones reach the audio",
+  "Quoting one cell's noise and forgetting eight add",
+  "Mute implemented only in firmware"
+ ],
+ "arithmetic": [
+  "Eight equal uncorrelated sources: +9 dB; -96 + 9 = -87 dBu, leaving 5 dB for input and output stages against -82",
+  "0.1 pF into a 10 kohm summing amp at 10 kHz: 2*pi*1e4*1e-13*1e4 = 6.3e-5 = -84 dB for one input; seven such inputs give -76 dB (uncorrelated), so the 80 dB target needs less than about 0.06 pF per crossing",
+  "Seven off cells at -100 dB each sum to about -91.5 dB uncorrelated, just inside the 90 dB asked at 1 kHz; equal in-phase signals would give -83 dB",
+  "12 bits over 100 dB = 0.024 dB per step",
+  "64 controls x 1 kHz x 32 bits = 2 Mbit/s",
+  "16 quad VCAs x 6-8 mA = about 100-130 mA per rail, with op-amps about 300-350 mA at +/-15 V = 10 W; 24 V x 1.5 A = 36 W is ample"
+ ],
+ "left_open": [
+  "Gain-cell type: at the time of checking, SSI2164 and V2164 showed zero stock at JLCPCB, so consignment or another method (e.g. stocked OTAs, multiplying converters) is needed",
+  "DAC arrangement",
+  "Supply topology",
+  "Microcontroller",
+  "Mute device",
+  "Audio bandwidth above 20 kHz and MIDI message mapping"
+ ]
+}

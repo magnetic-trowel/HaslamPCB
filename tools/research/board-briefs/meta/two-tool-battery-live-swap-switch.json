@@ -1,0 +1,64 @@
+{
+ "slug": "two-tool-battery-live-swap-switch",
+ "title": "Two tool batteries, one load, no stopping",
+ "domain": "easy-power-system",
+ "summary": "Dual 18 V tool-battery selector that drains one pack, switches a 10 A load to the other without interruption and shows which pack to swap.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/document-viewer/lit/html/SLVAE57B/GUID-83FF079C-204C-4C2B-84FD-4B92948A1739",
+   "what": "MOSFET ORing: fast reverse-current detection and turn-off, typically 0.75 us, smooth switchover between rails"
+  },
+  {
+   "url": "https://www.pololu.com/product/2813",
+   "what": "MOSFET switch heating grows with current squared; interrupting large currents causes inductive spikes"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "high-current",
+  "redundancy",
+  "inductive-load"
+ ],
+ "distinct_because": "The lower-voltage pack must often carry the load while a fuller one waits, so simple diode ORing cannot work, yet the changeover must be gapless.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "two 15-21 V packs; 15-21 V output; small logic rail",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectional blocking in each battery path",
+  "Fast takeover, tens of microseconds, when the active pack is pulled",
+  "No overlap that lets current pass from one pack to the other, with fast reverse-current turn-off",
+  "Current limited or shaped when switching from 15 V to 21 V onto 500 uF",
+  "Latched empty state cleared only by pack removal or replacement, not by voltage recovery",
+  "Undervoltage cut-off per pack at about 15 V, latched off when both are empty, under 50 uA each",
+  "Transient clamping for a 10 A break into pack and load lead inductance",
+  "A fuse per pack, and conduction path including fuse, connectors and copper under 3 W at 10 A"
+ ],
+ "traps": [
+  "Diode ORing always drains the fuller pack, so none is empty to swap",
+  "Break-before-make delay of a slow gate drive drops the load",
+  "Single MOSFET per path conducts through its body diode",
+  "Fuse and terminal losses forgotten in the heat budget"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-system-18",
+ "left_open": [
+  "microcontroller or comparator logic",
+  "ideal-diode controllers or discrete gate drive",
+  "extra hold-up capacitance",
+  "fuse type",
+  "how a replaced pack is detected",
+  "board size and terminals"
+ ],
+ "arithmetic": [
+  "5 x 4.2 = 21 V, 5 x 3.0 = 15 V; 6 V mismatch / 0.1 ohm = 60 A",
+  "10 A x 50 us / 500 uF = 1 V; the 2 V limit allows 100 us when the packs are equal; with a fuller pack pulled the output first falls to the other pack's voltage, up to 6 V lower, so the limit is referred to the pack taking over",
+  "Two 5 mohm MOSFETs: 100 x 0.01 = 1 W; a fuse and terminals of 10 mohm add 1 W",
+  "Moving 500 uF by 6 V in 1 ms takes 3 A on top of the 10 A load",
+  "50 uA x 4 months (2900 h) = 0.15 Ah, about 3 % of a 5 Ah pack",
+  "5 Ah at 10 A is about 30 min per pack"
+ ]
+}

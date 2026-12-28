@@ -1,0 +1,63 @@
+{
+ "slug": "pushrod-strain-amplifier-can-boot",
+ "title": "Pushrod strain amplifier that pots inside a connector boot",
+ "domain": "gap-tiny-dense",
+ "summary": "9 mm wide potted strain-gauge amplifier running from raw race-car power and sending 500 calibrated samples/s on CAN at 100 C ambient.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0798/0249/files/Izze_SGAMP_V2_Datasheet.pdf",
+   "what": "Read: commercial unit is 54 x 22 x 6 mm, 5-8 V supply at 34 mA, 4 V excitation, 750 nV RMS at 100 Hz and 6 uV RMS at 800 Hz, 1 Mbit/s CAN without termination, rated -40 to 85 C"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "automotive-transient",
+  "thermal",
+  "mechanical-constraint",
+  "double-sided"
+ ],
+ "distinct_because": "Sub-microvolt bridge signals, a switching supply and a CAN driver share a 9 mm strip whose thermal budget is a few tenths of a watt at 100 C ambient.",
+ "size_class": "S",
+ "est_parts": 39,
+ "est_layers": 4,
+ "voltages": "9-16 V in, 6 V dips, reverse and transients; about 3.3 V internal",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Efficient step-down supply with transient and reverse protection; no large linear drop from the car supply",
+  "All parts rated to at least 125 C, with a dissipation sum near or below 0.2 W",
+  "Ratiometric measurement: converter reference derived from bridge excitation",
+  "Differential noise under 0.5 uV RMS at 500 samples/s shown from the converter data at the chosen gain and rate",
+  "Bridge inputs symmetric and isothermal, away from supply and CAN heat; excitation reversal or equivalent considered for thermocouple offsets",
+  "Bridge end and car end at opposite short edges, supply and CAN near the car end",
+  "CAN bootloader and stored calibration, with programming and test pads before potting",
+  "No termination fitted; excitation that survives a shorted gauge wire"
+ ],
+ "traps": [
+  "Linear regulator from 14 V: about 0.35 W on board and parts near 140 C",
+  "85 C rated microcontroller, crystal or capacitors",
+  "Converter with adequate resolution at 20 samples/s but not at 500",
+  "Supply inductor beside the bridge inputs on the opposite face of a thin board"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-tiny-dense-18",
+ "left_open": [
+  "converter, MCU and CAN transceiver",
+  "DC or reversed excitation",
+  "supply architecture and switching frequency",
+  "layer count",
+  "surge level and clamp, coldest operating temperature"
+ ],
+ "arithmetic": [
+  "Bridge 3.3 V / 350 ohm = 9.4 mA (31 mW, dissipated off board); 1 mV/V gives 3.3 mV full scale",
+  "0.5 uV RMS in 3.3 mV = 6600:1; bridge thermal noise 2.4 nV/rtHz x sqrt(250 Hz) = 38 nV, so the converter dominates",
+  "5 uV drift = 0.15 % of full scale over 80 C",
+  "Load about 27 mA at 3.3 V = 91 mW; with 80 % supply 113 mW in, about 82 mW on board",
+  "Boot surface about 8 cm2 at 10 W/m2K gives about 125 C/W, so 0.2 W is about 25 C rise; linear 14 V x 27 mA - 31 mW = 0.35 W gives about 43 C",
+  "CAN: 500 frames/s x about 130 bits = 65 kbit/s, 6.5 % of 1 Mbit/s",
+  "Stock looked up: ADS1220IPWR, ADS124S08IPBSR and TCAN3413DRBR, all 125 C, show the function is buyable",
+  "Noise check: ADS124S08 at 3.3 V, gain 128, sinc3, 800 samples/s is 0.34 uV RMS typical; ADS1220 turbo 660 samples/s is 0.41 uV; its normal-mode 600 samples/s is 0.55 uV and fails"
+ ]
+}

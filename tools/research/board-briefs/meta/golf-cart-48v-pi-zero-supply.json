@@ -1,0 +1,76 @@
+{
+ "slug": "golf-cart-48v-pi-zero-supply",
+ "title": "Pi Zero power board for 48 V golf carts",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-03",
+ "length_band": "medium",
+ "summary": "Zero-size board that turns a 30-65 V golf cart pack into 5.1 V at 1 A (2 A peak) for a Pi Zero, switched by the key and proof against live plug-in.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf",
+   "what": "Opened: 65 x 30 mm, 5 V 2.5 A input, unpopulated 40-pin footprint"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-reduced-schematics.pdf",
+   "what": "Opened: micro-USB power input wired directly to the header 5 V pins, no blocking device"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5013-q1.pdf",
+   "what": "Opened: 100 V, 3.5 A converter in SO-8 PowerPAD shows feasibility; 50 ns minimum on time, 3.1 uA shutdown"
+  },
+  {
+   "url": "https://batteryuniversity.com/article/bu-403-charging-lead-acid",
+   "what": "Opened: lead-acid charge limit 2.30-2.45 V per cell"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "hot-swap",
+  "thermal",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "Live plug-in ringing on a 48 V pack is the failure to beat, on a Zero-size board in still, hot air.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 2,
+ "voltages": "30-65 V in with higher transients; 5.1 V out",
+ "max_current_A": 2,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W"
+ ],
+ "good_design_must": [
+  "Input damped and clamped so plug-in ringing stays under the converter and MOSFET ratings, with about 100 V rated parts",
+  "Input capacitors chosen for real capacitance at 60 V bias, with a lossy bulk capacitor or other damping beside the ceramics",
+  "Reverse protection good for full pack voltage without a large loss",
+  "Key signal divided and clamped before the converter's enable, off when the wire is open, tolerant of the same transients",
+  "Key-off draw below 1 mA including dividers",
+  "Converter good for 2 A peak at 7-8 % duty, about 1 W of heat at 1 A spread into the copper of a two-layer board",
+  "Screw holes clear of circuit negative; connector on a short edge, microSD and HDMI reachable"
+ ],
+ "traps": [
+  "80 V rated converter behind bare ceramics that ring to about twice pack voltage",
+  "TVS chosen by standoff voltage without checking its clamping voltage against the converter rating",
+  "Key input left without protection because it carries no power",
+  "Electrolytic beside the hottest part in 50 °C air"
+ ],
+ "left_open": [
+  "converter type and frequency",
+  "clamp and damping method",
+  "reverse protection",
+  "connector family",
+  "whether parts go on both sides",
+  "header type"
+ ],
+ "arithmetic": [
+  "24 cells x 2.45 = 58.8 V on charge; x 2.6 = 62 V equalising, 65 V with margin",
+  "Undamped plug-in doubles the source: 2 x 59 = 118 V, 2 x 65 = 130 V, above a 100 V part",
+  "5.1 x 1 = 5.1 W; at 84 % efficiency including reverse protection about 1.0 W heat; 5.1 x 2 = 10.2 W, at 86 % 1.7 W for seconds only",
+  "65 x 30 mm = 19.5 cm2 per side; at about 25-30 K/W in still air 1.0 W gives 25-30 K, so about 75-80 C with box air at 50 C, plus local rise at the converter",
+  "Input current at 30 V, 2 A out: 10.2 / 0.86 / 30 = 0.40 A",
+  "Duty 5.1/65 = 7.8 %; at 300 kHz on time 260 ns, above the 50 ns minimum of the converter checked",
+  "Key off 1 mA x 180 days = 4.3 Ah against a pack of typically 150 Ah or more",
+  "Load: Pi Zero 2 W roughly 0.5 A busy plus display about 0.5 A (assumed) = 1 A; 2 A peak is within the 2.5 A supply Raspberry Pi recommends"
+ ]
+}

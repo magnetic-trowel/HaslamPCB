@@ -1,0 +1,68 @@
+{
+ "slug": "chilled-pipe-dew-guard-clip-on",
+ "title": "Clip-on dew guard for a chilled ceiling pipe",
+ "domain": "home-automation",
+ "summary": "MCU-free 24 V AC/DC dew switch whose copper pattern senses near-condensing humidity at pipe temperature and opens a fail-safe contact to the zone valve.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Radiant_cooling",
+   "what": "condensation limits radiant cooling; 26 C at 60-70 % RH gives a 17-20 C dew point; short excursions may be harmless"
+  },
+  {
+   "url": "https://elog.ph.ed.ac.uk/AIDA/231206_163610/Honeywell_HSS-DPS_63-2711.pdf",
+   "what": "commercial clip-on dew switch: 24 V AC/DC +/-20 %, 90 % +/-3 % RH, 5 % hysteresis, 1 A contact, under 3 mA DC / 10 mA AC"
+  },
+  {
+   "url": "https://www.sauter-cumulus.de/wp-content/uploads/sites/11/2019/03/EGH103_pd34043e.pdf",
+   "what": "pipe-mounted resistive dew monitor: 95 +/-4 % RH, 5 % difference, contact opens on dew or loss of supply, contamination warning"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "high-impedance",
+  "sensor-placement",
+  "harsh-environment"
+ ],
+ "distinct_because": "The board is both the thermal contact and the humidity element, so its own supply and output stage are the main error source.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "24 V AC/DC +/-20 % in (up to 41 V peak); low-voltage logic rail",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensor excited with AC and no net DC, using series capacitors or a balanced drive",
+  "Thermal break such as slots and removed copper between the warm end and the sensing end, with only thin traces crossing",
+  "Thermally conductive but electrically insulating contact to the earthed pipe",
+  "Contact held closed by active drive and open when unpowered, on oscillator or supply failure, or when a sensor track breaks (an open comb must not read as dry)",
+  "Input stage rated above the 41 V rectified peak plus supply transients",
+  "Fixed hysteresis of about 5 % RH and a delay of around 20 s without adjustment on site",
+  "Comb left uncoated with a corrosion-resistant finish, electronics coated, and high-impedance nodes guarded against surface leakage",
+  "Contact or switch rated for 1 A at both AC and DC with transient suppression"
+ ],
+ "traps": [
+  "DC-biased comb that corrodes",
+  "Relay coil and linear dropper heating the comb",
+  "Latching or normally closed output that fails to the cooling state",
+  "Half-wave rectified ground reaching the earthed pipe through the comb"
+ ],
+ "left_open": [
+  "resistive or capacitive detection",
+  "relay or solid-state contact",
+  "supply topology",
+  "comb geometry and finish",
+  "threshold tolerance strategy",
+  "slot or outline shape",
+  "saddle or pad between the flat board and the round pipe"
+ ],
+ "arithmetic": [
+  "24 V +20 % = 28.8 V; x 1.414 = 40.7 V peak",
+  "Saturation pressure changes about 6.3 %/K near 17 C: ln(1/0.93)/0.063 = 1.15 K above dew point at 93 % RH; 97 % is 0.5 K",
+  "1.6 mm FR4 at 0.3 W/mK = 0.0053 m2K/W; 9 K difference x 10 W/m2K = 90 W/m2; drop 0.48 K, so a thinner board or copper through the sensing end is needed to leave room for the interface",
+  "10 mA x 24 V = 0.24 W total heat available to warm the sensing end",
+  "Worst case still trips in time: 97 % at a surface 0.5 K warmer than the pipe is about 100 % at the pipe"
+ ],
+ "length_band": "short",
+ "idea_id": "home-automation-11"
+}

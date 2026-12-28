@@ -1,0 +1,73 @@
+{
+ "slug": "inline-flame-current-meter",
+ "title": "In-line flame signal meter for a gas furnace",
+ "domain": "home-automation",
+ "idea_id": "home-automation-08",
+ "length_band": "terse",
+ "audience": "education",
+ "summary": "Floating series microammeter for the flame rod wire of a gas furnace with health lights and an isolated analog trend output, designed to fail toward less flame.",
+ "sources": [
+  {
+   "url": "https://hvacrschool.com/flame-sensing-the-basics/",
+   "what": "Opened: series microamp measurement, 0.5 to 10 uA depending on furnace, 0.1 uA meter resolution, dirty or grounded rod faults"
+  },
+  {
+   "url": "https://www.achrnews.com/articles/98085-troubleshooting-a-flame-rectification-system",
+   "what": "Opened: AC at the sensor is rectified by the flame, usually under 10 uA DC, chassis ground is the return"
+  },
+  {
+   "url": "https://support.trane.com/hc/en-us/articles/40471236122253-Flame-Signal-Testing-on-Voyager-II",
+   "what": "Search result only: 1.0 uA minimum flame signal on one control"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Flame_rectification",
+   "what": "Opened: mechanism, and distinction from a resistive leakage path"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "high-impedance",
+  "mains-isolation",
+  "creepage",
+  "isolation-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "A sub-microamp DC reading is taken in series with a wire at 120 VAC, and every failure must bias both the wire and the display toward no flame.",
+ "size_class": "S",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "20-30 VAC in; flame wire 80-120 VAC; isolated front-end rail; 0-5 V output",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Low-drop series path that stays continuous when unpowered, using parts whose open failure can only reduce flame signal",
+  "Front end on its own isolated supply referenced to the flame wire, with low capacitance to chassis",
+  "Filtering that removes 50/60 Hz current without rectifying it in amplifier inputs or protection diodes",
+  "Reinforced-grade spacing between flame wire, 24 VAC side and logger output, with slots or coating for dust",
+  "Isolated output separated from both flame wire and chassis-tied 24 VAC",
+  "Failure review: loss of front-end supply, isolator or data shows red and a low output, never green",
+  "Total offset well under 0.1 uA over temperature"
+ ],
+ "traps": [
+  "Powering the front end from 24 VAC directly and so grounding the flame wire",
+  "Unsymmetrical clamp diodes that rectify the excitation and imitate a flame",
+  "Large capacitance to chassis that loads the control",
+  "Isolator whose default output reads as full-scale flame"
+ ],
+ "left_open": [
+  "sense resistor and amplifier",
+  "isolated supply type",
+  "analog or digital isolation",
+  "MCU or comparators",
+  "how a front-end fault is shown",
+  "power for the logger-side output",
+  "enclosure and size",
+  "what the lights do between burner cycles, when no flame is expected"
+ ],
+ "arithmetic": [
+  "120 V x 2 pi x 60 x 10 pF = 0.45 uA RMS; 0.36 uA at 80-100 V, so about 0.4 uA",
+  "10 kohm shunt: 10 uA = 100 mV, 0.1 uA = 1 mV, only 0.1 V burden against ~100 V",
+  "Output 0.5 V per uA; 0.1 uA = 50 mV",
+  "30 VAC peak = 42 V plus tolerance at the supply input"
+ ]
+}

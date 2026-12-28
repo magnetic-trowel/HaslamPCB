@@ -1,0 +1,74 @@
+{
+ "slug": "single-shot-photon-charge-meter",
+ "title": "Gated charge meter for one flash of light",
+ "domain": "src-stackexchange",
+ "summary": "Gated integrator that measures 0.1-1 pC of photodiode charge from one 1 ms light window with a paired dark window.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/428041/measuring-integrated-current",
+   "what": "origin of the need: 1e6-1e7 photons in 1 ms, no avalanche detectors, integrator versus summed samples (from the idea research; refused direct access when writing)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ivc102.pdf",
+   "what": "integrated gated integrator: charge injection curves of tenths of a pC to over 1 pC, 100 pF capacitor"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/s1336_series_kspd1022e.pdf",
+   "what": "S1336-5BK: 65 pF, 30 pA max dark at 10 mV, 0.33 A/W at 633 nm, TO-5"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "picoamp",
+  "high-impedance",
+  "precision-adc",
+  "low-noise-analog",
+  "ground-partition"
+ ],
+ "distinct_because": "The complete signal is smaller than the charge injected by an ordinary analog switch, so gating, holding and dark subtraction must cancel errors at the femtocoulomb level.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V USB; low-noise analog rails, possibly bipolar; 3.3 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "Hamamatsu S1336-5BK"
+ ],
+ "good_design_must": [
+  "Use a small integrating capacitor (about 1 pF to a few tens of pF) of C0G or better, with total noise near 1 fC rms",
+  "Make switch charge injection small and identical in light and dark windows",
+  "Hold the photodiode near zero bias with a femtoamp-class, low-offset amplifier",
+  "Clamp or drain photodiode charge between windows",
+  "Guard the summing node against leakage and give cleaning and coating instructions",
+  "Convert after switches settle, with an ADC fine enough for 1 fC in 2 pC",
+  "Address USB and trigger ground noise by isolation or an equivalent justified scheme",
+  "Include a charge injection check from a stable voltage step and small stable capacitor"
+ ],
+ "traps": [
+  "Using a stock integrator switch and assuming its injection is a constant offset",
+  "Leaving the diode floating between windows so stored charge dumps into the next one",
+  "Test-charge circuit that adds leakage or capacitance to the input",
+  "Indicator light or digital activity during the window"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-stackexchange-13",
+ "left_open": [
+  "order and number of dark windows",
+  "integrator and switch arrangement",
+  "ADC",
+  "microcontroller",
+  "what to isolate",
+  "analog supply scheme",
+  "shielding"
+ ],
+ "arithmetic": [
+  "1e6 x 0.65 = 6.5e5 e = 0.104 pC; 1e7 gives 1.04 pC; 0.33 A/W at 633 nm = 65 % quantum efficiency",
+  "1 % of 0.104 pC = 1.04 fC = 6500 e; shot noise 806 e",
+  "Dark 30 pA x 1 ms = 30 fC, 29 % of the weakest shot",
+  "Amplifier noise 14 nV/rtHz over 10 kHz x 85 pF = 0.12 fC; 10 pF reset kTC = 0.2 fC; 1 Gohm shunt thermal over 1 ms = 0.09 fC: feasible",
+  "2 pC / 1 fC = 2000:1, so a 16-bit converter has margin",
+  "10 shots/s x two 5 ms windows = 100 ms busy per second"
+ ],
+ "notes": "IVC102U had zero JLCPCB stock at lookup and too much charge injection, so no integrator is named. Photodiode hand fitted. Idea's 80 % conversion replaced by 65 % from the datasheet."
+}

@@ -57,6 +57,15 @@ class PcbnewRefused(PcbnewError):
         self.detail = detail
 
 
+class PcbnewStalled(PcbnewError):
+    """KiCad's Python stopped working on a request without ending it (haslam.proc.StallWatch) and was killed."""
+
+
+def _stalled(op, argv):
+    return PcbnewStalled(f"pcbnew {op} on {argv[0]} stalled: KiCad was alive but did no work for "
+                         f"{proc.STALL_S:.0f} s, and was stopped")
+
+
 KICAD10_STAMP_MIN = kicad_file.NAMED_NETS_AFTER + 1   # first KiCad 10 board format stamp
 _COPPER_COUNTS = ("footprints", "pads", "tracks", "arcs", "vias", "zones", "footprint_zones", "nets")
 
@@ -192,9 +201,12 @@ def _run_process(op, args, timeout):
     timeout = None if timeout == math.inf else timeout
     with tempfile.TemporaryDirectory(prefix="haslam-pcbnew-", dir=_tmpdir()) as d:
         out = os.path.join(d, "out.json")
-        cmd = [*kicad_python(), bridge_script(), op, *args(out)]
+        argv = args(out)
+        cmd = [*kicad_python(), bridge_script(), op, *argv]
         try:
-            r = proc.run(None, cmd, capture_output=True, text=True, timeout=timeout, errors="replace")
+            r = proc.run(None, cmd, capture_output=True, text=True, timeout=timeout, errors="replace", stall=True)
+        except proc.Stalled:
+            raise _stalled(op, argv)
         except subprocess.TimeoutExpired:
             raise PcbnewError(f"pcbnew {op} timed out after {timeout}s")
         lines = [ln for ln in r.stdout.splitlines() if ln.startswith("{")]
@@ -222,6 +234,10 @@ class _WorkerDied(Exception):
 
 
 class _WorkerTimeout(Exception):
+    pass
+
+
+class _WorkerStalled(Exception):
     pass
 
 
@@ -263,10 +279,10 @@ class _Worker:
         _ALL.add(self)
         try:
             ready = self._line(time.monotonic() + timeout)
-        except (_WorkerDied, _WorkerTimeout) as e:
+        except (_WorkerDied, _WorkerTimeout, _WorkerStalled) as e:
             err = _fd_tail(fd)
             self.close()
-            how = "exited" if isinstance(e, _WorkerDied) else f"no answer in {timeout:.0f}s"
+            how = {_WorkerDied: "exited", _WorkerStalled: "stalled"}.get(type(e), f"no answer in {timeout:.0f}s")
             raise PcbnewError(f"pcbnew worker did not start ({how}; {shlex.join(cmd)}): {err}")
         if ready.get("haslam_worker") != "ready":
             self.close()
@@ -275,6 +291,7 @@ class _Worker:
     def _line(self, deadline):
         """The next JSON line of the worker's stdout."""
         fd = self.proc.stdout.fileno()
+        watch = proc.StallWatch(self.proc.pid)
         while True:
             i = self.buf.find(b"\n")
             if i >= 0:
@@ -285,12 +302,14 @@ class _Worker:
             left = deadline - time.monotonic()
             if left <= 0:
                 raise _WorkerTimeout()
-            r, _, _ = select.select([fd], [], [], None if left == math.inf else left)
+            r, _, _ = select.select([fd], [], [], min(left, proc.STALL_POLL_S))
             if r:
                 chunk = os.read(fd, 1 << 16)
                 if not chunk:
                     raise _WorkerDied()
                 self.buf += chunk
+            elif watch.stalled():
+                raise _WorkerStalled()
 
     def request(self, argv, stderr, timeout):
         """(status line or None, exit status) of one operation."""
@@ -422,6 +441,10 @@ def _run_worker(op, args, timeout):
                 budget.event("timeout", what=f"pcbnew {op}", limit_s=timeout)
                 w.kill()
                 raise PcbnewError(f"pcbnew {op} timed out after {timeout}s")
+            except _WorkerStalled:
+                budget.event("stall", what=f"pcbnew {op}", limit_s=proc.STALL_S)
+                w.kill()
+                raise _stalled(op, argv[1:])
             except _WorkerDied:
                 log = _fd_tail(w.log)
                 w.kill()

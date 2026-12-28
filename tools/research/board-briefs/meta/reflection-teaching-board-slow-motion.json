@@ -1,0 +1,71 @@
+{
+ "slug": "reflection-teaching-board-slow-motion",
+ "title": "Bench board that shows apprentices what a fast signal does on a wire",
+ "domain": "mcu-devboards",
+ "summary": "Teaching board with a sub-300 ps step, good and deliberately faulty 500 mm lines, switched terminations and an equivalent-time sampler for 100 MHz scopes.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/03/18/proper-routing-makes-for-many-happy-return-paths/",
+   "what": "return current detours around plane gaps, and readers arguing over it"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Time-domain_reflectometer",
+   "what": "resolution limited by combined rise time of step and sampler"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmh7322.pdf",
+   "what": "evidence that a stocked comparator gives 160 ps edges and sub-picosecond random jitter"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "clock-jitter",
+  "matrix-routing",
+  "mixed-signal",
+  "emi-source",
+  "surge-esd"
+ ],
+ "distinct_because": "The copper is the product: controlled and deliberately faulty long lines must coexist without contaminating each other while an on-board sampler views any of them unloaded.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "5 V USB-C; 3.3 V and possibly a negative or bias rail",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Lines of about 500 mm at a calculated 50 ohm on a stated stackup, with meander spacing wide enough that self-coupling stays below the 3 % limit",
+  "The slot affects only its own line; every other line keeps an unbroken reference",
+  "Selection and termination switches add little stub or capacitance to the good line",
+  "Combined step and sampler rise time at or below 450 ps, shown by a root-sum-square budget",
+  "Sampler tap high-impedance or matched so it does not make a visible reflection",
+  "Sampling delay stable to a few tens of picoseconds and a window long enough for several round trips",
+  "USB-C sink resistors, and protection on BNCs, switches and touchable points that does not load the fast nodes"
+ ],
+ "traps": [
+  "A selector that hangs all the unselected lines on the driver as stubs",
+  "Fold spacing so tight that the good line shows its own crosstalk",
+  "Delay ramp or supply noise showing as fuzz on the slow trace",
+  "ESD clamp capacitance on the 300 ps nodes"
+ ],
+ "length_band": "short",
+ "idea_id": "mcu-devboards-13",
+ "left_open": [
+  "sampler type (diode gate, latched comparator, sample-and-hold)",
+  "delay generation",
+  "one sampler or several",
+  "microcontroller or not",
+  "step amplitude",
+  "connection between driver and selected line",
+  "slot size and coupled-pair spacing"
+ ],
+ "arithmetic": [
+  "500 mm at 6-7 ps/mm = 3.0-3.5 ns one way, 6-7 ns round trip; 100 MHz scope rise 3.5 ns smears it",
+  "sqrt(300^2+300^2)=424 ps, inside 450 ps",
+  "50 mm stub: 0.6-0.7 ns round trip, longer than 450 ps so visible",
+  "50 ns window at 20 ps steps = 2500 samples; at 1 MHz repeat = 2.5 ms sweep, a stretch of 50,000",
+  "Five 500 mm lines (coupled pair counts two) = 2.5 m; folded into 125 mm runs = 20 runs, at 3 mm pitch 60 mm of the 100 mm height",
+  "LMH7322SQ/NOPB C701930 about 1000 in stock at JLCPCB when checked",
+  "Copper loss: 0.5 m of roughly 0.3 mm x 35 um track is about 0.8 ohm DC, under 1 % drift on the trace, so the 3 % limit is reachable; absolute fab impedance tolerance (about 10 %) shows at the launch, which the \"between its two ends\" wording excludes"
+ ]
+}

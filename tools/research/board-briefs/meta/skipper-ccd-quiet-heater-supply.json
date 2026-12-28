@@ -1,0 +1,67 @@
+{
+ "slug": "skipper-ccd-quiet-heater-supply",
+ "title": "Heater controller for a skipper CCD cryostat that the CCD can't hear",
+ "domain": "src-hardwarex",
+ "summary": "Isolated 25 W cryostat heater driver and microvolt-level Pt1000 controller with independent over-temperature shutdown, quiet enough to run beside sub-electron CCD readout.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12495354/fullTextXML",
+   "what": "Opened. Skipper-CCD temperature board: isolated control and power sections, 5 kHz buck from up to 24 V, Pico control, relay protection, ripple assessment left as future work"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "power-isolated",
+  "precision-adc",
+  "microvolt",
+  "emi-sensitive",
+  "safety-interlock"
+ ],
+ "distinct_because": "Ripple and common-mode current must stay out of a CCD integration band at one tenth of full load, while microvolt RTD sensing shares the board with an isolated 25 W stage.",
+ "size_class": "M",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "24 V +/-5 % in; 0-20 V heater; isolated low-noise 3.3/5 V sensor side",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "Pt1000 (sensor, off-board)"
+ ],
+ "good_design_must": [
+  "Heater side galvanically isolated from sensor, MCU and USB, with low barrier capacitance and a controlled common-mode return",
+  "Under 1 mV rms at 2-5 W load from 10 Hz to 1 MHz: fixed-frequency switching above 1 MHz or well filtered, or a linear final stage; no burst mode",
+  "Full 20 V at 1.25 A from 22.8 V minimum input, dropout and filter losses included",
+  "Four-wire ratiometric Pt1000 measurement at 100 uA or less with mK-level noise and drift",
+  "Protection channel with its own sensor, comparator and a second series switch, latching, independent of firmware",
+  "Protection treats open and shorted sensor as faults, not only over-temperature",
+  "Heat path for any linear stage inside a vented box",
+  "Common-mode and differential filtering at the heater connector"
+ ],
+ "traps": [
+  "Light-load pulse skipping that puts ripple in the 10-200 kHz band",
+  "Isolated converter whose interwinding capacitance drives current through the cryostat",
+  "Protection that opens the same transistor that has failed short",
+  "Shorted Pt1000 read as very cold and heated harder"
+ ],
+ "length_band": "short",
+ "idea_id": "src-hardwarex-07",
+ "left_open": [
+  "buck, linear or hybrid output",
+  "which side of the barrier the MCU sits",
+  "isolated supply type",
+  "ADC",
+  "heater power sensing",
+  "latch reset method",
+  "USB connector type and local data display",
+  "heater and sensor connectors"
+ ],
+ "arithmetic": [
+  "25 W in 16 ohm = 20 V, 1.25 A; input minimum 22.8 V leaves 2.8 V",
+  "2 W = 5.7 V, 0.35 A; 5 W = 8.9 V, 0.56 A",
+  "Pure linear worst case at half supply: 12 V x 0.75 A = 9 W (9.9 W at 25.2 V); at 5 W load 15.1 V x 0.56 A = 8.4 W",
+  "Pt1000 at 135 K = about 446 ohm, slope about 4.1 ohm/K; 100 uA gives 45 mV and 4.1 uV per 10 mK",
+  "Self-heating (100 uA)^2 x 447 = 4.5 uW",
+  "Open-loop ramp 1 K/min is slow enough for firmware"
+ ],
+ "notes": "Source gives no RTD, power, ripple or ramp numbers; those are engineering choices. The idea asked for a hardware ramp limit: 1 K/min is about 7 uV/s of sensor signal, so ramping is left to firmware and only shutdown is in hardware."
+}

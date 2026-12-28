@@ -1,0 +1,82 @@
+{
+ "slug": "camcorder-pack-back-pi-zero",
+ "title": "Camcorder-pack back for a Pi Zero 2 W",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Board that carries an NP-F camcorder pack behind a Pi Zero 2 W, making 5.1 V at 2 A with one-button clean shutdown, charge LEDs and under 10 uA when off.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.nitecore.com/product/np-f970",
+   "what": "NP-F970 class pack: 7.2 V, 56 Wh, 70.7 x 39.3 x 59.7 mm, 320 g"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rpizero2/raspberry-pi-zero-2-w-product-brief.pdf",
+   "what": "65 x 30 mm outline, hole positions, 40-pin header, micro-USB power"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "Zero 2 W: 2 A supply recommended, about 350 mA typical bare board"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/firmware/master/boot/overlays/README",
+   "what": "gpio-shutdown and gpio-poweroff behaviour"
+  },
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "power HAT+ must supply 3 A, only source current and tolerate USB power; hence no HAT+ claim here"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "double-sided",
+  "thermal"
+ ],
+ "distinct_because": "The board is also the mechanical link between a 320 g sliding pack and a smaller Pi, so a flat-backed plate, header tails, a warm converter and a Wi-Fi antenna compete for the same thin space.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "6.0-8.4 V in; 5.1 V out",
+ "max_current_A": 2.1,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W",
+  "NP-F battery adapter plate"
+ ],
+ "good_design_must": [
+  "Buck holds 5.1 V at 2 A with 6.0 V in, allowing for duty cycle and switch/inductor/contact drop",
+  "Reverse-current blocking so 5 V from the Pi's USB socket cannot reach the pack or damage the converter",
+  "Total off current below 10 uA including gauge divider, button logic and converter shutdown",
+  "GPIO signals to the Pi do not back-power it when off",
+  "Poweroff input has a defined inactive level during boot",
+  "Pack-connect transients do not set the power latch",
+  "No header tails or tall parts under the flat adapter plate, or they are cleared by spacers or cut-outs",
+  "Copper kept away from the Zero 2 W antenna and the pack position considered",
+  "Low-battery cutoff starts a clean shutdown with margin above 6 V"
+ ],
+ "traps": [
+  "Assuming the pack fits inside the 65 x 30 mm Zero outline",
+  "Converter that drops out near 6 V",
+  "Permanently connected gauge divider draining the pack",
+  "Back-feed from micro-USB through the converter into the pack"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-pi-hat-power-io-20",
+ "left_open": [
+  "board outline between Pi and pack size",
+  "adapter plate model",
+  "converter",
+  "discrete or MCU button logic",
+  "which GPIOs",
+  "low-battery threshold",
+  "fuse"
+ ],
+ "arithmetic": [
+  "47 Wh x 0.9 / 2 W = 21 h; with 95% of capacity usable about 20 h",
+  "5.1 V x 2 A = 10.2 W; at 90% input 11.3 W, loss 1.1 W; 1.9 A at 6.0 V",
+  "Duty at 6.0 V in = 5.1/6.0 = 85%",
+  "10 uA for 6 months = 44 mAh, about 0.7% of a 6.5 Ah pack",
+  "Correction to the idea: pack footprint 71 x 39 mm exceeds the 65 x 30 mm Zero",
+  "Heat: 1.1 W at 2 A in 35 C air leaves 50 K for an 85 C hot spot, about 45 K/W for a 71 x 39 mm board partly covered on both faces; 75 C would have needed about 36 K/W"
+ ]
+}

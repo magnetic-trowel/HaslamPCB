@@ -1,0 +1,77 @@
+{
+ "slug": "attic-mesh-radio-hat-half-watt",
+ "title": "Half-watt LoRa HAT for a mesh base station in the attic",
+ "domain": "easy-pi-hat-comms-av",
+ "summary": "SPI LoRa HAT+ for a Pi 4 mesh base station giving 27 dBm at 869.5 MHz from the 5 V header, with a protected SMA antenna port.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.waveshare.com/wiki/SX1262_868M_LoRa_HAT",
+   "what": "Opened: existing HAT: UART interface, 22 dBm maximum, 100 mA transmit, 11 mA receive"
+  },
+  {
+   "url": "https://meshtastic.org/docs/hardware/devices/linux-native-hardware/",
+   "what": "Opened: native Linux mesh node software supports SPI radios"
+  },
+  {
+   "url": "https://meshtastic.org/docs/configuration/radio/lora/",
+   "what": "Opened: EU_868 region 869.4-869.65 MHz, 10% duty cycle, 27 dBm; presets"
+  },
+  {
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/duty-cycle/",
+   "what": "Opened: 869.4-869.65 MHz sub-band at 10% duty cycle under EN 300 220-2"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: ID EEPROM rules, standby with 5 V on and 3.3 V off, weak pulls at power-on, 15-16 mm spacers for the cooler"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "emi-sensitive",
+  "surge-esd",
+  "mixed-signal"
+ ],
+ "distinct_because": "A half-watt amplifier and a sensitive receiver share a small board, an antenna port and the Pi's 5 V supply.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "5 V and 3.3 V from the Pi header; local radio rails",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "SX1262",
+  "Raspberry Pi 4 header (HAT+)"
+ ],
+ "good_design_must": [
+  "Delivers 27 dBm at the SMA, with the transceiver's drive level matched to the amplifier",
+  "Harmonic filter after the amplifier and any antenna switch, 50 ohm path to the SMA",
+  "Own regulation from 5 V that holds through a two-second burst, since capacitors cannot carry it",
+  "Receive path keeps its sensitivity: quiet supply and shielding or separation from the Pi",
+  "Amplifier survives an open antenna port at full power",
+  "ESD and surge parts at the SMA have low enough capacitance and do not generate harmonics at 27 dBm",
+  "Amplifier held off by external resistors at boot and with 3.3 V absent; no back-feeding of GPIO",
+  "ID EEPROM alone on the ID pins with 3.9 kohm pull-ups; 16 mm stacking height supported"
+ ],
+ "traps": [
+  "Driving the amplifier with the transceiver's full 22 dBm",
+  "Running the amplifier from the Pi's 3.3 V rail",
+  "Fitting a protection diode that clips or detunes at half a watt",
+  "Radio left enabled by a floating pin in standby"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-pi-hat-comms-av-14",
+ "left_open": [
+  "amplifier and switch parts, or a ready-made SPI module",
+  "filtering against nearby phone masts",
+  "shield can",
+  "regulator type",
+  "which SPI port and GPIO",
+  "board outline within HAT+ rules"
+ ],
+ "arithmetic": [
+  "27 dBm = 0.50 W; at 30% overall 1.67 W = 0.33 A from 5 V; 0.5 A corresponds to 20%",
+  "0.5 W into 50 ohm is 5 V rms, 7.1 V peak, up to double that with an open port",
+  "255 bytes at SF11, 250 kHz, 4/5: about 263 symbols x 8.19 ms = 2.2 s",
+  "27 dBm is the radio software's regional limit; antenna gain and coax loss still count towards the legal radiated power"
+ ]
+}

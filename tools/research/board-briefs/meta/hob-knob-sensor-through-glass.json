@@ -1,0 +1,64 @@
+{
+ "slug": "hob-knob-sensor-through-glass",
+ "title": "Lift-off cooker knob that reads through the glass",
+ "domain": "src-vendor-refdesign",
+ "summary": "Inductive rotary sensor board under 4 mm hob glass that reads a lift-off passive knob and gives a fail-safe presence output.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUBG5",
+   "what": "Opened: 32-position knob, 35 mm diameter, 0.82 mm gap, 2.32 to 2.09 uH, target within 33 % of coil size, failure beyond 40 %, larger gap needs bigger coils or fewer positions"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc0851.pdf",
+   "what": "Opened: differential inductive switch, coil about 3 times the switching distance, matched coils cancel temperature"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "emi-sensitive",
+  "odd-outline",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The sensor is the board copper itself, sized by a 5 mm gap, beside an induction hob and with a presence signal that must fail to off.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Make the sense coils about 15 mm or larger so a 5 mm gap is near or below one third of coil size",
+  "Use matched differential or ratiometric coils placed so thermal drift, 1 mm offset and tray proximity largely cancel",
+  "Match target pattern to coil spacing for 16 distinct steps with direction, and supply the disc drawing",
+  "Keep other copper, screws and parts out of the coil field and account for the steel tray 15 mm below",
+  "Give knob-present an independent path that goes inactive on open lead, power loss or stopped firmware",
+  "Reject full or shapeless metal coverage as an invalid state rather than a position",
+  "Put all components and the connector on the underside, use a central magnet hole and parts rated above 85 C",
+  "Filter coil inputs and supply against tens-of-kilohertz hob field without damping the megahertz resonance"
+ ],
+ "traps": [
+  "Copying the published 35 mm knob geometry, whose coils stop working beyond about 1.4 mm",
+  "Treating a stopped knob and a missing knob as the same thing",
+  "Letting a pan lid covering every coil decode as a valid position",
+  "Copper planes or closed rings under the coils, which lower the signal and heat up in the hob field"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-vendor-refdesign-11",
+ "left_open": [
+  "coil count, shape and frequency",
+  "sensing chip or MCU timing",
+  "how presence is told apart from other metal",
+  "polarity and drive of knob-present",
+  "connector type",
+  "board outline"
+ ],
+ "arithmetic": [
+  "4 mm glass + about 1 mm base, mask and air = 5 mm; 5 / 0.33 = 15 mm coil, 5 / 0.40 = 12.5 mm absolute minimum",
+  "16 steps at 4 states per period = 4 periods, 45 degree metal sectors; at 25 mm radius each is 19.6 mm of arc, wide enough for a 15-18 mm coil inside a 70 mm disc",
+  "32 steps would give 9.8 mm sectors at the same radius, about twice the gap; pattern contrast estimate exp(-2 x 2 pi x 5 / wavelength) falls from 0.20 (39 mm) to 0.04 (20 mm), so the idea was cut to 16 steps",
+  "Power: a sensing chip pair and small MCU below 20 mA, within 50 mA at 5 V"
+ ]
+}

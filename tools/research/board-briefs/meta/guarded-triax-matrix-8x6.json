@@ -1,0 +1,72 @@
+{
+ "slug": "guarded-triax-matrix-8x6",
+ "title": "8 x 6 guarded switch matrix for picoamp transistor testing",
+ "domain": "backplanes-interconnect",
+ "summary": "USB-controlled 48-crosspoint matrix switching signal and driven guard between eight triax device leads and six instrument lines, 200 V, about 1 pA added error.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Driven_guard",
+   "what": "Page retrieved: role of a driven guard"
+  },
+  {
+   "url": "https://download.tek.com/document/LowLevelHandbook_7Ed.pdf",
+   "what": "Opened: dielectric absorption can take minutes or hours to decay, glass epoxy rated weak for absorption, contamination and humidity currents, triax cable about 1 Tohm/ft"
+  },
+  {
+   "url": "https://xdevs.com/doc/COTO/ds/7000_series_reed_relay_datasheet.pdf",
+   "what": "Opened: 2-pole reed relay 200 V switching, 1e12 ohm minimum insulation at 100 V, optional electrostatic shield, 2A coil 150 ohm at 5 V / 1000 ohm at 12 V, 30.2 x 12.7 mm body"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "matrix-routing",
+  "creepage",
+  "high-voltage",
+  "safety-interlock"
+ ],
+ "distinct_because": "Forty-eight guarded crosspoints where the relays' open-contact insulation and board dielectric, not the circuit, set the error.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "12 V in; 5 V or 12 V coils, 3.3 V logic; signals and guards to 200 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "three-lug triaxial connectors"
+ ],
+ "good_design_must": [
+  "Signal and its guard switched together at each crosspoint, with signal enclosed by its own guard on every layer including relay pins and connector joints",
+  "Leakage sum shown for seven open crosspoints per line, distinguishing guaranteed from typical insulation",
+  "Relay shield or guard connection chosen so open-contact leakage goes to a guard, not to the signal line",
+  "200 V spacing from guard and signal nets to coils, logic and chassis, and between lines",
+  "Hardware interlock removes coil power independent of firmware; defined all-open state at reset and on USB loss or hang",
+  "Coil flyback handled and no PWM or multiplex scanning near signals during measurement",
+  "USB loss and firmware hang detected without injecting switching noise into a measurement",
+  "Mask openings or slots at guarded high-impedance nodes and a stated cleaning process",
+  "MCU and USB at one side; coil supply adequate for 12 closed relays"
+ ],
+ "traps": [
+  "Guard traces on the surface only while signal crosses unguarded inner dielectric",
+  "Treating guards as ground-level nets",
+  "Assuming a 1e12 ohm relay meets a 1e13 ohm system",
+  "Multiplexed coil drive that switches continuously during measurement"
+ ],
+ "length_band": "medium",
+ "idea_id": "backplanes-interconnect-06",
+ "left_open": [
+  "relay part and coil voltage",
+  "guard topology at an open crosspoint",
+  "drive scheme",
+  "MCU",
+  "panel or board jacks",
+  "layers and any slots or PTFE insulation"
+ ],
+ "arithmetic": [
+  "1 pA at 10 V = 1e13 ohm total; seven open crosspoints in parallel need 7e13 ohm each if all at 10 V; 1e12 ohm guaranteed gives 10 pA each worst case unguarded",
+  "At 200 V same resistance gives 20 pA",
+  "12 relays x 5^2/150 = 167 mW = 2.0 W; 12 V coils 144 mW each = 1.7 W, 0.15 A at 12 V",
+  "48 relays x 30.2 x 12.7 mm = 184 cm2 of 875 cm2 board"
+ ],
+ "notes": "Original pitch quoted only a leakage target; open-contact insulation is the true limit, so the brief asks for a sum and permits screening. Reed relays and triax jacks were not found in stock at JLCPCB: hand-soldered. Lines limited to 200 V between any two because typical reeds are rated 200 V."
+}

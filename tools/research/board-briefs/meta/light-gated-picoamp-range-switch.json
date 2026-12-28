@@ -1,0 +1,61 @@
+{
+ "slug": "light-gated-picoamp-range-switch",
+ "title": "Light-gated range switch for picoamp photocurrents",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-11",
+ "length_band": "short",
+ "summary": "Four-channel MOSFET range switch gated by LED-to-LED light links for sub-picoamp leakage and femtofarad control coupling.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/metrology/optically-controlled-switch-for-a-signal-path/",
+   "what": "Opened: prototype with 43 mm guide, 3 fF coupling, 190-260 fC injection, 11.8 ohm on, 180-385 Gohm off, transfer 2.5e-4, MOSFET leakage table, photorelay coupling 0.6-1 pF"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "isolation-signal",
+  "thermal-isolation",
+  "sensor-placement",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The gate drive is microamps of photocurrent through a hand-fitted light guide, and bare-board leakage and stray light set the performance.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "5 V control; signals within +/-10 V; gates about 2 V or more from light",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Back-to-back MOSFETs per channel whose threshold suits the actual unloaded LED voltage, or series receiving LEDs for more gate voltage",
+  "A passive gate discharge path that turns off within 2 ms without eating the photocurrent",
+  "Guarding or slots around the summing node and off-side nodes, with solder mask and contamination considered",
+  "Control copper and planes kept away from the signal half; gap bridged only by the guides",
+  "Transmit LED heat kept from the MOSFET pairs, with symmetric joints",
+  "Guide holders or footprints that align 3 mm LEDs, with optical separation between channels",
+  "Defined-off LED drivers and total LED current within 100 mA"
+ ],
+ "traps": [
+  "Choosing a MOSFET by on-resistance and finding it leaks tens of picoamps or never turns fully on at 2 V",
+  "Ground plane or logic traces running under the guides into the signal area",
+  "Gate bleed resistor too low for a few microamps, or too high to turn off in time",
+  "Trusting maximum datasheet leakage figures, which say nothing at the picoamp level"
+ ],
+ "left_open": [
+  "LED colours and number of receivers in series",
+  "MOSFET type",
+  "LED drive current",
+  "guard use",
+  "guide holder and cover",
+  "pin style"
+ ],
+ "arithmetic": [
+  "Leakage 1 pA at 10 V = 10 Tohm; prototype 370 Gohm at 10 V = 27 pA, so board leakage must improve at least 27 times; a tested 2N7002K at 0.4 pA (12.6 V) shows the transistor allows it",
+  "Transfer 2.5e-4 x 10 mA = 2.5 uA; gate load about 100 pF to 2 V = 200 pC, 80 us turn-on",
+  "Bleed 4.7 Mohm at 2 V = 0.43 uA; 4.7 Mohm x 100 pF = 0.47 ms turn-off time constant",
+  "Four channels at 10-20 mA = 40-80 mA, under 100 mA",
+  "10 fF with a 3.3 V step = 33 fC, well under 0.5 pC"
+ ],
+ "notes": "2N7002K types are well stocked at JLCPCB, but picoamp leakage is unspecified and needs lot testing. Through-hole LEDs and guides are hand fitted. Prototype figures come from one forum report."
+}

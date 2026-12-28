@@ -1,0 +1,80 @@
+{
+ "slug": "one-press-radio-light-switch",
+ "title": "Wall switch with no battery and no wires: one press, one radio message",
+ "domain": "energy-harvest",
+ "idea_id": "energy-harvest-24",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Two-rocker stick-on light switch that sends several authenticated 868 MHz telegrams from the 330 uJ of a single generator stroke.",
+ "sources": [
+  {
+   "url": "https://nonprod.docs.rs-online.com/a457/0900766b81296878.pdf",
+   "what": "Opened: ZF/Cherry generator, 2 x min 0.33 mWs monostable, ~8 N, 20.3 x 7.3 x 15.8 mm, 1,000,000 operations, 30 m in buildings at 868 MHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/EnOcean",
+   "what": "Opened: 14-byte packets at 125 kbit/s, three packets at pseudo-random intervals, about 30 m indoors"
+  },
+  {
+   "url": "https://www.enocean.com/en/product/ptm-210/",
+   "what": "Opened: comparable batteryless module is 40 x 40 x 11.2 mm"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/cc1310.pdf",
+   "what": "Opened: 13.4 mA at 10 dBm (3.6 V), 150 us crystal start, flash erase 12.6 mA for 8 ms, about 1.1 ms from shutdown to active"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "rf-subghz",
+  "antenna-pcb",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "fast-pulse"
+ ],
+ "distinct_because": "The whole energy supply is one 330 uJ pulse, which must cover cold start, a non-volatile counter update, encryption and three radio telegrams.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "bipolar coil pulse, unloaded well above 3.6 V; 1.8-3.3 V logic",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "ZF/Cherry monostable energy-harvesting generator"
+ ],
+ "good_design_must": [
+  "Full-wave or bipolar low-loss rectification using both strokes, with overvoltage clamping that does not leak in normal use",
+  "Storage sized so rail holds through three telegrams from a minimum stroke, without charging so slowly or so high that energy is lost",
+  "Clean power-up threshold so processor starts once, only when stored energy is enough",
+  "Counter kept in FRAM or another low-energy memory, committed so that a brown-out cannot cause reuse",
+  "Stroke polarity sensed and rocker contacts latched early, with no lasting pull-up current",
+  "868 MHz printed antenna with matching network and a clear region away from the generator, tunable for wall materials",
+  "Programming and bench-supply pads that cannot fight the harvester",
+  "Low quiescent and leakage current in every part across the storage capacitor"
+ ],
+ "traps": [
+  "On release the contact may already be open, so the released key has to be known some other way, such as remembered from the press",
+  "Writing the counter to microcontroller flash with a page erase, about 300 uJ",
+  "Budgeting 330 uJ as if it all reached the radio",
+  "Placing the antenna beside or beneath the steel and magnet",
+  "Radio peak current collapsing a small storage capacitor behind a resistive path"
+ ],
+ "left_open": [
+  "radio and processor",
+  "data rate",
+  "rectifier and converter topology",
+  "storage voltage and size",
+  "non-volatile memory type",
+  "antenna style",
+  "layer count",
+  "generator pad positions, to be taken from the maker's drawing"
+ ],
+ "arithmetic": [
+  "10 dBm: 13.4 mA x 3.6 V = 48 mW",
+  "12 bytes + about 10 bytes overhead = 176 bits: 1.41 ms at 125 kbit/s = 68 uJ, three copies 203 uJ; at 250 kbit/s 102 uJ; at 50 kbit/s one copy is 169 uJ, so three do not fit",
+  "330 uJ x 0.7 net = 230 uJ, so 125 kbit/s leaves only about 27 uJ for start-up; about 200-250 kbit/s is comfortable",
+  "Flash erase 12.6 mA x 8 ms x 3 V = 302 uJ",
+  "Generator lying flat 20.3 x 15.8 = 321 mm2 of 1600 mm2 = 20 %; height 7.3 mm inside 12 mm",
+  "Three-byte counter 16.7 million exceeds 2 telegrams x 1 million operations"
+ ],
+ "notes": "Generator is customer-supplied, not assembled by JLCPCB. Coil open-circuit voltage is background knowledge, not stated in the opened datasheet. CC1310 is one radio in stock at JLCPCB."
+}

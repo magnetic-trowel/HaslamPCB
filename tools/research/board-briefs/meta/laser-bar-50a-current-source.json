@@ -1,0 +1,61 @@
+{
+ "slug": "laser-bar-50a-current-source",
+ "title": "50 A current source for a single laser diode bar",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-17",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "12 V to 2 V, 50 A multiphase current source with 10 kHz modulation and hardware crowbar protection for a single laser diode bar.",
+ "sources": [
+  {
+   "url": "https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/picolas/ldp-cw-50-05-driver.pdf",
+   "what": "Opened: 50 A module with <400 mA ripple, <1 % overshoot, <60 us settling, 16 kHz modulation (10 App), shunt MOSFETs short the output on error"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "thermal",
+  "safety-interlock",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Output capacitance, the normal route to low ripple, is itself the hazard, so ripple must be cancelled between phases and inductor energy steered into a shunt.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12 V in; 1.8-2.2 V out plus lead drop; low-voltage gate and analogue rails",
+ "max_current_A": 50,
+ "named_parts": [],
+ "good_design_must": [
+  "Interleaved multiphase synchronous stage regulating summed inductor or output current, with phase current sharing",
+  "Phase count, frequency and inductance chosen so summed ripple is below 500 mA p-p at about 2-2.5 V out with little output capacitance",
+  "Crowbar across the output rated to carry the full 50 A freewheel current, default-on when unpowered or faulted",
+  "Open-lead detection that shorts and latches before the output can recharge a capacitor and reconnect",
+  "Independent hardware current ceiling and interlock chain, no firmware in the path",
+  "Synchronous FETs prevented from pulling reverse current through the bar at light load or shutdown",
+  "Kelvin current sensing with monitor output buffered; 50 A copper, lugs and heat path to the cold plate",
+  "Input bulk and filtering that carry the 10 kHz swing of input current (about 1 to 10 A) without upsetting the bench supply"
+ ],
+ "traps": [
+  "Bulk ceramic or polymer capacitance on the output that dumps into a reconnected bar",
+  "Standard voltage-mode VRM controller whose soft start and light-load behaviour overshoot in current",
+  "Crowbar needing the 12 V rail to turn on, so loss of supply leaves the bar unprotected",
+  "Integrator windup while interlocked, giving a surge at re-enable"
+ ],
+ "left_open": [
+  "phase count, switching frequency and inductors",
+  "controller architecture and whether there is any MCU",
+  "crowbar self-bias method",
+  "fault indication",
+  "board size and lug style",
+  "fan or plate only",
+  "setpoint and monitor accuracy, and whether the setpoint ground needs isolating"
+ ],
+ "arithmetic": [
+  "50 A x 2.2 V = 110 W; at 88 % about 125 W in, 10.4 A from 12 V, inside 15 A; about 15 W loss into the plate",
+  "D = 2/12 = 0.167: six phases cancel ripple nearly exactly; four phases at 500 kHz, 1 uH give 2 V/(1 uH x 500 kHz) x (1 - 4 x 0.167) = 1.3 A p-p, so inductance, frequency or phase count must rise",
+  "5-50 A sine at 10 kHz: 22.5 A x 2 pi x 10 kHz = 1.4 A/us; six 1 uH phases can fall at 2.2 V/0.167 uH = 13 A/us",
+  "30 cm lead loop about 0.2-0.3 uH: 1.4 A/us needs only 0.3-0.4 V extra",
+  "500 mA p-p is 1 % of 50 A"
+ ]
+}

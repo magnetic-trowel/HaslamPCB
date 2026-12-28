@@ -1,0 +1,72 @@
+{
+ "slug": "four-lane-wooden-car-finish-line",
+ "title": "Finish line for a four-lane wooden car track",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-02",
+ "length_band": "terse",
+ "summary": "Overhead bar that times four lanes to 1 ms with light beams that ignore sun, tubes and neighbouring lanes, and shows time and place per lane.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.vishay.com/docs/82459/tsop48.pdf",
+   "what": "Opened: 10-cycle minimum bursts and gaps, 950 short bursts per second at most, continuous signals suppressed, fluorescent lamp disturbance"
+  },
+  {
+   "url": "https://makezine.com/projects/sensor-triggered-toy-race-car-timer",
+   "what": "Opened: light-sensor race timer whose resistor may need changing for the room light"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pinewood_derby",
+   "what": "Opened: cars up to about 70 mm wide and 18 cm long, tracks of two to eight lanes"
+  },
+  {
+   "url": "https://www.hackster.io/news/finish-line-sensors-bring-legitimacy-to-pinewood-derbies-9d5ec073e03e",
+   "what": "Search result supplied with the idea, not opened: reflective sensors missing dark cars"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "emi-sensitive",
+  "long-cable",
+  "led-matrix",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Four neighbouring beams need ambient light rejection and lane separation without giving up 1 ms timing, beside a multiplexed display.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Through-beam sensing with modulated or synchronously gated light",
+  "Each lane sampled well above 1 kHz, or edges captured, with total timing error under 1 ms",
+  "Light receiver that does not saturate in sun",
+  "Lanes separated by time slot, aiming or shielding",
+  "Display multiplexing current kept out of the receiver supply and ground",
+  "Crystal-grade timebase: 100 ppm is already 1 ms over 9.999 s",
+  "Gate input filtered, protected against ESD and debounced without delaying the first edge unpredictably",
+  "Sensors and digits on the 90 mm lane pitch",
+  "Total current under 1 A at full display"
+ ],
+ "traps": [
+  "Remote-control receivers run with continuous carrier or beyond their burst rate",
+  "Lane pitch narrower than the car",
+  "Scanning lanes and display in one slow loop, giving some lanes a time penalty",
+  "Long bare gate wire straight into an MCU pin"
+ ],
+ "left_open": [
+  "light source above or below",
+  "receiver type and gating scheme",
+  "display type and how place is shown",
+  "tie handling",
+  "microcontroller"
+ ],
+ "arithmetic": [
+  "Lane pitch changed from the idea's 45 mm to 90 mm because cars are 70 mm wide",
+  "1 ms at 4 m/s = 4 mm; a 180 mm car blocks the beam for 45 ms",
+  "10 cycles at 38 kHz = 0.26 ms; 950 bursts/s = one per 1.05 ms, too coarse for 1 ms",
+  "4 lanes x 5 digits x 8 segments x 2 mA average = 320 mA, plus about 100 mA for IR and 50 mA for logic = 0.47 A",
+  "Sensors span 3 x 90 = 270 mm, inside 360 mm"
+ ]
+}

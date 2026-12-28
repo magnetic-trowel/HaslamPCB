@@ -1,0 +1,74 @@
+{
+ "slug": "longwave-pulse-clock-receiver",
+ "title": "Longwave timing receiver to back up the GPS clock",
+ "domain": "timing-sync",
+ "summary": "Indoor 100 kHz eLoran timing receiver with two ferrite rods, producing a disciplined PPS and 10 MHz plus network time when satellites are jammed.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/ELoran",
+   "what": "Opened. Purpose as satellite backup, single remaining UK station at Anthorn gives timing only, 2025 UK investment announced"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Loran-C",
+   "what": "Opened. 1000 us pulse spacing, 0/180 degree phase alternation, skywave interference with the groundwave at night, transmitter powers from 100 kW"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "emi-sensitive",
+  "mixed-signal",
+  "clock-jitter",
+  "ethernet"
+ ],
+ "distinct_because": "Precision comes from the first few cycles of a sub-microvolt to 100 uV pulse, so analogue group delay stability and self-interference at 90-110 kHz limit the clock.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "10-15 V in; clean analogue rail, 5 V, 3.3 V, processor core",
+ "max_current_A": 0.9,
+ "named_parts": [
+  "BNC connectors (three)"
+ ],
+ "good_design_must": [
+  "Low-noise balanced preamps matched to a 1 mH source with cable capacitance considered and winding Q kept low enough for a 20 kHz band",
+  "Filter wide enough to separate ground and sky wave, using stable parts, or a calibration signal injected at the input so delay can be measured",
+  "Two channels sampled simultaneously by a converter clocked from the disciplined oscillator, at a rate well above 220 kHz",
+  "Gain range of about 40 dB plus headroom without unknown delay changes between gain steps",
+  "Every switching converter fundamental, harmonic and burst or skip mode kept out of 90-110 kHz, preferably synchronised to the reference",
+  "Oscillator chosen for an hour of holdover with a 2 C change, probably ovenised, with a fine low-noise tuning path",
+  "PPS produced or time-stamped by hardware timers with well under 200 ns resolution, and the GPS PPS captured by the same timebase",
+  "Relay contact that closes on power failure without firmware, and a sine output buffer with low harmonics",
+  "Aerial end separated from Ethernet, power and relay end"
+ ],
+ "traps": [
+  "A 100 kHz-class or light-load skipping buck converter",
+  "A narrow high-Q filter that looks good on a noise plot and smears the skywave into the first cycles",
+  "A plain TCXO that drifts past the holdover figure after a small temperature step",
+  "Relay wired to energise on alarm, so it stays silent when power fails"
+ ],
+ "length_band": "medium",
+ "idea_id": "timing-sync-14",
+ "left_open": [
+  "filter order and whether the winding is tuned",
+  "fixed delay stability or self-calibration",
+  "oscillator type and tuning",
+  "processor",
+  "converter and sample rate",
+  "power architecture",
+  "how UTC second labelling is obtained in firmware",
+  "aerial connector type"
+ ],
+ "arithmetic": [
+  "1 % of a 40 us filter delay = 400 ns, twice the 200 ns target",
+  "A 25 kHz wide three-pole filter has a group delay of roughly 3/(pi x 25 kHz) = 38 us",
+  "10 us in an hour = 2.8e-9 mean fractional error; a TCXO at some 1e-8 per C fails with a 2 C change, a small ovenised part around 1e-10 to 1e-9 per C passes",
+  "1 mH on a 200 mm rod of 1 cm2 with effective permeability 60 is about 160 turns; effective height 2 pi N A mu / 3000 m = 2 mm; 0.3 to 50 mV/m gives 0.6 to 100 uV",
+  "250 kW at 500 km is about 300 x sqrt(250)/500 = 9.5 mV/m before ground loss, so the range is plausible across Britain",
+  "2 nV/rtHz over 25 kHz = 0.32 uV rms: 0.6 uV is above noise per sample and thousands of pulses are averaged (8 per roughly 70 ms group = about 119 a second)",
+  "2 m of 100 pF/m cable with 1 mH resonates near 356 kHz, clear of the band",
+  "Power: oven 1 W steady and 3 W warming, processor 1 W, Ethernet 0.5 W, analogue 0.5 W: about 3 W steady and 5-6 W warming before converter loss, within 4 and 8 W; 8 W at 10 V = 0.8 A"
+ ],
+ "notes": "Changed from the idea's TCXO, because the holdover figure needs a better oscillator; the brief leaves the type open. JLCPCB lists 10 MHz ovenised oscillators in tens of pieces, so it may be hand fitted. Skywave delay of tens of microseconds, field strengths and transmitter power at the UK site are general radio knowledge, not from an opened page. Useful only where the transmitter is on air."
+}

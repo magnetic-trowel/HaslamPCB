@@ -1,0 +1,80 @@
+{
+ "slug": "twelve-bit-vga-double-pmod",
+ "title": "VGA output for a double Pmod, 12-bit colour",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-09",
+ "length_band": "medium",
+ "summary": "Passive-ladder 12-bit VGA output board spanning two Pmod sockets, giving correct colour whether or not the host has series resistors.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pmod_Interface",
+   "what": "Opened: 12-pin Pmod carries 8 I/O, 2 VCC, 2 GND; pinout types"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/icebreaker-fpga/icebreaker-pmod/master/dvi-12bit/v1.1b/dvi-12bit.kicad_pcb",
+   "what": "Opened: an existing double-Pmod video board; its two header positions are 22.89 mm apart, matching the nominal 0.9 inch"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/mole99/tiny-vga/main/README.md",
+   "what": "Opened: a single-Pmod, 2-bit-per-colour VGA board; 3.3 V supply and signal set"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Video_Graphics_Array",
+   "what": "Opened: 640 x 480 timing, 25.175 MHz clock"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/VGA_connector",
+   "what": "Opened: 75 ohm RGB lines, ghosting from impedance mismatch"
+  }
+ ],
+ "challenges": [
+  "display-interface",
+  "mechanical-constraint",
+  "surge-esd",
+  "mixed-signal",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The ladder must keep its weights with unknown resistance in the host pins and present a matched source to a cable.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "3.3 V from the host",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Buffers or registers all colour bits so host series resistance does not enter the ladder weights",
+  "Ladder giving 0.7 V at full code into 75 ohm with source impedance near 75 ohm",
+  "Accounts for buffer output resistance in the most significant bit weights",
+  "Resistors of 1 % or better, same network for all three channels",
+  "Bits of a channel share a buffer package and have similar path delay",
+  "Low-capacitance ESD protection at the VGA socket on colour and sync lines",
+  "Buffer inputs and outputs tolerate signals while unpowered",
+  "Correct Pmod header mating orientation, pin order and 22.86 mm spacing, with support for the cable load"
+ ],
+ "traps": [
+  "Ladder driven straight from the host pins, so 200 ohms in series upsets every weight",
+  "Correct DC level but a source impedance of several hundred ohms, so reflections ghost",
+  "ESD parts with tens of picofarads blurring the pixels",
+  "Mirrored Pmod pin numbering on the plug side"
+ ],
+ "left_open": [
+  "pin assignment",
+  "ladder type and values",
+  "buffer or clocked register, and use of the two spare pins",
+  "sync drive",
+  "mechanical support method",
+  "indicator",
+  "board length"
+ ],
+ "arithmetic": [
+  "4 x 3 + 2 = 14 of 16 signals",
+  "0.7 V / 75 ohm = 9.3 mA per channel; a 75 ohm matched source fed from 3.3 V draws about 14.7 mA at full code, 44 mA for white, inside 100 mA",
+  "Matched source needs 1.4 V open circuit from 3.3 V: ladder of about 177 ohm in parallel with 130 ohm to ground gives 75 ohm",
+  "Step = 0.7/15 = 47 mV",
+  "Series 200 ohm against a most significant resistor of about 330 ohm would cut that bit by more than a third",
+  "3 m of cable is about 15 ns one way, so an unabsorbed reflection returns about 30 ns late, most of a 40 ns pixel",
+  "Two Pmods at 22.86 mm pitch occupy 45.7 mm",
+  "Not confirmed at source: the 100 mA per module budget and the 200 ohm host series resistors come from the idea sheet and general knowledge; the Digilent pages refused automated access. Both are stated in the brief as the customer's own limits"
+ ]
+}

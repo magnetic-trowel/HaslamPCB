@@ -1,0 +1,74 @@
+{
+ "slug": "display-lag-response-flicker-meter",
+ "title": "Handheld meter for display lag, pixel response and flicker",
+ "domain": "video-display",
+ "summary": "Battery handheld with its own 1080p120 HDMI source and a wide-range photodiode channel measuring display lag, response and flicker.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://epub.uni-regensburg.de/43695/1/DispLagBox%20(Stadler%20et%20al.,%202020).pdf",
+   "what": "opened: 0.1 ms open lag tester, HDMI source plus photodiode method, comparison with closed FPGA tester"
+  },
+  {
+   "url": "https://air.unimi.it/retrieve/e489ef62-c97e-4305-8947-f91b727779b8/J%20Soc%20Info%20Display%20-%202022%20-%20Dossena%20-%20OpenLDAT%20A%20system%20for%20the%20measurement%20of%20display%20latency%20metrics.pdf",
+   "what": "opened: 30 kHz 10-bit sampling, four gain levels up to 13.9x for 0-80 to 300-700 nit ranges, PWM interference"
+  },
+  {
+   "url": "https://www.ti.com/product/ADS7056",
+   "what": "opened: 14-bit 2.5 MSPS SAR ADC as evidence that a small converter exists"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81521/bpw34.pdf",
+   "what": "opened: 7.5 mm2 photodiode, 70 pF at 0 V, 25 pF at 3 V, for the noise estimate"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "hdmi-dp",
+  "low-noise-analog",
+  "mixed-signal",
+  "fpga-bga",
+  "sensor-placement"
+ ],
+ "distinct_because": "The interferer, a 3 Gb/s video source on the same small board, is synchronous with the nanoamp optical signal and mimics a valid zero-lag result.",
+ "size_class": "L",
+ "est_parts": 160,
+ "est_layers": 6,
+ "voltages": "3.0-4.2 V lithium cell; 5 V USB-C in and HDMI 5 V out; FPGA core/transceiver rails; quiet analog rail",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "A video output path really rated for 297 MHz pixel clock: FPGA transceivers with an HDMI level shifter/retimer, or a transmitter rated above that rate",
+  "TMDS pairs 100 ohm differential with low-capacitance ESD, plus HDMI 5 V, DDC and hot-plug handling",
+  "Transimpedance stage with switched gain, stable at each gain with the photodiode capacitance, and 200 kHz bandwidth",
+  "ADC sampling at 1 MS/s or more, timestamped from the same clock as the video",
+  "Analog supply and photodiode node shielded and separated from FPGA, HDMI and converter currents",
+  "Photodiode on the rear face with room for the shroud and no tall parts nearby on that face",
+  "Cell charging with load sharing and protection"
+ ],
+ "traps": [
+  "Choosing a common 165 MHz HDMI/DVI transmitter, which stops at 1080p60",
+  "Using ordinary FPGA LVDS pins at 2.97 Gb/s",
+  "One fixed gain that either saturates at white or buries near-black steps",
+  "Trusting averaging to remove frame-synchronous coupling"
+ ],
+ "length_band": "terse",
+ "idea_id": "video-display-15",
+ "left_open": [
+  "FPGA and HDMI driver arrangement",
+  "photodiode and spectral filtering",
+  "gain steps and ADC",
+  "HDMI 5 V, DDC/EDID and hot-plug support are not spelled out",
+  "whether the converters pause or synchronise during a sweep",
+  "outline and layer count",
+  "cell capacity",
+  "USB speed: live streaming at 1 MS/s x 2 bytes = 2 MB/s needs high-speed USB, or capture to memory and send at full speed"
+ ],
+ "arithmetic": [
+  "2200 x 1125 x 120 = 297 MHz pixel clock; x10 = 2.97 Gb/s per lane, below 3.4 Gb/s so no scrambling is needed",
+  "Estimate for a 7.5 mm2 silicon photodiode seeing a 30 degree half angle: about 5.5 nA per cd/m2, so 5.5 uA at 1000 and 2.7 nA for a 0.5 step",
+  "1 Mohm at 200 kHz: thermal noise about 72 pA rms, amplifier with diode capacitance about 80 pA; 2.7 nA step gives a ratio near 25 in one sweep",
+  "5.5 uA in 1 Mohm = 5.5 V, which saturates a low-voltage amplifier, so gain switching is needed",
+  "Load estimate 3 W: 2 h needs 6 Wh, or 7 Wh at 85 %, about a 2000 mAh cell"
+ ]
+}

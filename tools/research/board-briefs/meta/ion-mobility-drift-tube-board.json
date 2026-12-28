@@ -1,0 +1,75 @@
+{
+ "slug": "ion-mobility-drift-tube-board",
+ "title": "Drift tube mainboard for a teaching ion mobility spectrometer",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-02",
+ "length_band": "long",
+ "audience": "lab",
+ "summary": "Board that forms the floor of a 10 cm, 3.5 kV ion drift channel and carries the floating gate pulser and picoamp collector amplifier.",
+ "sources": [
+  {
+   "url": "https://par.nsf.gov/servlets/purl/10433865",
+   "what": "PCB and flexible drift tubes compared: gate pulses 98-726 us, fields 438-653 V/cm, repetition about 20-41 Hz, 1000 averages, Faraday plate with transimpedance amplifier"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ion-mobility_spectrometry",
+   "what": "diffusion-limited resolving power, Faraday plate detection"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmp7721.pdf",
+   "what": "shows that a femtoamp-bias 17 MHz amplifier with 6.5 nV/rtHz exists for the collector input"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "picoamp",
+  "isolation-signal",
+  "fast-pulse",
+  "sensor-placement"
+ ],
+ "distinct_because": "The copper is the instrument: field-shaping strips, a pulser floating at 3.5 kV and a 3 pA collector amplifier share one laminate surface.",
+ "size_class": "L",
+ "est_parts": 130,
+ "est_layers": 4,
+ "voltages": "12 V in; up to 4 kV external HV; 70 V floating gate supply; low-voltage analog and logic rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Evenly stepped strip potentials with per-resistor voltage rating respected and divider current far above surface leakage but well below 1 mA",
+  "Gate drive and its power cross a barrier rated for 4 kV continuous DC",
+  "Collector node guarded and separated from the last strips, with exposed-surface leakage intercepted",
+  "HV input filtering sufficient that supply ripple at the last strips induces under a few picoamps",
+  "Collector input protected against flashover without adding picoamp leakage",
+  "About 100 megohm or higher transimpedance with stability at 10 kHz",
+  "Hardware lid interlock, bleed path under 2 s and live-voltage lamp independent of firmware",
+  "Channel side carries only electrodes and lid contacts; electronics sit outside the gas"
+ ],
+ "traps": [
+  "Using a digital isolator rated 5 kV for one minute at 3.5 kV continuous",
+  "A single divider resistor type with a 200 V limit used beyond it",
+  "Wide bare laminate gaps that charge up",
+  "Protection diodes leaking more than the signal"
+ ],
+ "left_open": [
+  "strip count and pitch",
+  "divider values and current",
+  "gate isolation and power method",
+  "amplifier, gain and ADC",
+  "microcontroller",
+  "whether averaging is on board",
+  "slots, coatings and guarding"
+ ],
+ "arithmetic": [
+  "350 V/cm x 10 cm = 3.5 kV; K = 2 cm2/Vs gives 700 cm/s and 14.3 ms; 40 ms record reaches K = 0.71",
+  "Diffusion-limited resolving power sqrt(3500/(16 x 0.0257 x 0.693)) = 111, FWHM 129 us; with a 150 us gate FWHM is 198 us, resolving power 72",
+  "100 Mohm thermal noise 12.9 fA/rtHz x sqrt(15.7 kHz) = 1.6 pA RMS, below the 3 pA limit; feedback capacitance for 10 kHz is 0.16 pF",
+  "4 nA span / 65536 = 0.06 pA per code; 40 ms at 100 kS/s = 4000 samples",
+  "Example 20 strips: 175 V each; 100 Mohm divider draws 35 uA, 0.12 W",
+  "3.5 kV / 1000 Gohm = 3.5 nA, larger than the largest peak",
+  "0.1 % ripple at 1 kHz reaching the last strip as 0.17 V through 1 pF gives about 1.1 nA",
+  "1 us jitter / 14.3 ms = 0.007 %",
+  "Ripple 4 V at 4 kV = 0.1 %, so the 1.1 nA example needs roughly 50 dB of filtering and screening to reach a few pA; the 2 s discharge limits filter capacitance (with 100 Mohm, under about 4.5 nF)",
+  "Source region: 500 V / 350 V/cm = 14 mm at the same field; with the 100 mm drift length the strips span about 115 mm of the 200 mm board"
+ ]
+}

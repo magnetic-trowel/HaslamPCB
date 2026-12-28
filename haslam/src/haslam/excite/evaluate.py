@@ -442,6 +442,9 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
     if lumped:
         lcu = _edge_loops(bd, bm, base, tpad, srcs, bands, solved, cell_names, log)
     notes = ([pitch_note] if pitch_note else []) + list(mesh_notes) + ([rules["note"]] if rules.get("note") else [])
+    # a fact on the id a controller's channels share (haslam.circuit.cellid) speaks for each of them: said, never taken for one channel
+    notes += [f"facts.{x['what']}: read for every channel of that controller ({', '.join(x['cells'])}); state a channel's own on its id"
+              for x in (brief.get("facts") or {}).get("shared") or []]
     if stack_text:
         notes.append(stack_text)
         bd.assumptions.append(stack_text)
@@ -839,7 +842,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             row["external_port"] = True
     result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp) + M.inductance_questions(bd),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings,

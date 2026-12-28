@@ -1,0 +1,71 @@
+{
+ "slug": "floating-swd-isolation-pod",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-04",
+ "length_band": "terse",
+ "summary": "In-line isolated SWD pod that keeps a debug link alive while the target ground slews 50 kV/us on an 800 V bus.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.segger.com/products/debug-probes/j-link/accessories/isolators/j-link-swd-isolator",
+   "what": "Commercial SWD isolator: 4 MHz, 1 kV DC basic isolation, 1.2-5 V target, under 25 uA from target"
+  },
+  {
+   "url": "https://community.st.com/stm32-mcus-boards-and-hardware-tools-26/galvanic-isolator-recommendation-for-swdio-169801",
+   "what": "User cannot isolate SWDIO: I2C isolators about 2 MHz, probe has no direction output"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+   "what": "Isolator class check: about 1 pF barrier, 85 kV/us minimum CMTI, 10.7 ns typical delay, 2121 VDC working in wide body"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc12040.pdf",
+   "what": "Integrated isolated supply class: about 3.5 pF barrier, but only basic insulation"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "high-voltage",
+  "creepage",
+  "emi-sensitive",
+  "level-shifting"
+ ],
+ "distinct_because": "A directionless bidirectional line must cross a reinforced barrier whose total capacitance, supply included, is held to a few picofarads.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V probe side; isolated 5 V/3.3 V; 1.8-5 V target I/O; 800 V across barrier",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Signal isolators with guaranteed CMTI above 50 kV/us (85-100 class) and reinforced rating at 800 V DC working or more",
+  "Sum of all barrier capacitance, supply transformer included, about 6 pF or less; no copper planes overlapping across the barrier and no bridging Y capacitor",
+  "Barrier creepage suits 800 V reinforced on FR-4: about 16 mm on plain material group III board, or a slot that restores the 8 mm-class package distance",
+  "SWDIO direction handled by protocol-tracking logic or a proven non-latching autodirection circuit, with no contention during turnaround",
+  "SWCLK-out to SWDIO-back round trip budgeted below one clock period at 5 MHz",
+  "Target buffers powered from the isolated supply and referenced to target voltage through a high-impedance input",
+  "Loss of pod power leaves reset released and target pins high impedance"
+ ],
+ "traps": [
+  "I2C-type bidirectional isolator limited to 1-2 MHz",
+  "Off-the-shelf isolated DC-DC brick with 20-100 pF barrier",
+  "Isolator default output asserting reset when the probe side is unpowered",
+  "Basic-insulation supply module beside reinforced signal isolators"
+ ],
+ "left_open": [
+  "direction-sensing method",
+  "isolated supply topology",
+  "box and board size",
+  "use of a small programmable logic device",
+  "layer count",
+  "overvoltage category and pollution degree assumed for the insulation"
+ ],
+ "arithmetic": [
+  "50 kV/us x 1 pF = 50 mA; x 5 pF = 0.25 A; x 10 pF = 0.5 A",
+  "800 V / 50 kV/us = 16 ns per edge",
+  "Round trip: 2 isolator passes at 17 ns max = 34 ns, plus four buffers at about 5 ns = 20 ns, plus about 30 ns target output = 84 ns: easy in 200 ns (5 MHz), marginal in 100 ns (10 MHz)",
+  "Barrier: two signal isolators about 2 pF plus about 3.5 pF supply = 5.5 pF"
+ ],
+ "notes": "10 MHz target relaxed to 5 MHz required. ISO7741DWR-class wide-body isolators in stock at JLCPCB; UCC12050-class reinforced supply modules showed zero stock, so a discrete push-pull driver and low-capacitance transformer may be needed.",
+ "title": "Isolated SWD pod for debugging the top half of a live inverter"
+}

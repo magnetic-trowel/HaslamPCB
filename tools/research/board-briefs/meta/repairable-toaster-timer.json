@@ -1,0 +1,74 @@
+{
+ "slug": "repairable-toaster-timer",
+ "title": "Timer and carriage-hold board for a repairable toaster",
+ "domain": "wildcards",
+ "idea_id": "wildcards-23",
+ "length_band": "short",
+ "summary": "Through-hole, firmware-free, mains-live toaster timer powered from a heater tap, holding an electromagnet and latching off on a jammed carriage.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/03/02/flat-pack-toaster-heats-up-the-right-to-repair/",
+   "what": "Opened: owner-assembled repairable toaster, safety test, simplified eject mechanism"
+  },
+  {
+   "url": "https://www.ifixit.com/Guide/2---toasters---how-do-they-work/132261",
+   "what": "Search result: toaster board fed from the heating circuit, so a broken element means the magnet will not hold"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Toaster",
+   "what": "Opened: two-slice toasters draw 600 to 1200 W"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "thermal",
+  "through-hole",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The jam cut-off removes the board's own power, so it must stay off without a normal supply, using only through-hole parts and no firmware.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "207-253 V AC mains; 12 V AC tap, about 11-19 V DC rectified; logic rail",
+ "max_current_A": 4.4,
+ "named_parts": [
+  "6.3 mm push-on tabs"
+ ],
+ "good_design_must": [
+  "Heater cut-off in series with the element that remains off after the tap dies, for as long as the switched mains is present",
+  "A defined start-up path so the cut-off does not prevent the tap from ever powering the board",
+  "Fusing or flameproof limiting and clamping for an open tap section putting mains on the supply terminals",
+  "Creepage and clearance for mains with crumb pollution, and live parts insulated from knob and button",
+  "Parts rated 105 C or better, with derated electrolytics and semiconductors and heat-tolerant laminate",
+  "Timing independent of tap voltage, with temperature-dependent shortening",
+  "Magnet driver with flyback handling and release on supply loss",
+  "4 A copper and tabs with low rise at 85-100 C ambient"
+ ],
+ "traps": [
+  "A normally open relay fed only from the tap, which can never start or chatters",
+  "A triac with no real heatsink dissipating about 4 W at 85 C",
+  "Treating the 12 V tap as safe low voltage",
+  "An RC delay of minutes using a leaky electrolytic as the timing element at 100 C"
+ ],
+ "left_open": [
+  "timer circuit",
+  "latching cut-off method and its supply",
+  "where the sensor sits",
+  "fuse and clamp choice",
+  "whether time compensates for mains voltage",
+  "board material"
+ ],
+ "arithmetic": [
+  "900 W / 230 V = 3.9 A; at 253 V 4.3 A and 1089 W",
+  "Mains range changes heater power by 0.81 to 1.21, so browning varies unless compensated (left to designer, listed in left_open)",
+  "Tap 12 V AC: 10.8 to 13.2 V rms, peak 15.3 to 18.7 V",
+  "Magnet 80 mA at 12 V = 150 ohm, about 1 W; with a rectifier and reservoir capacitor, AC rms is about 1.8 times DC = 145 mA, half of the 300 mA tap limit",
+  "Use: 2 batches x 3 min x 7300 days = 730 h hot, within reach of 105 C capacitors",
+  "Triac at 4 A x about 1 V = 4 W; relay contact 4 A x 20 mohm = 0.3 W",
+  "The double-pole switch is upstream of the whole board, so an opened lever switch and a pulled plug look the same; the cut-off may reset on either"
+ ],
+ "notes": "All circuitry is mains live; needs competent safety review before sale. Hand-assembled kit, through-hole parts, so JLCPCB assembly is optional. The electromagnet current and tap rating are engineering estimates. A small dropper supply direct from the switched mains side is an acceptable way to hold the cut-off."
+}

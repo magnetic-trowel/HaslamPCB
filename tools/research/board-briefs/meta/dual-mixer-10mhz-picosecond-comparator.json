@@ -1,0 +1,68 @@
+{
+ "slug": "dual-mixer-10mhz-picosecond-comparator",
+ "title": "Dual-mixer comparator for two 10 MHz oscillators",
+ "domain": "precision-metrology",
+ "idea_id": "precision-metrology-08",
+ "length_band": "terse",
+ "summary": "Two-channel mixer and zero-crossing board that turns picosecond differences between 10 MHz oscillators into microsecond differences between 10 Hz logic edges.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir75-827.pdf",
+   "what": "NBS dual-mixer report: 10 Hz beat, about 0.1 ps precision, better than 1e-13 at 1 s, 50 ps warm-up and 10 ps p-p overnight at +/-2 C, staged amplifiers and isolation"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/metrology/dmtd-board/msg3780608/",
+   "what": "builders: 5e-14 to 1e-13 at 1 s for simple boards, unexplained phase fluctuation, 200 ns counter errors at wraparound"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "low-noise-analog",
+  "rf-hf",
+  "thermal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The critical signal is a 10 Hz sine whose zero crossing must be timed to better than a microsecond, while two nearly identical 10 MHz carriers must stay isolated on one board.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "15 V in; quiet analogue rails; 5 V logic",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Reverse isolation from each mixer back to its input and through the offset splitter well beyond 80 dB (isolation amplifiers or cascaded buffers in every path)",
+  "Mixers terminated properly at the sum frequency, followed by low-pass filtering with matched, low-tempco parts",
+  "Several gain-limited stages with progressively wider bandwidth before the final logic edge, not one comparator on the raw beat",
+  "Low 1/f noise and sub-uV/C offset drift in the first beat stage",
+  "Hysteresis or limiting such that one edge per beat is produced",
+  "Thermally symmetrical channels, away from the regulator heat",
+  "Output drivers able to give 2 V into 50 ohm without their current returning through the mixer section",
+  "Half-beat shift by selecting the opposite edge or polarity, without disturbing the analogue path"
+ ],
+ "traps": [
+  "High-speed comparator directly on the 10 Hz sine, giving bursts of edges",
+  "Offset oscillator split with a plain resistive tee",
+  "X7R filter capacitors whose temperature drift becomes phase drift",
+  "50/60 Hz hum from the wall supply or ground loops left on the beat, moving its zero crossings"
+ ],
+ "left_open": [
+  "mixer type",
+  "isolation amplifier design",
+  "filter corner and gain staging",
+  "bipolar rail generation from 15 V",
+  "logic output level",
+  "output connector type",
+  "box size",
+  "how the half-beat shift is selected"
+ ],
+ "arithmetic": [
+  "10 MHz / 10 Hz = 1e6; 1 ps becomes 1 us",
+  "Slope of 1 V p-p at 10 Hz: 2 pi x 10 x 0.5 = 31.4 V/s; 1 us = 31 uV",
+  "-80 dB = 1e-4 rad; / (2 pi x 1e7) = 1.6 ps",
+  "5 nV/rtHz in 100 Hz = 50 nV = 1.6 ns at the beat = 1.6 fs, so white noise is not the limit; drift, flicker and hum are",
+  "3e-13 at 1 s is looser than the 1e-13 reported in both sources",
+  "2 V into 50 ohm = 40 mA per output, 50 % duty; both about 80 mA peak, within 400 mA",
+  "Half a beat at 10 Hz = 50 ms; with the shift on, offset-oscillator noise over 50 ms no longer cancels, so the 3e-13 floor is judged with the edges near coincidence"
+ ]
+}

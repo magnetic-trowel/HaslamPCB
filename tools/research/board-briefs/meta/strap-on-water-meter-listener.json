@@ -1,0 +1,75 @@
+{
+ "slug": "strap-on-water-meter-listener",
+ "title": "Strap-on listener for my water meter",
+ "domain": "home-automation",
+ "summary": "Potted battery puck that senses the turning magnet in an owner's water meter with magnetometers, counts locally and reports by sub-GHz radio for five years.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/02/25/pi-pico-calculates-water-usage/",
+   "what": "Opened: magnetometer near a meter, each waveform counts 0.0657 L"
+  },
+  {
+   "url": "https://hackaday.com/2015/12/06/wireless-water-meter-monitor-watches-waste/",
+   "what": "Opened: magnetometer on street meter; aliasing when flow approaches the sampling rate"
+  },
+  {
+   "url": "https://hackaday.com/2024/12/18/learning-about-the-flume-water-monitor/",
+   "what": "Opened: commercial strap-on unit with packet radio; owners object to the cloud dependence"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/lis2mdl.pdf",
+   "what": "Opened: 50 uA at 20 Hz and 125 uA at 50 Hz low-power, 1.5 uA power-down, noise 6-9 mG low power, 3-4.5 mG high resolution"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "sensor-placement",
+  "rf-subghz",
+  "emi-sensitive",
+  "harsh-environment",
+  "antenna-pcb"
+ ],
+ "distinct_because": "Microtesla gradiometer sharing a small potted puck with a steel cell and a pulsed radio, with always-on sampling setting the battery life.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.6 V primary cell; 1.8-3.3 V logic",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Two (or more) magnetometers separated along a useful axis, both far from cell, inductors and steel hardware, with the cell equally or negligibly affecting each",
+  "Supply and radio pulse currents routed with return beneath so their field at the sensors is negligible, and sampling avoided during transmission",
+  "Sampling fast enough for 12 Hz without aliasing, slowed or duty-cycled at low flow, average current shown to fit the chosen cell for five years",
+  "Pulse reservoir for the radio burst given high-impedance primary cell behaviour in the cold",
+  "Antenna detuning by potting and nearby brass and water considered, with matching provision",
+  "Cumulative totals in each message, and retained count so lost packets do not lose water",
+  "Programming pads reachable before potting and a radio path for settings afterwards"
+ ],
+ "traps": [
+  "Running two magnetometers at a fixed high rate and missing the life target",
+  "Steel cell or power inductor beside one sensor, turning common-field rejection into an offset",
+  "Claiming 60 m from a flooded iron-lidded pit",
+  "Aliasing at full flow or ambiguous counting when flow stops at a threshold"
+ ],
+ "length_band": "terse",
+ "idea_id": "home-automation-01",
+ "left_open": [
+  "MCU and radio",
+  "sensor part, spacing and sampling scheme",
+  "cell chemistry and size",
+  "antenna on board or wire",
+  "modulation or protocol, chosen so that a bought receiver exists",
+  "how firmware is loaded before potting (not mentioned by the customer)",
+  "ferrous-lid coping strategy"
+ ],
+ "arithmetic": [
+  "45 L/min = 0.75 L/s / 0.066 L = 11.4 cycles/s; 100 ml/min = one cycle per 39.6 s",
+  "Five years = 43,800 h; a D-size Li-SOCl2 cell nominally 19 Ah (general knowledge) derated to 14 Ah gives 320 uA, a C-size 8.5 Ah derated to 6.5 Ah gives 148 uA",
+  "Two sensors at 50 Hz low power: 250 uA; at 20 Hz: 100 uA; so rate must adapt on a C cell and D barely allows fixed rate",
+  "Radio: 25 mA x 50 ms = 1.25 mC; every 30 s = 42 uA only while water runs (about 1-2 h a day, under 4 uA average), every 5 min = 4 uA",
+  "Noise 0.6-0.9 uT rms low power against a few uT swing: SNR modest, so filtering or a quieter part is wanted",
+  "D cell 34 x 62 mm fits the 110 x 70 x 45 mm puck but forces sensors to the far end"
+ ],
+ "notes": "Field of a few uT is the customer's figure, engineering estimate not from a source. LIS2MDLTR stock at JLCPCB 1831, MMC5603NJ 52331, BMM350 2631 on the day checked. Read-only use on the owner's own meter. Range is stated as a wish. Cell capacities are from general knowledge."
+}

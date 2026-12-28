@@ -1,0 +1,77 @@
+{
+ "slug": "teaching-lab-ttl-processor",
+ "title": "8-bit processor from 74-series logic, for a teaching lab that can't afford downtime",
+ "domain": "retro-computing",
+ "summary": "Complete microcoded 8-bit computer from standard logic on one board, single-stepping with 200 LEDs and running solidly at 10 MHz.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.homebrewcpu.com/",
+   "what": "Opened: homebrew minicomputer with more than 200 TTL chips and thousands of wire-wrapped connections"
+  },
+  {
+   "url": "https://www.homebrewcpu.com/new_stuff.htm",
+   "what": "Opened: series termination on edge-sensitive signals, later tuned by scope"
+  },
+  {
+   "url": "http://wilsonminesco.com/6502primer/construction.html",
+   "what": "Opened: a more compact build went from 2 MHz to 10 MHz; ground bounce and termination references"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74act574.pdf",
+   "what": "Opened: clock to output 1.5-2 ns minimum and 11-12 ns maximum, 2.5 ns setup, 1 ns hold, 24 mA drive"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "matrix-routing",
+  "clock-jitter",
+  "emi-source",
+  "led-matrix"
+ ],
+ "distinct_because": "Over a hundred separate logic packages must meet setup and hold timing across a 300 mm board while every bus stays visible and probeable.",
+ "size_class": "XL",
+ "est_parts": 650,
+ "est_layers": 4,
+ "voltages": "5 V in (12 V and reverse fault tolerant); 5 V logic, optional 3.3 V memory",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Worst-case path budget under 100 ns with maximum delays for fetch, ALU carry and write-back, including pipelined or RAM-shadowed control store",
+  "Buffered clock tree with matched branches and terminated lines, with skew comfortably below minimum clock-to-output less hold (about 0.5-1 ns)",
+  "RAM write strobe generated inside the cycle, free of decoder glitches, with address and data hold",
+  "Glitch-free switching among step, slow and crystal clocks",
+  "Bus drivers with no overlap when the microcode word changes, or a guaranteed dead time",
+  "Decoupling at each package and an unbroken return reference under the buses",
+  "LEDs driven from separate buffers with a resistor each, and analyser headers with interleaved grounds",
+  "Input protection against 12 V and reversed polarity, and a supervised reset"
+ ],
+ "traps": [
+  "Budgeting with typical delays",
+  "Gating clocks with combinational microcode outputs",
+  "Decoding registers' output enables directly from flash, whose outputs wander during access",
+  "Mixing HC inputs with TTL-level or 3.3 V outputs without checking thresholds",
+  "The serial cable's 5 V pin back-feeding the board when its own supply is off"
+ ],
+ "length_band": "long",
+ "idea_id": "retro-computing-12",
+ "left_open": [
+  "logic families",
+  "microcode width and sequencing",
+  "control-store speed-up",
+  "ALU structure",
+  "memory voltage",
+  "UART",
+  "clock distribution",
+  "package choice within the pitch limit"
+ ],
+ "arithmetic": [
+  "70 ns flash + 11 ns register + 2.5 ns setup = 83.5 ns, leaving 16 ns for next-address logic, so overlap or shadowing matters",
+  "Register 11 + two-stage adder and select about 35 + bus driver 8 + setup 2.5 = about 57 ns",
+  "24 lines x 50 pF x 5 V / 3 ns = 2.0 A",
+  "250-300 mm at about 6.5 ps/mm = 1.6-2.0 ns against 1.5-2 ns minimum output delay and 1 ns hold",
+  "200 LEDs x 2 mA = 0.4 A",
+  "20 ns-class SRAM is easily fast enough; 0.65 mm pitch admits TSSOP"
+ ],
+ "notes": "JLCPCB stock seen: SN74AC574DBR 2083, SN74AC374PWR 683, SN74AC245PWR 6255, SN74ACT245DWR 6461, 74HC574PW 109420; 74HC181 none. 5 V fast SRAM is nearly absent there (IS61C5128AL-10TLI 9), and 5 V parallel flash is thin (SST39SF020A 29), so memory may be 3.3 V with level handling, consigned, or socketed by hand. Through-hole is not demanded."
+}

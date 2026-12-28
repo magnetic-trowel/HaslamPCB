@@ -1,0 +1,73 @@
+{
+ "slug": "pico-pogo-programming-station",
+ "title": "Pogo-pin programming station with a Pico inside",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-24",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Pico-socketed fixture base that identifies its pin plate, soft-tests and powers a target at 1.8, 3.3 or 5 V, programs it over SWD or UPDI and shows pass or fail.",
+ "sources": [
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+   "what": "3.3 V I/O, VBUS and VSYS arrangement with series Schottky, 3V3 pin load recommended under 300 mA, board current about 90 mA in a heavy demo"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf",
+   "what": "Pico 2 pin list: same VBUS and VBUS-sense arrangement for the alternative host"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny212-214-412-414-416-DataSheet-DS40002287A.pdf",
+   "what": "UPDI is a half-duplex one-wire UART with target pull-up; parts run from 1.8 to 5.5 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "USB supply voltage limits at host and device"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "hot-swap",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Each target is treated as possibly shorted or reversed, so a two-stage supply and fully dead signal lines at three voltages are the core of the board.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 1.8, 3.3, 5 V target; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Raspberry Pi Pico / Pico 2"
+ ],
+ "good_design_must": [
+  "Target supply fed from VBUS, not from the Pico's 3V3 pin",
+  "Hardware 10 mA pre-test stage, then a 300 mA limit with cut-off under 1 ms independent of firmware",
+  "Pre-test judged on voltage reached: a reversed chip clamps at about one diode drop, below 1.8 V",
+  "Default-off with Pico absent, in reset or unprogrammed",
+  "Plate coding whose open-circuit state means no power, and which cannot read as a higher voltage through one broken contact",
+  "Bidirectional SWDIO and UPDI translation referenced to the target rail, high impedance when that rail is off",
+  "Target rail and signals actively discharged between tests",
+  "Current sense good to 10 % from 5 to 300 mA despite amplifier and Pico ADC offset, and ESD protection on every ribbon line"
+ ],
+ "traps": [
+  "Level shifters back-powering an unpowered target through its I/O pins",
+  "Threshold for the gentle test so low that a reversed chip passes at 1.8 V",
+  "Auto-direction translators fighting the UPDI pull-up or the ribbon",
+  "Large capacitors after the current limiter that dump into a shorted board"
+ ],
+ "left_open": [
+  "regulator arrangement for three voltages",
+  "translator type and direction control",
+  "plate identification scheme",
+  "current sense method",
+  "ribbon pin order",
+  "lamps and buzzer drive"
+ ],
+ "arithmetic": [
+  "100 uF with 10 - 3 = 7 mA net: 1.8 V in 26 ms, 3.3 V in 47 ms, 5 V in 71 ms",
+  "300 mA target + about 100 mA Pico + lamps 40 mA = 440 mA, under 500 mA",
+  "Linear 5 to 1.8 V at 300 mA = 0.96 W peak; 5 to 3.3 V = 0.51 W; brief duty",
+  "10 % of 5 mA = 0.5 mA; with 3 V at 300 mA into the ADC that is 5 mV, about 6 counts of 0.8 mV, so one range works if the offset is zeroed",
+  "225 kbaud bit = 4.4 us; 1 MHz SWD half period 500 ns, easy over 15 cm"
+ ]
+}

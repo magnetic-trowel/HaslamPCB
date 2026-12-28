@@ -1,0 +1,73 @@
+{
+ "slug": "patch-panel-analog-computer",
+ "title": "Desk-size patchable analog computer for a differential equations course",
+ "domain": "education-kits",
+ "idea_id": "education-kits-13",
+ "length_band": "medium",
+ "summary": "Front-panel analog computer with 2 mm patch sockets, five integrators, multipliers, repetitive operation and outputs that survive any mispatch.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://the-analog-thing.org/",
+   "what": "Feature set of a current teaching machine: 5 integrators, 4 summers, 2 comparators, 8 coefficient pots, 2 multipliers, panel meter"
+  },
+  {
+   "url": "https://hackaday.com/2023/06/12/a-modular-analogue-computer/",
+   "what": "Reader comments praising jelly-bean parts and after-the-fact calibration"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/mpy634.pdf",
+   "what": "Datasheet of a four-quadrant multiplier with +/-10 V range, downloaded as a feasibility check"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "ground-partition",
+  "dense-connector-pinout",
+  "through-hole",
+  "picoamp"
+ ],
+ "distinct_because": "A free-form patch field where every output must tolerate indefinite contention without moving its neighbours, plus switched integrators on two time scales 1000:1 apart.",
+ "size_class": "XL",
+ "est_parts": 420,
+ "est_layers": 4,
+ "voltages": "12 V DC in; about +/-15 V, +/-10 V reference, logic rail",
+ "max_current_A": 2,
+ "named_parts": [
+  "2 mm patch sockets",
+  "BNC"
+ ],
+ "good_design_must": [
+  "Every output drives a computing-range signal yet has bounded fault current and survives shorts to any output, reference or ground continuously, with the output accuracy preserved (sense after the limiting element, stable with patch-lead capacitance)",
+  "Bipolar rails sized for normal load plus at least four outputs in current limit; reference sockets individually buffered or limited so one short does not move the others",
+  "Input and output clamps that handle +/-15 V with power off without back-powering the rails",
+  "Low bias current amplifiers, low-leakage low-absorption capacitors and low-charge-injection mode switches; charge injection evaluated on the fast range",
+  "Coefficient knob loading handled: buffered, or set and read under its real load",
+  "Common mode timing to all integrators, with reset fast enough to discharge the capacitors between repeats",
+  "Overload lamp per amplifier with pulse stretching, and lamp current kept out of the analog reference return",
+  "Unpatched inputs defined as zero"
+ ],
+ "traps": [
+  "A plain series resistor on outputs protects them but breaks the 1 % accuracy into weight-10 inputs",
+  "Rail current budget ignores shorted outputs, so one fault sags all amplifiers",
+  "Fast range capacitor so small that switch charge or leakage gives visible steps",
+  "Op-amp inputs back-powered through input resistors from an external generator when off",
+  "Zeroing unpatched inputs by grounding their resistors, which multiplies the integrator offset drift about 22 times"
+ ],
+ "left_open": [
+  "supply topology",
+  "op-amp, switch and multiplier choice",
+  "discrete logic or microcontroller for modes and meter",
+  "protection scheme",
+  "time constant component values"
+ ],
+ "arithmetic": [
+  "1 nA into 1 uF = 1 mV/s; hold 10 mV in 30 s needs under 0.33 nA on 1 uF",
+  "Offset 1 mV on a 1 s integrator gives 10 mV in 10 s, so total input-referred offset must stay under 1 mV",
+  "Fast range, 1 ms with 1 Mohm = 1 nF: 10 pC injection = 10 mV; 1 uF: 10 uV",
+  "About 40-50 amplifiers at 2-2.5 mA = about 120 mA per rail plus four faults at 30-40 mA = about 280 mA; 30 V x 0.28 A = 8.4 W, about 10.5 W input at 80 %, plus lamps; inside 24 W",
+  "Sockets: 5x8 + 4x6 + 4x3 + 8x2 + 2x3 + 2x6 + references and grounds 12 = about 122",
+  "If unpatched inputs are grounded through their resistors, offset is multiplied by about 1+1+10+10 = 22 on a 1 s integrator: 1 mV gives 220 mV in 10 s; left open at the summing node they add nothing"
+ ]
+}

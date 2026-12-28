@@ -1,0 +1,81 @@
+{
+ "slug": "rotary-dj-mixer-main-board",
+ "title": "One-board rotary DJ mixer, four channels with isolator",
+ "domain": "src-dense-monsters",
+ "summary": "Single-board all-analog four-channel rotary DJ mixer with RIAA preamps, three-band isolator, cueing and balanced outputs.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/DJ_mixer",
+   "what": "Opened: need for phono preamps, Bozak rotary origin"
+  },
+  {
+   "url": "https://sound-au.com/articles/audio-mixing.htm",
+   "what": "Opened: virtual-earth mixing and noise gain equal to number of inputs"
+  },
+  {
+   "url": "https://sound-au.com/project06.htm",
+   "what": "Opened: moving-magnet preamp with about 40 dB gain at 1 kHz for 5 mV input"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/RIAA_equalization",
+   "what": "Opened: 3180, 318 and 75 us time constants"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "ground-partition",
+  "mechanical-constraint",
+  "through-hole",
+  "matrix-routing"
+ ],
+ "distinct_because": "Panel ergonomics fix where millivolt phono stages, summing buses, headphone power and a mains-frequency rectifier sit on one large board.",
+ "size_class": "XL",
+ "est_parts": 400,
+ "est_layers": 4,
+ "voltages": "15-0-15 V AC in; about +/-15 V regulated analog; LED supply",
+ "max_current_A": 1,
+ "named_parts": [
+  "existing 15-0-15 V AC transformer"
+ ],
+ "good_design_must": [
+  "RIAA stages beside their RCA sockets with correct 47 kohm loading, RF filtering, accurate equalisation, and an earth terminal for the turntable leads",
+  "Rectifier charging currents, headphone and LED returns kept out of the phono ground and audio reference",
+  "Isolator bands sum flat within 0.5 dB, phase alignment between unequal filter paths included, and a killed band is 35 dB down at its centre with neighbour leakage counted",
+  "Active mix buses with low noise gain and low crosstalk",
+  "Balanced outputs able to give +20 dBu into a bridging load",
+  "Level control tracking addressed by better pots or a circuit that depends less on them",
+  "Relay or equivalent muting at power up and power down",
+  "Knob spacing and rear connector row physically workable"
+ ],
+ "traps": [
+  "Transformer AC entry next to the phono RCAs",
+  "Simple subtractive or unaligned crossover with ripple at centre",
+  "Multiplexed LED meter clicking into the audio",
+  "Dual log pots with several dB imbalance at low level"
+ ],
+ "arithmetic": [
+  "RIAA: 40 dB at 1 kHz + about 17 dB at 50 Hz = 57 dB",
+  "75 dB below 5 mV = 0.89 uV equivalent input, A-weighted; realistic for moving magnet",
+  "Phono 5 mV x 100 = 0.5 V; 20 dB overload = 5 Vrms, 7.1 V peak, inside +/-15 V",
+  "+20 dBu = 7.75 Vrms differential, 3.9 Vrms per leg",
+  "100 mW in 32 ohm = 1.79 Vrms, 56 mArms, 79 mA peak per ear",
+  "15 V AC at -10 % = 19.1 V peak, minus 0.9 V diode and 1 V ripple = 17.2 V, enough for 15 V low-dropout-ish regulation",
+  "Isolator, 24 dB/octave phase-aligned at 300 Hz and 4 kHz, middle knob at zero: low and high leakage add in phase to -39 dB at 1.1 kHz, so 35 dB is met with margin",
+  "Rear edge: 8 dual RCA x 20 mm + 2 XLR x 27 mm + power 20 mm = 234 mm, under 320 mm"
+ ],
+ "length_band": "short",
+ "idea_id": "src-dense-monsters-04",
+ "left_open": [
+  "turntable earth terminals (not mentioned by the customer)",
+  "op-amps and filter topology",
+  "layer count",
+  "rail voltage and regulators",
+  "meter circuit",
+  "boost amount",
+  "mute circuit",
+  "exact knob layout"
+ ],
+ "notes": "Pots, RCA, XLR and jack are hand-soldered. Part count estimated: phono about 115, isolator 100, mix/cue/headphone 60, outputs 25, supply 25, meter 40, sockets and controls 40."
+}

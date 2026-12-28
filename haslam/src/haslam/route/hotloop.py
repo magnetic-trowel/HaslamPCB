@@ -438,7 +438,7 @@ def escape_round(input_path, output_path, wd, plan, info, opts, hl, final_rep, d
     rep = final_rep
     wd = Path(wd)
     wd.mkdir(parents=True, exist_ok=True)
-    base = None
+    base, asked = None, False
     rounds, lifts, pads = [], [], set()
     cell_cu = set(ko.get("cell_uuids") or ())
     unlocked = False
@@ -522,7 +522,8 @@ def escape_round(input_path, output_path, wd, plan, info, opts, hl, final_rep, d
             if hasattr(plan, k):
                 setattr(p2, k, getattr(plan, k))
         best = drc.summary(rep)
-        if base is None:
+        if not asked:                 # once: None says the check failed
+            asked = True
             base = repair.input_errors(input_path, wd, deadline) if best["errors"] else {}
         fixed = set(opts.get("fixed_uuids") or ()) - ((cell_cu - core) if unlocked else set())
         rep = repair._last_mile(input_path, output_path, wd, p2, info, opts, deadline, rounds, best, rep,

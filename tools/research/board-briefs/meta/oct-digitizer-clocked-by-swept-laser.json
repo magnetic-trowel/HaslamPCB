@@ -1,0 +1,80 @@
+{
+ "slug": "oct-digitizer-clocked-by-swept-laser",
+ "title": "OCT digitizer that takes its sample clock from the laser",
+ "domain": "gap-converters-dsp",
+ "summary": "Single-channel 12-bit digitizer sampled by a gated 200-500 MHz swept laser k-clock, with glitch-free fill-in clock, delay trim, buffer memory and USB 3 streaming.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://e2e.ti.com/support/data-converters-group/data-converters/f/data-converters-forum/227498/frequency-varying-sample-clock-with-the-adc08d1020",
+   "what": "Opened. User with a 340-740 MHz swept k-clock; reply says duty cycle matters and flags capturing with a variable data clock as the open problem"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404862",
+   "what": "Opened. External k-clock generator: dummy clock fills gaps between A-scans, delay must be compensated, jitter minimised, duty cycle near 50 %"
+  },
+  {
+   "url": "https://patents.google.com/patent/US10767973",
+   "what": "Opened. Anti-alias corner conflicts with the lowest k-clock frequency"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads5463.pdf",
+   "what": "Opened as feasibility proof: 12-bit 500 MSPS parallel LVDS, 20 MSPS minimum sine clock, 40-60 % duty, about 64 dB SNR at 300 MHz, 150 fs aperture jitter, 2.2 W, 2.2 Vpp input"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "fpga-bga",
+  "usb-ss",
+  "lvds",
+  "mixed-signal"
+ ],
+ "distinct_because": "The ADC clock is an external, swept, gated analog signal that must be squared, spliced to a local clock and delay-matched, so no PLL or fixed-rate serial link can be used on it.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "12 V in; about 5 V, 3.3 V, 1.8-2.5 V and core rails",
+ "max_current_A": 3,
+ "named_parts": [
+  "SMA connectors"
+ ],
+ "good_design_must": [
+  "Low-noise, high-gain wideband squaring stage for the k-clock with its own quiet supply; 50 ohm terminated",
+  "Clock switchover that gates on clock edges (no runts) and uses the trigger to know when the k-clock is valid",
+  "ADC with parallel LVDS (source-synchronous) output and a specified minimum rate below 200 MSPS; not JESD204",
+  "FPGA captures data without a PLL/MMCM on the swept data clock, then crosses to a fixed clock through a FIFO",
+  "Broadband true-time delay trim (delay chip or switched lines), not a phase shifter",
+  "External RAM of at least about 6 MB with bandwidth for simultaneous read and write",
+  "USB 3 bridge able to sustain at least 260 MB/s with AC coupling, 90 ohm pairs and ESD parts",
+  "Repeatable first-sample alignment: trigger only arms the gate, and lines are counted from the first real k-clock edge, not from the asynchronous trigger",
+  "Input filter group delay flat enough up to 200 MHz that the 100 ps detector-to-clock match survives it"
+ ],
+ "traps": [
+  "Choosing a JESD204 converter whose serial lanes lose lock on a swept clock",
+  "Feeding the swept clock to an FPGA PLL",
+  "Comparator with hysteresis or noise too large for a 0.3 V/ns zero crossing",
+  "Asynchronous trigger giving plus or minus one sample of line start"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-converters-dsp-01",
+ "left_open": [
+  "converter, FPGA, RAM and USB device",
+  "filter corner and order",
+  "delay on signal or clock side and method",
+  "how the handover is timed",
+  "fill-in clock frequency",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Average 350 MHz x 5 us = 1750 samples per line; x 100 kHz = 175 MS/s; x 1.5 B = 262 MB/s packed, 350 MB/s as 16-bit words; USB 3 5 Gbit/s delivers about 350-400 MB/s at best",
+  "20 ms stall x 262 MB/s = 5.2 MB buffer",
+  "1 ps rms at 200 MHz: -20 log(2 pi x 200e6 x 1e-12) = 58 dB; with a 64 dB converter = 57 dB, so 56 dB is reachable",
+  "0.5 Vpp sine at 200 MHz has slew pi x 0.5 x 200e6 = 0.31 V/ns; 1 ps needs under 0.31 mV rms noise, about 10 nV/rtHz over 1 GHz",
+  "Delay error 0.1 ns: phase error change = 2 pi x 0.4 x 300 MHz x 0.1 ns = 0.075 rad over the sweep",
+  "0.4 x 500 MHz = 200 MHz top fringe; at 200 MHz clock Nyquist is 100 MHz while the filter passes 200 MHz, hence the fold-back question",
+  "Power: ADC 2.2 W + FPGA 2-3 W + RAM and USB 1.5 W + regulator loss = 7-9 W, under 24 W",
+  "Trigger has no phase relation, so its edge alone gives plus or minus one cycle (2-5 ns); the k-clock's own first full-size cycle must define line start"
+ ],
+ "notes": "AD9434BCPZ-500 and ADS5463IPFP both show zero stock at JLCPCB, hence the converter-by-customer sentence. CYUSB3014 and FT601 are in stock. FT601 sustained rate is close to the need only if data are packed."
+}

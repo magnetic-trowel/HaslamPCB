@@ -1,0 +1,78 @@
+{
+ "slug": "folded-flex-d20-die",
+ "title": "D20 that lights up the face you rolled",
+ "domain": "gap-tiny-dense",
+ "summary": "Two-layer flex cut as an icosahedron net, folded round a lithium cell and cast in resin, with twenty face LEDs, motion sensing, Bluetooth LE and dumb inductive charging.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/28377-pixels/log/167676-prototype-4",
+   "what": "Opened. Two-layer unfolded icosahedron, nRF52810, Qi abandoned for a rectifier, regulator and plain charger, 20-40 mA charge, casting folded electronics in resin"
+  },
+  {
+   "url": "https://hackaday.io/project/28377-pixels",
+   "what": "Opened. Early version landed on one face about 15 % too often; small wound coil and cell"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/flex-pcb-capabilities",
+   "what": "Opened. No rigid-flex, 0.11 mm two-layer flex, 3/3 mil on 12 um copper, 0.25 mm minimum BGA pad with 0.2 mm pad-to-trace clearance"
+  }
+ ],
+ "challenges": [
+  "flex-interface",
+  "odd-outline",
+  "rf-2g4",
+  "battery-charging",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The layout is judged folded: 2D neighbours are not 3D neighbours, and all interconnect crosses triangle edges of a polyhedron net.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "3.0-4.2 V cell; rectified coil voltage; logic rail 1.8-3.3 V; LED rail as needed",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Nordic nRF52 family"
+ ],
+ "good_design_must": [
+  "Correct 20-triangle net with about 13.2 mm sides, checked to close, tabs allowed",
+  "No components, pads or vias on fold lines; traces cross folds square, in more than one place for power where possible",
+  "LED idle current removed by a load switch or by non-addressed LEDs, sleep total under 10 uA",
+  "LED supply gives correct blue at 3.4 V cell (boost, or LEDs specified that low)",
+  "Bluetooth package that fits a 13 mm triangle and flex design rules; antenna keepout considered in the folded state, away from pouch and coil",
+  "Rectifier, clamp and input-tolerant regulator ahead of a 20-40 mA linear charger, with protection against coil overvoltage",
+  "Snap-off programming/test tab including battery and coil access",
+  "Heavy items centred and fold-adjacency sketch supplied"
+ ],
+ "traps": [
+  "Leaving twenty addressable LEDs powered: about 6 mA idle",
+  "0.4 mm pitch WLCSP that cannot be escaped in the flex process",
+  "Antenna judged only on the flat board",
+  "Closed copper loops or pours shorting the charging field"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-tiny-dense-14",
+ "left_open": [
+  "net topology",
+  "coil type and frequency",
+  "LED type and drive scheme",
+  "LED rail",
+  "Bluetooth package and antenna",
+  "accelerometer",
+  "overvoltage clamp",
+  "local stiffeners under parts"
+ ],
+ "arithmetic": [
+  "Icosahedron flat-to-flat = 1.5115 a: 20 mm gives a = 13.23 mm; largest inscribed square 0.464 a = 6.1 mm, so a 5 x 5 mm QFN fits and a 6 x 6 does not sensibly",
+  "Standard strip net 5.5 a x 3 x 0.866 a = 73 x 34 mm",
+  "Fold angle = 180 - 138.2 = 41.8 degrees",
+  "Pouch 5 x 10 x 12 mm diagonal 16.4 mm inside a 20 mm inscribed sphere, leaving about 1.8 mm for parts",
+  "Evening: 150 x 5 s x 60 mA (the stated ceiling) = 12.5 mAh, plus 4 h x 0.5 mA = 2 mAh: about 14.5 of 40 mAh",
+  "Drawer: 60 days x 24 h x 10 uA = 14.4 mAh, fits in the 25 mAh left with about 11 mAh for self-discharge and ageing (15 uA would take 21.6 mAh and leave almost nothing)",
+  "Twenty LEDs x 0.3 mA idle = 6 mA, 40 mAh gone in 6.7 h",
+  "60 mA LED peak = 1.5C; charge 40 mAh at 20 mA about 2.5 h with taper",
+  "Density: 22 mm die = 6.7 cm3; about 5.8 cm3 resin at 1.15 plus 2 g cell, board and parts = 8.7 g, about 1.3 g/cm3: sinks in saturated brine (1.2), floats in heavy syrup (about 1.35-1.4)"
+ ],
+ "notes": "nRF52810-QCAA (5 x 5 mm QFN32, C519278, about 5270 in stock) fits. SK6805-EC10 (C22394946) lists 0.3 mA idle and 3.5 V minimum, the reason for the LED warnings. The pouch and wound coil are off-board. Cell size and capacity are a typical assumption, not from an opened datasheet. The original idea's 'tight fold' was corrected to 42 degrees and its nested 20 mm to a 22 mm finished die."
+}

@@ -1,0 +1,67 @@
+{
+ "summary": "Postage-stamp BLE servo board that moves a bicycle derailleur through a worm-geared motor from one small LiPo cell.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electronic_gear-shifting_system",
+   "what": "worm-gear derailleur motors, battery arrangement, lack of manual override when flat"
+  },
+  {
+   "url": "https://www.pololu.com/category/60/micro-metal-gearmotors",
+   "what": "6 V micro metal gearmotor stall and free-run currents (HP 1.6 A stall and 100 mA free at 6 V)"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "rf-2g4",
+  "sensor-placement",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "Magnetic position sensing, a stalled-motor current loop and a 2.4 GHz antenna share 30 x 22 mm inside aluminium, on a cell that sags when torque is needed.",
+ "size_class": "S",
+ "est_parts": 39,
+ "est_layers": 4,
+ "voltages": "1S LiPo 3.0-4.2 V; 5 V charge contacts; regulated logic rail",
+ "max_current_A": 1.2,
+ "named_parts": [
+  "nRF52 family"
+ ],
+ "good_design_must": [
+  "Keep the MCU alive through a 1.2 A stall on a cold cell (rail isolation or hold-up, current limiting, brownout margin)",
+  "Place the angle sensor on the pivot axis at one end, away from motor leads, with resolution finer than 0.15 degrees and good repeatability",
+  "Put the antenna at the plastic-cap long edge with its keepout respected",
+  "Leave charge contacts unpowered from the cell, reverse-protected and ESD-protected",
+  "Gate charging by cell thermistor below 0 C at about 0.5C or less",
+  "Keep total parked current under about 14 uA, with sensor and driver powered down",
+  "Limit or detect stall current",
+  "Measure battery so the reserve shift can be triggered"
+ ],
+ "traps": [
+  "Magnetic sensor next to motor current path or motor magnets",
+  "Always-on magnetic sensor draws milliamps and flattens the parked cell",
+  "Battery voltage present on exposed wet charging contacts",
+  "Antenna facing aluminium"
+ ],
+ "left_open": [
+  "sensor type and whether to sense output or motor shaft as well",
+  "rail hold-up method",
+  "antenna type or module",
+  "wake method",
+  "driver, charger, regulator"
+ ],
+ "arithmetic": [
+  "11-speed: 10 steps x about 3.74 mm = 37 mm over 60 deg = 0.62 mm/deg, so 0.1 mm = 0.16 deg; 12-bit sensor step is 0.088 deg",
+  "40 h x 60 shifts = 2400 x 0.5 A x 0.25 s = 83 mAh; about 200 mAh usable leaves about 117 mAh / 40 h = 2.9 mA for radio and logic",
+  "Parked: 30 mAh / 2190 h = 13.7 uA for the board; the cell's own self-discharge is extra",
+  "150 mA (0.5C) is about 2 h of constant current plus the taper, inside 2-3 h",
+  "Motor 1.6 A stall at 6 V scales to about 1.1 A at 4.2 V; 1.2 A specified",
+  "Cell sag (assumed 0.5 ohm cold): 1.2 A x 0.5 = 0.6 V, 3.4 V falls to 2.8 V"
+ ],
+ "slug": "derailleur-knuckle-shift-servo",
+ "title": "One-board electronic shifter for a converted 11-speed rear derailleur",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-04",
+ "length_band": "medium"
+}

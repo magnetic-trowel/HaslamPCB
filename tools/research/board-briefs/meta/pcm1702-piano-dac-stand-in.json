@@ -1,0 +1,71 @@
+{
+ "slug": "pcm1702-piano-dac-stand-in",
+ "title": "Stand-in for the dead PCM1702 converters in a Clavinova",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-05",
+ "length_band": "short",
+ "summary": "Solder-on module that replaces an obsolete PCM1702U, converting its raw 20-bit serial input and reproducing its bipolar current output with a current-production DAC.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/beginners/repacing-pcm1702-dac-with-pcm1794-for-old-piano/",
+   "what": "CVP-207 fault history, -5 V rail at -0.72 V, suspected fake chips, two working format-conversion approaches"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/nairizzle/clavinova-dac-retrofit/main/README.md",
+   "what": "measured CVP-210 signals: 2.82 MHz BCK, 50% WCLK, 20 bits in the last part of the high half; +5 V rail noisy and weak"
+  },
+  {
+   "url": "https://web.archive.org/web/2016/http://www.ti.com/lit/ds/symlink/pcm1702.pdf",
+   "what": "pinout, +/-1.2 mA output and polarity, supply currents, logic thresholds, obsolete status"
+  }
+ ],
+ "challenges": [
+  "audio-digital",
+  "audio-analog",
+  "clock-jitter",
+  "mixed-signal",
+  "mechanical-constraint",
+  "castellated-module"
+ ],
+ "distinct_because": "Pin-level emulation of an obsolete current-output ladder DAC: odd serial framing, no master clock and an inverted bipolar current output within a chip-sized module.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "+5 V and -5 V in; local 3.3 V likely",
+ "max_current_A": 0.04,
+ "named_parts": [
+  "PCM1702U footprint (the part being replaced)"
+ ],
+ "good_design_must": [
+  "Correct pin map for the 20-pin SOP version, not the 16-pin DIP version",
+  "Realigns the 20-bit word with sign preserved for the chosen converter's format",
+  "A converter mode that works without a master clock, or a low-jitter clock derived from the 2.82 MHz bit clock",
+  "Output delivers +/-1.2 mA into a virtual ground, with inverted polarity and negligible DC at digital zero",
+  "Inputs with TTL thresholds that tolerate 5 V and do not back-power the module",
+  "Local filtering and regulation of both noisy rails, inside 40 mA each",
+  "Mute or defined zero output during power-up and on loss of clocks",
+  "Castellations or edge pins that can be hand-soldered and removed, with a clear underside"
+ ],
+ "traps": [
+  "Feeding the word unshifted into a 24-bit right-justified input, so the sign bits are wrong",
+  "Delivering a voltage where the piano has a summing node, or getting the polarity backwards",
+  "Leaving the converter's mid-supply offset to drive the piano op-amp to a rail",
+  "Assuming the converter will run without a system clock"
+ ],
+ "left_open": [
+  "converter choice",
+  "logic, CPLD or microcontroller for the format conversion",
+  "offset removal by coupling, bias or a differential stage",
+  "rail generation",
+  "stereo part half used, or a mono part"
+ ],
+ "arithmetic": [
+  "64 x 44.1 kHz = 2.822 MHz; 32-clock half = 12 idle + 20 data bits",
+  "2.4 mA / 2^20 = 2.29 nA per LSB",
+  "100 dB below 0.85 mA rms = 8.5 nA rms in the audio band",
+  "Original chip draws at most 9 mA from +5 V and 41 mA from -5 V; 40 mA per rail allows a 200 mW budget per rail",
+  "A 24 x 20 mm module is 480 mm2 against roughly 13 x 8 mm for the old chip"
+ ],
+ "notes": "JLCPCB stock checked: PCM5102A listed with zero stock, PCM1794A (SSOP-28) in stock, so no converter is named. The 24 x 20 x 5 mm envelope and the 40 mA per rail limit are the customer's figures; the +5 V limit exceeds the old chip's own draw. Signal timing was measured by an owner of a CVP-210, taken to match the CVP-207."
+}

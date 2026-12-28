@@ -1,0 +1,67 @@
+{
+ "slug": "chilled-mirror-dew-point-controller",
+ "title": "Chilled-mirror dew point controller for a museum store",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-16",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Bench controller that drives a Peltier-cooled mirror head, holds a dew film by photodiode feedback and reads the mirror PT100 as dew point.",
+ "sources": [
+  {
+   "url": "https://www.edgetechinstruments.com/product/dewmaster-chilled-mirror-hygrometer/",
+   "what": "Commercial unit: +/-0.2 C standard accuracy, optional 0.1 C, range by head"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hygrometer",
+   "what": "Principle; 0.2 C attainable, about 1.2 % RH in offices"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "photodiode",
+  "power-buck",
+  "thermal",
+  "mixed-signal",
+  "ground-partition"
+ ],
+ "distinct_because": "A smooth bidirectional 3 A Peltier drive shares cable and board with a mK-class PT100 measurement and a 20 nA-resolution reflectance loop that is itself the control variable.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "12 V in; about +/-4 V Peltier drive; 5 V, 3.3 V, clean analogue rail",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Filter the bidirectional Peltier drive to near-DC on both legs, sized for 3 A plus ripple",
+  "Pass through zero current without a dead band",
+  "Use Kelvin, ratiometric PT100 excitation and sensing with a low-drift reference resistor, keeping self-heating to a few mK",
+  "Modulate the LED and detect synchronously, or otherwise reject DC and 100 Hz ambient light",
+  "Allocate head connector pins and returns so Peltier and fan current do not share a conductor with PT100 or photodiode returns",
+  "Provide a hardware shutdown independent of firmware for fan stop, heatsink over-temperature (open or shorted thermistor included) and head unplugged",
+  "Protect the 12 V input and limit Peltier current in both directions"
+ ],
+ "traps": [
+  "Raw H-bridge PWM on the head cable",
+  "Detecting fan failure by fan voltage, or acting on the tacho only in firmware",
+  "PT100 self-heating or lead resistance taking the 0.05 C budget",
+  "Treating supercooled water and frost readings as the same"
+ ],
+ "left_open": [
+  "head connector",
+  "Peltier drive topology",
+  "MCU and ADC",
+  "analogue or digital film loop",
+  "LED modulation scheme",
+  "board outline",
+  "how the tacho signal drives the hardware shutdown"
+ ],
+ "arithmetic": [
+  "PT100 0.385 ohm/C: 0.05 C = 19 mohm (about 190 ppm); 0.005 C = 1.9 mohm = 1.9 uV at 1 mA, feasible with a 24-bit ADC",
+  "Peltier 3 A x 4 V = 12 W; /0.85 = 14.1 W; plus fan 1.2 W and logic 1 W = 16.3 W = 1.36 A at 12 V, inside 2 A",
+  "Magnus: dew at 20 C is 6.0 / 9.3 / 12.0 C at 40 / 50 / 60 % RH; -10 C dew at 22 C is about 11 % RH, so the range covers the store",
+  "Same vapour pressure as -10 C supercooled dew gives frost at -8.9 C: 1.1 C difference",
+  "0.2 C near 9.3 C dew is 0.7 % RH at 20 C",
+  "20 nA / 20 uA = 0.1 % of clean reflection",
+  "25 C room to -10 C mirror is 35 K, about 45 K with a 10 K heatsink rise: within a typical single-stage 65 K maximum at light heat load"
+ ]
+}

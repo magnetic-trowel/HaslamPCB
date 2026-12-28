@@ -1,0 +1,80 @@
+{
+ "slug": "op-amp-thermal-teaching-board",
+ "title": "Transistor-level op-amp that students can upset with a fingertip",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-04",
+ "length_band": "medium",
+ "summary": "Discrete bipolar op-amp laid out like its schematic, with switchable input pairs and heaters to teach matching and thermal gradients.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://shop.evilmadscientist.com/productsmenu/762",
+   "what": "existing discrete 741 kit and its scope"
+  },
+  {
+   "url": "https://cdn.evilmadscientist.com/KitInstrux/741/741_datasheet_rev20d.pdf",
+   "what": "discrete 741 typical figures: 2 mV offset, 25 mA short-circuit current, 0.5 V/us, stable with 100 pF"
+  },
+  {
+   "url": "https://www.evilmadscientist.com/2013/555-kit/",
+   "what": "comments asking for an op-amp version for learning"
+  },
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/DMMT3904W.pdf",
+   "what": "adjacent-die pair, VBE match 1 mV typ 2 mV max, 625 C/W junction to ambient"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "thermal",
+  "thermal-isolation",
+  "high-impedance",
+  "sensor-placement",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Thermal gradients are both the product and the enemy: one zone must be isothermal to 0.05 K while another on the same board is heated on purpose.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "+/-15 V",
+ "max_current_A": 0.15,
+ "named_parts": [
+  "DMMT3904W or similar",
+  "2N3904"
+ ],
+ "good_design_must": [
+  "Matched pair placed on the thermal axis of symmetry, far from output stage and heaters, with symmetric copper to both halves",
+  "Heat path from output stage and heaters broken by distance, slots or copper gaps",
+  "Heater current returned rail to rail or by a path that does not share the input reference",
+  "Output devices and package rated for about 0.45 W continuous short plus ambient, with limiting on both polarities",
+  "Output bias spreader thermally tied to the output devices so the heater does not cause runaway",
+  "Unity-gain compensation with margin for 100 pF load and for post plus probe capacitance on the gain node",
+  "Protection for swapped supply leads and for one rail missing",
+  "Labelled post on every internal node, schematic-like silkscreen, all links reachable",
+  "On-board feedback links for a follower and for a gain near 100, so 100 uV reads as about 10 mV"
+ ],
+ "traps": [
+  "Small SOT-23 or TO-92 output devices cooking during a continuous short",
+  "Heater switching current shifting ground by hundreds of microvolts",
+  "Unequal copper or a warm resistor next to one half of the input pair",
+  "Link resistance in the pair's emitters creating offset"
+ ],
+ "left_open": [
+  "topology and number of transistors",
+  "heater type and drive",
+  "thermal separation method",
+  "link style",
+  "compensation value",
+  "closed-loop gain setting"
+ ],
+ "arithmetic": [
+  "2 mV/K x 0.05 K = 100 uV; 2 mV shift needs 1 K between loose transistors",
+  "Short to ground: 15 V x 30 mA = 0.45 W; TO-92 at about 200 C/W would rise 90 K, so a larger package is needed",
+  "2 mV offset pair drifts about 2 mV/300 K = 6.7 uV/K, so a uniform 5 K warm-up is 33 uV, inside 100 uV",
+  "+/-10 V into 2 kOhm is 5 mA, inside 20 mA",
+  "0.5 W heater from 15 V is 33 mA; through 10 mOhm shared ground that is 330 uV",
+  "100 uV at closed-loop gain of 100 is 10 mV, readable on a multimeter; loop gain 500 keeps the error small",
+  "Supply: about 10 mA bias + 30 mA output + 2 x 33 mA heaters, near 0.11 A",
+  "Finite gain: 10 V / 50,000 = 200 uV input-referred, so the 100 uV limit applies to the slow thermal creep, not the immediate loading step"
+ ]
+}

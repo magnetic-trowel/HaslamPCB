@@ -1,0 +1,70 @@
+{
+ "slug": "crt-rgb-osd-mixer-board",
+ "title": "RGB input board for old TVs that keeps the on-screen menus",
+ "domain": "video-display",
+ "idea_id": "video-display-18",
+ "length_band": "short",
+ "summary": "35 x 25 mm board that merges external 75 ohm RGB and blanking with a CRT television's own menu signals ahead of the video processor.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://retrorgb.com/the-a-to-z-of-rgb-modding-a-crt.html",
+   "what": "Opened: mux mod lets OSD and RGB input display together when the menu chip occupies the RGB inputs; importance of common SCART grounds"
+  },
+  {
+   "url": "https://sector.sunthar.com/guides/crt-rgb-mod/rgb-mux.html",
+   "what": "Opened: existing mux board, 75 ohm terminations, chassis-dependent inline resistors, blanking diode and 3 V to 5 V blanking variants"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SCART",
+   "what": "Opened: blanking 0-0.4 V composite, 1-3 V RGB; RGB 0.7 Vpp into 75 ohm"
+  }
+ ],
+ "challenges": [
+  "emi-sensitive",
+  "mechanical-constraint",
+  "surge-esd",
+  "level-shifting",
+  "long-cable"
+ ],
+ "distinct_because": "Trivial circuit, but wire order, ground joining and two sources sharing a mid-line blanking edge decide picture quality inside a flyback-driven chassis.",
+ "size_class": "S",
+ "est_parts": 34,
+ "est_layers": 2,
+ "voltages": "0.7 V video, 1-3 V and 5 V blanking; optional 5 V from the set",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "75 ohm termination per colour at the console side that stays correct with the menu network attached",
+  "Menu colours mixed in at a level comparable to 0.7 V video, without the menu chip loading the console signal when idle",
+  "AC coupling at the outputs to the video processor, large enough to avoid line tilt",
+  "Blanking OR in which neither source loads the other and an unpowered console is not back-fed",
+  "Blanking output options covering about 1 V and 3 V or more, the latter with gain if the console supplies only 1 V",
+  "Ground beside each colour at the cable pads and one deliberate join between cable and chassis ground",
+  "ESD protection of low capacitance on all external lines",
+  "Large anchored wire pads and labelled options inside 35 x 25 mm"
+ ],
+ "traps": [
+  "Diode OR that loses 0.6 V from a 1 V blanking signal and never reaches the threshold",
+  "Blanking pad or track between two colours",
+  "Double termination when the chassis already has its own resistors, giving a dim picture",
+  "ESD parts that clamp or load the video",
+  "Accepting the owner's guess that the dim picture came only from blanking; double termination or loading by the menu network is at least as likely"
+ ],
+ "left_open": [
+  "passive or buffered",
+  "mixing method",
+  "how options are selected",
+  "wire pad order",
+  "where grounds join",
+  "fixing method",
+  "layer count"
+ ],
+ "arithmetic": [
+  "0.7 V into 75 ohm = 9.3 mA peak per colour",
+  "5 V behind an assumed 180 ohm into 75 ohm = 1.47 V, inside the 1-3 V window but short of 3 V for some chips",
+  "1.0 V blanking less a 0.6 V diode drop = 0.4 V, at the off limit",
+  "A 5 V menu output to 0.7 V across about 37.5 ohm needs roughly 19 mA, too much for many menu chips if both ends load the node, so the network needs thought; across 75 ohm alone about 9 mA",
+  "35 x 25 mm = 875 mm2 per side for about 34 small parts plus 14 wire pads"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "falling-drop-flash-delay-trigger",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-08",
+ "length_band": "short",
+ "summary": "Battery box without a microcontroller that senses a falling drop, waits 1-300 ms and closes an isolated 300 V bidirectional flash contact once.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://swannman.github.io/flashtrigger/",
+   "what": "IR beam, 555 delay and flip-flop trigger; ambient light on the phototransistor leaves only a small voltage change when the beam breaks"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Flash_synchronization",
+   "what": "background on camera sync contacts"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "isolation-signal",
+  "high-voltage",
+  "creepage",
+  "long-cable"
+ ],
+ "distinct_because": "A shallow millisecond light dip over ambient light has to set a delay repeatable to 0.2 ms, ending in an isolated contact of unknown polarity and voltage.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "2-4 AA cells, about 2-6.4 V; flash contact 5-300 V either polarity",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Detector stage rejects steady ambient light and is not falsely tripped by 100/120 Hz ripple while passing a 1-2 ms partial dip",
+  "Trigger edge definition keeps jitter well under 0.2 ms",
+  "Delay ratiometric or on a regulated rail so it does not move with battery voltage, with a low-leakage timing capacitor",
+  "Knob usable over 300:1, by a taper, range or similar measure",
+  "Single-shot latch reset only by Arm, defined state at power-up and insensitive to further beam breaks",
+  "Isolated bidirectional output switch rated above 300 V, 400 V or more preferred, that also closes a weak 5 V sync input",
+  "Switch withstands the trigger capacitor pulse",
+  "Isolation and creepage kept through the output connector, clear of knobs and sensor plugs",
+  "Average current allows 20 hours on the chosen cells"
+ ],
+ "traps": [
+  "Threshold set in absolute volts so the modelling lamp hides the dip",
+  "A triac or opto whose drop or minimum current fails with a 5 V flash",
+  "Output pulse at power-on",
+  "Flash burst or trigger spike coupling into the latch"
+ ],
+ "left_open": [
+  "number of cells and regulator",
+  "ambient light rejection method",
+  "delay circuit and knob law",
+  "output switch type",
+  "board outline and connectors"
+ ],
+ "arithmetic": [
+  "v = sqrt(2 x 9.81 x 0.30) = 2.43 m/s",
+  "4 mm / 2.43 m/s = 1.65 ms shading time through a narrow beam",
+  "0.2 ms x 2.43 m/s = 0.49 mm",
+  "0.2 ms of 300 ms = 0.07 % short-term repeatability",
+  "2000 mAh AA / 20 h = 100 mA allowance; 20 mA emitter plus about 10 mA circuit gives over 60 h",
+  "0.1 uF at 300 V = 4.5 mJ per shot; trigger capacitance and flash voltages are engineering estimates"
+ ],
+ "title": "Drop-triggered delay box for flash photography"
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "cubesat-star-tracker-camera",
+ "title": "Star tracker camera and processor for a 3U satellite",
+ "domain": "space-highalt",
+ "idea_id": "space-highalt-09",
+ "length_band": "long",
+ "audience": "education",
+ "summary": "Single-board star tracker with global-shutter sensor behind a 16 mm lens, ECP5 FPGA, frame memory and RS-422 attitude output for a 3U satellite.",
+ "sources": [
+  {
+   "url": "https://www.nasa.gov/smallsat-institute/sst-soa/guidance-navigation-and-control/",
+   "what": "8 arcsec pointing knowledge as state of the art for small star trackers"
+  },
+  {
+   "url": "https://github.com/oresat/oresat-star-tracker",
+   "what": "student satellite star tracker built from a custom camera and embedded computer"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "low-noise-analog",
+  "thermal-isolation",
+  "mipi",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "Faint-star imaging on the same 80 mm board as the FPGA, in vacuum, where heat gradients, supply noise and board flex all become pointing error.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 6,
+ "voltages": "4.75-5.25 V in; 3.3, 2.5/2.8, 1.8, 1.2, 1.1 V rails",
+ "max_current_A": 0.7,
+ "named_parts": [
+  "AR0144",
+  "Lattice ECP5"
+ ],
+ "good_design_must": [
+  "Pixel-array centre, not package centre, on the lens axis and hole pattern",
+  "Clean, separately filtered or regulated sensor analog supply",
+  "FPGA and converters away from the sensor with a thermal break, and copper paths to corner mounts",
+  "Memory of at least 16 MB, routable with the chosen FPGA package",
+  "Golden and working configuration images with hardware protection of the golden one and automatic fallback",
+  "Per-rail or board-level current monitoring with autonomous power cycling, plus a watchdog independent of the FPGA",
+  "Inrush and sequenced start below 700 mA",
+  "No electrolytics, no LEDs in view, barrel mounting face flat and clear of parts, nothing tall or shiny around it"
+ ],
+ "traps": [
+  "Centring the lens on the sensor package",
+  "FPGA heat reaching one side of the sensor through continuous copper",
+  "Latch-up protection powered or controlled by the part it protects",
+  "Simultaneous rail start and bulk capacitance tripping the 5 V supply"
+ ],
+ "left_open": [
+  "memory type",
+  "parallel or MIPI sensor link",
+  "supply split",
+  "latch-up scheme",
+  "connector types",
+  "bolt pattern of the barrel",
+  "layer count up to six",
+  "lens position on the board"
+ ],
+ "arithmetic": [
+  "3 um / 16 mm = 187.5 urad = 38.7 arcsec per pixel; field 3.84/16 and 2.4/16 = 13.7 x 8.6 deg",
+  "About 2900 stars to magnitude 5.5 over 41253 deg2, x 118 deg2 = 8 on average, 3-4 in sparse regions",
+  "0.2 pixel = 7.7 arcsec per star; averaged over 4 stars 3.9 arcsec, leaving room for systematic error in 10",
+  "Magnitude 5.5, 8 mm aperture, 0.1 s, 50 % QE, 80 % lens: about 500 electrons over roughly 9 pixels",
+  "0.1 deg/s x 0.1 s = 36 arcsec, about one pixel of smear",
+  "1280 x 800 x 12 bit = 1.54 MB; 8 frames = 12.3 MB; 4 frames/s = 6.1 MB/s",
+  "1.54 MB at 921.6 kbaud 8N1 = 16.7 s",
+  "1.5 W / 5 V = 0.3 A average against a 0.7 A trip",
+  "1 ms at 0.1 deg/s = 0.36 arcsec",
+  "AR0144 mono CSP showed 40 in stock and LFE5U-25F BG256 industrial 728; the brief lets the team place the sensor",
+  "Roll: 7.7 arcsec / (rms off-axis 4.7 deg = 0.082 rad x sqrt 4) = 47 arcsec, 55 with 3 stars, inside 80"
+ ]
+}

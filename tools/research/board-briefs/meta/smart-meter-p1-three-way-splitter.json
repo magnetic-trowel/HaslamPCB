@@ -1,0 +1,69 @@
+{
+ "slug": "smart-meter-p1-three-way-splitter",
+ "title": "Three readers on one smart-meter port",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-18",
+ "length_band": "terse",
+ "summary": "Firmware-free, isolated one-to-three splitter for the Dutch and Belgian P1 meter port, with reader power from USB-C.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.netbeheernederland.nl/sites/default/files/2024-02/dsmr_5.0.2_p1_companion_standard.pdf",
+   "what": "Opened: RJ12 pins, open-collector inverted data, 115200 8N1, request 4.0-5.5 V at 4-10 mA and never pulled low, reader sink limit 5 mA, 250 mA supply"
+  },
+  {
+   "url": "https://www.fluvius.be/sites/fluvius/files/2019-07/1901-fluvius-technical-specification-user-ports-digital-meter.pdf",
+   "what": "Opened: Belgian port follows DSMR 5.0.2 P1"
+  },
+  {
+   "url": "https://github.com/basilfx/DSMR-Splitter",
+   "what": "Opened: splitter with a processor; explains the shared data-request problem and that older meters need external 5 V"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "level-shifting",
+  "surge-esd"
+ ],
+ "distinct_because": "Request signals are combined and data fanned out across an isolation barrier whose meter side may have no power of its own.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V USB-C; small isolated 5 V on the meter side",
+ "max_current_A": 0.8,
+ "named_parts": [
+  "RJ12 connectors",
+  "USB-C"
+ ],
+ "good_design_must": [
+  "Meter side works with pin 1 empty, for instance from a small isolated 5 V supply fed by USB",
+  "No more than 5 mA pulled through the meter's data output, low level at most 1.0 V",
+  "Request driven to 4.0-5.5 V at up to 10 mA and released to high impedance, never pulled low",
+  "Any-reader request logic, with each data output gated by its own request",
+  "Isolator fast and symmetrical enough for 8.7 us bits through the whole chain; no baud rate assumed, since old meters are slower",
+  "Correct net polarity: every output inverted and open collector like the meter",
+  "Per-port current limit so a short on one 5 V output leaves the others running",
+  "USB-C sink resistors, isolation gap kept clear of copper, ESD protection on every port"
+ ],
+ "traps": [
+  "Powering the meter-side optocoupler from the meter's 5 V only",
+  "Slow phototransistor coupler with a weak pull-up that smears 115,200 baud",
+  "Joining meter ground to USB ground through a connector shield or LED",
+  "Isolated converter powering or back-feeding the meter's own 5 V pin"
+ ],
+ "left_open": [
+  "how the meter side is powered",
+  "type of isolator",
+  "logic family",
+  "per-port protection method",
+  "isolation voltage target",
+  "behaviour with a charger that advertises too little current",
+  "5 V drop from charger to reader port (the meter standard gives 4.9 V minimum, a USB source can be 4.75 V)"
+ ],
+ "arithmetic": [
+  "3 x 250 mA = 750 mA plus under 100 mA for the board, about 0.85 A peak, so a 1.5 A or 3 A USB-C source is suitable",
+  "1 / 115200 = 8.7 us per bit",
+  "Meter side: 10 mA request + 5 mA data = 15 mA at 5 V = 75 mW, easy for a small isolated converter",
+  "Meter port alone gives 250 mA for all, one third of what three readers may take"
+ ]
+}

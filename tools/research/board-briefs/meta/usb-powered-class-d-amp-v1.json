@@ -1,0 +1,91 @@
+{
+ "slug": "usb-powered-class-d-amp-v1",
+ "title": "USB speaker amplifier for music practice rooms (20 V USB PD, 2 x 10 W)",
+ "domain": "families",
+ "summary": "Stereo USB audio class-D amplifier, 2 x 10 W into 4 ohm, powered at 20 V from a USB PD charger through a second USB-C socket.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm2706c.pdf",
+   "what": "USB audio DAC: bus-powered from 4.35-5.25 V, 100/500 mA power declaration, suspend flag, 32/44.1/48 kHz 16 bit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "USB current classes (500 mA, 1.5 A, 3 A at 5 V), inrush limit, and the PD power rules that place 20 V on supplies above 45 W"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3118d2.pdf",
+   "what": "4.5-26 V stereo class-D: 0.1 % THD at 25 W, 102 dB SNR, over 90 % efficiency, LC versus ferrite output filtering"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "usb-pd",
+  "usb-fs",
+  "thermal",
+  "mixed-signal",
+  "emi-source"
+ ],
+ "distinct_because": "20 V bridge edges and 2.2 A peaks sit beside USB audio whose ground is joined to a second, noisy mains charger.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5-20 V USB PD in (19-21 V nominal contract); 5 V, 3.3 V",
+ "max_current_A": 2.3,
+ "named_parts": [],
+ "good_design_must": [
+  "PD sink controller requests 20 V, and the design detects which contract it got and limits output on 5 or 9 V",
+  "All parts on the PD input are rated for at least 25 V with margin for hot-plug ringing; attach capacitance respects the PD sink limit",
+  "The audio path tolerates charger ground current between the two USB shields/grounds (differential, digital or isolated crossing)",
+  "Both outputs are bridge-tied, floating, with an LC filter whose inductors do not saturate at 2.3 A peak",
+  "Bridge decoupling sits at the amplifier supply pins and its return current does not cross the DAC or volume circuit",
+  "USB D+/D- are routed as a short 90 ohm differential pair with ESD protection at the socket",
+  "Amplifier is held muted through power-up, enumeration, suspend and unplug",
+  "Both USB sockets mid rear edge with speaker terminals either side; knob at the left end of the front edge, LED mid front edge; within 90 x 45 mm",
+  "Amplifier thermal pad has a copper and via path adequate for about 2.7 W in an unvented box"
+ ],
+ "traps": [
+  "Requesting 20 V on the computer port or connecting the two VBUS lines together",
+  "25 V parts omitted: 6.3 or 16 V capacitors left on the 20 V rail",
+  "Ferrite beads alone as output filter at 20 V with 2 m leads",
+  "Ground current between charger and computer flowing through the audio reference"
+ ],
+ "length_band": "medium",
+ "idea_id": "usb-powered-class-d-amp-v1",
+ "left_open": [
+  "USB audio chip or MCU",
+  "amplifier and digital or analog input",
+  "output filter type",
+  "potentiometer, encoder or digital volume",
+  "how power is limited on a weak port",
+  "PD sink controller",
+  "whether to isolate USB data"
+ ],
+ "arithmetic": [
+  "10 W into 4 ohm = 6.32 Vrms, 8.94 V peak, 2.24 A peak per channel; available from 20 V with over 10 V headroom; 10 W / 2 W = 5x, +7 dB",
+  "Input: 20 W / 0.88 = 22.7 W plus 0.5 W electronics = 23.2 W, 1.16 A at 20 V; inside 65 W (3.25 A)",
+  "PD power rules put 20 V only on supplies above 45 W, hence the 65 W charger; a computer port at 5 V 3 A gives 15 W, too little",
+  "Fallback: into 4 ohm 5 V gives about 2.5 W, and 9 V about 8 W by voltage; charger power also limits (15 W at 5 V); 15 V would still reach 10 W (8.94 V peak), so the brief asks for quieter play only at 5 or 9 V",
+  "Hiss: 100 uV is 96 dB below 6.32 V; fits 16 bit (98 dB) and a 102 dB amplifier; still about 3 dB SPL at 0.5 m",
+  "Heat: 2.7 W amplifier + about 0.3 W = 3 W worst-case sine; 0.2 W/K box gives about 15 K rise, 50 C inside; music averages far less",
+  "Speaker rating 15 W still covers 10 W",
+  "Rear edge 90 mm: two USB-C 18 mm + two terminals 22 mm = 40 mm"
+ ],
+ "family": "usb-powered-class-d-amp",
+ "changed": "Output 2 W -> 10 W per channel (5x), so power comes from USB PD at 20 V. Dependent: a computer port gives 5 V only, so a second USB-C power socket is added; weak-source text now describes chargers with only 5 or 9 V; charger noise and second ground added; thump sentence covers either cable; rear edge lists two sockets; stated use is louder.",
+ "expected_effect": [
+  "PD sink controller and input rated above 21 V",
+  "second USB-C socket on the rear edge",
+  "20 V class-D stage with a real LC output filter (four power inductors) in place of a 5 V filterless or bead-filtered part",
+  "step-down supply for the electronics",
+  "copper and vias under the amplifier for about 3 W",
+  "wider output and supply copper for 2.2 A peaks"
+ ],
+ "should_not_change": [
+  "board envelope",
+  "USB audio function",
+  "knob and LED positions",
+  "speaker terminals either side of the USB sockets",
+  "noise and distortion targets"
+ ]
+}

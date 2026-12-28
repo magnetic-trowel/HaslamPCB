@@ -1,0 +1,78 @@
+{
+ "slug": "cooled-apd-photon-counting-head",
+ "title": "Single-photon counting head for a teaching optics lab",
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-15",
+ "length_band": "long",
+ "summary": "Self-contained actively quenched silicon SPAD head with thermoelectric cooling, adjustable bias and dead time, and a 50 ohm TTL output.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Single-photon_avalanche_diode",
+   "what": "Opened: active versus passive quenching, afterpulsing, saturation"
+  },
+  {
+   "url": "https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/lcd/sap-series.pdf",
+   "what": "Opened: SAP500T8 breakdown, 0.35 V/C, 3.3 pF, TEC 1.98 V/1.4 A max, 200 uA and 60 mW limits, -18 C at 22 C ambient, dark count curves"
+  },
+  {
+   "url": "https://arxiv.org/pdf/1004.0441v3",
+   "what": "Opened: measured SAP500 behaviour, 12 V quench step, about 2 V undervoltage, 9 ns quench, 22.5 mV threshold, 0.9 us passive recovery, jitter"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "photodiode",
+  "high-voltage",
+  "thermal",
+  "emi-sensitive",
+  "mixed-signal"
+ ],
+ "distinct_because": "The node that carries a nanosecond millivolt-level avalanche signal is the same one that is actively slewed 12 V or more, with total charge limited to protect the diode.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12 V in; 95-145 V bias; about 12-15 V quench; 5 V and 3.3 V logic; 0-1.98 V TEC",
+ "max_current_A": 1.4,
+ "named_parts": [
+  "Laser Components SAP500T8"
+ ],
+ "good_design_must": [
+  "Fast comparator with total sense-to-quench delay in the order of 10 ns and an adjustable or well-set threshold near 20 mV",
+  "Blanking or balanced sensing so quench and reset edges do not retrigger; one output pulse per avalanche",
+  "Quench swing of at least overvoltage plus about 2 V (12 V or more at the diode)",
+  "Low added capacitance at the sense/quench node",
+  "TEC drive limited in hardware below 1.98 V and 1.4 A, with thermistor loop to 0.1 C and filtering so ripple stays out of the sensing node",
+  "Bias 95-145 V, filtered and stable to 50 mV, current limited so average diode current stays under 200 uA in full light with automatic recovery",
+  "50 ohm driver giving valid TTL into a terminated 3 m cable",
+  "Creepage and spacing for 145 V plus overshoot, and a buffered or divided high-voltage test point",
+  "Electronics heat kept off the detector front plate"
+ ],
+ "traps": [
+  "Comparator re-triggering on its own reset edge, which looks like afterpulsing",
+  "Allowing unlimited count rate so lit-room operation exceeds 200 uA or 60 mW",
+  "Driving the TEC from a 5 V rail without a hard limit",
+  "Multimeter loading of the bias test point shifting the overvoltage"
+ ],
+ "left_open": [
+  "Quench topology and which diode terminal is sensed",
+  "Dead-time generator",
+  "Linear or switching TEC drive",
+  "Bias converter type and overload method",
+  "Whether bias is inhibited until the detector is cold",
+  "Threshold adjustment",
+  "Whether bias tracks temperature",
+  "Thermistor scaling: the datasheet gives no resistance or curve, so the set-point network must be easy to rescale"
+ ],
+ "arithmetic": [
+  "Breakdown at -15 C: 125 - 0.35 x 37 = 112 V; with samples from about 115 to 125 V and 2-8 V overvoltage the need is about 104 to 133 V plus margin, covered by 95-145 V",
+  "Quench step: 8 V + 2 V undervoltage = 10 V, 12 V with margin",
+  "Charge per avalanche: 8 V x about 6 pF = 48 pC plus conduction during delay (about 10 ns x 10 mA = 100 pC), about 150 pC; at 1 Mcps that is 150 uA and about 18 mW, inside 200 uA and 60 mW",
+  "At the 50 ns dead-time ceiling (20 Mcps) the same charge would give 3 mA and 0.36 W, hence the overload requirement",
+  "1 Mcps x 50 ns = 5 % dead-time loss",
+  "0.1 C x 0.35 V/C = 35 mV, consistent with the 50 mV bias stability",
+  "TEC maximum 1.98 V x 1.4 A = 2.8 W; at 80 % conversion 3.5 W, plus about 2 W for the rest, is 5.5 W of the 12 W adapter. The idea note's 1 W cooler figure was too low",
+  "Datasheet reaches -18 C at 22 C ambient, so -15 C leaves only a few degrees for heatsink rise",
+  "Passive recovery constant about 0.9 us measured in the arXiv paper"
+ ]
+}
