@@ -599,9 +599,29 @@ def input_allowance(report, absolute):
     return {} if absolute else (report or {})
 
 
+def burnt(board, inp, timeout):
+    """Connections of `board` whose copper burns at its planned current (haslam.physics.burnt), which the rank counts as
+    open; 0, and said, when it could not be checked. In haslam's own Python: this file is stdlib only."""
+    out = Path(board).parent / "burnt.json"
+    out.unlink(missing_ok=True)
+    cmd = [os.environ.get("HASLAM_DIAGNOSE_PY") or sys.executable, "-m", "haslam.physics.burnt", str(board),
+           "--design", str(inp), "--json", str(out)]
+    try:
+        subprocess.run(cmd, capture_output=True, timeout=max(60, timeout), env=_haslam_env())
+        got = json.loads(out.read_text())
+    except (subprocess.TimeoutExpired, OSError, ValueError) as exc:
+        log(f"burnt connections of {Path(board).name} not checked: {type(exc).__name__}")
+        return 0
+    if got.get("unchecked") or got.get("unresolved"):
+        log(f"burnt connections of {Path(board).name} not checked: {got.get('unchecked') or got['unresolved']}")
+    for b in got["burnt"]:
+        log(f"burnt in {Path(board).name}: {b['net']} {b['amps']} A, {b['rise_c']} K at ({b['x']}, {b['y']}) {b['layer']}")
+    return len(got["burnt"])
+
+
 def judge(board, inp, base, timeout, placement=False, base_pairs=(), assembly=False):
     """Rank key (lower is better, haslam.rank.board_rank) in the harness's order: legal, clean, then fewer
-    unconnected, then fewer DRC errors beyond the input's own (per type). With `placement`, parts outside the
+    unconnected or burnt, then fewer DRC errors beyond the input's own (per type). With `placement`, parts outside the
     outline, or parts on top of each other that the input (`base_pairs`) does not already have,
     make it illegal; the last field counts both. None when there is no board."""
     d = drc(board, inp, timeout)
@@ -624,7 +644,7 @@ def judge(board, inp, base, timeout, placement=False, base_pairs=(), assembly=Fa
         if not checks["clear"]:
             log(f"assembly conflicts in {board.name}: {json.dumps(checks)}")
             out += 1
-    return RANK.board_rank(d["unconnected"], new, out)
+    return RANK.board_rank(d["unconnected"], new, out, burnt(board, inp, timeout))
 
 
 def charge_env(info):
@@ -954,7 +974,7 @@ def diagnose_attempts(done, inp, until, lanes, budget_s=DIAGNOSE_S):
     for info in done:
         if info.get("rank") is None or not Path(info["out"]).exists():
             continue
-        if info["rank"][2] == 0:     # rank: haslam.rank.board_rank, [2] the unconnected count
+        if info["rank"][2] == 0:     # rank: haslam.rank.board_rank, [2] the open count
             info["diagnosis"] = dict(skipped="nothing open")
             continue
         todo.append(info)

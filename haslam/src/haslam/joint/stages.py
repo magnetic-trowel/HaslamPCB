@@ -1526,6 +1526,16 @@ class HaslamStages:
             card.unconnected = card.errors = card.placement_errors = 10 ** 6    # 0 of these would rank it legal
             card.checked["drc"] = False
             notes.append(f"drc failed: {rep['error']}")
+        else:
+            try:
+                from haslam.physics import burnt
+                got = burnt.check(staged, board_path=self.input)
+                card.burnt = got["burnt"]
+                if got.get("unchecked") or got["unresolved"]:
+                    notes.append(f"burnt connections not checked: {got.get('unchecked') or got['unresolved']}")
+            except Exception as e:  # noqa: BLE001 - the ranked judge stands on DRC without it, and says so
+                self.log(f"burnt connections not checked: {type(e).__name__}: {e}")
+                notes.append(f"burnt connections not checked: {type(e).__name__}: {e}")
         rc = {}
         brief = self.brief
         if brief is None:

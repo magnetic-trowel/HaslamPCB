@@ -4,7 +4,8 @@
 
 A Scorecard holds what KiCad and the routed-physics recheck say about a board:
 - legality: placement errors (exact check of the poses; KiCad's placement-type DRC errors);
-- completion: KiCad's unconnected items; DRC: error-level violations (library-environment
+- completion: KiCad's unconnected items, and the connections whose copper burns at its planned current
+  (`burnt`, haslam.physics.burnt), which count as open (user decision, 2026-12-28); DRC: error-level violations (library-environment
   checks excluded, as haslambench);
 - physics: per module the routed utilization u = value / allocation (critical_recheck), and
   their sum, each capped at U_CAP, a module without a value counted at U_MISSING (reported only:
@@ -66,6 +67,7 @@ class Scorecard:
     worst_rail_mohm: float | None = None
     track_length_mm: float | None = None             # total copper track length (efficiency, reported)
     vias: int | None = None                          # via count (efficiency, reported)
+    burnt: list = field(default_factory=list)        # connections that burn at their planned current (haslam.physics.burnt)
     note: str = ""
     checked: dict = field(default_factory=lambda: dict(drc=True, physics=True, brief=True))
 
@@ -78,12 +80,17 @@ class Scorecard:
         return self.placement_errors == 0
 
     @property
+    def open(self):
+        """Connections that do not work: unconnected or burnt."""
+        return self.unconnected + len(self.burnt)
+
+    @property
     def clean(self):
-        return self.placement_errors == 0 and self.unconnected == 0 and self.errors == 0
+        return self.placement_errors == 0 and self.open == 0 and self.errors == 0
 
     def key(self):
         """Lower is better, lexicographically."""
-        return (self.placement_errors, self.unconnected + self.errors, self.unconnected, round(self.physics, 6))
+        return (self.placement_errors, self.open + self.errors, self.open, round(self.physics, 6))
 
     def reported(self):
         """(unconnected, errors, physics, flagged) as reported: None for what was not checked."""
@@ -102,7 +109,7 @@ class Scorecard:
                     flagged=flagged, place_terms=None if self.place_terms is None else round(self.place_terms, 4),
                     worst_rail_mohm=self.worst_rail_mohm,
                     track_length_mm=None if self.track_length_mm is None else round(self.track_length_mm, 2),
-                    vias=self.vias, **({"method": self.method} if self.method else {}),
+                    vias=self.vias, **({"burnt": list(self.burnt)} if self.burnt else {}), **({"method": self.method} if self.method else {}),
                     checked=dict(self.checked), note=self.note or None)
 
 
@@ -128,9 +135,9 @@ def physics_change(old, new):
 
 
 def card_rank(c):
-    """A card's rank (haslam.rank.board_rank): placement errors, unconnected items, DRC errors."""
+    """A card's rank (haslam.rank.board_rank): placement errors, open and burnt connections, DRC errors."""
     from haslam.rank import board_rank
-    return board_rank(c.unconnected, c.errors, c.placement_errors)
+    return board_rank(c.unconnected, c.errors, c.placement_errors, len(c.burnt))
 
 
 def _rank_text(c, rank):
@@ -195,8 +202,8 @@ def physics_guard(old, new, phys_tol=0.005, phys_slack=0.10, eff_tiebreak=False,
     no longer track."""
     if new.placement_errors > old.placement_errors:
         return False, f"legality worse ({old.placement_errors} -> {new.placement_errors} placement errors)"
-    if new.unconnected > old.unconnected:
-        return False, f"completion dropped ({old.unconnected} -> {new.unconnected} unconnected)"
+    if new.open > old.open:
+        return False, f"completion dropped ({old.open} -> {new.open} open)"
     if new.errors > old.errors:
         return False, f"DRC errors rose ({old.errors} -> {new.errors})"
     # physics on the modules both boards measured, and only when measured the same way: the
@@ -205,8 +212,8 @@ def physics_guard(old, new, phys_tol=0.005, phys_slack=0.10, eff_tiebreak=False,
     p0, p1, opened, _ = physics_change(old, new)
     if opened:
         return False, f"modules opened ({', '.join(opened)})"
-    k0 = (old.placement_errors, old.unconnected + old.errors, old.unconnected)
-    k1 = (new.placement_errors, new.unconnected + new.errors, new.unconnected)
+    k0 = (old.placement_errors, old.open + old.errors, old.open)
+    k1 = (new.placement_errors, new.open + new.errors, new.open)
     scale = max(1.0, abs(p0))
     if k1 < k0:
         if k1 == (0, 0, 0):

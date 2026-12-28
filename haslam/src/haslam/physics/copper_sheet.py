@@ -139,7 +139,8 @@ def _triangles(poly, pitch, adaptive=False):
 
 
 def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pitch=0.25, z=None, *, electrical_only=False, adaptive=False, loss_map=False):
-    """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm."""
+    """Unit RMS response. films is layer -> heat loss W/(mm² K), z in mm. A film may instead be an object with
+    at(width_mm) -> heat loss, and top, the width it is constant from: narrow copper sheds more per area."""
     if loss_map and not electrical_only and (loss_map not in _REVIEW_MAPS or hz):
         raise ValueError("loss_map requires electrical_only")
     ts = tuple(
@@ -163,7 +164,7 @@ def evaluate(net, tracks, vias, pads, fills, inj, t_of, board_h, films, hz=0, pi
     if len({p[0] for p in ps}) != len(ps):
         from collections import Counter
         repeated = {k for k, count in Counter(p[0] for p in ps).items() if count > 1}
-        if loss_map:
+        if loss_map and loss_map not in _REVIEW_MAPS:
             raise Unsupported("duplicate pad tokens")
         # A terminal the plan drives through several lands of one number (a fuse clip, a battery terminal, a
         # transistor's tab and pins) is one piece of the part's metal, far thicker than the copper: its lands
@@ -297,7 +298,8 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
             if np.any(labels[ix] >= 0):
                 raise Unsupported("overlapping contacts")
             labels[ix] = i
-            sinks.append((i, h * g.area))
+            sinks.append((i, (h.at(_local_width(sh.union_all([metal, g]), sh.get_coordinates(g.centroid), h.top))[0]
+                              if hasattr(h, "at") else h) * g.area))
         free = labels < 0
         labels[free] = n + np.arange(free.sum())
         n += free.sum()
@@ -316,6 +318,9 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
         base = (grad @ grad.transpose(0, 2, 1)) * area[:, None, None]
         geometry = None if electrical_only and not loss_map else (
             tri if loss_map in ('closed', 'review_triangles') else tri.mean(axis=1))
+        if hasattr(h, "at") and not electrical_only:
+            whole = sh.union_all([metal] + [g for _, g in contacts])
+            h = h.at(_local_width(whole, tri.mean(axis=1), h.top))[:, None]
         blocks.append((ix, base, area, grad, geometry, layer, t, h))
         del tri, d, ids, labels, pts, tree
     if merged:
@@ -334,6 +339,23 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
     if not blocks:
         raise Unsupported("empty mesh")
     return nodes, n, blocks, barrels, sinks, layers, depths
+
+
+def _local_width(metal, points, top):
+    """Width of the copper at each point: the diameter of the largest disc in the copper that covers it, in steps of
+    sqrt(2) down from `top` (the middle of its step, so within 19 %)."""
+    out, left, w, mid = np.full(len(points), top), np.arange(len(points)), top, 1.0
+    at = sh.points(points)
+    while len(left):
+        core = metal.buffer(-w / 2)
+        fits = np.zeros(len(left), bool) if core.is_empty else sh.dwithin(core, at[left], w / 2 * (1 + 1e-6))
+        out[left[fits]] = w * mid
+        left = left[~fits]
+        w, mid = w / math.sqrt(2), 2 ** .25
+        if w < 1e-3:                    # a corner: no disc reaches it, its neighbours' width is not far off
+            out[left] = w
+            break
+    return out
 
 
 @lru_cache(maxsize=64)

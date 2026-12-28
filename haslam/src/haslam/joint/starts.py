@@ -77,7 +77,7 @@ def card_of(rep):
     return Scorecard(placement_errors=f.get("placement_errors") or 0, unconnected=f["unconnected"], errors=f["errors"],
                      errors_by_type=f.get("errors_by_type") or {}, modules=f.get("modules") or {},
                      flagged=f.get("flagged") or [], method=f.get("method") or "", track_length_mm=f.get("track_length_mm"),
-                     vias=f.get("vias"), checked=f.get("checked") or {})
+                     vias=f.get("vias"), burnt=f.get("burnt") or [], checked=f.get("checked") or {})
 
 
 def best_of(starts):
@@ -134,7 +134,7 @@ def is_clean(s, inp, log):
 
 def _judge(s, inp, log):
     c = s.get("card")
-    if c is None or c.unconnected:
+    if c is None or c.open:
         return False
     if c.clean:
         return True

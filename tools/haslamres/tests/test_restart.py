@@ -749,7 +749,7 @@ def test_without_diagnose_no_diagnosis_runs_and_the_free_records_stay(tmp_path, 
     """--diagnose is off by default: no haslam.route.blocked runs (it would cost up to DIAGNOSE_S of work per attempt
     with opens), while every attempt still has its trace and ledger and the run its cpu_total_s."""
     bad = tmp_path / "must-not-run"
-    bad.write_text("#!/bin/sh\ntouch \"$0.ran\"\nexit 1\n")
+    bad.write_text('#!/bin/sh\ncase "$*" in *haslam.route.blocked*) touch "$0.ran";; esac\nexit 1\n')
     bad.chmod(0o755)
     monkeypatch.setenv("HASLAM_DIAGNOSE_PY", str(bad))
     att = f"""echo '{LEDGER}'; echo '{{"status": "routed"}}'; echo '(kicad_pcb OPEN=2)' > @OUT@"""

@@ -697,6 +697,7 @@ Use: `grep -i '<term>' docs/SUBJECTS.md`. The first link is the likeliest main d
 - bump assignment: [routing/cross-domain-routing-transplants#other-physical-design-domains](topics/routing/cross-domain-routing-transplants.md#other-physical-design-domains)
 - Bundle: [placement/llm-relations#physics-against-relations-who-keeps-full-weight](topics/placement/llm-relations.md#physics-against-relations-who-keeps-full-weight); [ideas/original/system-loop#s1-corridor-contract-between-placement-and-routing--novel-combination](ideas/original/system-loop.md#s1-corridor-contract-between-placement-and-routing--novel-combination)
 - buried HV: [physics/hv-and-manufacturing-physics](topics/physics/hv-and-manufacturing-physics.md); [ideas/physics-first/thermal-hv-mfg](ideas/physics-first/thermal-hv-mfg.md)
+- burnt: [code physics/burnt.py](../haslam/src/haslam/physics/burnt.py) Burnt connections of a routed board: copper that the current it is planned to carry heats past what the ...
 - bury the victim: [ideas/physics-first/lens-sy#c-nodes-and-loops-once-the-plane-breaks-duality](ideas/physics-first/lens-sy.md#c-nodes-and-loops-once-the-plane-breaks-duality)
 - bus: [code stage/bus.py](../haslam/src/haslam/stage/bus.py) Joint signal escape selection over existing chains and alternative chords
 - bus detector: [research/routing/bus-yardstick-2611](research/routing/bus-yardstick-2611.md) (2026-11)

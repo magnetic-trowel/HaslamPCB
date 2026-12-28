@@ -311,7 +311,7 @@ class JointLoop:
         stop = None
         it = 0
         while True:
-            if best_card.unconnected == 0 and best_card.errors == 0 and best_card.placement_errors == 0 \
+            if best_card.clean \
                     and not best_card.flagged:
                 stop = "clean, nothing flagged" if best_card.checked.get("physics", True) else \
                     "clean, physics not checked"
@@ -398,7 +398,7 @@ class JointLoop:
             elif o["exhaust_repeats"] and not win.parts:
                 # a re-route-only window (no part may move) that gives back exactly what its last try gave cannot do
                 # better by trying again: exhaust it for this cycle (olimex-esp32-c5-evb: 7 identical 35 s tries)
-                sig = (card.unconnected, card.errors, round(card.physics, 4))
+                sig = (card.unconnected, len(card.burnt), card.errors, round(card.physics, 4))
                 if last_sig.get(base0.key) == sig:
                     tries[base0.key] = max_att
                 last_sig[base0.key] = sig
