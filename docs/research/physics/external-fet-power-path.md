@@ -85,8 +85,11 @@ Not settled: three seeds per arm on one board show the width gain, not whether c
 
 - **Vias for the current** (`route/copper_opt.py` `_arrays`, `barrels_for`, `_bearers`). On two of three layouts of the reference charger the 15 A rail changed layer through one 0.3 mm via. Rows of parallel vias were tried only where exactly two track ends met, at most four, not at all on a net with two vias close together, and no site was allowed through another net's plane when that net could not be solved. Now the sites come from the copper that both layers share around a loaded via, the count from its current (`critical_physics.vias_needed`), and the sheet solve prices each row with the holes it cuts. A rejected via takes along only the widened tracks its land needs.
 - **Repeated pad numbers** (`physics/copper_sheet.py`). The lands of one driven terminal (a fuse clip, a battery terminal, a transistor's tab) share a node; they left the net unsolved, so the heaviest nets got no copper search.
+- **A solder mask aperture is no copper** (`stage/converter.py` `layout_pads`). A footprint's mask-only pads (no number, no net, no drill, no copper layer) over a FET's drain tab counted as foreign copper on the tab, and the converter stage found no switching layout at all: 0 of 8 seeds on the reference charger, 6 of 8 without them.
 
 Corpus, plan only (1500 boards, 32 with an external-FET cell), main 8ecb35f0 against this branch at 1acc5c09: 123 boards changed (rails on 96, planned currents on 98, width need on 87); boards without a plan 5 → 1, none new.
+
+Corpus, copper search on finished boards (49 boards, the same routed input; 1acc5c09 with the two crash fixes against 7c269fb7): 10 nets with less loss, none with more, 321 unchanged; copper loss 13.7 → 12.8 W; DRC unchanged on every board; nets over a limit 46 → 46. On the charger the 15 A rail falls from 837 to 279 mW on one layout, which now meets its limits, and from 1023 to 744 mW on another, which does not yet.
 
 ### Loop inductance: two solvers, one value
 
