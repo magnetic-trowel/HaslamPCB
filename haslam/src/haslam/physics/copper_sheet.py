@@ -91,6 +91,22 @@ def _axis(start, stop, pitch, features):
     return edges[:-1], edges[1:]
 
 
+def _local(poly, left, right, bottom, top, cells):
+    """The copper near each cell. An overlay costs in proportion to the vertices of both shapes, so clipping
+    every cell against a whole plane is quadratic in its detail. Tiles of about sqrt(cells) a side, on the
+    cells' own grid lines, leave each cell only its neighbourhood and the clipped cell the same."""
+    row, col = np.divmod(cells, len(left))
+    across, up = math.isqrt(len(left) - 1) + 1, math.isqrt(len(bottom) - 1) + 1
+    tile, of = np.unique(np.c_[row // up, col // across], axis=0, return_inverse=True)
+    y, x = tile[:, 0] * up, tile[:, 1] * across
+    near = sh.box(left[x], bottom[y], right[np.minimum(x + across, len(left)) - 1],
+                  top[np.minimum(y + up, len(bottom)) - 1])
+    near = sh.intersection(near, poly)
+    for i in np.flatnonzero(sh.get_type_id(near) == 7):  # An edge along the tile's side comes along as a line.
+        near[i] = sh.MultiPolygon([g for g in near[i].geoms if g.geom_type == "Polygon"])
+    return near[of.ravel()]
+
+
 @lru_cache(maxsize=16)
 def _triangles(poly, pitch, adaptive=False):
     """Clip to a common grid before triangulation so narrow features survive."""
@@ -112,12 +128,11 @@ def _triangles(poly, pitch, adaptive=False):
     sh.prepare(poly)
     inside = sh.contains_properly(poly, cells)
     regular = sh.get_coordinates(cells[inside]).reshape(-1, 5, 2)
-    boundary = cells[~inside & sh.intersects(poly, cells)]
-    parts = sh.get_parts(sh.intersection(boundary, poly, grid_size=1e-7))
+    boundary = np.flatnonzero(~inside & sh.intersects(poly, cells))
+    parts = sh.get_parts(sh.intersection(cells[boundary], _local(poly, left, right, bottom, top, boundary),
+                                         grid_size=1e-7))
     parts = parts[sh.area(parts) > 1e-13]
     tri = sh.get_parts(sh.constrained_delaunay_triangles(parts))
-    if len(tri) + 2 * len(regular) > 80000:
-        raise Unsupported("sheet mesh size limit")
     return np.concatenate(
         [regular[:, [0, 1, 2]], regular[:, [0, 2, 3]], sh.get_coordinates(tri).reshape(-1, 4, 2)[:, :3]]
     ).round(7)
@@ -316,8 +331,8 @@ def _mesh(ts, fs, vs, ps, props, height, pitch, electrical_only, adaptive, loss_
             for k in {k for k, _, _ in ps}:
                 nodes[k] = merged.get(nodes[k], nodes[k])
     barrels = [(merged.get(a, a), merged.get(b, b), *tail) for a, b, *tail in barrels]
-    if not blocks or n > 100000:
-        raise Unsupported("empty or oversized mesh")
+    if not blocks:
+        raise Unsupported("empty mesh")
     return nodes, n, blocks, barrels, sinks, layers, depths
 
 
@@ -334,7 +349,7 @@ def _solve(ts, fs, vs, ps, flow, props, height, hz, pitch, electrical_only=False
     film = np.zeros(n)
 
     def add(ix, base, ge, gt):
-        ix = ix.astype(np.int32, copy=False)  # n <= 100000
+        ix = ix.astype(np.int32, copy=False)  # scipy's sparse index type
         rows.append(np.repeat(ix, ix.shape[1], axis=1).ravel())
         cols.append(np.tile(ix, (1, ix.shape[1])).ravel())
         elec.append((base * ge).ravel())
