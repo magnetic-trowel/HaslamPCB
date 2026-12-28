@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM386",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM386(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm386.pdf",
+   "revision": "SNAS545D, revised August 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "69fc35afb00c6e254b15916dc245702562e4d13ac4c17d7210321e97a7e606d9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 12,
+   "cond": "VS operating supply voltage, LM386N-1, -3, LM386M-1, LM386MM-1",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "IQ quiescent current, VS = 6 V, VIN = 0: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0603,
+   "cond": "computed: quiescent 4 mA plus the class-B supply current sqrt(2 POUT / RL) / pi of a sine at POUT = 125 mW into 8 ohm (56 mA), the operating point of the distortion and gain rows, VS = 6 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0947,
+   "cond": "computed: quiescent 4 mA plus sqrt(2 POUT / RL) / pi at the typical full output power 325 mW into 8 ohm (91 mA), VS = 6 V, 10 % distortion, LM386N-1",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_min_A",
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the supply current at rest only. In a class-B output stage the supply gives the positive half waves of the load current, mean Ipeak / pi, which holds for any supply voltage. The -3 and -4 grades deliver 700 mW at 9 V and 1 W at 16 V.",
+   "used": "rest as the low end, a sine at 125 mW as nominal and the typical full power at 6 V as the high end."
+  }
+ ]
+}

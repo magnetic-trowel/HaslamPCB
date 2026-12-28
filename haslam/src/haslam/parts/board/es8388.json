@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ES8388",
+ "manufacturer": "Everest Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "ES8388(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b5b69a0d4875954a40e8f8a3f42483af.pdf",
+   "revision": "Revision 5.0, July 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "db9300f79df430d022b754b29eb1b6b17ca08e3b91d3ba833606dadc65898258"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01788,
+   "cond": "computed: playback and record 59 mW / 3.3 V, all supplies at 3.3 V",
+   "src": "ds",
+   "loc": "p. 32, 8.5 Power Consumption Characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00939,
+   "cond": "computed: playback 31 mW / 3.3 V, all supplies at 3.3 V",
+   "src": "ds",
+   "loc": "p. 32, 8.5 Power Consumption Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints power, not current, typical only, without a headphone load. At 1.8 V it is 7 and 16 mW.",
+   "used": "playback as the low end, playback and record as nominal at 3.3 V; the evaluator bounds the high end at 3 times nominal, which leaves room for a headphone."
+  }
+ ]
+}

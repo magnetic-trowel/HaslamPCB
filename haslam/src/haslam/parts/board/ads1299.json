@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1299",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1299(?!-[46])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1299.pdf",
+   "revision": "SBAS499C, July 2012, revised January 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "9ef667389897f02dae8d94e8c3daecbe8cbd2ab45f4d62e1db1c474544180075"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00814,
+   "cond": "computed: eight channels, normal mode: IAVDD 7.14 mA (5 V) + IDVDD 1 mA (3.3 V), bias off",
+   "src": "ds",
+   "loc": "p. 11, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.00814,
+   "cond": "the nominal state again: all eight channels in normal mode; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 11, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "ADS1299-4: 4.06 + 0.54 mA; ADS1299-6: 5.57 + 0.66 mA.",
+   "used": "the eight channel ADS1299"
+  }
+ ]
+}

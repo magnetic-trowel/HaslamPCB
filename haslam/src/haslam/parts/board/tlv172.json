@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV172",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLV172(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv172.pdf",
+   "revision": "SBOS784C, November 2016, revised January 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "03a93ade169651e32a6160322e159c59fcfbb10d344946a0905a24558aee429d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "specified voltage range",
+   "src": "ds",
+   "loc": "p. 9, 7.7 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0016,
+   "cond": "quiescent current 1.6 mA typ, IO = 0 A, TA = -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9, 7.7 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0023,
+   "cond": "quiescent current 2.3 mA max, IO = 0 A, TA = -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9, 7.7 Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM4202",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)PCM4202",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm4202.pdf",
+   "revision": "SBAS290B, July 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "1b228e85a19f451f3cb4fcf15c04935bb2ac4eafebb951563d6e19b47e61c15c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.065,
+   "cond": "computed: fS = 48 kHz: ICC 55 mA typ (5 V) + IDD 10 mA typ (3.3 V)",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "computed: fS = 96 kHz: ICC 65 mA max + IDD 25 mA max",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives one current per supply: VCC 5 V and VDD 3.3 V.",
+   "used": "their sum; the parts sit on two rails"
+  }
+ ],
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. 2003."
+ ]
+}

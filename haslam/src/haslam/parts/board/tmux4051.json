@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX4051",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX4051(?![0-9])",
+ "summary": "TMUX4051: 8-channel analog multiplexer, 1.8 V logic inputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux4053.pdf",
+   "revision": "SCDS445E - MAY 2022 - REVISED SEPTEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "1138590abf4b8e130feff7313c3d8d2f7bb9c9f65de488651b0dbccd27ef66ab"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.0,
+   "max": 24.0,
+   "cond": "recommended supply voltage VDD, VSS = 0 V",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 28.0,
+   "cond": "absolute maximum supply voltage VDD - VSS",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 60.0,
+   "cond": "IDD, static, VDD = 5 V, VSS = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 75.0,
+   "max": 1050.0,
+   "cond": "RON, VDD = 5 V, VSS = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 13.0,
+   "cond": "CS(ON), CD(ON), VDD = 5 V, VSS = -5 V",
+   "src": "ds",
+   "loc": "p. 11, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 70.5,
+   "max": 138.9,
+   "cond": "junction to ambient, by package: PW 116.5, DYY 138.9, BQB 70.5",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ }
+}

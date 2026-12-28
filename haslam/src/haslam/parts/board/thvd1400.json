@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THVD1400",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "THVD1400(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/cn/lit/ds/symlink/thvd1400.pdf",
+   "revision": "ZHCSN11B, December 2020, revised October 2021 (Chinese edition)",
+   "retrieved": "2026-12-24",
+   "sha256": "4597eb35adecc1bf42b8e08bc4a28eb896a49b98e5f9a746a796396ec6bd7181"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0017,
+   "cond": "ICC, quiescent, driver and receiver enabled, no load, VCC = 5.5 V: typ 1700 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0008,
+   "cond": "ICC, quiescent, driver disabled, receiver enabled, no load, VCC = 5.5 V: typ 800 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0573,
+   "cond": "computed: 1.7 mA plus the bus current of the driver, VOD typ 3 V into 54 ohm at 4.5 to 5.5 V = 55.6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the current without a bus load; the current of a driver on a line terminated at both ends (54 ohm) comes on top while it sends.",
+   "used": "driver and receiver enabled without load as nominal, receiving as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

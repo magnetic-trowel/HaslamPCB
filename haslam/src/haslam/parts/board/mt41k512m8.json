@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT41K512M8",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT41K512M8",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f5d9dd8118cbbd116d4cf721fa21680d.pdf?productCode=C508272",
+   "revision": "Rev. N 12/15",
+   "retrieved": "2026-12-25",
+   "sha256": "20d9014de708d9b7eedea88a360e4d5d50058ad52e9a84c03c6f5defce777d29"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.113,
+   "cond": "IDD4W, write burst, DDR3L-1866, x8, die revision P: max 113 mA",
+   "src": "ds",
+   "loc": "p. 46, table 22"
+  },
+  "supply_max_A": {
+   "max": 0.146,
+   "cond": "IDD7, all banks interleaved, DDR3L-1866, x8, die revision P: max 146 mA",
+   "src": "ds",
+   "loc": "p. 46, table 22"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed; die revision P, DDR3L-1866: write burst 113 mA, read burst 102 mA, all banks interleaved 146 mA, refresh burst 152 mA, idle 17 mA. Older die revisions have tables of their own on the pages before.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

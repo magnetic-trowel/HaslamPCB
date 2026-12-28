@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PSA4-5043+",
+ "manufacturer": "Mini-Circuits",
+ "class": "ic",
+ "status": "board record",
+ "match": "PSA4-?5043(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.minicircuits.com/pdfs/PSA4-5043+.pdf",
+   "revision": "REV. D",
+   "retrieved": "2026-12-25",
+   "sha256": "2c15c4da94b9a5be059a9ee421c7f37ef851e82eda9bebdb4f5f32426d2ce601"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.058,
+   "cond": "device operating current, VD 5.0 V, 25 C: typ 58 mA",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL SPECIFICATIONS"
+  },
+  "supply_max_A": {
+   "max": 0.066,
+   "cond": "device operating current, VD 5.0 V, 25 C: max 66 mA",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL SPECIFICATIONS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current enters through the output pin and an outside choke (bias tee), not through a supply pin.",
+   "used": "the current of the 5 V supply that feeds the choke"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4520B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4520B?(?![0-9AU])",
+ "summary": "CD4520B: dual binary up-counter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4518b.pdf",
+   "revision": "SCHS076D - Revised March 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "efc4863a328aeea1b11bf4a2fcf8c90e72e793f2cc2d9b0243a89994b3449d47"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.04,
+   "max": 5.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 280.0,
+   "max": 560.0,
+   "cond": "tPHL, tPLH, clock or enable to output, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS3232M",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS3232M",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f4464129e62cc077b00574a3f4a7cbd3.pdf?productCode=C1520452",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "50daf411ed74bd837997ef9b5d8107b8e7ffd733051af5983650adbeee417533"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "max": 0.000175,
+   "cond": "ICCS, I2C inactive: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00035,
+   "cond": "ICCSCONV, temperature conversion: max 350 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "On the main supply: interface idle 100 uA typ, 175 uA max, interface active 125 uA typ, 250 uA max, temperature conversion 200 uA typ, 350 uA max; on the battery 1.8 uA.",
+   "used": "interface idle on the main supply as nominal, the temperature conversion as the high end."
+  }
+ ]
+}

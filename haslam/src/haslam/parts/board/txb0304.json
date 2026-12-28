@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXB0304",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXB0304(?![0-9])",
+ "summary": "TXB0304: 4-bit push-pull level translator, automatic direction, 0.9 to 3.6 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txb0304.pdf",
+   "revision": "SCES831G - SEPTEMBER 2011 - REVISED MAY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "0e1629d5178be8e2654589847ab9a11732ce3f652a92702546619406fdaf26ab"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.9,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA and VCCB",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Ci of OE, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 116.4,
+   "max": 131.7,
+   "cond": "junction to ambient, by package: RUT 116.4, RSV 131.7",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

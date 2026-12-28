@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM1881",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LM1881",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm1881.pdf",
+   "revision": "SNLS384G, February 1995, revised June 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "ae535316a30809834b28c404a261475774890a1f3573d4a847c046b80b1ed786"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0052,
+   "cond": "VCC = 5 V, outputs at logic 1",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "VCC = 5 V, outputs at logic 1, maximum",
+   "src": "ds",
+   "loc": "p. 4, 6.4 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VCC = 12 V: 5.5 mA typ, 12 mA max.",
+   "used": "the 5 V row"
+  }
+ ]
+}

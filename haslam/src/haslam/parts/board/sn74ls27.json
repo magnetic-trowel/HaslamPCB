@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS27",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS27(?![0-9])",
+ "summary": "SN74LS27: triple 3-input NOR gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls27.pdf",
+   "revision": "SDLS089, DECEMBER 1983 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "56a0c0d6d7d139829cd00692eecd8225bb8df94cac0a307bac9947820759a303"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0034,
+   "max": 0.0068,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0068,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "max": 0.004,
+   "cond": "ICCH, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "tPLH, tPHL, input to output, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

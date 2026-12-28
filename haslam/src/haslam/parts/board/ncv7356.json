@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV7356",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "NCV7356(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv7356-d.pdf",
+   "revision": "Rev. 14, February 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "c5673ba74464ec964ba15ba15af74093a9e75bbb8d22a4a5378267b0541265f5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "max": 0.035,
+   "cond": "IBATN, normal mode, dominant, 200 ohm: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "IBATN, recessive: typ 5.0 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "IBATN, high-speed mode, dominant, 75 ohm: max 75 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Single-wire CAN, the bus current included: dominant in normal mode 30 mA typ, 35 mA max into 200 ohm; high-speed mode 70 mA typ, 75 mA max into 75 ohm; recessive 5 mA.",
+   "used": "normal mode dominant as nominal, high-speed mode as the high end, recessive as the low end."
+  }
+ ]
+}

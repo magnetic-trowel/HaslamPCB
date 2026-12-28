@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM1458",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM1[45]58",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm1458.pdf",
+   "revision": "SNOSBU4D, April 1998, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "ecfcd828368f54df1e82832caf409f1e01708ad5da9d57f61b9a392d058d8cb8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "quiescent current of the two amplifiers together 3 mA typ, LM1458, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0056,
+   "cond": "quiescent current of the two amplifiers together 5.6 mA max, LM1458, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ }
+}

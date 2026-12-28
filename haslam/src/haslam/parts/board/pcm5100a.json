@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM5100A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)PCM510[01]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm5100a.pdf",
+   "revision": "SLAS859C, May 2012, revised May 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "a522083606b8e994875883215046fbdb92fd362996ca97719d259fbe9df07a85"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "AVDD and CPVDD; DVDD the same or 1.65 to 1.95 V",
+   "src": "ds",
+   "loc": "p. 9, Power Supply Requirements"
+  },
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "computed: DVDD 8 mA (p. 9) + AVDD/CPVDD 22 mA, 48 kHz, 1 kHz at -1 dBFS, all rails 3.3 V",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "computed: DVDD 13 mA (p. 9) + AVDD/CPVDD 32 mA, same state, maxima",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "DVDD and AVDD/CPVDD are printed apart; with zero data 7 + 11 mA typ.",
+   "used": "the sum playing 1 kHz at -1 dBFS"
+  }
+ ]
+}

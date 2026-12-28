@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM3078E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ADM307[0-8]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5791bf87a2e7676ab8a6ab3c2bd5357b.pdf?productCode=C658188",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "f6e1b96c4dce3dffeedb526bdced7d132cc4bb421fdc6d2eb2bff4c606019fca"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "max": 0.0015,
+   "cond": "ICC, no load, driver on: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 4, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.0286,
+   "cond": "computed: 0.8 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 4) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 4, specifications",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.8 mA typ, 1.5 mA max with the driver on or off. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 4), 27.8 mA, so the high end is a lower bound.",
+   "used": "without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

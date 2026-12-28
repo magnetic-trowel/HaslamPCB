@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1719S6",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LT1719[CIH]?S6",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/dd25bff21dbcd80a6f92b926d683ff33.pdf",
+   "revision": "1719fa",
+   "retrieved": "2026-12-25",
+   "sha256": "e13453203db9674825fee94bf76dac632c37d85c2cff981ad97edcfd70794492"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 6,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.0046,
+   "cond": "V+ = 5 V, whole temperature range",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "V+ = 5 V, whole temperature range, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LT1719S8 has separate input and output supplies and other numbers.",
+   "used": "the SOT-23 part only"
+  }
+ ]
+}

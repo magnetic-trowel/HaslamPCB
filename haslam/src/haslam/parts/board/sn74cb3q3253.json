@@ -1,0 +1,75 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CB3Q3253",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CB3Q3253(?![0-9])",
+ "summary": "SN74CB3Q3253: dual 4-to-1 bus switch, high bandwidth.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cb3q3253.pdf",
+   "revision": "SCDS145D - OCTOBER 2003 - REVISED AUGUST 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5ac5ee4a89731a0c56fef0be15cedad5789f76db9c6f34f7963d02d76c6d5740"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0006,
+   "cond": "ICC, VCC = 3.6 V, switch on or off, typical at 3.3 V and 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC, VCC = 3.6 V, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "input capacitance, control inputs, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 3.5,
+   "max": 8.0,
+   "cond": "on-resistance, VCC = 3 V, VI = 0, IO = 30 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 13.0,
+   "max": 17.0,
+   "cond": "switch on, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 72.3,
+   "max": 134.2,
+   "cond": "junction to ambient, by package: DBQ 106.4, DGV 134.2, PW 114.3, RGY 72.3, DYY 126.9",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

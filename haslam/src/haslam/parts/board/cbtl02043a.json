@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CBTL02043A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CBTL02043[AB](?![0-9])",
+ "summary": "CBTL02043A: two differential channel 2:1 multiplexer for high-speed lanes.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/CBTL02043A_CBTL02043B.pdf",
+   "revision": "Rev. 4.1 - 30 March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4331c6a3bcc277ae99f8a7a1e6e3726927d2011ab56e4b2507cb2d1212bfd35f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00135,
+   "cond": "IDD, operating mode",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "IDD, operating mode",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 6.0,
+   "cond": "Ron, VDD = 3.3 V, VI = 2 V",
+   "src": "ds",
+   "loc": "p. 8, dynamic characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 1.5,
+   "cond": "Cio(on), of a conducting channel",
+   "src": "ds",
+   "loc": "p. 8, dynamic characteristics"
+  }
+ }
+}

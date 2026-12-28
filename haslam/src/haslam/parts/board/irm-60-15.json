@@ -1,0 +1,124 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRM-60-15",
+ "manufacturer": "MEAN WELL",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)IRM-?60-15(?![A-Z\\d]|\\.\\d|-[A-Z])",
+ "summary": "isolated AC-DC module, 60 W",
+ "family": "MEAN WELL IRM-60",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/852c00e3c0090fea1e6ab4dc219f5177.pdf?productCode=C41434963",
+   "revision": "IRM-90-SPEC 2025-07-15",
+   "retrieved": "2026-12-25",
+   "sha256": "7ec2e3816ee5c82d1100ee8e077604383dfd9dfdf7d7fbf718a1b8a633e7414b"
+  }
+ ],
+ "params": {
+  "vin_ac_min_V": {
+   "min": 85.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "vin_ac_max_V": {
+   "max": 305.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "clock_kHz": {
+   "typ": 65.0,
+   "cond": "oscillator; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 3, Block Diagram"
+  },
+  "inrush_A": {
+   "typ": 60.0,
+   "cond": "cold start, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "input_full_load_A": {
+   "typ": 1.0,
+   "cond": "full load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "isolation_kV": {
+   "min": 4.0,
+   "cond": "AC, input to output",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "working temperature from -30 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "no_load_W": {
+   "max": 0.15,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "ripple_mV": {
+   "max": 120.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 0.1 uF and 47 uF capacitors at the output",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 89.0,
+   "cond": "full load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  }
+ },
+ "package": {
+  "name": "Module 87x52x29.5mm",
+  "body_mm": [
+   87.0,
+   52.0,
+   29.5
+  ],
+  "pins": {
+   "AC/L": "L",
+   "AC/N": "N",
+   "-V": "VOUT-",
+   "+V": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 1, Mechanical Specification"
+ },
+ "gaps": [
+  {
+   "key": "cout_max_uF",
+   "reason": "The sheet states no largest capacitive load."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  }
+ ],
+ "notes": [
+  "The drawing names the pins and gives them no numbers.",
+  "The footer of the IRM-60 sheet prints the file name IRM-90-SPEC."
+ ]
+}

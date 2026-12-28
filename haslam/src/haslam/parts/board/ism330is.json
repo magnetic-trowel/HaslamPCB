@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISM330IS",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ISM330ISN?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c44978f8c5426d198ee8d527886dbb85.pdf?productCode=C5267396",
+   "revision": "DS13763 Rev 2, August 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "804cb7333590d0178f2d9bae0a65709ac2eadff4e2991a7d652ba6168d8ea71c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000595,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 595 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00018,
+   "cond": "LA_IddHP, accelerometer only, high-performance mode: typ 180 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.000595,
+   "cond": "IddHP, gyroscope and accelerometer, high-performance mode: typ 595 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Both on in high performance 595 uA, low-power mode at 208 Hz 465 uA; accelerometer alone in high performance 180 uA; all typical.",
+   "used": "both on as nominal and maximum, the accelerometer alone as the low end."
+  }
+ ]
+}

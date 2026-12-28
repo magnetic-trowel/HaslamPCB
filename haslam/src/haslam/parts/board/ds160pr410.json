@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS160PR410",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS160PR410(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds160pr410.pdf",
+   "revision": "SNLS645A",
+   "retrieved": "2026-12-25",
+   "sha256": "94bd48f3da20d340e9009b8ef874e63a012fce85db5bc1f5d3470d86d7a19a89"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.15,
+   "max": 0.2,
+   "cond": "IACTIVE, four channels active: typ 150 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.085,
+   "max": 0.112,
+   "cond": "IACTIVE-HALF, two channels active: typ 85 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.2,
+   "cond": "IACTIVE, four channels active: max 200 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "All four channels 150 mA typ, 200 mA max, two channels 85 and 112 mA, standby 22 mA.",
+   "used": "four channels as nominal and maximum, two as the low end."
+  }
+ ]
+}

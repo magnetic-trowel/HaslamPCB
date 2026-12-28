@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74AC74",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74AC74(?![0-9])",
+ "summary": "MC74AC74: dual D flip-flop with set and clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74ac74-d.pdf",
+   "revision": "September, 2026 - Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "efd28207cbcdecc5b101f03471f974ee0e7264ee10ebe4ab531c68d48bf3889d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "CIN, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 35.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "min": 3.5,
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "tPLH, clock to output, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "junction to ambient, package TSSOP-14 150",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

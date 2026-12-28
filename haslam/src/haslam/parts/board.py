@@ -86,7 +86,10 @@ DESIGN_RANGE = 'range over designs'     # `type` of a supply_A that programmable
 # typical over maximum supply current of one operating state, as printed: {group: (median, number of parts, lower and upper
 # quartile)}. `python -m haslam.parts shares` prints it from the records; a test holds the medians to those of the records
 # (`moved_shares`: within SHARE_TOLERANCE or half the quartile range), so records can be added until they really move a median
-TYP_OF_MAX = {'other parts':(0.71,9,0.6,0.86)}
+TYP_OF_MAX = {'other parts':(0.7,245,0.53,0.79),'amplifier':(0.72,171,0.6,0.8),'can':(0.69,51,0.64,0.71),'classic AVR':(0.61,34,0.47,0.67),
+              'converter':(0.67,71,0.55,0.75),'driver':(0.6,10,0.5,0.68),'led':(0.65,30,0.54,0.71),'logic':(0.58,115,0.53,0.63),
+              'mcu':(0.82,150,0.73,0.88),'memory':(0.6,99,0.5,0.71),'motor driver':(0.63,38,0.5,0.75),'port expander':(0.59,35,0.52,0.68),
+              'rs485':(0.58,46,0.5,0.63),'rtc':(0.57,15,0.4,0.68),'sensor':(0.7,160,0.55,0.78),'usb or ethernet':(0.77,38,0.5,0.89)}
 SHARE_TOLERANCE = 0.05
 OTHER = 'other parts'           # all groups without a share of their own
 PAIRS_MIN = 10                  # a group of fewer parts belongs to them

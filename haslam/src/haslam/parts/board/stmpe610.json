@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STMPE610",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "STMPE610(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/STMPE610.pdf",
+   "revision": "Doc ID 15432 Rev 4, September 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "bd2164fd92a392deb8978ecdc102cadf2fd191481fb6c2d1c239428e7a945b51"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.002,
+   "cond": "IIO-active, touch controller at 100 Hz, VIO = 3.3 V: typ 2.0 mA",
+   "src": "ds",
+   "loc": "p. 45, power consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.0008,
+   "cond": "IIO-active, touch controller at 100 Hz, VIO = 1.8 V: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 45, power consumption"
+  },
+  "supply_max_A": {
+   "max": 0.0028,
+   "cond": "IIO-active, touch controller at 100 Hz, VIO = 3.3 V: max 2.8 mA",
+   "src": "ds",
+   "loc": "p. 45, power consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Sampling a touch screen at 100 Hz the I/O supply takes 2.0 mA typ, 2.8 mA max at 3.3 V and 0.8 mA typ at 1.8 V; the core supply at most 1 uA; hibernating 0.5 uA.",
+   "used": "sampling at 3.3 V as nominal and maximum, 1.8 V as the low end."
+  }
+ ]
+}

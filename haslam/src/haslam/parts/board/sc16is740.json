@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SC16IS740",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "SC16IS7[456]0(?![0-9])",
+ "summary": "SC16IS740: single UART with I2C or SPI bus interface.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/SC16IS740_750_760.pdf",
+   "revision": "Rev. 7.1 - 6 February 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "805796f4b2fd33e64c2fac8bf6e71319f03a6e2246981089c00c7e1c8bd7de06"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "VDD, columns for 2.5 V (2.3 to 2.7 V) and 3.3 V (3.0 to 3.6 V)",
+   "src": "ds",
+   "loc": "p. 40, static characteristics"
+  },
+  "supply_A": {
+   "max": 0.006,
+   "cond": "IDD, operating, no load",
+   "src": "ds",
+   "loc": "p. 40, static characteristics"
+  }
+ }
+}

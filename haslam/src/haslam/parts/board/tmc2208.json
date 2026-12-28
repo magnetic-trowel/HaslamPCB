@@ -1,0 +1,94 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC2208-LA",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC22(0[28]|2[045])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b652cec12354e13c77292515e6f66edf.pdf",
+   "revision": "Rev. 1.02 / 2017-MAY-16",
+   "retrieved": "2026-12-25",
+   "sha256": "255c42856d78b0c798f7170c63d82bb253ed6da3d3e171e62cf3db315f1074e0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 36,
+   "cond": "VS with the internal 5 V regulator",
+   "src": "ds",
+   "loc": "p. 68, 18.1 Operational Range"
+  },
+  "supply_A": {
+   "typ": 0.0075,
+   "cond": "total supply current of VS, operating, VVS = 24 V, fCLK = 12 MHz, 35 kHz chopper, no load",
+   "src": "ds",
+   "loc": "p. 69, DC-Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.007,
+   "cond": "total supply current of VS, driver disabled, VVS = 24 V, fCLK = 12 MHz",
+   "src": "ds",
+   "loc": "p. 69, DC-Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "total supply current of VS, driver disabled, VVS = 24 V, fCLK = 12 MHz (the only maximum printed)",
+   "src": "ds",
+   "loc": "p. 69, DC-Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.4,
+   "cond": "rms motor coil current per coil with duty cycle limit, e.g. 1 s; 1.2 A as the design guideline value; 2.0 A peak",
+   "src": "ds",
+   "loc": "p. 68, 18.1 Operational Range"
+  },
+  "switch_high_side_mohm": {
+   "typ": 290,
+   "max": 390,
+   "cond": "measured at 100 mA, 25 C, static state",
+   "src": "ds",
+   "loc": "p. 69, DC-Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 280,
+   "max": 380,
+   "cond": "measured at 100 mA, 25 C, static state",
+   "src": "ds",
+   "loc": "p. 69, DC-Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "supply and bridge voltage, absolute maximum",
+   "src": "ds",
+   "loc": "p. 68, 17 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum (operational 125 C)",
+   "src": "ds",
+   "loc": "p. 68, 17 Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "The sheet covers TMC2202, TMC2208, TMC2220, TMC2224 and TMC2225.",
+  "The sheet read is an old edition; the maker may have a newer one. Rev. 1.02, 2017."
+ ]
+}

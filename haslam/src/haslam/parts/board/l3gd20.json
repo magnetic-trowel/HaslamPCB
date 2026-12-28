@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L3GD20",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "L3GD20(?!H)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/L3GD20.pdf",
+   "revision": "Rev 1",
+   "retrieved": "2026-12-25",
+   "sha256": "135852467803fdb779fd97fa2b36740d04b6c8e43e10522f513e447d350d6b83"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0061,
+   "cond": "Idd: typ 6.1 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0061,
+   "cond": "Idd: typ 6.1 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 6.1 mA typ, asleep with the drive running 2 mA; no maximum is printed.",
+   "used": "measuring as nominal and high end."
+  }
+ ]
+}

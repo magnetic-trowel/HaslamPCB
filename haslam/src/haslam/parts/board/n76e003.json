@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "N76E003",
+ "manufacturer": "Nuvoton",
+ "class": "mcu",
+ "status": "board record",
+ "match": "N76E003",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fee79714817e1d10b98433f320ac55fb.pdf",
+   "revision": "Rev. 1.06",
+   "retrieved": "2026-12-25",
+   "sha256": "3f20216500ad7679f725fc1dfaaac0bb99f7e935fa04222d17961f8307538c2c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0033,
+   "cond": "normal operation from the 16 MHz internal oscillator: typ 3.3 mA",
+   "src": "ds",
+   "loc": "p. 262, DC electrical characteristics, IDD"
+  },
+  "supply_min_A": {
+   "typ": 0.0022,
+   "cond": "idle mode, 16 MHz internal oscillator: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 262, DC electrical characteristics, IIDL"
+  },
+  "supply_max_A": {
+   "max": 0.0039,
+   "cond": "normal operation from the 16 MHz internal oscillator: max 3.9 mA",
+   "src": "ds",
+   "loc": "p. 262, DC electrical characteristics, IDD"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The enabled peripherals add their own currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode typical as the low end, normal operation typical as the nominal value, its maximum as the high end, all at 16 MHz."
+  }
+ ]
+}

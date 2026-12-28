@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LDC1314",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LDC131[24](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1314.pdf",
+   "revision": "SNOSCZ0A, December 2014, revised March 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "77f43a754c000a7f56fd59b3926604a99ad1ccabae0d52e433c361cae01f2293"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0021,
+   "cond": "IDD, without sensor current: typ 2.1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0036,
+   "cond": "computed: IDD 2.1 mA + sensor maximum current drive 1.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "2.1 mA without the current of the sensor coils, which is at most 1.5 mA in the normal drive setting and 6 mA in the high-current one.",
+   "used": "the chip alone as nominal, with the normal sensor drive as the high end."
+  }
+ ]
+}

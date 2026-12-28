@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT30TS74",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AT30TS74",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/52b7c1f1897ad3edc2e9d869a6691ac0.pdf?productCode=C616883",
+   "revision": "DTS-AT30TS74, 02/2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e7d91b9ca06f516b610ba5f1ca9d33c886bf308b979541197917e8dc6348f58c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6.5e-05,
+   "max": 9.5e-05,
+   "cond": "ICC1, converting, bus inactive, 2.7 to 3.6 V: typ 65 uA",
+   "src": "ds",
+   "loc": "p. 28, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "ICC3, converting, 3.4 MHz, 2.2 to 3.6 V: max 500 uA",
+   "src": "ds",
+   "loc": "p. 28, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting at 2.7 to 3.6 V: 65 uA typ, 95 uA max with the bus idle, 150 uA typ, 225 uA max at 400 kHz, 235 uA typ, 500 uA max at 3.4 MHz; shut down 0.6 uA typ.",
+   "used": "converting with the bus idle as nominal, the bus at 3.4 MHz as the high end."
+  }
+ ]
+}

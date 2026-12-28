@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSF0108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "LSF0108(?![0-9])",
+ "summary": "LSF0108: 8-bit pass-gate level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lsf0108.pdf",
+   "revision": "SDLS966M - DECEMBER 2013 - REVISED MAY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "9ebaeb18807278a16b8764acca4aa0280a015ab887d051b345e01ba3f113757b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.0,
+   "max": 5.5,
+   "cond": "recommended reference voltage Vref_A, Vref_B and EN",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.5,
+   "cond": "ICC, static, Vref_B = VEN = 5.5 V, Vref_A = 4.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 40.0,
+   "cond": "CI of EN",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "Cio(off), VEN = 0 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 10.5,
+   "max": 12.5,
+   "cond": "Cio(on), VEN = 3 V",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 74.3,
+   "max": 123.0,
+   "cond": "junction to ambient, by package: PW 108.8, RKS 74.3, DGS 123",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

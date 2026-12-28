@@ -1,0 +1,96 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC8T245",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC8T245(?![0-9])",
+ "summary": "SN74LVC8T245: 8-bit level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc8t245.pdf",
+   "revision": "SCES584D - JUNE 2005 - REVISED MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "a2493b65471e5c873e3f71afbe152ac4d0f9233045c5ec289bda602a4b453cf0"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_high_V": {
+   "min": 2.4,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 12.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci of the control inputs, VI = VCCA or GND, VCCA = VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 7.4,
+   "cond": "tpd, A to B, VCCA = 1.8 V, VCCB = 3.3 V",
+   "src": "ds",
+   "loc": "p. 10, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 81.2,
+   "max": 91.1,
+   "cond": "junction to ambient, by package: DB 90.7, DBQ 81.2, DGV 91.1",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

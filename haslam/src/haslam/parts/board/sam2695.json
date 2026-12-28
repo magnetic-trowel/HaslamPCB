@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SAM2695",
+ "manufacturer": "Dream",
+ "class": "ic",
+ "status": "board record",
+ "match": "SAM2695",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.dream.fr/pdf/Serie2000/SAM_Datasheets/SAM2695.pdf",
+   "revision": "2013-2014 edition",
+   "retrieved": "2026-12-25",
+   "sha256": "d74390c67767383f27b54134bb968304aecbca35679680573264b875d162b80e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.018,
+   "cond": "computed: digital supply ID33 10 mA + analog supply IA33 8 mA, 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Synthesizer with codec; two supplies, the values are the sum of both at 3.3 V: digital 10 mA typ, analog 8 mA typ, powered down 17 uA. No maximum is printed.",
+   "used": "playing as nominal; no high end is stated."
+  }
+ ]
+}

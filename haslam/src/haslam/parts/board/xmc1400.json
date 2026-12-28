@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XMC1401/XMC1402/XMC1403/XMC1404",
+ "manufacturer": "Infineon Technologies",
+ "class": "mcu",
+ "status": "board record",
+ "match": "XMC140[1234]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/30/49/infineon-xmc1400-datasheet-en.pdf",
+   "revision": "V1.7",
+   "retrieved": "2026-12-25",
+   "sha256": "c7e2fe2d7b095b515884e78a9ae6b71467c7eadd45b7feec15923e01b7000189"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0141,
+   "cond": "active mode, fMCLK/fPCLK = 48/96 MHz, peripherals enabled, VDDP = 5 V: typ 14.1 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 23, IDDPAE"
+  },
+  "supply_min_A": {
+   "typ": 0.0062,
+   "cond": "active mode, fMCLK/fPCLK = 48/96 MHz, peripherals disabled, VDDP = 5 V: typ 6.2 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 23, IDDPAD"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "active mode, fMCLK/fPCLK = 48/96 MHz, peripherals enabled, VDDP = 5 V, maximum: max 20 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 23, IDDPAE"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "digital supply voltage: min 1.8 V, max 5.5 V",
+   "src": "ds",
+   "loc": "p. 52, operating conditions, VDDP"
+  },
+  "rise_time_ns": {
+   "max": 12.0,
+   "cond": "output rise and fall time of a standard pad, 50 pF, 5 V: max 12 ns",
+   "src": "ds",
+   "loc": "p. 54, pad AC characteristics, tR"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current is the sum over VDD and VDDP at 5 V and does not include loads on the pins; it depends on the clock and the enabled peripherals. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled as the low end, enabled as the nominal value and its maximum as the high end, all at 48 MHz from Flash."
+  }
+ ]
+}

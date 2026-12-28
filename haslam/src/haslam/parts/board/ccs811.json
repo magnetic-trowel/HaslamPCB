@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CCS811",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "CCS811(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6b75490bc8e416f37e0e4d03aabfc73e.pdf?productCode=C141807",
+   "revision": "v1-04, 2018-Mar-09",
+   "retrieved": "2026-12-25",
+   "sha256": "46337fc364bef7245aaa12bd176bb19854a194f7dd5cc6c6bbcdf65e87e3f488"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.3,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.026,
+   "cond": "IDD during measuring at 1.8 V: typ 26 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0007,
+   "cond": "IDD, average over a pulse cycle of 60 s at 1.8 V: typ 0.7 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.054,
+   "cond": "IDDPeak, peak supply current in modes 2 and 3: 54 mA",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings table, which states it as an operating figure"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The heater sets the current: 26 mA typ while measuring at 1.8 V, 0.7 mA on average with one measurement a minute; the absolute maximum table names 30 mA on average in mode 1 and 54 mA peak in modes 2 and 3 as limits of the part.",
+   "used": "measuring (mode 1, once a second) as nominal, a measurement every 60 s as the low end, the 54 mA peak as the high end."
+  }
+ ]
+}

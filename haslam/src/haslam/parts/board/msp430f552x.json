@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSP430F5513 to F5529",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MSP430F55[12][1-9]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/msp430f5529.pdf",
+   "revision": "SLAS590P",
+   "retrieved": "2026-12-25",
+   "sha256": "c52ea36ffcc3f660b7c1b407e4f339ba6cbc441c48668876ce2a7ccbd132d528"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0101,
+   "cond": "active mode from Flash, 25 MHz, core voltage step 3, VCC = 3 V, USB off: typ 10.1 mA",
+   "src": "ds",
+   "loc": "p. 24, section 8.4, IAM,Flash"
+  },
+  "supply_min_A": {
+   "typ": 0.00232,
+   "cond": "active mode from Flash, 8 MHz, core voltage step 0, VCC = 3 V, USB off: typ 2.32 mA",
+   "src": "ds",
+   "loc": "p. 24, section 8.4, IAM,Flash"
+  },
+  "supply_max_A": {
+   "max": 0.011,
+   "cond": "active mode from Flash, 25 MHz, core voltage step 3, VCC = 3 V, USB off, maximum: max 11.0 mA",
+   "src": "ds",
+   "loc": "p. 24, section 8.4, IAM,Flash"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The USB transceiver has its own supply current. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active at 8 MHz as the low end, at 25 MHz as the nominal value and its maximum as the high end."
+  }
+ ]
+}

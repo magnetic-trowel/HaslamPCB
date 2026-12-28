@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATF750C",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATF750(?!C?L|LVC|\\d)",
+ "summary": "PLD, 20 flip-flops, 24 pins, 5 V",
+ "family": "Atmel ATF750",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7957/ATF750CaL.pdf",
+   "revision": "0776L-PLD-11/08",
+   "retrieved": "2026-12-25",
+   "sha256": "49a555183242af02ef928bf54f880568d42dcf0df0b4f88302a21a80da555ad5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.125,
+   "cond": "grades C-7, C-10 and C-15, commercial, largest VCC, outputs open, not clocked: typ 125 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.18,
+   "cond": "grades C-7, C-10 and C-15, commercial, largest VCC, outputs open, not clocked: max 180 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed as standby current of the full-power grades; industrial parts are listed at 135 mA typical and 190 mA maximum, the L grade at 0.12 mA typical and 1 mA maximum. A clock of 100 MHz adds about 10 mA by the figure on page 15.",
+   "used": "The full-power commercial grades; the pattern leaves the L grade out."
+  }
+ ]
+}

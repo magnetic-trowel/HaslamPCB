@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FUSB340",
+ "manufacturer": "onsemi (Fairchild)",
+ "class": "ic",
+ "status": "board record",
+ "match": "FUSB340(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fusb340-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "35b28994c662adce70fe4b041063af6ff0bb574e0f0bef22bfd63676a1edee9a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.2e-05,
+   "cond": "ICC, quiescent supply current, VDD = 5.0 V: typ 12 uA",
+   "src": "ds",
+   "loc": "p. 5, DC and transient characteristics"
+  },
+  "supply_max_A": {
+   "max": 3e-05,
+   "cond": "ICC, quiescent supply current, VDD = 5.0 V: max 30 uA",
+   "src": "ds",
+   "loc": "p. 5, DC and transient characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current is that of the switch control only; the USB current passes through the switch from line to line. 12 uA typ, 30 uA max; high-impedance mode at most 1 uA.",
+   "used": "switch on."
+  }
+ ]
+}

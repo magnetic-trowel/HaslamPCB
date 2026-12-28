@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SI1145",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SI114[567](?![0-9]|D[YNUC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/Si1145-46-47.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "53ee33ab263472bb46da98eebf03a425fabac7be55376b8469775b8f6d8c32ab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0043,
+   "cond": "Iactive, measuring without LED influence, VDD = 3.3 V: typ 4.3 mA",
+   "src": "ds",
+   "loc": "p. 5, performance characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.008,
+   "cond": "peak IDD while an LED is driven, VDD = 3.3 V: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, performance characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 4.3 mA typ, 5.5 mA max, but each measurement lasts microseconds, so the average is far lower; 8 mA while an LED is driven, without the LED current itself; idle 1.4 uA at 3.3 V.",
+   "used": "measuring as nominal, an LED pulse as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM-20649",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ICM-?20649(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/398bb9b0577ec4950e08e602fdd05137.pdf?productCode=C475538",
+   "revision": "Revision 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "39674f7b01e6711a171ee95df849e4742eddd143dff34a27462e2f335068c5e8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00321,
+   "cond": "gyroscope and accelerometer, low-noise mode: typ 3.21 mA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6.89e-05,
+   "cond": "accelerometer only, low-power mode, 102.3 Hz: typ 68.9 uA",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00321,
+   "cond": "gyroscope and accelerometer, low-noise mode: typ 3.21 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 14, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Low-noise mode: both on 3.21 mA, gyroscope alone 2.67 mA, accelerometer alone 760 uA; low-power mode at 102.3 Hz 1.27 mA with both, 68.9 uA for the accelerometer; all typical.",
+   "used": "both on in low-noise mode as nominal and maximum, the accelerometer alone in low-power mode as the low end."
+  }
+ ]
+}

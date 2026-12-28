@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXS02612",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXS02612(?![0-9])",
+ "summary": "TXS02612: SDIO port expander with level translation, 1:2.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txs02612.pdf",
+   "revision": "SCES682C - DECEMBER 2008 - REVISED FEBRUARY 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "a313438b959dbfbd03ee4f23d5abfc6ccee7c9b104db530ae3a639e6a8fcc62d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA and VCCBx",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 12.0,
+   "cond": "ICCA, static, inputs open or at the rails, IO = 0, VCCA and VCCBx = 1.1 to 3.6 V, -40 to 85 C; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 24.0,
+   "cond": "ICCBx of each B-side supply, same conditions",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "Ci of SEL and CLKA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 25.5,
+   "cond": "CpdA of a data or command channel, A to B, outputs enabled, 3.3 V, f = 10 MHz",
+   "src": "ds",
+   "loc": "p. 14, operating characteristics"
+  }
+ }
+}

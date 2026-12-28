@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LAN9730",
+ "manufacturer": "Microchip (SMSC)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "LAN9730(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/24e9808b0a197454419ddce7d3f419af.pdf?productCode=C191152",
+   "revision": "Revision 2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "cf250745188f25f046a3e6d073900fd485f9a02d7363619aa93eb347365b9022"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.074,
+   "cond": "computed: 3.3 V 32 mA + 1.2 V 42 mA, 100BASE-TX full duplex, typical",
+   "src": "ds",
+   "loc": "p. 43, operational current consumption",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.044,
+   "cond": "computed: 3.3 V 12 mA + 1.2 V 32 mA, 10BASE-T full duplex, typical",
+   "src": "ds",
+   "loc": "p. 43, operational current consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.074,
+   "cond": "computed: 3.3 V 32 mA + 1.2 V 42 mA, 100BASE-TX full duplex, typical, the busiest state",
+   "src": "ds",
+   "loc": "p. 43, operational current consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "3.3 V and 1.2 V supplies; the values are the sum of both, the core supply made outside the chip. Full duplex over HSIC: 100BASE-TX 74 mA, 10BASE-T 44 mA, all typical. The transformer current comes on top; the sheet gives no number for it.",
+   "used": "100BASE-TX as nominal and maximum (the busiest state), 10BASE-T as the low end."
+  }
+ ]
+}

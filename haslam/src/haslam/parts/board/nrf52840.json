@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF52840",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "^nRF52840(?![_0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bed1abb9fbc0bd0d38d588639838e545.pdf",
+   "revision": "nRF52840 Product Specification v1.11, 4413_417, 2024-10-01 (LCSC-hosted copy of the Nordic document)",
+   "retrieved": "2026-12-24",
+   "sha256": "6e5950cc7e8272d1803279b8cfe3a6ea2c48be46735db3bc3b0a351e3665ecdf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "VDD supply voltage, independent of DCDC enable",
+   "src": "ds",
+   "loc": "p. 971, Recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0063,
+   "cond": "ICPU1 CPU running CoreMark at 64 MHz from flash, clock HFXO, regulator LDO: typ 6.3 mA",
+   "src": "ds",
+   "loc": "p. 78, 5.2.1.3 CPU running"
+  },
+  "supply_max_A": {
+   "typ": 0.0164,
+   "cond": "IRADIO_TX0 radio transmitting at +8 dBm, 1 Mbps BLE, HFXO, DC/DC: typ 16.4 mA; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 78, 5.2.1.5 Radio transmitting/receiving"
+  },
+  "supply_min_A": {
+   "typ": 0.0033,
+   "cond": "ICPU0 CPU running CoreMark at 64 MHz from flash, clock HFXO, regulator DC/DC: typ 3.3 mA",
+   "src": "ds",
+   "loc": "p. 78, 5.2.1.3 CPU running"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the regulator mode and the radio (all typical, no maximum printed): CPU from flash at 64 MHz 3.3 mA with the DC/DC converter (needs its external inductor), 6.3 mA with the LDO; radio TX 0 dBm 6.4 mA (DC/DC) or 10.8 mA (LDO), +8 dBm 16.4 mA (DC/DC); RX 1 Mbps 6.26 mA (DC/DC) or 10.1 mA (LDO). CPU running with the radio (p. 81): TX 0 dBm 8.1 mA (DC/DC) or 15.4 mA (LDO), RX 8.6 mA (DC/DC) or 16.2 mA (LDO).",
+   "used": "LDO CPU running (6.3 mA) as the nominal value, DC/DC CPU running (3.3 mA) as the low end and the +8 dBm transmit current (16.4 mA) as the high end: a board without the DC/DC inductor, or firmware that leaves the DC/DC off, runs on the LDO figures, and the radio adds to the CPU current (15.4 to 16.2 mA on the LDO)."
+  }
+ ],
+ "notes": [
+  "Matches texts that start with the chip name; development boards and modules named after it (XIAO, SuperMini, E73) are not matched."
+ ]
+}

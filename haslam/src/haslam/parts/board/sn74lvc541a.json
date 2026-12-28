@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC541A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC541A?(?![0-9])",
+ "summary": "SN74LVC541A: octal buffer, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc541a.pdf",
+   "revision": "SCAS298O - JANUARY 1993 - REVISED JUNE 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "1341bf46dbe37ed3dd3a83767c09a607e760baba6ab541e69708d5c282b08f71"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 5, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, -55 to 125 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V, -55 to 125 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 33.0,
+   "cond": "Cpd, outputs enabled, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 8, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 2.2,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -55 to 125 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -55 to 125 C",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.5,
+   "max": 5.1,
+   "cond": "tpd, A to Y, VCC = 3.3 V, CL = 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 82.84,
+   "max": 129.9,
+   "cond": "junction to ambient, by package: PW 120.3, DGS 129.9, RKS 87.2, DB 121.7, DW 114.8, NS 116.3, DGV 128.7, RGY 82.84",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

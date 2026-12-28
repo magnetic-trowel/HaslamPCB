@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO7641FM",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO764[01]F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5f983845c739faca73e7f8a5ea381773.pdf?productCode=C962076",
+   "revision": "revised January 2015, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "f328695bb2d8927ed4f7c724164e71f78f62ee2aa6e9741150712f58939e8efe"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "computed: ICC1 2.7 mA + ICC2 4.3 mA, 5 V, DC to 1 Mbps, typical",
+   "src": "ds",
+   "loc": "p. 8, supply current, 5 V",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0131,
+   "cond": "computed: ICC1 4.9 mA + ICC2 8.2 mA, 5 V, 10 Mbps, maxima",
+   "src": "ds",
+   "loc": "p. 8, supply current, 5 V",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both at 5 V, the current follows the data rate: ISO7641FM 7 mA to 1 Mbps, 9.6 mA at 10 Mbps, 48 mA at 150 Mbps, disabled 6.8 mA; typical. The ISO7640FM takes 5.3 and 7.7 mA.",
+   "used": "up to 1 Mbps as nominal, the 10 Mbps maxima as the high end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA1612",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA1612(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa1612.pdf",
+   "revision": "SBOS450C, revised August 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "a7b107d9642294fa29e688c6b5f9ea606c52c298c848a125291cc3e661e67c59"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0072,
+   "cond": "computed: 2 x quiescent current per amplifier, IOUT = 0: typ 3.6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "computed: 2 x quiescent current per amplifier, IOUT = 0: max 4.5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

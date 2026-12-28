@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC0808",
+ "manufacturer": "National Semiconductor",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC0808(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac0808.pdf",
+   "revision": "SNAS539A",
+   "retrieved": "2026-12-25",
+   "sha256": "bd317bc3970bd837bfb1db387ba289c01421f59a4317f8ac7e2302911c3c9c00"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0066,
+   "cond": "ICC 2.3 mA from +5 V + IEE 4.3 mA from -15 V, all bits low",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "ICC 22 mA + IEE 13 mA, all bits low: maximum of both rails",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics",
+   "method": "computed"
+  }
+ }
+}

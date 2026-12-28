@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ40Z50-R2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ40Z50(RSM[RT])?-R2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq40z50-r2.pdf",
+   "revision": "SLUSCS4C, June 2017, revised April 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "c2ffb14df22ac026b030df6b1468ca7a9a4ce558007a7c2b61bf31bbb2525466"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 26,
+   "cond": "VCC on BAT, VCC, PBI",
+   "src": "ds",
+   "loc": "p. 8, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.000336,
+   "cond": "INORMAL, CHG and DSG on, no flash write, 14.4 V: typ 336 uA",
+   "src": "ds",
+   "loc": "p. 9, 7.5 Supply Current"
+  },
+  "supply_min_A": {
+   "typ": 7.5e-05,
+   "cond": "ISLEEP, CHG off, DSG on, no SBS communication: typ 75 uA",
+   "src": "ds",
+   "loc": "p. 9, 7.5 Supply Current"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IFLASHERASE, while the flash is erased: max 15 mA",
+   "src": "ds",
+   "loc": "p. 17, flash memory"
+  }
+ }
+}

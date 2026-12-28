@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9629A",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCA9629A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9629A.pdf",
+   "revision": "Rev. 2, 21 March 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "147284e9af5c27745cb2a1f35a78a51959d1d0f518f6fecf6a184043559dae72"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "IDD, operating mode, no load, fSCL = 1 MHz: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 44, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IDD, operating mode, no load, fSCL = 1 MHz: max 10 mA",
+   "src": "ds",
+   "loc": "p. 44, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "6 mA typ, 10 mA max without load; the outputs of up to 25 mA each come on top; standby 600 uA.",
+   "used": "operating without load."
+  }
+ ]
+}

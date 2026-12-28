@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5562",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)LP5562",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5562.pdf",
+   "revision": "SNVS820B, April 2013, revised December 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "1552eed941e48514c9c1ec697a191601d47807b5740371425789568fcd022afb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "normal mode, LED drivers enabled, VDD = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The LED current passes through VDD and is not in this number.",
+   "used": "chip alone"
+  }
+ ]
+}

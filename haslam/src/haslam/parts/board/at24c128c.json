@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24C128C",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24C128C?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f13e612f7dcab743e98974c7a56dd207.pdf",
+   "revision": "DS20006110B",
+   "retrieved": "2026-12-24",
+   "sha256": "d583c8741b257ee2c4239a674798f293222746f8fc0767af2f17ff592293c8e0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "VCC1 supply voltage",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "ICC1 supply current, VCC = 5.0 V, read at 400 kHz: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC2 supply current, VCC = 5.0 V, write at 400 kHz: max 3 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the bus activity; idle it is 6 uA at most.",
+   "used": "reading as nominal, the maximum while writing as the high end."
+  }
+ ]
+}

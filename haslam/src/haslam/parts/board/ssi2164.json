@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSI2164",
+ "manufacturer": "Sound Semiconductor",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)SSI2164(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2164datasheet.pdf",
+   "revision": "data sheet, copyright 2016 - 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "85b8cc337c0e5dec022bcb64bbd64af2cc461fad3fdb2466ffc209c1d580af2c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 18,
+   "cond": "each side of a split supply",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  },
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "supply current of each rail, class AB, VS = +-15 V, VC = GND, 25 C",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "supply current of each rail, class AB, VS = +-15 V, VC = GND, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  }
+ },
+ "notes": [
+  "Class A with IM = 1 mA: 8.4 mA typ."
+ ]
+}

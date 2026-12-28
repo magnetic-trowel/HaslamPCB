@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CBTLV3253",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CBTLV3253(?![0-9])",
+ "summary": "SN74CBTLV3253: dual 4-to-1 bus switch, low voltage.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbtlv3253.pdf",
+   "revision": "SCDS039K - DECEMBER 1997 - REVISED JULY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "0ca8a25db0a12c01d5aa4905ed17a55f3979033e06d3c58c9a319f38659082f6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Ci, control inputs, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "ron, VCC = 3 V, VI = 0, II = 64 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 78.4,
+   "max": 129.9,
+   "cond": "junction to ambient, by package: D 102.5, DBQ 116.6, P 123.1, PW 129.1, RGY 78.4, DYY 129.9, BQB 88.1",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

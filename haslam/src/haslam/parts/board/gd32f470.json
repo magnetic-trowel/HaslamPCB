@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD32F470xx",
+ "manufacturer": "GigaDevice Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "GD32F470",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/93fecdc1f4a3c898d84b841c74a7a71e.pdf",
+   "revision": "GD32F470xx Datasheet",
+   "retrieved": "2026-12-25",
+   "sha256": "078e85690345863cf01d3a1ce78231e6344c07e48500c07f3aa698b4b2679c9c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0735,
+   "cond": "run mode from Flash, 240 MHz, all peripherals enabled, VDD = 3.3 V: typ 73.5 mA",
+   "src": "ds",
+   "loc": "p. 74, Table 4-7"
+  },
+  "supply_min_A": {
+   "typ": 0.0441,
+   "cond": "run mode from Flash, 240 MHz, all peripherals disabled, VDD = 3.3 V: typ 44.1 mA",
+   "src": "ds",
+   "loc": "p. 74, Table 4-7"
+  },
+  "supply_max_A": {
+   "typ": 0.0735,
+   "cond": "run mode from Flash, 240 MHz, all peripherals enabled, VDD = 3.3 V: typ 73.5 mA",
+   "src": "ds",
+   "loc": "p. 74, Table 4-7"
+  },
+  "clock_max_kHz": {
+   "max": 240000.0,
+   "cond": "AHB clock: max 240 MHz",
+   "src": "ds",
+   "loc": "p. 73, DC operating conditions, fHCLK"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. At 168 MHz: 52.6 mA with the peripherals enabled, 32.0 mA disabled. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled as the low end, all enabled as the nominal value, which the supply reaches only with everything switched on; no larger value is printed."
+  }
+ ]
+}

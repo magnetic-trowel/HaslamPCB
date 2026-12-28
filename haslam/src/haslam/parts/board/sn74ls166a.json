@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS166A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS166A?(?![0-9])",
+ "summary": "SN74LS166A: 8-bit parallel-load shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls166a.pdf",
+   "revision": "OCTOBER 1976 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "460a013c24bd19c53f2178aaf95a6080b74fe61263cac01e7cb4777136a6986d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.02,
+   "max": 0.032,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.032,
+   "cond": "ICC, VCC = MAX, outputs open",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

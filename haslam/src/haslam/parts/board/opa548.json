@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA548",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)OPA548",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa548.pdf",
+   "revision": "SBOS070D, October 1997, revised December 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "f6e9034778addcd8dffdf7bcd719f2f9698770b01c1783dc737063914d77adbe"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 60,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "quiescent current 17 mA typ, ILIM connected to V-, IO = 0 A",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "quiescent current 20 mA max, ILIM connected to V-, IO = 0 A",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

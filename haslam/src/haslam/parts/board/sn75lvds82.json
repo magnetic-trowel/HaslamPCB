@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN75LVDS82",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN75LVDS82",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn75lvds82.pdf",
+   "revision": "SLLS259J, November 1996, revised October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "8c4b98f21383bc0ee80c62ffba918b6918454a22f99a2d5d6a32bb8cdca9802f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.074,
+   "cond": "ICC, grey scale pattern, 65 MHz: typ 74 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.107,
+   "cond": "ICC, worst case pattern, 65 MHz: typ 107 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiver at 65 MHz with 8 pF loads: 74 mA typ with a grey scale pattern, 107 mA typ with the worst case pattern. No maximum is printed.",
+   "used": "the grey scale pattern as nominal, the worst case pattern as the high end."
+  }
+ ]
+}

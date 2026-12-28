@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9546A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PCA9546A?(?![0-9])",
+ "summary": "PCA9546A: 4-channel I2C switch with reset.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9546A.pdf",
+   "revision": "Rev. 6 - 30 April 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "eb7e9df0d25f6825bb73b54b4b27533939779ed66c9e5db7d1db7b562fa9d6fd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD, operating range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_A": {
+   "typ": 6.5e-05,
+   "cond": "IDD, operating, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 14, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "IDD, operating, VDD = 5.5 V, no load, fSCL = 100 kHz",
+   "src": "ds",
+   "loc": "p. 14, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-07,
+   "max": 1e-06,
+   "cond": "Istb, VDD = 5.5 V, no load",
+   "src": "ds",
+   "loc": "p. 14, static characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 40.0,
+   "max": 160.0,
+   "cond": "junction to ambient, by package: HVQFN16 40, SO16 115, TSSOP16 160",
+   "src": "ds",
+   "loc": "p. 12, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Texas Instruments also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "16 uA typ (50 uA max) at VDD = 3.6 V and 65 (100) uA at 5.5 V.",
+   "used": "5.5 V; the current of the bus pull-ups is not included"
+  }
+ ]
+}

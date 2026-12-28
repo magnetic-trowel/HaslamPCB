@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC173",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC173(?!\\d|\\w?\\w?[EMR])",
+ "summary": "74HC173: quad D register, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5d55a67b8c44cca8f51716e0f9c26602.pdf?productCode=C546651",
+   "revision": "Rev. 3 - 8 November 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "d7f86173e292068274e1b4e1352e4b1c4f457a8439e569daa220be1b2ee47ab1",
+   "note": "copy of the maker's sheet kept by LCSC under C546651"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, limiting values"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.15,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA",
+   "src": "ds",
+   "loc": "p. 6, static characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "tpd, CP to Qn, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 6.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

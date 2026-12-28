@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CS4344",
+ "manufacturer": "Cirrus Logic",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CS434[458]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://statics.cirrus.com/pubs/proDatasheet/CS4344-45-48_F2.pdf",
+   "revision": "DS613F2",
+   "retrieved": "2026-12-25",
+   "sha256": "e4cf72f7136c4c9f47be4683f7a0a36d702b673d446ba8b4d5c74dc37d062c16"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "IA, normal operation, VA = 5 V, highest sample rate and MCLK",
+   "src": "ds",
+   "loc": "p. 8, POWER AND THERMAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "IA, normal operation, VA = 5 V, maximum",
+   "src": "ds",
+   "loc": "p. 8, POWER AND THERMAL CHARACTERISTICS"
+  },
+  "theta_ja_K_W": {
+   "typ": 95,
+   "cond": "package thermal resistance",
+   "src": "ds",
+   "loc": "p. 8, POWER AND THERMAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VA = 3.3 V: 16 mA typ, 21 mA max.",
+   "used": "the 5 V columns"
+  }
+ ]
+}

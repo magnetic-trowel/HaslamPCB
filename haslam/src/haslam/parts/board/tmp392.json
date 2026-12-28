@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP392",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP392(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp392.pdf",
+   "revision": "SNIS216A, November 2019, revised February 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "fc380ca444ba1ffd34cb6eeff8775fbc596648316eb8006a6ad009699f8ba74e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-07,
+   "max": 1e-06,
+   "cond": "average quiescent current: typ 0.5 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00025,
+   "cond": "start-up peak: typ 250 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "It measures twice a second: on average 0.5 uA typ, 1 uA max, waiting 0.25 uA, 135 uA during a conversion of 0.65 ms, 250 uA while it starts.",
+   "used": "the average as nominal, the start as the high end."
+  }
+ ]
+}

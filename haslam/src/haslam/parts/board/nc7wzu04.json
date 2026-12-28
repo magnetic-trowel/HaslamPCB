@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7WZU04",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7WZU04(?![0-9])",
+ "summary": "NC7WZU04: dual inverter, unbuffered.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7wzu04-d.pdf",
+   "revision": "August, 2023 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "167c9939b8b503d74f48d972164f27ecab86e450d2288f5246a7f762d042c1a4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 1.65 to 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CIN, VCC = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "CPD, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "output_low_V": {
+   "typ": 0.38,
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.0,
+   "max": 6.4,
+   "cond": "tPLH, tPHL, input to output, VCC = 3.3 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88 377, MicroPak 154",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TFP410",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TFP410(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tfp410.pdf",
+   "revision": "SLDS145D, revised February 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "3ef87053e728a49bee164987966a73ad5634893f0809f81ec60263aba75eb771"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.2,
+   "cond": "IIDD normal power supply current, worst-case pattern: typ 200 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.25,
+   "cond": "IIDD normal power supply current, worst-case pattern: max 250 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed for the worst-case pattern at the full pixel clock only.",
+   "used": "as printed; the evaluator takes the low end as a third of the typical value."
+  }
+ ]
+}

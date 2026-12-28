@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NB6N11S",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "NB6N11S",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nb6n11s-d.pdf",
+   "revision": "Rev. 8, November 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "7fa4e42ab2437f85e971e700c8e9b0f90a7e85c4508bb624dd7c7d565117a78f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.035,
+   "cond": "ICC: typ 35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.05,
+   "cond": "ICC: max 50 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed.",
+   "used": "that state."
+  }
+ ]
+}

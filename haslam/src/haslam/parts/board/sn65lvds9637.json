@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS9637",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(SN65)?LVDS9637(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds32.pdf",
+   "revision": "SLLS262R, July 1997, revised December 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "50a263bf65153d513393d9b82889f02d024cfe2e11ccfe4229de873070a74645"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0055,
+   "cond": "ICC, SN65LVDS9637, no load: typ 5.5 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, SN65LVDS9637, no load: max 10 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Static values without a load on the outputs; switching adds current by the clock and the capacitance of the outputs.",
+   "used": "the state without load."
+  }
+ ]
+}

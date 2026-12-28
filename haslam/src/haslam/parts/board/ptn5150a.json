@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTN5150A",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "PTN5150A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PTN5150A.pdf",
+   "revision": "Rev. 1, 9 December 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "8117aabbb09a83b8d9b164bde689be9b7ef5901e0924b4feb9dc184abdfc53be"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 6.5e-05,
+   "typ": 0.0001,
+   "max": 0.00013,
+   "cond": "IDD_active, cable attached, PORT = high (DFP): typ 100 uA",
+   "src": "ds",
+   "loc": "p. 14, current consumption"
+  },
+  "supply_min_A": {
+   "min": 5e-06,
+   "typ": 1.5e-05,
+   "max": 3.5e-05,
+   "cond": "IDD_standby, no cable attached: typ 15 uA",
+   "src": "ds",
+   "loc": "p. 14, current consumption"
+  },
+  "supply_max_A": {
+   "max": 0.00013,
+   "cond": "IDD_active, cable attached, PORT = high (DFP): max 130 uA",
+   "src": "ds",
+   "loc": "p. 14, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With a cable attached 100 uA typ as host, 15 uA as device; polling 15 uA.",
+   "used": "attached as host as nominal and maximum, polling as the low end."
+  }
+ ]
+}

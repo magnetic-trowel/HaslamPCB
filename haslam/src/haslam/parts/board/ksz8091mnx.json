@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KSZ8091MNX",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "KSZ8091(MNX|RNB)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d114de401a20a1f9cb8e07f83bc6853b.pdf?productCode=C631646",
+   "revision": "DS00002275B",
+   "retrieved": "2026-12-25",
+   "sha256": "a7e3aab56aae2ff49d9b0aa1ea07e278b98cabd7e83bd29e1b99518239012547"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.047,
+   "cond": "computed: 34 mA + 13 mA, 100BASE-TX full duplex, typical",
+   "src": "ds",
+   "loc": "p. 38, table 3-10",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.047,
+   "cond": "computed: 34 mA + 13 mA, 100BASE-TX full duplex, typical, the busiest state",
+   "src": "ds",
+   "loc": "p. 38, table 3-10",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.023,
+   "cond": "computed: 13 mA + 10 mA, energy-efficient Ethernet, link up without traffic, typical",
+   "src": "ds",
+   "loc": "p. 38, table 3-10",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Analog and I/O supply at 3.3 V, transmit driver and core regulator included; the values are the sum of both: 100BASE-TX with traffic 47 mA, 10BASE-T with traffic 41 mA, energy-efficient idle 23 mA, software power-down 4.1 mA; all typical.",
+   "used": "100BASE-TX with traffic as nominal and maximum, energy-efficient idle as the low end."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WS2812B-2020",
+ "manufacturer": "Worldsemi",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "WS2812B?[-_ ]?2020(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/471/DOC047471401.pdf",
+   "revision": "WS2812B-2020 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "9da429dee9fcb0bf44415801625833072ad6798937c8e998983670f6ac4bbacf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.7,
+   "max": 5.3,
+   "cond": "power supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "supply_A": {
+   "typ": 0.036,
+   "cond": "computed: 3 colours x 12 mA working current (all three on)",
+   "src": "ds",
+   "loc": "p. 3, LED characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "max": 0.0006,
+   "cond": "quiescent current, LED dark: < 0.6 mA",
+   "src": "ds",
+   "loc": "p. 3, LED characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0366,
+   "cond": "computed: 3 colours x 12 mA + 0.6 mA quiescent",
+   "src": "ds",
+   "loc": "p. 3, LED characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One LED package. The 12 mA are the constant working current of each colour; brightness is set by pulse width, so the mean current is between dark and full white.",
+   "used": "dark (printed as an upper limit) as the low end, full white as nominal and high end."
+  }
+ ]
+}

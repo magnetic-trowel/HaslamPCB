@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD231",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVD23[12](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd231.pdf",
+   "revision": "SLOS346O, March 2001, revised April 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "ff70d3f018b8d939fb3dfd8ffb4de17dd59ed405e5e8bf1af8dd5b6e0d34e862"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0433,
+   "cond": "computed: ICC dominant, no load, typ 10 mA, plus VOD(D) typ 2 V / 60 ohm = 33.3 mA from VCC",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, driver: ICC and VOD(D)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "cond": "ICC, recessive, VI = VCC, no load: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, driver"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "computed: ICC dominant, no load, max 17 mA, plus VOD(D) max 3 V / 60 ohm = 50 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics, driver: ICC and VOD(D)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current is printed without a bus load: 10 mA typ, 17 mA max, dominant or recessive. With the bus terminated by 60 ohm the dominant differential voltage is 1.5 V min, 2 V typ, 3 V max, and that load current flows from VCC through the driver. The SN65HVD231 sleeps at 40 nA; the SN65HVD232 has no low-power mode.",
+   "used": "recessive as the low end, dominant into the 60 ohm bus (computed from the sheet values) as nominal and maximum."
+  }
+ ]
+}

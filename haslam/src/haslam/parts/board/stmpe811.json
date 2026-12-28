@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STMPE811QTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "(?i)STMPE811",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8331ce3ea416d17f7f2b1d675900d8dd.pdf",
+   "revision": "Doc ID 14489 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "ab884e8a7437535fe2794eed541623a63891774653456589fff9a534416f73bb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "VCC and VIO",
+   "src": "ds",
+   "loc": "p. 55, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0020005,
+   "cond": "touch controller at 100 Hz, VIO 3.3 V 2.0 mA + VCC 0.5 uA: typ",
+   "src": "ds",
+   "loc": "p. 55, operating conditions",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "cond": "hibernate, VIO 3.3 V 1.0 uA + VCC 0.5 uA: typ",
+   "src": "ds",
+   "loc": "p. 55, operating conditions",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.002801,
+   "cond": "touch controller at 100 Hz, VIO 3.3 V 2.8 mA + VCC 1.0 uA: max",
+   "src": "ds",
+   "loc": "p. 55, operating conditions",
+   "method": "computed"
+  }
+ }
+}

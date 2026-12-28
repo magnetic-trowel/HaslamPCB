@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATF22V10C",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATF22V10(C?[^A-Z0-9]|C?$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://ece-classes.usc.edu/ee459/library/datasheets/DOC0735.PDF",
+   "revision": "0735P-PLD-01/02",
+   "retrieved": "2026-12-25",
+   "sha256": "a5825c7b16a010dc13c8ee73080c1ce7d2cb082aaf4d8abbe6b7d8be45e37474"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.07,
+   "cond": "clocked at 15 MHz, outputs open, commercial grade C-15: typ 70.0 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC2"
+  },
+  "supply_min_A": {
+   "typ": 0.04,
+   "cond": "clocked at 15 MHz, outputs open, commercial quarter-power grade CQ-15: typ 40.0 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC2"
+  },
+  "supply_max_A": {
+   "max": 0.15,
+   "cond": "clocked at 15 MHz, outputs open, commercial grades C-5, C-7 and C-10: max 150.0 mA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics, ICC2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the speed and power grade, which board texts seldom carry; the values are of commercial parts, and the industrial ones are listed up to 10 mA higher.",
+   "used": "The slow standard grade as the nominal value, the typical value of the low-power grade as the low end, the maximum of the fast grades as the high end."
+  }
+ ]
+}

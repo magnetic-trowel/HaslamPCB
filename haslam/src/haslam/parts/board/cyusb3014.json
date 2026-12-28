@@ -1,0 +1,38 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CYUSB3014",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CYUSB301[1-4]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9bf8eaa3d2ea4b51ad0ef9dc0c29253c.pdf?productCode=C57294",
+   "revision": "001-52136 Rev. *R",
+   "retrieved": "2026-12-25",
+   "sha256": "87a3bd0918148fc21f73d99737f90d1e62a5b853290f45671d28e6f894f080a8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.26,
+   "cond": "computed: ICC Core 200 mA + ICC USB 60 mA, maxima",
+   "src": "ds",
+   "loc": "p. 20, table 8",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: core and analog 200 mA at 1.2 V, USB supply 60 mA; the current of the I/O banks follows their load and is not printed.",
+   "used": "the sum of both maxima."
+  }
+ ]
+}

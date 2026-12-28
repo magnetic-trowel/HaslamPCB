@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM331",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)LM331(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm331.pdf",
+   "revision": "SNOSBI2C, June 1999, revised September 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "a5847f55707c294783aecf0073c04efa3d7f6a0551780d9e217e6b2b3a914f45"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 40,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "LM331, VS = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "LM331, VS = 5 V, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VS = 40 V: 4 mA typ, 8 mA max.",
+   "used": "the 5 V row"
+  }
+ ]
+}

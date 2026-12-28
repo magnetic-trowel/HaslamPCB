@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP4725",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "MCP4725(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/82dcbb797a2d481781fde27244bff361.pdf",
+   "revision": "DS22039D",
+   "retrieved": "2026-12-24",
+   "sha256": "01ff8a0894e4573f999f37ad94bf2e24499badaa15cf3b408a586f5a5d55a4c4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD operating voltage",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00021,
+   "cond": "IDD, output unloaded, code 000h: typ 210 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "IDD, output unloaded, code 000h: max 400 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of a load on the output is not included.",
+   "used": "as printed."
+  }
+ ]
+}

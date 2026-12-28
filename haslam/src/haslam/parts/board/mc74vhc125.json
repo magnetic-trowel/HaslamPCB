@@ -1,0 +1,86 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74VHC125",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74VHC125(?![0-9])",
+ "summary": "MC74VHC125: quad buffer with 3-state outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74vhc125-d.pdf",
+   "revision": "October, 2026 - Rev. 12",
+   "retrieved": "2026-12-25",
+   "sha256": "7936453c8108026bb77785a11ac94e8919e050e5558dfd8868f178b9df67db39"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 14.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 3.94,
+   "cond": "VOH at VCC = 4.5 V, IOH = -8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "typ": 5.3,
+   "max": 7.5,
+   "cond": "tPLH, tPHL, input to output, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 116.0,
+   "max": 150.0,
+   "cond": "junction to ambient, by package: SOIC-14 NB 116, TSSOP-14 150",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74LVX125",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74LVX125(?![0-9])",
+ "summary": "MC74LVX125: quad 3-state buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74lvx125-d.pdf",
+   "revision": "October, 2026 - Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "ac55fa46501b4aa743cef2baf660405b6fcad00f0299f09dd2cef13607df3f45"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VCC = 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "Cin, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 14.0,
+   "cond": "CPD",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.4,
+   "max": 6.2,
+   "cond": "tPLH, tPHL, input to output, VCC = 3.3 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ }
+}

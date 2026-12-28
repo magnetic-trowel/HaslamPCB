@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L272D",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)L272D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6f1492ce024c12ddf52983ade32bb56a.pdf",
+   "revision": "July 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "ecbdd196b96bd71f529e5caa2e5f940634115167ef846fd7bbff305ee7888805"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 28,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "quiescent, 24 V",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "quiescent, 24 V, maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "iout_max_A": {
+   "max": 1,
+   "cond": "DC output current, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 12 V 7.5 mA typ, 11 max. The load current is not in these numbers.",
+   "used": "no load"
+  }
+ ]
+}

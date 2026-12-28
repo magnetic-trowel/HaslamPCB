@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3021",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TS3021",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c2e67808810195c2d5d8ffe7bf860a92.pdf",
+   "revision": "DocID12485 Rev 8, July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "cee1ac194cd971f38878909ccc7b44a3a730e8b8bdfd930e2820b5eeb1c4c04a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5,
+   "cond": "VCC, 0 to 125 C; 2 V min from -40 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 8.9e-05,
+   "cond": "no load, output low, 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, "
+  },
+  "supply_max_A": {
+   "max": 0.000135,
+   "cond": "no load, output low, 5 V, -40 to 125 C, maximum",
+   "src": "ds",
+   "loc": "p. 8, "
+  }
+ }
+}

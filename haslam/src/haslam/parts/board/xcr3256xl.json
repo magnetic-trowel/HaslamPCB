@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XCR3256XL",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "XCR3256(?!\\d)",
+ "summary": "CPLD, 256 macrocells, 3.3 V",
+ "family": "AMD CoolRunner XPLA3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1b9e/0900766b80c783a8.pdf",
+   "revision": "DS013 (v2.7) March 31, 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "ae65e643a1581c2c1f2daf2b93bb39bb3ade2aab5d9ef95a42bdf41746e3eae5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0381,
+   "cond": "running at 40 MHz, 3.3 V, typical, 16-bit counter in every function block, 25 C, no output load: typ 38.1 mA",
+   "src": "ds",
+   "loc": "p. 1, Table 1"
+  },
+  "supply_min_A": {
+   "typ": 0.00098,
+   "cond": "running at 1 MHz, 3.3 V, typical, 16-bit counter in every function block, 25 C, no output load: typ 0.98 mA",
+   "src": "ds",
+   "loc": "p. 1, Table 1"
+  },
+  "supply_max_A": {
+   "typ": 0.1239,
+   "cond": "running at 140 MHz, the fastest clock of the table, 3.3 V, typical, 16-bit counter in every function block, 25 C, no output load: typ 123.9 mA",
+   "src": "ds",
+   "loc": "p. 1, Table 1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is proportional to the clock (123.9 mA at 140 MHz) and near zero without one; the clock is not known from the board text.",
+   "used": "40 MHz as the nominal value, near the 50 MHz for which the sheet prints a maximum of 60 mA; the slowest and the fastest printed clock as the two ends."
+  }
+ ]
+}

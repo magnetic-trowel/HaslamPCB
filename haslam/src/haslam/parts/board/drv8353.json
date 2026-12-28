@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8353",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8353",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
+   "revision": "SLVSDY6A, August 2018, revised June 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 9,
+   "max": 75,
+   "cond": "VM, gate driver supply",
+   "src": "ds",
+   "loc": "p. 11, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0104,
+   "cond": "48 V, ENABLE = 3.3 V, inputs low: VM 8.5 mA + VDRAIN 1.9 mA",
+   "src": "ds",
+   "loc": "p. 12, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.017,
+   "cond": "same state, maximum: VM 13 mA + VDRAIN 4 mA",
+   "src": "ds",
+   "loc": "p. 12, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "VDRAIN is a supply pin of its own.",
+   "used": "the sum of VM and VDRAIN, without gate drive load"
+  }
+ ],
+ "notes": [
+  "The bridges are external MOSFETs: on-resistance and motor current belong to them."
+ ]
+}

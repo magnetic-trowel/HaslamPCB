@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4014B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4014B?(?![0-9AU])",
+ "summary": "CD4014B: 8-stage static shift register, synchronous parallel load.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4021b.pdf",
+   "revision": "SCHS024C - Revised October 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "d0a80e2f300492ecda9015c294f79fda1e7d5d6b959c9ed111c0170fa7c73611"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.04,
+   "max": 5.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 160.0,
+   "max": 320.0,
+   "cond": "tPHL, tPLH, clock to output, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

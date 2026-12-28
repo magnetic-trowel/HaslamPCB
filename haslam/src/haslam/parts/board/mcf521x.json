@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCF5211/12/13",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MCF521[123]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MCF5213EC.pdf",
+   "revision": "MCF5213",
+   "retrieved": "2026-12-25",
+   "sha256": "a91603ba19459efc0264abec2f6c5bc18579fb133090b715e505c4fdacaba8f4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.06409,
+   "cond": "core and I/O, code from Flash, 80 MHz, 3.3 V, UART and Flash clocks only: typ 64.09 mA",
+   "src": "ds",
+   "loc": "p. 28, Table 21"
+  },
+  "supply_min_A": {
+   "typ": 0.03336,
+   "cond": "wait mode, 80 MHz, 3.3 V: typ 33.36 mA",
+   "src": "ds",
+   "loc": "p. 27, Table 20"
+  },
+  "supply_max_A": {
+   "typ": 0.10003,
+   "cond": "peak, 80 MHz, 3.3 V, all modules active, default drive strength with matching load: typ 100.03 mA",
+   "src": "ds",
+   "loc": "p. 28, Table 21"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock: 13.37 mA typical from Flash at 8 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "80 MHz: wait mode as the low end, code from Flash as the nominal value, the printed peak with all modules active as the high end."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EFR32MG24 (10 dBm versions)",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "EFR32MG24[AB][0-9]1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/586061e2b6aeb8cfc57eb3549f052b8c.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "c2555e008ba4c47ac5b97f242f44eb78a9f944d4fad486d113c774ba287b204f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0049,
+   "cond": "radio receiving at 1 Mbit/s, VSCALE2, 3.0 V with the DC-DC converter: typ 4.9 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, IRX_ACTIVE"
+  },
+  "supply_min_A": {
+   "typ": 0.0038298,
+   "cond": "processor at 78 MHz, CoreMark from Flash, radio off, peripherals disabled, 3.0 V with the DC-DC converter; 49.1 uA/MHz x 78 MHz: typ 49.1 uA/MHz",
+   "src": "ds",
+   "loc": "p. 29, Table 4.5, IACTIVE"
+  },
+  "supply_max_A": {
+   "typ": 0.0220782,
+   "cond": "computed, the sum of radio transmitting at 10 dBm, VSCALE2, 3.0 V with the DC-DC converter: typ 19.2 mA + processor at 78 MHz, CoreMark from Flash, 78 MHz x: typ 49.1 uA/MHz + less the sleeping processor at 39 MHz that the radio figure already holds, -39 MHz x: typ 24.4 uA/MHz",
+   "src": "ds",
+   "loc": "p. 33, Table 4.6, ITX; p. 29, Table 4.5, IACTIVE; p. 29, Table 4.5, IEM1",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. The versions with the 19.5 dBm amplifier draw up to 157.2 mA. The radio currents are printed with the processor asleep (EM1) at 39 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Processor at 78 MHz with the radio off as the low end, reception as the nominal value, transmission at 10 dBm together with the running processor as the high end."
+  }
+ ],
+ "notes": [
+  "The core supply can come from the on-chip DC-DC converter, with an external inductor on VREGSW."
+ ]
+}

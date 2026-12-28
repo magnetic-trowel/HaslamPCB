@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB8042A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB8042(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb8042a.pdf",
+   "revision": "SLLSF93A, June 2019, revised January 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "c4c408b9009a255899bf2c73ef970dcc724c74e5984eb72e0a3ab4e496b2a397"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.485,
+   "cond": "computed: 3.0 host, two SS devices in U0, VDD 440 mA + VDD33 45 mA, typical",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.26,
+   "cond": "computed: 3.0 host, one SS device, links in U1/U2, VDD 215 mA + VDD33 45 mA, typical",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.695,
+   "cond": "computed: 3.0 host, four SS devices in U0, VDD 650 mA + VDD33 45 mA, typical",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails (3.3 V and 1.1 V); the sum is the current of both. Typical values by the number and speed of the devices.",
+   "used": "one SuperSpeed device with the links in U1/U2 as the low end, two SuperSpeed devices as nominal, four as the high end."
+  }
+ ]
+}

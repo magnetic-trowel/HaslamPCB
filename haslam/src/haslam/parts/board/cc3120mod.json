@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC3120MOD",
+ "manufacturer": "Texas Instruments",
+ "class": "module",
+ "status": "board record",
+ "match": "CC3120MOD",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc3120mod.pdf",
+   "revision": "SWRS205F, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e72f1d77b3817e3993c5a13203822e7abc72689a00e0a296b059ee71b549a430"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.053,
+   "cond": "RX, 1 DSSS: typ 53 mA",
+   "src": "ds",
+   "loc": "p. 14, current consumption summary"
+  },
+  "supply_min_A": {
+   "typ": 0.00069,
+   "cond": "idle connected, DTIM = 1: typ 690 uA",
+   "src": "ds",
+   "loc": "p. 14, current consumption summary"
+  },
+  "supply_max_A": {
+   "typ": 0.45,
+   "cond": "peak calibration current, a burst of 24 ms, VBAT = 3.3 V: typ 450 mA",
+   "src": "ds",
+   "loc": "p. 14, current consumption summary"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V: receiving 53 mA, transmitting 160 to 272 mA by rate and power level, connected and idle 690 uA; the calibration after a start peaks at 420 mA for 24 ms (450 mA at 3.3 V, 620 mA at 2.3 V); typical.",
+   "used": "receiving as nominal, the peak of the calibration at 3.3 V as the high end, idle connected as the low end."
+  }
+ ]
+}

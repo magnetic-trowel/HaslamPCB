@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACS37800",
+ "manufacturer": "Allegro",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)ACS37800",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/acs37800-datasheet.pdf",
+   "revision": "ACS37800-DS, Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "1db296ff2d2d148d34b65c3730870195e974df57742bba62ee51334380797c2a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "supply current, VCC = VCC(typ)",
+   "src": "ds",
+   "loc": "p. 7, COMMON ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "supply current, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 7, COMMON ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

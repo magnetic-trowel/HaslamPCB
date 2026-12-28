@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65DSI86",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65DSI86(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65dsi86.pdf",
+   "revision": "SLLSEH2C, September 2013, revised October 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "b2f05500709185415d8d21f6722abb4dd8a444bc2098b36f423d55554e7eb6ff"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.145,
+   "cond": "computed: VCCA 70 mA + VCC 43 mA + VCCIO and VPLL 32 mA, active, typical",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.21,
+   "cond": "computed: VCCA 126 mA + VCC 52 mA + VCCIO and VPLL 32 mA, active, maxima",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Three supplies; the values are the sum of all. Active: 70 mA at 1.2 V (VCCA), 43 mA at 1.2 V (VCC), 32 mA at 1.8 V; suspended about 10 mA. The current follows the lanes and the resolution.",
+   "used": "the active state of the sheet."
+  }
+ ]
+}

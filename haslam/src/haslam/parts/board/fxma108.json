@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FXMA108",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FXMA108(?![0-9])",
+ "summary": "FXMA108: 8-bit auto-direction level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fxma108-d.pdf",
+   "revision": "April, 2024 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "e43ba938595246f06e1e044c56e413b793d6a0a64f034b985d4996d380093751"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICCA, static, VI = VCCI or GND, IO = 0; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "max": 10.0,
+   "cond": "ICCB, static, VI = VCCI or GND, IO = 0",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CIN of the control pin",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 4.0,
+   "cond": "CI/O, An, VCCA = VCCB = 5.0 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 28.0,
+   "cond": "CPD, VCCA = VCCB = 5.0 V, 10 MHz",
+   "src": "ds",
+   "loc": "p. 9"
+  }
+ }
+}

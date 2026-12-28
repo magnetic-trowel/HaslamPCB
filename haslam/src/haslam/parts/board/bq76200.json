@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ76200",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ76200(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq76200.pdf",
+   "revision": "SLUSC16B, November 2015, revised March 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "fb2ebcf8e875aa0ac0c3955a0c823b14320089635cad8863ebc588ef5db65ef1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 75,
+   "cond": "VBAT",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_A": {
+   "typ": 4e-05,
+   "cond": "I(BAT), NORMAL mode, 48 V or more, 25 C: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 6e-05,
+   "cond": "I(BAT), NORMAL mode, 8 V: max 60 uA",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

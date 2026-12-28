@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT2232H",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT2232H(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.fdi.ucm.es/profesor/mendias/das/docs/DS_FT2232H-1621240.pdf",
+   "revision": "Version 2.6",
+   "retrieved": "2026-12-24",
+   "sha256": "934ac334fb8a95b820ba0378c36249c520650f7ee47d118111568709292ee22a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "computed: core Icc1 typ 70 mA, normal operation, + PHY Iccphy typ 30 mA at 480 MHz (p. 49)",
+   "src": "ds",
+   "loc": "p. 47, Tables 5.2 and 5.4",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.13,
+   "cond": "computed: core Icc1 typ 70 mA (p. 47, no maximum printed) + PHY Iccphy max 60 mA",
+   "src": "ds",
+   "loc": "p. 49, Table 5.4",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core (from the on-chip 1.8 V regulator, whose input is a 3.3 V pin) and PHY are given apart; the port pins' load current is not included.",
+   "used": "the sum of both."
+  }
+ ]
+}

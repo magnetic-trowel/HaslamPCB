@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3232",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX3232(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/max3232.pdf",
+   "revision": "SLLS410O (Rev. O)",
+   "retrieved": "2026-12-24",
+   "sha256": "f8497fd138dd31accec7a08d77d79218dd982325eb2d985fd04b3f6573818849"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VCC 3.0 to 3.6 V (3.3 V) and 4.5 to 5.5 V (5 V)",
+   "src": "ds",
+   "loc": "p. 4, Recommended operating conditions"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "ICC supply current, no load, VCC = 3.3 V to 5 V, 25 C: typ 0.3 mA (max 1 mA)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics, Device"
+  },
+  "supply_A": {
+   "typ": 0.00462,
+   "cond": "computed: ICC typ 0.3 mA unloaded plus the output current of both drivers into a receiver of 5 kohm typ at 5.4 V typ, taken twice from VCC as the charge pump doubles the supply voltage",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics, Device (0.3 mA) and Driver (5.4 V); 6.7 Receiver input resistance 5 kohm, p. 6: 0.3 mA + 2 x 2 x 5.4 V / 5 kohm",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0075,
+   "cond": "computed: ICC typ 0.3 mA unloaded plus the output current of both drivers into the test load of 3 kohm at 5.4 V typ (1.8 mA each), taken twice from VCC as the charge pump doubles the supply voltage",
+   "src": "ds",
+   "loc": "p. 5, 6.5 and 6.6 Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current with no load only: 0.3 mA typ, 1 mA max. A connected receiver (3 to 7 kohm, 5 kohm typ) loads each driver output at +-5.4 V typ, idle or not, and the charge pump, which makes V+ and V- from VCC, draws at least twice that current from VCC. Losses of the pump and the charging of the cable capacitance come on top; the sheet gives neither.",
+   "used": "no load as the low end (nothing plugged in) and the computed current with two 5 kohm receivers as the nominal value, two 3 kohm loads as the high end."
+  }
+ ]
+}

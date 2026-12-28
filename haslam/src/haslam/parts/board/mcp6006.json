@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP6006",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MCP6006",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bcfac2239ed3c1b07d37d075984918b6.pdf",
+   "revision": "DS20006411B",
+   "retrieved": "2026-12-25",
+   "sha256": "9926033fb0cfa1f1671fb7a98af2466b691738113ba1896a9b2bbd163035f372"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "quiescent current 50 uA typ, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 7e-05,
+   "cond": "quiescent current 70 uA max, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

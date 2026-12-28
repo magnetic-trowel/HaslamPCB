@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "N24RF64",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "N24RF64(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/n24rf64-d.pdf",
+   "revision": "Rev. 2, May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "d767f477130885b08b21f66cf67f46a7a5bf7c28d147f7861f03dffa5d068b85"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0003,
+   "cond": "ICCR, read, 400 kHz, VCC = 5.5 V: max 0.3 mA",
+   "src": "ds",
+   "loc": "p. 3, table 3"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "ICCW, write cycle: max 0.4 mA",
+   "src": "ds",
+   "loc": "p. 3, table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, wired interface: reading 0.3 mA at 5.5 V, 0.2 mA at 2.5 V, writing 0.4 mA; idle 10 uA, 100 uA with a radio field on the antenna.",
+   "used": "reading at 5.5 V as nominal, writing as the high end."
+  }
+ ]
+}

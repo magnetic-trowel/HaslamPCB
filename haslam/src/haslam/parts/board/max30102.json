@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX30102",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAX30102(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a62b5a296b0076434015ebf0217823ac.pdf?productCode=C6454833",
+   "revision": "19-7740, Rev 1, 10/18",
+   "retrieved": "2026-12-25",
+   "sha256": "252e039335aea4bf1dae577eada92fe2630bce123fde691a11b3d890bfd0b53c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.7,
+   "typ": 1.8,
+   "max": 2,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0006,
+   "cond": "IDD, SpO2 and HR mode, 50 samples/s: typ 600 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0012,
+   "cond": "IDD, SpO2 and HR mode: max 1200 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "led_supply_A": {
+   "typ": 0.051,
+   "cond": "VLED+, current of one LED during its pulse, LEDx_PA = 0xFF: typ 51.0 mA",
+   "src": "ds",
+   "loc": "p. 20, LED current control"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "led_supply_A"
+   ],
+   "says": "The 1.8 V supply only, 600 uA typ, 1200 uA max. The application circuit feeds the LEDs from a supply of their own, VLED+, in pulses of up to 51 mA by register, one LED at a time; the average follows pulse width and rate.",
+   "used": "the 1.8 V supply; the pulse at VLED+ stands apart as led_supply_A."
+  }
+ ]
+}

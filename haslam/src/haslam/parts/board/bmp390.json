@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMP390",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMP390(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp390-ds002.pdf",
+   "revision": "BST-BMP390-DS002-07, revision 1.7",
+   "retrieved": "2026-12-25",
+   "sha256": "8dcf0f74449cb1627e865c7f24d328b76c204d8b9621091ede8c6869fb393e48"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00066,
+   "max": 0.00073,
+   "cond": "Ipeak, during pressure measurement: typ 660 uA, max 730 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00024,
+   "max": 0.00032,
+   "cond": "IDDT, during temperature measurement: typ 240 uA, max 320 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00073,
+   "cond": "Ipeak, peak current during pressure measurement: max 730 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Averages at 1 Hz are a few microamperes; the values used are those during a conversion.",
+   "used": "a pressure conversion as nominal and maximum, a temperature conversion as the low end."
+  }
+ ]
+}

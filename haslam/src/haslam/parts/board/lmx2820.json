@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2820",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2820",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2820.pdf",
+   "revision": "SNAS783C, June 2020, revised February 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "ee308ef78eff73a33d8c7630dcea6dbb52e6ec13b6682d7fa647495f332ad57f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.5,
+   "cond": "ICC, one direct RF output: typ 500 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.29,
+   "cond": "ICC, external VCO mode: typ 290 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.59,
+   "cond": "ICC, one direct RF output from the VCO doubler: typ 590 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One direct output 500 mA typ, with the divider 580 mA, with the VCO doubler 590 mA, external VCO 290 mA; powered down 10 mA. No maximum is printed; the second output takes more.",
+   "used": "one direct output as nominal, an external VCO as the low end; the VCO doubler as the high end."
+  }
+ ]
+}

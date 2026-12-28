@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS148",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS148(?![0-9])",
+ "summary": "SN74LS148: 8-to-3 priority encoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls148.pdf",
+   "revision": "SDLS053B - OCTOBER 1976 - REVISED MAY 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "943cfe779992a148fa8786f2558784ad3a014c7b0f873af8a2bfe17c83611470"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "ICC of the LS148, condition 1: inputs 7 and EI grounded, others open, VCC = MAX, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC of the LS148, condition 1: inputs 7 and EI grounded, others open, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "max": 0.017,
+   "cond": "ICC of the LS148, condition 2: all inputs and outputs open, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 64.0,
+   "max": 73.0,
+   "cond": "junction to ambient, by package: D 73, N 67, NS 64",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ }
+}

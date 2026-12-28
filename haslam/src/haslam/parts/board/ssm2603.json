@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSM2603",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)SSM2603",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/08e57fa620bcbf30a31a331d9593c7cf.pdf",
+   "revision": "Rev. B (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "bd5b63f5d2bee3b4f27567646261e03a69ce547375aacf7f69c9247f12d66b2e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 3.6,
+   "cond": "AVDD; the digital supplies from 1.5 V",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.0109,
+   "cond": "computed: AVDD 5.2 + HPVDD 2.2 + DCVDD 1.7 + DBVDD 1.8 mA, playback only, oscillator on, all supplies at 3.3 V, no load named",
+   "src": "ds",
+   "loc": "p. 24, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0196,
+   "cond": "computed: AVDD 10.7 + HPVDD 2.2 + DCVDD 3.6 + DBVDD 3.1 mA, record and playback (typical, the busiest state printed)",
+   "src": "ds",
+   "loc": "p. 24, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Record only: 10.3 mA. No maximum is printed; the power into the headphones comes from HPVDD and is not in these numbers.",
+   "used": "playback as nominal, record and playback as the high end"
+  }
+ ]
+}

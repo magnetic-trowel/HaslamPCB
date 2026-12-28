@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CA3140",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)CA3140",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/ca3140-ca3140a-datasheet",
+   "revision": "FN957 Rev.10.01",
+   "retrieved": "2026-12-25",
+   "sha256": "0fdf51e5aa9885d6efeecee2200fbb2fd16b728bc341f80d7e90547453499d02"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 36,
+   "cond": "single or dual supply, total",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "quiescent current 4 mA typ, 15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Specifications"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "quiescent current 6 mA max, 15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 5 V: 1.6 mA typ.",
+   "used": "15 V"
+  }
+ ]
+}

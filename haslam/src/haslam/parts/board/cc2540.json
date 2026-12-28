@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2540",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2540(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2540.pdf",
+   "revision": "SWRS084F, October 2010, revised June 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "3f8008c52f8aa477d30a0f2e22ffef23be2fa693b870a750f4c36dccb2cae46d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0196,
+   "cond": "RX mode, standard mode: typ 19.6 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0067,
+   "cond": "32 MHz crystal running, radio off, low MCU activity: typ 6.7 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0316,
+   "cond": "TX mode, 4 dBm: typ 31.6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V: receiving 19.6 mA typ (22.1 mA in high-gain mode), sending 27 mA at 0 dBm and 31.6 mA at 4 dBm, processor running with the radio off 6.7 mA, sleeping with the timer on 0.9 uA. No maximum is printed.",
+   "used": "receiving as nominal, the processor alone as the low end, sending at 4 dBm as the high end."
+  }
+ ]
+}

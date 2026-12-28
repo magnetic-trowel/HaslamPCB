@@ -1,0 +1,75 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HCT174",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HCT174(?![0-9])",
+ "summary": "CD74HCT174: hex D flip-flop.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct174.pdf",
+   "revision": "SCHS159C High-Speed CMOS Logic August 1997 - Revised October 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "43b19e3939e7ec572f6a0a86f92c700ccf5f1bd943fdba05a009737cd95b6b0f"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage, HCT types",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 44.0,
+   "cond": "Cpd, per flip-flop, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "propagation_delay_ns": {
+   "max": 40.0,
+   "cond": "tpd, clock to Q, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

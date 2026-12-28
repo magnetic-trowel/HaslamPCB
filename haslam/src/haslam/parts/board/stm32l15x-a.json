@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32L151/152x6/x8/xB-A",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32L15[12][CRV][68B][THU]6A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/65076cbb57b1e58fd4cacfad0b7ace5c.pdf",
+   "revision": "DocID024330 Rev 5, August 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "e5e0ab791f4e787993d9c1c70784b81b454363077f4869f7f593ecc3b35b486b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00825,
+   "cond": "Run mode from Flash, range 1, HSE/PLL, 32 MHz: typ 8.25 mA",
+   "src": "ds",
+   "loc": "p. 61, Table 18"
+  },
+  "supply_min_A": {
+   "typ": 0.0016,
+   "cond": "Sleep mode, Flash off, 32 MHz: typ 1.6 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 20"
+  },
+  "supply_max_A": {
+   "max": 0.0102,
+   "cond": "Run mode from Flash, range 1, 32 MHz, HSI: max 10.2 mA",
+   "src": "ds",
+   "loc": "p. 61, Table 18"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. I/O pin load current and the analogue blocks are not included. A board that runs the core slower draws less; the clock is not known from the board text. The run and sleep tables do not include the current of enabled peripherals, which the sheet lists apart.",
+   "used": "Low end, nominal and maximum as named in the conditions, all at the highest clock."
+  }
+ ]
+}

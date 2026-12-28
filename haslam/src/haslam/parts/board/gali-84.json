@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GALI-84+",
+ "manufacturer": "Mini-Circuits",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)GALI-?84(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.minicircuits.com/pdfs/GALI-84+.pdf",
+   "revision": "REV. D",
+   "retrieved": "2026-12-25",
+   "sha256": "a1b64cff63b568bf8b26097aaf358e365b00b0f519869710d62b3311661695bc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "recommended device operating current: 100 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.1,
+   "cond": "recommended device operating current, the busiest state: 100 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current is set by the bias resistor on the board; the sheet recommends this value.",
+   "used": "the recommended current"
+  }
+ ]
+}

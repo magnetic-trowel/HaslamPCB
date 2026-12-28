@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6470",
+ "manufacturer": "STMicroelectronics",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)L6470",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8e1341a70b893dfa8c82a5141806fe9f.pdf",
+   "revision": "DocID16737 Rev 7, March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4b94ab59eec713720bca3976a268c872a3be9ac5aefccb512ea62bc909f5f35b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 45,
+   "cond": "VS, motor supply",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "supply_A": {
+   "typ": 0.0053,
+   "cond": "computed: VS quiescent 0.5 mA + internal logic 3.7 mA (p. 13) through the internal 3 V regulator + average boot current 1.1 mA (both bridges at 15.6 kHz)",
+   "src": "ds",
+   "loc": "p. 11, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00635,
+   "cond": "computed: the same three maxima, 0.65 + 4.3 + 1.4 mA",
+   "src": "ds",
+   "loc": "p. 11, ",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "rms output current; thermal limits apply",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "switch_high_side_mohm": {
+   "typ": 370,
+   "cond": "3 A, TJ = 25 C (510 at 125 C)",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "switch_low_side_mohm": {
+   "typ": 180,
+   "cond": "3 A, TJ = 25 C (230 at 125 C)",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "sw_abs_max_V": {
+   "max": 48,
+   "cond": "VS, VSA and VSB, absolute maximum",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "theta_ja_K_W": {
+   "typ": 22,
+   "cond": "HTSSOP28 on the EVAL6470H, four layers with 40 cm2 of copper each; POWERSO36 12",
+   "src": "ds",
+   "loc": "p. 10, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current of the motor is not in this number. The quiescent current is given with VREG supplied from outside.",
+   "used": "the sum with the internal regulator, both bridges switching"
+  }
+ ]
+}

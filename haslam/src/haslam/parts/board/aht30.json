@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AHT30",
+ "manufacturer": "Aosong",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AHT30(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c81ae58b9ed0c0c1aed8ff9ee4962131.pdf?productCode=C45354925",
+   "revision": "Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "cc8e9d716bef95d5536aaa7e5e94f12650604535cc71c74a4b23a44245550fd1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00057,
+   "cond": "IDD, measuring: typ 570 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0006,
+   "cond": "IDD, measuring: max 600 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "570 uA typ, 600 uA max while measuring; asleep at most 0.2 uA.",
+   "used": "measuring."
+  }
+ ]
+}

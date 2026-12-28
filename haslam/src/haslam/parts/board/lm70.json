@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM70",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM70CIM",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm70.pdf",
+   "revision": "SNIS112G, June 2000, revised March 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "d8b2f2a915391cec7ca33b82540ce3ce30fa205aa13ce160105e8801d33a25d8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00026,
+   "max": 0.00049,
+   "cond": "quiescent current, serial bus inactive: typ 260 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00049,
+   "cond": "quiescent current, serial bus inactive: max 490 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring without pause, 260 uA typ with and without bus traffic, 490 uA max; shut down 12 uA.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

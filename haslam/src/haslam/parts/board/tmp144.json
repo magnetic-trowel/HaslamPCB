@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP144",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP144(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp144.pdf",
+   "revision": "SBOS891C, October 2018, revised September 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "acca941ef9b7b0871d5b375f95c752afd431791512edb4591c5250989d584714"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.4e-05,
+   "max": 0.0001,
+   "cond": "IDD, active conversion, serial bus inactive: typ 44 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-06,
+   "max": 9.5e-06,
+   "cond": "IDD_SB, standby between conversions: typ 2.5 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "IDD, active conversion, serial bus inactive: max 100 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 44 uA typ, 100 uA max, waiting between conversions 2.5 uA; on average at the setting after power-up 3 uA with the bus idle, 53 uA with the bus running.",
+   "used": "a conversion as nominal and maximum, waiting as the low end."
+  }
+ ]
+}

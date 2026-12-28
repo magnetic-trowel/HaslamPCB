@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PN716[01]",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "status": "board record",
+ "match": "PN716[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PN7160_PN7161.pdf",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "8c662109d7f0d186a9bc5e9844b5cc88c3ef292aede23ad45aaa150029c648fc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.24,
+   "cond": "IBAT, initiator active power state, 3.6 V: typ 240 mA",
+   "src": "ds",
+   "loc": "p. 47, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00455,
+   "cond": "IBAT, idle and target active power states, 3.6 V: typ 4.55 mA",
+   "src": "ds",
+   "loc": "p. 47, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.29,
+   "cond": "continuous total current consumption in PCD mode, 3.6 V: max 290 mA",
+   "src": "ds",
+   "loc": "p. 45, quick reference data"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Supply at VBAT = 3.6 V: idle and target active 4.55 mA, initiator active 240 mA typ with the antenna, 290 mA at most as a continuous total; low-power polling every 500 ms averages 100 uA.",
+   "used": "reader active as nominal and maximum, idle as the low end."
+  }
+ ]
+}

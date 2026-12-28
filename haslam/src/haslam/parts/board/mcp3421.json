@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP3421",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MCP3421",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1c1cbe6ccc50404399f8955b0bd99b5d.pdf",
+   "revision": "DS22003B",
+   "retrieved": "2026-12-25",
+   "sha256": "3ed2b340a049d2efb19df3b810e3da081db46ff666e39d5469b52aa205d44372"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000155,
+   "cond": "converting, VDD = 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00019,
+   "cond": "converting, VDD = 5 V, maximum",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  }
+ }
+}

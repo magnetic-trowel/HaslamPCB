@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV9102",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV9102",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv9102.pdf",
+   "revision": "SBOS943E, February 2019, revised August 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "0edaec586f6ac3b438919fc3dc917e636b95d58280c0c08cdb00fb54b9cca3c2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 16,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 10, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00023,
+   "cond": "quiescent current per amplifier 115 uA typ x 2, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "quiescent current per amplifier 150 uA max x 2, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CAT24C512",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CAT24C512(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/98e441cceb234a75b2508e8309a453ca.pdf?productCode=C56096",
+   "revision": "Rev. 7, June 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "174dee97153cad865a11944ca873cd4740f225cb6f0eb9c2729c5bd7a2f9b195"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICCR read current, 400 kHz / 1 MHz: max 1 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 3"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "ICCW write current, VCC = 5.5 V: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 1 mA, write 1.8 mA at 1.8 V and 2.5 mA at 5.5 V.",
+   "used": "read as the nominal state, write as the busiest one."
+  }
+ ]
+}

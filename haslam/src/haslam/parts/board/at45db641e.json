@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT45DB641E",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT45DB641E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at45db641e-datasheet",
+   "revision": "Rev. O",
+   "retrieved": "2026-12-25",
+   "sha256": "68e11e541c20f37e2e78ef187acc1b3bf81e7d90ddae79e624b0a277fe0f7dcc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "cond": "ICC2, read, 50 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 59, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "cond": "ICC1, low-power read, 1 MHz: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 59, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.022,
+   "cond": "ICC2, read, 85 MHz: max 22 mA",
+   "src": "ds",
+   "loc": "p. 59, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 7 mA typ at 15 MHz (low power), 12 mA at 50 MHz, 16 mA at 85 MHz; program and erase 14 mA typ, 16 mA max; standby 25 uA.",
+   "used": "reading at 50 MHz as nominal, the maximum of reading at 85 MHz as the high end, low-power reading as the low end."
+  }
+ ]
+}

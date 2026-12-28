@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SAM-M8Q",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)SAM-?M8Q(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/4/e/b/9/f/SAM-M8Q_DataSheet__UBX-16012619_.pdf",
+   "revision": "UBX-16012619 - R04",
+   "retrieved": "2026-12-25",
+   "sha256": "8d9e7cff656e8bfcf765038526b79e1b4d64b12e69f8d1c1bce6f248dac61d32"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3,
+   "max": 3.6,
+   "cond": "VCC, VCC_IO",
+   "src": "ds",
+   "loc": "p. 16, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.029,
+   "cond": "tracking, GPS and GLONASS, 3 V: typ 29 mA",
+   "src": "ds",
+   "loc": "p. 17, Table 8"
+  },
+  "supply_min_A": {
+   "typ": 0.0095,
+   "cond": "power save mode, 1 Hz: typ 9.5 mA",
+   "src": "ds",
+   "loc": "p. 17, Table 8"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "Iccp, the figure for sizing the supply: max 67 mA",
+   "src": "ds",
+   "loc": "p. 17, Table 8"
+  }
+ }
+}

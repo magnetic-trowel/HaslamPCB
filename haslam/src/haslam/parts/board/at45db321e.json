@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT45DB321E",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT45DB321E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at45db321e-datasheet",
+   "revision": "Rev. N",
+   "retrieved": "2026-12-25",
+   "sha256": "90c9f04ac45f898231b0b68773afe000774d7d8cb26a9d82bc78a5965728d22a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "max": 0.022,
+   "cond": "ICC2, read at 85 MHz: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 59, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.022,
+   "cond": "ICC2, read at 85 MHz, above programming: max 22 mA",
+   "src": "ds",
+   "loc": "p. 59, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 16 mA typ, 22 mA max at 85 MHz, 12 and 17 mA at 50 MHz; program and erase 12 mA typ, 18 mA max.",
+   "used": "the fastest read as nominal and maximum."
+  }
+ ]
+}

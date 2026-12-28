@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX3051",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "MAX3051(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/774d111af0934489b5b91207852204dd.pdf?productCode=C15648",
+   "revision": "19-3274, Rev 0, 5/04",
+   "retrieved": "2026-12-25",
+   "sha256": "525bf7d3cbdbf320bcac89400983a2a3ef06b1fab361a04ee3d052d70d3e9a40"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.035,
+   "cond": "IS, dominant: typ 35 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "cond": "IS, recessive: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "IS, dominant: max 70 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 35 mA typ, 70 mA max, recessive 2 mA typ.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

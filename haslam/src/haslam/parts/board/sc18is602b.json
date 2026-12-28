@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SC18IS602B",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "SC18IS602B?(?![0-9])",
+ "summary": "SC18IS602B: I2C to SPI bridge.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/SC18IS602B.pdf",
+   "revision": "Rev. 7 - 21 October 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "f4b7691d3f7fa6eee10d9ecc5d3a840198635f5b1d8724f4d1a5a6a8e935ef85"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 3.6,
+   "cond": "operating supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_A": {
+   "typ": 0.0056,
+   "cond": "IDD(oper), VDD = 3.6 V, f = 7.3728 MHz",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0067,
+   "cond": "IDD(oper), VDD = 3.6 V, f = 7.3728 MHz",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0033,
+   "max": 0.0039,
+   "cond": "IDD(idle), idle mode, VDD = 3.6 V, f = 7.3728 MHz",
+   "src": "ds",
+   "loc": "p. 15, static characteristics"
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AVC2T45",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AVC2T45(?![0-9])",
+ "summary": "SN74AVC2T45: dual level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74avc2t45.pdf",
+   "revision": "SCES531N - DECEMBER 2003 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "529ba542c86b51eb16c32325b5c3abf04981f15c7fda0588a0aba045b301a256"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci, VI = 3.3 V or GND 3.3 V, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.7,
+   "cond": "VOL at VCC = 3 V, IOL = 12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.2 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 105.8,
+   "max": 246.9,
+   "cond": "junction to ambient, by package: DCT 183.1, DCU 246.9, DDF 203.2, YZP 105.8",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

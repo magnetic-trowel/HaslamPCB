@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX1072",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX1072(?![0-9])",
+ "summary": "TMUX1072: dual SPDT switch with overvoltage protection.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1072.pdf",
+   "revision": "SCDS382C - APRIL 2018 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "a54e8a9336f4ac62fb9a3e1f045499077558bb6ebadaca3004574099c9318a4f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 75.0,
+   "max": 110.0,
+   "cond": "ICC, active, SEL1, SEL2 = 0 V, 1.8 V or VCC",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 8.0,
+   "cond": "input capacitance, digital",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 6.0,
+   "max": 18.0,
+   "cond": "on-resistance, ISINK = 8 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 127.0,
+   "max": 175.0,
+   "cond": "junction to ambient, by package: RUT 127, DGS 175",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

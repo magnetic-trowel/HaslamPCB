@@ -1,0 +1,118 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PDQ15-Q48-S5-D",
+ "manufacturer": "CUI Inc",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)PDQ15-Q48-S5-D(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 15 W, 4:1 input, 1 x 1 inch",
+ "family": "CUI PDQ15-D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/power-supplies/PDQ15-D.pdf",
+   "revision": "07/25/2025",
+   "retrieved": "2026-12-25",
+   "sha256": "c2e8083594e3afa511e03412548335f6c4b3ed9a60c144687c0ddd733987c272"
+  }
+ ],
+ "params": {
+  "vin_nominal_V": {
+   "typ": 48.0,
+   "cond": "nominal input",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_min_V": {
+   "min": 18.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_max_V": {
+   "max": 75.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "ripple_mV": {
+   "max": 75.0,
+   "cond": "full load, peak to peak, 20 MHz bandwidth, 10 uF tantalum and 1 uF ceramic capacitor at the output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 88.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "clock_kHz": {
+   "typ": 400.0,
+   "cond": "switching frequency",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, 1 minute: min 1500 V",
+   "src": "ds",
+   "loc": "p. 3, Safety and Compliance"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 1000.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 3, Safety and Compliance"
+  },
+  "ambient_max_C": {
+   "max": 105.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "cout_max_uF": {
+   "max": 3000.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  }
+ },
+ "package": {
+  "name": "DIP6 (1 x 1 inch) 25.4x25.4x10.2mm",
+  "body_mm": [
+   25.4,
+   25.4,
+   10.2
+  ],
+  "pins": {
+   "1": "VIN+",
+   "2": "VIN-",
+   "3": "VOUT+",
+   "4": "TRIM",
+   "5": "VOUT-",
+   "6": "CTRL"
+  },
+  "src": "ds",
+  "loc": "p. 4, Mechanical"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states no input current without load."
+  }
+ ]
+}

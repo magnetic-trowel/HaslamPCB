@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM1863",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM186[0-3](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1863.pdf",
+   "revision": "SLAS831D, March 2014, revised March 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "c42b9dfac5d8a4f684edc45edc8a3b2b82d3e26ea352f1e019044ed8aad4ab50"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02421,
+   "cond": "computed: 2-channel device, active mode, all supplies 3.3 V: AVDD 18 mA + DVDD 0.01 mA + IOVDD 6.2 mA, typ",
+   "src": "ds",
+   "loc": "p. 14, POWER",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.005353,
+   "cond": "computed: 2-channel device, sleep mode, all supplies 3.3 V: AVDD 2.8 mA + DVDD 0.353 mA + IOVDD 2.2 mA, typ",
+   "src": "ds",
+   "loc": "p. 14, POWER",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.02421,
+   "cond": "the nominal state again: active mode is the largest row of the 2-channel devices; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 14, POWER",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Three supply pins; the sheet prints typical values only.",
+   "used": "the sum of the three pins: sleep mode as the low end, active mode as nominal."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD9833",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AD9833",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/43f48171505ac8c8ceccb2dc73d4003b.pdf",
+   "revision": "Rev. G, April 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "426eb7a26ea9dc0d11743d986411992da46f35d0f8ebca4d324bda7cd628816d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "IDD, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.0055,
+   "cond": "IDD, maximum",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_min_A": {
+   "typ": 0.0005,
+   "cond": "sleep: DAC powered down, MCLK running",
+   "src": "ds",
+   "loc": "p. 3, "
+  }
+ }
+}

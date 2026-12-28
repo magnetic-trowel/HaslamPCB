@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC5940",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)TLC5940",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc5940.pdf",
+   "revision": "SLVS515D, December 2004, revised November 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "c7bf46b5cffa4470a3b5cf21c361fa9289b9bd3dfb893c3bb6f6543ecb8174bf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "data transfer 30 MHz, all outputs on, R(IREF) = 1.3 kohm",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0009,
+   "cond": "no data transfer, all outputs off, R(IREF) = 10 kohm",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "data transfer 30 MHz, all outputs on, R(IREF) = 640 ohm, maximum",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.7,
+   "cond": "PWP (HTSSOP), 28 pins; RHB (VQFN) 34.3",
+   "src": "ds",
+   "loc": "p. 6, 6.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current flows into the outputs from the LED rail and is not in these numbers.",
+   "used": "ICC of the chip alone"
+  }
+ ]
+}

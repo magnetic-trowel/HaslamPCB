@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM833",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM833(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm833.pdf",
+   "revision": "SLOS481B, revised October 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "3a5eba26c7f8e534192d9f2007d3c9a6f03b915904adaeca105d7a1a5f95e802"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0041,
+   "cond": "computed: 2 x ICC supply current per channel, VO = 0, 25 C: typ 2.05 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "computed: 2 x ICC supply current per channel, VO = 0, 25 C: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

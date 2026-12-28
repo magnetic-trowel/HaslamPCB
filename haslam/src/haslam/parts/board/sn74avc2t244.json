@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AVC2T244",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AVC2T244(?![0-9])",
+ "summary": "SN74AVC2T244: dual unidirectional level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74avc2t244.pdf",
+   "revision": "SCES767C - SEPTEMBER 2011 - REVISED MARCH 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "5fd1a8826ca58725a977ce8efa22213a7e313b8d5c864e9abdb32cf78b072e9a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.9,
+   "max": 3.6,
+   "cond": "supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 0.9,
+   "max": 3.6,
+   "cond": "supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 6.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 0.9 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "input capacitance, control pin",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 33.0,
+   "cond": "CPD",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

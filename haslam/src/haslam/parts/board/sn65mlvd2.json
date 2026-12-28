@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65MLVD2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65MLVD[23](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65mlvd2.pdf",
+   "revision": "SLLS767, November 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "7b21fb01fb2924b97ca21d187ec5a582724776717e82de61d05759f1189d7e00"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.025,
+   "cond": "ICC, RE at 0 V, CL = 15 pF, 125 MHz: 25 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One state is printed, receiving 125 MHz.",
+   "used": "the printed value, taken as the maximum it stands under."
+  }
+ ]
+}

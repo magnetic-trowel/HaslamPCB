@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3880",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LM3880",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3880.pdf",
+   "revision": "SNVS451M, August 2006, revised March 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "31b99b605b27a17cbf50459827252954c6bd56c391a036738f3c05c9d4693219"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 2.5e-05,
+   "cond": "operating, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 8e-05,
+   "cond": "operating, VCC = 3.3 V, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

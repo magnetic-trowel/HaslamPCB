@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3DV416",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TS3DV416(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3dv416.pdf",
+   "revision": "SCDS198C, October 2005, revised May 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "b18f02b096a6da87b3fed5f36a12ee8b113de7dcfb108af8ff07b5ea261a8522"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "IDD, switch on or off: typ 250 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0006,
+   "cond": "IDD, switch on or off: max 600 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "250 uA typ, 600 uA max; the signal passes through the switch.",
+   "used": "the printed values."
+  }
+ ]
+}

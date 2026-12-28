@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVCH245A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74LVCH245A\\w\\w?\\w?[RT]))74LVCH245A(?!\\d)",
+ "summary": "SN74LVCH245A: octal bus transceiver, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvch245a.pdf",
+   "revision": "SCES008Q - JULY 1995 - REVISED SEPTEMBER 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "f6d4bc799091093d9eb6cbb398d0288668c36b85abce3dae31d8d5bebb99abae"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 8, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 7, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 7, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 3.6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 47.0,
+   "cond": "Cpd, outputs enabled, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 13, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 2.2,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.5,
+   "max": 6.3,
+   "cond": "tpd, A or B to B or A, VCC = 3.3 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 12, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 41.4,
+   "max": 129.3,
+   "cond": "junction to ambient, by package: DB 94.5, DGV 114.7, DW 88.3, NS 74.7, PW 102.5, RGY 41.4, ZQN 129.3, ZXY 123.5",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  }
+ }
+}

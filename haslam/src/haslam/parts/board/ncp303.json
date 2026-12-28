@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP303",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)NCP30[23]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp302-d.pdf",
+   "revision": "NCP302/D, Rev. 28, June 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "9ded13578ecb169887e65d160ffface5133718afc1b08da6ed08ceb6bdb7123a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.7,
+   "max": 10,
+   "cond": "Vin; the lower limit is the lowest input with a valid output, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "cond": "2.7 V version, Vin = 4.7 V",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 1.3e-06,
+   "cond": "2.7 V version, Vin = 4.7 V, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

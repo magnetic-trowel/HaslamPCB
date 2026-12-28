@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NLAS3157",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NLAS3157(?![0-9])",
+ "summary": "NLAS3157: single-pole double-throw analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nlas3157-d.pdf",
+   "revision": "May, 2018 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "bac1316fe0d6defbc7d8599b578fbb399f2ebc9e1b31b4ee4315f94fe19ab7b9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 4.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VCC = 1.65 to 4.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "CIN of the control pin, VCC = 0 V, 10 MHz",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 7.5,
+   "cond": "CON, VCC = 3.3 V, 1 MHz",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.8,
+   "cond": "COFF, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS25BR110",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS25BR110",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds25br110.pdf",
+   "revision": "SNLS255E, March 2007, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "9154aabe2fa293a3cd3228a1e12ad66bd2e966f1d0e90ade10ccc6cb92dd7e24"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.035,
+   "max": 0.043,
+   "cond": "ICC, equalization off: typ 35 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.043,
+   "cond": "ICC, equalization off: max 43 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 35 mA typ, 43 mA max, with the output into 100 ohm.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

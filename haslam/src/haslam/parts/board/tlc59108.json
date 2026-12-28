@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC59108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "TLC59108",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc59108.pdf",
+   "revision": "SLDS156B, March 2009, revised July 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "83b0c48a870ea78e9ad3c5fe1a5f28489fbb049403694093c119a0d750b595b4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.021,
+   "cond": "ICC, outputs on, Rext = 720 ohm: max 21 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.028,
+   "cond": "ICC, outputs on, Rext = 180 ohm: max 28 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, at 5.5 V: 21 mA with all outputs on at 26 mA (720 ohm), 28 mA at 104 mA (180 ohm). The LED current is a load of its own, not in it.",
+   "used": "the setting for 26 mA as nominal, for 104 mA as the high end."
+  }
+ ]
+}

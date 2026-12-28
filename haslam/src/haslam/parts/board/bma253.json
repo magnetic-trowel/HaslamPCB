@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMA253",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMA253(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma253-ds000.pdf",
+   "revision": "BST-BMA253-DS000-05, Revision 1.4, October 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "f54c3df77bb912949dcb58d9bee7d82f001f206cb6c693791ae42f9dd146827c"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.62,
+   "typ": 2.4,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00013,
+   "cond": "IDD, normal mode, bandwidth 1 kHz: typ 130 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  },
+  "supply_min_A": {
+   "typ": 6.5e-06,
+   "cond": "IDDlp1, low power mode 1: typ 6.5 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  },
+  "supply_max_A": {
+   "typ": 0.00013,
+   "cond": "IDD, normal mode: typ 130 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 8, electrical specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "130 uA typ in normal mode at 1 kHz bandwidth, 6.5 or 66 uA in the low power modes; no maximum is printed for them.",
+   "used": "normal mode as nominal and high end, low power mode 1 as the low end."
+  }
+ ]
+}

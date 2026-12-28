@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA6408A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCA6408A?(?![0-9])",
+ "summary": "TCA6408A: 8-bit I2C port expander with separate bus supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca6408a.pdf",
+   "revision": "SCPS192E - APRIL 2009 - REVISED JANUARY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "67ec0e110efa57cbfa4acd2942e9026c83555b90a6fd60551d8b0440df84e068"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended VCCP, port supply",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended VCCI, bus supply",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "ICCI + ICCP, operating mode, fSCL = 400 kHz, VCCP = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 2e-05,
+   "cond": "ICCI + ICCP, operating mode, fSCL = 400 kHz, VCCP = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.5e-06,
+   "max": 7e-06,
+   "cond": "ICCI + ICCP, standby, VCCP = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "Ci of SCL",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 65.5,
+   "max": 127.7,
+   "cond": "junction to ambient, by package: PW 122, RGT 65.5, RSV 127.7",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

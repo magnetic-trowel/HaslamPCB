@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14551B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14551B?(?![0-9U])",
+ "summary": "MC14551B: quad 2-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14551b-d.pdf",
+   "revision": "October, 2025 - Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "75009855f91c8679431d8ea75bc4fbc6b5aed0b6f6ba8afe97f511eaa8193299"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.005,
+   "max": 5.0,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS125A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS125A?(?![0-9])",
+ "summary": "SN74LS125A: quad buffer, 3-state, enable low.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls125a.pdf",
+   "revision": "SDLS044A - DECEMBER 1983 - REVISED MARCH 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "e1eef6b7b404c1ba54f3b647de56060b02e4ad05c7e0bf7e2c1e561bc68d40c2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "ICC of the LS125A, VCC = MAX, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC of the LS125A, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "junction to ambient, package N 80",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet also prints the 74125, 74126 (standard) and LS126A, which draw more.",
+   "used": "the LS125A columns"
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7SZ175",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7SZ175(?![0-9])",
+ "summary": "NC7SZ175: single D flip-flop with clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7sz175-d.pdf",
+   "revision": "August, 2024 - Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "8c35f4c6968b15d4433c5fc6bfe9f61623dc0fdab2cff57713b9dfd8c4393a82"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "typ": 2.68,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "typ": 0.22,
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "typ": 3.4,
+   "max": 5.5,
+   "cond": "tPLH, tPHL, CP to Q, VCC = 3.3 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88 377, MicroPak 154",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

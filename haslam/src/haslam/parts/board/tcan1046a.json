@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN1046A-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN1046A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1046a-q1.pdf",
+   "revision": "SLLSFL9A, July 2021, revised December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "e6012c89b1d4a72f5fab6de318fe26968e90a29f1ed4ebc46c76e960597dca71"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.095,
+   "max": 0.14,
+   "cond": "ICC, both channels dominant, 60 ohm: typ 95 mA",
+   "src": "ds",
+   "loc": "p. 6, section 6.6"
+  },
+  "supply_min_A": {
+   "typ": 0.01,
+   "max": 0.015,
+   "cond": "ICC, both channels recessive: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 6, section 6.6"
+  },
+  "supply_max_A": {
+   "max": 0.14,
+   "cond": "ICC, both channels dominant, 60 ohm: max 140 mA",
+   "src": "ds",
+   "loc": "p. 6, section 6.6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two transceivers. Both dominant into 60 ohm 95 mA typ, 140 mA max, into 50 ohm 100 mA typ, 160 mA max, one dominant 50 mA typ, 77.5 mA max, both recessive 10 mA typ, 15 mA max; a bus fault takes up to 210 mA.",
+   "used": "both dominant into 60 ohm as nominal and maximum, both recessive as the low end."
+  }
+ ]
+}

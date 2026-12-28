@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CA-IS3763",
+ "manufacturer": "Chipanalog",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CA-IS3763(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b75a7457d27f1dd0bacfd597afd27bb5.pdf?productCode=C5457088",
+   "revision": "Version 1.06",
+   "retrieved": "2026-12-25",
+   "sha256": "0d88c3748184ff45fe244bd4476d8ab4b887566251a37e8242f0357674e3c613"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0086,
+   "cond": "computed: IDDA 4.3 mA + IDDB 4.3 mA, 1 Mbps, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 10, section 7.9.1",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0058,
+   "cond": "computed: IDDA 2.9 mA + IDDB 2.9 mA, DC, outputs at the default level, 5 V, typical",
+   "src": "ds",
+   "loc": "p. 10, section 7.9.1",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0168,
+   "cond": "computed: IDDA 8.4 mA + IDDB 8.4 mA, 10 Mbps, 5 V, maxima",
+   "src": "ds",
+   "loc": "p. 10, section 7.9.1",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, one on each side of the barrier; the values are the sum of both. All channels switching at 5 V: 1 Mbps 8.6 mA, 10 Mbps 11.4 mA, 100 Mbps 39.8 mA; with all inputs at the level opposite to the default 11 mA.",
+   "used": "1 Mbps as nominal, 10 Mbps maxima as the high end, DC as the low end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM4871",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM4871(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm4871.pdf",
+   "revision": "SNAS002F, February 2000, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "77f5b025be9cd0f0e7fff2179c74d7d36ce5d001a3d457d88434cecbef369f01"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0065,
+   "cond": "quiescent, no signal, no load, 5 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.364,
+   "cond": "1.2 W into 8 ohm, VDD = 5 V, dissipation 0.62 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 7, Power Dissipation vs Output Power",
+   "method": "digitized",
+   "uncertainty": "+-10 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 10 mA max. The WSON package (LM4871LD) also drives 3 ohm with 3 W; the sheet has no dissipation for that.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

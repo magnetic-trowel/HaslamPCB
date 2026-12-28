@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX485",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX485E?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74f9b380ee544e2e8dfb03830604bde9.pdf",
+   "revision": "Rev 9, September 2009",
+   "retrieved": "2026-12-24",
+   "sha256": "7a9e8f89c73a71dedaa08ab261d4215ee72115a3bbc9c88a3565905251448136"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC = 5 V +/- 5 %",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics heading",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.0005,
+   "cond": "ICC no-load supply current, MAX481/MAX485, RE = 0 V or VCC, DE = VCC: typ 500 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "ICC no-load supply current, MAX481/MAX485, DE = 0 V: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0415,
+   "cond": "computed: 0.5 mA plus the bus current 41 mA at which the difference of the two output curves equals 54 ohm x current (output high 3.7 V, output low 1.45 V at 40 mA)",
+   "src": "ds",
+   "loc": "p. 6, typical operating characteristics, output current vs. driver output low and high voltage",
+   "method": "digitized",
+   "uncertainty": "+/- 4 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No-load values are printed typical and maximum (900 uA). The sheet prints the supply current without a bus load only as a table; the bus current of a driver on a terminated line (54 ohm) comes on top while it sends. The table bounds the loaded output voltage at 1.5 V to 5 V only.",
+   "used": "receiving as the low end, driver enabled without load as nominal, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

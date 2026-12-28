@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMP280",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMP280(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp280-ds001.pdf",
+   "revision": "Document revision 1.26, October 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "473ff27d9df698b4757e36b36209f83b9f637b592c999d5fabe2a9453a488da6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "VDD sensor supply voltage, ripple max. 50 mVpp (VDDIO 1.2 to 3.6 V)",
+   "src": "ds",
+   "loc": "p. 7, Table 2 Parameter specification"
+  },
+  "supply_A": {
+   "typ": 0.000247,
+   "cond": "handheld device low-power use case, normal mode, ultra high resolution (osrs_p x16, osrs_t x2), IIR 4, 10 Hz: typ 247 uA",
+   "src": "ds",
+   "loc": "p. 14, Table 7 Recommended filter settings based on use cases"
+  },
+  "supply_max_A": {
+   "typ": 0.00065,
+   "cond": "indoor navigation use case, normal mode, ultra high resolution (osrs_p x16, osrs_t x2), IIR 16, 26.3 Hz: typ 650 uA; the sheet prints no maximum for it",
+   "src": "ds",
+   "loc": "p. 14, Table 7 Recommended filter settings based on use cases"
+  },
+  "supply_min_A": {
+   "typ": 2.8e-06,
+   "cond": "IDD,LP supply current, 1 Hz forced mode, pressure and temperature, lowest power: typ 2.8 uA (max 4.2 uA)",
+   "src": "ds",
+   "loc": "p. 7, Table 2 Parameter specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the mode, oversampling and output rate. Use cases of Table 7 (typical): weather monitoring 0.14 uA, elevator/floor change 50.9 uA, handheld low-power 247 uA, handheld dynamic 577 uA, drop detection 509 uA, indoor navigation 650 uA. At 1 Hz forced mode (Table 12): 2.74 uA typ / 4.16 max (ultra low power) to 24.8 / 36.85 uA (ultra high resolution). Peak 720 uA typ (1120 max) during a pressure measurement. Sleep 0.1 uA typ (0.3 max), standby 0.2 uA typ (0.5 max).",
+   "used": "range from the 1 Hz forced lowest-power typical (2.8 uA) to the indoor navigation typical (650 uA), with the handheld low-power use case (247 uA) as the nominal value: normal mode in use draws these currents."
+  }
+ ]
+}

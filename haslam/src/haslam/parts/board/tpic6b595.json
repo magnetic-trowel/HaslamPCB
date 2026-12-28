@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPIC6B595",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "logic",
+ "status": "board record",
+ "match": "TPIC6B595(?![0-9])",
+ "summary": "TPIC6B595: 8-bit shift register with 50 V, 150 mA low-side outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpic6b595.pdf",
+   "revision": "SLIS032D - JULY 1995 - REVISED APRIL 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "af4247c317cc3463d94630afdd611d889ea1f0fd91064d3462a4c6719cc359de"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended logic supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 100.0,
+   "cond": "ICC, all outputs off, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "absolute maximum continuous drain current per output, all outputs on, 25 C",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 50.0,
+   "cond": "absolute maximum drain-source voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "min": 57.0,
+   "max": 75.3,
+   "cond": "junction to ambient, by package: DW 75.3, N 57",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "20 uA typ (100 uA max) with all outputs off, 150 (300) uA with all outputs on.",
+   "used": "all outputs off"
+  }
+ ]
+}

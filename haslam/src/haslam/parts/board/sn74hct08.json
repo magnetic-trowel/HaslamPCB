@@ -1,0 +1,82 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74HCT08",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|(?=74HCT08\\w\\w?\\w?[RT]))74HCT08(?!\\d)",
+ "summary": "SN74HCT08: quad 2-input AND gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74hct08.pdf",
+   "revision": "SCLS063G - NOVEMBER 1988 - REVISED AUGUST 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "0f62c7c1242c4a6d17e0f1ea34e8a5b1ed10a4c9479949632b15457d890e9710"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or 0, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "Cpd, per gate, no load",
+   "src": "ds",
+   "loc": "p. 5, operating characteristics"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.3,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.17,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 103.8,
+   "max": 157.6,
+   "cond": "junction to ambient, by package: D 138.7, DB 114.8, N 103.8, NS 129.3, PW 157.6",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

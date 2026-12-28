@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1568",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LT1568",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ea0b90438caba78f31b6a83ffdd2639.pdf",
+   "revision": "1568f",
+   "retrieved": "2026-12-25",
+   "sha256": "e478404267a391f34b2ad9b771bd9bbff63e49886408d7a5d625abd4a0487e9e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 11,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 0.026,
+   "cond": "quiescent current 26 mA typ, 5 V, whole filter, whole temperature range",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_max_A": {
+   "max": 0.036,
+   "cond": "quiescent current 36 mA max, 5 V, whole filter, whole temperature range",
+   "src": "ds",
+   "loc": "p. 2, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V: 24 mA typ, 35 max; at +-5 V: 28 typ, 38 max.",
+   "used": "5 V"
+  }
+ ]
+}

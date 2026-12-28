@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1210",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB1210(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1210.pdf",
+   "revision": "SLLSE09J",
+   "retrieved": "2026-12-25",
+   "sha256": "a99504dfb05882afdf658d463963498cece366d113af9a20efe803e7f9813c19"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.048,
+   "cond": "ITOTAL, HS USB operation: typ 48 mA",
+   "src": "ds",
+   "loc": "p. 59, table 9-2"
+  },
+  "supply_min_A": {
+   "typ": 0.0317,
+   "cond": "ITOTAL, FS USB operation: typ 31.7 mA",
+   "src": "ds",
+   "loc": "p. 59, table 9-2"
+  },
+  "supply_max_A": {
+   "typ": 0.048,
+   "cond": "ITOTAL, HS USB operation: typ 48 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 59, table 9-2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "All supplies together, typical: high-speed transfer 48 mA, full-speed transfer 31.7 mA, suspended 210 uA; no maximum is printed.",
+   "used": "high-speed transfer as nominal, full-speed transfer as the low end."
+  }
+ ]
+}

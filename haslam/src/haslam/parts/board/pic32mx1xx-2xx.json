@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC32MX1xx/PIC32MX2xx (28 to 44 pins)",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC32MX[12][1-7]0F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cfcb2eeb030dcc9d32358fffcd8aa232.pdf",
+   "revision": "DS60001168J",
+   "retrieved": "2026-12-25",
+   "sha256": "011454589654e994bd6a00a5d07bfc4ecba6a1fed6ddbaf2465f0c0498e86e13"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "running, 40 MHz, VDD = 3.3 V: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 260, operating current table, DC24"
+  },
+  "supply_min_A": {
+   "typ": 0.0075,
+   "cond": "idle, 40 MHz, VDD = 3.3 V: typ 7.5 mA",
+   "src": "ds",
+   "loc": "p. 261, idle current table, DC34a"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "running, 40 MHz, VDD = 3.3 V, maximum: max 30 mA",
+   "src": "ds",
+   "loc": "p. 260, operating current table, DC24"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The values are with no peripheral running, from Flash; each running one adds to them. Some types run up to 50 MHz, where they draw more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest printed clock: running typical as the nominal value, its maximum as the high end, idle typical as the low end."
+  }
+ ],
+ "notes": [
+  "An on-chip regulator makes the core supply; its capacitor is on VCAP."
+ ]
+}

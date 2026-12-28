@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC1315/16/17/45/46/47",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC13([14][567])F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC1315_16_17_45_46_47.pdf",
+   "revision": "Rev. 3 — 20 September 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "d80757940dc4a03cfa58838b98f2650d433d86a941bbbd99c0521470d737d069"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.014,
+   "cond": "active mode, while(1) from Flash, 72 MHz, VDD = 3.3 V: typ 14 mA",
+   "src": "ds",
+   "loc": "p. 39, static characteristics table, IDD"
+  },
+  "supply_min_A": {
+   "typ": 0.001,
+   "cond": "sleep mode, 12 MHz, VDD = 3.3 V: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 39, static characteristics table, IDD"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage, core and external rail: min 2.0 V, typ 3.3 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 39, static characteristics table"
+  },
+  "rise_time_ns": {
+   "min": 3.0,
+   "max": 5.0,
+   "cond": "output rise time: min 3.0 ns, max 5.0 ns",
+   "src": "ds",
+   "loc": "p. 54, I/O pins, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of a while(1) loop with the peripheral clocks off: enabled peripherals and real code add to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the highest clock as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

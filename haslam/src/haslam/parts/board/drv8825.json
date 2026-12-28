@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8825",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "DRV8825(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "revision": "DRV8825 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "89082db6394fb0bc8115bfc7f2842c6cea83b2cd92fa297cfcefbda5da8d4179"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "IVM VM operating supply current, 24 V: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "IVM VM operating supply current, 24 V: max 8 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own."
+  }
+ ]
+}

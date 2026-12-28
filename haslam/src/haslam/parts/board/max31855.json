@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX31855",
+ "manufacturer": "Maxim (Analog Devices)",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MAX31855",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/MAX31855.pdf",
+   "revision": "19-5793, Rev 2, 2/12",
+   "retrieved": "2026-12-25",
+   "sha256": "45904b81e79c46af49fd5c880df7ec04678c8599be9df73cea8422d241ceb7a2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, RECOMMENDED OPERATING CONDITIONS"
+  },
+  "supply_A": {
+   "typ": 0.0009,
+   "cond": "power-supply current, VCC = 3.0 to 3.6 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2, DC ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0015,
+   "cond": "power-supply current, maximum",
+   "src": "ds",
+   "loc": "p. 2, DC ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

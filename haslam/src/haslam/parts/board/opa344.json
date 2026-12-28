@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA344",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA344(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa344.pdf",
+   "revision": "SBOS107A, April 2000, revised August 2008",
+   "retrieved": "2026-12-24",
+   "sha256": "91df469ae7c9a62181b2ac646b2f2c338a7fc9912f514731d7d0b91e64b249b9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00015,
+   "cond": "IQ quiescent current per amplifier, VS = 5.5 V, IO = 0 (OPA344 is a single amplifier)",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "IQ quiescent current per amplifier, maximum",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BH1750FVI",
+ "manufacturer": "ROHM",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BH1750(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/db8941b530fa436ba7aa948426c637fa.pdf?productCode=C78960",
+   "revision": "Rev. D",
+   "retrieved": "2026-12-25",
+   "sha256": "a24bbf9d71afa6f66d88cbb6da6ce418d7d8762d17c3caca1137d9161936e8db"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "typ": 3,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 1, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00012,
+   "cond": "Icc1, 100 lx: typ 120 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00019,
+   "cond": "Icc1, 100 lx: max 190 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 120 uA typ, 190 uA max; powered down 0.01 uA.",
+   "used": "measuring."
+  }
+ ]
+}

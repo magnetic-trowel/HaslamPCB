@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMAG5253",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMAG5253",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5253.pdf",
+   "revision": "SBASAI5F, May 2023, revised December 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "f01dd25d8d46c7869b673b384142ca9c4ed58e20ec9f102086b3e360194beec2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0026,
+   "max": 0.005,
+   "cond": "operating supply current, 3.3 V: typ 2.6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "operating supply current, 3.3 V: max 5 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Operating at 3.3 V 2.6 mA typ, 5 mA max, at 1.8 V 2 mA typ, 3.3 mA max; disabled 8 nA.",
+   "used": "3.3 V as nominal and maximum."
+  }
+ ]
+}

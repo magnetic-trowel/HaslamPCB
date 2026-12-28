@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK00804B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK00804B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk00804b.pdf",
+   "revision": "SNAS642A, June 2014, revised July 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "790c164cec1e867cec6a50a60d0c62982290e29745c04675b177999bb9fb5d45"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.026,
+   "cond": "computed: IDD 21 mA + IDDO 5 mA, maxima",
+   "src": "ds",
+   "loc": "p. 5, power supply characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Two supplies, core and outputs; the values are the sum of both. Only maxima are printed.",
+   "used": "those maxima."
+  }
+ ]
+}

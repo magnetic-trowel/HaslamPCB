@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM60BIM3",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM60[BC]IM3(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm60.pdf",
+   "revision": "SNIS119G, May 2004, revised February 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "5156a70272ad089e2cd50c38ae7d184627e66e99b62364068f50f7b0679623b7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 8.2e-05,
+   "cond": "quiescent current, legacy chip: typ 82 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00011,
+   "cond": "quiescent current, legacy chip: max 110 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The new chip draws 52 uA typ, 70 uA max, the older one 82 and 110 uA; the load current of the output comes on top.",
+   "used": "the older chip, which draws more."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX2871",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX2871(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7df3658eebf9adf710f9045737cdc8ae.pdf?productCode=C2761348",
+   "revision": "Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "00234bdfef4efdf34aba6974bc56a1a14d5cb1bd83549c4a5e2f6695e782ec29"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.165,
+   "max": 0.2,
+   "cond": "supply current, total, including RFOUT, both channels enabled, maximum output power: typ 165 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.2,
+   "cond": "supply current, total, including RFOUT, both channels enabled, maximum output power: max 200 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Both output channels on at maximum power 165 mA typ, 200 mA max, output stages included; each division by two of the output adds 8 mA; one channel at minimum power 9 mA, at maximum 25 mA of it.",
+   "used": "both channels at maximum power as nominal and maximum; the dividers are not in it."
+  }
+ ]
+}

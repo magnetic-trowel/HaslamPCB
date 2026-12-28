@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F303xB/xC",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F303[CRV][BC]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bef800d4c3aaaac9ae41261a1caf6ace.pdf",
+   "revision": "DocID023353 Rev 13, May 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "e7a65f330e8fc0612792a969282c3395b2f86780815ce6626261219a07ac52eb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0612,
+   "cond": "Run mode from Flash, 72 MHz, all peripherals enabled: typ 61.2 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 30"
+  },
+  "supply_min_A": {
+   "typ": 0.0278,
+   "cond": "Run mode from Flash, 72 MHz, all peripherals disabled: typ 27.8 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 30"
+  },
+  "supply_max_A": {
+   "max": 0.0676,
+   "cond": "Run mode from Flash, 72 MHz, all peripherals enabled, 85 C: max 67.6 mA",
+   "src": "ds",
+   "loc": "p. 63, Table 30"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. I/O pin load current and the analogue blocks are not included. A board that runs the core slower draws less; the clock is not known from the board text. The x6/x8 and xD/xE parts have sheets of their own.",
+   "used": "Low end, nominal and maximum as named in the conditions, all at the highest clock."
+  }
+ ]
+}

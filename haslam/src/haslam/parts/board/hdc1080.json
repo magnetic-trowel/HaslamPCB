@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HDC1080",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HDC1080(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hdc1080.pdf",
+   "revision": "SNAS672A, November 2015, revised January 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "ff9fed45056ad05762d46f11905f1f14df425b8a8ef2d0d9cbb813c5711735e4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00019,
+   "cond": "IDD during a humidity measurement, VDD = 3 V: typ 190 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.3e-06,
+   "cond": "average at one humidity and temperature measurement (11 bit) per second: typ 1.3 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0072,
+   "cond": "IHEAT, heater current, peak: typ 7.2 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring once a second it averages 1.3 uA; the heater, when switched on, draws 7.2 mA at its peak.",
+   "used": "the current during a humidity measurement as nominal, the heater as the high end, the average as the low end."
+  }
+ ]
+}

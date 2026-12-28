@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XT25F32F",
+ "manufacturer": "XTX Technology",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "XT25F32F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cfad304536bef6e425d114bf6f9460e3.pdf?productCode=C5144837",
+   "revision": "Rev 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "cb75d976d76393caa68b119e437f3d290a9f5a75efa1bf5f93517019ff6bb216"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.02,
+   "cond": "ICC3, read at 133 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 45, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "ICC4, page program: max 40 mA",
+   "src": "ds",
+   "loc": "p. 45, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 12 mA typ, 20 mA max at 133 MHz with one, two or four data lines, 9 mA at 80 MHz; program 40 mA max, erase 25 mA max; standby 15 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

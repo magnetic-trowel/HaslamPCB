@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si4467",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI4467(?![0-9]|D[YNUC])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/69a5c77f4fc95e10b26250f7c4aa93f7.pdf?productCode=C1526137",
+   "revision": "Rev 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "e717e10d43adad921dd23f45f425c05891cfbf954fa9c75ca92117ab26a9cc92"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0137,
+   "cond": "IRXH, receive, high-performance mode, 915 MHz: typ 13.7 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "cond": "IReady, crystal oscillator on: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.024,
+   "cond": "ITX_+13, transmit, +13 dBm, 915/868 MHz: typ 24 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 13.7 mA typ in high-performance mode, 10.9 mA in low-power mode; Si4467 sending at +13 dBm 24 mA, at +10 dBm 19.7 mA; ready 1.8 mA. The Si4468 of the same sheet has its own record.",
+   "used": "ready as the low end, receiving as nominal, sending at +13 dBm as the high end."
+  }
+ ]
+}

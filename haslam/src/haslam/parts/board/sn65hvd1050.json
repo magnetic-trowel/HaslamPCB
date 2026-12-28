@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD1050",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SN65HVD1050(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd1050.pdf",
+   "revision": "SLLS632C, December 2005, revised February 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "41d9bb19199e2cb0cefcf02607ffb578bf6d39cf9fbf13932dc0a292c2faa28b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, dominant, VI = 0 V, 60 ohm load, 4.75 V < VCC < 5.25 V: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "cond": "ICC, recessive, VI = VCC, no load: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "ICC, dominant, VI = 0 V, 60 ohm load, 4.5 V < VCC < 5.5 V: max 75 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 50 mA typ, 70 mA max at 4.75 to 5.25 V (75 mA at 4.5 to 5.5 V); recessive 6 mA typ, 10 mA max.",
+   "used": "dominant into the terminated bus as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

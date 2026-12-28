@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CAT811",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CAT811",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cat811-d.pdf",
+   "revision": "CAT811/D, Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "3fe7a2320df29fb34a92e69d60c8a3f7c33e9ca43904e9918c9eccfdbb81f745"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "VCC, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL OPERATING CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 6e-06,
+   "cond": "VCC < 3.6 V, S and T threshold versions",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL OPERATING CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "VCC < 3.6 V, S and T threshold versions, maximum",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL OPERATING CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "L threshold version, VCC < 5.5 V: 8 uA typ, 20 uA max.",
+   "used": "the S and T versions"
+  }
+ ],
+ "notes": [
+  "The sheet is stamped discontinued."
+ ]
+}

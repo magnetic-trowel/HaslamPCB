@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP485E",
+ "manufacturer": "MaxLinear",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SP48[15]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a7439ffd550f8e2a4300e062e08e4c62.pdf?productCode=C6855",
+   "revision": "REV 1.0.5",
+   "retrieved": "2026-12-25",
+   "sha256": "4a2a188692170b46973fa16879752e24231f2eefe0d801f7159c8dbae97220f7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0009,
+   "cond": "supply current, no load, driver on: typ 900 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "supply current, no load, driver off: typ 600 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0287,
+   "cond": "computed: 0.9 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 2) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 900 uA typ with the driver on, 600 uA with it off. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 2), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, driver off as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

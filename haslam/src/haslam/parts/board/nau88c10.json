@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NAU88C10",
+ "manufacturer": "Nuvoton",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)NAU88(10|C10)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/22827a0d39187a96c9673d7c0cd8424b.pdf",
+   "revision": "Rev 1.9, 1 February 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "c59ae631daf34b4b3b674c2cd6040d1f65768b6bf3e8ddafb15457370df2c640"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.501,
+   "max": 3.6,
+   "cond": "VDDA, analog supply",
+   "src": "ds",
+   "loc": "p. 11, "
+  },
+  "supply_A": {
+   "typ": 0.01154,
+   "cond": "computed: playback to the speaker without signal, sum over the supplies: VDDA 3.3 V (bias 0.6, buffer 0.04, reference 0.1, PLL 2.5, DAC 1.7, speaker mixer 0.4, speaker stages 2 x 0.1) 5.54 mA + VDDSPK 2 x 1 mA + digital 1.8 V 4 mA",
+   "src": "ds",
+   "loc": "p. 59, Estimated Supply Currents",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.01602,
+   "cond": "computed: every block on, 48 kHz, typical values: the same + microphone bias 0.5, DC buffer 0.08, ADC 3.0, PGA 0.4, boost 0.2, mono mixer 0.2, mono output 0.1 mA",
+   "src": "ds",
+   "loc": "p. 59, Estimated Supply Currents",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Typical estimates per block; no maximum is printed. The current of the loudspeaker comes from VDDSPK and is not in these numbers.",
+   "used": "playback without signal as nominal, every block on as the high end"
+  }
+ ]
+}

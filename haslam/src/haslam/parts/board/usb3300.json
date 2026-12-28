@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "USB3300",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "USB3300(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/26ab9958c35e4ee4b556442ca73aafe4.pdf",
+   "revision": "DS00001783C",
+   "retrieved": "2026-12-24",
+   "sha256": "33e73e37f5110cb9e3ef66ccf8c7fdd4a16593c7b1afcff0c5df523e41963a9e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0645,
+   "cond": "computed: Hi-Speed transmit, 3.3 V supply typ 25.4 mA + 1.8 V supply typ 39.1 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics, supply currents",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0552,
+   "cond": "computed: Full-Speed idle, 3.3 V supply typ 18.8 mA + 1.8 V supply typ 36.4 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics, supply currents",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0848,
+   "cond": "computed: Full-Speed transmit, 3.3 V supply max 41.6 mA + 1.8 V supply max 43.2 mA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics, supply currents",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The two supplies are listed apart; the 1.8 V one comes from the regulator inside the chip, so both load the 3.3 V input.",
+   "used": "the sum: idle as the low end, Hi-Speed transmit as nominal, Full-Speed transmit maximum as the high end."
+  }
+ ]
+}

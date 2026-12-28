@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD888",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN65HVD888(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd888.pdf",
+   "revision": "SLLSEH3D, July 2013, revised September 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "0d8686cc8620894c3eca025b65e8a768de451ea158b854f5d16968c743ddd5dc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00075,
+   "cond": "ICC, driver and receiver enabled, no load: typ 750 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.047,
+   "cond": "computed: 0.75 mA plus the bus current of the driver, VOD typ 2.5 V into 54 ohm = 46.3 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "A terminated bus adds the current of the driver through 54 ohm (VOD typ 2.5 V, 46 mA). Driver and receiver on without load 750 uA typ, 990 uA max over the full temperature range.",
+   "used": "driver and receiver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

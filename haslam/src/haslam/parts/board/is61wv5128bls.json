@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS61WV5128BLS",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS6[14]WV5128[AB]LS",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d47f2d5b28ef25204ca4b6597d46c931.pdf?productCode=C2063534",
+   "revision": "Rev. I",
+   "retrieved": "2026-12-25",
+   "sha256": "8247c7f71d22b22121b5951bc17f731b4a7c7e9573790dbd6ce9043d77fd383e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "ICC, dynamic operating current: typ 11 mA",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC, dynamic operating current, industrial: max 25 mA",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the highest rate 11 mA typ, 25 mA max (industrial); selected without cycling at most 12 mA.",
+   "used": "cycling at the highest rate."
+  }
+ ]
+}

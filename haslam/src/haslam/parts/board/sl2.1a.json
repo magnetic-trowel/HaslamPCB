@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SL2.1A",
+ "manufacturer": "CoreChips",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "SL2\\.1A(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/df332af74440545569134d5952707942.pdf",
+   "revision": "V4.0, April 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "9a55c6649643b94908de26e61d14d86018a579efa995706baf10a33314ffe950"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.0,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 14, Table 5"
+  },
+  "supply_A": {
+   "max": 0.12,
+   "cond": "IDD supply current: max 120 mA",
+   "src": "ds",
+   "loc": "p. 14, Table 6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints the range 50 to 120 mA without a typical value.",
+   "used": "the maximum."
+  }
+ ]
+}

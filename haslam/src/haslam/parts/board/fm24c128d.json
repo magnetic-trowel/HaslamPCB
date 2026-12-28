@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FM24C128D",
+ "manufacturer": "Fudan Microelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "FM24C128D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d1f68f33a1e37612e61faa2a0202ec2b.pdf?productCode=C908400",
+   "revision": "Ver 0.1",
+   "retrieved": "2026-12-25",
+   "sha256": "15eba189bf516918eb71e2eab28cf4293fdb397a3113fa3b4147562f66462aa6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0005,
+   "cond": "ICC1, read, 400 kHz, 5 V: max 0.5 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC2, write, 400 kHz, 5 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 6, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 0.5 mA, writing 3 mA, at 5 V; standby 6 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

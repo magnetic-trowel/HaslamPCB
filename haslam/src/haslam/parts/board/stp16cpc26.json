@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STP16CPC26",
+ "manufacturer": "STMicroelectronics",
+ "class": "driver",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)STP16CPC26",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9aa29c2763402860894a49a67b3d149a.pdf",
+   "revision": "DocID18469 Rev 6, April 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e6174565a2d4a9586af26d6ff6d7b605582abbb4888d7fb07a0560b7fa8a7c0f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "VDD, all outputs on, Rext = 900 ohm; the current of the LEDs is not in it",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "VDD, all outputs on, Rext = 360 ohm, maximum",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "iout_max_A": {
+   "max": 0.09,
+   "cond": "one output, absolute maximum; 5 to 90 mA is the regulated range",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "sw_abs_max_V": {
+   "max": 20,
+   "cond": "output voltage, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the current set by Rext.",
+   "used": "900 ohm as nominal, 360 ohm maximum as the high end"
+  }
+ ]
+}

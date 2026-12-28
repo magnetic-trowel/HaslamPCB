@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADM3485E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ADM3485E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e39d135614cc7b16de5951e9e79810e6.pdf?productCode=C579203",
+   "revision": "Rev. D",
+   "retrieved": "2026-12-25",
+   "sha256": "57f018072ee93ad8f80b667f6e5e16c60d386d5cd682121e7e601b43d523e8c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0011,
+   "max": 0.0022,
+   "cond": "ICC, no load, driver on: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.00095,
+   "max": 0.0019,
+   "cond": "ICC, no load, driver off: typ 0.95 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.0289,
+   "cond": "computed: 1.1 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 3) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 1.1 mA typ, 2.2 mA max with the driver on, 0.95 mA with it off. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 3), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, driver off as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

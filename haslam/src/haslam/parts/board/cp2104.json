@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CP2104",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CP2104(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3d818d747b844935adfc0c94d362950a.pdf",
+   "revision": "CP2104 data sheet Rev. 1.1, 11/13 (LCSC-hosted copy of the Silicon Labs document)",
+   "retrieved": "2026-12-24",
+   "sha256": "3373ea163f3dbcecc4709a0a9a1d348913141814b3a565db35f58815f7680ff3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "VDD digital supply voltage 3.0 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Table 2 Global DC Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "supply current, normal operation, voltage regulator enabled: typ 17.0 mA",
+   "src": "ds",
+   "loc": "p. 5, Table 2 Global DC Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0001,
+   "cond": "supply current, suspended, voltage regulator enabled: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 5, Table 2 Global DC Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0185,
+   "cond": "supply current, normal operation: max 18.5 mA",
+   "src": "ds",
+   "loc": "p. 5, Table 2 Global DC Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Normal operation 17.0 mA typ (18.5 max); suspended 100 uA typ (200 max); the USB pull-up current of 200 uA typ (228 max) is added while connected to the USB bus.",
+   "used": "suspended typical as the low end, normal operation typical as the nominal value and its maximum as the high end."
+  }
+ ]
+}

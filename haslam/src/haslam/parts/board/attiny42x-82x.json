@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATtiny424/426/427/824/826/827",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATtiny[48]2[467]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3ae8065bab9cde6fd0bd760d42b9401d.pdf",
+   "revision": "DS40002311A",
+   "retrieved": "2026-12-25",
+   "sha256": "654989c2c48c37539f9a12133dcef3c3b28e2c7daf1079e213ae67469ab64fc6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0102,
+   "cond": "active, 20 MHz, VDD = 5 V, peripherals disabled: typ 10.2 mA",
+   "src": "ds",
+   "loc": "p. 475, Table 33-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0043,
+   "cond": "idle, 20 MHz, VDD = 5 V, peripherals disabled: typ 4.3 mA",
+   "src": "ds",
+   "loc": "p. 475, Table 33-5"
+  },
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "operating supply voltage: min 1.8 V, max 5.5 V",
+   "src": "ds",
+   "loc": "p. 473, operating conditions"
+  },
+  "rise_time_ns": {
+   "typ": 2.5,
+   "cond": "output rise time, VDD = 3.0 V, 20 pF: typ 2.5 ns",
+   "src": "ds",
+   "loc": "p. 481, I/O pin characteristics, tRISE"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical active currents only, with the peripherals disabled, no maximum. At 10 MHz: 5.5 mA at 5 V, 3.1 mA at 3 V. The sheet is a preliminary edition. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at 20 MHz and 5 V as the nominal value, idle mode as the low end; no value of the sheet stands for the busiest state, so none is given. At 3 V and a lower clock the part draws less."
+  }
+ ]
+}

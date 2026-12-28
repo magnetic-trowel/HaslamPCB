@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMKDB1202",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMKDB1202(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmkdb1202.pdf",
+   "revision": "SNAS927A, August 2025, revised April 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "9dac11dbd813999c39c3f55ae64ba06b327eb8455cb7fd085453265ce1751a30"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.041,
+   "cond": "IDD,total, all outputs running, 100 MHz: typ 41 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0255,
+   "cond": "IDD,core: typ 25.5 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.041,
+   "cond": "IDD,total, all outputs running, 100 MHz: typ 41 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Both outputs running at 100 MHz 41 mA; the core alone 25.5 mA. No maximum is printed.",
+   "used": "both outputs running as nominal and high end, core only as the low end; no busier state is printed."
+  }
+ ]
+}

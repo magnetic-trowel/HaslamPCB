@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25X40CL",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25X40CL",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/77849c430ad1407fa722ad5746d14dbe.pdf?productCode=C19617",
+   "revision": "Revision E, October 15, 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "392bcfba16bc2801f4634433a68841adbd1bb2df27a5d5468482b69ca8abf1c1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "ICC3, dual output read, 80 MHz: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC5 to ICC7, program and erase: max 15 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 1 to 7 mA typ by clock and width; program and erase 10 mA typ, 15 mA max; standby 10 uA typ.",
+   "used": "dual reading at 80 MHz as nominal, program and erase as the high end."
+  }
+ ]
+}

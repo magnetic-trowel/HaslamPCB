@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SS495A",
+ "manufacturer": "Honeywell",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SS495[AB]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9e88eaee0571c72193d04ad41867e621.pdf?productCode=C126668",
+   "revision": "no revision printed",
+   "retrieved": "2026-12-25",
+   "sha256": "b09874f4506feaf5f9d09a1502f91046eec3f76cae6ba8f9e317239575981357"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.007,
+   "max": 0.0087,
+   "cond": "supply current, 25 C: typ 7.0 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.0087,
+   "cond": "supply current, 25 C: max 8.7 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 7.0 mA typ, 8.7 mA max at 25 C and 5 V. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

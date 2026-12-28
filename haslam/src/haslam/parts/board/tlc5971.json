@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC5971",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)TLC5971(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc5971.pdf",
+   "revision": "SBVS146D, August 2010, revised December 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "9314545e14dcae46a3df53296a051580c1408aa0d27fabd74e86558205d871d2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 6,
+   "max": 17,
+   "cond": "VCC with the internal regulator (3 to 5.5 V with VREG tied to VCC)",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.014,
+   "cond": "ICC2: SDTI 10 MHz, SCKI 20 MHz, all outputs full on, RIREF = 1.6 kohm (30 mA)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "cond": "ICC: no data clock, BLANK = 1, RIREF = 24 kohm (2 mA)",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.036,
+   "cond": "ICC3: SDTI 10 MHz, SCKI 20 MHz, all outputs full on, RIREF = 0.82 kohm (60 mA), maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current flows into the outputs from the LED rail and is not in these numbers.",
+   "used": "ICC of the chip alone"
+  }
+ ]
+}

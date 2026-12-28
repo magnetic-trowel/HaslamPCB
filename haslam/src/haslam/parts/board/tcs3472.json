@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCS34725",
+ "manufacturer": "ams OSRAM (TAOS)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TCS3472[1357]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/TCS34725.pdf",
+   "revision": "TAOS135, August 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "acf2584428f14e925436c0038c863041fd73a6a10efc87049fdd3da60e466295"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000235,
+   "cond": "IDD, active: typ 235 uA",
+   "src": "ds",
+   "loc": "p. 4, operating characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6.5e-05,
+   "cond": "IDD, wait state: typ 65 uA",
+   "src": "ds",
+   "loc": "p. 4, operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00033,
+   "cond": "IDD, active: max 330 uA",
+   "src": "ds",
+   "loc": "p. 4, operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Active 235 uA typ, 330 uA max; waiting between readings 65 uA; asleep 2.5 uA. The interrupt pin can drive an LED of its own current.",
+   "used": "active as nominal and maximum, the wait state as the low end."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7SV04",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7SV04(?![0-9])",
+ "summary": "NC7SV04: single inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7sv04-d.pdf",
+   "revision": "March, 2026 - Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "4c1df1531843b6ac1463ee11c9f9b28cc49b2e0a80ab6b0aaa6e691fcb613008"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 4.3,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "max": 0.9,
+   "cond": "ICC, static, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CIN, input capacitance",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC-88A 377, MicroPak 154",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

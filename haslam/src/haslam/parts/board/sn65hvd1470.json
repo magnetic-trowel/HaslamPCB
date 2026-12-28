@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65HVD1470",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN65HVD147[013467](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd1470.pdf",
+   "revision": "SLLSEJ8E, June 2014, revised April 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "d56f9db8ad0b32c6ff792fca090308fc9d8fd754a0991713cf6ab15429242088"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00075,
+   "cond": "ICC, driver and receiver enabled, no load: typ 750 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0378,
+   "cond": "computed: 0.75 mA plus the bus current of the driver, VOD typ 2 V into 54 ohm = 37.0 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "A terminated bus adds the current of the driver through 54 ohm (VOD typ 2 V, 37 mA). Driver and receiver on without load 750 uA typ, 1.1 mA max; receiver only 650 uA.",
+   "used": "driver and receiver on without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

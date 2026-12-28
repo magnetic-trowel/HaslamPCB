@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT230X",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT230X(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1747ac51cbea43ac9c607321d599e203.pdf",
+   "revision": "Version 1.4",
+   "retrieved": "2026-12-24",
+   "sha256": "13bfd0d9625c99bd7879afd998599f3a45212a03846d41db3905427b57d8b72b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "Icc1 operating supply current, normal operation: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 17, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0065,
+   "cond": "Icc1, normal operation, printed minimum",
+   "src": "ds",
+   "loc": "p. 17, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0083,
+   "cond": "Icc1, normal operation: max 8.3 mA",
+   "src": "ds",
+   "loc": "p. 17, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Suspended by the host the chip draws 125 uA. What the 3.3 V output pin feeds on the board passes through the supply pin and is not included.",
+   "used": "the current in normal operation."
+  }
+ ]
+}

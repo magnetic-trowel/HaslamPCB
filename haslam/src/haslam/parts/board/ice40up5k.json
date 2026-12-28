@@ -1,0 +1,96 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "iCE40UP5K",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ICE40.?UP5K",
+ "summary": "FPGA, 1.2 V core, 5280 LUT, 1 Mbit single-port RAM",
+ "family": "Lattice iCE40 UltraPlus",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.latticesemi.com/api/document/download?id=51968",
+   "revision": "FPGA-DS-02008-2.4",
+   "retrieved": "2026-12-25",
+   "sha256": "2ef891342e6bc31ebbdf1d3bef1fafaa2299a3a3ec66dab00ffc7f57d8547cc6"
+  },
+  {
+   "id": "ds2",
+   "kind": "web",
+   "url": "https://www.latticesemi.com/products/fpgaandcpld/ice40ultraplus",
+   "revision": "iCE40 UltraPlus",
+   "retrieved": "2026-12-25",
+   "sha256": "dee3d3727e1253bf76d2cca65d315c2b7b61d586d465355a1867ee3b8d82aa20"
+  }
+ ],
+ "params": {
+  "supply_vcc_static_A": {
+   "typ": 7.5e-05,
+   "cond": "typical, blank pattern, 0 MHz, 25 C junction, nominal voltage, PLL off: typ 75 uA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, ICCSTDBY"
+  },
+  "supply_vpp_static_A": {
+   "typ": 5.5e-07,
+   "cond": "typical, blank pattern, 0 MHz, 25 C junction, nominal voltage, PLL off: typ 0.55 uA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, IPP2V5STDBY"
+  },
+  "supply_spi_vccio1_static_A": {
+   "typ": 5e-07,
+   "cond": "typical, blank pattern, 0 MHz, 25 C junction, nominal voltage, PLL off: typ 0.5 uA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, ISPI_VCCIO1STDBY"
+  },
+  "supply_vccio_static_A": {
+   "typ": 5e-07,
+   "cond": "typical, blank pattern, 0 MHz, 25 C junction, nominal voltage, PLL off: typ 0.5 uA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, ICCIOSTDBY"
+  },
+  "supply_vcc_start_A": {
+   "typ": 0.012,
+   "cond": "typical peak at start, blank pattern, master SPI configuration: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, ICCPEAK"
+  },
+  "supply_vpp_start_A": {
+   "typ": 0.0025,
+   "cond": "typical peak at start, blank pattern, master SPI configuration: typ 2.5 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, IPP_2V5PEAK"
+  },
+  "supply_spi_vccio1_start_A": {
+   "typ": 0.009,
+   "cond": "typical peak at start, blank pattern, master SPI configuration: typ 9.0 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, ISPI_VCCIO1PEAK"
+  },
+  "supply_vccio_start_A": {
+   "typ": 0.002,
+   "cond": "typical peak at start, blank pattern, master SPI configuration: typ 2.0 mA",
+   "src": "ds",
+   "loc": "p. 32, Table 4.6, ICCIOPEAK"
+  },
+  "supply_A": {
+   "min": 0.001,
+   "max": 0.01,
+   "cond": "active current \"for most applications\", as the maker states it for the family: min 1 mA, max 10 mA",
+   "src": "ds2",
+   "loc": "p. 1, product page, features",
+   "type": "range over designs"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The product page names neither the supply rail, the clock nor the design of the range.",
+   "used": "Applies to typical low-power applications in the maker's own words; a design that clocks most of the logic fast can draw more. The estimator of the maker gives the current of one design."
+  }
+ ]
+}

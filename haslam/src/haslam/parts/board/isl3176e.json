@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL3176E",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ISL317[023568]E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a0dd272f2d7949cabc899d98081a8b65.pdf?productCode=C152370",
+   "revision": "Rev. 6.00",
+   "retrieved": "2026-12-25",
+   "sha256": "2ed311152430f2534e953d81a96342fadf13608046339d780e61cdcb1cdfe803"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00051,
+   "max": 0.0008,
+   "cond": "supply current, no load, driver on: typ 510 uA",
+   "src": "ds",
+   "loc": "p. 7, power requirements"
+  },
+  "supply_max_A": {
+   "typ": 0.0375,
+   "cond": "computed: 0.51 mA plus the bus current of the driver, VOD typ 2 V into 54 ohm (p. 6) = 37.0 mA",
+   "src": "ds",
+   "loc": "p. 7, power requirements",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00048,
+   "max": 0.0007,
+   "cond": "supply current, no load, driver off, receiver on: typ 480 uA",
+   "src": "ds",
+   "loc": "p. 7, power requirements"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Without a bus load, driver on, 510 uA typ, 800 uA max, driver off 480 uA typ, 700 uA max; the loaded output is 2 V typ over 54 ohm.",
+   "used": "driver on without load as nominal, receiving as the low end, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

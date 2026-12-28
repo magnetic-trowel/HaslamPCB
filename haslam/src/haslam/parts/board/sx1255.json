@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1255",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX1255(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eb2d5c86fd3651fdeec6d1ae18984dbb.pdf?productCode=C89372",
+   "revision": "Rev. 3.0, October 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "6882d72ea3b38244dc97c42b9b74239247e8203e0c2a3c27e631e20877b10e1e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.018,
+   "cond": "IDDRX, receive mode: typ 18 mA",
+   "src": "ds",
+   "loc": "p. 10, power consumption"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "IDDTX, transmit mode, -5 dBm: max 90 mA",
+   "src": "ds",
+   "loc": "p. 10, power consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 18 mA typ, 25 mA max; sending at -5 dBm 60 mA typ, 90 mA max; standby on the crystal 1.15 mA.",
+   "used": "receiving as nominal, sending as the high end."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC110L",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC110L",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c8756473d69df65d39e52cf3a02b088.pdf?productCode=C2151527",
+   "revision": "ZHCS269C, revised December 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c4c84226682a34633063c930b940b438c68b133bece897366700a4395efb26c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0152,
+   "cond": "receiving, 38.4 kBaud, at the sensitivity limit, 315 MHz: typ 15.2 mA",
+   "src": "ds",
+   "loc": "p. 8, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.0017,
+   "cond": "IDLE state: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 8, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.0342,
+   "cond": "transmitting at +12 dBm, 868 MHz: typ 34.2 mA",
+   "src": "ds",
+   "loc": "p. 9, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 14.3 to 16.9 mA by band, data rate and input level; sending at +12 dBm and 868 MHz 34.2 mA, at +11 dBm and 915 MHz 33.4 mA, at +10 dBm and 433 MHz 29.2 mA; idle 1.7 mA; all typical.",
+   "used": "receiving as nominal, sending at +12 dBm as the high end, idle with the crystal running as the low end."
+  }
+ ]
+}

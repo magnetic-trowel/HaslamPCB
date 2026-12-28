@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM56",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LM56[BC]IM",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm56.pdf",
+   "revision": "SNIS120G, April 2000, revised February 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "0693489bd42eec9202806a733cf0e4ca57754b4ac428e925f8c070afdb3e0f9e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.00023,
+   "cond": "supply current, over temperature: max 230 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, 230 uA with 50 uA out of the reference pin.",
+   "used": "the printed maximum."
+  }
+ ]
+}

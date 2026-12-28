@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1100",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TJA1100(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1100.pdf",
+   "revision": "Rev. 3, 23 May 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "d671cddf3200a432544629af216839c0121dbae0c359a3e69a0cd13a6c055b08"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VDDA(3V3), VDDA(TX), VDDD(3V3)",
+   "src": "ds",
+   "loc": "p. 35, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.128,
+   "cond": "computed: IDDA(3V3) 21 mA + IDDA(TX) 60 mA + IDDD(3V3) 47 mA (p. 36), normal mode, typical",
+   "src": "ds",
+   "loc": "p. 35, static characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.167,
+   "cond": "computed: IDDA(3V3) 27 mA + IDDA(TX) 75 mA + IDDD(3V3) 56 mA + IDD(IO) 9 mA (p. 36), normal mode, maxima",
+   "src": "ds",
+   "loc": "p. 35, static characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Several 3.3 V supply pins; the values are the sum of the analog, the transmitter and the digital supply in normal mode. The I/O supply takes at most 9 mA more.",
+   "used": "all three supplies in normal mode; the I/O supply only in the high end."
+  }
+ ]
+}

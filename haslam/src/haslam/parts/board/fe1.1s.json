@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FE1.1s",
+ "manufacturer": "Terminus Technology",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FE1\\.1s",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3f684d9313f1d4efb6d15bf57ad88930.pdf?productCode=C9359",
+   "revision": "Rev. B, data sheet Rev. B12.13",
+   "retrieved": "2026-12-24",
+   "sha256": "087e49e62651ff38311db6e69f5fd8644e2a62f9bec1a11ed24b940d343e9396"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.062,
+   "cond": "Icc, High-Speed host, two High-Speed devices, bus idle: typ 62 mA",
+   "src": "ds",
+   "loc": "p. 17, DC supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.04,
+   "cond": "Icc, High-Speed host, no device: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 17, DC supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.084,
+   "cond": "Icc, High-Speed host, four High-Speed devices, bus idle: typ 84 mA",
+   "src": "ds",
+   "loc": "p. 17, DC supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values measured with the bus idle (start-of-frame packets only); the sheet says that the peak depends on configuration and traffic. On a Full-Speed host the chip draws 28 mA. The FE1.1 without s is a sister chip in a larger package and has a sheet of its own, not read here.",
+   "used": "no device as the low end, two High-Speed devices as nominal, four as the high end."
+  }
+ ]
+}

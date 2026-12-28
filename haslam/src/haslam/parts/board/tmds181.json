@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMDS181",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TMDS181(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmds181.pdf",
+   "revision": "SLASE75D, August 2015, revised September 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "6d9f8fae88dfed1d4bc561cdf35bdbac8d51c9a27ea59cc25db86de83d164138"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.463,
+   "cond": "computed: ICC1 131 mA (3.3 V) + IDD1 332 mA (1.2 V), typical",
+   "src": "ds",
+   "loc": "p. 8, power supply electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.5,
+   "cond": "computed: ICC1 150 mA (3.3 V) + IDD1 350 mA (1.2 V), maxima",
+   "src": "ds",
+   "loc": "p. 8, power supply electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies; the values are their sum in 6 Gbps retimer mode: 3.3 V 131 mA typ, 150 mA max, 1.2 V 332 mA typ, 350 mA max. An HDMI source ending in its input resistors adds load on the 3.3 V supply.",
+   "used": "6 Gbps retimer mode, both supplies."
+  }
+ ]
+}

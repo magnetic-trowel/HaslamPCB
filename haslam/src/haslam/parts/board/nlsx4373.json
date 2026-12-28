@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NLSX4373",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NLV?SX4373(?![0-9])",
+ "summary": "NLSX4373: 2-bit open-drain level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nlsx4373-d.pdf",
+   "revision": "May, 2024 - Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "c3f23173bfc6a4d7060efd0fe787b4f031b4163a01e702c099681fc126fa3b22"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VL",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCC",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 0.3,
+   "max": 1.5,
+   "cond": "IQVL, I/O unconnected, enabled; the sheet prints no sum",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_b_uA": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "IQVCC, I/O unconnected, enabled",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

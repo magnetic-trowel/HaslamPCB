@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXB0106",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXB0106(?![0-9])",
+ "summary": "TXB0106: 6-bit push-pull level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txb0106.pdf",
+   "revision": "SCES709C - SEPTEMBER 2008 - REVISED MAY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "6a6380552842fdde81dabe94dc94afcd91e2f5425fe40a69b5ea736e81fa9703"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 10.4,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = 1.4 to 3.6 V, VCCB = 1.65 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 6.5,
+   "cond": "Ci of OE",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 40.7,
+   "max": 134.5,
+   "cond": "junction to ambient, by package: PW 107.2, RGY 40.7, RSV 134.5, BQB 63.4, DYY 132.0",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

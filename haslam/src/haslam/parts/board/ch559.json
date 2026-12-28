@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH559",
+ "manufacturer": "WCH (Nanjing Qinheng Microelectronics)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CH559[LT]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c41a4fde9a2fbe6af689fa0ceae309cc.pdf",
+   "revision": "Version: 1.6",
+   "retrieved": "2026-12-25",
+   "sha256": "f3f1d22954ee4bb3abf5be97c709bfcc907adc88c5ff04a70a47f427517a10b3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "min": 0.004,
+   "typ": 0.008,
+   "max": 0.05,
+   "cond": "total operating current, 12 MHz, 25 C: min 4 mA, typ 8 mA, max 50 mA",
+   "src": "ds",
+   "loc": "p. 92, electrical characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "total operating current, 12 MHz, 25 C, minimum: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 92, electrical characteristics, ICC"
+  },
+  "supply_max_A": {
+   "min": 0.004,
+   "typ": 0.008,
+   "max": 0.05,
+   "cond": "total operating current, 12 MHz, 25 C, maximum: min 4 mA, typ 8 mA, max 50 mA",
+   "src": "ds",
+   "loc": "p. 92, electrical characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The part runs up to 56 MHz, where it draws more than at the printed 12 MHz. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The printed minimum, typical value and maximum of the operating current."
+  }
+ ],
+ "notes": [
+  "An on-chip regulator makes 3.3 V on VDD33 from VIN5."
+ ]
+}

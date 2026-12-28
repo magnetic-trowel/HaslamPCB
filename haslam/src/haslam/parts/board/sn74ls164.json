@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS164",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS164(?![0-9])",
+ "summary": "SN74LS164: 8-bit parallel-out serial shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls164.pdf",
+   "revision": "Revised March 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "0224e184b6af9d4d05ea457010e153f45285d3a93cc73ded91e4a51d864f1c14"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "ICC, VCC = MAX, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.027,
+   "cond": "ICC, VCC = MAX",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 21.0,
+   "max": 32.0,
+   "cond": "tPHL, clock to Q, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

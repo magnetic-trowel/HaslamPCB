@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KX023-1025",
+ "manufacturer": "Kionix (ROHM)",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "KX023(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f7c7b4177c55a1368fade30555340191.pdf?productCode=C236128",
+   "revision": "Rev. 10.0, Apr-2015",
+   "retrieved": "2026-12-25",
+   "sha256": "eddfd73031e6dc6fc38291330411ce7a8aed63b357726a84bb47aeca069cb2b9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000145,
+   "cond": "current consumption, high resolution mode: typ 145 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "current consumption, low power mode: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.000145,
+   "cond": "current consumption, high resolution mode: typ 145 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 7, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "High resolution 145 uA, low power 10 uA (it follows the output rate); no maximum is printed.",
+   "used": "high resolution as nominal and maximum (the busiest state), low power as the low end."
+  }
+ ]
+}

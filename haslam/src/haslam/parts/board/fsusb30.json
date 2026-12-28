@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FSUSB30",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FSUSB30(?![0-9])",
+ "summary": "FSUSB30: USB 2.0 high-speed 2:1 switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fsusb30-d.pdf",
+   "revision": "Rev. 1.1.8",
+   "retrieved": "2026-12-25",
+   "sha256": "48a1fe29102d1e8ccb82fd1064588e9fd5e004ee7cb357e9bb8eacd5f35da840"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 4.3,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VCC = 4.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_A": {
+   "max": 1e-06,
+   "cond": "ICC, quiescent, VCC = 4.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "cond": "CIN of the control pins, VCC = 0 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 3.7,
+   "cond": "CON of D1n, D2n, Dn, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ }
+}

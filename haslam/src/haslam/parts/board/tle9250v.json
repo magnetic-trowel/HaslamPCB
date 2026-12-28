@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE9250V",
+ "manufacturer": "Infineon",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TLE9250V",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1d08305e9375b5cfd92a856f28362c80.pdf?productCode=C189936",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "a7c2724e05784f6101be329fa6bd7b3a5023c917da4d704aaff4078bbbcc9443"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.038,
+   "max": 0.06,
+   "cond": "ICC_D, normal mode, dominant: typ 38 mA",
+   "src": "ds",
+   "loc": "p. 18, table 7"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "max": 0.004,
+   "cond": "ICC_R, normal mode, recessive: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 18, table 7"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC_D, normal mode, dominant: max 60 mA",
+   "src": "ds",
+   "loc": "p. 18, table 7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state: dominant 38 mA typ, 60 mA max, recessive 2 mA typ, 4 mA max; power-save 5 uA. The VIO pin takes up to 1.5 mA more.",
+   "used": "recessive as the low end, dominant as nominal and maximum."
+  }
+ ]
+}

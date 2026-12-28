@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2594",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2594(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2594.pdf",
+   "revision": "SNAS696C, March 2017, revised April 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "c70495402382b91b752d7703dbce6f6fd14e2dd8d91922422ee5e84f8e81d5cc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.34,
+   "cond": "ICC, OUTA_PWR = 31, CPG = 7, 14 GHz output, 100 MHz phase detector: typ 340 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.34,
+   "cond": "ICC, OUTA_PWR = 31, CPG = 7, 14 GHz output: typ 340 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "340 mA typ with the output at 14 GHz and one output buffer at power setting 31; other settings, the calibration peak and power-down are given apart.",
+   "used": "the printed operating example as nominal and high end; no busier state is printed."
+  }
+ ]
+}

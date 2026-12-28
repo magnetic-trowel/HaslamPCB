@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM1875",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM1875",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm1875.pdf",
+   "revision": "SNAS524A, May 2004, revised May 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "049a5385f4720ade0c91a547036238adc7d13b474922487e3460977011543503"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.07,
+   "cond": "POUT = 0 W, +-25 V",
+   "src": "ds",
+   "loc": "p. 3, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.794,
+   "cond": "22 W into 8 ohm, +-25 V (total 50 V), dissipation 17.7 W (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 5, Power Dissipation vs Power Output",
+   "method": "digitized",
+   "uncertainty": "+-20 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 100 mA max. One current runs from the positive to the negative rail; the part has no ground pin.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

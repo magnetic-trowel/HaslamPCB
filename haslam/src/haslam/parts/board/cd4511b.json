@@ -1,0 +1,63 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4511B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4511B?(?![0-9AU])",
+ "summary": "CD4511B: BCD-to-7-segment latch, decoder and driver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4511b.pdf",
+   "revision": "SCHS072B - Revised July 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "455358b096cbbe9e24d49173ecda0c3b0b4999daa15c63d6e41d46b732a3adeb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.04,
+   "max": 5.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "CIN, any input",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 660.0,
+   "max": 1320.0,
+   "cond": "tPLH, data to segment, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "tTLH, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS7128",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS7128(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads7128.pdf",
+   "revision": "SBAS868A, May 2019, revised May 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "b1ae904a8bfbd24a4784faef41d818e1fe61da694de7545c40d8784ffdf4d180"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.35,
+   "max": 5.5,
+   "cond": "AVDD analog supply voltage",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 2.9e-05,
+   "cond": "IAVDD, I2C fast mode (400 kHz), AVDD = 5 V, maximum throughput: 29 uA typ",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics (continued)"
+  },
+  "supply_min_A": {
+   "typ": 7e-06,
+   "cond": "IAVDD, no conversion, AVDD = 5 V: 7 uA typ",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.000195,
+   "cond": "IAVDD, I2C high-speed mode, AVDD = 5 V: 195 uA max",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics (continued)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current follows the I2C clock: 13 uA typ in standard mode, 45 uA in fast mode plus, 155 uA in high-speed mode. The table prints no current of the DVDD pin.",
+   "used": "the analog supply alone, 400 kHz as nominal."
+  }
+ ]
+}

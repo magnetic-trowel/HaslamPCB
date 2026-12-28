@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PN7150",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "PN7150(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PN7150.pdf",
+   "revision": "Rev. 4.2, 2 February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "7e56dba817d57e90dd59c6d328fef598e560a4fe59e7d2e847b268dd80332dcf"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VBAT, reader mode",
+   "src": "ds",
+   "loc": "p. 5, quick reference data"
+  },
+  "supply_A": {
+   "max": 0.19,
+   "cond": "IBAT, PCD mode at typical 3 V: max 190 mA",
+   "src": "ds",
+   "loc": "p. 5, quick reference data"
+  },
+  "supply_min_A": {
+   "typ": 0.00015,
+   "cond": "IBAT, low-power polling loop, 500 ms: typ 150 uA",
+   "src": "ds",
+   "loc": "p. 5, quick reference data"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Polling with a pause of 500 ms takes 150 uA on average; as a reader with the field on at most 190 mA from the battery supply.",
+   "used": "the reader field on, from its printed maximum, as nominal; the polling loop as the low end."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3881",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LM3881",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3881.pdf",
+   "revision": "SNVS555D, January 2008, revised December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "5a16f08fc251070f28d6f2e70eae986a1b57b2cbf13dac2a2325ead2197bd753"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 8e-05,
+   "cond": "operating, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00011,
+   "cond": "operating, VCC = 3.3 V, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

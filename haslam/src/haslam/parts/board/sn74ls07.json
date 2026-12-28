@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS07",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS07(?![0-9])",
+ "summary": "SN74LS07: hex buffer, open collector, 30 V outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls07.pdf",
+   "revision": "SDLS021D - MAY 1990 - REVISED APRIL 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "031463b89e6d2a62adb509f01ce23e65044c2407fe1f48fdbba6df5e663ba0df"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.045,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "max": 0.014,
+   "cond": "ICCH, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 50.2,
+   "max": 97.4,
+   "cond": "junction to ambient, by package: D 85.2, DB 97.4, N 50.2, NS 82.8",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

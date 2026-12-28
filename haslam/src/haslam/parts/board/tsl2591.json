@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSL2591",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TSL25911?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/deeaac5847fb14e74bbebae60472074f.pdf",
+   "revision": "TSL2591 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "b105e853e345447b611291bacfea904937450d85dc70c79a814a95647774c343"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000275,
+   "cond": "IDD supply current, active: typ 275 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000325,
+   "cond": "IDD supply current, active: max 325 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ }
+}

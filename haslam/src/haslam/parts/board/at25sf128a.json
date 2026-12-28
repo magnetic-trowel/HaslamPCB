@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT25SF128A",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT25SF128A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at25sf128aat25qf128a-datasheet",
+   "revision": "DS0443E Rev. R",
+   "retrieved": "2026-12-25",
+   "sha256": "c13ddffbbceeaca2415a0b6034bdc35d04ece8925c23c7bd14d94fb5846cf27e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.018,
+   "cond": "ICC3, read at 120 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 48, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC4, page program: max 20 mA",
+   "src": "ds",
+   "loc": "p. 48, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 12 mA typ, 18 mA max at 120 MHz with one, two or four data lines, 10 and 16 mA at 80 MHz; program 15 mA typ, 20 mA max, erase 9 mA typ, 20 mA max; standby 13 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

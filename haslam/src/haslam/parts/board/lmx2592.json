@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2592",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2592(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2592.pdf",
+   "revision": "SNAS646G",
+   "retrieved": "2026-12-25",
+   "sha256": "aa03788ebc28fc133c7a49113be970c1cfb06ed4704a50b355b8fee3928a75a7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.25,
+   "cond": "ICC, single 6 GHz, 0 dBm output: typ 250 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.25,
+   "cond": "ICC, single 6 GHz, 0 dBm output: typ 250 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "250 mA typ with one output of 0 dBm at 6 GHz; no maximum is printed. More output power, the second output, the doubler and dividers add to it; powered down 3.7 mA.",
+   "used": "the printed state; no high end."
+  }
+ ]
+}

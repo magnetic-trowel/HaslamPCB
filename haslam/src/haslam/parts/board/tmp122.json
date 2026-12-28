@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP122",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP122(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp122.pdf",
+   "revision": "SBOS272B, June 2003, revised December 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "1b44d3ad5232161de534a52eb8613cd0de0d302e866139d7feb3c8fdbd313b2f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-05,
+   "max": 7.5e-05,
+   "cond": "IQ, serial bus inactive: typ 50 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 7.5e-05,
+   "cond": "IQ, serial bus inactive: max 75 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Bus idle 50 uA typ, 75 uA max; shut down 0.1 uA.",
+   "used": "the bus idle, measuring, as nominal and maximum."
+  }
+ ]
+}

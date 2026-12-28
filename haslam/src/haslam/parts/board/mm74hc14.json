@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM74HC14",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MM74HC14(?![0-9])",
+ "summary": "MM74HC14: hex Schmitt-trigger inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mm74hc14-d.pdf",
+   "revision": "October, 2026 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "ae0cd6a23477e086c2180f42ddaeb176f50fadc2b0ee289685c8c41ba2be91cc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VCC = 6.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "CIN, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 27.0,
+   "cond": "CPD, per gate",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "typ": 13.0,
+   "max": 25.0,
+   "cond": "tPHL, tPLH, input to output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "transition_time_ns": {
+   "typ": 8.0,
+   "max": 15.0,
+   "cond": "tTLH, tTHL, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ }
+}

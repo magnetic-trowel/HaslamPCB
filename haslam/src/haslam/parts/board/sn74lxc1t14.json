@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LXC1T14",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LXC1T14(?![0-9])",
+ "summary": "SN74LXC1T14: single inverter with Schmitt trigger and level shift.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lxc1t14.pdf",
+   "revision": "SCES944 - MAY 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "8bfba5595858e5df4667eb9e794959853ccd28da0950e4fba6ceb40b3bdde3c5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCI",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "recommended supply voltage VCCO",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 3.0,
+   "cond": "ICCI + ICCO, IO = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "input capacitance, 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 222.9,
+   "cond": "junction to ambient, package DCK 222.9",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MKW21Z/31Z/41Z",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MKW[234]1Z",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/MKW41Z512.pdf",
+   "revision": "Rev. 4, 03/2018",
+   "retrieved": "2026-12-25",
+   "sha256": "22b23c0ea101aa1ba4258cc3b29b5e8f8b422d1573f4125827c7ea856d439bab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0069,
+   "cond": "run mode from Flash, 48 MHz, all peripheral clocks enabled, 3.0 V, DC-DC converter bypassed, radio off, 25 C: typ 6.9 mA",
+   "src": "ds",
+   "loc": "p. 36, Table 14, IDD_RUN"
+  },
+  "supply_min_A": {
+   "typ": 0.0042,
+   "cond": "wait mode, 48 MHz system clock, all peripheral clocks disabled, 3.0 V, DC-DC converter bypassed: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 36, Table 14, IDD_WAIT"
+  },
+  "supply_max_A": {
+   "typ": 0.0197,
+   "cond": "run mode and receiver on, DC-DC converter bypassed: typ 19.7 mA",
+   "src": "ds",
+   "loc": "p. 46, Table 18"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The converter in buck mode lowers the current from the battery: 9.6 mA from 3.6 V in run mode while transmitting at 0 dBm, against 19.2 mA with the converter bypassed. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "DC-DC converter bypassed: wait mode as the low end, run mode without the radio as the nominal value, run mode with the receiver on as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip DC-DC converter (buck, boost or bypass) feeds the 1.8 V and 1.5 V rails."
+ ]
+}

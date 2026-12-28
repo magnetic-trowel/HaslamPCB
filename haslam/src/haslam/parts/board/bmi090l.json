@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI090L",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI090L",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7490259299b68e134d71a082fac6e986.pdf?productCode=C1857738",
+   "revision": "Revision 1.0, April 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "cc8079aa54c8f748b98bffb6413f2e59563f1f3f30a7574a470a71f342801e1b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "cond": "IDD, gyroscope, normal mode, 1 kHz: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 8, tables 2 and 3"
+  },
+  "supply_min_A": {
+   "typ": 0.00015,
+   "cond": "IDD, accelerometer, normal mode: typ 150 uA",
+   "src": "ds",
+   "loc": "p. 8, tables 2 and 3"
+  },
+  "supply_max_A": {
+   "typ": 0.005,
+   "cond": "IDD, gyroscope, normal mode, 1 kHz: typ 5 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 8, tables 2 and 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Gyroscope 5 mA and accelerometer 150 uA in normal mode; suspended 25 uA and 3 uA; all typical, the two currents add up.",
+   "used": "the gyroscope as nominal and maximum, the accelerometer alone as the low end."
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F407VGT6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F407",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/75003a9f5e1e0bf6bd13f6df77b2d757.pdf",
+   "revision": "DS8626 Rev 9, August 2020 (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "1356a8eec66c7d484090f6f3548f29bb32805165ed645386aa0a32f8fec84646"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.087,
+   "cond": "IDD supply current in Run mode, external clock, 168 MHz, all peripherals enabled, TA = 25 C, VDD = 3.3 V: typ 87 mA",
+   "src": "ds",
+   "loc": "p. 85, Table 20 Typical and maximum current consumption in Run mode, code with data processing running from Flash memory (ART accelerator enabled) or RAM"
+  },
+  "supply_min_A": {
+   "typ": 0.04,
+   "cond": "IDD supply current in Run mode, external clock, 168 MHz, all peripherals disabled, TA = 25 C, VDD = 3.3 V: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 85, Table 20 Typical and maximum current consumption in Run mode, code with data processing running from Flash memory (ART accelerator enabled) or RAM"
+  },
+  "supply_max_A": {
+   "max": 0.102,
+   "cond": "IDD supply current in Run mode, external clock, 168 MHz, all peripherals enabled, TA = 85 C, VDD = 3.6 V: max 102 mA (109 mA at 105 C)",
+   "src": "ds",
+   "loc": "p. 85, Table 20 Typical and maximum current consumption in Run mode, code with data processing running from Flash memory (ART accelerator enabled) or RAM"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock and the enabled peripherals: Run mode from Flash with the ART accelerator enabled, all peripherals enabled / disabled, typ: 87 / 40 mA at 168 MHz, 56 / 26 mA at 120 MHz, 30 / 14 mA at 60 MHz, 5 / 3 mA at 8 MHz; with the ART accelerator disabled (Table 21) 93 / 46 mA at 168 MHz. Each ADC on adds 1.6 mA.",
+   "used": "168 MHz from Flash with the ART accelerator on: peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end. A board that runs the core slower draws less; the clock is not known from the board text."
+  }
+ ],
+ "notes": [
+  "The data sheet covers the STM32F405xx and STM32F407xx."
+ ]
+}

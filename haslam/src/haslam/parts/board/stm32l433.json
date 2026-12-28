@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32L433xx/STM32L443xx",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32L4[34]3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/86ab59be0e2041348d1adf3017485c66.pdf",
+   "revision": "DocID028794 Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "618656da2492f8ddcc20b448cf458ad5e2fd53ec6e30e5a72799069cd35a7a5b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00853,
+   "cond": "Run mode from Flash, ART accelerator on, range 1, 80 MHz, all peripherals disabled: typ 8.53 mA",
+   "src": "ds",
+   "loc": "p. 101, Table 26"
+  },
+  "supply_min_A": {
+   "typ": 0.00223,
+   "cond": "Sleep mode, Flash on, range 1, 80 MHz, all peripherals disabled: typ 2.23 mA",
+   "src": "ds",
+   "loc": "p. 112, Table 41"
+  },
+  "supply_max_A": {
+   "max": 0.0097,
+   "cond": "Run mode from Flash, ART accelerator on, range 1, 80 MHz, all peripherals disabled, 85 C: max 9.7 mA",
+   "src": "ds",
+   "loc": "p. 101, Table 26"
+  },
+  "clock_max_kHz": {
+   "max": 80000.0,
+   "cond": "core and bus clock fHCLK: max 80 MHz",
+   "src": "ds",
+   "loc": "p. 94, general operating conditions"
+  },
+  "rise_time_ns": {
+   "max": 3.3,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDDIO 2.7 to 3.6 V: max 3.3 ns",
+   "src": "ds",
+   "loc": "p. 150, I/O AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature; versions with an external SMPS supply for VDD12 draw 3.07 mA typical at 80 MHz. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ZMOD4410",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ZMOD4410(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/zmod4410-datasheet",
+   "revision": "Rev.1.17",
+   "retrieved": "2026-12-25",
+   "sha256": "b7bff24ed2181b7448da80a22f14ff2a51c3f72fc9ba28b77bbdbb77579eecf3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00232,
+   "cond": "IAVG, indoor air quality operation, 3.3 V: typ 2.32 mA",
+   "src": "ds",
+   "loc": "p. 7, table 3"
+  },
+  "supply_min_A": {
+   "typ": 7.8e-05,
+   "cond": "IAVG, ultralow power operation, 3.3 V: typ 0.078 mA",
+   "src": "ds",
+   "loc": "p. 7, table 3"
+  },
+  "supply_max_A": {
+   "typ": 0.01632,
+   "cond": "IPEAK, 3.3 V: typ 16.32 mA",
+   "src": "ds",
+   "loc": "p. 7, table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.3 V in the indoor air quality mode 2.32 mA on average, in the ultralow power mode 0.078 mA; the heater peaks at 16.3 mA (27 mA at 1.8 V); all typical.",
+   "used": "the air quality mode at 3.3 V as nominal, the heater peak as the high end, the ultralow power mode as the low end."
+  }
+ ]
+}

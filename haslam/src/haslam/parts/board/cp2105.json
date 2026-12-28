@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CP2105",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CP2105(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/18a4457ce8f5224bd5a7d943ac2f8184.pdf?productCode=C109102",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "f46ab66681188a77183a4ef5de878c45ca327a384170b80c7d2762c0046d14ad"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "supply current, normal operation, VREG enabled: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 5, global DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0185,
+   "cond": "supply current, normal operation: max 18.5 mA",
+   "src": "ds",
+   "loc": "p. 5, global DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Operating 17 mA typ, 18.5 mA max, plus 0.2 mA for the USB pull-up; suspended 100 uA. Loads on its 3.45 V regulator come on top.",
+   "used": "operating."
+  }
+ ]
+}

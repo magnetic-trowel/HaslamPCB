@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA82C250",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "PCA82C250(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA82C250.pdf",
+   "revision": "Rev. 06, 25 August 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "5cdf7f338330fe7b7f7be90a79b734335bd7c044adb399c9d476006a2be5e7a1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.07,
+   "cond": "I3, dominant: max 70 mA",
+   "src": "ds",
+   "loc": "p. 5, characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: dominant 70 mA, recessive 14 mA with the slope resistor of 47 kohm and 18 mA in high-speed mode; standby 100 uA typ.",
+   "used": "the dominant maximum."
+  }
+ ]
+}

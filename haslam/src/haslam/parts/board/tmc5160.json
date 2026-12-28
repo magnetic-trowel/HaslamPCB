@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC5160A",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC5160",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/becb2c909b0b5f2d7fa39527d7ee531b.pdf",
+   "revision": "Rev. 1.13 / 2019-NOV-19",
+   "retrieved": "2026-12-25",
+   "sha256": "3717e1e9efe5a9bc7be9ebba8bafb805375829ee9f2fa0f017a46230ea1a49e2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 10,
+   "max": 55,
+   "cond": "VS, motor and bridge; VSA 10 to 50 V",
+   "src": "ds",
+   "loc": "p. 120, 28.1 Operational Range"
+  },
+  "supply_A": {
+   "typ": 0.025,
+   "cond": "IVS + IVSA, operating, 24 V, fCLK = 12 MHz, 23.4 kHz chopper, no load, external AOD4126 MOSFETs",
+   "src": "ds",
+   "loc": "p. 121, DC-Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 60,
+   "cond": "supply and bridge voltage with inductive load, absolute maximum; 64 V short peak",
+   "src": "ds",
+   "loc": "p. 120, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum (operational 125 C)",
+   "src": "ds",
+   "loc": "p. 120, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 21,
+   "cond": "TQFP48-EP, dual signal and two internal power plane board",
+   "src": "ds",
+   "loc": "p. 124, Thermal Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3,
+   "cond": "junction to case, to the heat slug",
+   "src": "ds",
+   "loc": "p. 124, Thermal Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the VS pins too and is not in this number. The only maximum printed is 24 mA with the driver disabled (p. 121), below the operating typical value.",
+   "used": "supply current without motor load"
+  }
+ ],
+ "notes": [
+  "The bridges are external MOSFETs: on-resistance and motor current belong to them."
+ ]
+}

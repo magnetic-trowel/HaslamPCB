@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1301",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX1301",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c9907ee0b70f3eafb12dd0bdbe8e546e.pdf?productCode=C512382",
+   "revision": "revision not printed",
+   "retrieved": "2026-12-25",
+   "sha256": "900b93603b1ef4caa71138e3fad6eeb6e3e23dfeb6596aff98f390efb51edac5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.555,
+   "cond": "computed: 550 mA + 5 mA, 1.8 V core + 3.3 V I/O, 8 active paths, typical",
+   "src": "ds",
+   "loc": "p. 8, table 5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.76,
+   "cond": "computed: 750 mA + 10 mA, 1.8 V core + 3.3 V I/O, 8 active paths, maxima",
+   "src": "ds",
+   "loc": "p. 8, table 5",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.335,
+   "cond": "computed: 330 mA + 5 mA, 1.8 V core + 3.3 V I/O, 4 active paths, typical",
+   "src": "ds",
+   "loc": "p. 8, table 5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The 1.8 V core and the 3.3 V I/O supply together: eight active paths 555 mA typ, 760 mA max, four 335 mA typ, 560 mA max; idle 0.12 mA.",
+   "used": "eight active paths as nominal and maximum, four as the low end."
+  }
+ ]
+}

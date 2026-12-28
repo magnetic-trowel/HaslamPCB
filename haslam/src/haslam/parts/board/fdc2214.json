@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FDC2214",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "FDC2[12]1[24](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/fdc2214.pdf",
+   "revision": "SNOSCZ5B, June 2015, revised October 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "6e68de04530bfc44db98f41beb53c5efe229cb10dd306211db15abe41210b56b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0021,
+   "cond": "IDD, not including the sensor current, 10 MHz clock: typ 2.1 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The chip itself takes 2.1 mA; the drive current of the sensor coil comes on top. Asleep 35 uA typ.",
+   "used": "converting, sensor current not included."
+  }
+ ]
+}

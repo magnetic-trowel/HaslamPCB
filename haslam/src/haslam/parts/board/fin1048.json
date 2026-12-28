@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1048",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1048(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1048-d.pdf",
+   "revision": "August 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "cefc5dbd9857a2a6aa47f0c7094c8eff273f89f4f4a2d793788122233bda6de6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.015,
+   "cond": "ICC, receivers enabled: max 15 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed; receivers disabled 5 mA max.",
+   "used": "receivers enabled."
+  }
+ ]
+}

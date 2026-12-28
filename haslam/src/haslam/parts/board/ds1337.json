@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1337",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS1337(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4c589d848f0b459707a590f5cd0733ee.pdf?productCode=C117527",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "91758bbf2e10b86c3130f8795ff05468fe616ff4ce3e3b271ba515e650fd2930"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 1.5e-06,
+   "cond": "ICCS, standby, clock running: max 1.5 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00015,
+   "cond": "ICCA, interface active, 400 kHz: max 150 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Interface idle at 1.8 V and above 1.5 uA max, interface active at 400 kHz 150 uA max; keeping time at 1.3 to 1.8 V 425 nA typ, 600 nA max.",
+   "used": "the idle maximum as nominal, the interface active as the high end."
+  }
+ ]
+}

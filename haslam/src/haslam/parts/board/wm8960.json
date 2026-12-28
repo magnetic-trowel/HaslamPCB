@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WM8960",
+ "manufacturer": "Wolfson Microelectronics (Cirrus Logic)",
+ "class": "ic",
+ "status": "board record",
+ "match": "WM8960",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f80b0d2d40804bb8b0af5f769f949734.pdf",
+   "revision": "Production Data, October 2011, Rev 4.1",
+   "retrieved": "2026-12-25",
+   "sha256": "f6594dd8c6cb63079782e1131743cc3e5497f24dd45ab3394617f5bca9bc677c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02183,
+   "cond": "computed: playback to 16 ohm headphone, 5 mW per channel, DBVDD = SPKVDD = AVDD = 3.3 V, DCVDD = 1.8 V: 3.45 + 0.01 + 18.37 mA",
+   "src": "ds",
+   "loc": "p. 11, TYPICAL POWER CONSUMPTION",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00808,
+   "cond": "computed: playback to 16 ohm headphone, no signal, same supplies: 3.33 + 0.01 + 4.74 mA",
+   "src": "ds",
+   "loc": "p. 11, TYPICAL POWER CONSUMPTION",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.33071,
+   "cond": "computed: playback to 8 ohm speakers, 0 dBFS 1 kHz signal, same supplies: 3.47 + 0.01 + 321 + 6.23 mA",
+   "src": "ds",
+   "loc": "p. 11, TYPICAL POWER CONSUMPTION",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Four supply pins and typical values for each mode. With SPKVDD = 5.5 V full-scale speaker playback takes 511 mA from that pin.",
+   "used": "the sum of the four pins: headphone without signal as the low end, headphone at 5 mW as nominal, both speakers at full scale as the high end."
+  }
+ ]
+}

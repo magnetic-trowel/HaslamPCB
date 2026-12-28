@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HMC349ALP4CE",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)HMC349ALP4",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/37d6a8e1fe886ba5059c45db03a57acf.pdf",
+   "revision": "v01.0314",
+   "retrieved": "2026-12-25",
+   "sha256": "e9314efc35641efefae8a6f8e4f786fdd542c32f8770844220ac16b2246c3e0b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "Vdd, +5.0 V +-10 %",
+   "src": "ds",
+   "loc": "p. 3, specifications",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "Idd, 5 V: typ 1.0 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.0035,
+   "cond": "Idd, 5 V: max 3.5 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ }
+}

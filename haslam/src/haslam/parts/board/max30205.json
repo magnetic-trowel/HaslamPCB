@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX30205",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAX30205(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c1d0d7deca5b33efa6132d3efb3c579.pdf?productCode=C476171",
+   "revision": "Rev 0",
+   "retrieved": "2026-12-25",
+   "sha256": "cfaa89d8d60e4f8a74891c818f237dce0c5ae3362067b45a34d2c0fb4ccc8cf5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "max": 0.000925,
+   "cond": "IDD, I2C inactive, 0 to 50 C: typ 600 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000925,
+   "cond": "IDD, I2C inactive, 0 to 50 C: max 925 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting without pause, bus idle, 600 uA typ, 925 uA max; shut down 1.65 uA. Bus traffic is not printed.",
+   "used": "converting as nominal and maximum."
+  }
+ ]
+}

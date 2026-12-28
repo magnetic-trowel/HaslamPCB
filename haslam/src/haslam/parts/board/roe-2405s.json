@@ -1,0 +1,128 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ROE-2405S",
+ "manufacturer": "RECOM",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)ROE-2405S(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 1 W, SIP4",
+ "family": "RECOM ROE",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://recom-power.com/pdf/Econoline/ROE.pdf",
+   "revision": "REV.: 5/2019",
+   "retrieved": "2026-12-25",
+   "sha256": "de29514b1fcb9f0afd629f5fd260e17a553bfef2ced42fc19803568f6da9a9f7"
+  }
+ ],
+ "params": {
+  "vin_nominal_V": {
+   "typ": 24.0,
+   "cond": "nominal input",
+   "src": "ds",
+   "loc": "p. 1, selection table"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "rated output current: max 200 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 80.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 470.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "clock_kHz": {
+   "min": 50.0,
+   "typ": 80.0,
+   "max": 105.0,
+   "cond": "internal operating frequency",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "ripple_mV": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "peak to peak, 20 MHz bandwidth, nominal input",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "isolation_kV": {
+   "min": 1.0,
+   "cond": "DC, input to output, tested 1 s",
+   "src": "ds",
+   "loc": "p. 3, Regulations and Protections"
+  },
+  "isolation_capacitance_pF": {
+   "max": 75.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 3, Regulations and Protections"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, full load",
+   "src": "ds",
+   "loc": "p. 3, Environmental"
+  },
+  "vin_tolerance_pct": {
+   "max": 10.0,
+   "cond": "input voltage range about the nominal voltage",
+   "src": "ds",
+   "loc": "p. 2, Basic Characteristics"
+  },
+  "vin_min_V": {
+   "min": 21.6,
+   "cond": "24 V nominal less 10 %",
+   "src": "ds",
+   "loc": "p. 1, selection table"
+  },
+  "vin_max_V": {
+   "max": 26.4,
+   "cond": "24 V nominal plus 10 %",
+   "src": "ds",
+   "loc": "p. 1, selection table"
+  }
+ },
+ "package": {
+  "name": "SIP4 11.5x6x10mm",
+  "body_mm": [
+   11.5,
+   6.0,
+   10.0
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 4, Dimension and Physical Characteristics"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states no input current without load."
+  }
+ ],
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load."
+ ]
+}

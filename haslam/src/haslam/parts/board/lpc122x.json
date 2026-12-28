@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC1224/1225/1226/1227",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC122[4-7]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC122X.pdf",
+   "revision": "Rev. 2 — 26 August 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "6f821f438825726c6dd970c63ba8b44b4e862f32e40645708abb4ebdf4037811"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0141,
+   "cond": "active mode, while(1) from Flash, 33 MHz, all peripherals enabled, 3.3 V, 25 C: typ 14.1 mA",
+   "src": "ds",
+   "loc": "p. 31, static characteristics, IDD"
+  },
+  "supply_min_A": {
+   "typ": 0.0044,
+   "cond": "sleep mode, 33 MHz, all peripherals disabled, 3.3 V, 25 C: typ 4.4 mA",
+   "src": "ds",
+   "loc": "p. 31, static characteristics, IDD"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The part runs up to 45 MHz, where it draws more than the printed 33 MHz. The sheet prints typical values only, of a while(1) loop with all peripherals enabled (12.2 mA with them disabled); real code adds to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at 33 MHz with all peripherals enabled as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

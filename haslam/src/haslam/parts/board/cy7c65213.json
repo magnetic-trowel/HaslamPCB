@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY7C65213",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CY7C65213A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/745d60f58559b55a6dabe0e1d00d7e70.pdf?productCode=C466883",
+   "revision": "001-81011 Rev. *P",
+   "retrieved": "2026-12-25",
+   "sha256": "9177825c22fda5d1b866ff8b33448a2e6238ec1e539cf272bcc01f0a6b42d0e2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "max": 0.018,
+   "cond": "ICC1, USB full speed, UART at 1 Mbps, 5 V: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 9, table 3"
+  },
+  "supply_max_A": {
+   "typ": 0.013,
+   "max": 0.018,
+   "cond": "ICC1, USB full speed, UART at 1 Mbps, 5 V: typ 13 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 9, table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "USB full speed with the UART at 1 Mbps and no pin switching 13 mA typ, 18 mA max at 5 V; suspended 5 uA. The UART goes to 3 Mbps; the current there is not printed.",
+   "used": "the UART at 1 Mbps; no high end."
+  }
+ ]
+}

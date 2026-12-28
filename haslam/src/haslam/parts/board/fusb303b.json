@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FUSB303B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FUSB303B?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2646dd97327b29487d4e7d734663d6b6.pdf?productCode=C895444",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "82be508e65afb60c275f6d11110ce54d43616aeba1b92ac243cb2bb67f45803f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.85,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 7, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "Iattach, attached as sink or source, I2C mode, CC pull-up current not included: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 9, Table 7"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "Iattach, attached as sink or source, I2C mode, CC pull-up current not included: max 15 uA",
+   "src": "ds",
+   "loc": "p. 9, Table 7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Attached or toggling 10 uA typ, 15 uA max, without the pull-up currents (80, 180 or 330 uA) that a source puts on the CC pin.",
+   "used": "the attached state."
+  }
+ ]
+}

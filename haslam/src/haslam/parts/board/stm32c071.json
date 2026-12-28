@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32C071x8/xB",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32C071",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b96eda3d04ec68a8f52839538fc3b7d2.pdf",
+   "revision": "DS14693 Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "143ef3551f99ae754d59cb54376509ad6efe6dd649dcc86d60896ddd23daeb8b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0039,
+   "cond": "Run mode from Flash, HSIUSB48 oscillator, 48 MHz, all peripherals disabled: typ 3.900 mA",
+   "src": "ds",
+   "loc": "p. 56, Table 28"
+  },
+  "supply_min_A": {
+   "typ": 0.00098,
+   "cond": "Sleep mode, HSIUSB48 oscillator, 48 MHz, all peripherals disabled: typ 0.98 mA",
+   "src": "ds",
+   "loc": "p. 62, Table 31"
+  },
+  "supply_max_A": {
+   "max": 0.0043,
+   "cond": "Run mode from Flash, HSIUSB48 oscillator, 48 MHz, all peripherals disabled, 85 C: max 4.300 mA",
+   "src": "ds",
+   "loc": "p. 56, Table 28"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 2.0 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 53, general operating conditions"
+  },
+  "clock_max_kHz": {
+   "max": 48000.0,
+   "cond": "AHB clock fHCLK: max 48 MHz",
+   "src": "ds",
+   "loc": "p. 53, general operating conditions"
+  },
+  "rise_time_ns": {
+   "max": 5.5,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDDIO 2.7 to 3.6 V: max 5.50 ns",
+   "src": "ds",
+   "loc": "p. 82, I/O AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

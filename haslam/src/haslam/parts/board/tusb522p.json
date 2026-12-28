@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB522P",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TUSB522P",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb522p.pdf",
+   "revision": "SLLSEV9E, July 2016, revised November 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "45846a0f254e0e46ad92d0493acab01989aeffffc639965a117148f7124442df"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.098,
+   "cond": "ICC(ACTIVE), U0, 5 Gbps: typ 98 mA",
+   "src": "ds",
+   "loc": "p. 6, section 6.5"
+  },
+  "supply_max_A": {
+   "typ": 0.098,
+   "cond": "ICC(ACTIVE), U0, 5 Gbps: typ 98 mA, the busiest state",
+   "src": "ds",
+   "loc": "p. 6, section 6.5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "In U0 with data 98 mA; U2/U3 1.2 mA, disconnected 265 uA; all typical, no maximum is printed.",
+   "used": "U0 with data; no high end."
+  }
+ ]
+}

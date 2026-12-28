@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSAM3S1/ATSAM3S2/ATSAM3S4",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(AT(91)?)?SAM3S[124X][ABC]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.keil.com/dd/docs/datashts/atmel/sam3s/sam3s_datasheet.pdf",
+   "revision": "6500E–ATARM–11-Feb-13",
+   "retrieved": "2026-12-25",
+   "sha256": "044401a6103304f62aed9885109ee279c344b444c88eefec5b9a2bf34423c157"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03824,
+   "cond": "active, from Flash with 128-bit access, 64 MHz, 3.3 V with the internal regulator, total current AMP2: typ 38.24 mA",
+   "src": "ds",
+   "loc": "p. 1015, Table 42-16"
+  },
+  "supply_min_A": {
+   "typ": 0.01378,
+   "cond": "active, from Flash with 128-bit access, 12 MHz fast RC oscillator, 3.3 V with the internal regulator, total current AMP2: typ 13.78 mA",
+   "src": "ds",
+   "loc": "p. 1015, Table 42-17"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, with the peripheral clocks off: no maximum is recorded, and each running peripheral adds to them (their table gives uA/MHz). The values are of revision A of the chip; the SAM3S1 of revision B draws less. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock as the nominal value; the 12 MHz internal oscillator as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ],
+ "notes": [
+  "The core supply is made by an on-chip regulator (VDDOUT to VDDCORE)."
+ ]
+}

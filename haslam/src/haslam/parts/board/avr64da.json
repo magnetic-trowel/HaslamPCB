@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AVR64DA",
+ "manufacturer": "Microchip",
+ "class": "mcu",
+ "status": "board record",
+ "match": "AVR-?64DA(28|32|48|64)(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/481f1d7a5b0cacff91960304d6a4309e.pdf",
+   "revision": "DS40002233B",
+   "retrieved": "2026-12-24",
+   "sha256": "42c2071125f65ca10fbd004591e244b6b05b0fa035e477084e672b91c28bb126"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0044,
+   "cond": "active, OSCHF = 24 MHz, VDD = 3.0 V, 25 C: typ 4.4 mA",
+   "src": "ds",
+   "loc": "p. 565, Table 37-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0011,
+   "cond": "active, OSCHF = 4 MHz, VDD = 3.0 V: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 565, Table 37-5"
+  },
+  "supply_max_A": {
+   "max": 0.0053,
+   "cond": "active, OSCHF = 24 MHz: max 5.3 mA (85 C and 125 C)",
+   "src": "ds",
+   "loc": "p. 565, Table 37-5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The currents are for the core with the peripherals off and the pins unloaded; they grow with clock and supply voltage. ",
+   "used": "active at the highest tabulated clock as nominal, the slowest or idle state named as the low end; the printed maximum as the high end."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT27C512R",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT27C512(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/307c557b9aa60f18c5e5208317d57f6b.pdf?productCode=C80250",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "195e65764db3cd605de2b85e76f013654dbf1406731eefafd0fe321a921aea0f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.02,
+   "cond": "ICC, active, f = 5 MHz, CE = VIL: max 20 mA",
+   "src": "ds",
+   "loc": "p. 4, DC and operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, 20 mA at 5 MHz without output current; programming takes 25 mA.",
+   "used": "the read maximum."
+  }
+ ]
+}

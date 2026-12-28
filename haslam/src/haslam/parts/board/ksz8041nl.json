@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "KSZ8041NL",
+ "manufacturer": "Micrel (Microchip Technology)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "KSZ8041(NL|RNL)?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/51fba74e2e284844b995d85c4ba47f16.pdf?productCode=C11146",
+   "revision": "October 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "ffd72edb4b1abd53129e0cba372e4f33cb11c86bdf7fc5770e92503fe9b6ce06"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.098,
+   "cond": "computed: IDD1 53 mA + transformer 45 mA, 100Base-TX full duplex, typical",
+   "src": "ds",
+   "loc": "p. 31, electrical characteristics, note 5",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.032,
+   "cond": "IDD3, power-saving mode, cable disconnected: typ 32 mA",
+   "src": "ds",
+   "loc": "p. 31, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.108,
+   "cond": "computed: IDD2 38 mA + transformer 70 mA, 10Base-T full duplex, typical",
+   "src": "ds",
+   "loc": "p. 31, electrical characteristics, note 5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Chip alone: 100Base-TX with traffic 53 mA, 10Base-T 38 mA, cable off in power-saving mode 32 mA, power-down 4 mA; the transformer takes 45 mA at 100Base-TX and 70 mA at 10Base-T more from the 3.3 V rail; all typical.",
+   "used": "chip and transformer: 100Base-TX as nominal, 10Base-T as the high end; no cable as the low end."
+  }
+ ]
+}

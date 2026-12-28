@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2564",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2564(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2564.pdf",
+   "revision": "SWRS121E, July 2012, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "6285f96e1eb662fd0e39f57947e7cd43d6772ae75d6b2de3a520d6f4cfe6ab6a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0137,
+   "cond": "SCO link HV3, average: typ 13.7 mA",
+   "src": "ds",
+   "loc": "p. 10, power consumption summary"
+  },
+  "supply_min_A": {
+   "typ": 0.000145,
+   "cond": "sniff, four attempt, 1.28 seconds, average: typ 145 uA",
+   "src": "ds",
+   "loc": "p. 10, power consumption summary"
+  },
+  "supply_max_A": {
+   "typ": 0.1125,
+   "cond": "continuous transmission, EDR: typ 112.5 mA",
+   "src": "ds",
+   "loc": "p. 10, power consumption summary"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Average currents at 3.6 V: voice link 13.7 mA, full throughput 40.5 to 41.2 mA, connected and sniffing 145 uA; continuous sending 107 to 112.5 mA. No maximum is printed.",
+   "used": "the voice link as nominal, sniffing as the low end, continuous sending as the high end."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS163A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS163A?(?![0-9])",
+ "summary": "SN74LS163A: 4-bit synchronous binary counter, synchronous clear.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls163a.pdf",
+   "revision": "SDLS060 - OCTOBER 1976 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "2dcde9fb9e7fd2fd8a48f84aec04f325412551267fd42dcdfe550c5bb0c146da"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 14, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.019,
+   "max": 0.032,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 15, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.032,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 15, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 0.018,
+   "max": 0.031,
+   "cond": "ICCH, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 15, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 18.0,
+   "max": 27.0,
+   "cond": "tPHL, CLK to any Q, load input high, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 15, read by hand from the page"
+  }
+ }
+}

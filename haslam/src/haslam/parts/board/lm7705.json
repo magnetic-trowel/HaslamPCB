@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM7705",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)LM7705",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm7705.pdf",
+   "revision": "SNVS420D, November 2008, revised May 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "90c1104b9b42bc575fdc05425e77af07049ba802f6cb02d598be835bc19a3050"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.25,
+   "cond": "VDD to GND",
+   "src": "ds",
+   "loc": "p. 4, Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 7.8e-05,
+   "cond": "no load, VDD = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "no load, VDD = 3.3 V, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The output load current is drawn from VDD besides.",
+   "used": "no load"
+  }
+ ]
+}

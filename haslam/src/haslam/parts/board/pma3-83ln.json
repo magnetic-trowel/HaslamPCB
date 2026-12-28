@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMA3-83LN+",
+ "manufacturer": "Mini-Circuits",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)PMA3-?83LN",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.minicircuits.com/pdfs/PMA3-83LN+.pdf",
+   "revision": "REV. E",
+   "retrieved": "2026-12-25",
+   "sha256": "673486f77dcfb34685e726ed1a5fa4e80592d6c0928fec3d1bac39f1726e31cd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5,
+   "max": 6,
+   "cond": "VDD, the two operating voltages of the table",
+   "src": "ds",
+   "loc": "p. 2, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.077,
+   "cond": "IDD, 6 V: typ 77 mA; 60 mA at 5 V",
+   "src": "ds",
+   "loc": "p. 2, electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.109,
+   "cond": "IDD, 6 V: 109 mA typical at 1 dB compression, above the quiescent maximum of 94 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical specifications"
+  }
+ }
+}

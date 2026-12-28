@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV5055",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DRV5055(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv5055.pdf",
+   "revision": "SBAS640C, January 2018, revised June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "015e2d6c8bfceaa9dea13ba856be0494023f34fb053a44779536540dce93a260"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "ICC, VCC = 5 V, B = 0 mT: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "ICC, VCC = 5 V, B = 0 mT: max 5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "3 mA typ, 5 mA max at 5 V; 2 and 4 mA at 3.3 V.",
+   "used": "the 5 V values."
+  }
+ ]
+}

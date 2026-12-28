@@ -17,11 +17,43 @@
   }
  ],
  "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "VS = (V+) - (V-), single supply",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.002,
+   "cond": "computed: 2 amplifiers x quiescent current per amplifier typ 1 mA, IO = 0",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "computed: 2 amplifiers x quiescent current per amplifier max 1.5 mA (-40 to 125 C), IO = 0",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "typ": 10,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 8, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the quiescent current without load; what the outputs deliver comes on top.",
+   "used": "quiescent current of both amplifiers, typical and maximum over temperature."
+  }
+ ]
 }

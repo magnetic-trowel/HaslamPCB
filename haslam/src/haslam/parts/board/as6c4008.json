@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS6C4008",
+ "manufacturer": "Alliance Memory",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AS6C4008(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://static.chipdip.ru/lib/388/DOC037388590.pdf",
+   "revision": "August 2009",
+   "retrieved": "2026-12-24",
+   "sha256": "fae905539f734070a1ce91cfbc49e4765ff985ed6ba2551c21582fac2fb7278b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.0,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 3, Recommended DC operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "ICC, CE# = 0.2 V, I/O = 0 mA, cycle time = minimum (55 ns); typical values are for reference only",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "same conditions, maximum",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ }
+}

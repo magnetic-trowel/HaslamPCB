@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS374",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS374(?![0-9])",
+ "summary": "SN74LS374: octal D flip-flop, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls374.pdf",
+   "revision": "SDLS165B - OCTOBER 1975 - REVISED AUGUST 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "59391f426c9b75d0c83d0ae9ffcf477390e82164e77b0b307c36b7d01a6f31d8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.027,
+   "max": 0.04,
+   "cond": "ICC, VCC = MAX, output control at 4.5 V, outputs disabled",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "ICC, VCC = MAX, output control at 4.5 V, outputs disabled",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 19.0,
+   "max": 28.0,
+   "cond": "tPHL, CLK to any Q, VCC = 5 V, CL = 45 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 58.0,
+   "max": 70.0,
+   "cond": "junction to ambient, by package: DB 70, DW 58, N 69, NS 60",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

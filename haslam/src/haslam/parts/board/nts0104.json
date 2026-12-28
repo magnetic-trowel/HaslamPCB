@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NTS0104",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NTS0104(?![0-9])",
+ "summary": "NTS0104: 4-bit open-drain level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/NTS0104.pdf",
+   "revision": "Rev. 3 - 3 January 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "e6242e91e0f39b5b501a9f97bc3ab9ff10c3f3be6c1e59f064354f7ee394308f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "VCC(A), supply of port A",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VCC(B), supply of port B",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 14.4,
+   "cond": "ICC(A) + ICC(B), static, VCC(A) = 1.65 to 3.6 V, VCC(B) = 2.3 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ }
+}

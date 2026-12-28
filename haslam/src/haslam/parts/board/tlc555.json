@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC555",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TLC555(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc555.pdf",
+   "revision": "SLFS043K, August 1983, revised January 2026",
+   "retrieved": "2026-12-24",
+   "sha256": "805226bf7e0771cbaabf6bc9b05811ed248c46c6636b839155e7d37ebf122414"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00018,
+   "cond": "IDD supply current, 25 C, VDD = 5 V (TLC555C, I, M, Q)",
+   "src": "ds",
+   "loc": "p. 8, 5.6 Electrical Characteristics: VDD = 5 V"
+  },
+  "supply_max_A": {
+   "max": 0.00035,
+   "cond": "IDD supply current, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 8, 5.6 Electrical Characteristics: VDD = 5 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = 15 V the current is 235 uA typ, 600 uA max (page 10); at VDD = 2 V or 3 V it is 250 uA max (page 6). The maxima over the full temperature range are 500 to 700 uA at 5 V.",
+   "used": "the 5 V, 25 C row."
+  }
+ ]
+}

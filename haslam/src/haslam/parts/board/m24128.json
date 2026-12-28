@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M24128",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M24128(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c9bc5c942f934a83b967de0b49cd4bb6.pdf?productCode=C79989",
+   "revision": "DocID16892 Rev 28",
+   "retrieved": "2026-12-25",
+   "sha256": "f0912f96e2ab9e9a6f320b8e7010caf366c40829eb9b988647b82c5bd71ed5bd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC, read, 400 kHz: max 2 mA",
+   "src": "ds",
+   "loc": "p. 26, DC characteristics, M24128-BW"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "ICC0, write: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 26, DC characteristics, M24128-BW"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 2 mA at 400 kHz, 2.5 mA at 1 MHz; write 2.5 mA; standby 2 to 3 uA.",
+   "used": "reading at 400 kHz as nominal, writing as the high end."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9956B",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)PCA9956",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9956B.pdf",
+   "revision": "Rev. 1.2, 10 June 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "816b31003616cc0ce874a0f216978c672eaa711b3d3ab8bc9d68dbba544702c5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 41, Table 26. Static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "IDD, operating, fSCL = 1 MHz, Rext = 2 kohm, all LEDs on, IREFx = FFh",
+   "src": "ds",
+   "loc": "p. 41, Table 26. Static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.021,
+   "cond": "IDD, operating, fSCL = 1 MHz, Rext = 1 kohm, all LEDs on, IREFx = FFh, maximum",
+   "src": "ds",
+   "loc": "p. 41, Table 26. Static characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.9,
+   "cond": "HTSSOP38",
+   "src": "ds",
+   "loc": "p. 40, Table 25. Thermal characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LED current (24 outputs, 57 mA each) flows into the outputs from the LED rail and is not in these numbers.",
+   "used": "IDD of the chip alone"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC2240",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC2240",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e3b9734d194e2923830b8a2c048e123f.pdf",
+   "revision": "PRELIMINARY (no revision printed)",
+   "retrieved": "2026-12-25",
+   "sha256": "721fb84529bbcb0af42c017fee1ec256224c9b5c10aa64d70c109e7e22c92259"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0023,
+   "cond": "VS quiescent, awake, driver disabled",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "VS quiescent, awake, driver disabled, maximum",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 2.1,
+   "cond": "rms current per bridge at room temperature, 4-layer board; 5.0 A bridge peak",
+   "src": "ds",
+   "loc": "p. 1, TMC2240"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120,
+   "max": 220,
+   "cond": "output high side",
+   "src": "ds",
+   "loc": "p. 9, OUTPUT SPECIFICATIONS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110,
+   "max": 200,
+   "cond": "output low side, full scale bits = 10",
+   "src": "ds",
+   "loc": "p. 9, OUTPUT SPECIFICATIONS"
+  },
+  "sw_abs_max_V": {
+   "max": 41,
+   "cond": "VS to GND, absolute maximum",
+   "src": "ds",
+   "loc": "p. 8, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 29,
+   "cond": "TQFN32 5x5, four-layer board; TSSOP38: 25",
+   "src": "ds",
+   "loc": "p. 8, Package Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.7,
+   "cond": "TQFN32 5x5; TSSOP38: 1",
+   "src": "ds",
+   "loc": "p. 8, Package Information"
+  },
+  "tj_limit_C": {
+   "max": 160,
+   "cond": "absolute maximum; operating to 125 C",
+   "src": "ds",
+   "loc": "p. 8, Package Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VS pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ],
+ "notes": [
+  "The sheet read is a preliminary edition; the released sheet may differ."
+ ]
+}

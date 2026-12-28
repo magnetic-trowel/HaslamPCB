@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM809",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)STM809",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c365470b24eb033dfb78f613b33c8c5.pdf",
+   "revision": "Doc ID 9873 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "24f3f88facdeb21028443657ce934dc30d52610bb84e29607d36598b7e0602ca"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 13, Operating and AC measurement conditions"
+  },
+  "supply_A": {
+   "typ": 5.5e-06,
+   "cond": "VCC < 3.6 V",
+   "src": "ds",
+   "loc": "p. 14, DC and AC characteristics"
+  },
+  "supply_max_A": {
+   "max": 1e-05,
+   "cond": "VCC < 3.6 V, maximum",
+   "src": "ds",
+   "loc": "p. 14, DC and AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "VCC < 5.5 V: 7 uA typ, 15 uA max.",
+   "used": "the 3.6 V row"
+  }
+ ]
+}

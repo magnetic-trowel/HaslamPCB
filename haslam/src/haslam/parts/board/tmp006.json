@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP006",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP006(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp006.pdf",
+   "revision": "SBOS518E, May 2011, revised April 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "b36824d19f6f6ac42db7d8125cdcdfb4a69d355296e7f8e0e5bfe4da0c8f0516"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00024,
+   "cond": "IQ, continuous conversion: typ 240 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000325,
+   "cond": "IQ, continuous conversion: max 325 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting without a pause 240 uA typ, 325 uA max; shut down 0.5 uA, 90 uA with bus traffic.",
+   "used": "continuous conversion."
+  }
+ ]
+}

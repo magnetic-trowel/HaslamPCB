@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH342F",
+ "manufacturer": "WCH",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH342[FK]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7f27ff9550bdd2b424d8351b0108d136.pdf?productCode=C2841530",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "f4ce43f3fd3796b417adb13ec13c90eb908fc1f307a58537d65ccf7cf776ce35"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "max": 0.015,
+   "cond": "IVDD, in operation: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical parameters"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IVDD, in operation: max 15 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "3 mA typ, 15 mA max in operation, suspended 0.09 mA typ; the separate supply of the logic pins takes up to 10 mA more, given by their load.",
+   "used": "normal operation."
+  }
+ ]
+}

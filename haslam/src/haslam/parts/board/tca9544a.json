@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9544A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9544A(?![0-9])",
+ "summary": "TCA9544A: 4-channel I2C multiplexer with interrupt logic.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9544a.pdf",
+   "revision": "SCPS209C - MAY 2014 - REVISED NOVEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "6ffaa5ad36a784f788ba04ed8c3135240f53110e2a768872ba550fa15efbb9f8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC, operating mode, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-06,
+   "max": 2e-06,
+   "cond": "ICC, standby, inputs at the rails, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.5,
+   "max": 6.0,
+   "cond": "Ci of the address pins",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 118.2,
+   "cond": "junction to ambient, package PW 118.2",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "50 uA typ at 5.5 V and 20 uA at 3.6 V with a 400 kHz clock, 35 uA at 5.5 V with 100 kHz; no limit is taken.",
+   "used": "5.5 V, 400 kHz; the current of the bus pull-ups is not included"
+  }
+ ]
+}

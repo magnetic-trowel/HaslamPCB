@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LV541A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LV541A(?![0-9])",
+ "summary": "SN74LV541A: octal buffer, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lv541a.pdf",
+   "revision": "SCLS410N - APRIL 1998 - REVISED AUGUST 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "081020c4f40ddb5d13ab0fe9fcb12c818a55f40c0de1efc8c7e32cb3dc153d13"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_high_V": {
+   "min": 3.8,
+   "cond": "VOH at VCC = 4.5 V, IOH = -16 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 4.5 V, IOL = 16 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.3,
+   "max": 7.0,
+   "cond": "tpd, A to Y, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 35.1,
+   "max": 128.2,
+   "cond": "junction to ambient, by package: DB 118.2, DGV 116.1, DW 79.8, NS 108.1, PW 128.2, RGY 35.1, RKS 75.2, DGS 125.5",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

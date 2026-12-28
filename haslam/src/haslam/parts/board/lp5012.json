@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5012",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "LP5012",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5012.pdf",
+   "revision": "SLVSEH2B, May 2019, revised August 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "84235abf85686ac5b07e3e29e0a8d4be17c4026c1ea7b44a90b5bffc7d1ce7f7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "max": 0.006,
+   "cond": "IVCC, normal mode, 10 mA LED current per output: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6e-06,
+   "max": 1e-05,
+   "cond": "IVCC, power-save, all LEDs off: typ 6 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "IVCC, normal mode, 10 mA LED current per output: max 6 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Normal mode at 10 mA per output 4 mA typ, 6 mA max; power-save with all LEDs off 6 uA typ. The LED current is a load of its own, not in it.",
+   "used": "normal mode as nominal and maximum, power-save as the low end."
+  }
+ ]
+}

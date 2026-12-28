@@ -17,11 +17,36 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.0029,
+   "cond": "computed: 2 x quiescent current per amplifier, IO = 0, VS = 5.5 V: typ 1.45 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0032,
+   "cond": "computed: 2 x quiescent current per amplifier, IO = 0, VS = 5.5 V: max 1.6 mA",
+   "src": "ds",
+   "loc": "p. 9, electrical characteristics",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "typ": 20,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 8, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top. ",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
 }

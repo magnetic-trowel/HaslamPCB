@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUXHS4212",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUXHS4212(?![0-9])",
+ "summary": "TMUXHS4212: 2-channel differential 2:1 multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmuxhs4212.pdf",
+   "revision": "SLASEP7A - MAY 2020 - REVISED MAY 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "5a8e6d1c52b5a00d98222a867a4aa34fbf1d4d43d68f0a9d65885ddc81894353"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage: 1.71 to 1.98 V (1.8 V mode) or 3.0 to 3.6 V (3.3 V mode)",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.00018,
+   "cond": "ICC, device active, OEn = 0, VCM = 0 to 1.8 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "ICC, device active, OEn = 0, VCM = 0 to 1.8 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 8.4,
+   "cond": "RON, VCM = 0 to 1.8 V, IO = -8 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 53.0,
+   "cond": "junction to ambient, high-K board, package RKS 53.0",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

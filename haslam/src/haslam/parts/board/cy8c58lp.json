@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY8C58xx (PSoC 5LP)",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CY8C58[68]8",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d21d0484c2d31b2c734b94757d556eb8.pdf",
+   "revision": "001-84932 Rev. *N",
+   "retrieved": "2026-12-25",
+   "sha256": "41d14fb9552eeecac35a3c73b815ca6b49c0674b3757e3bdb46b4a449d81d120"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "running from Flash, 80 MHz with PLL, VDDX = 2.7 to 5.5 V, 25 C: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 69, Table 11-2, IDD active mode"
+  },
+  "supply_min_A": {
+   "typ": 0.0031,
+   "cond": "running from Flash, 6 MHz, VDDX = 2.7 to 5.5 V, 25 C: typ 3.1 mA",
+   "src": "ds",
+   "loc": "p. 69, Table 11-2, IDD active mode"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "running from Flash, 74 MHz without the PLL, VDDX = 2.7 to 5.5 V, 25 C, maximum: max 30 mA",
+   "src": "ds",
+   "loc": "p. 69, Table 11-2, IDD active mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The values are of the processor, memory and clocks. The configured analogue and digital blocks add their own currents, and the current of loads on the I/O pins is not included.",
+   "used": "80 MHz typical as the nominal value, the largest printed maximum (74 MHz) as the high end, 6 MHz typical as the low end."
+  }
+ ],
+ "notes": [
+  "On-chip regulators make the core supplies; their capacitors are on VCCA and VCCD."
+ ]
+}

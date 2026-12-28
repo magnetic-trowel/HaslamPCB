@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA140",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA140(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa140.pdf",
+   "revision": "SBOS498F, June 2010, revised March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "9c0a277541a662656410bd3af4b2f597eca58418a847e7c407b9efb00d0dcf11"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 36,
+   "cond": "single supply",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0018,
+   "cond": "quiescent current 1.8 mA typ, IO = 0 mA, VS = 4.5 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, 6.7 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "quiescent current 2 mA max, IO = 0 mA, VS = 4.5 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, 6.7 Electrical Characteristics"
+  }
+ }
+}

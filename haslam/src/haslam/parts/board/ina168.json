@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA168",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA168(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina138.pdf",
+   "revision": "SBOS122E, December 1999, revised December 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "381c48493d9daa2e7615bd254491b9c8f04a809cb4d465c7b7add3cda2e2449e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 60,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 2.5e-05,
+   "cond": "VSENSE = 0, 25 C; the output current comes on top",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 6e-05,
+   "cond": "VSENSE = 0, -40 to 125 C, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "bandwidth_kHz": {
+   "min": 32,
+   "max": 800,
+   "cond": "typical at the load resistors of bandwidth_load_kohm: 800 kHz at 5 kohm, 32 kHz at 125 kohm; not a limit of the part",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "bandwidth_load_kohm": {
+   "min": 5,
+   "max": 125,
+   "cond": "the load resistors the sheet gives the bandwidth at: it falls as the resistor rises",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

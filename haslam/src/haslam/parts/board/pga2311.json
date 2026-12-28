@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PGA2311",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)PGA2311",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pga2311.pdf",
+   "revision": "SBOS218D, December 2001, revised May 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "17b42f9e9b16998640ee7bd04bec3d972ee3e1f600be666ffb1c3e94844f50d1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "VA+ and VD+; VA- the same below ground",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0185,
+   "cond": "VA+ 8 mA + VD+ 0.5 mA + VA- 10 mA",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.023,
+   "cond": "maxima: VA+ 10 mA + VD+ 1 mA + VA- 12 mA",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Three supplies: VA+ and VD+ at 5 V, VA- at -5 V.",
+   "used": "the sum of the three; the part has ground pins"
+  }
+ ]
+}

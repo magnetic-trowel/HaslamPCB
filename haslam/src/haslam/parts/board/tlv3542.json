@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV3542",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV3542",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3542.pdf",
+   "revision": "SBOS756A, October 2016, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "d679c5516eba817049a35ced6eaea33a483d29f5d1400b560c090179cbfe65d7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0104,
+   "cond": "quiescent current per amplifier 5.2 mA typ x 2, VS = 5 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.013,
+   "cond": "quiescent current per amplifier 6.5 mA max x 2, VS = 5 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HEF4017B",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "HEF4017B(?![0-9])",
+ "summary": "HEF4017B: decade counter with decoded outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d941cec72468a93b05c284ad858d4b29.pdf?productCode=C108520",
+   "revision": "Rev. 9 - 8 April 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "cb1aa5b34d48ab0f1951e01ce03c178f0179e39a51ecf18b42e662f45d8d9953",
+   "note": "copy of the maker's sheet kept by LCSC under C108520"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 15.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, limiting values"
+  },
+  "input_capacitance_pF": {
+   "max": 7.5,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 7, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

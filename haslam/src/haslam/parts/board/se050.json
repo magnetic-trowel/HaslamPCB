@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SE050",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "status": "board record",
+ "match": "SE050",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/SE050.pdf",
+   "revision": "Rev. 3.9",
+   "retrieved": "2026-12-25",
+   "sha256": "f6188eaf85b603c0767456f9e5a8b4210c0f87718bbae30cb8fa4103f0298907"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0044,
+   "max": 0.007,
+   "cond": "IDD, operating mode, no coprocessor active: typ 4.4 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics, supply"
+  },
+  "supply_max_A": {
+   "typ": 0.0144,
+   "max": 0.0161,
+   "cond": "IDD, public key coprocessor active: typ 14.4 mA",
+   "src": "ds",
+   "loc": "p. 17, electrical characteristics, supply"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Processor alone 4.4 mA typ, 7 mA max; with the AES coprocessor 6.5 mA, with the public key coprocessor 14.4 mA typ, 16.1 mA max; I2C power-down 450 uA.",
+   "used": "the processor alone as nominal, the public key coprocessor as the high end."
+  }
+ ]
+}

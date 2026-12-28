@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT28C256",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(AT)?28C256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e7d5436d714db9a66512e62e1b83a16f.pdf?productCode=C1348752",
+   "revision": "DS20006386A",
+   "retrieved": "2026-12-25",
+   "sha256": "fbad827166a0867cc82c149438a489e49670cb92fa505b9d4502962040815db7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.05,
+   "cond": "ICC, VCC active current, f = 5 MHz, IOUT = 0 mA: max 50 mA",
+   "src": "ds",
+   "loc": "p. 7, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: active 50 mA at 5 MHz, standby 200 uA (CMOS levels). Other 28C256 parts were not read.",
+   "used": "the active maximum."
+  }
+ ]
+}

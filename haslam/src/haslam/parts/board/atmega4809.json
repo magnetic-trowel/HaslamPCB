@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega4809",
+ "manufacturer": "Microchip",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega4809(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/39d2c289790d148d623ac06dee17ee51.pdf",
+   "revision": "DS40002016A",
+   "retrieved": "2026-12-24",
+   "sha256": "fe29eadf7dcbc73cc27523a263e0ce7587640c4178d70c2fcc143e8057acdad2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0085,
+   "cond": "active, 20 MHz (OSC20M), VDD = 5 V: typ 8.5 mA",
+   "src": "ds",
+   "loc": "p. 12, Table 5-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0028,
+   "cond": "idle, 20 MHz (OSC20M), VDD = 5 V: typ 2.8 mA",
+   "src": "ds",
+   "loc": "p. 12, Table 5-5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The currents are for the core with the peripherals off and the pins unloaded; they grow with clock and supply voltage. ",
+   "used": "active at the highest tabulated clock as nominal, the slowest or idle state named as the low end; the evaluator bounds the high end at 3 times nominal."
+  }
+ ]
+}

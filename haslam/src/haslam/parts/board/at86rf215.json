@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT86RF215",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "status": "board record",
+ "match": "AT86RF215(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/715755a0db3afff20b49dc32050a5115.pdf?productCode=C1526155",
+   "revision": "Atmel-42415E, 05/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "448b3fabd31336fed900ad1d75a1528c02de0ae87e7fb4c0872975b0603b8531"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.028,
+   "cond": "IRX09, sub-1 GHz transceiver receiving: typ 28 mA",
+   "src": "ds",
+   "loc": "p. 203, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.003,
+   "cond": "ITRXOFF, TRXOFF state: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 203, current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.064,
+   "cond": "ITX09, sub-1 GHz transceiver sending, TXPWR = 31: typ 64 mA",
+   "src": "ds",
+   "loc": "p. 204, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One transceiver on, the other asleep: receiving 28 mA below 1 GHz, 33 mA at 2.4 GHz, 5 to 18 mA in the reduced power modes; sending 64 mA and 62 mA at full power; waiting 3 mA. The I/Q interface adds 3 to 9 mA. Both transceivers together take the sum.",
+   "used": "waiting as the low end, receiving below 1 GHz as nominal, sending below 1 GHz as the high end."
+  }
+ ]
+}

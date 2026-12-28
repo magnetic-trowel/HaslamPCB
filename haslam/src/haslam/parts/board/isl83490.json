@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL83490",
+ "manufacturer": "Renesas",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ISL834(?:88|90)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/985332319d2ba8b344072491ac945fe7.pdf?productCode=C141852",
+   "revision": "Rev. 5.00",
+   "retrieved": "2026-12-25",
+   "sha256": "da4e79c31ea25f638fc515b27bfe14954374f6fc511de32ce58adae9f6b1e3bc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00075,
+   "max": 0.0012,
+   "cond": "supply current, no load, driver on: typ 0.75 mA",
+   "src": "ds",
+   "loc": "p. 6, power requirements"
+  },
+  "supply_max_A": {
+   "typ": 0.0433,
+   "cond": "computed: 0.75 mA plus the bus current of the driver, VOD typ 2.3 V into 54 ohm (p. 5) = 42.6 mA",
+   "src": "ds",
+   "loc": "p. 6, power requirements",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without a bus load, driver on, 0.75 mA typ, 1.2 mA max; the loaded output is 2.3 V typ over 54 ohm. The driver cannot be switched off.",
+   "used": "driver on without load as nominal, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

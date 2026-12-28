@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NVT2008",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NVT20(08|10)(?![0-9])",
+ "summary": "NVT2008: 8- or 10-bit pass-transistor level translator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/NVT2008_NVT2010.pdf",
+   "revision": "Rev. 3.1 - 20 September 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b2a5a292324b80a328c3be9e52938d575113350f2866edbe14a25ba371f36da8"
+  }
+ ],
+ "params": {
+  "input_capacitance_pF": {
+   "typ": 17.0,
+   "cond": "Ci of pin EN, VI = 3 or 0 V",
+   "src": "ds",
+   "loc": "p. 17, static characteristics"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "Cio(off) of An and Bn, switch off",
+   "src": "ds",
+   "loc": "p. 17, static characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 11.5,
+   "max": 13.0,
+   "cond": "Cio(on) of An and Bn, switch on",
+   "src": "ds",
+   "loc": "p. 17, static characteristics"
+  },
+  "switch_on_ohm": {
+   "min": 1.0,
+   "typ": 2.7,
+   "max": 5.0,
+   "cond": "Ron, VI = 0 V, IO = 64 mA",
+   "src": "ds",
+   "loc": "p. 17, static characteristics"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65MLVD040",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65MLVD040(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65mlvd040.pdf",
+   "revision": "SLLS902A, February 2010, revised March 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "5bba3b0092c7ac83859392d6c0ce5523bf96213e0d09f857255b0806fbc06102"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.1,
+   "cond": "ICC, receiver only: max 100 mA",
+   "src": "ds",
+   "loc": "p. 6, device electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.165,
+   "cond": "ICC, both driver and receiver enabled: max 165 mA",
+   "src": "ds",
+   "loc": "p. 6, device electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: driver only 76 mA, receiver only 100 mA, both 165 mA, both disabled 10 mA. The load current of the drivers is included.",
+   "used": "receiving as the nominal state, drivers and receivers on as the busiest one."
+  }
+ ]
+}

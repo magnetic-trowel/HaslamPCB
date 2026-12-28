@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si4703",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI470[23]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cca74d89ca4cd2e0b28fa318452fe414.pdf?productCode=C2155582",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "0b853310c30bf6292548cf764e8098ee03bdd7ca9eb4ef73605bec1a683ba991"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0144,
+   "max": 0.0159,
+   "cond": "IOP, total operating supply current, ENABLE = 1: typ 14.4 mA",
+   "src": "ds",
+   "loc": "p. 5, table 3"
+  },
+  "supply_max_A": {
+   "typ": 0.0158,
+   "max": 0.0168,
+   "cond": "IOP, total operating supply current, RDS = 1, low SNR signal: typ 15.8 mA",
+   "src": "ds",
+   "loc": "p. 5, table 3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All supplies together while receiving 14.4 mA typ, 15.9 mA max; 15.8 mA typ, 16.8 mA max with a weak signal and RDS on; powered down 8.5 uA. The sheet covers the Si4702 without RDS.",
+   "used": "receiving as nominal, a weak signal with RDS as the high end."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPD12S016",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TPD12S016(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpd12s016.pdf",
+   "revision": "SLLSE96F, September 2011, revised October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "10d63c0775c5a8d9893982de205c02fd9611980ad08de889d7c5324c6afdfd58"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4e-06,
+   "cond": "ICC5V, 5V_OUT open, CT_HPD = 3.3 V: typ 4 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "ICC5V, 5V_OUT open, CT_HPD = 3.3 V: max 50 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Supply at VCC5V with the 5 V output open: 1 uA typ, 45 uA max without and 4 uA typ, 50 uA max with the hot-plug input high; the 5 V output of up to 55 mA passes through the chip.",
+   "used": "hot-plug input high."
+  }
+ ]
+}

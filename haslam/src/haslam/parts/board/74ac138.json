@@ -1,0 +1,65 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74AC138",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(?<![A-Z])74AC138(?![0-9])",
+ "summary": "74AC138: 3-to-8 line decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/74act138-d.pdf",
+   "revision": "February, 2024 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "4b2cf4638a2211524050e55405512707333eb0ec15c17a28ff6bad2cbf153b18"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage, AC",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "CIN",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 60.0,
+   "cond": "CPD, VCC = 5.0 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_high_V": {
+   "min": 3.86,
+   "cond": "VOH at VCC = 4.5 V, IOH = -24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "nRF52811",
+ "manufacturer": "Nordic Semiconductor",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(?i)nRF52811(?![0-9]|-ND|_mod)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/26a0478d4f8e2222ebe0c290e9b83065.pdf",
+   "revision": "v1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "610a1a8d407c080ba1088a8d69d9c52ffb7a65195ee91c81d35a4a7e76a8602c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0076,
+   "cond": "processor running CoreMark from Flash at 64 MHz and radio receiving at 1 Mbps, DC/DC regulator, 3 V: typ 7.6 mA",
+   "src": "ds",
+   "loc": "p. 47, current consumption, compounded, IS1"
+  },
+  "supply_min_A": {
+   "typ": 0.0022,
+   "cond": "processor running CoreMark from Flash at 64 MHz, DC/DC regulator, 3 V: typ 2.2 mA",
+   "src": "ds",
+   "loc": "p. 43, current consumption, CPU running, ICPU0"
+  },
+  "supply_max_A": {
+   "typ": 0.0196,
+   "cond": "computed, the sum of radio alone transmitting at +4 dBm, LDO regulator, 3 V: typ 15.4 mA + processor running CoreMark from Flash at 64 MHz, LDO regulator, 3 V: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 238, radio current consumption, ITX,PLUS4dBM; p. 43, current consumption, CPU running, ICPU1",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. It prints processor and radio together at 0 dBm (13.8 mA with the LDO) and receiving (14.2 mA), not at +4 dBm. Between radio events the part sleeps at a few uA.",
+   "used": "The processor alone with the DC/DC regulator as the low end, processor and receiver with the DC/DC regulator as the nominal value, the transmitter at +4 dBm together with the processor, both with the LDO, as the high end."
+  }
+ ],
+ "notes": [
+  "The core supply comes from an on-chip LDO or, with an external inductor at the DCC pin, from the on-chip DC/DC converter."
+ ]
+}

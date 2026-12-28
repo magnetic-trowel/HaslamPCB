@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BNO055",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BNO055(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/168022cdd27346f29872a9a55e17f649.pdf",
+   "revision": "Revision 1.4",
+   "retrieved": "2026-12-24",
+   "sha256": "20c83174fef875539dd9906983cbedfb6d5b94abbef8c81da641862479d9baf1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 3.6,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 12, Table 0-2"
+  },
+  "supply_A": {
+   "max": 0.0123,
+   "cond": "IDD + IDDIO, normal mode, 9DOF at 100 Hz: max 12.3 mA",
+   "src": "ds",
+   "loc": "p. 12, Table 0-2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed for normal mode; low power mode averages 0.33 to 2.72 mA.",
+   "used": "the normal mode maximum."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX9814",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX9814(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7a9966ebeb8245e0ae226b4bebc24028.pdf",
+   "revision": "Rev 2, June 2009",
+   "retrieved": "2026-12-24",
+   "sha256": "06327a02a4f514488ce4eae68241c0c0b270df1ed92ea6902eeecf34f80a89c2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD operating voltage",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0031,
+   "cond": "IDD supply current: typ 3.1 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "IDD supply current: max 6 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ }
+}

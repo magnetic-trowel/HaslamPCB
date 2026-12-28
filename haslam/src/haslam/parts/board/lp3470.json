@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP3470",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)LP3470",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp3470.pdf",
+   "revision": "SNVS003G, June 1999, revised April 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "99e6639f3b9e22d8cac28925b6e9b12acaecc76e65c82d8bc32f47e96b0c3106"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 0.5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 1.6e-05,
+   "cond": "VCC = 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 3e-05,
+   "cond": "VCC = 4.5 V, -20 to 85 C, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

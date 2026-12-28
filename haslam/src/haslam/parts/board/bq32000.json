@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ32000",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "BQ32000",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq32000.pdf",
+   "revision": "SLUS900F, December 2008, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "245c32e30aa919ebb099b057f4528ff05770404516846ebbd974f8ba7199232a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "ICC, VCC supply current: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One state is printed, 100 uA typ. From the backup supply it takes 1.2 uA typ.",
+   "used": "that state; no high end is printed."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ28Z610",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ28Z610(?!-)(?!DRZ[RT]-)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq28z610.pdf",
+   "revision": "SLUSAS3D, April 2014, revised June 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "ca7e9c1fc83c49a07af37c5c5ee240fa58615c1ec2b92527c636e5a9bb2f49e5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 26,
+   "cond": "VCC on VC2, PBI",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "INORMAL, CHG and DSG on, no flash write, 7.2 V: typ 250 uA",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Supply Current"
+  },
+  "supply_min_A": {
+   "typ": 0.0001,
+   "cond": "ISLEEP, CHG and DSG off, no communication: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 5, 7.5 Supply Current"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "IFLASHERASE, while the flash is erased: max 15 mA",
+   "src": "ds",
+   "loc": "p. 9, flash memory"
+  }
+ }
+}

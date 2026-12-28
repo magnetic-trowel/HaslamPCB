@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB4041I",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB4041(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb4041i.pdf",
+   "revision": "SLLSEK3F, July 2015, revised June 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "5046fdf0dd53cd57ecb76c4fec4f5e3dd07ce3ddc31d45710a07c564d7ba0637"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.108,
+   "cond": "computed: 2.0 host, one HS device, VDD33 45 mA + VDD 63 mA, typical",
+   "src": "ds",
+   "loc": "p. 11, hub input supply current",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.468,
+   "cond": "computed: SMBUS programming, VDD33 90 mA + VDD 378 mA, maxima",
+   "src": "ds",
+   "loc": "p. 11, hub input supply current",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails (3.3 V and 1.1 V); the sum is the current of both. Four High-Speed devices take 162 mA typ, 185 mA max, global reset 409 and 458 mA, SMBus programming 408 and 468 mA.",
+   "used": "one High-Speed device as nominal, SMBus programming as the high end."
+  }
+ ]
+}

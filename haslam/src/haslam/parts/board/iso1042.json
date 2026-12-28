@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1042",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "ISO1042(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1042.pdf",
+   "revision": "SLLSF09F, December 2017, revised August 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "6b8f06c3db2e7bd8f5febd6b1b60b94614f3bc1571528be9dcc6df7a7fd6623e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0454,
+   "cond": "computed: bus dominant, RL = 60 ohm, ICC1 2.4 mA (2.25 to 5.5 V) + ICC2 43 mA, typical",
+   "src": "ds",
+   "loc": "p. 9, supply characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0041,
+   "cond": "computed: bus recessive, ICC1 1.3 mA + ICC2 2.8 mA, typical",
+   "src": "ds",
+   "loc": "p. 9, supply characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0769,
+   "cond": "computed: bus dominant, RL = 60 ohm, ICC1 3.5 mA + ICC2 73.4 mA, maxima",
+   "src": "ds",
+   "loc": "p. 9, supply characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both sides. ",
+   "used": "dominant into 60 ohm as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

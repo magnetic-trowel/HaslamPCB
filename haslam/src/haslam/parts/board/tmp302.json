@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP302",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP302[A-D]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp302.pdf",
+   "revision": "SBOS488E, June 2009, revised December 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "5413acb9f08d49360a8f2f60474895ea84890e4a9bb20e06cbc03af96bfe275b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 8e-06,
+   "max": 1.5e-05,
+   "cond": "quiescent current: typ 8 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "quiescent current: max 15 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 8 uA typ, 15 uA max over temperature.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC4050",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HC4050(?![0-9])",
+ "summary": "CD74HC4050: hex buffer, high-to-low level shifter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc4050.pdf",
+   "revision": "SCHS205I High-Speed CMOS Logic February 1998 - Revised February 2005",
+   "retrieved": "2026-12-25",
+   "sha256": "1acee8f9bfddedbf9f92e41d3f5eb18a785bce6dfdfee02f932bf632cb683977"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 2.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "CI input capacitance, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 35.0,
+   "cond": "CPD per gate, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "max": 17.0,
+   "cond": "tPLH, tPHL, nA to nY of the HC4050, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

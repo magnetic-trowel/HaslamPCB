@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CBTD3861",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CBTD3861(?![0-9])",
+ "summary": "SN74CBTD3861: 10-bit bus switch with internal diode for level shifting.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbtd3861.pdf",
+   "revision": "SCDS084G - JULY 1998 - REVISED JULY 2002",
+   "retrieved": "2026-12-25",
+   "sha256": "65a94b376daf13d4c168681af9f2a4da4289e5dc783191842e4962647963b434"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_A": {
+   "max": 0.0015,
+   "cond": "ICC, VCC = 5.5 V, IO = 0, VI = VCC or GND",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci, control inputs, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "ron, VCC = 4.5 V, VI = 0, II = 30 mA",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Cio(OFF), OE = VCC",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 46.0,
+   "max": 88.0,
+   "cond": "junction to ambient, by package: DB 63, DBQ 61, DGV 86, DW 46, PW 88",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ }
+}

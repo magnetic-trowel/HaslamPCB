@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2541",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2541(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2541.pdf",
+   "revision": "SWRS110D, January 2012, revised June 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "bf27103e91795f1601b2902dcbb8398c41229c4659fd0532ae88d971d74e3965"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0179,
+   "cond": "RX mode, standard mode: typ 17.9 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0067,
+   "cond": "32 MHz crystal running, radio off, low MCU activity: typ 6.7 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0202,
+   "cond": "RX mode, high-gain mode: typ 20.2 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3 V: receiving 17.9 mA typ, 20.2 mA in high-gain mode, sending 18.2 mA at 0 dBm, processor running with the radio off 6.7 mA, sleeping with the timer on 1 uA. No maximum is printed.",
+   "used": "receiving as nominal, the processor alone as the low end, receiving in high-gain mode as the high end."
+  }
+ ]
+}

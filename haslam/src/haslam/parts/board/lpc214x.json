@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC2141/42/44/46/48",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC214[12468]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC2141_42_44_46_48.pdf",
+   "revision": "Rev. 5 — 12 August 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "ec7f3dcc91d13667b2bae01b3f704c1e731740c7e6ea9441f414c45a6be324f6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.057,
+   "cond": "code from Flash, 60 MHz, USB enabled and active, VDD = 3.3 V, 25 C: typ 57 mA",
+   "src": "ds",
+   "loc": "p. 28, static characteristics table, IDD(act)"
+  },
+  "supply_min_A": {
+   "typ": 0.04,
+   "cond": "while(1) from Flash, 60 MHz, no active peripherals, VDD = 3.3 V, 25 C: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 28, static characteristics table, IDD(act)"
+  },
+  "supply_max_A": {
+   "max": 0.09,
+   "cond": "code from Flash, 60 MHz, USB enabled and active, VDD = 3.3 V, 25 C: max 90 mA",
+   "src": "ds",
+   "loc": "p. 28, static characteristics table, IDD(act)"
+  },
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD supply voltage: min 3.0 V, typ 3.3 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 27, static characteristics table"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "cond": "output rise time: typ 10 ns",
+   "src": "ds",
+   "loc": "p. 30, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock and the peripherals: 15 mA typical at 10 MHz without peripherals. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "60 MHz: no peripherals typical as the low end, USB active typical as the nominal value and its maximum as the high end."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HMC542BLP4E",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)HMC542B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/982ade0f2c1c0de709461e7bcc9fc5af.pdf",
+   "revision": "v00.1212",
+   "retrieved": "2026-12-25",
+   "sha256": "cb0004ed893611ff48efa08cb370952a061c872514c77ed8d7a5a6a19493a56a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "Vcc, the voltages of the bias table",
+   "src": "ds",
+   "loc": "p. 8, specifications"
+  },
+  "supply_A": {
+   "typ": 0.0028,
+   "cond": "Idd, 5 V: typ 2.8 mA",
+   "src": "ds",
+   "loc": "p. 8, specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.0029,
+   "cond": "Idd, 5.5 V, the largest value given: typ 2.9 mA",
+   "src": "ds",
+   "loc": "p. 8, specifications"
+  }
+ }
+}

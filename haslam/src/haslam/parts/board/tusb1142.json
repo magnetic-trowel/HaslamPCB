@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1142",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TUSB1142(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1142.pdf",
+   "revision": "SLLSFL2A, April 2022, revised May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b947018010750ca132673817b7f15a4c9a1b9f2722d0256bd4175c7044b29ee3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0833,
+   "cond": "computed: one port active, 275 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, power supply characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.167,
+   "cond": "computed: active, 550 mW / 3.3 V",
+   "src": "ds",
+   "loc": "p. 1, features",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power, not current: 550 mW active with both ports (p. 1), 275 mW with one, typical; disconnected 1.5 mW.",
+   "used": "one port at 3.3 V as nominal, both ports as the high end."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPU-9250",
+ "manufacturer": "TDK InvenSense",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MPU-?9250(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7a5f55462b342468bfbfaa4114fd302.pdf",
+   "revision": "MPU-9250 Product Specification Revision 1.1, 2016-06-20 (LCSC-hosted copy of the TDK document)",
+   "retrieved": "2026-12-24",
+   "sha256": "fb38e76cd5f3b223d5c93046d690bd843c34a9c77f70c04f0052c12436855db9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VDD 2.4 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 11, Table 3 D.C. Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00045,
+   "cond": "supply current, normal mode, 3-axis accelerometer, 4 kHz ODR (no DMP): typ 450 uA",
+   "src": "ds",
+   "loc": "p. 11, Table 3 D.C. Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0037,
+   "cond": "supply current, normal mode, 9-axis (no DMP), 1 kHz gyro ODR, 4 kHz accel ODR, 8 Hz mag repetition rate, VDD = 2.5 V, 25 C: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 3 D.C. Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0037,
+   "cond": "the typical value is that of the busiest state that the sheet prints: all nine axes on",
+   "src": "ds",
+   "loc": "p. 11, Table 3 D.C. Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table gives typical values only: 9-axis 3.7 mA, 6-axis accelerometer + gyroscope 3.4 mA, gyroscope only 3.2 mA, accelerometer + magnetometer 730 uA, accelerometer only 450 uA, magnetometer only 280 uA; accelerometer low power mode 8.4 uA at 0.98 Hz and 19.8 uA at 31.25 Hz; full-chip idle 8 uA. No maximum is printed.",
+   "used": "9-axis normal mode as the nominal value and accelerometer only as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

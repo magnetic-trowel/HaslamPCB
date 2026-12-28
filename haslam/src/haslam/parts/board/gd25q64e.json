@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD25Q64E",
+ "manufacturer": "GigaDevice",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "GD25Q64E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a31f588afce107d61ae8a979f5ece625.pdf?productCode=C2685734",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "578950858fdf45725093e5414aecd96490b54c3ca95f89700338acc667b2a65f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.02,
+   "cond": "ICC3, quad read at 133 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC4, page program: max 25 mA",
+   "src": "ds",
+   "loc": "p. 39, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 12 mA typ, 20 mA max at 133 MHz, 8 mA at 80 MHz; program and erase 15 mA typ, 25 mA max; standby 12 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

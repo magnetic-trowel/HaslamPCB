@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADL5904",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "ADL5904(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/71cb7a7c207a582e495fb8cfc4037f79.pdf",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "94b2d5d6298003b52f5dc2ba9e14339e49d8a206a5964d88924b3ab6f6858d06"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "VPOS",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY INTERFACE"
+  },
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "quiescent current, 25 C, no signal at RFIN: typ 3.5 mA",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY INTERFACE"
+  },
+  "supply_max_A": {
+   "typ": 0.004,
+   "cond": "quiescent current, 105 C, no signal at RFIN: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY INTERFACE"
+  }
+ }
+}

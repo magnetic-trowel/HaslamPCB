@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2904B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM2904B(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2904.pdf",
+   "revision": "SLOS068AB, revised October 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "a01aef67807ccdde0f6789f9578bf7282d4be11ac871ed5340ddddb14aaec912"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "cond": "computed: 2 x quiescent current per amplifier, VS = 5 V, IO = 0 A, -40 to 125 C: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 9, 5.6 Electrical Characteristics: LM2904B and LM2904BA",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00092,
+   "cond": "computed: 2 x quiescent current per amplifier, VS = 5 V, IO = 0 A, -40 to 125 C: max 460 uA",
+   "src": "ds",
+   "loc": "p. 9, 5.6 Electrical Characteristics: LM2904B and LM2904BA",
+   "method": "computed"
+  },
+  "gain_bandwidth_MHz": {
+   "typ": 1.2,
+   "cond": "typical gain-bandwidth product; no spread given here",
+   "src": "ds",
+   "loc": "p. 8, 5.6 Electrical Characteristics: LM2904B and LM2904BA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the supply current without load; what the outputs deliver comes on top.",
+   "used": "the unloaded current of the whole package, typical and maximum."
+  }
+ ]
+}

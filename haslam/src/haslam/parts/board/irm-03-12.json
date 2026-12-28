@@ -1,0 +1,123 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IRM-03-12",
+ "manufacturer": "MEAN WELL",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)IRM-?03-12(?![A-Z\\d]|\\.\\d|-[A-Z])",
+ "summary": "isolated AC-DC module, 3 W",
+ "family": "MEAN WELL IRM-03",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f840b710dc918cf210b48ce987a653ee.pdf?productCode=C6969425",
+   "revision": "IRM-03-SPEC 2023-02-20",
+   "retrieved": "2026-12-25",
+   "sha256": "60bb8bb5c373868cf88d1860a649618ba4343b27fc2a0a594b417c99a5a8fb0e"
+  }
+ ],
+ "params": {
+  "vin_ac_min_V": {
+   "min": 85.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "vin_ac_max_V": {
+   "max": 305.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "clock_kHz": {
+   "typ": 130.0,
+   "cond": "oscillator; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 3, Block Diagram"
+  },
+  "inrush_A": {
+   "typ": 20.0,
+   "cond": "cold start, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "input_full_load_A": {
+   "typ": 0.04,
+   "cond": "full load, 230 V AC: typ 40 mA",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "isolation_kV": {
+   "min": 3.0,
+   "cond": "AC, input to output",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "working temperature from -30 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "no_load_W": {
+   "max": 0.075,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 1, Features"
+  },
+  "vout_V": {
+   "typ": 12.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "iout_max_A": {
+   "max": 0.25,
+   "cond": "rated output current: max 250 mA",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "ripple_mV": {
+   "max": 150.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 0.1 uF and 47 uF capacitors at the output",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 78.0,
+   "cond": "full load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Specification"
+  }
+ },
+ "package": {
+  "name": "Module 37x24x15mm",
+  "body_mm": [
+   37.0,
+   24.0,
+   15.0
+  ],
+  "pins": {
+   "AC/L": "L",
+   "AC/N": "N",
+   "-V": "VOUT-",
+   "+V": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 2, Mechanical Specification"
+ },
+ "gaps": [
+  {
+   "key": "cout_max_uF",
+   "reason": "The sheet states no largest capacitive load."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  }
+ ],
+ "notes": [
+  "The drawing names the pins and gives them no numbers."
+ ]
+}

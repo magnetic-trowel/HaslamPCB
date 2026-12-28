@@ -1,0 +1,119 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEN 3-2412",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TEN.?3-2412(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 3 W, DIP24",
+ "family": "Traco TEN 3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/ten3-datasheet",
+   "revision": "Rev. July 1, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "dd00cd2136d655b7c538fe2028999381a25ef62817d471d522321e4b0646a674"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 12.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "iout_max_A": {
+   "max": 0.25,
+   "cond": "rated output current: max 250 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 84.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "ripple_mV": {
+   "max": 60.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "typ": 300.0,
+   "cond": "pulse frequency modulation",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, tested 60 s: min 1500 V",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 65.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "case_max_C": {
+   "max": 100.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 18.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "cond": "no load, nominal input: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "cout_max_uF": {
+   "max": 4000.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  }
+ },
+ "package": {
+  "name": "DIP24 31.8x20.3x10.2mm",
+  "body_mm": [
+   31.8,
+   20.3,
+   10.2
+  ],
+  "pins": {
+   "2": "VIN-",
+   "3": "VIN-",
+   "14": "VOUT+",
+   "16": "VOUT-",
+   "22": "VIN+",
+   "23": "VIN+",
+   "11": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 3, Outline Dimensions"
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1019",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1019(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1019-d.pdf",
+   "revision": "Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "378e95fdc8fcf3052050ccd2954cf51826539dee74278828fab36ee68eb91b48"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_A": {
+   "max": 0.0125,
+   "cond": "ICC, driver and receiver enabled, driver load 100 ohm: max 12.5 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima: driver on 12.5 mA, driver off 7.0 mA.",
+   "used": "the driver on."
+  }
+ ]
+}

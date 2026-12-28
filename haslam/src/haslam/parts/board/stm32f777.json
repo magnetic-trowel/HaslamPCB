@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F777xx",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F777",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/70e861faa77a86927794f89bbd69eec9.pdf",
+   "revision": "DocID028294 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "06d1e64ed569f536148bdc418ef2ea4a7eb0af014e60f002a4db4fc7e34d4bd8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.19,
+   "cond": "Run mode from Flash in single bank, ART accelerator on, 216 MHz, all peripherals enabled: typ 190 mA",
+   "src": "ds",
+   "loc": "p. 119, Table 26"
+  },
+  "supply_min_A": {
+   "typ": 0.092,
+   "cond": "Run mode from Flash in single bank, ART accelerator on, 216 MHz, all peripherals disabled: typ 92 mA",
+   "src": "ds",
+   "loc": "p. 119, Table 26"
+  },
+  "supply_max_A": {
+   "max": 0.255,
+   "cond": "Run mode from Flash in single bank, ART accelerator on, 216 MHz, all peripherals enabled, 85 C: max 255 mA",
+   "src": "ds",
+   "loc": "p. 119, Table 26"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ],
+ "notes": [
+  "An internal regulator makes the core supply; its capacitors are on the VCAP pins."
+ ]
+}

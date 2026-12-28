@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LDC2114",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LDC2114(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ldc2114.pdf",
+   "revision": "SNOSD15B, December 2016, revised April 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "dc8c3ae657278c0e69434666276f5fbc94c1c33b1f2276f31527a45cdc123623"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00049,
+   "cond": "IDDNP, normal power mode, 4 channels at 40 samples per second: typ 0.49 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00026,
+   "cond": "IDDNP, normal power mode, 2 channels: typ 0.26 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Four channels at 40 samples per second 0.49 mA typ, two channels 0.26 mA. No maximum is printed; faster scanning takes more.",
+   "used": "four channels as nominal, two channels as the low end; no high end is stated."
+  }
+ ]
+}

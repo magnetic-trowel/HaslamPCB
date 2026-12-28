@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLIN1021A-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TLIN1021A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlin1021a-q1.pdf",
+   "revision": "SLLSF62B, December 2020, revised April 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "c3f2a7b113ec1bb1d3e0ead580c036ec658a3bc9eb112217775c99eaff5c268c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0012,
+   "max": 0.0065,
+   "cond": "ISUP, normal mode, bus dominant: typ 1.2 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "max": 0.0007,
+   "cond": "ISUP, normal mode, bus recessive: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "ISUP, normal mode, bus dominant: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Normal mode, bus dominant 1.2 mA typ, 6.5 mA max, recessive 300 uA typ, 700 uA max; standby and sleep take a few tens of uA. The 5 V or 3.3 V logic side has no supply pin.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY62128DV30",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CY62128DV30(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0decc2c93bd9baa58147ca8ae335151b.pdf?productCode=C2956721",
+   "revision": "Rev. *H, June 19 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "82e89c9f0f052912d6663b6bfe222452822f4404e7e097d05c154ac9f1ba831a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.005,
+   "max": 0.01,
+   "cond": "ICC, f = fmax: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00085,
+   "cond": "ICC, f = 1 MHz: typ 0.85 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, f = fmax: max 10 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At full speed 5 mA typ, 10 mA max; at 1 MHz 0.85 mA typ, 1.5 mA max.",
+   "used": "full speed, 1 MHz as the low end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100LVEP111",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "MC100LVEP111(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc100lvep111-d.pdf",
+   "revision": "Rev. 24, January 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "4a95f4d5475edb8b3e4b822cbe8c23eccd124178cd8ecf38755d50990a0f5280"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.09,
+   "max": 0.12,
+   "cond": "IEE, power supply current, 3.3 V, 25 C: typ 90 mA",
+   "src": "ds",
+   "loc": "p. 5, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.12,
+   "cond": "IEE, power supply current, 3.3 V, 25 C: max 120 mA",
+   "src": "ds",
+   "loc": "p. 5, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "PECL outputs open 90 mA typ, 120 mA max. The current through the 50 ohm loads of the outputs comes on top. The -40 and 85 C columns differ little.",
+   "used": "in operation at 25 C."
+  }
+ ]
+}

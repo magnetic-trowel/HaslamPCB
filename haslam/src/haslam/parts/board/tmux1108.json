@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX1108",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX1108(?![0-9])",
+ "summary": "TMUX1108: 8-channel precision analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1108.pdf",
+   "revision": "SCDS388B - NOVEMBER 2018 - REVISED FEBRUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "69258854589dbdacf940c71234c75d28690b8ad92c06bc3f7d7f2bb95cb14c2a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 5.5,
+   "cond": "recommended single supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.008,
+   "cond": "IDD, static, logic inputs = 0 V or 5.5 V, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.0,
+   "cond": "CIN, logic input, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 2.5,
+   "max": 4.0,
+   "cond": "RON, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 65.0,
+   "cond": "CS(ON), CD(ON), f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 118.9,
+   "max": 134.6,
+   "cond": "junction to ambient, by package: PW 118.9, RSV 134.6",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

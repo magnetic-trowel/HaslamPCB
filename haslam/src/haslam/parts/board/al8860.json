@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AL8860",
+ "manufacturer": "Diodes Incorporated",
+ "class": "driver",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)AL8860",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d4823d6ec00162882cdbbe9c26b8e74b.pdf",
+   "revision": "DS39014 Rev. 8 - 2, June 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "b83ff9df7d8b32c68e1123ca1601c4bbc01bb4c12edbe64f9371cfc9246efa82"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 40,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00055,
+   "cond": "quiescent, CTRL floating, VIN = 16 V",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200,
+   "cond": "SW switch, 100 mA",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "continuous output current, MSOP-8EP; TSOT25 1 A",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "sw_abs_max_V": {
+   "max": 42,
+   "cond": "SW pin",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 125,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3, Recommended Operating Conditions"
+  },
+  "theta_ja_K_W": {
+   "typ": 147,
+   "cond": "TSOT25, minimum pad; MSOP-8EP 56",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "iout_max_A",
+    "theta_ja_K_W"
+   ],
+   "says": "The output current is 1.5 A in MSOP-8EP and 1 A in TSOT25, the thermal resistance 56 and 147 K/W.",
+   "used": "the higher current and the higher resistance"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The LED current flows from VIN through the sense resistor, the LEDs and the SW switch and is not in this number.",
+   "used": "the driver's own current"
+  }
+ ]
+}

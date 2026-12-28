@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS04",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS04(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls04.pdf",
+   "revision": "SN5404, SN54LS04, SN54S04, SN7404, SN74LS04, SN74S04 data sheet SDLS029C, revised January 2004",
+   "retrieved": "2026-12-24",
+   "sha256": "2bb2aab44ff4f4f885726f6fe2e45c54ad8e4a3270d81103a6b9af34116e9c23"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "SN74LS04 supply voltage 4.75 to 5.25 V",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0036,
+   "cond": "ICCL, VCC = MAX, VI = 4.5 V (all six outputs low), typ at VCC = 5 V, 25 C: 3.6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, SN74LS04"
+  },
+  "supply_min_A": {
+   "typ": 0.0012,
+   "cond": "ICCH, VCC = MAX, VI = 0 V (all six outputs high): typ 1.2 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, SN74LS04"
+  },
+  "supply_max_A": {
+   "max": 0.0066,
+   "cond": "ICCL, VCC = MAX, VI = 4.5 V: max 6.6 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics, SN74LS04"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the static current of the whole hex package with all inputs held at 0 V (ICCH, 1.2 mA typ, 2.4 mA max) or at 4.5 V (ICCL, 3.6 mA typ, 6.6 mA max); it gives no switching-current figure. The same sheet also prints the standard (SN7404) and Schottky (SN74S04) parts, which draw more; only the SN74LS04 columns are used.",
+   "used": "ICCH typical as the low end, ICCL typical as the nominal value and ICCL maximum as the high end; a package with a mix of high and low outputs draws between the two."
+  }
+ ]
+}

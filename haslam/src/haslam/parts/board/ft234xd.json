@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT234XD",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT234XD?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f352b1c149bb4fdab1a2c8b229295cf1.pdf?productCode=C132158",
+   "revision": "Version 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "ddd4ccc38d8dccbce58f234dd43b01b4c9bbbbb796a1f9b90e92fd1a47c3625c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "max": 0.0083,
+   "cond": "Icc1, normal operation: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 15, operating voltage and current"
+  },
+  "supply_max_A": {
+   "max": 0.0083,
+   "cond": "Icc1, normal operation: max 8.3 mA",
+   "src": "ds",
+   "loc": "p. 15, operating voltage and current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "8 mA typ, 8.3 mA max in operation, suspended 125 uA; what the 3.3 V output gives comes on top.",
+   "used": "normal operation."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS42SM16160K",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS42[SR]M16160K",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/246217eda0cebc7092acd1d607b5b445.pdf?productCode=C1351718",
+   "revision": "Rev. B1",
+   "retrieved": "2026-12-25",
+   "sha256": "da5a2ca1e5558dad86896d4c2d15c558678180d5ed2361b4610081bd71741708"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.12,
+   "cond": "IDD4, burst mode, all banks activated, -6: max 120 mA",
+   "src": "ds",
+   "loc": "p. 21, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: burst 120 mA in the -6 and 110 mA in the -75 grade, one bank cycling 60 mA, refresh 110 mA. The output load is not in it.",
+   "used": "the burst maximum, the largest state."
+  }
+ ]
+}

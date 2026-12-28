@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RV-4162-C7",
+ "manufacturer": "Micro Crystal",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "RV-?4162(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.microcrystal.com/fileadmin/Media/Products/RTC/App.Manual/RV-4162-C7_App-Manual.pdf",
+   "revision": "application manual, no revision read",
+   "retrieved": "2026-12-25",
+   "sha256": "b0c5fa6bda0020ab925daa80ace0dfa75d04fccca5dda8086499c8ce0e82753c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3.5e-07,
+   "max": 5e-07,
+   "cond": "IDD2, SCL = 0 Hz, CLKOUT off, VDD = 3.0 V, 25 C: typ 350 nA, max 500 nA",
+   "src": "ds",
+   "loc": "p. 30, static characteristics"
+  },
+  "supply_max_A": {
+   "typ": 5e-05,
+   "max": 7e-05,
+   "cond": "IDD1, SCL = 400 kHz, no load, VDD = 3.6 V: typ 50 uA, max 70 uA",
+   "src": "ds",
+   "loc": "p. 30, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Time keeping without bus traffic 350 nA typ, 500 nA max at 3 V; with the bus at 400 kHz 50 uA typ, 70 uA max at 3.6 V.",
+   "used": "time keeping as nominal, bus traffic at 3.6 V as the high end."
+  }
+ ]
+}

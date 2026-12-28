@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH572",
+ "manufacturer": "WCH (Nanjing Qinheng Microelectronics)",
+ "class": "ic",
+ "status": "board record",
+ "match": "CH572",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e469e018c13c684193e83145ab586b52.pdf",
+   "revision": "V1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "246a3a25a21b61091b3b828fbe5c7f72f27c9ab4e6118429d5a67a907d4c47d1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0086,
+   "cond": "running from Flash at 60 MHz, radio off, 3.3 V: typ 8.6 mA",
+   "src": "ds",
+   "loc": "p. 118, ICC48, table 19-2 of the Chinese edition"
+  },
+  "supply_min_A": {
+   "typ": 0.003,
+   "cond": "running from RAM at 8 MHz, radio off, 3.3 V: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 118, ICC8, table 19-2 of the Chinese edition"
+  },
+  "supply_max_A": {
+   "typ": 0.0301,
+   "cond": "computed, the sum of radio transmitting at +7.5 dBm: typ 21.5 mA + processor from Flash at 60 MHz: typ 8.6 mA",
+   "src": "ds",
+   "loc": "p. 119, IDD(BLE), table 19-4 of the Chinese edition; p. 118, ICC48, table 19-2 of the Chinese edition",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The radio current adds to that of the processor: 7.1 mA receiving, 10.6 mA transmitting at 0 dBm. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Processor at 8 MHz as the low end, at 60 MHz from Flash as the nominal value, the radio at its largest power together with that processor as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip regulator makes 3.3 V from the V5 pin."
+ ]
+}

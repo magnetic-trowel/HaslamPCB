@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXS0104E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXS0104E?(?![0-9])",
+ "summary": "TXS0104E: 4-bit open-drain level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txs0104e.pdf",
+   "revision": "SCES651K - JUNE 2006 - REVISED OCTOBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "88295316d8d520f1b967af2ce9c7dc4b7491c1e647968728b9690c6514fb7b41"
+  }
+ ],
+ "params": {
+  "quiescent_uA": {
+   "max": 14.4,
+   "cond": "ICCA + ICCB, static, IO = 0, VCCA = 1.65 V to VCCB, VCCB = 2.3 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 10"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SST39SF040",
+ "manufacturer": "Microchip (SST)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(SST)?39SF0[124]0(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7c77ebf2e9475db9a1e7263a66f0f165.pdf?productCode=C220176",
+   "revision": "DS20005022C, 04/16",
+   "retrieved": "2026-12-25",
+   "sha256": "1bd02ea70ed7a6dab0f4956f35ba58bb6c22c9b9067454371f0c08ac29afdc09"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "active current: 10 mA typical at 14 MHz",
+   "src": "ds",
+   "loc": "p. 1, features"
+  },
+  "supply_max_A": {
+   "max": 0.035,
+   "cond": "IDD, program and erase: max 35 mA",
+   "src": "ds",
+   "loc": "p. 12, DC operating characteristics, 4.5-5.5 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed for 4.5 to 5.5 V: read at the highest rate 25 mA with open outputs, program and erase 35 mA, deselected 3 mA (TTL input) or 100 uA (CMOS input). The front page gives 10 mA typ at 14 MHz.",
+   "used": "the front-page typical for the nominal value, program and erase as the high end."
+  }
+ ]
+}

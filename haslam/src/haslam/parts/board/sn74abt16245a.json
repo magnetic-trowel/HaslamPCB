@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74ABT16245A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74ABT16245A?(?![0-9])",
+ "summary": "SN74ABT16245A: 16-bit bus transceiver, 3-state, BiCMOS.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74abt16245a.pdf",
+   "revision": "SCBS300G - MARCH 1994 - REVISED JANUARY 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "cbf850b431f6da89b4e158cf807a1d80502e36a76766149bdc0fb88277576cd5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_A": {
+   "max": 0.032,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.032,
+   "cond": "ICC, outputs low, VCC = 5.5 V, IO = 0, the busiest state of the sheet",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "max": 0.002,
+   "cond": "ICC, outputs high or disabled, VCC = 5.5 V, IO = 0",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "Ci, control inputs, VI = 2.5 V or 0.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

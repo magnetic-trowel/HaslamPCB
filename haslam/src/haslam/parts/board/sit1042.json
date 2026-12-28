@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT1042",
+ "manufacturer": "SIT",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SIT1042(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e968fee7376b1b1b811bc59f3d1b38cd.pdf",
+   "revision": "V1.0, October 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "49f4dbce8fcaaefe5f0f292c74e5c1c1fa868b6696c6ffed9333c3811fdf64aa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "ICC normal mode, recessive: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 8, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state. Chinese-language sheet.",
+   "used": "recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS7331",
+ "manufacturer": "ams",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS7331",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://look.ams-osram.com/m/1856fd2c69c35605/original/AS7331-Spectral-UVA-B-C-Sensor.pdf",
+   "revision": "DS001047 v4-00, 2023-Mar-24",
+   "retrieved": "2026-12-25",
+   "sha256": "60c13168a4012c1642277b8d8f9557e6f835c3b9efbfd7cc086be25c5a4c670a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00142,
+   "max": 0.002,
+   "cond": "IVDD, active mode during measurement: typ 1.42 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_min_A": {
+   "max": 0.00097,
+   "cond": "IVDDSB, standby state: max 970 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "IVDD, active mode during measurement: max 2 mA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 1.42 mA typ, 2 mA max, waiting in standby 970 uA max, powered down 1 uA max.",
+   "used": "measuring as nominal and maximum, standby as the low end."
+  }
+ ]
+}

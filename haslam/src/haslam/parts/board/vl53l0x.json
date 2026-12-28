@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VL53L0X",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VL53L0C?X(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/be43197a59484f34ae07aa7af39d77a0.pdf?productCode=C91199",
+   "revision": "DocID029104 Rev 1",
+   "retrieved": "2026-12-24",
+   "sha256": "afb81b343133a1993192b7c779d012a8ee48e79209cdb26951e0bb9f0ed792a7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "active ranging average, AVDD and AVDDVCSEL, 33 ms timing budget, 2.8 V, 23 C: typ 19 mA",
+   "src": "ds",
+   "loc": "p. 23, Table 9"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-05,
+   "cond": "timed ranging, between measurements: typ 16 uA",
+   "src": "ds",
+   "loc": "p. 23, Table 9"
+  },
+  "supply_max_A": {
+   "max": 0.04,
+   "cond": "peak current including the laser: can reach 40 mA",
+   "src": "ds",
+   "loc": "p. 23, Table 9, note 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Averages of active ranging with the laser supply included; the peak with the laser on can reach 40 mA. Waiting between timed measurements it draws 16 uA, in standby 5 to 6 uA.",
+   "used": "average during active ranging as nominal, the stated 40 mA peak as the high end, waiting between measurements as the low end."
+  }
+ ]
+}

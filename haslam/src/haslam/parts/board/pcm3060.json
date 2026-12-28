@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM3060",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM3060(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm3060.pdf",
+   "revision": "SLAS533B, March 2007, revised March 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "08c16a77b5fd597df162d30ed234b3929e8a1fd6b1615032d1c32b6f2dee8c7e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.034,
+   "cond": "computed: ADC and DAC at 48 kHz: ICC 25 mA typ + IDD 9 mA typ",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS (continued)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.018,
+   "cond": "computed: DAC alone at 48 kHz: ICC 13 mA typ + IDD 5 mA typ",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.048,
+   "cond": "computed: ADC and DAC at 48 kHz: ICC 36 mA max + IDD 12 mA max",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, 5 V analog and 3.3 V digital. At 96 kHz IDD is 16 mA typ.",
+   "used": "the sum of both supplies at 48 kHz."
+  }
+ ]
+}

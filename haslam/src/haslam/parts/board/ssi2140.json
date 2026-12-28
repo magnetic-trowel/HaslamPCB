@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSI2140",
+ "manufacturer": "Sound Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)SSI2140(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.soundsemiconductor.com/downloads/ssi2140datasheet.pdf",
+   "revision": "Rev. 3.1.1, March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "6b31eac43aed8cb5997e8ec5f73e04b5bc7fae6c7430db285f40a80d3082ad11"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 16,
+   "cond": "each side of a split supply",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  },
+  "supply_A": {
+   "typ": 0.0048,
+   "cond": "supply current of each rail, VS = +-12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  },
+  "supply_max_A": {
+   "max": 0.0065,
+   "cond": "supply current of each rail, VS = +-12 V, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 2, SPECIFICATIONS"
+  }
+ }
+}

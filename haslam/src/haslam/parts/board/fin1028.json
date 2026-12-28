@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1028",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1028(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1028-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "1876515ca043c9ce556fe454e7f05ca064425b8fcf9731765515261eee033f5d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.009,
+   "cond": "ICC power supply current: max 9 mA",
+   "src": "ds",
+   "loc": "p. 6, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed.",
+   "used": "the maximum."
+  }
+ ]
+}

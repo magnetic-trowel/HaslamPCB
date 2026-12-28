@@ -1,0 +1,83 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC2T45",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC2T45(?!\\d|[DY][BCPRSZ]\\w)",
+ "summary": "74LVC2T45: dual level translating transceiver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6573a1012a8e94eab3001ed955dec951.pdf?productCode=C730237",
+   "revision": "Rev. 14 - 30 April 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "9c2671f306ce6dc06a44497801fdfd76b573081ac3517b6f5c343dc3753b1982",
+   "note": "copy of the maker's sheet kept by LCSC under C730237"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.2,
+   "cond": "Ci, DIR, VI = 0 V or, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 2.4,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6, static characteristics"
+  },
+  "quiescent_uA": {
+   "max": 16.0,
+   "cond": "ICC(A) + ICC(B), static, VI = 0 V or VCCI, IO = 0, VCC(A) and VCC(B) = 1.2 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

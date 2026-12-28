@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS157",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS157(?![0-9])",
+ "summary": "SN74LS157: quad 2-to-1 multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls157.pdf",
+   "revision": "SDLS058, MARCH 1974 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "d5f42c3049dbc479e6b94d731a63487103f08eb4eb0630141521485e023f6afb"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0097,
+   "max": 0.016,
+   "cond": "ICC, VCC = MAX, all inputs at 4.5 V, outputs open",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "ICC, VCC = MAX, all inputs at 4.5 V, outputs open",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 9.0,
+   "max": 14.0,
+   "cond": "tPLH, tPHL, data to output, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

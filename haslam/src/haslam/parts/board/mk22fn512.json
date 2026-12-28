@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MK22FN512",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MK22FN512V",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/K22P121M120SF7.pdf",
+   "revision": "Rev. 8 06/2023",
+   "retrieved": "2026-12-25",
+   "sha256": "e972d37539772902f40a0f152eaaf975abef9735e2cb38ce3e5b122b2eff7479"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0229,
+   "cond": "run mode from Flash, 80 MHz, all peripheral clocks enabled, 3.0 V, 25 C: typ 22.9 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 6, IDD_RUN"
+  },
+  "supply_min_A": {
+   "typ": 0.0093,
+   "cond": "wait mode, 80 MHz, all peripheral clocks disabled, 3.0 V: typ 9.3 mA",
+   "src": "ds",
+   "loc": "p. 12, Table 6, IDD_WAIT"
+  },
+  "supply_max_A": {
+   "max": 0.03693,
+   "cond": "high-speed run mode from Flash, 120 MHz, all peripheral clocks enabled, 3.0 V: max 36.93 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 6, IDD_HSRUN"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. High-speed run mode at 120 MHz: 35.6 mA typical with the peripheral clocks enabled. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Wait mode as the low end, run mode at 80 MHz with the peripheral clocks enabled as the nominal value, the maximum of the high-speed run mode at 120 MHz as the high end."
+  }
+ ],
+ "notes": [
+  "The MK22FN128, FN256 and FX512 have their own sheets."
+ ]
+}

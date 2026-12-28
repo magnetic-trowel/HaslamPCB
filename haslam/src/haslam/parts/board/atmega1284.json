@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega1284 (not the P type)",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega1284([^0-9P]|$)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2014/kl669_bt268/kl669_bt268/mega1284full.pdf",
+   "revision": "8272C-AVR-06/11",
+   "retrieved": "2026-12-25",
+   "sha256": "1fb4916caf848c5eb7063db0765e1492a93f133950d860993f8eaa00e9aa6895"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0056,
+   "cond": "active, 8 MHz, VCC = 5 V: typ 5.6 mA",
+   "src": "ds",
+   "loc": "p. 334, Table 28-8, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0011,
+   "cond": "idle, 8 MHz, VCC = 5 V: typ 1.1 mA",
+   "src": "ds",
+   "loc": "p. 334, Table 28-8, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "active, 8 MHz, VCC = 5 V, -40 to 85 C: max 12 mA",
+   "src": "ds",
+   "loc": "p. 334, Table 28-8, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The part runs up to 20 MHz, where it draws more than the table prints. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ]
+}

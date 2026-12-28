@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM1808",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM1808(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1808.pdf",
+   "revision": "SLES177B, April 2006, revised August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4ac1a7ec0c05ee972ba52ad8ebbd7cc661ce1c4dff59cf33429b684ca0595547"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0145,
+   "cond": "computed: fS = 48 kHz: ICC 8.6 mA typ (5 V) + IDD 5.9 mA typ (3.3 V)",
+   "src": "ds",
+   "loc": "p. 6, POWER SUPPLY REQUIREMENTS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.019,
+   "cond": "computed: fS = 48 kHz: ICC 11 mA max + IDD 8 mA max",
+   "src": "ds",
+   "loc": "p. 6, POWER SUPPLY REQUIREMENTS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies. At 96 kHz IDD is 10.2 mA typ.",
+   "used": "the sum of both supplies at 48 kHz."
+  }
+ ]
+}

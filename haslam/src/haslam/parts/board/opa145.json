@@ -1,0 +1,33 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA145",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OPA145(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa145.pdf",
+   "revision": "SBOS427F, June 2017, revised March 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a78a6ed6e2b0d41014fac363d096cdd112ab9df32cfba98ac919575303815990"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000445,
+   "cond": "quiescent current 445 uA typ, IO = 0 mA, VS = 4.5 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, 6.6 Electrical Characteristics: VS = 4.5 V to 36 V; ±2.25 V to ±18 V (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.000475,
+   "cond": "quiescent current 475 uA max, IO = 0 mA, VS = 4.5 to 36 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, 6.6 Electrical Characteristics: VS = 4.5 V to 36 V; ±2.25 V to ±18 V (continued)"
+  }
+ }
+}

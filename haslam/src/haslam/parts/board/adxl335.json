@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL335",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL335(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/964c1a050b184c558e31bd21da88774f.pdf?productCode=C34439",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "9b3e4dea71d6bdb21bea7221c9b7132eef511c002420160504bffb8025c53e79"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00035,
+   "cond": "supply current, VS = 3 V: typ 350 uA",
+   "src": "ds",
+   "loc": "p. 3, table 1"
+  },
+  "supply_max_A": {
+   "typ": 0.000375,
+   "cond": "typical current consumption at VS = 3.6 V: typ 375 uA",
+   "src": "ds",
+   "loc": "p. 12, use with operating voltages other than 3 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "350 uA typ at 3 V, 375 uA at 3.6 V, 200 uA at 2 V; no maximum is printed.",
+   "used": "3 V as nominal, 3.6 V as the high end."
+  }
+ ]
+}

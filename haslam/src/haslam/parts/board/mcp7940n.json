@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP7940N",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "MCP7940[MN]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c93615108d637c28a4f9cbed41c32a11.pdf?productCode=C623889",
+   "revision": "DS20005010J",
+   "retrieved": "2026-12-25",
+   "sha256": "92385d740e31ab2b291be5d2c6a8781674c4ab10ca91b4f83268f85041eada05"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.2e-06,
+   "cond": "D11, ICCT, timekeeping, 3.3 V: typ 1.2 uA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0004,
+   "cond": "D8, ICCWRITE, 5.5 V: max 400 uA",
+   "src": "ds",
+   "loc": "p. 3, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Keeping time 1.2 uA typ at 3.3 V; reading over I2C 300 uA max and writing 400 uA max, at 5.5 V.",
+   "used": "keeping time as nominal, writing over I2C as the high end."
+  }
+ ]
+}

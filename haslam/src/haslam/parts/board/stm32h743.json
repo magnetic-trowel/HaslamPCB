@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32H743VIT6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32H743",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/880ee2974c46763ce43da1468b8b0b74.pdf",
+   "revision": "DS12110 Rev 7, April 2019, rev Y devices (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "9c74d2015445f7c3c2c9076fc13a2665c8f6fecec7898d128dac836d6d39314b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.16,
+   "cond": "IDD supply current in Run mode, VOS1, 400 MHz, all peripherals enabled, TJ = 25 C: typ 160 mA",
+   "src": "ds",
+   "loc": "p. 114, Table 31 Typical and maximum current consumption in Run mode, code with data processing running from Flash memory, cache ON, regulator ON"
+  },
+  "supply_min_A": {
+   "typ": 0.105,
+   "cond": "IDD supply current in Run mode, VOS1, 400 MHz, all peripherals disabled, TJ = 25 C: typ 105 mA",
+   "src": "ds",
+   "loc": "p. 114, Table 31 Typical and maximum current consumption in Run mode, code with data processing running from Flash memory, cache ON, regulator ON"
+  },
+  "supply_max_A": {
+   "max": 0.4,
+   "cond": "IDD supply current in Run mode, VOS1, 400 MHz, all peripherals enabled, TJ = 85 C: max 400 mA (500 mA at 105 C)",
+   "src": "ds",
+   "loc": "p. 114, Table 31 Typical and maximum current consumption in Run mode, code with data processing running from Flash memory, cache ON, regulator ON"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the voltage scale, the clock, the code location and the peripherals: from Flash with the cache on, all peripherals disabled / enabled, typ: 105 / 160 mA at 400 MHz (VOS1), 50 / 120 mA at 300 MHz (VOS2), 33 / 77 mA at 200 MHz (VOS3); running from ITCM (Table 30) 71 / 165 mA at 400 MHz. This revision of the data sheet is for rev Y devices (400 MHz); the maximum values are given at the junction temperature.",
+   "used": "400 MHz VOS1 from Flash: peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C junction maximum with peripherals enabled as the high end. A board that runs the core slower draws less; the clock is not known from the board text."
+  }
+ ]
+}

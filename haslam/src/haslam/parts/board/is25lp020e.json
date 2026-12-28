@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS25LP020E",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS25(LP|WP)020E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/21a8b7c01205c95fcb14842e2e4be397.pdf?productCode=C3034696",
+   "revision": "Rev. A6",
+   "retrieved": "2026-12-25",
+   "sha256": "682d1cb75600d9cdaf37580af70958ead9d0eaad4207de36484d2aa6d1c76fbf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "max": 0.012,
+   "cond": "ICC1, quad read at 104 MHz: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 78, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC2, program: max 20 mA",
+   "src": "ds",
+   "loc": "p. 78, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 10 mA typ, 12 mA max at 104 MHz; program and erase 15 mA typ, 20 mA max.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

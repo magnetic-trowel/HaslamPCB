@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS5A3157",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS5A3157(?![0-9])",
+ "summary": "TS5A3157: SPDT analog switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts5a3157.pdf",
+   "revision": "SCDS219D - NOVEMBER 2005 - REVISED JULY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "aaf72425402911670ec57fd3407a6cce936c5db7639994e195e846da028c4366"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage; package YZP: 6.5 V",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 2.5,
+   "max": 5.0,
+   "cond": "I+, switch on or off, VI = V+ or GND, V+ = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.8,
+   "cond": "CI, digital input, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 5.5,
+   "cond": "switch off, NO, NC, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 17.5,
+   "cond": "switch on, COM, V+ = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 132.0,
+   "max": 286.4,
+   "cond": "junction to ambient, by package: DBV 258.2, DCK 286.4, YZP 132",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-07S",
+ "manufacturer": "Shenzhen Ai-Thinker Technology",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP-?07(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7513321298517e965d5982e302800bf0.pdf",
+   "revision": "ESP-07S data sheet V1, 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "bf698afcd7a05b4d460088e46986d17212b2f9eb69ab9a9f24ffc4725be50082"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "power supply voltage",
+   "src": "ds",
+   "loc": "p. 6, product specification"
+  },
+  "supply_min_A": {
+   "typ": 0.02,
+   "cond": "modem sleep: 20 mA",
+   "src": "ds",
+   "loc": "p. 6, product specification"
+  },
+  "supply_A": {
+   "typ": 0.071,
+   "cond": "continuous transmission: average 71 mA",
+   "src": "ds",
+   "loc": "p. 6, product specification"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "continuous transmission: peak 500 mA",
+   "src": "ds",
+   "loc": "p. 6, product specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Average and peak of one state, both without the modulation. The power table on p. 11 gives 170 mA for 802.11b transmission at a 50 % duty cycle. The ESP-07 is the same module without the shield change of the S version.",
+   "used": "modem sleep as the low end, average transmission as nominal, the stated peak as the high end."
+  }
+ ]
+}

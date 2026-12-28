@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M24C02",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M24C0[12](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2ff9162ba3fa42579dae9f750a7e72cb.pdf?productCode=C7562",
+   "revision": "DocID024020 Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "3f5964536654d374cd5280ed21c473fb94632f0a87a777f3146526ded7e472d0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VCC, M24C01/02-W (from 1.8 V for -R, 1.7 V for -F)",
+   "src": "ds",
+   "loc": "p. 20, operating conditions"
+  },
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICC supply current, read, VCC = 2.5 V, 400 kHz: max 1 mA",
+   "src": "ds",
+   "loc": "p. 22, DC characteristics, M24C01/02-W"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: read 1 mA, write 0.5 mA, standby 1 to 3 uA. The M24C01 has the same sheet.",
+   "used": "reading; writing takes less."
+  }
+ ]
+}

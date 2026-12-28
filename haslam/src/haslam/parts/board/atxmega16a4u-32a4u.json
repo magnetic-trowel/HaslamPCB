@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATxmega16A4U/ATxmega32A4U",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATxmega(16|32|-)A4U",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/232761693efde31a84fb3f528d92449c.pdf",
+   "revision": "DS40002166A",
+   "retrieved": "2026-12-25",
+   "sha256": "1bb54fcff45757ffe040e49356d3f78113c7eee1f2e65a6c956205a33a221314"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0096,
+   "cond": "active, 32 MHz external clock, VCC = 3.0 V, 25 C, all power reduction bits set: typ 9.6 mA",
+   "src": "ds",
+   "loc": "p. 87, Table 36-4"
+  },
+  "supply_min_A": {
+   "typ": 0.0038,
+   "cond": "idle, 32 MHz external clock, VCC = 3.0 V, 25 C, all power reduction bits set: typ 3.8 mA",
+   "src": "ds",
+   "loc": "p. 87, Table 36-4"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "active, 32 MHz external clock, VCC = 3.0 V, maximum, all power reduction bits set: max 12 mA",
+   "src": "ds",
+   "loc": "p. 87, Table 36-4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Enabled peripherals add their own currents, listed in the table after this one; the table of the 32A4U on page 108 prints the same values. The part runs from 1.6 to 3.6 V. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle mode as the low end, active mode at the highest clock as the nominal value, its maximum as the high end."
+  }
+ ]
+}

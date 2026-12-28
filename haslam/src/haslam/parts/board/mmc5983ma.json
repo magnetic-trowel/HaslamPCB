@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MMC5983MA",
+ "manufacturer": "MEMSIC",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MMC5983MA?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5983MADatasheetRevA.pdf",
+   "revision": "Rev. A",
+   "retrieved": "2026-12-25",
+   "sha256": "d82083b922c2421757035ceb064e6f316a8f8c20b4593277c13ef750115731f7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00045,
+   "cond": "supply current, 7 measurements/s, BW = 00: typ 450 uA",
+   "src": "ds",
+   "loc": "p. 2, specifications"
+  },
+  "supply_min_A": {
+   "typ": 3.2e-05,
+   "cond": "supply current, 7 measurements/s, BW = 11: typ 32 uA",
+   "src": "ds",
+   "loc": "p. 2, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The current is proportional to the measurement rate; the table prints it for 7 measurements per second only, 450 uA typ at the lowest bandwidth, 32 uA at the highest. SET and RESET pulses come from the capacitor.",
+   "used": "7 measurements per second: lowest bandwidth as nominal and high end, highest bandwidth as the low end."
+  }
+ ]
+}

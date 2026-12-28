@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS7924",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS7924",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads7924.pdf",
+   "revision": "SBAS482C, January 2010, revised September 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "f680e98ab6f72d72ea63c14e1031d3b051c70d4f0aef7a4a9738336a35dfbd95"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 5e-06,
+   "cond": "IAVDD, one conversion cycle every 2.5 ms, AVDD = 2.2 V",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 8e-06,
+   "cond": "IAVDD, one conversion cycle every 2.5 ms, AVDD = 2.2 V, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

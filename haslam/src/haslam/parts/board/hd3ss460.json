@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HD3SS460",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "HD3SS460(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hd3ss460.pdf",
+   "revision": "SLLSEM7D, January 2015, revised January 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ac2a6dc2c5d69ec20fd4403331cc1c05ea66523ffa92b0a2810acf742a729c46"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "cond": "IDD, device active current: typ 0.6 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0009,
+   "cond": "IDD, device active current: max 0.9 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "0.6 mA typ, 0.9 mA max; the signal current passes through the switch. Shutdown 1 uA.",
+   "used": "active."
+  }
+ ]
+}

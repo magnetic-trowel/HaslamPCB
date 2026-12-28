@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HCT165",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HCT165(?![0-9])",
+ "summary": "CD74HCT165: 8-bit parallel-in serial-out shift register.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct165.pdf",
+   "revision": "SCHS156D - FEBRUARY 1998 - REVISED NOVEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "d841449f8bd71ea829bc322a0eba40c05aca4bcb31059e96d4649c756a06d685"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 25.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 7, switching characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 17.0,
+   "cond": "Cpd, per gate, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7, switching characteristics"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 67.0,
+   "max": 73.0,
+   "cond": "junction to ambient, by package: D 73, N 67",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

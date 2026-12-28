@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LBC184",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SN[67]5LBC184(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lbc184.pdf",
+   "revision": "SLLS236J, October 1996, revised July 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b40684b5948340fc0d812d16831195b911e58af3f1cfd439ba7828b9a9548764"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.025,
+   "cond": "ICC, DE = RE = 5 V, no load: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 6, driver electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0398,
+   "cond": "computed: 12 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 6) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 6, driver electrical characteristics",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Driver enabled without load 12 mA typ, 25 mA max. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 6), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

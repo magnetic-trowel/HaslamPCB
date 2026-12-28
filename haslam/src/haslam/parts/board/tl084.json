@@ -17,6 +17,27 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.0056,
+   "cond": "Quiescent current per amplifier 1.4 mA typ x 4 amplifiers, VS = +-15 V, VO = 0 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 15, 5.8 Electrical Characteristics (DC): TL08xC, TL08xAC, TL08xBC, TL08xI, TL08xM (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "Quiescent current per amplifier 2.5 mA max x 4, same conditions",
+   "src": "ds",
+   "loc": "p. 15, 5.8 Electrical Characteristics (DC): TL08xC, TL08xAC, TL08xBC, TL08xI, TL08xM (continued)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00375,
+   "cond": "TL08xH quiescent current per amplifier 937.5 uA typ x 4 amplifiers, VS = 4.5 to 40 V, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 13, 5.7 Electrical Characteristics : TL08xH (continued)",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "min": 3,
    "max": 5.25,
@@ -24,5 +45,17 @@
    "src": "ds",
    "loc": "p. 14, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The TL08xH versions have their own table (page 13): quiescent current per amplifier at 25 C 937.5 uA typ, 1125 uA max (TL081H 960 uA typ, 1156 uA max), and 1130 uA max over -40 to 125 C. The TL08xC/AC/BC/I table gives 1.4 mA typ, 2.5 mA max per amplifier at VS = +-15 V.",
+   "used": "range over both versions for the 4 amplifiers of the package: the H version typical as the low end, the C/I typical as the nominal value and its maximum as the high end; the board text does not say which version is fitted."
+  }
+ ]
 }

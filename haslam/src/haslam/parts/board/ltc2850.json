@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2850",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "LTC285[0-2](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2e5c30b9371e962bc5a379c417466c48.pdf?productCode=C682730",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "68e25e1cc3687b9fcd2648a5384deb4b6619a82b6ead61d5465b556bd91790a2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00045,
+   "max": 0.001,
+   "cond": "ICCTR, driver and receiver on, no load: typ 450 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00037,
+   "max": 0.0009,
+   "cond": "ICCR, receive mode: typ 370 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.02825,
+   "cond": "computed: 0.45 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 4) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 450 uA typ, 1 mA max with the driver on, 370 uA with it off. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 4), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver on without load as nominal, driver off as the low end, sending into 54 ohm as the high end."
+  }
+ ]
+}

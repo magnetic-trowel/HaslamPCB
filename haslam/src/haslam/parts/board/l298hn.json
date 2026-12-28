@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L298HN",
+ "manufacturer": "STMicroelectronics",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)L298HN",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c23fc6a8cabb45a298a1d3a512b515a9.pdf",
+   "revision": "PDF of 13 pages, copyright 2000 (old edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "54419a0a0fde6f6042f63c8f205f27c2bd59280bcb3bf739dc3978585e579886"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "max": 46,
+   "cond": "VS (logic supply VSS 4.5 to 7 V); the lower limit is 2.5 V above the input high level",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.037,
+   "cond": "computed: enabled, no load, inputs low: IS 13 mA + ISS 24 mA",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.082,
+   "cond": "computed: enabled, no load, inputs high: IS 70 mA + ISS 12 mA maximum",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "each channel, DC operation",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "sw_abs_max_V": {
+   "max": 50,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "tj_limit_C": {
+   "max": 130,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "theta_ja_K_W": {
+   "max": 35,
+   "cond": "Multiwatt15 horizontal",
+   "src": "ds",
+   "loc": "p. 2, THERMAL DATA"
+  },
+  "theta_jc_K_W": {
+   "max": 3,
+   "cond": "Multiwatt15 horizontal; face not stated",
+   "src": "ds",
+   "loc": "p. 2, THERMAL DATA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current comes on top.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. 2000."
+ ]
+}

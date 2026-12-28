@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS047",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDS047(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds047.pdf",
+   "revision": "SLLS416B, June 2000, revised December 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "9323fb047eb660bc304b4911cc1c809b697c0c034ffd545c48d10bad0e224625"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "cond": "ICCL, 100 ohm on all channels, enabled: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "ICCL, 100 ohm on all channels, enabled: max 26 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Four drivers, all into 100 ohm, 20 mA typ, 26 mA max; without load 7 mA; disabled 0.5 mA.",
+   "used": "enabled and loaded."
+  }
+ ]
+}

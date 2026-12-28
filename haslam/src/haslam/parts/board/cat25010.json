@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CAT25010",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CAT250[124]0(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cat25010-d.pdf",
+   "revision": "Rev. 27, March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "265f3174376241f87941bd333b5372f1b0e52e62f1ebeebd353b2921a883c139"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC, read or write, 5 V, 10 MHz: max 2 mA",
+   "src": "ds",
+   "loc": "p. 2, DC operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed for reading and writing; standby is microamperes.",
+   "used": "that maximum."
+  }
+ ]
+}

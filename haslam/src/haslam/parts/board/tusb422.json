@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB422",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TUSB422",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb422.pdf",
+   "revision": "SLLSEW6C, November 2016, revised June 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "36c16474811dad1036722e164b7b4647aba669acc966fb342693ac41abc9c677"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00033,
+   "cond": "I(ACTIVE_UFP), attached, 3.7 V: typ 330 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "I(UNATTACHED_UFP), waiting for a connection, 3.7 V: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0052,
+   "cond": "I(ACTIVE_UFP_PD), sending without pause, 3.7 V: typ 5.2 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "USB-C port controller. Attached with power delivery on standby 330 uA typ, sending without pause 5.2 mA; waiting for a connection 10 to 12 uA. No maximum is printed.",
+   "used": "attached as nominal, waiting for a connection as the low end, sending without pause as the high end."
+  }
+ ]
+}

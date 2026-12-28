@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TFP401A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TFP401(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tfp401a.pdf",
+   "revision": "SLDS120H, March 2000, revised March 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "b4e30688f4be01f01fdb1841944f9522724fb8ec8d63c780c72f94c2ab036d95"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.37,
+   "cond": "IDD(2PIX), ODCK = 82.5 MHz: max 370 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed: 370 mA at 82.5 MHz with two pixels per clock; it falls with the pixel clock.",
+   "used": "that maximum."
+  }
+ ]
+}

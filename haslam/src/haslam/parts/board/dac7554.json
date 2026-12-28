@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC7554",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC7554",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac7554.pdf",
+   "revision": "SLAS399A, October 2004, revised November 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "28e09c6e509d403af6ce5205a8a3e6f28981e1544929c1d3676b8db7524a6536"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "VDD 3.6 to 5.5 V, all DACs active, no load",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.00088,
+   "cond": "VDD 3.6 to 5.5 V, all DACs active, no load, maximum",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

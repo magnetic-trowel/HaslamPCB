@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W6100",
+ "manufacturer": "WIZnet",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "W6100(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9b901adf8285010443beef2868461a38.pdf?productCode=C911393",
+   "revision": "V1.0.5",
+   "retrieved": "2026-12-25",
+   "sha256": "ae22b943b339656ac80975f1e17c20943d4334ae4bd5409cd2f99d55e15a5084"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.098,
+   "cond": "100M link: typ 98 mA",
+   "src": "ds",
+   "loc": "p. 145, power dissipation"
+  },
+  "supply_max_A": {
+   "max": 0.265,
+   "cond": "10M link: max 265 mA",
+   "src": "ds",
+   "loc": "p. 145, power dissipation"
+  },
+  "supply_V": {
+   "min": 2.97,
+   "typ": 3.3,
+   "max": 3.63,
+   "cond": "VDD, AVDD",
+   "src": "ds",
+   "loc": "p. 141, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "100 Mbit link 98 mA typ, 115 mA max, 10 Mbit link 112 mA typ, 265 mA max, no link 50 mA. Whether transformer current is included is not stated.",
+   "used": "100 Mbit link as nominal, the maximum at 10 Mbit as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-S2-MINI-1",
+ "manufacturer": "Espressif Systems",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)ESP32[-_]?S2[-_](MODULE_)?MINI(-1)?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0b0c766b94f7ed4aea2d77ab6e87c5e7.pdf",
+   "revision": "ESP32-S2-MINI-1 data sheet (Chinese)",
+   "retrieved": "2026-12-24",
+   "sha256": "e09575aa7897a594f2d66f459fa6484f31f3b1bbf9286dd4ec1fed9ae218c103"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD33 supply voltage",
+   "src": "ds",
+   "loc": "p. 15, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.077,
+   "cond": "Wi-Fi RX 802.11b/g/n 20 MHz, peak value as tabulated, CPU idle and peripherals disabled",
+   "src": "ds",
+   "loc": "p. 16, power consumption by RF mode"
+  },
+  "supply_max_A": {
+   "typ": 0.302,
+   "cond": "Wi-Fi TX 802.11b 1 Mbps @19 dBm, peak",
+   "src": "ds",
+   "loc": "p. 16, power consumption by RF mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All values are typical peaks; no maximum is printed.",
+   "used": "receiving as nominal, transmitting as the high end; the evaluator takes a third of the nominal value as the low end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC70501",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "DAC70501(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac80501.pdf",
+   "revision": "SBAS794E, November 2018, revised August 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "51dcb60423765d2521c62af621e2d6c7f4d38c9aa48deec4b4044d49decbbc20"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD to AGND",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0015,
+   "cond": "current into VDD, normal mode, internal reference on, DAC at full scale, SPI static: 1.5 mA typ",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "current into VDD, normal mode, internal reference on, DAC at full scale, SPI static: 2.0 mA max",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics (continued)"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With an external 2.5 V reference: 1 mA typ, 1.4 mA max.",
+   "used": "internal reference on."
+  }
+ ]
+}

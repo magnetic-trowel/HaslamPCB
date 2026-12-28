@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25L8006E",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25L8006E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e931de600acb4be69225ddf5cd8d8532.pdf?productCode=C106262",
+   "revision": "Rev. 1.6, August 28, 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "aef99b17b4a32eacb73d9b204d9413e88d67915e5b56d5e19fb8ef8fbe10a4cf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.012,
+   "cond": "ICC1, read, 86 MHz: max 12 mA",
+   "src": "ds",
+   "loc": "p. 33, table 12"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC2, program: max 20 mA",
+   "src": "ds",
+   "loc": "p. 33, table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 12 mA max at 86 MHz, 4 mA max at 33 MHz, no typical value printed; program 15 mA typ, 20 mA max, chip erase the same, sector erase 9 mA typ, 15 mA max; standby 15 uA.",
+   "used": "the fastest read as nominal, the program maximum as the high end."
+  }
+ ]
+}

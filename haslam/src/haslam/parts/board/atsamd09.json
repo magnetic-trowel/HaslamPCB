@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSAMD09C13/ATSAMD09D14",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "(AT)?SAMD09",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.component-world.cz/datasheets/99/ATSAMD09D14A-MUT.pdf",
+   "revision": "Atmel-42414G-SAM-D09-Datasheet_09/2016",
+   "retrieved": "2026-12-25",
+   "sha256": "cd1d60afffb75b71f56663a656d57e28f35e8632f98ad37e5d9fd2a2b60fe441"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00395,
+   "cond": "active, CoreMark from Flash, 48 MHz, 3.3 V, 25 C: typ 3.95 mA",
+   "src": "ds",
+   "loc": "p. 652, Table 30-7"
+  },
+  "supply_min_A": {
+   "typ": 0.00181,
+   "cond": "IDLE0, 48 MHz, 3.3 V, 25 C: typ 1.81 mA",
+   "src": "ds",
+   "loc": "p. 652, Table 30-7"
+  },
+  "supply_max_A": {
+   "max": 0.00407,
+   "cond": "active, CoreMark from Flash, 48 MHz, 3.3 V, 85 C: max 4.07 mA",
+   "src": "ds",
+   "loc": "p. 652, Table 30-7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The values are with the peripheral clocks the sheet lists; each further peripheral adds to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle typical as the low end, running CoreMark typical as the nominal value, its 85 C maximum as the high end."
+  }
+ ]
+}

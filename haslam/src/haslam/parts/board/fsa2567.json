@@ -1,0 +1,67 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FSA2567",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "FSA2567(?![0-9])",
+ "summary": "FSA2567: dual SIM card switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fsa2567-d.pdf",
+   "revision": "November, 2021 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "1befb7ea3d093e7b4463de318798209aaf64338ae8c7e399d682e6b55d24728b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 4.3,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 5.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VCC = 4.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "cond": "CIN of the control pins, VCC = 0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "COND of RST, CLK, DAT, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "COFFD of RST, CLK, DAT, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_on_ohm": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "ROND of the data path, VCC = 2.7 V",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ }
+}

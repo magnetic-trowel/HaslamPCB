@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MLX90393",
+ "manufacturer": "Melexis",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MLX90393(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6ca63d2807bdfc6b680b1a845acfad6e.pdf?productCode=C2649492",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "d39d8a2ad197f7a92fc23e740e9212aa23f73b03acaab8051a3c3c904b8b9d31"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00229,
+   "cond": "IDD,CONVXY conversion current: typ 2.29 mA",
+   "src": "ds",
+   "loc": "p. 11, general electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 0.0001,
+   "cond": "IDD,NOM, all axes and temperature at 10 Hz: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 11, general electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "IDD,CONVZ conversion current: max 4 mA",
+   "src": "ds",
+   "loc": "p. 11, general electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By phase of a measurement: X and Y conversion 2.29 mA, Z 2.96 mA typ and 4 mA max, temperature 1.6 mA; averaged at 10 Hz 100 uA.",
+   "used": "X and Y conversion as nominal, the Z maximum as the high end, the 10 Hz average as the low end."
+  }
+ ]
+}

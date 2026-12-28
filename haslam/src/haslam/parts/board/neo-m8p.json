@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NEO-M8P",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "NEO-M8P",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/da41e7a5e1c0c3ad4141afda4070a8ca.pdf?productCode=C7009319",
+   "revision": "UBX-15016656 - R11",
+   "retrieved": "2026-12-25",
+   "sha256": "70091036cf5015d6835011fb917d42d7caeff9e1ae1cb0f2fa22ed69a5a73d64"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.033,
+   "cond": "ICC tracking, continuous mode, GPS and GLONASS: typ 33 mA",
+   "src": "ds",
+   "loc": "p. 20, table 11"
+  },
+  "supply_max_A": {
+   "max": 0.067,
+   "cond": "ICCP, max. supply current: max 67 mA",
+   "src": "ds",
+   "loc": "p. 20, table 11"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Module. GPS and GLONASS, typical at 3 V: tracking 33 mA, acquisition 35 mA; at most 67 mA. An active antenna comes on top.",
+   "used": "tracking as nominal, the printed maximum as the high end."
+  }
+ ]
+}

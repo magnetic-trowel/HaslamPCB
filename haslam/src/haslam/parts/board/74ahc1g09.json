@@ -1,0 +1,72 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74AHC1G09",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74AHC1G09(?![0-9])",
+ "summary": "74AHC1G09: single 2-input AND gate, open drain.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/60c0b9fcf0066fc819bd59197dde35f8.pdf?productCode=C730245",
+   "revision": "Rev. 4 - 5 October 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "4016c1c34299621949afb79e55280795d39c358d51cf803221fe42dbe870c4ce",
+   "note": "copy of the maker's sheet kept by LCSC under C730245"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "max": 10.0,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Cpd, CL = 50 pF, fi = 1 MHz",
+   "src": "ds",
+   "loc": "p. 4, dynamic characteristics"
+  },
+  "output_low_V": {
+   "max": 0.36,
+   "cond": "VOL at VCC = 4.5 V, IOL = 8 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

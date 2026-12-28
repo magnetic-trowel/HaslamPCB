@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32G441xB",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32G441",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/03b629ed10e32977b43004cb1836e086.pdf",
+   "revision": "DS12960 Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "c557688669ff903c548c0cc609dc6498e1299e87af320eeb8838374d355f2bda"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0255,
+   "cond": "Run mode from Flash, cache on, range 1 boost, 170 MHz, all peripherals disabled: typ 25.5 mA",
+   "src": "ds",
+   "loc": "p. 75, Table 21"
+  },
+  "supply_min_A": {
+   "typ": 0.0074,
+   "cond": "Sleep mode, Flash on, range 1 boost, 170 MHz, all peripherals disabled: typ 7.40 mA",
+   "src": "ds",
+   "loc": "p. 86, Table 29"
+  },
+  "supply_max_A": {
+   "max": 0.029,
+   "cond": "Run mode from Flash, cache on, range 1 boost, 170 MHz, all peripherals disabled, 85 C: max 29.0 mA",
+   "src": "ds",
+   "loc": "p. 75, Table 21"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

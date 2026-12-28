@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24CM02",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24CM02(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/18ddd7e9751cfc8109425e3767c20d1b.pdf?productCode=C220680",
+   "revision": "Atmel-8828E",
+   "retrieved": "2026-12-25",
+   "sha256": "d9aafaceae6272b18c4f05f88e96d1fd797b2dd5624695f24b64218cf8c4aa98"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "ICC, read at 1 MHz, VCC = 5 V: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 14, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, write, VCC = 5 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 14, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading and writing are printed typical and maximum; the standby current is a few microamperes at most.",
+   "used": "reading, typ, as nominal, the maximum of writing as the high end."
+  }
+ ]
+}

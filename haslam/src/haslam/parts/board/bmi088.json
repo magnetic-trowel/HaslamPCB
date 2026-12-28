@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI088",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI088(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4207aaedb752ecd8c65d567b8e965abc.pdf",
+   "revision": "BMI088 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "53ab734dba49ac202fa6182fc2b545df6c6d7459c9fec6e851a1209e6bac417e"
+  }
+ ],
+ "params": {
+  "supply_min_A": {
+   "typ": 0.00015,
+   "cond": "accelerometer alone in normal mode: typ 150 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00515,
+   "cond": "computed: gyroscope normal mode, ODR 1 kHz, typ 5 mA + accelerometer normal mode typ 150 uA, VDD = VDDIO = 3.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, accelerometer and gyroscope",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.00515,
+   "cond": "the typical value is that of the busiest state that the sheet prints: both sensors in normal mode",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics, accelerometer and gyroscope",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two dies with a supply current each; typical values only.",
+   "used": "both running as nominal, the accelerometer alone as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

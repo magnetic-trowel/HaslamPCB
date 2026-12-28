@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN3404-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN340[34](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan3404-q1.pdf",
+   "revision": "SLLSFQ6A, December 2022, revised June 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b1f664b052f46baf09f312c1b667cbf36db2ce29ecc4644d5b41324b9e3cb399"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "cond": "ICC, normal mode, dominant, 50 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC, normal mode, dominant, 50 ohm: max 60 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.007,
+   "cond": "ICC, normal mode, recessive: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Dominant into 50 ohm 50 mA typ, 60 mA max, recessive 7 mA; a bus fault takes up to 130 mA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC2C128",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "XC2C128(?!\\d)",
+ "summary": "CPLD, 128 macrocells, 1.8 V core",
+ "family": "AMD CoolRunner-II",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.chipsmall.com/XC2C128-6CP132C/530651.pdf",
+   "revision": "DS093 (v3.2) March 8, 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "7287cb092f17a30f8d206d59d742a5661b5f973cc461c05cb71efb8f436f99b6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00795,
+   "cond": "running at 50 MHz, typical, 16-bit counter in every function block, 25 C, no output load: typ 7.95 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 2"
+  },
+  "supply_min_A": {
+   "typ": 0.00397,
+   "cond": "running at 25 MHz, typical, 16-bit counter in every function block, 25 C, no output load: typ 3.97 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 2"
+  },
+  "supply_max_A": {
+   "typ": 0.0397,
+   "cond": "running at 250 MHz, the fastest clock of the table, typical, 16-bit counter in every function block, 25 C, no output load: typ 39.70 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is proportional to the clock (39.70 mA at 250 MHz) and near zero without one; the clock is not known from the board text.",
+   "used": "50 MHz as the nominal value, for which the sheet also prints a maximum of 10 mA; the slowest and the fastest printed clock as the two ends."
+  }
+ ]
+}

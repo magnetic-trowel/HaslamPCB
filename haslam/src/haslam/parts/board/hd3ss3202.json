@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HD3SS3202",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "HD3SS3202(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hd3ss3202.pdf",
+   "revision": "SLASEO1A, May 2018, revised September 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "4f388d92aecac28883d00f1bf564e8d93b279546efafdcb1caf73665f357007f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0005,
+   "cond": "ICC, device active current: typ 0.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0008,
+   "cond": "ICC, device active current: max 0.8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "0.5 mA typ, 0.8 mA max; the signal current passes through the switch.",
+   "used": "active."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT42QT1010",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AT42QT1010(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7029aa394d64f7da31ebc7f90c34f4e.pdf?productCode=C74512",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "f6bdcd3b9993967433e4aaf49e430fe79c43cb6ba9dfaf0e22d0229aa1bf2759"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003785,
+   "cond": "Idd, fast mode, 3.0 V: typ 378.5 uA",
+   "src": "ds",
+   "loc": "p. 20, DC specifications"
+  },
+  "supply_min_A": {
+   "typ": 3.4e-05,
+   "cond": "Idd, LP mode, 3.0 V: typ 34.0 uA",
+   "src": "ds",
+   "loc": "p. 20, DC specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.000729,
+   "cond": "Idd, fast mode, 5.0 V: typ 729.0 uA",
+   "src": "ds",
+   "loc": "p. 20, DC specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Fast mode 378.5 uA at 3 V and 729 uA at 5 V, low-power mode 34 uA at 3 V, all typical.",
+   "used": "fast mode at 3 V as nominal, at 5 V as the high end, low-power mode at 3 V as the low end."
+  }
+ ]
+}

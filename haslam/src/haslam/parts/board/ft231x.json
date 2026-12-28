@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT231X",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT231X",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/753967eec8834c096bd07c57d21e3542.pdf",
+   "revision": "Version 1.2, FT_000565 (LCSC-hosted copy of the FTDI document)",
+   "retrieved": "2026-12-24",
+   "sha256": "8999a05c9ad906a0183c02a27f48b1d056623c876dd28d565c027f7510f0b3f9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.97,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC operating supply voltage 2.97 to 5.5 V (VCCIO 1.62 to 3.63 V)",
+   "src": "ds",
+   "loc": "p. 17, DC Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "Icc1 operating supply current, normal operation",
+   "src": "ds",
+   "loc": "p. 17, DC Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0084,
+   "cond": "Icc1 operating supply current maximum, normal operation (USB suspend Icc2 125 uA typ)",
+   "src": "ds",
+   "loc": "p. 17, DC Characteristics"
+  }
+ }
+}

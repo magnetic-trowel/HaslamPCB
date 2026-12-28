@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LVC139A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74LVC139A?(?![0-9])",
+ "summary": "SN74LVC139A: dual 2-to-4 decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lvc139a.pdf",
+   "revision": "SCAS341P - MARCH 1994 - REVISED DECEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "249dcee90bef1ab4ceb09196951eee78f3a11cbc582fda51aa99bac27e1c7329"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 10.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 30.5,
+   "cond": "Cpd, f = 10 MHz, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 6.2,
+   "cond": "tpd, A or B to Y, VCC = 3.3 V, CL = 50 pF",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 39.0,
+   "max": 136.2,
+   "cond": "junction to ambient, by package: D 108.37, PW 136.2, BQB 84.4, DB 82, DGV 120, RGY 39, NS 64",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

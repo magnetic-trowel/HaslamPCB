@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1118",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1118",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1118.pdf",
+   "revision": "SBAS457F, October 2010, revised September 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "f898224cab07837edbdc104f87ad894b0dc404cf71889a1c4154408e98e703dd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00015,
+   "cond": "operating, 25 C",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "operating, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 8, Electrical Characteristics"
+  }
+ }
+}

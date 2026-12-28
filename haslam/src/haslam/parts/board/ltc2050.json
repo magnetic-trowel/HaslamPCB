@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC2050",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LTC2050",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0e2d435c0391db0d744018c83e40317d.pdf",
+   "revision": "Rev. F",
+   "retrieved": "2026-12-25",
+   "sha256": "897c388d9624c824f79cd0c01c0837374165cd40b65cea044f9c6885f6673d18"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 6,
+   "cond": "total supply; LTC2050HV up to 11 V",
+   "src": "ds",
+   "loc": "p. 1, "
+  },
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "no load, 5 V, C and I grades",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 0.0012,
+   "cond": "same condition, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ }
+}

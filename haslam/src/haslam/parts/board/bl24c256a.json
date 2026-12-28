@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BL24C256A",
+ "manufacturer": "Belling",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "BL24C256A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/afcc56653b434d93b0fcd5b34fff8319.pdf?productCode=C110276",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "5909eda557ab1e85b3db887e5e4abb5c059609f5a26d2ff18aadd21e2c413a93"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00014,
+   "cond": "ICC1, read at 400 kHz, 5 V: typ 0.14 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "ICC2, write at 400 kHz, 5 V: max 0.5 mA",
+   "src": "ds",
+   "loc": "p. 9, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 5 V and 400 kHz: reading 0.14 mA typ, 0.3 mA max, writing 0.28 mA typ, 0.5 mA max.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F413xG/xH",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F413",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3749425a73ac5293a8dd745c2da23f29.pdf",
+   "revision": "DocID029162 Rev 6",
+   "retrieved": "2026-12-25",
+   "sha256": "f6011311b70d14eff8b7ed3abde56f03946181e45b0d30bd0cf6220933a2636f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0307,
+   "cond": "Run mode from Flash, ART accelerator on, 100 MHz, VDD = 3.6 V, all peripherals enabled: typ 30.7 mA",
+   "src": "ds",
+   "loc": "p. 91, Table 26"
+  },
+  "supply_min_A": {
+   "typ": 0.0131,
+   "cond": "Run mode from Flash, ART accelerator on, 100 MHz, VDD = 3.6 V, all peripherals disabled: typ 13.1 mA",
+   "src": "ds",
+   "loc": "p. 91, Table 26"
+  },
+  "supply_max_A": {
+   "max": 0.0333,
+   "cond": "Run mode from Flash, ART accelerator on, 100 MHz, VDD = 3.6 V, all peripherals enabled, 85 C: max 33.30 mA",
+   "src": "ds",
+   "loc": "p. 91, Table 26"
+  },
+  "supply_V": {
+   "min": 1.7,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 1.7 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 82, general operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ],
+ "notes": [
+  "An internal regulator makes the core supply; its capacitors are on the VCAP pins."
+ ]
+}

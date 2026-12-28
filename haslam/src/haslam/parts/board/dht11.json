@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DHT11",
+ "manufacturer": "Aosong",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DHT11(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/650c27d406ec09df86050756013b56a2.pdf?productCode=C117051",
+   "revision": "Chinese edition, revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "06c45d858947c8ace6a06648c1ee2bf7d7b3084b1b921610d4dead626d800462"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.3,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "average current while measuring: typ 1000 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 6e-05,
+   "cond": "between measurements: typ 60 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.001,
+   "cond": "average current while measuring: typ 1000 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 1 mA, asleep 60 uA, both typical averages. The module may be read at most once every few seconds.",
+   "used": "measuring as nominal and high end, the sleep between readings as the low end."
+  }
+ ]
+}

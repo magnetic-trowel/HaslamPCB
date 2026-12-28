@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W65C816S",
+ "manufacturer": "Western Design Center",
+ "class": "mcu",
+ "status": "board record",
+ "match": "W?65C816",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://westerndesigncenter.com/wdc/documentation/w65c816s.pdf",
+   "revision": "March 13, 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "b9177e1b045d2c8a801d1b23619abb4e5b29b88868fa491df7296dbc0b13447e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.028,
+   "cond": "running at 14 MHz, VDD = 5 V; 2.0 mA/MHz x 14 MHz: max 2.0 mA/MHz",
+   "src": "ds",
+   "loc": "p. 25, DC characteristics, Idd"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The sheet prints maxima only, per MHz of the PHI2 clock, without load. The current is proportional to the clock: a board that runs the processor at 1 MHz draws a fourteenth.",
+   "used": "The printed maximum per MHz at the highest clock, 14 MHz, as the high end."
+  }
+ ],
+ "notes": [
+  "A text without the W (65C816) is taken as this part, the one of the name still made; those of other makers have their own sheets."
+ ]
+}

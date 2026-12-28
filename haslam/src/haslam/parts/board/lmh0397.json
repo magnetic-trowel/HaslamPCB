@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMH0397",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMH0397(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmh0397.pdf",
+   "revision": "SNLS558C, April 2017, revised May 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "948f42cd73a48c7d74810c74269d1bedd06d3cf3fa6b6370dcbbc1ccfa80610b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.11,
+   "cond": "IDDEQ_MODE, OUT0 on, SDI_OUT off: typ 110 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.217,
+   "cond": "IDDCD_MODE, SDI_IO, SDI_OUT and OUT0 on: max 217 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "By mode at 2.97 Gbps: equalizer with one output 110 mA, with both 162 mA; cable driver with one output 116 to 166 mA, with all 184 mA.",
+   "used": "equalizer mode with one output as nominal, cable driver mode with all outputs as the high end."
+  }
+ ]
+}

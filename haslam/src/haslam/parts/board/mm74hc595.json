@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MM74HC595",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MM74HC595(?![0-9])",
+ "summary": "MM74HC595: 8-bit shift register with output latches.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mm74hc595-d.pdf",
+   "revision": "August, 2026 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "69a22dcdc895231a6ddbb63549a494e0557bc2d4d2320bf1cb834f30dad82a4b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VCC = 6.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 21.0,
+   "max": 35.0,
+   "cond": "tPHL, tPLH, RCK to QA..QH, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX14850",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MAX14850(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f5d7a2af3cd08b87e4b7bb609146da3b.pdf?productCode=C7458539",
+   "revision": "Rev 3, 9/19",
+   "retrieved": "2026-12-25",
+   "sha256": "e1d865e12335cd6e684b60ed52b097a655e93f7c723a62095e2be7682cf72e01"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0144,
+   "cond": "computed: 7.2 mA + 7.2 mA, both sides, up to 2 Mbps, 5 V, no load",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.022,
+   "cond": "computed: 11 mA + 11 mA, both sides, up to 2 Mbps, 5 V, no load, maxima",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies, each printed with the same current; the values are the sum of both at 5 V without load: up to 2 Mbps 2 x 7.2 mA typ, 2 x 11 mA max, at 3.3 V 2 x 6.2 mA and 2 x 9.5 mA; all channels at the highest rate 2 x 15 mA typ, 2 x 24 mA max at 5 V.",
+   "used": "up to 2 Mbps as nominal and maximum."
+  }
+ ]
+}

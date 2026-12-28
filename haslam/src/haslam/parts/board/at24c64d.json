@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24C64D",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24C64D?(?![A-Z0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6ee0c59d0eef43c88848d2432ea75681.pdf?productCode=C6487",
+   "revision": "Atmel-8850A",
+   "retrieved": "2026-12-25",
+   "sha256": "f53715f452b0060183670f5de4f8acf2ce008be2a75549ea61bde6ea2eef204e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "ICC, read at 400 kHz, VCC = 5 V: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, write, VCC = 5 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading and writing are printed typical and maximum; the standby current is a few microamperes at most.",
+   "used": "reading, typ, as nominal, the maximum of writing as the high end."
+  }
+ ]
+}

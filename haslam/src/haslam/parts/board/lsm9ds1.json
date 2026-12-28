@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LSM9DS1",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LSM9DS1(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6219160336483ab356d26c7b0d244141.pdf",
+   "revision": "LSM9DS1 DocID025715 Rev 3, March 2015 (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "3070cb353453bd55c393e2b8071f1aea120b7c694da26a658ef51b925c0550b5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.9,
+   "max": 3.6,
+   "cond": "Vdd 1.9 to 3.6 V (calibrated at 2.2 V)",
+   "src": "ds",
+   "loc": "p. 13, Table 4 Electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0046,
+   "cond": "computed: Idd_XM accelerometer and magnetic sensor in normal mode 600 uA typ (gyroscope off) plus Idd_G gyroscope in normal mode 4.0 mA typ (accelerometer and magnetic sensor off), Vdd = 2.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 13, Table 4 Electrical characteristics: 600 uA + 4.0 mA",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "Idd_XM accelerometer and magnetic sensor in normal mode (gyroscope in power-down): typ 600 uA",
+   "src": "ds",
+   "loc": "p. 13, Table 4 Electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0049,
+   "cond": "computed: 4.3 mA typ of gyroscope and accelerometer together (normal mode, 238 Hz and above) plus Idd_XM 600 uA typ of accelerometer and magnetic sensor (Table 4); the accelerometer is counted twice, so the sum is not below the true total",
+   "src": "ds",
+   "loc": "p. 20, Table 10 Operating mode current consumption: 600 uA + 4.3 mA",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only (not guaranteed): accelerometer and magnetic sensor 600 uA (magnetic sensor ODR 20 Hz high-resolution, accelerometer normal mode, gyroscope off), gyroscope alone 4.0 mA in normal mode (accelerometer and magnetic sensor off); Table 10 gives gyroscope and accelerometer together, 1.9 mA (14.9 Hz, low-power) to 4.3 mA (238 Hz and above, normal mode). The sheet states no total for all three sensors on.",
+   "used": "the sum of the two separately measured parts of Table 4 (4.6 mA) as the nominal value, accelerometer and magnetometer alone as the low end and the sum with the 4.3 mA of Table 10 as the high end."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GAL16V8",
+ "manufacturer": "Lattice Semiconductor",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?<!or )GAL16V8",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://people.ece.ubc.ca/edc/485/gal16v8.pdf",
+   "revision": "August 2000",
+   "retrieved": "2026-12-25",
+   "sha256": "bbe7bc602f62cd54973b0de11c75371440651c94f29e5cfd487a070fc11dc8e5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.075,
+   "cond": "operating, 15 MHz toggle, outputs open, grades L-15 and L-25: typ 75 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.045,
+   "cond": "operating, 15 MHz toggle, outputs open, quarter-power grades Q: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.115,
+   "cond": "operating, 15 MHz toggle, outputs open, grades L-3 to L-10: max 115 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the speed and power grade, which board texts seldom carry; the values are of commercial parts, and industrial L grades are listed up to 130 mA.",
+   "used": "The slow L grades as the nominal value, the typical value of the quarter-power grades as the low end, the maximum of the fast grades as the high end."
+  }
+ ]
+}

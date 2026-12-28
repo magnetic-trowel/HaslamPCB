@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CS4270",
+ "manufacturer": "Cirrus Logic",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CS4270",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://statics.cirrus.com/pubs/proDatasheet/CS4270_F1.pdf",
+   "revision": "DS686F1",
+   "retrieved": "2026-12-25",
+   "sha256": "1cbbe4f663eff0a024679b3c479d80aeee85f076ae8deb6b7f30906a750c4bbf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.069,
+   "cond": "computed: normal operation, 5 V: VA 37 mA + VD and VLC 32 mA",
+   "src": "ds",
+   "loc": "p. 13, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.08,
+   "cond": "computed: normal operation, 5 V: VA 42 mA max + VD and VLC 38 mA max",
+   "src": "ds",
+   "loc": "p. 13, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.3 V: VA 24 typ, 30 max; VD and VLC 13 typ, 20 max (mA). MCLK 12.288 MHz, master mode.",
+   "used": "both supplies at 5 V"
+  }
+ ]
+}

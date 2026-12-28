@@ -1,0 +1,73 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TC78H670FTG",
+ "manufacturer": "Toshiba",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TC78H670",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/50cfdad0d9127b8a7aacf72dbfc6859d.pdf",
+   "revision": "2021-02-09",
+   "retrieved": "2026-12-25",
+   "sha256": "9269f2de854546f56e2c460f319d6400dd94a52809becd34fb7f33636c46347e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 16,
+   "cond": "VM",
+   "src": "ds",
+   "loc": "p. 31, Operating Range"
+  },
+  "supply_A": {
+   "typ": 0.0033,
+   "cond": "VM, full step, 75 kHz, outputs open, 25 C",
+   "src": "ds",
+   "loc": "p. 31, Electrical Specifications 1"
+  },
+  "supply_max_A": {
+   "max": 0.0043,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 31, Electrical Specifications 1"
+  },
+  "supply_min_A": {
+   "max": 1e-07,
+   "cond": "standby, maximum only",
+   "src": "ds",
+   "loc": "p. 31, Electrical Specifications 1"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "per phase; power and thermal limits apply",
+   "src": "ds",
+   "loc": "p. 31, Operating Range"
+  },
+  "sw_abs_max_V": {
+   "max": 18,
+   "cond": "VM active, absolute maximum",
+   "src": "ds",
+   "loc": "p. 30, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The current of the motor is not in this number.",
+   "used": "the driver alone, stepping"
+  }
+ ],
+ "notes": [
+  "On-resistance of high side + low side together: 0.48 ohm typ, 0.6 max at 12 V, 1 A, 25 C (p. 31); the sheet does not split it."
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC2591",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC2591(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc2591.pdf",
+   "revision": "SWRS070B, March 2008, revised September 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "1cea6c26793c888a730289be256f6b84215b3814c17ff0e72637d69cf23a5c2f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0034,
+   "cond": "receive current, high-gain mode: typ 3.4 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0017,
+   "cond": "receive current, low-gain mode: typ 1.7 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.112,
+   "cond": "transmit current, PIN = 0.5 dBm: typ 112 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Receive 3.4 mA typ (high gain), transmit 112 mA at an input of 0.5 dBm and 40 mA without a signal.",
+   "used": "receive as nominal, transmit as the high end, low-gain receive as the low end."
+  }
+ ]
+}

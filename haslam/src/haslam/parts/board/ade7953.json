@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADE7953",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADE7953(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0c903b84c79cf46488302c85f67a198a.pdf?productCode=C515890",
+   "revision": "Rev. 0, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "8b8c1c651b67265d5b034d0543c1ac6efb43c188747e186f077f818041c491e5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0068,
+   "cond": "IDD: 6.8 mA",
+   "src": "ds",
+   "loc": "p. 5, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed.",
+   "used": "that maximum."
+  }
+ ]
+}

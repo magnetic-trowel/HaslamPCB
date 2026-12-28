@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP3490",
+ "manufacturer": "MaxLinear",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "SP3490(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fc26268034b34bf99a2ed2600ca04f4c.pdf?productCode=C26735",
+   "revision": "102, October 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "3d8c54220a22cdb1be901679c354993c8066996680e428b8dd9eed44c234fa9b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.001,
+   "max": 0.002,
+   "cond": "supply current, no load, driver on: typ 1000 uA",
+   "src": "ds",
+   "loc": "p. 3, power requirements"
+  },
+  "supply_max_A": {
+   "typ": 0.0621,
+   "cond": "computed: 1 mA plus the bus current of the driver, VOD up to VCC = 3.3 V into 54 ohm (p. 2) = 61.1 mA",
+   "src": "ds",
+   "loc": "p. 3, power requirements",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current is printed without a bus load, 1.0 mA typ, 2.0 mA max; the loaded differential output is printed as 1.5 V minimum and VCC maximum, so the bus current is 28 to 61 mA. The driver cannot be switched off.",
+   "used": "driver on without load as nominal, sending into a line terminated at both ends as the high end."
+  }
+ ]
+}

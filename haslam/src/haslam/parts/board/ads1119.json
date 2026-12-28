@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1119",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1119",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1119.pdf",
+   "revision": "SBAS925A, August 2018, revised November 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "32237c38221c5cb12ab000190c2a5a353198deb4adc290e6124a091950f432e7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000315,
+   "cond": "computed: conversion, internal reference: IAVDD 250 uA + IDVDD 65 uA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00041,
+   "cond": "computed: external reference: IAVDD 310 uA typ + IDVDD 100 uA max, 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS2DH12",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS2DH12",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80fd3cb5c04ce9b30e9bec7b53c4a455.pdf",
+   "revision": "DocID025056 Rev 6",
+   "retrieved": "2026-12-24",
+   "sha256": "4d81b964a6220546e762d3ac3460dc6d97c456503d7c65e26792636b93f3332a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2e-05,
+   "cond": "normal mode, 100 Hz: 20 uA",
+   "src": "ds",
+   "loc": "p. 17, Table 12"
+  },
+  "supply_min_A": {
+   "typ": 2e-06,
+   "cond": "normal mode, 1 Hz: 2 uA",
+   "src": "ds",
+   "loc": "p. 17, Table 12"
+  },
+  "supply_max_A": {
+   "typ": 0.000185,
+   "cond": "normal mode, 1344 Hz: 185 uA",
+   "src": "ds",
+   "loc": "p. 17, Table 12"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current grows with the output data rate: 2, 4, 6, 11, 20, 38, 73, 185 uA at 1, 10, 25, 50, 100, 200, 400, 1344 Hz.",
+   "used": "1 Hz as the low end, 100 Hz as nominal, 1344 Hz as the high end."
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL345",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL345(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/13fb59ee0af64721b344e8178acd8435.pdf",
+   "revision": "ADXL345 Data Sheet Rev. E (LCSC-hosted copy of the Analog Devices document)",
+   "retrieved": "2026-12-24",
+   "sha256": "e13d2b535f927ed0eac00699198a64c1441036cf68d4e25ae89861aa47a36491"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 2.5,
+   "max": 3.6,
+   "cond": "VS operating voltage range 2.0 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 5, Table 1 Specifications, power supply"
+  },
+  "supply_min_A": {
+   "typ": 3e-05,
+   "cond": "supply current, ODR < 10 Hz, VS = 2.5 V: typ 30 uA",
+   "src": "ds",
+   "loc": "p. 5, Table 1 Specifications, power supply"
+  },
+  "supply_A": {
+   "typ": 0.00014,
+   "cond": "supply current, ODR >= 100 Hz, VS = 2.5 V, VDD I/O = 1.8 V, 25 C: typ 140 uA",
+   "src": "ds",
+   "loc": "p. 5, Table 1 Specifications, power supply"
+  },
+  "supply_max_A": {
+   "typ": 0.00014,
+   "cond": "the typical value is that of the busiest state that the sheet prints: measuring at 100 Hz and above",
+   "src": "ds",
+   "loc": "p. 5, Table 1 Specifications, power supply"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only (not guaranteed): 140 uA at ODR >= 100 Hz (Table 7 gives 90 uA at 1600 Hz and 140 uA at 800 Hz), 30 uA at ODR < 10 Hz, 23 uA in auto-sleep, 0.1 uA in standby; low power mode 34 to 90 uA at 12.5 to 400 Hz (Table 8).",
+   "used": "ODR >= 100 Hz as the nominal value and the ODR < 10 Hz current as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

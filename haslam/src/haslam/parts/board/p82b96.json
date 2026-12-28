@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "P82B96",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "P82B96(?![0-9])",
+ "summary": "P82B96: dual bidirectional bus buffer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/P82B96.pdf",
+   "revision": "Rev. 8.1 - 20 December 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "8b34c190627f646a6b19cb4e0732ec6dafb5cd9a21b2c70ea5d2c2171ab6c2ea"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 15.0,
+   "cond": "VCC, operating",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_A": {
+   "typ": 0.0009,
+   "cond": "ICC, buses HIGH, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "ICC, VCC = 15 V, buses HIGH, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Texas Instruments also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Buses HIGH: 0.9 mA typ, 1.8 mA max at 5 V and 25 C, 3 mA max over temperature; 1.1 mA typ, 4 mA max over temperature at 15 V.",
+   "used": "5 V at 25 C as the nominal value, 15 V over temperature as the high end"
+  }
+ ],
+ "notes": [
+  "supply_max_A: buses HIGH; each Tx or Ty that is LOW adds 1.7 mA typ, 3.5 mA max."
+ ]
+}

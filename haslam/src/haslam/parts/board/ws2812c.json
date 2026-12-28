@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WS2812C/W",
+ "manufacturer": "Worldsemi",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "WS2812C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aa80d1b003d2d7572cee734bb208de02.pdf",
+   "revision": "WS2812C data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "be1fc7f042732f4cb5dcce80c1a3b32944fbf225e7d9a0f8825a848ae06268e1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "computed: 3 colours x 5 mA, all three on",
+   "src": "ds",
+   "loc": "p. 3, LED Characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "static current, outputs off: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 3, LED Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0153,
+   "cond": "computed: 3 colours x 5 mA + 0.3 mA static",
+   "src": "ds",
+   "loc": "p. 3, LED Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "One LED package. Brightness is set by pulse width, so the mean current is between dark and full white. The sheet prints no tolerance of the colour current.",
+   "used": "dark as the low end, full white as nominal and high end."
+  }
+ ]
+}

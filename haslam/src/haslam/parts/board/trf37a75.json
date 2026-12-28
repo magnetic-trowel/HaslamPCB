@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TRF37A75",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TRF37A75(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/trf37a75.pdf",
+   "revision": "SLOS871, May 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6f5276107c3ef897da382c26e1a3edccec1afc083ec2bb893a68772c74700b23"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.08,
+   "cond": "ICC, total supply current: typ 80 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.095,
+   "cond": "ICC, total supply current: max 95 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One active state is printed, 80 mA typ, 95 mA max; powered down 125 uA.",
+   "used": "active."
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HC42",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HC42(?![0-9])",
+ "summary": "CD74HC42: BCD to decimal decoder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hc42.pdf",
+   "revision": "SCHS133C High-Speed CMOS Logic August 1997 - Revised May 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "4047c5f82608614122fcd2a6e4cfd293555e98d9c2dd408d5d5e66c0b1f10dcc"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 65.0,
+   "cond": "Cpd, per gate, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0, VCC = 6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_abs_max_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

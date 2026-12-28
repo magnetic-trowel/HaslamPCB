@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM6172",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LM6172",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm6172.pdf",
+   "revision": "SNOS792E, May 1999, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "a082e502ac4e7328504ed2ff4642cad22613721aaac63c4688c17e16f4a85829"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 36,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 4, 5.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0046,
+   "cond": "quiescent current of the two amplifiers together 4.6 mA typ, both amplifiers, VS = +-15 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "quiescent current of the two amplifiers together 8 mA max, both amplifiers, VS = +-15 V",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At +-5 V: 4.4 mA typ, 6 max (p. 7).",
+   "used": "the +-15 V row"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74LVC2G14",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74LVC2G14(?!\\d|[DY][BCPRSZ]\\w)",
+ "summary": "74LVC2G14: dual Schmitt-trigger inverter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8ca547c2b7ede7005383a7d0d44aee9a.pdf?productCode=C6085",
+   "revision": "Rev. 14 - 18 August 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "75a755b0502f7437d41269f6fa094d6368eb7980ac8e95d7107eab9e709e0b38",
+   "note": "copy of the maker's sheet kept by LCSC under C6085"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "quiescent_uA": {
+   "typ": 0.1,
+   "max": 4.0,
+   "cond": "ICC, static, VI = 5.5 V or GND, VCC = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci, VCC = 3.3 V, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 18.1,
+   "cond": "Cpd, VI = GND to VCC, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 7, dynamic characteristics"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA",
+   "src": "ds",
+   "loc": "p. 4, static characteristics"
+  },
+  "output_low_V": {
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "propagation_delay_ns": {
+   "min": 0.5,
+   "typ": 3.9,
+   "max": 6.0,
+   "cond": "tpd, input to output, VCC = 3.3 V, CL = 50 pF, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, dynamic characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

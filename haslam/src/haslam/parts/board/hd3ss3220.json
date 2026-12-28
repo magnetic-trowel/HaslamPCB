@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HD3SS3220",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "HD3SS3220(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hd3ss3220.pdf",
+   "revision": "SLLSES1E, December 2015, revised July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "44ad645ff24f1bf27915a491df9af6d71812663cb14936a87b1e814ce8eeb108"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "VCC33",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "I(ACTIVE), CC controller and SS mux on: typ 0.7 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0002,
+   "cond": "ICC, CC controller on, SS mux off: typ 0.2 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0009,
+   "cond": "I(ACTIVE), CC controller and SS mux on: max 0.9 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Controller and switch on 0.7 mA typ, 0.9 mA max; controller alone 0.2 mA. Powering VCONN is a load passed through, not counted.",
+   "used": "both on as nominal and maximum, the switch off as the low end."
+  }
+ ]
+}

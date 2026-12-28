@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADuM1402",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ADUM1402",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6499675c0d3e47a4a07870824a8130db.pdf?productCode=C14118",
+   "revision": "Rev. I",
+   "retrieved": "2026-12-25",
+   "sha256": "1f063e92f3a1097400ebd928e43fe3904b6d4fe1a14cd401d3e435ebf6d8e0fc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0018,
+   "cond": "computed: DC to 2 Mbps, 3 V, IDD1 0.9 mA + IDD2 0.9 mA, typical",
+   "src": "ds",
+   "loc": "p. 6, table 2, 3 V operation",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00148,
+   "cond": "computed: no signal, 3 V, 4 channels of 0.26 mA input + 0.11 mA output, typical",
+   "src": "ds",
+   "loc": "p. 6, table 2, 3 V operation",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "computed: 10 Mbps, 5 V, IDD1 7.0 mA + IDD2 7.0 mA, maxima",
+   "src": "ds",
+   "loc": "p. 4, table 1, 5 V operation",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Each side has its own rail; the numbers are the sum of both. Up to 2 Mbps 1.8 mA typ at 3 V, 3.0 mA at 5 V; at 10 Mbps 6.0 and 11.2 mA, at 5 V 14 mA max. The A grade goes to 1 Mbps only and stays below 4.2 mA; the C grade at 90 Mbps takes up to 124 mA.",
+   "used": "both sides together up to 2 Mbps at 3 V as nominal, no signal as the low end, the 10 Mbps maxima at 5 V as the high end."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HDC2022",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "HDC2022(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hdc2022.pdf",
+   "revision": "SNAS774A, December 2019, revised June 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "71ad6b79aa6769e9c8b3fa850092ba5fa5b40880a5f33f6a59810c4d5f78819c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00065,
+   "cond": "IDD, during RH + TEMP measurement: typ 650 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-07,
+   "cond": "IDD, averaged at 1 sample every two seconds: typ 0.3 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.09,
+   "cond": "heater on, VDD = 3.3 V: typ 90 mA",
+   "src": "ds",
+   "loc": "p. 11, heater"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "650 uA typ, 890 uA max while measuring humidity and temperature; 0.3 uA averaged at one sample every two seconds; the heater takes 90 mA when on.",
+   "used": "a measurement as nominal, the heater as the high end, the average as the low end."
+  }
+ ]
+}

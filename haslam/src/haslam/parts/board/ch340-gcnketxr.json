@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH340C",
+ "manufacturer": "WCH (Nanjing Qinheng)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CH340[GCNKEXTR]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e2f14e51aaa60c793f1f0cbc8a5d5faa.pdf",
+   "revision": "CH340 Datasheet Version 3C (LCSC-hosted copy of the WCH document)",
+   "retrieved": "2026-12-24",
+   "sha256": "5cb6dc879dd59ee50464e45f9cda081fa675fbe34e443220d7d5acd2d7618967"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.1,
+   "max": 5.3,
+   "cond": "VCC with the V3 pin on a capacitor only: 4.0 to 5.3 V; V3 tied to VCC: 3.1 to 3.6 V (CH340G/T/R 2.9 to 3.6 V)",
+   "src": "ds",
+   "loc": "p. 8, 6.2 5V Electrical Parameters; p. 9, 6.3 3.3V Electrical Parameters"
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "Total supply current during operation, CH340G/C/N/K/E/X/T/R, VCC = 5 V, 25 C, USB-bus pins excluded",
+   "src": "ds",
+   "loc": "p. 8, 6.2 5V Electrical Parameters"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 8, 6.2 5V Electrical Parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Operating supply current depends on the supply: at VCC = V3 = 3.3 V the same table (6.3) gives typ 4 mA, max 12 mA; at 5 V typ 7 mA, max 20 mA. CH340B (6 / 15 mA at 5 V) is a different row and not covered.",
+   "used": "the 5 V row (the larger; USB-powered boards run it at 5 V). Suspended: 0.05 mA typ (5 V C/N/E/X), 0.09 mA (G/K/T/R)."
+  }
+ ],
+ "notes": [
+  "One datasheet for CH340G, C, N, K, E, X, T and R; current rows are common to them. The pattern leaves out CH340B, whose row differs."
+ ]
+}

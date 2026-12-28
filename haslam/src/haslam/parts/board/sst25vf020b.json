@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SST25VF020B",
+ "manufacturer": "Microchip (SST)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "SST25VF020B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7deb4c2729491dc42e75d2ddeac7126b.pdf?productCode=C624753",
+   "revision": "DS20005054D",
+   "retrieved": "2026-12-25",
+   "sha256": "1e2e99da0c49d31c7e25323a920f7c54b4a57d7a330415d66e13eef9f20c1764"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "active read current: 10 mA (typical)",
+   "src": "ds",
+   "loc": "p. 1, features"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "IDDW, program and erase current: max 30 mA",
+   "src": "ds",
+   "loc": "p. 20, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 12 mA max at 33 MHz, 20 mA max at 80 MHz; program and erase 30 mA max. The front page gives 10 mA typ for reading.",
+   "used": "the front-page typical for the nominal value, program and erase as the high end."
+  }
+ ]
+}

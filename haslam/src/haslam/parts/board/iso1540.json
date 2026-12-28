@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1540",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "ISO1540(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1540.pdf",
+   "revision": "SLLSEB6F, revised December 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "812adf668b29f890e61586dbacd5b791d0e48e5035746950ee061108fe963369"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0044,
+   "cond": "computed: ICC1 with the lines high typ 2.5 mA + ICC2 with the lines high typ 1.9 mA, R and C open",
+   "src": "ds",
+   "loc": "p. 11, 6.10 Supply Current Characteristics, first table",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0138,
+   "cond": "computed: ICC1 with the lines low max 7.1 mA + ICC2 with the lines low max 6.7 mA, 3 to 3.6 V, R and C open",
+   "src": "ds",
+   "loc": "p. 11, 6.10 Supply Current Characteristics, first table",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies. The table gives each side with all lines high and all lines low, at 3.3 V and at 5 V (3.1 + 2.5 mA); the maxima with the lines low are 6 to 7 mA a side.",
+   "used": "the bus at rest at 3.3 V, the sum of the maxima with the lines low as the high end."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3900",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM3900(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3900.pdf",
+   "revision": "SLOS059, July 1979, revised September 1990",
+   "retrieved": "2026-12-25",
+   "sha256": "84f315785e7561f3a460fd3aeca9cfd7674b2dd7ca9366492655400e46784bee"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 32,
+   "cond": "VCC, single supply",
+   "src": "ds",
+   "loc": "p. 2, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0062,
+   "cond": "quiescent current of the four amplifiers together 6.2 mA typ, VCC = 15 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, VCC = 15 V, TA = 25°C (unless otherwise noted)"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "quiescent current of the four amplifiers together 10 mA max, VCC = 15 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics, VCC = 15 V, TA = 25°C (unless otherwise noted)"
+  }
+ }
+}

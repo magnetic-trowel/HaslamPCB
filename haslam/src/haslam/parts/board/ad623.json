@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD623",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD623",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/566951c755ec4b2fa4fa676a62313740.pdf",
+   "revision": "Rev. E",
+   "retrieved": "2026-12-25",
+   "sha256": "9610884c88c0afe4267d84fdb1eaf466d2fe5e142c33607ab0eb243899e65602"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 6,
+   "cond": "each side of a split supply",
+   "src": "ds",
+   "loc": "p. 8, Operating Range"
+  },
+  "supply_A": {
+   "typ": 0.000375,
+   "cond": "dual supply",
+   "src": "ds",
+   "loc": "p. 8, Quiescent Current"
+  },
+  "supply_max_A": {
+   "max": 0.00055,
+   "cond": "dual supply, maximum",
+   "src": "ds",
+   "loc": "p. 8, Quiescent Current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Single supply: 305 uA typ, 480 max.",
+   "used": "the dual supply row"
+  }
+ ]
+}

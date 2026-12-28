@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CP2103",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CP2103(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1cfe3afc2e6a0f46f7ed178f6503b4e7.pdf?productCode=C779276",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "1b1ae8e977966c3319a3f6dbf5f522e8453d042de90cb6c369e8a54c0fb26f77"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "max": 0.026,
+   "cond": "supply current, normal operation, regulator enabled: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "supply current, normal operation, regulator enabled: max 26 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "20 mA typ, 26 mA max with the regulator on; suspended 80 uA; the USB pull-up adds 0.2 mA.",
+   "used": "normal operation."
+  }
+ ]
+}

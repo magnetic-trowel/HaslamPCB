@@ -1,0 +1,75 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F103RC/RD/RE/VC/VD/VE/ZC/ZD/ZE",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F103([VZ][CDEX]|R[CDE])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9f0e38b48d2ce233d028c3c7fc519df5.pdf",
+   "revision": "Doc ID 14611 Rev 8",
+   "retrieved": "2026-12-25",
+   "sha256": "6cc345d224870bffe78398bedcfee0953c03871b6d0e3cc3c1ac7a867ecb7ba8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.051,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals enabled: typ 51 mA",
+   "src": "ds",
+   "loc": "p. 52, Table 18"
+  },
+  "supply_min_A": {
+   "typ": 0.0305,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals disabled: typ 30.5 mA",
+   "src": "ds",
+   "loc": "p. 52, Table 18"
+  },
+  "supply_max_A": {
+   "max": 0.069,
+   "cond": "Run mode from Flash, external clock, 72 MHz, all peripherals enabled, 85 C: max 69 mA",
+   "src": "ds",
+   "loc": "p. 45, Table 14"
+  },
+  "supply_V": {
+   "min": 2.0,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 2 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 42, general operating conditions"
+  },
+  "clock_max_kHz": {
+   "max": 72000.0,
+   "cond": "core and bus clock fHCLK: max 72 MHz",
+   "src": "ds",
+   "loc": "p. 42, general operating conditions"
+  },
+  "tj_limit_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature; operation up to 105 C with suffix 6 and 125 C with suffix 7: max 150 C",
+   "src": "ds",
+   "loc": "p. 42, Table 9"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "junction to ambient, the LQFP64 package (R types) only; 30 to 50 K/W in the others: typ 45 K/W",
+   "src": "ds",
+   "loc": "p. 120, package thermal characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the enabled peripherals and the temperature. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock."
+  }
+ ]
+}

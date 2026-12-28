@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADXL362",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ADXL362(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eccc51c32848403509e853acc904aa20.pdf?productCode=C59641",
+   "revision": "Rev. B, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "74bccc6ad5b4a0919435c80b3ec9c69f8ab26dff064bdf074a3238f808dd3def"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.8e-06,
+   "cond": "measurement mode, 100 Hz, normal operation: typ 1.8 uA",
+   "src": "ds",
+   "loc": "p. 5, specifications"
+  },
+  "supply_min_A": {
+   "typ": 2.7e-07,
+   "cond": "wake-up mode: typ 0.27 uA",
+   "src": "ds",
+   "loc": "p. 5, specifications"
+  },
+  "supply_max_A": {
+   "typ": 1.3e-05,
+   "cond": "measurement mode, 100 Hz, ultralow noise mode: typ 13 uA",
+   "src": "ds",
+   "loc": "p. 5, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 100 Hz 1.8 uA in normal, 3.3 uA in low noise and 13 uA in ultralow noise operation; 0.27 uA in wake-up mode, standby 0.01 uA; all typical.",
+   "used": "normal operation as nominal, ultralow noise as the high end, wake-up mode as the low end."
+  }
+ ]
+}

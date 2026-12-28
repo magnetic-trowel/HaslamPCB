@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90C402",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90C402(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90c402.pdf",
+   "revision": "SNLS001C, June 1998, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "05c4982b5bbd57a1e47e13658ce900837c75bf897631fb77f1632a1fa61e51dd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0035,
+   "cond": "ICC, no load, inputs open: typ 3.5 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, no load, inputs open: max 10 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, no load with open inputs, at 5 V.",
+   "used": "that state."
+  }
+ ]
+}

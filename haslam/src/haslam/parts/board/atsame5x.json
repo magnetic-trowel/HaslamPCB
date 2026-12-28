@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSAME51/ATSAME53/ATSAME54",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATSAME5[134]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9793a584e47269a20b87364d41b6eaa9.pdf",
+   "revision": "DS60001507G",
+   "retrieved": "2026-12-25",
+   "sha256": "6f02ccc3e69325ab8c1b9199977ceaa31b9f138f2ed6fcf77933b4bda7bce862"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01644,
+   "cond": "active, CoreMark from Flash, 120 MHz, LDO regulator, VDD = 3.3 V; 137 uA/MHz x 120 MHz: typ 137 uA/MHz",
+   "src": "ds",
+   "loc": "p. 1791, Table 54-7"
+  },
+  "supply_min_A": {
+   "typ": 0.00276,
+   "cond": "idle, 120 MHz, LDO regulator, VDD = 3.3 V; 23 uA/MHz x 120 MHz: typ 23 uA/MHz",
+   "src": "ds",
+   "loc": "p. 1791, Table 54-7"
+  },
+  "supply_max_A": {
+   "max": 0.01968,
+   "cond": "active, CoreMark from Flash, 120 MHz, LDO regulator, VDD = 3.3 V, 85 C; 164 uA/MHz x 120 MHz: max 164 uA/MHz",
+   "src": "ds",
+   "loc": "p. 1791, Table 54-7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The table is in uA/MHz. With the on-chip buck converter it is 65 uA/MHz typical, 7.8 mA at 120 MHz. The enabled peripherals add to it. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Idle as the low end, active typical as the nominal value, the 85 C maximum as the high end, at 120 MHz with the LDO regulator."
+  }
+ ],
+ "notes": [
+  "The core supply on VDDCORE comes from the internal LDO or from the on-chip buck converter with an external inductor on VSW."
+ ]
+}

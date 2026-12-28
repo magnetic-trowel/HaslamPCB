@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC18F24K50/25K50/45K50",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC18F(24|25|45)K50",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9d1aec36c8137e554578a7f506d0dca4.pdf",
+   "revision": "DS30000684B",
+   "retrieved": "2026-12-25",
+   "sha256": "c8409fd7a114fcffd8c3c4aedf1c4b065d985569fd59598a3446924f52dea611"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0085,
+   "cond": "primary run mode, 48 MHz external clock, VDD = 5.0 V: typ 8.5 mA",
+   "src": "ds",
+   "loc": "p. 455, primary run supply current table, D082"
+  },
+  "supply_min_A": {
+   "typ": 0.00295,
+   "cond": "primary run mode, 20 MHz external clock, VDD = 5.0 V: typ 2.95 mA",
+   "src": "ds",
+   "loc": "p. 455, primary run supply current table, D079"
+  },
+  "supply_max_A": {
+   "max": 0.0115,
+   "cond": "primary run mode, 48 MHz external clock, VDD = 5.0 V: max 11.5 mA",
+   "src": "ds",
+   "loc": "p. 455, primary run supply current table, D082"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock: typical as the nominal value, maximum as the high end; a 20 MHz clock as the low end."
+  }
+ ]
+}

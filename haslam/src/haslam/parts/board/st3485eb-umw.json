@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ST3485EBDR",
+ "manufacturer": "UMW",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "ST3485EB",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1366a6ed8ae911584fc656cb553bbf7f.pdf?productCode=C5118052",
+   "revision": "Apr. 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "a8e8c3814e8156fa62fb31989f584d2662680abd75da6a95362487d658e77198"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00054,
+   "max": 0.0007,
+   "cond": "ICC, RE = VCC, DE = VCC: typ 540 uA",
+   "src": "ds",
+   "loc": "p. 5, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.02834,
+   "cond": "computed: 0.54 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 4) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 5, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiver only 520 uA typ, 800 uA max. ST sells an ST3485EB too; its sheet was not read. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 4), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

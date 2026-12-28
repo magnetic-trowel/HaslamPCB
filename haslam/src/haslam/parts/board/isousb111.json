@@ -1,0 +1,48 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISOUSB111",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ISOUSB111",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/isousb111.pdf",
+   "revision": "SLLSFC6E, November 2021, revised July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "edd2f224403b00780241d9fef6f4cfc2c0102224193cfb580bd1b87248c0cefe"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "3.3 V supply inputs",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0215,
+   "cond": "computed: full speed active, receive side 12 mA + transmit side 9.5 mA",
+   "src": "ds",
+   "loc": "p. 9, 5.9 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0283,
+   "cond": "computed: full speed active, receive side 15.3 mA + transmit side 13 mA, maxima",
+   "src": "ds",
+   "loc": "p. 9, 5.9 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.0148,
+   "cond": "computed: full speed idle, 7.4 mA per side",
+   "src": "ds",
+   "loc": "p. 9, 5.9 Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

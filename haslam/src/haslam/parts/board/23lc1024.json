@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "23LC1024-I/SN",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(?i)23LC1024",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/25b4e65b6e863627443e253948a0279a.pdf",
+   "revision": "DS20005142C",
+   "retrieved": "2026-12-25",
+   "sha256": "21929095a86c4d296060a8ceb8363baab17bdb5633ab8492d8fe0259f2595d22"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VCC, 23LC1024",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "ICC read, 20 MHz, 5.5 V: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4e-06,
+   "cond": "ICCS, standby, 5.5 V: typ 4 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC read, 20 MHz: max 10 mA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ }
+}

@@ -842,6 +842,14 @@ def test_facts_route_a_switched_rail_through_its_switch_and_feed_a_voltage_rail_
     assert pl1.feeds["3V3_SW"]["kind"] == "external"
 
 
+def test_an_led_with_a_built_in_driver_takes_its_current_from_the_part_records():
+    for value, amps in (("WS2812B", (0.0006, 0.036, 0.0366)), ("SK6812", (0.0006, 0.036, 0.0441)), ("APA107", None)):          # no record of the APA107
+        pl = _board_plan({}, led=value)
+        p = next(p for p in pl.params if p.subject == "dc:D9@3V3")
+        assert (p.source == "part_table") == bool(amps)
+        assert not amps or (p.lo, p.typ, p.hi) == pytest.approx(amps)
+
+
 def test_a_voltage_rail_behind_a_reverse_polarity_switch_is_fed_through_it():
     """solar-small's panel: J101 -> PV_RAW -> Q101 (P-FET) -> PV_IN."""
     pl = _board_plan({"nets": {"VIN": {"range_V": [0, 25]}}}, rev=True)

@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LTC4311",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "LTC4311(?![0-9])",
+ "summary": "LTC4311: I2C and SMBus accelerator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/48f7c1655afa87db4801ce25d8899f1c.pdf?productCode=C580856",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "fb3fe33554ea8ca8beeac57fabea8bec78dedc1549f0307b6bd41145cb6314fc",
+   "note": "copy of the maker's sheet kept by LCSC under C580856"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.6,
+   "max": 5.5,
+   "cond": "positive supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum VCC to GND",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.0002,
+   "max": 0.0003,
+   "cond": "ICC, both buses at 0 V, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "ICC, both buses at 0 V, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 2.6e-05,
+   "max": 4.5e-05,
+   "cond": "ICC standby, both buses at 5.5 V, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

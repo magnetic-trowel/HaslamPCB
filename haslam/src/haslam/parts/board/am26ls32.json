@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AM26LS32AC",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "AM26LS3[23](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/am26ls32ac.pdf",
+   "revision": "SLLS115G, October 1980, revised August 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "60612d947ec3135593f8bb9c332fa972414f0e6256e9672ee363b26c4fec5986"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.052,
+   "cond": "ICC, all outputs disabled: typ 52 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, all outputs disabled: max 70 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Printed with all outputs disabled only.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV3011",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TLV301[12]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3011.pdf",
+   "revision": "SBOS300C, February 2004, revised April 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "02993c016420887ee4f1ab2fa640e7596c9c1324a73f4f72bee3b32adec38df3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 5, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 2.8e-06,
+   "cond": "quiescent current 2.8 uA typ, VS = 5 V, output high",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 5e-06,
+   "cond": "quiescent current 5 uA max, VS = 5 V, output high",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

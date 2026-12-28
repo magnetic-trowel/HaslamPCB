@@ -1,0 +1,57 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74CBTLV3245A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74CBTLV3245A(?![0-9])",
+ "summary": "SN74CBTLV3245A: 8-bit bus switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74cbtlv3245a.pdf",
+   "revision": "SCDS034N - JULY 1997 - REVISED JUNE 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "538d90f7ac420e468b6c44bc9ab3e6a4f5dfe611a8c337f25670e1efe74e2a30"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 20.0,
+   "cond": "ICC, static, VCC = 3.6 V, IO = 0, VI = VCC or GND",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.0,
+   "cond": "Ci of the control inputs, VI = 3 V or 0",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

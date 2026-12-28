@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74ACT125",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC)?74ACT125(?![0-9])",
+ "summary": "MC74ACT125: quad buffer with 3-state outputs, TTL-level inputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74ac125-d.pdf",
+   "revision": "September, 2026 - Rev. 10",
+   "retrieved": "2026-12-25",
+   "sha256": "6dcdecdc821d076c96c6467a4a88256e648aeb9f60ed3a1bf37c215c1c822828"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 4.5,
+   "cond": "CIN, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 45.0,
+   "cond": "CPD, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "min": 1.0,
+   "max": 9.0,
+   "cond": "tPLH, data to output, VCC = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 116.0,
+   "max": 150.0,
+   "cond": "junction to ambient, by package: SOIC-14 NB 116, TSSOP-14 150",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of onsemi"
+  }
+ ]
+}

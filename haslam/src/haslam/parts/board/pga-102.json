@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PGA-102+",
+ "manufacturer": "Mini-Circuits",
+ "class": "ic",
+ "status": "board record",
+ "match": "PGA-?102(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.minicircuits.com/pdfs/PGA-102+.pdf",
+   "revision": "REV. E",
+   "retrieved": "2026-12-25",
+   "sha256": "901da415ecb54e21181e9626326d6b383a25c3c47bf2360aa4c1d1b09cabd1e2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "device operating voltage",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL SPECIFICATIONS"
+  },
+  "supply_A": {
+   "typ": 0.083,
+   "cond": "device operating current, 3.3 V, 25 C: typ 83 mA",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL SPECIFICATIONS"
+  },
+  "supply_max_A": {
+   "max": 0.12,
+   "cond": "device operating current, 3.3 V, 25 C: max 120 mA",
+   "src": "ds",
+   "loc": "p. 2, ELECTRICAL SPECIFICATIONS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current enters through the output pin and an outside choke (bias tee), not through a supply pin.",
+   "used": "the current of the 3.3 V supply that feeds the choke"
+  }
+ ]
+}

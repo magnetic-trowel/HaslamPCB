@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FT4232H",
+ "manufacturer": "FTDI",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "FT4232H(?![0-9P])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/50a17b51e702cb16e958807f2382f826.pdf?productCode=C56742",
+   "revision": "Version 2.6",
+   "retrieved": "2026-12-25",
+   "sha256": "19462d37a9d1e484548d09172facc361513ce4569f2a63b7b1519ebbf717bca1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1,
+   "cond": "computed: core Icc1 typ 70 mA, normal operation, + PHY Iccphy typ 30 mA at 480 MHz (p. 26)",
+   "src": "ds",
+   "loc": "p. 25, core operating conditions",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.13,
+   "cond": "computed: core Icc1 typ 70 mA (p. 25, no maximum printed) + PHY Iccphy max 60 mA",
+   "src": "ds",
+   "loc": "p. 26, PHY operating conditions",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core (from the on-chip 1.8 V regulator, whose input is a 3.3 V pin) and PHY are given apart; the port pins' load current is not included. The FT4232H-56Q has the same core in a smaller package.",
+   "used": "the sum of both."
+  }
+ ]
+}

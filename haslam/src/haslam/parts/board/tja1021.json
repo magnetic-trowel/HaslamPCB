@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1021",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "TJA1021(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1021.pdf",
+   "revision": "Rev. 9, 10 February 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "1cb631220e12e8396a750504f88b2e6b4aec80daa9641445be5ea6c2a5b0729c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.002,
+   "cond": "IBAT, normal mode, bus dominant, VBAT = 12 V: typ 2 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 7"
+  },
+  "supply_min_A": {
+   "typ": 0.0008,
+   "cond": "IBAT, normal mode, bus recessive: typ 800 uA",
+   "src": "ds",
+   "loc": "p. 11, Table 7"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "IBAT, normal mode, bus dominant, VBAT = 12 V: max 4 mA",
+   "src": "ds",
+   "loc": "p. 11, Table 7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 2 mA typ, 4 mA max, recessive 0.8 mA typ, standby 0.45 mA, sleep 7 uA. The bus pull-up current of a master (12 V over 1 kohm) passes through the driver output and is not included.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

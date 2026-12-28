@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ27427",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)BQ27427(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq27427.pdf",
+   "revision": "SLUSEB5B, December 2022, revised September 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "9a33c79392690a11c591c031aecf837299fc61b5af96196665674499a58a7bcc"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.45,
+   "max": 4.5,
+   "cond": "BAT pin regulator input",
+   "src": "ds",
+   "loc": "p. 5, dc characteristics"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC, NORMAL mode, load above the sleep current: typ 50 uA",
+   "src": "ds",
+   "loc": "p. 5, dc characteristics"
+  },
+  "supply_min_A": {
+   "typ": 9e-06,
+   "cond": "ISLP, SLEEP mode: typ 9 uA",
+   "src": "ds",
+   "loc": "p. 5, dc characteristics"
+  }
+ }
+}

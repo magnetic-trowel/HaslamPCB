@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS90UB928Q-Q1",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS90UB928Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub928q-q1.pdf",
+   "revision": "SNLS417C, March 2013, revised July 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "700cf92ef50e6ea545864f82526685e094214c5be5ec3d7a933939edddbb4603"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1901,
+   "cond": "computed: 190 mA + 0.1 mA, IDD1 + IDDIO1, checkerboard, typ",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.251,
+   "cond": "computed: 250 mA + 1 mA, IDD1 + IDDIO1, checkerboard, maxima",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Checkerboard pattern at 85 MHz: VDD33 190 mA typ, 250 mA max, VDDIO 0.1 and 1 mA; powered down 3 mA.",
+   "used": "the sum of both supplies as nominal and maximum."
+  }
+ ]
+}

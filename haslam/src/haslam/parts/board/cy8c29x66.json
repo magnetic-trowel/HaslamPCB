@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY8C29466/29566/29666/29866",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CY8C29[4568]66",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/35ad76e6a63daf3080b87f93e04ca347.pdf",
+   "revision": "Rev. AD",
+   "retrieved": "2026-12-25",
+   "sha256": "35cb0170a5a6db6c27d682154b0fa3da3553c83a8c3d51167e5b9311b455b3dc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "processor at 3 MHz, 5.0 V, 25 C, system clock doubler off, analog blocks off: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 23, Table 13, IDD"
+  },
+  "supply_max_A": {
+   "max": 0.014,
+   "cond": "processor at 3 MHz, 5.0 V, 25 C, system clock doubler off, analog blocks off: max 14 mA",
+   "src": "ds",
+   "loc": "p. 23, Table 13, IDD"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the current at a processor clock of 3 MHz only; the part runs up to 24 MHz, where it draws more, and the analog blocks add their own currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The printed state at 5.0 V: typical as the nominal value, maximum as the high end."
+  }
+ ]
+}

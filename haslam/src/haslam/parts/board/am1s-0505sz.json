@@ -1,0 +1,126 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AM1S-0505SZ",
+ "manufacturer": "Aimtec",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)AM1S-0505SZ?(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 1 W, SIP4",
+ "family": "Aimtec AM1S-Z",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aimtec.com/site/Aimtec/files/Datasheet/HighResolution/AM1S-Z.pdf",
+   "revision": "F 051e R6.L",
+   "retrieved": "2026-12-25",
+   "sha256": "789ccdc51ed766a5950d9973eeac14ee97383f815eb05869d809136ffe35306b"
+  }
+ ],
+ "params": {
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "rated output current: max 200 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "cout_max_uF": {
+   "max": 220.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "input_full_load_A": {
+   "typ": 0.247,
+   "cond": "full load; the sheet does not say whether typical or maximum: typ 247 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "quiescent_uA": {
+   "typ": 25000.0,
+   "cond": "no load; the sheet does not say whether typical or maximum: typ 25 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 81.0,
+   "cond": "full load, nominal input; the sheet does not say whether typical or maximum",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "ripple_mV": {
+   "max": 100.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "typ": 80.0,
+   "cond": "full load, variable",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "isolation_kV": {
+   "min": 1.0,
+   "cond": "DC, input to output, 60 s: min 1000 V",
+   "src": "ds",
+   "loc": "p. 2, Isolation Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 60.0,
+   "cond": "input to output",
+   "src": "ds",
+   "loc": "p. 2, Isolation Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, without derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "case_max_C": {
+   "max": 100.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  }
+ },
+ "package": {
+  "name": "SIP4 11.68x6x10.15mm",
+  "body_mm": [
+   11.68,
+   6.0,
+   10.15
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "VOUT-",
+   "4": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 2, General Specifications (pins: p. 3)"
+ },
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load.",
+  "The suffix H30 is the version tested at 3000 V DC. Z stands for the lead-free version."
+ ]
+}

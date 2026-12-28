@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATSHA204A",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "ATSHA204A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f1303d4d62a22a7a31588fc81ea1f2cc.pdf?productCode=C404018",
+   "revision": "DS40002025A, 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "1eec12abfe0ae34721cfdd7a0c247c3eb919c7b6985a3efe4b1ee3492c350243"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0005,
+   "cond": "ICC, active, VCC = 3.3 V, 0 to 70 degC: max 500 uA",
+   "src": "ds",
+   "loc": "p. 39, DC parameters"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC, active, VCC = 5.5 V, -40 to 85 degC: max 2 mA",
+   "src": "ds",
+   "loc": "p. 39, DC parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: active 500 uA at 3.3 V up to 70 degC, 2 mA at 5.5 V over the whole range; idle 200 uA; asleep 150 nA.",
+   "used": "the 3.3 V maximum as nominal, the 5.5 V maximum as the high end."
+  }
+ ]
+}

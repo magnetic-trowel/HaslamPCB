@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV3201",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "TLV3201(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv3201.pdf",
+   "revision": "SBOS561C, March 2012, revised May 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 4e-05,
+   "cond": "quiescent current 40 uA typ, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics: VCC = 5V"
+  },
+  "supply_max_A": {
+   "max": 5e-05,
+   "cond": "quiescent current 50 uA max, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics: VCC = 5V"
+  }
+ }
+}

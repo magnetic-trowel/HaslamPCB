@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP126",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP126(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp126.pdf",
+   "revision": "SNIS209C, July 2021, revised June 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "6d9bab59b2814422d7bc1dff8fbd203df26e92ee40075b613c1f1fbb59eddfef"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1e-06,
+   "cond": "IDD, average, conversion cycle 1 Hz, 25 degC: typ 1 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000135,
+   "cond": "IDD_ACTIVE, conversion, -55 to 150 degC: max 135 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Converting at most 135 uA, for milliseconds; the average at one conversion per second is 1 uA typ, 1.2 uA max at 25 degC.",
+   "used": "the average at 1 Hz as nominal, a conversion as the high end."
+  }
+ ]
+}

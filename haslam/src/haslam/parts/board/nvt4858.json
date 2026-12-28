@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NVT4858",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NVT4858(?![0-9])",
+ "summary": "NVT4858: level translator for SD, SDIO and SIM cards with EMI filter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/NVT4858.pdf",
+   "revision": "Rev. 2.4 - 11 September 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "860baa17e52fb658dcd98bf911f81600ecbd4f3133b560c9e4696af17bc28385",
+   "note": "copy of the maker's sheet kept by LCSC under C3035811"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.08,
+   "max": 1.98,
+   "cond": "operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 13, read by hand from the page"
+  },
+  "supply_b_V": {
+   "min": 1.62,
+   "max": 3.6,
+   "cond": "operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 13, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "limiting supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 12, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 15.0,
+   "cond": "ICC(stat), static supply current, active mode",
+   "src": "ds",
+   "loc": "p. 14, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "Cio of each I/O, host side",
+   "src": "ds",
+   "loc": "p. 14, read by hand from the page"
+  }
+ }
+}

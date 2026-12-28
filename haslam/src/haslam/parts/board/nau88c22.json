@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NAU88C22",
+ "manufacturer": "Nuvoton",
+ "class": "ic",
+ "status": "board record",
+ "match": "NAU88C22",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/130abef1cf4e4931991b0d3e11c6927f.pdf",
+   "revision": "Rev 0.6, June 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "5f94b27c2d4f8e17ed654ac76b272bb7a05f86996852c1bf716a7b60b2cf5932"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0114579,
+   "cond": "computed: stereo playback, 16 ohm headphone, 44.1 kHz, quiescent, PLL on: 6.506 + 4.829 + 0.1229 mA",
+   "src": "ds",
+   "loc": "p. 65, 11.3 Power Consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.036532,
+   "cond": "computed: stereo playback, 16 ohm headphone, 44.1 kHz, 0.6 Vrms sine, PLL on: 31.377 + 5.032 + 0.123 mA",
+   "src": "ds",
+   "loc": "p. 65, 11.3 Power Consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values at VDDA = VDDB = 3 V and VDDC = 1.8 V. The speaker driver has its own supply pin, which the table does not list.",
+   "used": "the sum of the three pins: no signal as nominal, a 0.6 Vrms sine as the high end."
+  }
+ ]
+}

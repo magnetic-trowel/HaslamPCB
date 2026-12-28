@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPS25H",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LPS25H(?!B)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pololu.com/file/0J761/LPS25H.pdf",
+   "revision": "DocID023722 Rev 3",
+   "retrieved": "2026-12-25",
+   "sha256": "a02d0d54413a8b6bea241d1ff8fb4ea50747eeec9a20fd37e298d620cb272168"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.5e-05,
+   "cond": "IDD, 1 Hz, highest resolution: typ 25 uA",
+   "src": "ds",
+   "loc": "p. 8, table 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4.5e-06,
+   "cond": "1 Hz with FIFO averaging: typ 4.5 uA",
+   "src": "ds",
+   "loc": "p. 41, FIFO mean mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "At one reading a second in the highest resolution 25 uA typ, with the FIFO averaging 4.5 uA; powered down 0.5 uA. No maximum is printed, and faster output rates take more.",
+   "used": "one reading a second as nominal, FIFO averaging as the low end; no high end is stated."
+  }
+ ]
+}

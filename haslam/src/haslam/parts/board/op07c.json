@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OP07C",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "OP07C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/op07.pdf",
+   "revision": "SLOS099H, September 1983, revised March 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "36c0a46e80956de25b91429575aaf63ea400f0cb7f7f417251e21a2e45a05dc9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 6,
+   "max": 36,
+   "cond": "VS = (V+) - (V-), single supply; dual supply +-3 V to +-18 V",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions",
+   "src": "ds"
+  },
+  "supply_A": {
+   "typ": 0.002667,
+   "cond": "power dissipation 80 mW typ without load over 30 V, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics (continued), power dissipation",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "power dissipation 150 mW max without load over 30 V, VS = +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics (continued), power dissipation",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.000667,
+   "cond": "power dissipation 4 mW typ without load over 6 V, VS = +-3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics (continued), power dissipation",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 127.6,
+   "cond": "D package (SOIC-8); P package (PDIP-8) 85",
+   "loc": "p. 4, 6.4 Thermal Information",
+   "src": "ds"
+  },
+  "theta_jb_K_W": {
+   "typ": 71.4,
+   "cond": "D package (SOIC-8)",
+   "loc": "p. 4, 6.4 Thermal Information",
+   "src": "ds"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "Operating junction temperature, absolute maximum",
+   "loc": "p. 4, 6.1 Absolute Maximum Ratings",
+   "src": "ds"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "theta_ja_K_W",
+    "theta_jb_K_W"
+   ],
+   "says": "SOIC-8 127.6 K/W to ambient and 71.4 K/W to board; PDIP-8 85 K/W to ambient, its value to board is misprinted (\"55..6\").",
+   "used": "the SOIC-8 values."
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet gives no supply current but the power without load: 80 mW typ and 150 mW max at +-15 V, 4 mW typ and 8 mW max at +-3 V. What the output delivers comes on top.",
+   "used": "power over the full supply voltage; the +-15 V values as nominal and maximum, the +-3 V typical as the low end."
+  }
+ ],
+ "notes": [
+  "Other makers sell an OP07C with a data sheet of their own; these values are Texas Instruments'."
+ ]
+}

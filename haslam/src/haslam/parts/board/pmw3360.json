@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PMW3360",
+ "manufacturer": "PixArt",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "PMW3360",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c018c3e1d470821feefadd37e2f785d5.pdf",
+   "revision": "Version 1.50, September 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "b7442f49bf3b44823d56c45a6b8018558327b3348aa6cf0a62167244ea286639"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0163,
+   "cond": "IDD_RUN1 average with LED current, 1 ms polling: typ 16.3 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 5"
+  },
+  "supply_min_A": {
+   "typ": 0.0028,
+   "cond": "IDD_REST1: typ 2.8 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 5"
+  },
+  "supply_max_A": {
+   "typ": 0.037,
+   "cond": "IDD_RUN4: typ 37.0 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 5"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The run current steps with the frame rate (16.3, 18.6, 21.6, 37.0 mA) and falls in the rest modes. While the supply ramps up the chip may take 70 mA.",
+   "used": "rest mode 1 as the low end, run mode 1 as nominal, run mode 4 as the high end."
+  }
+ ]
+}

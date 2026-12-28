@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LoRa1262",
+ "manufacturer": "NiceRF",
+ "class": "module",
+ "status": "board record",
+ "match": "L[Oo][Rr][Aa]1262(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/50f237287c352ade4d2fd41911935ab2.pdf?productCode=C5356643",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "905fd15f433ec11a3783c43e94df341425f6ac96c828b532ce0f73b5375034ec"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.0065,
+   "cond": "receiving, TCXO: max 6.5 mA",
+   "src": "ds",
+   "loc": "p. 4, section 4"
+  },
+  "supply_max_A": {
+   "max": 0.13,
+   "cond": "transmitting, 868 and 915 MHz: max 130 mA",
+   "src": "ds",
+   "loc": "p. 4, section 4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: transmitting 130 mA at 868 and 915 MHz, 110 mA at 433 and 490 MHz; receiving 6.5 mA with the TCXO, 5 mA with the crystal.",
+   "used": "receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX1574",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX1574(?![0-9])",
+ "summary": "TMUX1574: 4-channel 2:1 switch, 2 GHz, power-off protected.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1574.pdf",
+   "revision": "SCDS391C - OCTOBER 2018 - REVISED DECEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "9caaeb16f8d6a8fb8c2615a38a3d16186cd75b199e1fab19c3c4673b42b87a28"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "VDD, power supply voltage",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 68.0,
+   "cond": "IDD, active, VDD = 1.5 to 5.5 V, typ at 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CI of the logic inputs",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 3.5,
+   "max": 6.0,
+   "cond": "COFF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 7.5,
+   "max": 12.0,
+   "cond": "CON, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 2.0,
+   "max": 4.5,
+   "cond": "RON, typ at 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "theta_ja_K_W": {
+   "min": 117.4,
+   "max": 129.2,
+   "cond": "junction to ambient, by package: PW 117.4, DYY 123.0, RSV 129.2",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

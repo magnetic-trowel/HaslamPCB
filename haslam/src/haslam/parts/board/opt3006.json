@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT3006",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "OPT3006(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt3006.pdf",
+   "revision": "SBOS698, October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0d61066af8d8a52872e3918e71d63ebc2c926fac5d4d031ab2782daee50c4e7d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.8e-06,
+   "max": 2.5e-06,
+   "cond": "IQ, dark, active, 3.6 V: typ 1.8 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 3.7e-06,
+   "cond": "IQ, full-scale lux, active, 3.6 V: typ 3.7 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring in the dark 1.8 uA typ, 2.5 uA max, at full scale 3.7 uA typ; shut down 0.3 uA.",
+   "used": "measuring in the dark as nominal, full scale as the high end."
+  }
+ ]
+}

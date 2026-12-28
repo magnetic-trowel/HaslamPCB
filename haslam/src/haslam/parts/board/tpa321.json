@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA321",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TPA321(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa321.pdf",
+   "revision": "SLOS312C, June 2000, revised June 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "38e28149434a4e8ec7a72e5f163eba4ce756c1fabc387e247ce5a923006d4f5f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, "
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "on, no signal, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "typ": 0.2663,
+   "cond": "2 VP/(pi RL) at 700 mW into 8 ohm (VDD = 5 V), from equations 3 and 4 (p. 15)",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. 700 mW is the rated power (THD 0.5 %). No signal: 1.5 mA max.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

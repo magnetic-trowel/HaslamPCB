@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9955B",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "PCA9955B(?![0-9])",
+ "summary": "PCA9955B: 16-channel I2C constant current LED driver.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9955B.pdf",
+   "revision": "Rev. 2.3 - 27 September 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "03ba8364f56adaea9cd99c97f78a464a4fbb8314b5f9d1a57348bc9731194bc3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 47, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "max": 0.019,
+   "cond": "IDD on pin VDD, operating, fSCL = 1 MHz, Rext = 2 kohm, all LED outputs on, IREFx = FFh",
+   "src": "ds",
+   "loc": "p. 47, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.011,
+   "max": 0.012,
+   "cond": "IDD on pin VDD, operating, Rext = 2 kohm, all LED outputs off, IREFx = 00h",
+   "src": "ds",
+   "loc": "p. 47, static characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.017,
+   "max": 0.021,
+   "cond": "IDD on pin VDD, operating, Rext = 1 kohm, all LED outputs on, IREFx = FFh",
+   "src": "ds",
+   "loc": "p. 47, static characteristics"
+  }
+ },
+ "notes": [
+  "The LED current itself flows from the LED supply into the outputs and is not part of these figures."
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMUX1511",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TMUX1511(?![0-9])",
+ "summary": "TMUX1511: quad SPST switch, 3 GHz, power-off protected.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
+   "revision": "SCDS390B - SEPTEMBER 2018 - REVISED MARCH 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "04291b41a68347fedbbb0776aa44f500eaca65f2ca3af0e022ee60d41c7b1e9f"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 5.5,
+   "cond": "VDD, power supply voltage",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 37.0,
+   "max": 70.0,
+   "cond": "IDD, VDD = 1.5 to 5.5 V, typ at 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "cond": "CI of the logic inputs",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 2.5,
+   "max": 4.0,
+   "cond": "COFF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7, dynamic characteristics"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 3.3,
+   "max": 6.0,
+   "cond": "CON, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7, dynamic characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 2.0,
+   "max": 4.5,
+   "cond": "RON, typ at 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ }
+}

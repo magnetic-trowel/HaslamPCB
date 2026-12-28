@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS3MDL",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS3MDL(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9c4e1949282fd6403f2e904d445d5a89.pdf",
+   "revision": "LIS3MDL DocID024204 Rev 6, May 2017 (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "9579096b241eaa1d2c162dd814c20b84e035d821299e533609b5a5d962afcc76"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.9,
+   "max": 3.6,
+   "cond": "Vdd 1.9 to 3.6 V (calibrated at 2.5 V)",
+   "src": "ds",
+   "loc": "p. 9, Table 5 Electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 4e-05,
+   "cond": "Idd_LP current consumption in low-power mode, ODR = 20 Hz: typ 40 uA",
+   "src": "ds",
+   "loc": "p. 9, Table 5 Electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00027,
+   "cond": "Idd_HR current consumption in ultra-high-resolution mode, ODR = 20 Hz, Vdd = 2.5 V, 25 C: typ 270 uA",
+   "src": "ds",
+   "loc": "p. 9, Table 5 Electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00027,
+   "cond": "the typical value is that of the busiest state that the sheet prints: ultra-high-resolution mode",
+   "src": "ds",
+   "loc": "p. 9, Table 5 Electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Typical values only (not guaranteed): ultra-high-resolution mode 270 uA, low-power mode 40 uA (ODR 20 Hz), power-down 1 uA; the medium and high-performance modes are between them. No maximum is printed.",
+   "used": "ultra-high-resolution mode as the nominal value and low-power mode as the low end, and as the high end, as it is the busiest state printed."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC573",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC573(?![0-9])",
+ "summary": "74HC573: octal D latch, 3-state.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/26199672a24289c815ee29f3e7caa2c6.pdf?productCode=C5608",
+   "revision": "Rev. 8 - 10 September 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "2feaa6991e6dc5d662ecf634d1cfcda3795ce4a51e319a8fa76c83b6f7441a47",
+   "note": "copy of the maker's sheet kept by LCSC under C5608"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, limiting values"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, VI = VCC or GND, IO = 0 A, 25 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 26.0,
+   "cond": "Cpd, CL = 50 pF, f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "typ": 4.32,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "output_low_V": {
+   "typ": 0.15,
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, static characteristics"
+  },
+  "transition_time_ns": {
+   "typ": 5.0,
+   "max": 12.0,
+   "cond": "tt at VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "propagation_delay_ns": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "tpd, Dn to Qn, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

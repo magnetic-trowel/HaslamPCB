@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-C3-MINI-1",
+ "manufacturer": "Espressif",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)ESP32[-_ ]?C3[-_ ]?MINI[-_ ]?1(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf",
+   "revision": "ESP32-C3-MINI-1 Datasheet Version 2.3",
+   "retrieved": "2026-12-24",
+   "sha256": "bf5e94014aaf13d09be3e03dac458c1406a8d79810730bf90c70755960f958c6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD33 power supply voltage",
+   "src": "ds",
+   "loc": "p. 21, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.082,
+   "cond": "Wi-Fi RX 802.11b/g/n HT20, peak value as tabulated, CPU idle and peripherals disabled",
+   "src": "ds",
+   "loc": "p. 22, Table 6-4 Current Consumption for Wi-Fi (2.4 GHz) in Active Mode"
+  },
+  "supply_max_A": {
+   "typ": 0.35,
+   "cond": "Wi-Fi TX 802.11b 1 Mbps @20.5 dBm, 100 % duty cycle, peak",
+   "src": "ds",
+   "loc": "p. 22, Table 6-4 Current Consumption for Wi-Fi (2.4 GHz) in Active Mode"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The tabulated currents are peak values at 3.3 V and 25 C that depend on the radio state: Wi-Fi RX with the CPU idle and peripherals off 82 mA, TX at 100 % duty up to 350 mA; Bluetooth LE and modem-sleep currents are in the neighbouring tables; a CPU working adds to the RX figure.",
+   "used": "Wi-Fi RX 802.11b/g/n HT20 as the typical value and Wi-Fi TX 802.11b 1 Mbps as the upper one (the data sheet states peak values only)."
+  }
+ ]
+}

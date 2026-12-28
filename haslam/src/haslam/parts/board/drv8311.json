@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8311H",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8311",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8311.pdf",
+   "revision": "SLVSFN2B, September 2021, revised February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "2bb6bac1bbcd6cff0ce0e1095defa6f03f6b42f511942bbb04f72c1aff9390f5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 20,
+   "cond": "VM recommended (abs max 24 V)",
+   "src": "ds",
+   "loc": "p. 7, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "VM operating mode current, VVM = 12 V, nSLEEP = 1, fPWM = 25 kHz, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 8, 7.5 Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.007,
+   "cond": "VM standby mode current, awake and not switching, VVM = 12 V, INHx = INLx = 0, SPI off, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 8, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "VM operating mode current, fPWM = 200 kHz, whole voltage and temperature range",
+   "src": "ds",
+   "loc": "p. 8, 7.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 5,
+   "cond": "peak output current, OUTA, OUTB, OUTC",
+   "src": "ds",
+   "loc": "p. 7, 7.3 Recommended Operating Conditions"
+  },
+  "sw_abs_max_V": {
+   "max": 24,
+   "cond": "VM supply pin absolute maximum; the output pins may go to VM + 1 V",
+   "src": "ds",
+   "loc": "p. 7, 7.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 7, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.6,
+   "cond": "RRW (WQFN), 24 pins",
+   "src": "ds",
+   "loc": "p. 8, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.8,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 8, 7.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "The sheet prints only the sum of the high-side and low-side on-resistance: 210 mohm typ, 250 max at VVM >= 6 V, 1 A, 25 C (p. 10); no value per switch is recorded."
+ ]
+}

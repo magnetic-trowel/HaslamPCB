@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX6675",
+ "manufacturer": "Maxim Integrated",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)MAX6675",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1e53328622b14a139b92559201dd98e3.pdf",
+   "revision": "19-2235; Rev 2; 4/14",
+   "retrieved": "2026-12-25",
+   "sha256": "a207b522bfcff5da0a85677b5b16b9d9dfc71d255801a2e31bcf7a30ea05539b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "VCC = 3 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0015,
+   "cond": "VCC = 3 to 5.5 V, maximum",
+   "src": "ds",
+   "loc": "p. 2, Electrical Characteristics"
+  }
+ }
+}

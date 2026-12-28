@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TXB0101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TXB0101(?![0-9])",
+ "summary": "TXB0101: 1-bit push-pull level translator, automatic direction.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/txb0101.pdf",
+   "revision": "SCES639F - JANUARY 2007 - REVISED SEPTEMBER 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "a8f7bb9673ecd22e7bb8adb7600d15414718248632d97430c5a61ec970695fc1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.2,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA = 1.4 to 3.6 V, VCCB = 1.65 to 5.5 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "max": 3.0,
+   "cond": "Ci of OE",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "io_capacitance_a_pF": {
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "Cio of port A",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "io_capacitance_b_pF": {
+   "typ": 11.0,
+   "max": 14.5,
+   "cond": "Cio of port B",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 105.8,
+   "max": 277.6,
+   "cond": "junction to ambient, by package: DBV 192.3, DCK 266.9, DRL 204.2, YZP 105.8, DRY 277.6",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

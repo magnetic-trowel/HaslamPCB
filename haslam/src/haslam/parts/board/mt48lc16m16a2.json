@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT48LC16M16A2",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT48LC(16M16|32M8|64M4)A2(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4d532ea3985945bd8dc77d22b899c950.pdf?productCode=C26393",
+   "revision": "Rev. R",
+   "retrieved": "2026-12-25",
+   "sha256": "af67e7cfb1328d2b4534c552319468f79208bb1bcbe4cf356ff90db45a77513e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.135,
+   "cond": "IDD4, page burst, all banks active: max 135 mA",
+   "src": "ds",
+   "loc": "p. 25, table of IDD specifications, revision G"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: burst 135 mA in all grades, one bank cycling 125 to 135 mA, refresh at the shortest interval 270 to 285 mA, idle with the clock running 40 mA. The output load is not in it.",
+   "used": "the burst maximum, the largest of the ordinary states."
+  }
+ ]
+}

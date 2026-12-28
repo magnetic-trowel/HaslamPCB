@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX44009",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MAX44009(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fd7344e3b78e5cbd7ba541f4b6a4a8ff.pdf?productCode=C406724",
+   "revision": "Rev 0",
+   "retrieved": "2026-12-25",
+   "sha256": "c8cba7a5ed84382f05e9e72d24256ec9bd20d20e02f592247bd977332fad0309"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 6.5e-07,
+   "max": 1.2e-06,
+   "cond": "ICC, 90 lux, I2C inputs inactive, 25 C: typ 0.65 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.6e-06,
+   "cond": "ICC, 90 lux, -40 to 85 C: max 1.6 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring at 90 lux with the bus idle 0.65 uA typ, 1.2 uA max at 25 C, 1.6 uA max from -40 to 85 C. Bus traffic is not printed.",
+   "used": "the measurement as nominal, its maximum over temperature as the high end."
+  }
+ ]
+}

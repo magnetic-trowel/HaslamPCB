@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8253",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8253",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e3691f3bc8534258893deb213772c26f.pdf",
+   "revision": "Rev. B",
+   "retrieved": "2026-12-25",
+   "sha256": "78dbd809d90ff5bf9857bf75d41a9ebbce16799a48cf32cf781d7472a38ff1f5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 10,
+   "max": 30,
+   "cond": "total supply, printed +-5 to +-15 V",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_A": {
+   "typ": 0.0046,
+   "cond": "quiescent current 4.6 mA typ, +IS, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.0053,
+   "cond": "quiescent current 5.3 mA max, +IS, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ }
+}

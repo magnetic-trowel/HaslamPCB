@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAL9538",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "TCAL9538(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcal9538.pdf",
+   "revision": "SCPS280B, November 2022, revised May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "f5ed21029c3f6335e67dd460b36087a145a80216cac8e3dbe706733beb2627b6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.1e-05,
+   "max": 1.5e-05,
+   "cond": "ICC, 400 kHz, 3.6 V: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-06,
+   "max": 3e-06,
+   "cond": "ICC, bus idle, 3.6 V: typ 1 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 4.2e-05,
+   "cond": "ICC, 1 MHz, 3.6 V, to 125 C: max 42 uA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 3.6 V with the bus at 400 kHz 11 uA typ, 15 uA max, bus idle 1 uA typ, 3 uA max; at 1 MHz 42 uA max to 125 C. Loads on the pins and pull resistors are not in it.",
+   "used": "the bus at 400 kHz as nominal, idle as the low end, 1 MHz as the high end."
+  }
+ ]
+}

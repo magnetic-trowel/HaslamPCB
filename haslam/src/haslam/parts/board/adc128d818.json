@@ -1,0 +1,34 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADC128D818",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADC128D818",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/adc128d818.pdf",
+   "revision": "SNAS483F, February 2010, revised August 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "0efd187a5ae2ebce66d23baf499b7a4cdc73b6f6eb8aa1e0bd55ea68cd20830b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 5.5,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 6, 7.5 DC Electrical Characteristics"
+  },
+  "supply_A": {
+   "max": 0.00074,
+   "cond": "V+ = 5.5 V, mode 2, interface inactive (maximum only)",
+   "src": "ds",
+   "loc": "p. 6, 7.5 DC Electrical Characteristics"
+  }
+ }
+}

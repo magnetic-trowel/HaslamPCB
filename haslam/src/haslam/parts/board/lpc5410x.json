@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LPC54101/LPC54102",
+ "manufacturer": "NXP Semiconductors",
+ "class": "mcu",
+ "status": "board record",
+ "match": "LPC5410[12]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/LPC5410X.pdf",
+   "revision": "Rev. 2.12 — 3 September 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "c7359a4b8fed37c7cf653f2c8677152b18307b4544ea3757a7f3427825aca5fb"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.017,
+   "cond": "Cortex-M4 active, CoreMark from Flash, 150 MHz, Cortex-M0+ in sleep mode, all peripherals disabled: typ 17.0 mA",
+   "src": "ds",
+   "loc": "p. 44, Table 11, IDD"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "both cores in sleep mode, 100 MHz: typ 4.0 mA",
+   "src": "ds",
+   "loc": "p. 45, Table 11, IDD"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only, of CoreMark with the peripheral clocks off: enabled peripherals add to them. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the highest clock as the nominal value, sleep mode as the low end; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

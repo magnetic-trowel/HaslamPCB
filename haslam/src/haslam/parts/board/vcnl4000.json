@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VCNL4000",
+ "manufacturer": "Vishay",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "VCNL4000(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/vcnl4000.pdf",
+   "revision": "Rev. 1.6, 24-Aug-11",
+   "retrieved": "2026-12-25",
+   "sha256": "1ea27ca74a17d0677d1246d455ea211a6467b603be51b7a1f7658b0bccd39fdf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000133,
+   "cond": "computed: proximity, 250 measurements per second, 500 uA at 20 mA and 3.8 mA at 200 mA LED current, extended to 0 mA",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 2.5e-06,
+   "cond": "ambient light mode, 2 measurements per second, averaging = 1: 2.5 uA",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.000635,
+   "cond": "ambient light mode, 8 measurements per second, averaging = 64: 635 uA",
+   "src": "ds",
+   "loc": "p. 2, basic characteristics"
+  },
+  "led_supply_A": {
+   "max": 0.2,
+   "cond": "IR anode, LED current during its pulse, set by register: 10 mA to 200 mA",
+   "src": "ds",
+   "loc": "p. 1, features"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A",
+    "led_supply_A"
+   ],
+   "says": "The application circuit feeds the infrared LED from a supply of its own. Proximity at 250 readings a second takes 500 uA on average with 20 mA LED pulses and 3.8 mA with 200 mA pulses, both supplies together; taken back to no LED current that leaves 133 uA for the chip. Light sensing 2.5 to 635 uA. All typical.",
+   "used": "the chip supply alone: proximity as nominal, light sensing at 2 and at 8 readings a second as the low and the high end; the LED pulse stands apart as led_supply_A."
+  }
+ ]
+}

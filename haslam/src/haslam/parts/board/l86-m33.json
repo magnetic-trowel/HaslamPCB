@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L86-M33",
+ "manufacturer": "Quectel",
+ "class": "module",
+ "status": "board record",
+ "match": "L86-M33",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.evelta.com/content/datasheets/Quectel_L86_Hardware_Design_V1.3.pdf",
+   "revision": "L86_Hardware_Design_V1.3, 2020-04-29",
+   "retrieved": "2026-12-25",
+   "sha256": "e4add039f2e322d9833b071b651eb8e9cbb64b07da4cc00e2959d73de562a080"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.026,
+   "cond": "IVCC, tracking, GPS + GLONASS: typ 26 mA",
+   "src": "ds",
+   "loc": "p. 39, table 13, current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.022,
+   "cond": "IVCC, tracking, GPS: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 39, table 13, current consumption"
+  },
+  "supply_max_A": {
+   "max": 0.1,
+   "cond": "IVCCP, peak supply current, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 39, table 13, current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "GNSS module with its antenna at 3.3 V, typical: searching 30 mA and tracking 26 mA with GPS and GLONASS, 26 and 22 mA with GPS alone, standby 1.0 mA. The peak supply current is 100 mA at most.",
+   "used": "tracking GPS and GLONASS as nominal, tracking GPS alone as the low end, the peak supply current as the high end."
+  }
+ ]
+}

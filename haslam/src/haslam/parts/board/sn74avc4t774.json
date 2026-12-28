@@ -1,0 +1,89 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AVC4T774",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AVC4T774(?![0-9])",
+ "summary": "SN74AVC4T774: 4-bit level translating transceiver, a direction pin per bit.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74avc4t774.pdf",
+   "revision": "SCES693I - FEBRUARY 2008 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "c6dc807dd839068599478edfe1541b0cc3de5c061c2685f9311f180eee5c3042"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCA",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_b_V": {
+   "min": 1.1,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage VCCB",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 50.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "cond": "VOH at VCC = 3 V, IOH = -12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.7,
+   "cond": "VOL at VCC = 3 V, IOL = 12 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 16.0,
+   "cond": "ICCA + ICCB, static, VI = VCCI or GND, IO = 0, VCCA and VCCB = 1.1 to 3.6 V",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.5,
+   "cond": "Ci of the control inputs, VI = 3.3 V or GND, VCCA = VCCB = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 68.8,
+   "max": 163.4,
+   "cond": "junction to ambient, by package: RGY 68.8, RSV 139.2, DYY 163.4, BQB 79.1, PW 102.8",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

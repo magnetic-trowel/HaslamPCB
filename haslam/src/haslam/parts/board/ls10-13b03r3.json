@@ -1,0 +1,128 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LS10-13B03R3",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)LS10-13B03R3(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated AC-DC module, 10 W, open frame",
+ "family": "Mornsun LS10-13BxxR3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/LS10-13BxxR3.pdf",
+   "revision": "2025.01.16-A/7",
+   "retrieved": "2026-12-25",
+   "sha256": "71454f32e2db2f7a9b1df9d21a824e278912c6b8e264d44eb88b4b13c86783ee"
+  }
+ ],
+ "params": {
+  "vin_ac_min_V": {
+   "min": 85.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "vin_ac_max_V": {
+   "max": 305.0,
+   "cond": "input voltage range, RMS",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "inrush_A": {
+   "typ": 30.0,
+   "cond": "277 V AC",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "input_full_load_A": {
+   "max": 0.18,
+   "cond": "full load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "ripple_mV": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "peak to peak, 20 MHz bandwidth, with the external parts of the sheet",
+   "src": "ds",
+   "loc": "p. 1, Output Specifications"
+  },
+  "isolation_kV": {
+   "min": 3.6,
+   "cond": "AC, input to output, 1 minute: min 3600 V",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current: max 2000 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 73.0,
+   "cond": "full load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 1500.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "no_load_W": {
+   "typ": 0.05,
+   "max": 0.1,
+   "cond": "no load, 230 V AC",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  }
+ },
+ "package": {
+  "name": "SIP6 32x17.2x15.05mm",
+  "body_mm": [
+   32.0,
+   17.2,
+   15.05
+  ],
+  "pins": {
+   "1": "N",
+   "2": "L",
+   "3": "BULK+",
+   "4": "BULK-",
+   "5": "VOUT-",
+   "6": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 2, Mechanical Specifications (pins: p. 6)"
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states the power without load, not a current."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "The sheet states no switching frequency."
+  }
+ ],
+ "notes": [
+  "Needs external parts: a high-voltage bulk capacitor between pins 3 and 4 and an output filter.",
+  "Pins 1 and 2 are N and L, the other way round than on LS05-13BxxR3."
+ ]
+}

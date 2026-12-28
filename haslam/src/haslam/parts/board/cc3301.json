@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CC3301",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "CC330[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cc3301.pdf",
+   "revision": "SWRS294F, March 2023, revised October 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "7dece8dfba3ccad26fa7a6efd1e5a9d6752e59e18db6ab71285fb47142d649fc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.062,
+   "cond": "continuous RX, VMAIN: typ 62 mA",
+   "src": "ds",
+   "loc": "p. 12, current consumption, 2.4 GHz WLAN static modes"
+  },
+  "supply_min_A": {
+   "typ": 0.0555,
+   "cond": "continuous listen for beacon, VMAIN: typ 55.5 mA",
+   "src": "ds",
+   "loc": "p. 12, current consumption, 2.4 GHz WLAN static modes"
+  },
+  "supply_max_A": {
+   "max": 0.46,
+   "cond": "computed: VMAIN 170 mA + VPA 290 mA, continuous TX, 6 OFDM, 20.2 dBm, maxima",
+   "src": "ds",
+   "loc": "p. 12, current consumption, 2.4 GHz WLAN static modes",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails: the values are the sum of VMAIN (1.8 V) and VPA (3.3 V). Receiving 62 mA, transmitting at 20 dBm 105 + 250 mA typ, 170 + 290 mA max; during calibration VPA reaches 340 mA. Connected with beacons every 102 ms the average is below 1 mA.",
+   "used": "receiving as nominal, transmitting maxima as the high end, listening for beacons as the low end."
+  }
+ ]
+}

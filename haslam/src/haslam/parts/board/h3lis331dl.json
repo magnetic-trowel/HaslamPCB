@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H3LIS331DL",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "H3LIS331(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8b693a0f6aa78e5867981809df3f5be5.pdf?productCode=C2655074",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "4d8ace3e5ee21068ff0db851425cd38aa78426443f1c888caedcb675eb3f77d8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "cond": "Idd, normal mode: typ 300 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0003,
+   "cond": "Idd, normal mode: typ 300 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-05,
+   "cond": "IddLP, low-power mode: typ 10 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "Normal mode 300 uA, low-power mode 10 uA; no maximum is printed.",
+   "used": "normal mode as nominal and maximum (the busiest state), low-power mode as the low end."
+  }
+ ]
+}

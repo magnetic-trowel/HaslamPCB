@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "H5AN4G6NBJR",
+ "manufacturer": "SK hynix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "H5AN4G6NB",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eed433c9f981a3f2441c0b686d8ff1dc.pdf?productCode=C2849414",
+   "revision": "Rev. 1.7",
+   "retrieved": "2026-12-25",
+   "sha256": "4dcc39d52a4effb759befc93530bac9e212034892a635275e81b4ebbfb51234f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.144,
+   "cond": "IDD4W write burst, x16, DDR4-2666: max 144 mA",
+   "src": "ds",
+   "loc": "p. 32, IDD specification"
+  },
+  "supply_max_A": {
+   "max": 0.175,
+   "cond": "IDD7 bank interleave read, x16, DDR4-2666: max 175 mA",
+   "src": "ds",
+   "loc": "p. 32, IDD specification"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR4-2666, 1.2 V supply: write burst 144 mA, read burst with bus inversion 158 mA, all banks interleaved 175 mA, refresh burst 160 mA; DDR4-3200: write 166 mA, interleaved 188 mA. The 2.5 V supply takes a few mA more.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

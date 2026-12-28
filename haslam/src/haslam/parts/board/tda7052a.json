@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDA7052A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TDA7052A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TDA7052A_AT.pdf",
+   "revision": "July 1994 (old edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "aa24e6a6b56a9c5098aa078c73da01370d060c89895412ace43053ac5e581e41"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 18,
+   "cond": "VP",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "no signal, no load, 6 V",
+   "src": "ds",
+   "loc": "p. 6, "
+  },
+  "supply_max_A": {
+   "typ": 0.333,
+   "cond": "computed: (1.1 W typ into 8 ohm, p. 6, + 0.9 W maximum sine-wave dissipation) / 6 V",
+   "src": "ds",
+   "loc": "p. 5, Notes to the thermal resistance",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power (1.1 W typ into 8 ohm at 6 V). No signal: 12 mA max. The TDA7052AT is rated 0.55 W into 16 ohm with 0.46 W dissipation.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

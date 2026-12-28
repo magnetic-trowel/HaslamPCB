@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1001",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1001(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1001-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "87ce2cf26dcaa065d0583837ff64de1f9faf032b7b395049de7621ebe5338e53"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0065,
+   "cond": "ICC, RL = 100 ohm: typ 6.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "cond": "ICC, no load: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, RL = 100 ohm: max 10 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "6.5 mA typ, 10 mA max with the output into 100 ohm, 4.5 mA typ without load.",
+   "used": "the loaded output; no load as the low end."
+  }
+ ]
+}

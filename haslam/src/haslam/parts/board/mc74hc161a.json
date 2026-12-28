@@ -1,0 +1,78 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC161A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74HC161A?(?![0-9])",
+ "summary": "MC74HC161A: 4-bit binary counter.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc161a-d.pdf",
+   "revision": "May, 2024 - Rev. 14",
+   "retrieved": "2026-12-25",
+   "sha256": "58beeffbde8b5dfdbf810e42be30e6319896fc479c451b3661d008e22ee677a8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin, upper limit",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 45.0,
+   "cond": "CPD, per gate, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 4 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "max": 20.0,
+   "cond": "tPLH, clock to Q, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "max": 15.0,
+   "cond": "tTLH, tTHL, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 112.0,
+   "max": 148.0,
+   "cond": "junction to ambient, by package: SOIC 112, TSSOP 148",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

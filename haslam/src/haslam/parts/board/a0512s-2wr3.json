@@ -1,0 +1,135 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A0512S-2WR3",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)A0512S-2WR3(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated unregulated DC-DC module, 2 W, SIP7",
+ "family": "Mornsun A_S-2WR3 and B_S-2WR3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/A_S-2WR3.pdf",
+   "revision": "2026.09.01-A/8",
+   "retrieved": "2026-12-25",
+   "sha256": "7625af36757476a5e0398ceb761d7950215d660f45d0fcde4e7f940a6a2bdeba"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 12.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.083,
+   "cond": "rated output current of each output: max 83 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_min_A": {
+   "min": 0.008,
+   "cond": "least load of each output for the stated performance: min 8 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 81.0,
+   "typ": 85.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 220.0,
+   "cond": "largest capacitive load of each output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "isolation_kV": {
+   "min": 1.5,
+   "cond": "DC, input to output, 1 minute: min 1500 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 20.0,
+   "cond": "input to output, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 105.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "cond": "no load, nominal input: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "input_full_load_A": {
+   "typ": 0.471,
+   "max": 0.494,
+   "cond": "full load, nominal input: typ 471 mA, max 494 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "clock_kHz": {
+   "typ": 220.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  },
+  "ripple_mV": {
+   "typ": 75.0,
+   "max": 200.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 3, Output Specifications"
+  },
+  "vin_min_V": {
+   "min": 4.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 5.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_negative_V": {
+   "typ": 12.0,
+   "cond": "magnitude of the second, negative output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "SIP7 19.65x7.05x10.16mm",
+  "body_mm": [
+   19.65,
+   7.05,
+   10.16
+  ],
+  "pins": {
+   "1": "VIN+",
+   "2": "VIN-",
+   "4": "VOUT-",
+   "5": "COM",
+   "6": "VOUT+"
+  },
+  "src": "ds",
+  "loc": "p. 3, Mechanical Specifications (pins: p. 5)"
+ },
+ "notes": [
+  "The output is not regulated: it follows the input voltage and falls with the load."
+ ]
+}

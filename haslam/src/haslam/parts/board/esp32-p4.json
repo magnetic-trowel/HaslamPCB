@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP32-P4",
+ "manufacturer": "Espressif Systems",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ESP32[-_ ]?P4(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/esp32-p4_datasheet_en.pdf",
+   "revision": "Pre-release v0.7",
+   "retrieved": "2026-12-24",
+   "sha256": "fb4f3e91cc2ac519ec08cdec3dac9cb62b546cf5402ead1c5b83595a21bb6bc6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 88, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.112,
+   "cond": "both cores in a while(1) loop at 400 MHz, all peripheral clocks enabled",
+   "src": "ds",
+   "loc": "p. 91, Table 5-7"
+  },
+  "supply_max_A": {
+   "typ": 0.15,
+   "cond": "both cores running 32-bit data access instructions at 400 MHz, all peripheral clocks enabled",
+   "src": "ds",
+   "loc": "p. 91, Table 5-7"
+  },
+  "supply_min_A": {
+   "typ": 0.023,
+   "cond": "both cores idle at 400 MHz, all peripheral clocks disabled",
+   "src": "ds",
+   "loc": "p. 91, Table 5-7"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The chip has no radio. The currents are typical, for the cores alone; what the pins and the memory in the package take is not stated.",
+   "used": "both cores idle as the low end, a loop on both cores as nominal, data access on both as the high end."
+  }
+ ]
+}

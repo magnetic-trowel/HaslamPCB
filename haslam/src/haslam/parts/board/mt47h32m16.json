@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT47H32M16",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT47H32M16",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/98466f5e58e43c1eb7abd7e7d62b2fd6.pdf?productCode=C1353826",
+   "revision": "Rev. Y, 06/17",
+   "retrieved": "2026-12-25",
+   "sha256": "97eecdcfb8918a8d0f9c3f2692f72d6c9d0f95d5f5eb41d59a4ff07f51140d98"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.16,
+   "cond": "IDD4W write burst, x16, -25E: max 160 mA",
+   "src": "ds",
+   "loc": "p. 29, IDD specifications"
+  },
+  "supply_max_A": {
+   "max": 0.215,
+   "cond": "IDD7 all banks interleaved read, x16, -25E: max 215 mA",
+   "src": "ds",
+   "loc": "p. 30, IDD specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. -25E grade, x16: write burst 160 mA, read burst 150 mA, all banks interleaved 215 mA, refresh burst 100 mA.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

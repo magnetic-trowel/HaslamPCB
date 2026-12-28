@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SX1261",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "SX1261(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/28cfa981266da05d26af56ac0d14b1fd.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "a0fd29d13e779c1d49130d71442c91260448ab2c453ce9b9d9ff630184830606"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0046,
+   "cond": "receive mode, DC-DC, LoRa 125 kHz: 4.6 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 3-5"
+  },
+  "supply_min_A": {
+   "typ": 0.0006,
+   "cond": "STDBY_RC mode: 0.6 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 3-5"
+  },
+  "supply_max_A": {
+   "typ": 0.0325,
+   "cond": "transmit, 868/915 MHz, +15 dBm, VBAT = 3.3 V: 32.5 mA",
+   "src": "ds",
+   "loc": "p. 17, Table 3-6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the state, the set power and the battery voltage (60 mA at +15 dBm from 1.8 V).",
+   "used": "standby as the low end, receiving as nominal, sending at +15 dBm from 3.3 V as the high end."
+  }
+ ]
+}

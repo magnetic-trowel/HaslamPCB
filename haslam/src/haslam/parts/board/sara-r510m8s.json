@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SARA-R510M8S",
+ "manufacturer": "u-blox",
+ "class": "module",
+ "status": "board record",
+ "match": "SARA-R510M8S",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/assets/a/9/6/1/b/SARA-R5_DataSheet__UBX-19016638_.pdf",
+   "revision": "UBX-19016638 - R07",
+   "retrieved": "2026-12-25",
+   "sha256": "a7afe88f9b6a963dd5bc2133a75d136fe912e32194bdde5fae2431fc71ad0c14"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.195,
+   "cond": "LTE Cat M1 connected mode, 23 dBm, average: typ 195 mA",
+   "src": "ds",
+   "loc": "p. 26, table 12, VCC current consumption"
+  },
+  "supply_min_A": {
+   "typ": 0.002,
+   "cond": "idle with power saving on, DRX = 1.28 s, average: typ 2.0 mA",
+   "src": "ds",
+   "loc": "p. 26, table 12, VCC current consumption"
+  },
+  "supply_max_A": {
+   "typ": 0.395,
+   "cond": "LTE Cat M1, 23 dBm, during transmission: 395 mA",
+   "src": "ds",
+   "loc": "p. 26, table 12, VCC current consumption"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Average currents at 3.8 V, typical: LTE Cat M1 data transfer 195 mA at 23 dBm, 95 mA at minimum power, 395 mA while it sends; registered 25 mA, with power saving on 1.0 to 2.0 mA by paging cycle; deep sleep 62 uA. These are values with the GNSS receiver off; with it on, registered, 67 mA tracking and 72 mA searching.",
+   "used": "data transfer at full power as nominal, registered in the network with power saving on as the low end, the transmit peak as the high end."
+  }
+ ]
+}

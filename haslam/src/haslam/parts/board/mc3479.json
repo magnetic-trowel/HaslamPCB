@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC3479",
+ "manufacturer": "MEMSIC",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "MC3479(?![0-9P])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1091b8b3b67e6ccc3a9000485e19e807.pdf?productCode=C3248221",
+   "revision": "APS-048-0072 v1.12, 2021/05",
+   "retrieved": "2026-12-25",
+   "sha256": "6ccd60b4a65ceb55b10f47573149792536946d893ae3d4f9b53bd000bb4c783d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 7.7e-05,
+   "cond": "WAKE state, 100 Hz: typ 77 uA",
+   "src": "ds",
+   "loc": "p. 18, electrical power and internal characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Awake at 100 Hz 77 uA, standby 4 uA; both typical.",
+   "used": "awake at 100 Hz; no busier rate is printed."
+  }
+ ]
+}

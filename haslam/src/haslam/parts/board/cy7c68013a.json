@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY7C68013A",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CY7C6801[3-6](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0017c203e56a2339553efa5b7f131abd.pdf?productCode=C476253",
+   "revision": "Chinese edition of the CY7C68013A/14A/15A/16A sheet, revision as printed in the copy",
+   "retrieved": "2026-12-24",
+   "sha256": "bee109afc82d2fc8c9ce49a5b808feed86c7f5fab3cf60b66175d90e9d829f49"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.037,
+   "cond": "ICC, 8051 running, connected at high speed, VCC = 3.3 V: typ 37 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.044,
+   "cond": "ICC, 8051 running, connected at high speed: max 44 mA",
+   "src": "ds",
+   "loc": "p. 10, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "High speed with the 8051 running 37 mA typ, 44 mA max; suspended 100 uA typ.",
+   "used": "high speed."
+  }
+ ]
+}

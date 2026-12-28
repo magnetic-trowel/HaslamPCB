@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65987D",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TPS6598[78]D",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65987d.pdf",
+   "revision": "SLVSES1D, May 2018, revised October 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "84a30a04d5f0fd557254d126336f7e8e6eacbb1472f37b3fe793e17550c25db1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.008,
+   "cond": "IVIN_3V3, active, VIN_3V3 = 3.3 V: 8 mA",
+   "src": "ds",
+   "loc": "p. 9, power supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "IVIN_3V3, idle, attached, no PD traffic: 5 mA",
+   "src": "ds",
+   "loc": "p. 9, power supply current"
+  },
+  "supply_max_A": {
+   "typ": 0.008,
+   "cond": "IVIN_3V3, active, the busiest state: 8 mA",
+   "src": "ds",
+   "loc": "p. 9, power supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Without the loads on its pins and without the power paths. Active 8 mA, attached and idle 5 mA, asleep 45 to 55 uA; one value each. The TPS65988 has a sheet of its own, not read.",
+   "used": "active as nominal, attached and idle as the low end."
+  }
+ ]
+}

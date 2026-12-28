@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS92LV010A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS92LV010A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds92lv010a.pdf",
+   "revision": "SNLS007E, May 1998, revised April 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "9663acbc20d625244f4207b4a58c5f943ff58c480b7fa08fb8484cad66675668"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.02,
+   "max": 0.025,
+   "cond": "ICC, driver and receiver on, RL = 27 ohm: typ 20 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "ICCR, receiver on: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "ICC, driver and receiver on, RL = 27 ohm: max 25 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Bus transceiver into 27 ohm: driver and receiver on 20 mA typ, 25 mA max, receiver only 6 mA typ, 10 mA max; both off 3 mA.",
+   "used": "driver and receiver on as nominal and maximum, receiver only as the low end."
+  }
+ ]
+}

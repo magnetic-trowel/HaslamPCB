@@ -1,0 +1,35 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1262",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS1262",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1262.pdf",
+   "revision": "SBAS661C, February 2015, revised May 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "ec660374395d9cde34485a9ccf33f3b643fbb14a2f672662236bfcbc2d9d1695"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0052,
+   "cond": "computed: active, reference on: IAVDD 4.2 mA + IDVDD 1 mA",
+   "src": "ds",
+   "loc": "p. 9, 7.5 Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00775,
+   "cond": "computed: active, reference on: IAVDD 6.5 mA + IDVDD 1.25 mA, maximum",
+   "src": "ds",
+   "loc": "p. 9, 7.5 Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

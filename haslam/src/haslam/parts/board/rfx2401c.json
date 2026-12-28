@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFX2401C",
+ "manufacturer": "Skyworks (RFaxis)",
+ "class": "ic",
+ "status": "board record",
+ "match": "RFX2401C",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cafc8667c8cc440ea391621934037a09.pdf?productCode=C19213",
+   "revision": "Rev 2.6, July 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "d09a22901ef8c7c99d1cfc6cf46c6c6686d844aa814eea564e535793614162f0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "RX quiescent current, 3.3 V: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 4, transmit and receive parameters"
+  },
+  "supply_max_A": {
+   "typ": 0.1,
+   "cond": "TX high power current, POUT = +20 dBm: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 4, transmit technical parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiving 10 mA, transmitting at +20 dBm 100 mA, transmit without a signal 17 mA, all typical.",
+   "used": "receiving as nominal, transmitting as the high end."
+  }
+ ]
+}

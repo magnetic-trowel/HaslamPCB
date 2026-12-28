@@ -1,0 +1,71 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "74HC4051",
+ "manufacturer": "Nexperia",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "74HC4051(?!\\d|\\w?\\w?[EMR])",
+ "summary": "74HC4051: 8-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/272fb4689d1f86ee15feb05277595113.pdf?productCode=C5645",
+   "revision": "Rev. 12 - 21 March 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "e5b40e804e4dea04b9c57ed8199afc438f5abad6e8f5e89b17b94abde60c8c97",
+   "note": "copy of the maker's sheet kept by LCSC under C5645"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 11.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 5, limiting values"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.5,
+   "cond": "Ci",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 25.0,
+   "cond": "Cpd, per switch, VI = GND to VCC",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "quiescent_uA": {
+   "max": 80.0,
+   "cond": "ICC, static, VI = VCC or GND, VEE = 0 V, VCC = 6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "switch_on_ohm": {
+   "max": 225.0,
+   "cond": "RON(peak), Vis = VCC to VEE, VCC = 4.5 V, VEE = 0 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Other makers use the same type number, each with its own figures.",
+   "used": "the sheet of Nexperia"
+  }
+ ]
+}

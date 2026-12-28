@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9543A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TCA9543A(?![0-9])",
+ "summary": "TCA9543A: 2-channel I2C switch with interrupt and reset.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9543a.pdf",
+   "revision": "SCPS206B - MARCH 2014 - REVISED NOVEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "74e5cdd090efe86a541a441f1285e4d43f12743e73625e42f9cbab15a4b50c21"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC, operating mode, fSCL = 400 kHz, no load, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_min_A": {
+   "typ": 1.6e-06,
+   "max": 2e-06,
+   "cond": "ICC, standby, inputs at the rails, VCC = 5.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "min": 102.8,
+   "max": 130.9,
+   "cond": "junction to ambient, by package: PW 130.9, D 102.8",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "50 uA typ at 5.5 V and 20 uA at 3.6 V with a 400 kHz clock, 35 uA at 5.5 V with 100 kHz; no limit is taken.",
+   "used": "5.5 V, 400 kHz; the current of the bus pull-ups is not included"
+  }
+ ]
+}

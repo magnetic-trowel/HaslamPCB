@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W25Q80DV",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W25Q80DV",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/80d59756ca2c423292949560b68dc23a.pdf?productCode=C14086",
+   "revision": "Revision F",
+   "retrieved": "2026-12-25",
+   "sha256": "bd7e65b1335bb21df77a21e8956925aa474dec1e01c3f85c5cf8186eaa548e31"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC3, current read data, dual or quad output, 80 MHz: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 57, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.025,
+   "cond": "largest printed maximum of read, program and erase: 25 mA",
+   "src": "ds",
+   "loc": "p. 57, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading 10 mA typ, 20 mA max (dual or quad output, 80 MHz); program and erase at most 25 mA; standby 10 uA typ.",
+   "used": "reading as nominal, the largest printed maximum as the high end."
+  }
+ ]
+}

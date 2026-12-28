@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GS2988",
+ "manufacturer": "Semtech",
+ "class": "ic",
+ "status": "board record",
+ "match": "GS2988(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.chipsmall.com/GS2988-INE3/682494.pdf",
+   "revision": "GS2988 data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "16c49190f10434bbcd4f6a18ee87f86fa4fbf6e4f9dd753bb5aab145a953a28b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.135,
+   "typ": 3.3,
+   "max": 3.465,
+   "cond": "VCC, 3.3 V typical",
+   "src": "ds",
+   "loc": "p. 7, DC electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.047,
+   "cond": "supply current, VCC = 3.3 V: typ 47 mA",
+   "src": "ds",
+   "loc": "p. 7, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.053,
+   "cond": "supply current, VCC = 3.3 V: max 53 mA",
+   "src": "ds",
+   "loc": "p. 7, DC electrical characteristics"
+  }
+ }
+}

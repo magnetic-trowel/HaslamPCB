@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDS95",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN(?:65|75)LVDS95(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvds95.pdf",
+   "revision": "SLLS297J, May 1998, revised May 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "4ea3b8ebfe42fab650b34ef36d6809f26b07f2092a32959d6170b399b759fd6c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.085,
+   "max": 0.11,
+   "cond": "ICC, enabled, worst-case pattern, tc = 15.38 ns: typ 85 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.11,
+   "cond": "ICC, enabled, worst-case pattern, tc = 15.38 ns: max 110 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LVDS serializer. At a clock period of 15.38 ns (65 MHz) with the worst pattern and four 100 ohm loads 85 mA typ, 110 mA max; disabled 280 uA max.",
+   "used": "the worst pattern as nominal and maximum."
+  }
+ ]
+}

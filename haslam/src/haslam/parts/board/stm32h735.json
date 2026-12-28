@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32H735xG",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32H735",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/29c072f009d635849814378b8ba87c7f.pdf",
+   "revision": "DS13312 Rev 1",
+   "retrieved": "2026-12-25",
+   "sha256": "51f26721416c64aeb1de26526d454d3df840167bd827dd1f2077c46cb7d90d5a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.22,
+   "cond": "Run mode from Flash, cache on, VOS0, 550 MHz, LDO regulator, all peripherals enabled: typ 220 mA",
+   "src": "ds",
+   "loc": "p. 131, Table 25"
+  },
+  "supply_min_A": {
+   "typ": 0.145,
+   "cond": "Run mode from Flash, cache on, VOS0, 550 MHz, LDO regulator, all peripherals disabled: typ 145 mA",
+   "src": "ds",
+   "loc": "p. 131, Table 25"
+  },
+  "supply_max_A": {
+   "max": 0.36,
+   "cond": "Run mode from Flash, cache on, VOS0, 550 MHz, LDO regulator, all peripherals enabled, TJ = 85 C: max 360 mA",
+   "src": "ds",
+   "loc": "p. 131, Table 25"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is an early edition (Rev 1, July 2020); later ones may print other values. With the on-chip SMPS regulator the typical current is 83.5 mA with the peripherals disabled and 130 mA with them enabled. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end, all at the highest clock. LDO regulator, as the sheet gives its maxima at this clock for that one only."
+  }
+ ],
+ "notes": [
+  "The core supply is made inside, by an LDO or by a switching regulator with an external inductor on VLXSMPS."
+ ]
+}

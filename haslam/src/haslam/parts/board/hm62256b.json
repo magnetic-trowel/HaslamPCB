@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HM62256B",
+ "manufacturer": "Hitachi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(?i)HM62256(?!A)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://faculty-web.msoe.edu/meier/ce1921/datasheets/62256.pdf",
+   "revision": "Rev. 4.0",
+   "retrieved": "2026-12-25",
+   "sha256": "4f39cae66a4a708f1fb0db8d5baf41c5617d0482799b73cdf2087bfc2668b59d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.033,
+   "cond": "ICC1, average, shortest cycle, duty 100 %, 70 ns part: typ 33 mA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0003,
+   "cond": "ISB, standby, CS = VIH: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC1, average, shortest cycle, 70 ns part: max 60 mA",
+   "src": "ds",
+   "loc": "p. 6, dc characteristics"
+  }
+ }
+}

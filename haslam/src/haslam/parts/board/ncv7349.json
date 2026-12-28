@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV7349",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "NCV7349(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv7349-d.pdf",
+   "revision": "Rev. 2, May 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "9116b56c3f85a77f0f9e2943ddd5bfe699f2d47ab1b13d8420dc15b057a1dbdf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.048,
+   "cond": "ICC, dominant: typ 48 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.075,
+   "cond": "ICC, dominant: max 75 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 48 mA typ, 75 mA max; standby 10 uA.",
+   "used": "dominant as nominal and maximum."
+  }
+ ]
+}

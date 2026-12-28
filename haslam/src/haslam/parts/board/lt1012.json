@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1012",
+ "manufacturer": "Linear Technology",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LT1012",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d036ca9b16cb0e97ab415741cd184287.pdf",
+   "revision": "1012afbs",
+   "retrieved": "2026-12-25",
+   "sha256": "a573b315c2baaf90d0550886f124f33c7ae827c9d17703bfed4f06e98f8667a5"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00038,
+   "cond": "quiescent current 380 uA typ, LT1012S8 and LT1012D, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0006,
+   "cond": "quiescent current 600 uA max, LT1012S8 and LT1012D, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The A, C and M grades take 370 uA typ, 500 max (p. 3).",
+   "used": "the S8 and D grades"
+  }
+ ]
+}

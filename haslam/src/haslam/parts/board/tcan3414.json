@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCAN3414",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TCAN341[34](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tcan3414.pdf",
+   "revision": "SLLSFS8A, revised November 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "554e4c266106bd71a11fcc46166aa48e1b516f2c1a756fbefb463371fda09021"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.042,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: typ 42 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.007,
+   "cond": "ICC normal mode, recessive: typ 7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "ICC normal mode, dominant, RL = 60 ohm: max 55 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the bus state.",
+   "used": "recessive as the low end, dominant into 60 ohm as nominal and maximum."
+  }
+ ]
+}

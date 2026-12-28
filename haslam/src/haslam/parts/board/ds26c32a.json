@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS26C32A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "DS26C32A",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds26c32at.pdf",
+   "revision": "SNLS382C",
+   "retrieved": "2026-12-25",
+   "sha256": "f9bcf66b2977c0202f5e351daffc21d8db8b9bf3577036f0a028d3263ed0cbab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "max": 0.023,
+   "cond": "ICC, quiescent, DS26C32AT: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.023,
+   "cond": "ICC, quiescent, DS26C32AT: max 23 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "16 mA typ, 23 mA max for the commercial and industrial grade, 25 mA for the military one.",
+   "used": "that current."
+  }
+ ]
+}

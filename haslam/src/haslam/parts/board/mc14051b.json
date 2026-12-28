@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14051B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14051B?(?![0-9])",
+ "summary": "MC14051B: 8-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14051b-d.pdf",
+   "revision": "June, 2024 - Rev. 15",
+   "retrieved": "2026-12-25",
+   "sha256": "9ae10e783c2728f7f329d8f01664829a695d94a1cd50a725a90531952f6d6451"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range, VDD to VEE",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage, VDD to VEE",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.005,
+   "max": 5.0,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "typ": 5.0,
+   "max": 7.5,
+   "cond": "Cin of the control inputs, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "switch_on_ohm": {
+   "typ": 250.0,
+   "max": 1050.0,
+   "cond": "Ron, VDD - VEE = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "notes": [
+  "Supply current at VDD = 5 V: 0.07 uA for each kHz of the control input, plus IDD (page 3)."
+ ]
+}

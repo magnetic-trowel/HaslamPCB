@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FXL6408",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "FXL6408(?![0-9])",
+ "summary": "FXL6408: 8-bit I2C port expander with separate I/O supply.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fxl6408-d.pdf",
+   "revision": "July, 2024 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "98c71c5c6dd85d13936ba3c4b4aad029fdf6c4cde333357daa2436f67674e7aa"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, absolute maximum ratings"
+  },
+  "supply_A": {
+   "max": 0.0003,
+   "cond": "ICC, active mode, SCL active, VCC = 1.8 to 3.6 V: VCC pin only, the I/O buffers draw from VDDIO",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_min_A": {
+   "max": 1.2e-06,
+   "cond": "ICC, standby, SCL static, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 10.0,
+   "cond": "CI of each I/O pin",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ }
+}

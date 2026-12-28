@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TRS202E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TRS202E?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/trs202e.pdf",
+   "revision": "SLLS847F, July 2007, revised February 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "ddb8d8ff6bbd5dc1cd8f57844803f2933545430e138f27a889cd490dd2244520"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0152,
+   "cond": "computed: 8 mA typ with open outputs (p. 5) + 2 x 2 x 9 V / 5 kohm",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.008,
+   "max": 0.015,
+   "cond": "ICC, outputs open: typ 8 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.027,
+   "cond": "computed: 15 mA max with open outputs (p. 5) + 2 x 2 x 9 V typ / 3 kohm",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "With open outputs 8 mA typ, 15 mA max. A connected receiver (3 to 7 kohm, 5 kohm typ) loads each driver output at 9 V typ, idle or not, and the charge pump draws at least twice that current from VCC.",
+   "used": "open outputs as the low end, two 5 kohm receivers as nominal, the maximum with two 3 kohm receivers as the high end."
+  }
+ ]
+}

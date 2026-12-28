@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Raspberry Pi Pico 2",
+ "manufacturer": "Raspberry Pi",
+ "class": "module",
+ "status": "board record",
+ "match": "(?i)Pico[-_ ]?2(?![0-9W]|[-_ ]W| /)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-008299-DS-3-pico-2-datasheet.pdf",
+   "revision": "Raspberry Pi Pico 2 Datasheet",
+   "retrieved": "2026-12-25",
+   "sha256": "cbcfaf881018c686495a2e53c7bd281e7e0a8217d79447d73eda7c8f74b7f675"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01274,
+   "cond": "VBUS at 5 V, Hello_usb example, nothing connected to the pins: typ 12740 uA",
+   "src": "ds",
+   "loc": "p. 14, Table 2"
+  },
+  "supply_min_A": {
+   "typ": 0.00547,
+   "cond": "VBUS at 5 V, USB boot mode, idle: typ 5470 uA",
+   "src": "ds",
+   "loc": "p. 14, Table 2"
+  },
+  "supply_max_A": {
+   "typ": 0.01426,
+   "cond": "VBUS at 5 V, peak during the boot in USB boot mode: typ 14260 uA",
+   "src": "ds",
+   "loc": "p. 14, Table 2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values, no guaranteed maximum; they are of the 5 V supply of the bare module. What the module feeds from its 3.3 V pin (up to 300 mA) adds to them.",
+   "used": "USB boot mode idle as the low end, a running USB example as the nominal value, the peak of the boot as the high end."
+  }
+ ],
+ "notes": [
+  "An on-board switching converter makes 3.3 V from VSYS (1.8 to 5.5 V)."
+ ]
+}

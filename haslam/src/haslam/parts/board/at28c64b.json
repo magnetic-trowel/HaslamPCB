@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT28C64B",
+ "manufacturer": "Atmel",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(AT)?28C64B?(?![A-Z0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/946fc4f4db954ad390ffa69b5455c261.pdf?productCode=C9439",
+   "revision": "0270L-PEEPR-2/09",
+   "retrieved": "2026-12-25",
+   "sha256": "fa7183edcd4cbf3c0e41155cb8f082c1ae02471e104e660b2f469ea49a78adab"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC power supply, 5 V +-10 percent",
+   "src": "ds",
+   "loc": "p. 5, DC and AC operating range",
+   "method": "computed"
+  },
+  "supply_A": {
+   "max": 0.04,
+   "cond": "ICC, VCC active current, f = 5 MHz, IOUT = 0: max 40 mA",
+   "src": "ds",
+   "loc": "p. 5, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "One active state is printed, as a maximum; deselected 100 uA (CMOS levels) or 2 mA (TTL levels).",
+   "used": "that maximum."
+  }
+ ]
+}

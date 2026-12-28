@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCS325",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NCS325",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncs325-d.pdf",
+   "revision": "NCS325/D, Rev. 6, February 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "2ab41a598e0926094683f0423d18222451d128404effd7defc3d0848d59fe366"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VDD - VSS",
+   "src": "ds",
+   "loc": "p. 3, OPERATING CONDITIONS"
+  },
+  "supply_A": {
+   "typ": 2.1e-05,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 3.5e-05,
+   "cond": "no load, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

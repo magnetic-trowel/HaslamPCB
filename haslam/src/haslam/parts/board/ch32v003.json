@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH32V003F4P6",
+ "manufacturer": "WCH",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CH32V003(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ee0c77ddc50063d144978a55793d7fa.pdf",
+   "revision": "CH32V003 data sheet V1.8 (Chinese edition, LCSC-hosted copy of the WCH document)",
+   "retrieved": "2026-12-24",
+   "sha256": "2c05b25a3ef9269ca3685db09de05a2b31c650e1b389b0cecc735d4176985b91"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0074,
+   "cond": "IDD supply current in Run mode, external clock, FHCLK = 48 MHz, all peripherals enabled, VDD = 3.3 V: typ 7.4 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 3-6-1 (表 3-6-1) typical current consumption in Run mode, code running from internal flash, VDD = 3.3 V"
+  },
+  "supply_min_A": {
+   "typ": 0.004,
+   "cond": "IDD supply current in Run mode, internal RC clock (HSI), FHCLK = 48 MHz, all peripherals disabled, VDD = 3.3 V: typ 4.0 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 3-6-1 (表 3-6-1) typical current consumption in Run mode, code running from internal flash, VDD = 3.3 V"
+  },
+  "supply_max_A": {
+   "typ": 0.009,
+   "cond": "IDD supply current in Run mode, external clock, FHCLK = 48 MHz, all peripherals enabled, VDD = 5 V: typ 9.0 mA; the sheet prints typical values only",
+   "src": "ds",
+   "loc": "p. 17, Table 3-6-2 (表 3-6-2) typical current consumption in Run mode, code running from internal flash, VDD = 5 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives typical values only (measured): run mode at 48 MHz from an external clock 7.4 / 5.2 mA (peripherals enabled / disabled) at 3.3 V and 9.0 / 6.8 mA at 5 V, from the internal RC clock 6.4 / 4.0 mA at 3.3 V; at 8 MHz (external clock) 3.0 / 2.6 mA (3.3 V); sleep mode at 48 MHz 4.7 / 2.4 mA; standby 9.1 uA (LSI on) or 7.6 uA at 3.3 V.",
+   "used": "48 MHz: internal clock with the peripherals disabled at 3.3 V as the low end, external clock with the peripherals enabled at 3.3 V as the nominal value, and the same at 5 V as the high end. A board that runs the core slower draws less; the clock is not known from the board text."
+  }
+ ]
+}

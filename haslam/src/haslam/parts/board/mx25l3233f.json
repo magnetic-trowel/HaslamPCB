@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MX25L3233F",
+ "manufacturer": "Macronix",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MX25L3233F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b05f586d199884e75f5e0269129d8bec.pdf?productCode=C190802",
+   "revision": "Rev. 1.6, March 10 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "2d20cd46d0fd8a9b312d7d9e6a459b2cbb110796478a6b8db2efa6d1056891cc"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.01,
+   "max": 0.017,
+   "cond": "ICC1, quad read at 133 MHz: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 67, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.017,
+   "cond": "ICC1, quad read at 133 MHz, above programming: max 17 mA",
+   "src": "ds",
+   "loc": "p. 67, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Quad read 10 mA typ, 17 mA max at 133 MHz, 2.5 mA at the slowest clock listed; program and erase 10 mA typ, 15 mA max; standby 10 uA.",
+   "used": "the quad read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

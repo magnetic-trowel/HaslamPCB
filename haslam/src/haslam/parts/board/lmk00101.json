@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMK00101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMK00101(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmk00101.pdf",
+   "revision": "SNAS572C, January 2012, revised May 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "4286d2ddc55013944b916788f193c76ae1551c85db515841277ab4e35ccd9af7"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.095,
+   "cond": "IVdd + IVddo, loads on all outputs, OE high at 100 MHz: typ 95 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.095,
+   "cond": "IVdd + IVddo, loads on all outputs, OE high at 100 MHz: typ 95 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Core and output supplies together with all outputs loaded at 100 MHz. The current rises with frequency and load. Typical values only.",
+   "used": "100 MHz on all outputs, also as the high end; no busier state is printed."
+  }
+ ]
+}

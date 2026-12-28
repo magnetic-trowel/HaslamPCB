@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH573",
+ "manufacturer": "WCH (Nanjing Qinheng Microelectronics)",
+ "class": "ic",
+ "status": "board record",
+ "match": "CH573",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b1c24c88868977f321686e87091b64f8.pdf",
+   "revision": "V1.12",
+   "retrieved": "2026-12-24",
+   "sha256": "fda1c34eb2f0edfcf0086f953f42677a173ebedc5b02ce1ee4f52ac4d85b1f26"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0063,
+   "cond": "running from RAM at 48 MHz, no DC-DC converter, radio off, 3.3 V: typ 6.3 mA",
+   "src": "ds",
+   "loc": "p. 112, Table 20-2, ICC48"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "cond": "running from RAM at 8 MHz, no DC-DC converter, radio off, 3.3 V: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 112, Table 20-2, ICC8"
+  },
+  "supply_max_A": {
+   "typ": 0.0238,
+   "cond": "computed, the sum of radio transmitting at +3 dBm, no DC-DC converter: typ 12.5 mA + processor at 48 MHz, no DC-DC converter: typ 6.3 mA + more with the code in Flash: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 114, module currents, IDD(BLE); p. 112, Table 20-2, ICC48",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Code from Flash adds 5 mA at 48 MHz. The radio current adds to that of the processor: 11 mA receiving, 10 mA transmitting at 0 dBm, about half with the DC-DC converter. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Processor at 8 MHz as the low end, at 48 MHz as the nominal value, the radio at its largest power together with the processor at 48 MHz and its code in Flash as the high end."
+  }
+ ],
+ "notes": [
+  "An on-chip DC-DC converter with an external inductor on VSW can feed VDCID."
+ ]
+}

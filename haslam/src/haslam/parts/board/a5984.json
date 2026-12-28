@@ -1,0 +1,85 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A5984",
+ "manufacturer": "Allegro",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A5984(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a5984-datasheet.pdf",
+   "revision": "5984-DS, Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "44929977cf85232746bfd6571506eefe2ad89236cc9a88bb4b7ef1b0c2e618b8"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 40,
+   "cond": "VBB, operating",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.0075,
+   "cond": "IBB, fPWM < 50 kHz, VBB = 40 V, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_min_A": {
+   "typ": 0.0065,
+   "cond": "IBB, operating, outputs disabled",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "IBB, fPWM < 50 kHz, maximum",
+   "src": "ds",
+   "loc": "p. 6, ELECTRICAL CHARACTERISTICS"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "sw_abs_max_V": {
+   "max": 40,
+   "cond": "load supply voltage VBB, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2, ABSOLUTE MAXIMUM RATINGS"
+  },
+  "theta_ja_K_W": {
+   "typ": 28,
+   "cond": "LP package, 4-layer JEDEC board; ES 37 and ET 32, estimated",
+   "src": "ds",
+   "loc": "p. 7, THERMAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the supply pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ],
+ "notes": [
+  "The sheet prints only the sum of source and sink on-resistance, 640 mohm typ, 860 max at 2 A and 25 C (p. 6); no value per switch is recorded."
+ ]
+}

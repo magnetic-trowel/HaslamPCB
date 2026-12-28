@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ATmega8U2/16U2/32U2",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "ATmega(8|16|32)U2",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-reichelt.de/documents/datenblatt/A300/ATMEGA8U2_32U2.pdf",
+   "revision": "7799D-AVR-11/10",
+   "retrieved": "2026-12-25",
+   "sha256": "2f5cc598bce8fafff0c11a33fe5f3c18a6947e967f527a5f77a3584911703c7d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0135,
+   "cond": "active, 16 MHz, VCC = 5 V, USB regulator enabled: typ 13.5 mA",
+   "src": "ds",
+   "loc": "p. 265, DC characteristics, ICC"
+  },
+  "supply_min_A": {
+   "typ": 0.0032,
+   "cond": "idle, 16 MHz, VCC = 5 V, USB regulator enabled: typ 3.2 mA",
+   "src": "ds",
+   "loc": "p. 265, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "max": 0.021,
+   "cond": "active, 16 MHz, VCC = 5 V, USB regulator enabled, -40 to 85 C: max 21 mA",
+   "src": "ds",
+   "loc": "p. 265, DC characteristics, ICC"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At 8 MHz and 3 V with the regulator off: 4 mA typical, 6 mA maximum. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active mode at the largest printed clock and 5 V: typical as the nominal value, maximum as the high end; idle mode typical as the low end."
+  }
+ ],
+ "notes": [
+  "An on-chip 3.3 V regulator feeds the USB pads; its capacitor (1 uF) is on UCAP."
+ ]
+}

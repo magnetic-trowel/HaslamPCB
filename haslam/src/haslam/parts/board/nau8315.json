@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NAU8315",
+ "manufacturer": "Nuvoton",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)NAU8315",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1c29f562bcd6d76b4e015b9a4aa60078.pdf",
+   "revision": "Rev 1.6, 28 June 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "ab25574257072985f36e218cdf6553421606687834b2a51e81acf915809f3ad7"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "typ": 4.2,
+   "max": 5.25,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 13, "
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "idle channel",
+   "src": "ds",
+   "loc": "p. 13, "
+  },
+  "supply_max_A": {
+   "typ": 0.727,
+   "cond": "3.2 W into 4 ohm (THD+N 10 %, p. 6) / (efficiency 88 % read from the figure x 5 V)",
+   "src": "ds",
+   "loc": "p. 20, Efficiency vs Output Power Rl=4 Ohms",
+   "method": "digitized",
+   "uncertainty": "+-10 mA"
+  },
+  "supply_min_A": {
+   "typ": 3e-07,
+   "cond": "shutdown, clocks off",
+   "src": "ds",
+   "loc": "p. 13, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The supply current follows the output power. At 1.48 W into 8 ohm and 4.2 V the table prints 91 % efficiency: 0.39 A.",
+   "used": "idle channel as nominal, the rated output power as the high end"
+  }
+ ]
+}

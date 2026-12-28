@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM5102A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM5102A?",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm5102a.pdf",
+   "revision": "SLAS859C, May 2012, revised May 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "a522083606b8e994875883215046fbdb92fd362996ca97719d259fbe9df07a85"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "AVDD and CPVDD 3.0 to 3.6 V; DVDD 3.0 to 3.6 V (3.3 V option) or 1.65 to 1.95 V (1.8 V option)",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics, Power Supply Requirements"
+  },
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "sum of DVDD at 3.3 V (8 mA typ, page 9) and AVDD/CPVDD (22 mA typ), fS = 48 kHz, 1 kHz -1 dBFS input, all rails 3.3 V",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics, Power Supply Requirements",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.045,
+   "cond": "sum of the maxima, DVDD 13 mA (page 9) + AVDD/CPVDD 32 mA, same conditions",
+   "src": "ds",
+   "loc": "p. 10, Electrical Characteristics, Power Supply Requirements",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The data sheet lists DVDD and AVDD/CPVDD currents separately; the record holds their sum with all three pins on one 3.3 V rail: typ 8 + 22 mA, max 13 + 32 mA (1 kHz -1 dBFS, 48 kHz). With bipolar zero data: 7 + 11 mA typ; standby 0.5 + 0.2 mA typ.",
+   "used": "the sum for the 1 kHz -1 dBFS input."
+  }
+ ],
+ "notes": [
+  "Derived sum of rows of two pages (page 9 DVDD, page 10 AVDD/CPVDD)."
+ ]
+}

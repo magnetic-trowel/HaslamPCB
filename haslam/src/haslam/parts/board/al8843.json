@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AL8843",
+ "manufacturer": "Diodes Incorporated",
+ "class": "driver",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)AL8843",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/13018f4bdc00b64682dc50c5d0a78002.pdf",
+   "revision": "DS40367 Rev. 2 - 2, August 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "b544c47b8437fba05dac0de630be98799aa8788772d5a1f77be155822cf4b3f1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 40,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00035,
+   "cond": "quiescent, CTRL floating, VIN = 16 V (typical only)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200,
+   "cond": "SW switch, 100 mA (typical only)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 3,
+   "cond": "continuous output current",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "sw_abs_max_V": {
+   "max": 42,
+   "cond": "SW pin, absolute maximum",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum; recommended 125 C",
+   "src": "ds",
+   "loc": "p. 3, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 56,
+   "cond": "SO-8EP on 2 x 2 inch FR-4",
+   "src": "ds",
+   "loc": "p. 4, Thermal Information (Note 5)"
+  }
+ }
+}

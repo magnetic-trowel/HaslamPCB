@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCM1794A",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "PCM1794A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1794a.pdf",
+   "revision": "SLES117B, August 2004, revised December 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "07974431d2566d2d4b4e8dd765932eb676cd57421f5e936820d4c3788d961bb0"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "computed: fS = 44.1 kHz: IDD 12 mA typ (3.3 V) + ICC 33 mA typ (5 V)",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY REQUIREMENTS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.082,
+   "cond": "computed: fS = 192 kHz: IDD 45 mA typ + ICC 37 mA typ",
+   "src": "ds",
+   "loc": "p. 7, POWER SUPPLY REQUIREMENTS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies. At 44.1 kHz the maxima are 15 and 40 mA; at 192 kHz only typical values are printed, 45 and 37 mA.",
+   "used": "the sum of both supplies: 44.1 kHz as nominal, 192 kHz as the high end."
+  }
+ ]
+}

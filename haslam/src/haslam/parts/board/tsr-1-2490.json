@@ -1,0 +1,121 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TSR 1-2490",
+ "manufacturer": "Traco Power",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)TSR.?1-2490(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, 1 A, pins of a 78xx",
+ "family": "Traco TSR 1",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.tracopower.com/tsr1-datasheet",
+   "revision": "October 8, 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "0ccdd8beb54620deb155972600fbaaa73c07d5a0d1db5e459b6dc6705ec3d9be"
+  }
+ ],
+ "params": {
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "cout_max_uF": {
+   "max": 470.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "cin_uF": {
+   "typ": 22.0,
+   "cond": "external input capacitor, 50 V, required for an input above 32 V",
+   "src": "ds",
+   "loc": "p. 1, Models, note"
+  },
+  "vin_min_V": {
+   "min": 12.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "vout_V": {
+   "typ": 9.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 95.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Models"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "cond": "no load, nominal input: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 2, Input Specifications"
+  },
+  "ripple_mV": {
+   "typ": 75.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "pulse width modulation",
+   "src": "ds",
+   "loc": "p. 3, General Specifications"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.7x7.5x10.1mm",
+  "body_mm": [
+   11.7,
+   7.5,
+   10.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 4, Outline Dimensions"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "The text of page 1 names a standby current of 2 mA, the table on page 2 1 mA typical.",
+   "used": "The table."
+  }
+ ]
+}

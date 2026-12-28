@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD4541B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "CD4541B?(?![0-9AU])",
+ "summary": "CD4541B: programmable timer, 16-stage counter with oscillator.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd4541b.pdf",
+   "revision": "SCHS085E - Revised September 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "1c648629cd0ba6ed23056f1337c82dd2537f41ff444727656ee5ff8e50c77711"
+  }
+ ],
+ "params": {
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 0.04,
+   "max": 5.0,
+   "cond": "IDD, static, VIN = 0 or 5 V, VDD = 5 V, 25 C, auto reset off",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "tTHL, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "quiescent_uA"
+   ],
+   "says": "With auto reset enabled the part draws 7 uA typical, 200 uA maximum more at 5 V.",
+   "used": "the figure with auto reset off"
+  }
+ ]
+}

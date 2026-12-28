@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9555A",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCA9555A(?![0-9])",
+ "summary": "PCA9555A: 16-bit I2C port expander without pull-ups, 1.65 to 5.5 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9555A.pdf",
+   "revision": "Rev. 1.1 - 6 October 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "f910158a71128e06f5ed3a0dcb3c075ad98ff50e322236779e45f8f16feec7a6"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 18"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "IDD, operating, fSCL = 400 kHz, VDD = 3.6 to 5.5 V, inputs at the rails, no load",
+   "src": "ds",
+   "loc": "p. 20, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000125,
+   "cond": "IDD, fSCL = 400 kHz, a register read without pause, VDD = 3.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 20, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "Ci, VDD = 1.65 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 20, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "10 uA typ (25 uA max) at 3.6 to 5.5 V and a 400 kHz clock, 6.5 (15) uA at 2.3 to 3.6 V, 4 (9) uA at 1.65 to 2.3 V; 60 (125), 40 (75) and 20 (45) uA while a register is read without pause. With the pull-ups switched on and all port pins held low: 1.1 mA typ (1.5 mA max).",
+   "used": "the clocked bus as the nominal value, reading without pause as the high end; pull-up and output load currents are not included"
+  }
+ ]
+}

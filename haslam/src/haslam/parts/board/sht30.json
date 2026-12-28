@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SHT30-DIS",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SHT30(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/resource/datasheet/sht3x-d",
+   "revision": "Version 7.1, December 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "b4402b9058b1de79f7d01f03463f13a4b33e04af2c395d322b00613d986ed726"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0006,
+   "max": 0.0015,
+   "cond": "IDD, measuring: typ 600 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  },
+  "supply_min_A": {
+   "typ": 4.5e-05,
+   "cond": "IDD, periodic mode, not measuring: typ 45 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "computed: heater running, 33 mW max / 5.5 V, the highest supply voltage",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 2.15,
+   "typ": 3.3,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring 600 uA typ, 1500 uA max, waiting in the periodic mode 45 uA, idle 0.2 uA; on average 1.7 uA at one low-repeatability reading per second. The heater takes 3.6 to 33 mW by the supply voltage, 6 mA at 5.5 V.",
+   "used": "waiting between periodic readings as the low end, measuring as nominal, the heater as the high end."
+  }
+ ]
+}

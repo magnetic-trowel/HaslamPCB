@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT25QU01G",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT25QU01G",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/78a484fb90c49c143d6e1f3ca3612320.pdf?productCode=C2064232",
+   "revision": "Rev. D 05/18",
+   "retrieved": "2026-12-25",
+   "sha256": "535c8bd2a3f54ed9bdc2595b103e6d4c533b3473900ce2129725a3e855fe35ad"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.05,
+   "cond": "ICC3, quad fast read, 166 MHz: max 50 mA",
+   "src": "ds",
+   "loc": "p. 84, table 46, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.055,
+   "cond": "quad fast read, 90 MHz double data rate: max 55 mA",
+   "src": "ds",
+   "loc": "p. 84, table 46, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "1.8 V part. Only maxima are printed: fast read at 166 MHz 35 mA with one, 40 mA with two and 50 mA with four data lines, 55 mA with double data rate at 90 MHz, program and erase 35 mA; standby 40 uA typ.",
+   "used": "the quad read as nominal, double data rate as the high end."
+  }
+ ]
+}

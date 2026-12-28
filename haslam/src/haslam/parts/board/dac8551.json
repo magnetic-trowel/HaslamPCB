@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC8551",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC8551",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac8551.pdf",
+   "revision": "SLAS429E, April 2005, revised June 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "56fcdb7afc6c24286050334ff328fd1b8778542770bf9587fbad36b9a9d2115b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00016,
+   "cond": "3.6 to 5.5 V, no load, without reference current",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00025,
+   "cond": "3.6 to 5.5 V, no load, without reference current, maximum",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9536",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "XC9536(?![X\\d])",
+ "summary": "CPLD, 36 macrocells, 5 V",
+ "family": "AMD XC9500",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://bitsavers.mirrorservice.org/components/xilinx/cpld/9536.pdf",
+   "revision": "April, 1997 (Version 1.0)",
+   "retrieved": "2026-12-25",
+   "sha256": "909278303a298ff9e5dc7db09e7bdd9d385fb291d36b6f46df3ea3443923cadf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "operating supply current, low power mode, 1 MHz, no load: typ 30 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics, ICC"
+  },
+  "supply_max_A": {
+   "typ": 0.0828,
+   "cond": "all macrocells in the high-performance mode and in use, counters at 100 MHz, the fastest clock of the figure, no load; typical constants of the sheet; typ = 1.7 x 36 + 0.006 x 36 x 100: typ 82.8 mA",
+   "src": "ds",
+   "loc": "p. 1, 2, equation of ICC and Figure 1",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The printed current is at 1 MHz with all macrocells in their low power mode; faster clocks and macrocells in the fast mode add to it by the equation of page 1. The sheet prints no maximum.",
+   "used": "The printed operating current as the nominal value, the equation at its fastest clock as the high end."
+  }
+ ]
+}

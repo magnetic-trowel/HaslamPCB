@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT89",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT89(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt89.pdf",
+   "revision": "SNIS176A, March 2013, revised January 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "f68249a79c0fd6452781fcfbd525ab7b4babc15bb403dadc928706badff4583b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.5e-06,
+   "max": 1e-05,
+   "cond": "quiescent current, over temperature: typ 4.5 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1e-05,
+   "cond": "quiescent current, over temperature: max 10 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 4.5 uA typ, 10 uA max over temperature; at 0.8 V or less 0.02 uA. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

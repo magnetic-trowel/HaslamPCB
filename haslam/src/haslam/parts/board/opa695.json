@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPA695",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)OPA695",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opa695.pdf",
+   "revision": "SBOS293J, December 2003, revised March 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "4a59b1c6dd3d4391370ecb2aafbea55680c0f6ffa59aa57bab81142aa9d6d141"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5,
+   "max": 12,
+   "cond": "total supply",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.014,
+   "cond": "quiescent current 14 mA typ, VS = +-5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0156,
+   "cond": "quiescent current 15.6 mA max, VS = +-5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SM351LT",
+ "manufacturer": "Honeywell",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)SM351LT(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c36010ce8f4f403782a6d8ce0ccb6288.pdf",
+   "revision": "March 2014, Chinese edition",
+   "retrieved": "2026-12-25",
+   "sha256": "e02ef1dd66745f2d576fe2d04e8b8328a2dc30de0ab80a53185ea4375b6fe2dd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "typ": 1.8,
+   "max": 5.5,
+   "cond": "Vs",
+   "src": "ds",
+   "loc": "p. 3, 表1A"
+  },
+  "supply_A": {
+   "typ": 3.6e-07,
+   "cond": "average, 0.015 % duty: typ 360 nA",
+   "src": "ds",
+   "loc": "p. 3, 表1A"
+  },
+  "supply_max_A": {
+   "max": 0.005,
+   "cond": "awake phase, 15 us every 100 ms: max 5 mA",
+   "src": "ds",
+   "loc": "p. 3, 表1A"
+  }
+ }
+}

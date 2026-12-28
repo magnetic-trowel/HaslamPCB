@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV320AIC23B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TLV320AIC23B?",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320aic23b.pdf",
+   "revision": "SLWS106H, February 2004",
+   "retrieved": "2026-12-25",
+   "sha256": "b9c7f9f9ef77333306a6a98cb5ec8c071fd7fa90e691f786f91b8d1ae50bbaf2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.018,
+   "cond": "total supply current, record and playback (oscillator, clock and microphone output powered down), no input signal: 18 mA typ",
+   "src": "ds",
+   "loc": "p. 15, 2.3.7 Supply Current"
+  },
+  "supply_min_A": {
+   "typ": 0.0075,
+   "cond": "total supply current, line playback only: 7.5 mA typ",
+   "src": "ds",
+   "loc": "p. 15, 2.3.7 Supply Current"
+  },
+  "supply_max_A": {
+   "max": 0.026,
+   "cond": "total supply current, record and playback, all active: 26 mA max",
+   "src": "ds",
+   "loc": "p. 15, 2.3.7 Supply Current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No headphone load and no input signal in these numbers.",
+   "used": "line playback as the low end, record and playback as nominal, everything active as the high end."
+  }
+ ]
+}

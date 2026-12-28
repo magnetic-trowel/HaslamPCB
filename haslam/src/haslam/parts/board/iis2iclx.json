@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IIS2ICLX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "IIS2ICLX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/841f1020351cd7d4caeff2ccf365cd60.pdf?productCode=C1857737",
+   "revision": "DS13005 Rev 7, August 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "7202af8a578aa2ebc97484d89792eaed5aaa0c8cc3405374185b2790eb26e9c2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00042,
+   "cond": "Idd, measuring: typ 420 uA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00042,
+   "cond": "Idd, measuring: typ 420 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One measuring state is printed, typical; power-down 3 uA.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

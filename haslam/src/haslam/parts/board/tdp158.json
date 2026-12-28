@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDP158",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TDP158(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tdp158.pdf",
+   "revision": "SLLSEX2F",
+   "retrieved": "2026-12-25",
+   "sha256": "ace5b52970461c9547ba54b0b9750113f7a0681d031fdc1389dfd8b796f05b9f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.168,
+   "cond": "computed: 8 mA + 160 mA, ICC1 + IDD1, 6 Gbps TMDS, typical",
+   "src": "ds",
+   "loc": "p. 7, section 6.5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.33,
+   "cond": "computed: 110 mA + 220 mA, ICC2 + IDD2, 5.4 Gbps DisplayPort mode, maxima",
+   "src": "ds",
+   "loc": "p. 7, section 6.5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two rails, 3.3 V and 1.1 V; the values are the sum of both. HDMI at 6 Gbps 8 + 160 mA typ, 20 + 220 mA max; DisplayPort mode 45 + 160 mA typ, 110 + 220 mA max; without a signal 14 mA.",
+   "used": "HDMI at 6 Gbps as nominal, the maxima of the DisplayPort mode as the high end."
+  }
+ ]
+}

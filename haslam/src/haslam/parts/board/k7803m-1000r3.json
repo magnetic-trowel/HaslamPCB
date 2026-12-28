@@ -1,0 +1,115 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "K7803M-1000R3",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)K7803M-1000R3(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, 1 A, pins of a 78xx",
+ "family": "Mornsun K78xxM-1000R3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/K78xxM-1000R3.pdf",
+   "revision": "2025.10.28-A/7",
+   "retrieved": "2026-12-25",
+   "sha256": "d336da975f890c21123e1f61c6bec1e9050fb74408b4d9b5933696b3ce5c140b"
+  }
+ ],
+ "params": {
+  "quiescent_uA": {
+   "typ": 300.0,
+   "max": 1000.0,
+   "cond": "no load, positive output: typ 0.3 mA, max 1 mA",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "ripple_mV": {
+   "typ": 25.0,
+   "max": 75.0,
+   "cond": "peak to peak, 20 MHz bandwidth, nominal input, 20 to 100 % load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "typ": 520.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 6.0,
+   "cond": "input voltage range, positive output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range, positive output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 680.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 90.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_max_pct": {
+   "typ": 80.0,
+   "cond": "full load, highest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.6x8x10.4mm",
+  "body_mm": [
+   11.6,
+   8.0,
+   10.4
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 2, Mechanical Specifications (pins: p. 5)"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "notes": [
+  "An input above 30 V needs an input capacitor of 22 uF, 50 V.",
+  "The module can also be wired for a negative output, with less current: page 1 of the sheet."
+ ]
+}

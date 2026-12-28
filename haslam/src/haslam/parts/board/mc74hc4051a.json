@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC4051A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)74HC4051A?(?![0-9])",
+ "summary": "MC74HC4051A: 8-channel analog multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc4051a-d.pdf",
+   "revision": "July, 2026 - Rev. 17",
+   "retrieved": "2026-12-25",
+   "sha256": "3545cabca82f78d622aca639f9d5251c36d321d55a7f53328ea63fa1207e8fca"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage VCC to GND",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage VCC to GND",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, VEE = GND, VCC = 6.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin of the select and enable inputs",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 45.0,
+   "cond": "CPD, HC4051A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_on_ohm": {
+   "max": 190.0,
+   "cond": "Ron, VCC = 4.5 V, VEE = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMT01",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LMT01(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmt01.pdf",
+   "revision": "SNIS189D",
+   "retrieved": "2026-12-25",
+   "sha256": "e20ef84f84fcd933fdd8c54b6f78ee564efb74b909ebfb4099510288e4987d37"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000125,
+   "max": 0.000143,
+   "cond": "IOH, high level output current: typ 125 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3.4e-05,
+   "max": 4e-05,
+   "cond": "IOL, low level output current: typ 34 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000143,
+   "cond": "IOH, high level output current: max 143 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two-wire part whose output is its supply current: 34 uA while it converts, then pulses between 34 uA and 125 uA typ, 143 uA max.",
+   "used": "the pulse level as nominal and maximum, the low level as the low end."
+  }
+ ]
+}

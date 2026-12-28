@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMP085",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMP085(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn-shop.adafruit.com/datasheets/BMP085_DataSheet_Rev.1.0_01July2008.pdf",
+   "revision": "as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "7b4ac7ff13c2407c9fd32d5029b72f66bfb6a3d28b1a505e8b3ea887a77e9b04"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.2e-05,
+   "cond": "IDDUHR, 1 sample/s, ultra high resolution mode: typ 12 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 3e-06,
+   "cond": "IDDLOW, 1 sample/s, ultra low power mode: typ 3 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.001,
+   "cond": "Ipeak, during conversion: max 1000 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "At one sample per second 3 to 12 uA by the mode, 5 uA in standard mode; the peak of a conversion is 650 uA typ, 1000 uA max.",
+   "used": "ultra high resolution at 1 sample/s as nominal, the conversion peak as the high end, low power as the low end."
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX7311",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "MAX7311(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a04bfdc10415a0e421f14dd11b55fdf1.pdf?productCode=C1522595",
+   "revision": "Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "d1638226f5e5f13d778f5a963dc53f9f7edadac810c5101aaa28c9f3f77344d9"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 4.3e-05,
+   "max": 6e-05,
+   "cond": "I+, fSCL = 400 kHz, V+ = 3.3 V: typ 43 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2.9e-06,
+   "max": 1.2e-05,
+   "cond": "ISTBY, fSCL = 0, V+ = 3.3 V: typ 2.9 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 8e-05,
+   "max": 0.00012,
+   "cond": "I+, fSCL = 400 kHz, V+ = 5.5 V: typ 80 uA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "No loads, bus at 400 kHz: 43 uA typ, 60 uA max at 3.3 V, 80 and 120 uA at 5.5 V; bus idle 2.9 uA typ at 3.3 V.",
+   "used": "the bus running at 3.3 V as nominal, at 5.5 V as the high end, the bus idle as the low end."
+  }
+ ]
+}

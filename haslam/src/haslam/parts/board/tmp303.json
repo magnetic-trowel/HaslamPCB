@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP303",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP303[A-C]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp303.pdf",
+   "revision": "SBOS486I, July 2009, revised December 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "5564944a8007926d29bc4e7e8ef6f79932570fe1f3105443c111071ed11c127a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 3.5e-06,
+   "max": 5e-06,
+   "cond": "quiescent current, -55 to 60 C: typ 3.5 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 8e-06,
+   "cond": "quiescent current, -40 to 125 C: max 8 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Up to 60 C 3.5 uA typ, 5 uA max; to 125 C 4 uA typ, 8 uA max.",
+   "used": "the range to 60 C as nominal, the maximum to 125 C as the high end."
+  }
+ ]
+}

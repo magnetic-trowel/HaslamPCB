@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RFFC5072",
+ "manufacturer": "Qorvo",
+ "class": "ic",
+ "status": "board record",
+ "match": "RFFC5072A?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://radiokot.ru/forum/download/file.php?id=413465",
+   "revision": "DS101020, proposed edition for the RFFC5071/5072",
+   "retrieved": "2026-12-25",
+   "sha256": "a69746e2a0f4233c9f12fdede097fd3aa1d945d90d338b7ccccd5123b56df683"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.125,
+   "cond": "IDD, 1 GHz LO, MIX_IDD = 6: typ 125 mA",
+   "src": "ds",
+   "loc": "p. 2, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.1,
+   "cond": "IDD, 1 GHz LO, MIX_IDD = 1: typ 100 mA",
+   "src": "ds",
+   "loc": "p. 2, static characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.125,
+   "cond": "IDD, 1 GHz LO, MIX_IDD = 6: typ 125 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 2, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Synthesizer with one mixer, 1 GHz LO, 3 V, typical: 100 mA in the low-current setting, 125 mA in the high-linearity setting; standby with the reference on 2 mA. The current grows with the LO frequency (p. 13), without a printed maximum.",
+   "used": "the high-linearity setting as nominal, the low-current setting as the low end; the busiest state printed, so also the high end."
+  }
+ ]
+}

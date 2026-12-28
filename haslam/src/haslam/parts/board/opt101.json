@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "OPT101",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "OPT101P",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/opt101.pdf",
+   "revision": "SBBS002B, January 1994, revised June 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "dea9ee26a1c4679854f3ebf795c82ad55ead5e5f622e8b239401cbe1f73f0c8e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00012,
+   "cond": "quiescent current, dark, VPIN3 = 0 V: typ 120 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "120 uA typ in the dark, 220 uA typ with 10 V at the open output. No maximum is printed; the output load comes on top.",
+   "used": "the dark state; no high end is stated."
+  }
+ ]
+}

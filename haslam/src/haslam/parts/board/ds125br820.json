@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS125BR820",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "DS125BR820(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ds125br820.pdf",
+   "revision": "SNLS491B, revised February 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "a19f9f2b47ef76625bc95a6301116e1a7bb7355c5780ba5186814144763f19d2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.22,
+   "max": 0.28,
+   "cond": "IDD, 3.3 V mode: typ 220 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.28,
+   "cond": "IDD, 3.3 V mode: max 280 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "All eight channels on at 3.3 V 220 mA typ, 280 mA max; power-down 14 mA.",
+   "used": "all channels on."
+  }
+ ]
+}

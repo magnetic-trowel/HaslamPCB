@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS283",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS283(?![0-9])",
+ "summary": "SN74LS283: 4-bit binary full adder.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls283.pdf",
+   "revision": "SDLS095A - OCTOBER 1976 - REVISED MARCH 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "217d23c27795e496bf26e4ceb40785a6e920153896b7e7aaa5468c0856475c3d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.022,
+   "cond": "ICC, VCC = MAX, all inputs grounded, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.039,
+   "cond": "ICC, VCC = MAX, all inputs grounded",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 15.0,
+   "max": 24.0,
+   "cond": "tPLH, A or B to sum, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

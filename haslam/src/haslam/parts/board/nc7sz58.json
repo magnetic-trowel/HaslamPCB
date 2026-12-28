@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NC7SZ58",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "NC7SZ58(?![0-9])",
+ "summary": "NC7SZ58: single configurable 2-input gate.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/nc7sz58-d.pdf",
+   "revision": "August, 2024 - Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "597f187a23369c2992ae96fa6eadf0849dc0feb4393e44de247adda2fb2aee40"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 6, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, static, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.0,
+   "cond": "CIN, input capacitance",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 14.0,
+   "cond": "CPD, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "output_high_V": {
+   "min": 2.3,
+   "typ": 2.68,
+   "cond": "VOH at VCC = 3 V, IOH = -24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "output_low_V": {
+   "typ": 0.22,
+   "max": 0.55,
+   "cond": "VOL at VCC = 3 V, IOL = 24 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "propagation_delay_ns": {
+   "typ": 4.2,
+   "max": 6.0,
+   "cond": "tPLH, tPHL, input to output, VCC = 3.3 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "theta_ja_K_W": {
+   "min": 154.0,
+   "max": 377.0,
+   "cond": "junction to ambient, by package: SC70 377, MicroPak 154, MicroPak2 154",
+   "src": "ds",
+   "loc": "p. 6, read by hand from the page"
+  }
+ }
+}

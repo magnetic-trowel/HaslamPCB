@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC16F18326/PIC16F18346",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC16F183[24]6",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e49196fc1cb28b21cb71bab23e6ceeea.pdf",
+   "revision": "DS40001839B",
+   "retrieved": "2026-12-25",
+   "sha256": "4593bb58c9371852fa3473eb80482bbe262b88149da8e9936f783f0459ec247d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0023,
+   "cond": "32 MHz from the internal oscillator with PLL, VDD = 3.0 V: typ 2.3 mA",
+   "src": "ds",
+   "loc": "p. 415, supply current table 35-2, D102"
+  },
+  "supply_min_A": {
+   "typ": 0.000816,
+   "cond": "idle mode, 16 MHz from the internal oscillator, VDD = 3.0 V: typ 816 uA",
+   "src": "ds",
+   "loc": "p. 415, supply current table 35-2, D104"
+  },
+  "supply_max_A": {
+   "max": 0.0029,
+   "cond": "32 MHz from the internal oscillator with PLL, VDD = 3.0 V: max 2.9 mA",
+   "src": "ds",
+   "loc": "p. 415, supply current table 35-2, D102"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet is a preliminary edition. The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The highest clock: typical as the nominal value, maximum as the high end; a 16 MHz idle mode as the low end."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8429",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8429",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0e3932bc81251d8c4d2e2069412cb31f.pdf",
+   "revision": "Rev. 0 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "438fd552d9ce029226172eee562a90a1ac9aaee177394aed2ea576c28725b51e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 36,
+   "cond": "computed: total of +-4 to +-18 V",
+   "src": "ds",
+   "loc": "p. 5, ",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.0067,
+   "cond": "quiescent current, 25 C",
+   "src": "ds",
+   "loc": "p. 5, "
+  },
+  "supply_max_A": {
+   "max": 0.009,
+   "cond": "quiescent current, 125 C, maximum (7 mA at 25 C)",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The maximum rises from 7 mA at 25 C to 9 mA at 125 C.",
+   "used": "25 C as nominal, 125 C as the high end"
+  }
+ ]
+}

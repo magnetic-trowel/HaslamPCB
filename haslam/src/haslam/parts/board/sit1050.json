@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SIT1050T",
+ "manufacturer": "SIT",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "SIT1050(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e16fd1b99f8169ea636176a9b7acead6.pdf?productCode=C313021",
+   "revision": "revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "32c8f1165b0507ef95c3f44baec5c7272c16f6167840add4e32410a59dd2f49e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.05,
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: typ 50 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_min_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "ICC, recessive: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, dominant, 60 ohm: max 70 mA",
+   "src": "ds",
+   "loc": "p. 7, supply current"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant into 60 ohm 50 mA typ, 70 mA max, recessive and silent 6 mA typ, 10 mA max.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

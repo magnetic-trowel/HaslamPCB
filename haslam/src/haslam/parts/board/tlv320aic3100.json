@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV320AIC3100",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TLV320AIC3100",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320aic3100.pdf",
+   "revision": "SLAS667C, November 2009, revised October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "eb089a9214cf4c9669cfde170cd6c66244a5e73fec8dd800c8c1cf03f1832fd3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "AVDD and HPVDD; DVDD 1.65 to 1.95 V, SPKVDD 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 8, "
+  },
+  "supply_A": {
+   "typ": 0.00736,
+   "cond": "computed: 24.28 mW / 3.3 V, stereo headphone playback at 48 kHz, PRB_P7, DOSR 128",
+   "src": "ds",
+   "loc": "p. 24, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.01009,
+   "cond": "computed: (24.28 mW playback + 9.01 mW mono recording, p. 23) / 3.3 V",
+   "src": "ds",
+   "loc": "p. 24, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints the power of the headphone playback for all rails together, not the current of each rail; the speaker amplifier is not in it.",
+   "used": "printed power divided by 3.3 V, so that the power is right; speaker amplifier off"
+  }
+ ]
+}

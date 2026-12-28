@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV5032",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "DRV5032[DFAZ][UACDJE]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+   "revision": "SLVSDC7H, April 2017, revised December 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "8d06b012c8e17fd6fbd15a59841e382bcf5e0fc29eb446e132a5ed827dd8ae46"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.6e-06,
+   "max": 3.5e-06,
+   "cond": "ICC(AVG), DU, FA, FC, FD, AJ, ZE versions, VCC = 3 V: typ 1.6 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0027,
+   "cond": "ICC(PK), peak while sampling: max 2.7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The 20 Hz versions (DU, FA, FC, FD, AJ, ZE) at 3 V: average 1.6 uA typ, 3.5 uA max; while the sensor samples 2 mA typ, 2.7 mA max. The 80 Hz version DG (5.7 uA) and the 5 Hz version FB (0.69 uA) are not in this record.",
+   "used": "the 20 Hz average as nominal, the sampling peak as the high end."
+  }
+ ]
+}

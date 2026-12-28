@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DS1374",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "DS1374(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/42397697665e40c63424a8e349e79d92.pdf?productCode=C474047",
+   "revision": "Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "bf5a8c2df64978cef94b9a99ecc06e29515c73ffdaba59cbadc2500d7788ad64"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000115,
+   "max": 0.000175,
+   "cond": "ICCS, standby, DS1374-33: typ 115 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.00018,
+   "max": 0.0003,
+   "cond": "ICCA, active, DS1374-33: typ 180 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The three versions differ. DS1374-33: standby, oscillator running, 115 uA typ, 175 uA max, bus active 180 uA typ, 300 uA max; DS1374-3 80 and 200 uA, DS1374-18 60 and 150 uA; from the backup battery 400 nA.",
+   "used": "the 3.3 V version: standby as nominal, the bus active as the high end."
+  }
+ ]
+}

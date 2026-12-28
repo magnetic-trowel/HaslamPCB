@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "93LC56B",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "93LC56(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b260944fcfd7439cbd9e7114bfac5025.pdf?productCode=C190271",
+   "revision": "DS21794G",
+   "retrieved": "2026-12-25",
+   "sha256": "f9a7698e3531a357602a7ab0baebf1ab157771c9b15fa84c9248e6a6b87acf3f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICC read current, FCLK = 3 MHz, VCC = 5.5 V: max 1 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, D9"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC write current, FCLK = 3 MHz, VCC = 5.5 V: max 2 mA",
+   "src": "ds",
+   "loc": "p. 3, Table 1-1, D8"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed at 3 MHz: read 1 mA, write 2 mA; standby 1 uA in the industrial range. Three families in one sheet: 93AA56 from 1.8 V, 93LC56 from 2.5 V, 93C56 from 4.5 V.",
+   "used": "read as the nominal state, write as the busiest one."
+  }
+ ]
+}

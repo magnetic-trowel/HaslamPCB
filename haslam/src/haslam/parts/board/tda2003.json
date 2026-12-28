@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TDA2003",
+ "manufacturer": "UTC",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TDA2003",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fdb8a493d7b94d6eac57bfbd119bee46.pdf",
+   "revision": "QW-R107-002.I, 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "cf05e89281281bf85e915627678d2d5d64da019b26be95a6fbb7047181586f1e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 18,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.044,
+   "cond": "quiescent, 16 V",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "typ": 0.962,
+   "cond": "computed: 10 W into 2 ohm (THD 10 %) / (efficiency 65 % x 16 V)",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The part exists from several makers; this is the UTC sheet.",
+   "used": "the UTC numbers"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Into 4 ohm: 6 W at 69 %, 0.54 A. Quiescent 50 mA max.",
+   "used": "idle as nominal, 2 ohm as the high end"
+  }
+ ]
+}

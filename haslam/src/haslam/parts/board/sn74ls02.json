@@ -1,0 +1,59 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS02",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS02(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls02.pdf",
+   "revision": "SN5402, SN54LS02, SN54S02, SN7402, SN74LS02, SN74S02 data sheet (SDLS027), December 1983, revised March 1988",
+   "retrieved": "2026-12-24",
+   "sha256": "fddd63a4b5e43608bc67df9d4bab8a7359fc482d7ba999d222b340550ded6176"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions, SN74LS column"
+  },
+  "supply_A": {
+   "typ": 0.0028,
+   "cond": "ICCL, VCC = MAX, one input of each gate at 4.5 V (all four outputs low): typ 2.8 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  },
+  "supply_min_A": {
+   "typ": 0.0016,
+   "cond": "ICCH, VCC = MAX, VI = 0 V (all four outputs high): typ 1.6 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  },
+  "supply_max_A": {
+   "max": 0.0054,
+   "cond": "ICCL, VCC = MAX, one input of each gate at 4.5 V (all four outputs low): max 5.4 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the static supply current of the whole package only, no switching-current figure. ",
+   "used": "all outputs high (typical) as the low end, all outputs low as the nominal value and its maximum as the high end"
+  }
+ ]
+}

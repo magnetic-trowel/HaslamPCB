@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiT9120",
+ "manufacturer": "SiTime",
+ "class": "ic",
+ "status": "board record",
+ "match": "SIT912[01](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sitime.com/api/gated/SiT9120-datasheet.pdf",
+   "revision": "Rev 1.08",
+   "retrieved": "2026-12-25",
+   "sha256": "3e5537f26f0d365f20b5ea833b63cf5be7e05406aac2d557114934cbd6a425c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.061,
+   "cond": "Idd, LVPECL, 3.3 V or 2.5 V, without load termination current: typ 61 mA",
+   "src": "ds",
+   "loc": "p. 1, DC and AC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.069,
+   "cond": "Idd, LVPECL: max 69 mA",
+   "src": "ds",
+   "loc": "p. 1, DC and AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "LVPECL 61 mA typ, 69 mA max without the termination current (up to 30 mA more), LVDS 47 mA typ, 55 mA max.",
+   "used": "LVPECL without termination as nominal, with its maximum as the high end."
+  }
+ ]
+}

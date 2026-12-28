@@ -1,0 +1,64 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS05",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS05(?![0-9])",
+ "summary": "SN74LS05: hex inverter, open collector.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls05.pdf",
+   "revision": "SDLS030A - DECEMBER 1983 - REVISED NOVEMBER 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "19d8f00c4ef6a742d092d2f42e463df302791f5e0ee2416b09c273075c963093"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.0036,
+   "max": 0.0066,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0066,
+   "cond": "ICCL, VCC = MAX, all outputs low",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0012,
+   "max": 0.0024,
+   "cond": "ICCH, VCC = MAX, all outputs high",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 17.0,
+   "max": 32.0,
+   "cond": "tPLH, input to output, VCC = 5 V, CL = 15 pF, RL = 2 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 76.0,
+   "max": 96.0,
+   "cond": "junction to ambient, by package: D 86, DB 96, N 80, NS 76",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

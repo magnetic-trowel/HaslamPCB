@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PIC10F200/202/204/206",
+ "manufacturer": "Microchip Technology",
+ "class": "mcu",
+ "status": "board record",
+ "match": "PIC10F20[0246]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b579e25e059b4607a237c55e3c33c4a1.pdf",
+   "revision": "DS40001239E",
+   "retrieved": "2026-12-25",
+   "sha256": "fd8ad30782af199eb477bff93e590d31acdbf8b603335c4874864a12362ed7f8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00063,
+   "cond": "running from the internal 4 MHz oscillator, VDD = 5.0 V, -40 to 85 C: typ 0.63 mA",
+   "src": "ds",
+   "loc": "p. 67, DC characteristics, D010"
+  },
+  "supply_max_A": {
+   "max": 0.0011,
+   "cond": "running from the internal 4 MHz oscillator, VDD = 5.0 V, -40 to 85 C: max 1.1 mA",
+   "src": "ds",
+   "loc": "p. 67, DC characteristics, D010"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The enabled peripherals add their own currents, listed in the table of the power-down currents. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "The only clock at 5.0 V: typical as the nominal value, maximum as the high end."
+  }
+ ]
+}

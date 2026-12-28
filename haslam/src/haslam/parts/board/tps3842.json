@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3842",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS3842",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3842-q1.pdf",
+   "revision": "SNVSCK4B, April 2024, revised October 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "aadab8ab093611e54d42ee6494a71b74f44887c6a3451bbc563e5e868e648c26"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.9,
+   "max": 42,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 8.5e-07,
+   "cond": "RESET not asserted",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.9e-06,
+   "cond": "RESET not asserted, maximum",
+   "src": "ds",
+   "loc": "p. 6, 6.5 Electrical Characteristics"
+  }
+ }
+}

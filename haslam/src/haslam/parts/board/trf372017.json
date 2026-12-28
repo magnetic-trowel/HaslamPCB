@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TRF372017",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TRF372017(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/trf372017.pdf",
+   "revision": "SLWS224E, August 2010, revised January 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "670e36eb7ad12944d5952cc812a935a054d5df8e3a426591290b73e7dfb2061c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.317,
+   "cond": "computed: 3.3 V supply 200 mA + 5 V supply 117 mA, LO on, typical",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.116,
+   "cond": "computed: 3.3 V supply 65 mA + 5 V supply 51 mA, power save on, typical",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.398,
+   "cond": "computed: 3.3 V supply 250 mA + 5 V supply 148 mA, LO on, maxima",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies; the values are the sum of both. LO on: 200 mA at 3.3 V and 117 mA at 5 V typ, 250 and 148 mA max; LO off 165 and 117 mA; power save 65 and 51 mA.",
+   "used": "LO on as nominal and maximum, power save as the low end."
+  }
+ ]
+}

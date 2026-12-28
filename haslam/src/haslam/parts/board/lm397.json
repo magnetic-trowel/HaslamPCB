@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM397",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM397(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm397.pdf",
+   "revision": "SNOS977F, May 2001, revised May 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "5b18748a79fe7705eaae9724d8df010c1c88b6d2997c0186c6b5e19c1af8d6aa"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5,
+   "max": 30,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 4, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "quiescent current 250 uA typ, VS = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0007,
+   "cond": "quiescent current 700 uA max, VS = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VS = 30 V: 0.3 mA typ, 2 mA max.",
+   "used": "the 5 V row"
+  }
+ ]
+}

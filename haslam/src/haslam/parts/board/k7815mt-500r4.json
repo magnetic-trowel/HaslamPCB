@@ -1,0 +1,123 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "K7815MT-500R4",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)K7815MT-500R4(-TR)?(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, 0.5 A, surface mount",
+ "family": "Mornsun K78_MT-500R4",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/K78_MT-500R4.pdf",
+   "revision": "2025.12.02-A/6",
+   "retrieved": "2026-12-25",
+   "sha256": "c3284d47501e0d22e6bded154115b47d4d2fd689e554b1a6b9a1dfe37e9047be"
+  }
+ ],
+ "params": {
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "no load, nominal input: typ 0.1 mA",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "ripple_mV": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "peak to peak, 20 MHz bandwidth, nominal input, full load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "full load, nominal input: typ 2.0 MHz",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 105.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "vin_min_V": {
+   "min": 18.0,
+   "cond": "input voltage range, positive output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range, positive output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vout_V": {
+   "typ": 15.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "rated output current: max 500 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 680.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 91.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "typ": 91.0,
+   "cond": "full load, nominal input 24 V",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_vin_max_pct": {
+   "typ": 87.0,
+   "cond": "full load, highest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "DFN-6 9x7x3.1mm",
+  "body_mm": [
+   9.0,
+   7.0,
+   3.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "4": "TRIM",
+   "5": "GND",
+   "6": "CTRL"
+  },
+  "src": "ds",
+  "loc": "p. 2, Mechanical Specifications (pins: p. 5)"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  }
+ ],
+ "notes": [
+  "An input above 30 V needs an input capacitor of 22 uF, 50 V.",
+  "The module can also be wired for a negative output, with less current: page 1 of the sheet."
+ ]
+}

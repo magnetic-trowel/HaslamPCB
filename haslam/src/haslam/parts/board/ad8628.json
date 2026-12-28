@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8628",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)AD8628",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ea288eec074543ad89377174f9fd7251.pdf",
+   "revision": "Rev. D",
+   "retrieved": "2026-12-25",
+   "sha256": "58d4bb0dc0fbcbbd94a4f087214e011261ebd6b3d6c6388e8a2e395ea054a5ae"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VS, the range of the supply rejection row",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00085,
+   "cond": "quiescent current 850 uA typ, VS = 5 V, VO = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0011,
+   "cond": "quiescent current 1.1 mA max, VS = 5 V, VO = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  }
+ },
+ "notes": [
+  "The sheet read is an old edition; the maker may have a newer one. Rev. D."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPA6111A2",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)TPA6111",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpa6111a2.pdf",
+   "revision": "SLOS313C, December 2000, revised March 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "1411bebaf62de0c18035d8c95acf75099d25ce716d22c1d03ccb76e39d05721e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0016,
+   "cond": "VDD = 5 V, no signal",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.087,
+   "cond": "2 channels x 150 mW into 16 ohm, VDD = 5 V, dissipation 68 mW per amplifier (output power + dissipation read from the figure) / supply voltage",
+   "src": "ds",
+   "loc": "p. 11, Figure 34",
+   "method": "digitized",
+   "uncertainty": "+-2 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. No signal: 3.2 mA max.",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ]
+}

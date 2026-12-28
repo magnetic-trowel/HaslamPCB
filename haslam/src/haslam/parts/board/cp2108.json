@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CP2108",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "CP2108(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/be2f2b381735bb4089fe33bfe5ec91a6.pdf?productCode=C883294",
+   "revision": "CP2108 data sheet, revision as printed in the copy",
+   "retrieved": "2026-12-25",
+   "sha256": "b08863a6cad1259ccfc01712942e8eff35bbc029138a572b99e7fea99178e73f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.056,
+   "cond": "IDD, normal: typ 56 mA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Operating 56 mA typ, no maximum printed; suspended 0.33 to 0.46 mA. The pull-up of the USB line adds 0.2 mA.",
+   "used": "operating."
+  }
+ ]
+}

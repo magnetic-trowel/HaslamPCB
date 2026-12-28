@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IS61LV256AL",
+ "manufacturer": "ISSI",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "IS61LV256",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c7bc7ee513e48407e6d572f312c88acd.pdf?productCode=C412837",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-25",
+   "sha256": "e1583633ca884b2fb7f09568d78ed227790cba249654f87e8dd8a2c454a1b0c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.035,
+   "cond": "ICC2, dynamic operating current, industrial: max 35 mA",
+   "src": "ds",
+   "loc": "p. 4, power supply characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed for the current: cycling at the highest rate 30 mA, 35 mA industrial; one access per microsecond 20 mA, 25 mA industrial. The first page gives 65 mW as typical.",
+   "used": "the industrial maximum at the highest rate."
+  }
+ ]
+}

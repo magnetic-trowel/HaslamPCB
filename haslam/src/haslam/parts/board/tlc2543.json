@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLC2543",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)TLC2543(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlc2543.pdf",
+   "revision": "SLAS079F, December 1993, revised November 2001",
+   "retrieved": "2026-12-25",
+   "sha256": "4f0ece16b966081bdf07462d31e483f7b374febc8a56b5ec62b381edce445625"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "typ": 5,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4, operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "ICC, operating, CS at 0 V: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "ICC, operating, CS at 0 V: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ }
+}

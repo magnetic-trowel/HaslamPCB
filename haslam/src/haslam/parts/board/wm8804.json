@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "WM8804",
+ "manufacturer": "Wolfson (Cirrus Logic)",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)WM8804",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://statics.cirrus.com/pubs/proDatasheet/WM8804_v4.5.pdf",
+   "revision": "Production Data, Rev 4.5, March 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "82db1db81701c4b9bd50ae31ae0daa48f9c14050ff66cffc8fe6cddc735a34d3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "DVDD and PVDD",
+   "src": "ds",
+   "loc": "p. 6, RECOMMENDED OPERATING CONDITIONS"
+  },
+  "supply_A": {
+   "typ": 0.0166,
+   "cond": "computed: DVDD 14.9 mA + PVDD 1.7 mA at 3.3 V (typical only)",
+   "src": "ds",
+   "loc": "p. 6, SUPPLY CURRENT",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.0166,
+   "cond": "the nominal state again: both supplies running; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 6, SUPPLY CURRENT",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Two supplies, DVDD and PVDD, within 0.3 V of each other.",
+   "used": "their sum"
+  }
+ ]
+}

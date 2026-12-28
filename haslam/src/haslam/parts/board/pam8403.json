@@ -1,0 +1,68 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM8403",
+ "manufacturer": "Diodes Incorporated",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)PAM8403",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f00982c1fe3220fb8acf9957f6c82bba.pdf",
+   "revision": "DS36439 Rev. 2 - 3",
+   "retrieved": "2026-12-25",
+   "sha256": "9d853d04cace827e5349bd89cbf412292b855089669c7910cf0c062940c735b1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 0.016,
+   "cond": "quiescent, both channels, VDD = 5 V, no load (typical only)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 110,
+   "cond": "SOP-16",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 23,
+   "cond": "SOP-16; face not stated",
+   "src": "ds",
+   "loc": "p. 3, Thermal Information"
+  },
+  "supply_max_A": {
+   "typ": 1.542,
+   "cond": "2 x 3.2 W into 4 ohm (THD+N 10 %, 5 V) / (efficiency 83 % x 5 V)",
+   "src": "ds",
+   "loc": "p. 4, Electrical Characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current follows the output power. ",
+   "used": "no signal as nominal, the rated output power as the high end"
+  }
+ ],
+ "notes": [
+  "Other makers sell the same number; their limits may differ.",
+  "The sheet is stamped not recommended for new designs."
+ ]
+}

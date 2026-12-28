@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT24C32D",
+ "manufacturer": "Microchip (Atmel)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT24C32D?(?![A-Z0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6de020398ba6445484b537e53e124b8b.pdf?productCode=C60583",
+   "revision": "8717B-SEEPR, 6/10",
+   "retrieved": "2026-12-25",
+   "sha256": "76d3077e3392f9ed03462b562ccc9671a846d01d011e59a27a5547603b719a2f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "ICC, read at 400 kHz, VCC = 5 V: typ 0.4 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "ICC, write, VCC = 5 V: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Reading and writing are printed typical and maximum; the standby current is a few microamperes at most.",
+   "used": "reading, typ, as nominal, the maximum of writing as the high end."
+  }
+ ]
+}

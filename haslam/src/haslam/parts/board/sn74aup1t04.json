@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74AUP1T04",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN)?74AUP1T04(?![0-9])",
+ "summary": "SN74AUP1T04: single inverter, low-voltage input levels (level translation).",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74aup1t04.pdf",
+   "revision": "SCES800 - APRIL 2010",
+   "retrieved": "2026-12-25",
+   "sha256": "c41789672347269d7f1647d193aa262cc872bcfb9ef487d15829ab454a9bf008"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 0.5,
+   "cond": "ICC, static, VI = 3.6 V or GND, IO = 0, VCC = 2.3 to 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 1.5,
+   "cond": "Ci, VI = VCC or GND, VCC = 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 5.0,
+   "cond": "Cpd, VCC = 3.3 V, f = 10 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 7, read by hand from the page"
+  },
+  "output_low_V": {
+   "max": 0.44,
+   "cond": "VOL at VCC = 3 V, IOL = 4 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

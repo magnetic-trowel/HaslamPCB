@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PCA9539",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "function": "port expander",
+ "status": "board record",
+ "match": "PCA9539A?R?(?![0-9])",
+ "summary": "PCA9539: 16-bit I2C port expander with interrupt and reset.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PCA9539_PCA9539R.pdf",
+   "revision": "Rev. 9.1 - 10 October 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "fa0a0fd5631aa0beaf0135cdec5b6eb14c97db63436dd20dc75acf3d3a8669c0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "VDD supply voltage",
+   "src": "ds",
+   "loc": "p. 18, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.000135,
+   "cond": "IDD, operating, VDD = 5.5 V, no load, fSCL = 100 kHz, I/O = inputs",
+   "src": "ds",
+   "loc": "p. 18, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "IDD, operating, VDD = 5.5 V, no load, fSCL = 100 kHz, I/O = inputs",
+   "src": "ds",
+   "loc": "p. 18, limiting values"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Texas Instruments also sells a part under this type number, with its own data sheet and figures.",
+   "used": "the sheet of NXP"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC2C64A",
+ "manufacturer": "AMD (Xilinx)",
+ "class": "ic",
+ "status": "board record",
+ "match": "XC2C64A(?!\\d)",
+ "summary": "CPLD, 64 macrocells, 1.8 V core",
+ "family": "AMD CoolRunner-II",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://atta.szlcsc.com/upload/public/pdf/source/20240403/7F542EA0E83C1445818EA24B5684F485.pdf",
+   "revision": "DS311 (v2.2) March 8, 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "b4363d3f08048ef30a7a6b505146c07292a2c6945f568d033bc71adc913ffad2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0037,
+   "cond": "running at 50 MHz, typical, 16-bit counter in every function block, 25 C, no output load: typ 3.7 mA",
+   "src": "ds",
+   "loc": "p. 2, Table 2"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "cond": "running at 25 MHz, typical, 16-bit counter in every function block, 25 C, no output load: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 2, Table 2"
+  },
+  "supply_max_A": {
+   "typ": 0.01777,
+   "cond": "running at 240 MHz, the fastest clock of the table, typical, 16-bit counter in every function block, 25 C, no output load: typ 17.77 mA",
+   "src": "ds",
+   "loc": "p. 2, Table 2"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current is proportional to the clock (17.77 mA at 240 MHz) and near zero without one; the clock is not known from the board text.",
+   "used": "50 MHz as the nominal value, for which the sheet also prints a maximum of 5 mA; the slowest and the fastest printed clock as the two ends."
+  }
+ ]
+}

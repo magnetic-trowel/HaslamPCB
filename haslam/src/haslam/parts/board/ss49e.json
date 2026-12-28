@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SS49E",
+ "manufacturer": "Honeywell",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SS49E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2163778e3c087167e9fba0a039303121.pdf?productCode=C85697",
+   "revision": "2015 edition, no revision printed",
+   "retrieved": "2026-12-25",
+   "sha256": "c1320da330bc74ff97f6473dbc48433acc33e9deb42e19f1da9a64bc4185dd05"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "max": 0.01,
+   "cond": "supply current, 25 C: typ 6 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "supply current, 25 C: max 10 mA",
+   "src": "ds",
+   "loc": "p. 3, specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One state is printed, 6 mA typ, 10 mA max at 25 C. The output load comes on top.",
+   "used": "the printed typical and maximum."
+  }
+ ]
+}

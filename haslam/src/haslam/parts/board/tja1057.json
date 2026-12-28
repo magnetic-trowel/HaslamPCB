@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1057",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "can",
+ "status": "board record",
+ "match": "TJA1057(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1057.pdf",
+   "revision": "Rev. 8.1, 2 March 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "65a502b18c2f52f77f4bf2a93c860698ab73b996e47b652c9022021173ff9543"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "supply_A": {
+   "typ": 0.045,
+   "cond": "ICC, normal mode, dominant, VTXD = 0 V: typ 45 mA",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.005,
+   "cond": "ICC, normal mode, recessive: typ 5 mA",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.07,
+   "cond": "ICC, normal mode, dominant, VTXD = 0 V: max 70 mA",
+   "src": "ds",
+   "loc": "p. 9, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Dominant 45 mA typ, 70 mA max, recessive 5 mA typ; with the bus shorted up to 110 mA.",
+   "used": "dominant as nominal and maximum, recessive as the low end."
+  }
+ ]
+}

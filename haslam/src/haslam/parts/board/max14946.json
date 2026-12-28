@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX14946",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX14946(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cabb8d9a3a9eda708ec2c33df6642fab.pdf?productCode=C1121858",
+   "revision": "19-7655, Rev 2, 10/17",
+   "retrieved": "2026-12-25",
+   "sha256": "021ee07365c89a6586d4de02a45b76052738f71e0ce7de941288f788f000957b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.011,
+   "cond": "computed: 4.7 mA + 6.3 mA, IDDA at 5 V + IDDB at 5 V, driver on, no bus load, typical",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.048,
+   "cond": "computed: 11 mA typ without a bus load plus the bus current of the driver, output voltage at least 2 V into 54 ohm (p. 4) = 37.0 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two isolated supplies; the values are the sum of both with the driver on and no bus load. The power taken from the transformer driver for the isolated side comes on top. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 2 V (p. 4), 37.0 mA, so the high end is a lower bound.",
+   "used": "driver on without a bus load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

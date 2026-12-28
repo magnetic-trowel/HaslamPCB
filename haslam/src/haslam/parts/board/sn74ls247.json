@@ -1,0 +1,60 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS247",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS247(?![0-9])",
+ "summary": "SN74LS247: BCD to seven-segment decoder, open-collector outputs.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls247.pdf",
+   "revision": "Revised March 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "649feb37dfb15b190daf1d605e266bb7954e75b5e2e9c56e298d04e285e09dea"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.007,
+   "cond": "ICC, VCC = MAX, outputs open, all inputs at 4.5 V, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.013,
+   "cond": "ICC, VCC = MAX, outputs open, all inputs at 4.5 V",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "output_voltage_max_V": {
+   "max": 15.0,
+   "cond": "off-state output voltage, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "max": 100.0,
+   "cond": "turn-on and turn-off time, A to segment, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 9, read by hand from the page"
+  }
+ }
+}

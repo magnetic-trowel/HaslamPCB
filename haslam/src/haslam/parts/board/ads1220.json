@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS1220",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS1220(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+   "revision": "SBAS501D, May 2013, revised May 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "04750dca978c823b35872989a1d54cab2111eb0165a7b17cbf2e696ed5b18604"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "AVDD (unipolar) and DVDD",
+   "src": "ds",
+   "loc": "p. 6, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.000415,
+   "cond": "computed: IAVDD normal mode, gain 1 to 16, 340 uA typ + IDVDD normal mode 75 uA typ, AVDD = DVDD = 3.3 V",
+   "src": "ds",
+   "loc": "p. 8, POWER SUPPLY",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00012,
+   "cond": "computed: duty-cycle mode, PGA disabled: IAVDD 65 uA typ + IDVDD 55 uA typ",
+   "src": "ds",
+   "loc": "p. 8, POWER SUPPLY",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.000985,
+   "cond": "computed: turbo mode, gain 64 or 128: IAVDD 890 uA typ + IDVDD 95 uA typ",
+   "src": "ds",
+   "loc": "p. 8, POWER SUPPLY",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, analog and digital. In normal mode with gain 1 to 16 the maxima are 490 uA and 110 uA. The excitation current sources are off in these numbers.",
+   "used": "the sum of both supplies: duty-cycle mode as the low end, normal mode as nominal, turbo mode with the highest gain as the high end."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FM24CL16B",
+ "manufacturer": "Cypress",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "FM24CL16B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d734520a87224d6aa97366ceba686fa3.pdf?productCode=C31082",
+   "revision": "001-84456 Rev. *G",
+   "retrieved": "2026-12-25",
+   "sha256": "21bd44e8f5d068bbfd6c8999c87b04efea350f2848ed087d8e8e5d329ebff72e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.65,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 9, DC electrical characteristics"
+  },
+  "supply_A": {
+   "max": 0.00017,
+   "cond": "IDD average current, SCL toggling, 400 kHz: max 170 uA",
+   "src": "ds",
+   "loc": "p. 9, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "IDD average current, SCL toggling, 1 MHz: max 300 uA",
+   "src": "ds",
+   "loc": "p. 9, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: 100 uA at 100 kHz, 170 uA at 400 kHz, 300 uA at 1 MHz; standby 3 uA typ.",
+   "used": "the 400 kHz maximum for the nominal state, the 1 MHz maximum as the high end."
+  }
+ ]
+}

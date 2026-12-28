@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RV-8564-C3",
+ "manufacturer": "Micro Crystal",
+ "class": "ic",
+ "function": "rtc",
+ "status": "board record",
+ "match": "RV-?8564(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.microcrystal.com/fileadmin/Media/Products/RTC/App.Manual/RV-8564-C3_App-Manual.pdf",
+   "revision": "Rev. 2.3, November 2025, application manual",
+   "retrieved": "2026-12-25",
+   "sha256": "47ab482275f5b16acab82fa0eb687e7a3347630c77a5130cc61bf8f6b28774ed"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 2.5e-07,
+   "max": 5e-07,
+   "cond": "IDD, timekeeping, interface inactive, CLKOUT disabled, VDD = 3.0 V, 25 C: typ 250 nA, max 500 nA",
+   "src": "ds",
+   "loc": "p. 40, operating parameters"
+  },
+  "supply_max_A": {
+   "max": 0.0008,
+   "cond": "IDD, interface active, fSCL = 400 kHz: max 800 uA",
+   "src": "ds",
+   "loc": "p. 40, operating parameters"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Time keeping without bus traffic 250 nA typ, 500 nA max at 25 C; 200 uA max with the bus at 100 kHz, 800 uA max at 400 kHz; the clock output adds about 1 uA.",
+   "used": "time keeping as nominal, bus traffic at 400 kHz as the high end."
+  }
+ ]
+}

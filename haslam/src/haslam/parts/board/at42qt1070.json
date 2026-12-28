@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT42QT1070",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AT42QT1070(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9385f211349942f5bc285065fa6fae43.pdf?productCode=C461610",
+   "revision": "9596C, 05/2013",
+   "retrieved": "2026-12-25",
+   "sha256": "c5342032750ad22faecb787a96b4ef4896ee013472025613b28d429ca25cc5d8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000906,
+   "cond": "Idd, LP mode 0, 8 ms, 3.3 V: typ 906 uA",
+   "src": "ds",
+   "loc": "p. 23, section 6.4"
+  },
+  "supply_min_A": {
+   "typ": 0.000434,
+   "cond": "Idd, LP mode 6, 48 ms, 3.3 V: typ 434 uA",
+   "src": "ds",
+   "loc": "p. 23, section 6.4"
+  },
+  "supply_max_A": {
+   "typ": 0.001744,
+   "cond": "Idd, LP mode 0, 8 ms, 5 V: typ 1744 uA",
+   "src": "ds",
+   "loc": "p. 23, section 6.4"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "By supply voltage and low-power setting, typical: measuring every 8 ms 1744 uA at 5 V, 906 uA at 3.3 V, 442 uA at 1.8 V; every 48 ms 1089, 434 and 211 uA; longer pauses take less. No maximum is printed.",
+   "used": "every 8 ms at 3.3 V as nominal, at 5 V as the high end, every 48 ms at 3.3 V as the low end."
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "24LC00",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "24LC00(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/97b077fded884bdbadd590cf6a97ad0a.pdf?productCode=C5451",
+   "revision": "DS21178H",
+   "retrieved": "2026-12-25",
+   "sha256": "be7b4bb5f94e99ea9e5b6a5e8d7bf18e62b445128f3d063488048aa62928ce2d"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.001,
+   "cond": "ICC read, 400 kHz, 5.5 V: max 1 mA",
+   "src": "ds",
+   "loc": "p. 2, table 1-1"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "ICC write, 400 kHz, 5.5 V: max 2 mA",
+   "src": "ds",
+   "loc": "p. 2, table 1-1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: writing 2 mA, reading 1 mA, at 5.5 V and 400 kHz; standby 1 uA.",
+   "used": "reading as nominal, writing as the high end."
+  }
+ ]
+}

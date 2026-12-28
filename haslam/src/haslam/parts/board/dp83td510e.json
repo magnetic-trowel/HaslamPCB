@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP83TD510E",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "DP83TD510E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dp83td510e.pdf",
+   "revision": "SNLS656D, August 2020, revised December 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "6f89632ea67debc3572f7ef562f088f4b6dd316a7ba8e5adf374f32873202e14"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0255,
+   "cond": "computed: 22 mA + 3.5 mA, AVDD 3.3 V + DVDD 1.0 V, full traffic, 2.4 V level, typ",
+   "src": "ds",
+   "loc": "p. 9, power consumption",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.039,
+   "cond": "computed: 32 mA + 7 mA, AVDD 3.3 V + DVDD 1.0 V, full traffic, 2.4 V level, maxima",
+   "src": "ds",
+   "loc": "p. 9, power consumption",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Full traffic with 3.3 V analog and 1.0 V digital supply, 2.4 V transmit level: 22 mA + 3.5 mA typ, 32 mA + 7 mA max. With a 1.8 V analog supply and the 1 V level 16 mA + 3.5 mA typ.",
+   "used": "the 2.4 V level as nominal and maximum."
+  }
+ ]
+}

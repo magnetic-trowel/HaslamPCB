@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS138",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS138(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls138.pdf",
+   "revision": "SN54LS138, SN54S138, SN74LS138, SN74S138A data sheet (SDLS014), December 1972, revised March 1988",
+   "retrieved": "2026-12-24",
+   "sha256": "60899545f4170b838288c94271a0937d0b6fc7f29f03d36c57ca6ea1a374ff9b"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5,
+   "max": 5.25,
+   "cond": "VCC supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions, SN74LS column"
+  },
+  "supply_A": {
+   "typ": 0.0063,
+   "cond": "ICC, VCC = MAX, outputs enabled and open: typ 6.3 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, VCC = MAX, outputs enabled and open: max 10 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics, SN74LS column"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet gives the static supply current of the whole package only, no switching-current figure. ",
+   "used": "the typical value as nominal and the maximum as the high end; the evaluator takes the low end as a third of the nominal value"
+  }
+ ]
+}

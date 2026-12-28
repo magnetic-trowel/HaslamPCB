@@ -1,0 +1,126 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "URB2405S-6WR3",
+ "manufacturer": "Mornsun",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)URB2405S-6WR3(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "isolated regulated DC-DC module, 6 W, 4:1 input, SIP8",
+ "family": "Mornsun URB_S-6WR3",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.mornsun-power.com/public/uploads/pdf/URB_S-6WR3.pdf",
+   "revision": "2025.12.05-B/0",
+   "retrieved": "2026-12-25",
+   "sha256": "86e356987215754d812ccab91183bc9d8172558beb5f6b72ef78d7d8bbad2b07"
+  }
+ ],
+ "params": {
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "iout_max_A": {
+   "max": 1.2,
+   "cond": "rated output current: max 1200 mA",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "efficiency_full_load_pct": {
+   "min": 80.0,
+   "typ": 82.0,
+   "cond": "full load, nominal input",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "cout_max_uF": {
+   "max": 1000.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "ripple_mV": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "peak to peak, 20 MHz bandwidth, 5 to 100 % load",
+   "src": "ds",
+   "loc": "p. 2, Output Specifications"
+  },
+  "isolation_kV": {
+   "min": 1.6,
+   "cond": "DC, input to output, 1 minute: min 1600 V",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "isolation_capacitance_pF": {
+   "typ": 1000.0,
+   "cond": "input to output, 100 kHz, 0.1 V",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "pulse width modulation, full load",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "ambient_max_C": {
+   "max": 105.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, General Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 12000.0,
+   "cond": "no load, nominal input: typ 5 mA, max 12 mA",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "input_full_load_A": {
+   "typ": 0.305,
+   "max": 0.313,
+   "cond": "full load, nominal input: typ 305 mA, max 313 mA",
+   "src": "ds",
+   "loc": "p. 1, Input Specifications"
+  },
+  "vin_min_V": {
+   "min": 9.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  },
+  "vin_max_V": {
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Selection Guide"
+  }
+ },
+ "package": {
+  "name": "SIP8 22x9.5x12mm",
+  "body_mm": [
+   22.0,
+   9.5,
+   12.0
+  ],
+  "pins": {
+   "1": "VIN-",
+   "2": "VIN+",
+   "3": "CTRL",
+   "5": "NC",
+   "6": "VOUT+",
+   "7": "VOUT-",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 2, Mechanical Specifications (pins: p. 5)"
+ },
+ "notes": [
+  "Below half load the switching frequency falls."
+ ]
+}

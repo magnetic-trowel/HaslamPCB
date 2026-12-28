@@ -1,0 +1,118 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "V7803-1000",
+ "manufacturer": "CUI Inc",
+ "class": "controller",
+ "status": "board record",
+ "match": "(?i)V7803-1000R?(?![A-Z\\d]|[-/][A-MO-Z])",
+ "summary": "non-isolated step-down module, pins of a 78xx",
+ "family": "CUI V78-1000",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.belfuse.com/media/datasheets/products/power-supplies/V78-1000.pdf",
+   "revision": "01/12/2024",
+   "retrieved": "2026-12-25",
+   "sha256": "ac3c8b2a989e0fc811bb00c683fc7a417ffb9e170dcb8b627c2384860eae2f8b"
+  }
+ ],
+ "params": {
+  "clock_kHz": {
+   "min": 280.0,
+   "typ": 330.0,
+   "max": 450.0,
+   "cond": "full load, input voltage range",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient range from -40 C, with derating",
+   "src": "ds",
+   "loc": "p. 2, Environmental"
+  },
+  "case_max_C": {
+   "max": 100.0,
+   "cond": "largest case temperature",
+   "src": "ds",
+   "loc": "p. 2, Environmental"
+  },
+  "cout_max_uF": {
+   "max": 1000.0,
+   "cond": "largest capacitive load",
+   "src": "ds",
+   "loc": "p. 2, Output"
+  },
+  "vin_min_V": {
+   "min": 4.75,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vin_max_V": {
+   "max": 28.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "nominal output",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current: max 1000 mA",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "efficiency_vin_min_pct": {
+   "typ": 90.0,
+   "cond": "full load, lowest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "efficiency_vin_max_pct": {
+   "typ": 83.0,
+   "cond": "full load, highest input voltage",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  },
+  "ripple_mV": {
+   "max": 35.0,
+   "cond": "peak to peak, 20 MHz bandwidth",
+   "src": "ds",
+   "loc": "p. 1, Model"
+  }
+ },
+ "package": {
+  "name": "SIP3 11.5x9x17.5mm",
+  "body_mm": [
+   11.5,
+   9.0,
+   17.5
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 3, Mechanical"
+ },
+ "gaps": [
+  {
+   "key": "isolation_kV",
+   "reason": "The sheet states no isolation: input and output share the ground pin."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The sheet states no input current without load."
+  }
+ ],
+ "notes": [
+  "The maker marks the part discontinued."
+ ]
+}

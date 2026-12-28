@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ICM7555",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)ICM7555",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/ICM7555.pdf",
+   "revision": "Rev. 02, 3 August 2009",
+   "retrieved": "2026-12-25",
+   "sha256": "59034590f6dbad55a2d44f3a35a91622566fb09bfaacc03e18912684248ac173"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 16,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, Characteristics"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "IDD, VDD = 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4, Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0002,
+   "cond": "IDD, VDD = 3 V, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 4, Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VDD = 16 V: 180 uA typ, 300 uA max.",
+   "used": "the 3 V row"
+  }
+ ]
+}

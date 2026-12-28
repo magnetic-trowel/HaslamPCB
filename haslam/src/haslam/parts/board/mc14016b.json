@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC14016B",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(MC|NLV)14016B?(?![0-9U])",
+ "summary": "MC14016B: quad bilateral switch.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc14016b-d.pdf",
+   "revision": "October, 2022 - Rev. 12",
+   "retrieved": "2026-12-25",
+   "sha256": "b3d304988c8add3a84c9d8cb4b0b8f9257592ad1cfaf2c9d57f27b7533a6b2e9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 18.0,
+   "cond": "supply voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "supply_abs_max_V": {
+   "max": 18.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 0.0005,
+   "max": 0.25,
+   "cond": "IDD, static, VDD = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "propagation_delay_ns": {
+   "typ": 15.0,
+   "max": 45.0,
+   "cond": "tPHL, tPLH, Vin to Vout, VDD = 5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ }
+}

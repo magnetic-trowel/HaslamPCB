@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SCD40",
+ "manufacturer": "Sensirion",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "SCD40(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://sensirion.com/media/documents/48C4B7FB/64C134E7/Sensirion_SCD4x_Datasheet.pdf",
+   "revision": "Version 1.5, July 2023",
+   "retrieved": "2026-12-24",
+   "sha256": "618d5222e3b07dd0d157f171bf846dc3f76512139f46cbdf0248aac71dc9cb93"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "supply voltage DC, typical 3.3 or 5.0 V",
+   "src": "ds",
+   "loc": "p. 4, Table 4 SCD4x electrical specifications"
+  },
+  "supply_A": {
+   "typ": 0.015,
+   "cond": "Average supply current, periodic measurement mode, one measurement every 5 s, VDD = 3.3 V",
+   "src": "ds",
+   "loc": "p. 4, Table 4 SCD4x electrical specifications"
+  },
+  "supply_max_A": {
+   "typ": 0.175,
+   "max": 0.205,
+   "cond": "peak supply current (sustained) while the infrared source is on, VDD = 3.3 V: typ 175 mA, max 205 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 4 SCD4x electrical specifications"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Both currents depend on the supply voltage and the measurement mode: at VDD = 5 V the average is 11 mA typ / 13 mA max and the peak 115 / 137 mA; low-power periodic mode (one measurement per 30 s) 3.2 mA typ / 3.5 mA max at 3.3 V; single shot (SCD41 only, one per 5 min) 0.45 mA typ / 0.5 mA max.",
+   "used": "the 3.3 V figures in the 5 s periodic mode (the larger average); the peak as the high end."
+  }
+ ]
+}

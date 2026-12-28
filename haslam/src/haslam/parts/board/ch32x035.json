@@ -1,0 +1,56 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CH32X035/CH32X033",
+ "manufacturer": "WCH (Nanjing Qinheng Microelectronics)",
+ "class": "mcu",
+ "status": "board record",
+ "match": "CH32X03[35]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2de8c5fa0d5ee2f0b9ab06a046df6bd7.pdf",
+   "revision": "V2.2",
+   "retrieved": "2026-12-25",
+   "sha256": "147f0d22d0738729f7b5288e933806df3b31c624ff0ea157c2bb709cd3841498"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0042,
+   "cond": "run mode from Flash, internal oscillator, 48 MHz, all peripherals enabled, VDD = 3.3 V: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 25, run mode, table 3-6 of the Chinese edition"
+  },
+  "supply_min_A": {
+   "typ": 0.003,
+   "cond": "run mode from Flash, internal oscillator, 48 MHz, all peripherals disabled, VDD = 3.3 V: typ 3.0 mA",
+   "src": "ds",
+   "loc": "p. 25, run mode, table 3-6 of the Chinese edition"
+  },
+  "supply_max_A": {
+   "typ": 0.0042,
+   "cond": "run mode from Flash, internal oscillator, 48 MHz, all peripherals enabled, VDD = 3.3 V: typ 4.2 mA",
+   "src": "ds",
+   "loc": "p. 25, run mode, table 3-6 of the Chinese edition"
+  },
+  "rise_time_ns": {
+   "max": 6.0,
+   "cond": "output rise time of the PA pins, 50 pF, VDD 4.0 to 5.5 V: max 6 ns",
+   "src": "ds",
+   "loc": "p. 27, I/O AC characteristics, tr(IO)out"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints typical values only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Peripherals disabled as the low end, all enabled as the nominal value and as the busiest state, at the highest clock; no larger value is printed."
+  }
+ ]
+}

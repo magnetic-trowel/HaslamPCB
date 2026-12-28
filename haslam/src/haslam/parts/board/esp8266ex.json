@@ -1,0 +1,66 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP8266EX",
+ "manufacturer": "Espressif Systems",
+ "class": "ic",
+ "status": "board record",
+ "match": "ESP8266(EX)?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://documentation.espressif.com/0a-esp8266ex_datasheet_en.pdf",
+   "revision": "Version 7.1, November 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "3a038e2fd3040ad06d95d41b16afc8292090339e9f8e728ce46a83db439cecf1"
+  },
+  {
+   "id": "ds2",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bb52afb9b0bdd84eff3377bbb6814e0f.pdf",
+   "revision": "ESP-12F (ESP8266MOD) data sheet Version V1 (LCSC-hosted copy of the Ai-Thinker document)",
+   "retrieved": "2026-12-24",
+   "sha256": "c6159c24ed91d4b8d62215c337df8eedc2045296b099f4f724f281cd62fc221e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "working voltage",
+   "src": "ds",
+   "loc": "p. 24, Table 5-1"
+  },
+  "supply_min_A": {
+   "typ": 0.015,
+   "cond": "modem-sleep, CPU working, radio off: 15 mA",
+   "src": "ds",
+   "loc": "p. 16, Table 3-4"
+  },
+  "supply_A": {
+   "typ": 0.056,
+   "cond": "Rx 802.11g and 802.11n, 1024 bytes packet length, 3.0 V, 25 C: typ 56 mA",
+   "src": "ds",
+   "loc": "p. 25, Table 5-3"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "continuous transmission: peak 500 mA, as the ESP-12F data sheet prints it for a module with the same ESP8266EX",
+   "src": "ds2",
+   "loc": "ESP-12F data sheet p. 6, feature table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The transmit figures are at a 50 % duty cycle; the table on p. 7 gives an average operating current of 80 mA without conditions. The flash chip next to the ESP8266EX is not included. The own sheet: Tx 802.11b, CCK 11 Mbps, +17 dBm, 50 % duty cycle: typ 170 mA (p. 25, Table 5-3). The own sheet prints transmission as an average over the duty cycle; the peak within a packet is that of the ESP-12F sheet, whose module carries the same chip. The ESP-07S and ESP-12S sheets print 500 mA too, the ESP-01S sheet 300 mA.",
+   "used": "CPU only as the low end, receiving as nominal, the transmit peak as the high end."
+  }
+ ]
+}

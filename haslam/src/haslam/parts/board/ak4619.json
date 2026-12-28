@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AK4619VN",
+ "manufacturer": "AKM",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)AK4619",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c24d7a410fb0c70a3bd759eab9c26453.pdf",
+   "revision": "200900082-E-00, 2021/06",
+   "retrieved": "2026-12-25",
+   "sha256": "ff9e341162801d7da28f65ef6ea7ca7688aeae3465a5e420b99df21b7066c21a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3,
+   "max": 3.6,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 9, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.03,
+   "cond": "computed: normal operation at 192 kHz, AVDD 20 mA + TVDD 10 mA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 12, Power Supplies",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.05,
+   "cond": "computed: normal operation at 192 kHz, AVDD 30 mA + TVDD 20 mA, maxima",
+   "src": "ds",
+   "loc": "p. 12, Power Supplies",
+   "method": "computed"
+  }
+ }
+}

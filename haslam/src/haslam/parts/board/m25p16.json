@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M25P16-VMN6",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "(?i)M25P16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/835e316723a4e6eb52f64b9c50bee61e.pdf",
+   "revision": "Rev. I 4/15 EN",
+   "retrieved": "2026-12-25",
+   "sha256": "cd877ba6bf01c2d72d4713f1343dba5b0f90b92afe5a938ebb1072bb071a15b0"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 37, operating conditions"
+  },
+  "supply_A": {
+   "max": 0.008,
+   "cond": "ICC3, read at 75 MHz: max 8 mA",
+   "src": "ds",
+   "loc": "p. 38, electrical characteristics"
+  },
+  "supply_min_A": {
+   "max": 5e-05,
+   "cond": "ICC1, standby, grade 6: max 50 uA",
+   "src": "ds",
+   "loc": "p. 38, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.015,
+   "cond": "ICC4 to ICC7, program, write or erase: max 15 mA; read at 75 MHz 8 mA",
+   "src": "ds",
+   "loc": "p. 38, electrical characteristics"
+  }
+ }
+}

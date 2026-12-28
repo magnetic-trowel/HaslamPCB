@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN65LVDT14",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "SN65LVDT14(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn65lvdt14.pdf",
+   "revision": "SLLS530C, April 2002, revised February 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "03c706fa7aacda22ee491cec63490009f909b0017b0aa32914e1e8bda0258bc1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.025,
+   "cond": "ICC, driver RL = 100 ohm: max 25 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed, 25 mA with the driver into 100 ohm and the receivers driven.",
+   "used": "that maximum."
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISM330DHCX",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "ISM330DHCX",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0e16a8ff6bc8a98dd59b129dad85c3bd.pdf",
+   "revision": "DS13012 Rev 7",
+   "retrieved": "2026-12-24",
+   "sha256": "4ebd304610da62f31775389ee3ce1a98f596b1331114959e9e052b3f602de8fa"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0012,
+   "cond": "gyroscope and accelerometer, high-performance mode: typ 1.2 mA",
+   "src": "ds",
+   "loc": "p. 13, Table 3"
+  },
+  "supply_min_A": {
+   "typ": 0.00036,
+   "cond": "accelerometer alone, high-performance mode: typ 360 uA",
+   "src": "ds",
+   "loc": "p. 13, Table 3"
+  },
+  "supply_max_A": {
+   "max": 0.0015,
+   "cond": "gyroscope and accelerometer, high-performance mode: max 1.5 mA",
+   "src": "ds",
+   "loc": "p. 13, Table 3"
+  }
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HD3SS215",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "HD3SS215(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/hd3ss215.pdf",
+   "revision": "SLAS971E, May 2014, revised December 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "32cee160df09d2c41472f33a6009acdb808e527724eb17913b73fb74844acc42"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0025,
+   "cond": "IDD, VDD = 3.6 V, outputs floating: typ 2.5 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0032,
+   "cond": "IDD, VDD = 3.6 V, outputs floating: max 3.2 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "2.5 mA typ, 3.2 mA max with the outputs floating; the signal current passes through the switch.",
+   "used": "active."
+  }
+ ]
+}

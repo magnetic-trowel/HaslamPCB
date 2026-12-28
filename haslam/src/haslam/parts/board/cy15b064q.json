@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CY15B064Q",
+ "manufacturer": "Infineon (Cypress)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "CY15B064Q",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1bf6d381392a1b9b482c902f8db3ea87.pdf?productCode=C22442778",
+   "revision": "Rev. *D, November 20, 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "0279b4621558bfff8c22e9a8c92398791a3dbfbba0408543aabf9cdeb640253c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.003,
+   "cond": "IDD, SCK toggling at 16 MHz: max 3.0 mA",
+   "src": "ds",
+   "loc": "p. 12, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: 3 mA at 16 MHz, 0.3 mA at 1 MHz; standby 6 uA; the current grows with the clock; the output load is not in it.",
+   "used": "16 MHz as nominal and maximum."
+  }
+ ]
+}

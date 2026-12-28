@@ -1,0 +1,61 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS124S08",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "ADS124S0[68](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads124s08.pdf",
+   "revision": "SBAS660C, August 2016, revised June 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "663d92a4a90afa2655b41b9504461ff751943f2660f03f9e7abb168a780cdf32"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.25,
+   "cond": "AVDD to AVSS",
+   "src": "ds",
+   "loc": "p. 8, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00053,
+   "cond": "computed: conversion mode: AVDD with PGA on, gain 1 or 2, 120 uA typ + internal reference 185 uA typ + DVDD and IOVDD 225 uA typ, all at 3.3 V",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.00031,
+   "cond": "computed: conversion mode, PGA bypassed, external reference: AVDD 85 uA typ + DVDD and IOVDD, internal oscillator, 225 uA typ",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics (continued)",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00076,
+   "cond": "computed: conversion mode: AVDD with PGA on, gain 16 or 32, 180 uA max + internal reference 280 uA max + DVDD and IOVDD 300 uA max",
+   "src": "ds",
+   "loc": "p. 13, Electrical Characteristics (continued)",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, analog and digital. Reference buffers, bias and excitation current sources add their own rows.",
+   "used": "the sum of both supplies, internal reference on for nominal and high end."
+  }
+ ]
+}

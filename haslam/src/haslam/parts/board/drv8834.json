@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV8834",
+ "manufacturer": "Texas Instruments",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)DRV8834",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv8834.pdf",
+   "revision": "SLVSB19D, February 2012, revised March 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "6aa0dcd262378f4d4bf71c8f8c85472d79495fd51e4cf59e2e6c4f8868d924a5"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 10.8,
+   "cond": "VM recommended (abs max 11.8 V)",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.0024,
+   "cond": "VM operating supply current, VM = 5 V, excluding winding current, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "VM operating supply current, VM = 5 V, excluding winding current, TA = 25 C",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "continuous rms or dc output current per bridge",
+   "src": "ds",
+   "loc": "p. 5, 7.3 Recommended Operating Conditions"
+  },
+  "switch_high_side_mohm": {
+   "typ": 160,
+   "max": 250,
+   "cond": "VM = 5 V, IO = 500 mA, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 145,
+   "max": 240,
+   "cond": "VM = 5 V, IO = 500 mA, TJ = 25 C",
+   "src": "ds",
+   "loc": "p. 7, 7.5 Electrical Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 11.8,
+   "cond": "VM supply pin absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "operating junction temperature, absolute maximum",
+   "src": "ds",
+   "loc": "p. 5, 7.1 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.2,
+   "cond": "PWP (HTSSOP), 24 pins; RGE (VQFN), 24 pins: 35.1",
+   "src": "ds",
+   "loc": "p. 6, 7.4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.9,
+   "cond": "junction to case bottom (thermal pad), PWP; RGE 4",
+   "src": "ds",
+   "loc": "p. 6, 7.4 Thermal Information"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VM pin too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  }
+ ]
+}

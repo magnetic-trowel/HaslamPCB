@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HT42B534-2",
+ "manufacturer": "Holtek",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "HT42B534(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.holtek.com.tw/webapi/11842/HT42B534-xv130.pdf",
+   "revision": "Rev. 1.30, June 09, 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "1e207f36c58d9e25ab19368275b6ddac1b5742cc8a4a2b12ea8a30ce9ebba869"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.016,
+   "max": 0.02,
+   "cond": "IDD, operating current, 5 V: typ 16 mA",
+   "src": "ds",
+   "loc": "p. 6, D.C characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "IDD, operating current, 5 V: max 20 mA",
+   "src": "ds",
+   "loc": "p. 6, D.C characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "In operation 16 mA typ, 20 mA max at 5 V without a load on the pins; suspended 360 uA.",
+   "used": "in operation."
+  }
+ ]
+}

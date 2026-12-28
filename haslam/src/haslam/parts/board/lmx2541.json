@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2541",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2541(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2541.pdf",
+   "revision": "SNOSB31J, July 2009, revised December 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "1920591370682aaeb31e769348cda9cfeae936875435f02b41b56a6bca53fcc9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.17,
+   "cond": "ICC, all blocks enabled, VCO_DIV > 1: typ 170 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.072,
+   "cond": "IPLL, external VCO mode: typ 72 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.204,
+   "cond": "ICC, all blocks enabled, VCO_DIV > 1: max 204 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "All blocks on 170 mA typ, 204 mA max with the VCO divider, 130 mA without it; divider only 84 mA, external VCO 72 mA.",
+   "used": "all blocks with the divider as nominal and maximum, external VCO as the low end."
+  }
+ ]
+}

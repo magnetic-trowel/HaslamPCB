@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMX2582",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "LMX2582",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmx2582.pdf",
+   "revision": "SNAS680E, December 2015, revised August 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "f147c216dfa94837afe47b6c84dc03c1080f3f789b3d262892ffdb6bce0ccc93"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.25,
+   "cond": "ICC, single 5.4 GHz output, 0 dBm: typ 250 mA",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.25,
+   "cond": "ICC, single 5.4 GHz output, 0 dBm: typ 250 mA, the busiest state printed",
+   "src": "ds",
+   "loc": "p. 7, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "One output at 5.4 GHz 250 mA typ; powered down 3.7 mA. No maximum is printed; the second output and more power take more.",
+   "used": "that state; the busiest state printed, so also the high end."
+  }
+ ]
+}

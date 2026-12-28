@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32F042F6P6",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32F042",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b700980ea5be40b58a63bcb79793ce70.pdf",
+   "revision": "DocID025832 Rev 4, December 2015 (LCSC-hosted copy of the STMicroelectronics document)",
+   "retrieved": "2026-12-24",
+   "sha256": "4c7b3ccc0428dbff79872dd38c0557f49e9ff59842a5c79a36019b786a8c3d9a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0202,
+   "cond": "IDD supply current in Run mode, code executing from Flash, HSE bypass, PLL on, 48 MHz, all peripherals enabled, VDD = 3.6 V, TA = 25 C: typ 20.2 mA",
+   "src": "ds",
+   "loc": "p. 51, Table 26 Typical and maximum current consumption from VDD supply at VDD = 3.6 V"
+  },
+  "supply_min_A": {
+   "typ": 0.0126,
+   "cond": "IDD supply current in Run mode, code executing from Flash, HSE bypass, PLL on, 48 MHz, all peripherals disabled, VDD = 3.6 V, TA = 25 C: typ 12.6 mA",
+   "src": "ds",
+   "loc": "p. 51, Table 26 Typical and maximum current consumption from VDD supply at VDD = 3.6 V"
+  },
+  "supply_max_A": {
+   "max": 0.023,
+   "cond": "IDD supply current in Run mode, code executing from Flash, HSE bypass, PLL on, 48 MHz, all peripherals enabled, VDD = 3.6 V, TA = 85 C: max 23.0 mA",
+   "src": "ds",
+   "loc": "p. 51, Table 26 Typical and maximum current consumption from VDD supply at VDD = 3.6 V"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock and the enabled peripherals; the table gives typical and maximum values per clock frequency (1 MHz to 48 MHz) with all peripherals enabled and disabled, for HSI48, HSE bypass and HSI clocks, at VDD = 3.6 V. I/O pin load current is not included.",
+   "used": "48 MHz from an external clock with the PLL on: peripherals disabled typical as the low end, peripherals enabled typical as the nominal value, the 85 C maximum with peripherals enabled as the high end. A board that runs the core slower draws less; the clock is not known from the board text."
+  }
+ ]
+}

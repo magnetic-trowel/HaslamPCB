@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W9812G6KH",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W9812G6KH",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9f56a6812aa8fbaabb0f49ebf0401c4b.pdf?productCode=C17680978",
+   "revision": "Revision A05",
+   "retrieved": "2026-12-25",
+   "sha256": "60d4db25ce0e266dc6cd51cabc73730e6b44573c7c6f6b2051af766c94f80b1e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.075,
+   "cond": "IDD4, read or write command cycling, -6: max 75 mA",
+   "src": "ds",
+   "loc": "p. 14, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: burst 80 mA in the -5 and 75 mA in the -6 grade, one bank cycling 50 to 55 mA, refresh 65 to 70 mA, idle with the clock running 20 to 25 mA. The output load is not in it.",
+   "used": "the burst maximum of the -6 grade, the largest of the ordinary states."
+  }
+ ]
+}

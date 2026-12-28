@@ -1,0 +1,36 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MS5351M",
+ "manufacturer": "Hangzhou Ruimeng",
+ "class": "ic",
+ "status": "board record",
+ "match": "MS5351M?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bfbb2b0c60ab819dfc29c40151b23f59.pdf?productCode=C1509083",
+   "revision": "V1.4, 2023.11.24",
+   "retrieved": "2026-12-25",
+   "sha256": "d73062cbbb8e9efa00eee965f52a8634c571cb540d200922c7270e1c4126bea1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.031,
+   "cond": "IDD, three outputs on, 5 pF, below 100 MHz: typ 31 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Three outputs into 5 pF below 100 MHz 31 mA; each output stage at full drive up to 5 mA.",
+   "used": "three outputs on, the only state printed; no busier state is printed."
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS3DSH",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS3DSH",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/29b2eedb14641ee76ab06e2d20f02b54.pdf?productCode=C1884688",
+   "revision": "October 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "9f710e10eef3713749f988a7dc8350775f5b308eb4937d57138489c89a584ea3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000225,
+   "cond": "IddA, active, 1.6 kHz: typ 225 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.1e-05,
+   "cond": "IddA, active, 3.125 Hz: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.000225,
+   "cond": "IddA, active, 1.6 kHz: typ 225 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 13, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "225 uA at an output data rate of 1.6 kHz, 11 uA at 3.125 Hz, power-down 2 uA; all typical.",
+   "used": "1.6 kHz as nominal and maximum, 3.125 Hz as the low end."
+  }
+ ]
+}

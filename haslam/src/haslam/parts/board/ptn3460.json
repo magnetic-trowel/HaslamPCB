@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTN3460",
+ "manufacturer": "NXP",
+ "class": "ic",
+ "status": "board record",
+ "match": "PTN3460I?",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PTN3460.pdf",
+   "revision": "Rev. 4, 12 March 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "7e8d78ce575e08e3ccbca455fdb930e1d15f0a6b2018336d6fd4692bed0135b1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.13,
+   "cond": "computed: 1440 x 900 at 60 Hz, dual LVDS bus, 430 mW / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 20, table 17",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.173,
+   "cond": "computed: 1920 x 1200 at 60 Hz, dual LVDS bus, 570 mW / 3.3 V, typical",
+   "src": "ds",
+   "loc": "p. 20, table 17",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The sheet prints power, single 3.3 V supply, typical: 1440 x 900 at 60 Hz 430 mW, 1920 x 1200 570 mW, power saving 27 mW. With a separate 1.8 V supply 290 and 380 mW.",
+   "used": "1440 x 900 as nominal, 1920 x 1200, the largest picture printed, as the high end; single supply."
+  }
+ ]
+}

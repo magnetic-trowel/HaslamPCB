@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMP581",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMP581(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cdb731502682333588e4dbe97a850511.pdf?productCode=C5362283",
+   "revision": "BST-BMP581-DS004-13",
+   "retrieved": "2026-12-24",
+   "sha256": "ddcf4202c4fdf2ab6ad86f22b67ba4d2471d76b9ce510397cacfe398400ab439"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.71,
+   "max": 3.6,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 7.5e-05,
+   "cond": "current consumption, OSR high resolution, 30 Hz, 25 C: typ 75 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.3e-06,
+   "cond": "current consumption, OSR lowest power, 1 Hz, 25 C: typ 1.3 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00026,
+   "cond": "ipeak, peak current: max 260 uA",
+   "src": "ds",
+   "loc": "p. 12, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "1.3 uA at 1 Hz with the lowest power setting; 75 uA at 30 Hz with high resolution; the peak of a conversion is 260 uA.",
+   "used": "30 Hz high resolution as nominal, the conversion peak as the high end, 1 Hz as the low end."
+  }
+ ]
+}

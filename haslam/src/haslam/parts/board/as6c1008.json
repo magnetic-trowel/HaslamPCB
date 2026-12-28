@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS6C1008",
+ "manufacturer": "Alliance Memory",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AS6C1008(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e9a3f5e5d28a7e6ebcbc736f0173e17c.pdf?productCode=C1351345",
+   "revision": "January 2007, October 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "e5315a3d3a0feb5db4dfecbdb1e043899fc95a5ed297a3f846716c00bec13da4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "typ": 3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.01,
+   "cond": "ICC, shortest cycle, 55 ns part: typ 10 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.06,
+   "cond": "ICC, shortest cycle, 55 ns part: max 60 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Cycling at the shortest cycle 10 mA typ; selected at 1 us cycle less, deselected in the microampere range.",
+   "used": "reading or writing at the shortest cycle."
+  }
+ ]
+}

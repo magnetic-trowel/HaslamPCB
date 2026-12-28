@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TRSF3232",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TRSF3232(?![0-9E])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/trsf3232.pdf",
+   "revision": "SLLS858, August 2007",
+   "retrieved": "2026-12-25",
+   "sha256": "0f307fab858e718581a4e42e3612898214cdcac8caf4c731fea2c11d0d858909"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "max": 0.001,
+   "cond": "ICC, no load, no power-down: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0082,
+   "cond": "computed: 1 mA max without load plus 2 x 5.4 V into 3 kohm = 1.8 mA, times two for the doubling charge pump",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.3 mA typ, 1 mA max; the charge pumps feed the outputs, so each driver output held at about 5.4 V into 3 kohm takes at least 1.8 mA from V+ or V-, twice that from VCC.",
+   "used": "without load as nominal, all 2 driver outputs loaded with 3 kohm, through the voltage doubler, as the high end."
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX481",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "MAX481(?![0-9E])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0ba09b1c69174718acd0d8f1fd4a5961.pdf?productCode=C10919",
+   "revision": "19-0122 Rev 9, 9/09",
+   "retrieved": "2026-12-25",
+   "sha256": "926e9dd34b321ea80da10b425b90267baeb84841538fbc096397842e741cb1a3"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0005,
+   "max": 0.0009,
+   "cond": "ICC, MAX481, no load, DE = VCC: typ 500 uA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0283,
+   "cond": "computed: 0.5 mA typ without a bus load plus the bus current of the driver, output voltage at least 1.5 V into 54 ohm (p. 2) = 27.8 mA",
+   "src": "ds",
+   "loc": "p. 3, DC electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Receiver only 300 uA typ. On a line terminated at both ends (54 ohm) the bus current of the driver comes on top while it sends: output voltage at least 1.5 V (p. 2), 27.8 mA, so the high end is a lower bound.",
+   "used": "driver enabled without load as nominal, sending into 54 ohm as the high end."
+  }
+ ]
+}

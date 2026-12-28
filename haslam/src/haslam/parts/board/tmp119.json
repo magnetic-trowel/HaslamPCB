@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP119",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP119(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp119.pdf",
+   "revision": "SNIS236, January 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "7eabaeda3a51298768e188bfefafbdb8e8ae1f20200019c5fbb654d977adaa30"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.000135,
+   "max": 0.00022,
+   "cond": "IQ, active conversion, serial bus inactive: typ 135 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1.25e-06,
+   "max": 2e-06,
+   "cond": "ISB, standby between conversions, 25 C: typ 1.25 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.00022,
+   "cond": "IQ, active conversion, serial bus inactive: max 220 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Converting 135 uA typ, 220 uA max, waiting between conversions 1.25 uA; averaged over a 1 Hz cycle 3.5 uA without and 16 uA with 8 averages.",
+   "used": "a conversion as nominal and maximum, waiting as the low end."
+  }
+ ]
+}

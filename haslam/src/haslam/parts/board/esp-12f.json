@@ -1,0 +1,54 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ESP-12F",
+ "manufacturer": "Ai-Thinker",
+ "class": "module",
+ "status": "board record",
+ "match": "ESP(8266)?[-_]?12F",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bb52afb9b0bdd84eff3377bbb6814e0f.pdf",
+   "revision": "ESP-12F (ESP8266MOD) data sheet Version V1 (LCSC-hosted copy of the Ai-Thinker document)",
+   "retrieved": "2026-12-24",
+   "sha256": "c6159c24ed91d4b8d62215c337df8eedc2045296b099f4f724f281cd62fc221e"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "supply voltage 3.0 to 3.6 V, typical 3.3 V",
+   "src": "ds",
+   "loc": "p. 6, Feature table, power supply"
+  },
+  "supply_A": {
+   "typ": 0.071,
+   "cond": "continuous transmission, average current",
+   "src": "ds",
+   "loc": "p. 6, Feature table, power supply"
+  },
+  "supply_max_A": {
+   "typ": 0.5,
+   "cond": "continuous transmission: peak 500 mA",
+   "src": "ds",
+   "loc": "p. 6, Feature table, power supply"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The data sheet gives the average of continuous transmission as about 71 mA and its peak as 500 mA; the power-consumption table (p. 11) gives Tx 802.11b 170 mA, 802.11g 140 mA, 802.11n 120 mA and Rx 50 to 56 mA at a 50 % duty cycle. No maximum is printed.",
+   "used": "71 mA average as the typical value and the stated peak as the high end."
+  }
+ ],
+ "notes": [
+  "Taken from the ESP-12F document. The ESP-12E is a different module document and is not matched."
+ ]
+}

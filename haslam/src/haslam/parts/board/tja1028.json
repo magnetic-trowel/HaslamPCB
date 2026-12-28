@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TJA1028",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "status": "board record",
+ "match": "TJA1028(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TJA1028.pdf",
+   "revision": "Rev. 5, 30 January 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "9a051660270817418b9c22d8bb028450b6b348f74f9ee3d57efb713a0923d62e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00085,
+   "cond": "IBAT, normal mode, bus recessive: typ 850 uA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0045,
+   "cond": "IBAT, normal mode, bus dominant: max 4.5 mA",
+   "src": "ds",
+   "loc": "p. 11, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Bus recessive 850 uA typ, dominant 2.0 mA typ, 4.5 mA max, standby 45 uA. The load on its 3.3 or 5 V regulator (up to 70 mA) is drawn from the battery pin on top.",
+   "used": "normal mode recessive as nominal, the dominant maximum as the high end; no load on the regulator."
+  }
+ ]
+}

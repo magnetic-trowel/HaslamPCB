@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM339",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM339(?!LV|[0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm339.pdf",
+   "revision": "SLCS006Z, October 1979, revised May 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "9c6967aee4ef5bfa29a296f3213269931a7883a18d0b1d73f9b1d0510059a644"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "ICC supply current of the four comparators, VCC = 5 V, VO = 2.5 V, no load, 25 C (LM339)",
+   "src": "ds",
+   "loc": "p. 10, 6.10 Electrical Characteristics for LMx39 and LMx39A"
+  },
+  "supply_max_A": {
+   "max": 0.002,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 10, 6.10 Electrical Characteristics for LMx39 and LMx39A"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The LM339B table (page 7) gives IQ 0.8 mA typ, 1.2 mA max at VS = 5 V and 1 mA typ, 1.6 mA max at 36 V for the four comparators.",
+   "used": "the LM339 row at 5 V."
+  }
+ ]
+}

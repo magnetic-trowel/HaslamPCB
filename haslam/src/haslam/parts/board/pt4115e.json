@@ -1,0 +1,76 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PT4115E",
+ "manufacturer": "PowTech",
+ "class": "driver",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)PT4115E(?!SOP)",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/73c7af0a48fe43ff8c0d16c77d82d3fd.pdf?productCode=C126161",
+   "revision": "PT4115E",
+   "retrieved": "2026-12-25",
+   "sha256": "4f2364a03a8c1004b7600e395d5881def7a2baa54a8fb30c3209b347cfca3031",
+   "note": "copy of the maker's sheet kept by LCSC under C126161"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 6,
+   "max": 50,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.00016,
+   "max": 0.0003,
+   "cond": "quiescent, not switching, VIN = 24 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "quiescent, not switching, VIN = 24 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400,
+   "cond": "SW switch, VIN 6 to 50 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "continuous SW current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 55,
+   "cond": "SW, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45,
+   "cond": "SOT89-5",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The quiescent current is measured without switching; switching adds the drive of the internal switch.",
+   "used": "the current without switching"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD8402",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)AD840[023](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b8d3a05bc0ea4b00a6a073040a10bb5d.pdf",
+   "revision": "Rev. E (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "365223681fc99149da16045a39f3d6abc3121e60b53faac23ea218b03e8abf75"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_A": {
+   "typ": 1e-08,
+   "cond": "logic inputs at the rails",
+   "src": "ds",
+   "loc": "p. 4, "
+  },
+  "supply_max_A": {
+   "max": 5e-06,
+   "cond": "logic inputs at the rails, maximum",
+   "src": "ds",
+   "loc": "p. 4, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "With logic inputs at 2.4 V on a 5.5 V supply: 0.9 mA typ, 4 max. The current through the resistor element is not in these numbers.",
+   "used": "logic inputs at the rails"
+  }
+ ]
+}

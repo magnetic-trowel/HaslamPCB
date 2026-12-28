@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65983B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "(?i)TPS65983B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65983b.pdf",
+   "revision": "SLVSDM6C, October 2016, revised August 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "8348761f451d135b81b92e3a70ef1e89812c74f1757ecfc4d1e3bbe03506ddde"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0076,
+   "cond": "IVIN_3V3 active, 3.45 V, PPCABLE = 0: 7.6 mA",
+   "src": "ds",
+   "loc": "p. 11, 7.7 Power Consumption Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0024,
+   "cond": "IVIN_3V3 idle: 2.4 mA",
+   "src": "ds",
+   "loc": "p. 11, 7.7 Power Consumption Characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0076,
+   "cond": "IVIN_3V3 active, the busiest state: 7.6 mA",
+   "src": "ds",
+   "loc": "p. 11, 7.7 Power Consumption Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current of the ports passes through the PP_5V0 and PP_HV pins too and is not in these numbers.",
+   "used": "the controller's own current from VIN_3V3"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM35, LM35A, LM35C, LM35CA",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)LM35(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+   "revision": "SNIS159H, August 1999, revised December 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "889c0c94b03d4fb31ea9c6a0a9656594568d472c3f6898c31ae552118d23cbf1"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 30,
+   "cond": "+VS",
+   "src": "ds",
+   "loc": "p. 4, electrical specifications"
+  },
+  "supply_A": {
+   "typ": 5.6e-05,
+   "cond": "quiescent current, 5 V, 25 C: typ 56 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.000161,
+   "cond": "quiescent current, 30 V, over temperature: max 161 uA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  }
+ }
+}

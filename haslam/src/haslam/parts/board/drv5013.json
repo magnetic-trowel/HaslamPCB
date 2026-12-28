@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DRV5013",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "(?i)DRV5013(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/drv5013.pdf",
+   "revision": "SLIS150N, March 2014, revised July 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "357190cfe25e12c4cb4eab42925f42dc5906d03f84ea3fb30e33be108b80adf3"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.5,
+   "max": 38,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 0.0027,
+   "cond": "ICC, AD, AG, BC, FA versions, 25 C: typ 2.7 mA; ND, FD versions 1.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0035,
+   "cond": "ICC, AD, AG, BC, FA versions, hottest: max 3.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ }
+}

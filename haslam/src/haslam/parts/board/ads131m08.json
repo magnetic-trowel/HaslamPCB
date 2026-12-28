@@ -1,0 +1,42 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADS131M08",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)ADS131M08",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ads131m08.pdf",
+   "revision": "SBAS950B, October 2019, revised February 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "ce4fc7801d21b70154cad7a105b832065ae949a6bad8f90903a1e9f9fbebbbcd"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 3.6,
+   "cond": "AVDD and DVDD",
+   "src": "ds",
+   "loc": "p. 7, Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 0.00716,
+   "cond": "computed: high-resolution mode, all channels, 3 V, AVDD 6.5 mA + DVDD 0.66 mA, SPI idle",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0086,
+   "cond": "computed: high-resolution mode, all channels, 3 V, AVDD 7.7 mA + DVDD 0.9 mA, maxima",
+   "src": "ds",
+   "loc": "p. 9, Electrical Characteristics",
+   "method": "computed"
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TCA9617B",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TCA9617B",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tca9617b.pdf",
+   "revision": "SCPS259F, December 2014, revised March 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "bbabe99be31ce1c130574d8b62a6d343e7eb72fe7f25cd133f3f87fa79b7f115"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0057,
+   "max": 0.0081,
+   "cond": "ICCB, both channels low, 5.5 V: typ 5.7 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.0045,
+   "max": 0.007,
+   "cond": "ICCB, both channels high: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0081,
+   "cond": "ICCB, both channels low, 5.5 V: max 8.1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "B side: both channels low 5.7 mA typ, 8.1 mA max, both high 4.5 mA typ, 7 mA max. The A side takes 13 uA more at most.",
+   "used": "both channels low as nominal and maximum, both high as the low end."
+  }
+ ]
+}

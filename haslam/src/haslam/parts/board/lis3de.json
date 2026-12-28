@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LIS3DE",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "LIS3DE(TR)?(?![A-Z0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aea8e50d1e3e0f987fa7a2b19b44931f.pdf?productCode=C2890030",
+   "revision": "DocID023719 Rev 3, June 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "6670cfac20835d20df03929273967bbdfa78ea50d42069ee5d96e0b4dd03fd0c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.1e-05,
+   "cond": "Idd, normal mode, 50 Hz: typ 11 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  },
+  "supply_min_A": {
+   "typ": 2e-06,
+   "cond": "Idd, normal mode, 1 Hz: typ 2 uA",
+   "src": "ds",
+   "loc": "p. 11, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "Normal mode at 50 Hz 11 uA, at 1 Hz 2 uA; low-power mode at 50 Hz 6 uA; power-down 0.5 uA; all typical. The current grows with the output data rate.",
+   "used": "50 Hz as nominal, 1 Hz as the low end; no busier rate is printed."
+  }
+ ]
+}

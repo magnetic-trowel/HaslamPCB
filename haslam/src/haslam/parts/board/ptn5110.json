@@ -1,0 +1,58 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PTN5110",
+ "manufacturer": "NXP Semiconductors",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "PTN5110(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/PTN5110.pdf",
+   "revision": "Rev. 1.6, 3 April 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "f79743918861d2b8369bcfd69d62fca5bac0353290f77cdb278cf1e8d7a99e86"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8, pin description"
+  },
+  "supply_A": {
+   "typ": 0.0008,
+   "cond": "IDD, active, source role, attached: typ 0.8 mA",
+   "src": "ds",
+   "loc": "p. 35, static characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.00055,
+   "cond": "IDD, active, sink role, attached: typ 0.55 mA",
+   "src": "ds",
+   "loc": "p. 35, static characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.008,
+   "cond": "IDD while a PD packet is sent: max 8 mA",
+   "src": "ds",
+   "loc": "p. 35, static characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Attached as a sink 0.55 mA typ, as a 3 A source 0.8 mA; 6.3 mA typ, 8 mA max while a PD packet is sent. VCONN is a load passed through.",
+   "used": "attached as a source as nominal, as a sink as the low end, packet transmission as the high end."
+  }
+ ]
+}

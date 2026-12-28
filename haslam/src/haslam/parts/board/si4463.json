@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si4463",
+ "manufacturer": "Silicon Labs",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)SI4463(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/4b7bd660b4c49a2e30f70807f3ef1b85.pdf",
+   "revision": "Rev 1.0",
+   "retrieved": "2026-12-24",
+   "sha256": "66d823d05342f6fdab7847d7859717ae62ef439157c4a00e9a39a6cad9de322e"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0137,
+   "cond": "IRXH receive mode, high performance, 915 MHz: typ 13.7 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 1"
+  },
+  "supply_min_A": {
+   "typ": 0.0018,
+   "cond": "IReady, crystal oscillator and regulator on: typ 1.8 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 1"
+  },
+  "supply_max_A": {
+   "max": 0.108,
+   "cond": "transmit, +20 dBm, Class-E match, 915 MHz: max 108 mA",
+   "src": "ds",
+   "loc": "p. 4, Table 1"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the state and the set power.",
+   "used": "ready as the low end, receiving as nominal, sending as the high end."
+  }
+ ]
+}

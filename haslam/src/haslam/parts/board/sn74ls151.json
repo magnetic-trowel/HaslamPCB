@@ -1,0 +1,49 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SN74LS151",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(SN|DM|HD)?74LS151(?![0-9])",
+ "summary": "SN74LS151: 8-to-1 data selector.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/sn74ls151.pdf",
+   "revision": "Revised March 1988",
+   "retrieved": "2026-12-25",
+   "sha256": "081dc7797eebdd4ab7973d4d83ff4aa661d8b7fe98089fc00bb5e8c321695e93"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "ICC, VCC = MAX, outputs open, all inputs at 4.5 V, typical at 5 V and 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.01,
+   "cond": "ICC, VCC = MAX, outputs open, all inputs at 4.5 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "propagation_delay_ns": {
+   "typ": 20.0,
+   "max": 32.0,
+   "cond": "tPLH, any D to Y, VCC = 5 V, CL = 15 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

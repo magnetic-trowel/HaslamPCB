@@ -1,0 +1,90 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC74HC595A",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "MC74HC595A?(?![0-9])",
+ "summary": "MC74HC595A: 8-bit shift register with output latches.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc74hc595a-d.pdf",
+   "revision": "February, 2025 - Rev. 27",
+   "retrieved": "2026-12-25",
+   "sha256": "3267649f79862f44ddcd9f57235a098dfd4a09db363a92e61b2fe64adfe82fc9"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 3, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum output current of one pin",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "max": 4.0,
+   "cond": "ICC, static, VI = VCC or GND, VCC = 6 V, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Cin, upper limit",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 300.0,
+   "cond": "CPD, per package, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_high_V": {
+   "min": 3.98,
+   "cond": "VOH at VCC = 4.5 V, IOH = -6 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_low_V": {
+   "max": 0.26,
+   "cond": "VOL at VCC = 4.5 V, IOL = 6 mA, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "propagation_delay_ns": {
+   "max": 28.0,
+   "cond": "tPLH, tPHL, latch clock to QA-QH, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "transition_time_ns": {
+   "max": 12.0,
+   "cond": "tTLH, tTHL, VCC = 4.5 V, CL = 50 pF, -55 to 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "min": 118.0,
+   "max": 159.0,
+   "cond": "junction to ambient, by package: SOIC-16 126, QFN16 118, TSSOP-16 159",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

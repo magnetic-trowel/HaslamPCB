@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SP3243E",
+ "manufacturer": "MaxLinear (Exar)",
+ "class": "ic",
+ "status": "board record",
+ "match": "SP3243E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/599fb2569fc6d4126f23e6eef4657fb5.pdf?productCode=C1544717",
+   "revision": "Rev. 1.0.4",
+   "retrieved": "2026-12-25",
+   "sha256": "3ad9f6144fdcd49d73bb83e1ad7cfc70d366fa0feb448e6617bb89213fcde0ab"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0003,
+   "max": 0.001,
+   "cond": "supply current, no load, 3.3 V: typ 0.3 mA",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0118,
+   "cond": "computed: no-load maximum 1.0 mA + 3 drivers x 1.8 mA x 2 for the charge pump",
+   "src": "ds",
+   "loc": "p. 8, electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without load 0.3 mA typ, 1 mA max, 1 uA when the automatic shutdown finds no line; each driver into the 3 kohm of a receiver adds about 1.8 mA at the bus and twice that at the supply.",
+   "used": "no load."
+  }
+ ]
+}

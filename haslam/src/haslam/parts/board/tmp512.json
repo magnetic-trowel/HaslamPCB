@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP512",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP51[23](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp512.pdf",
+   "revision": "SBOS491A, June 2010, revised May 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "c9c58bc4ae7c837e62f2d2218a11306620abdc8eb3d80a9ddcf8f9c3db990c73"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.001,
+   "max": 0.0014,
+   "cond": "quiescent current: typ 1 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0014,
+   "cond": "quiescent current: max 1.4 mA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Measuring temperature, shunt voltage and bus voltage 1 mA typ, 1.4 mA max; powered down 55 uA.",
+   "used": "measuring as nominal and maximum."
+  }
+ ]
+}

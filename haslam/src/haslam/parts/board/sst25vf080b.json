@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SST25VF080B",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "SST25VF080B(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e0ccc2c9e8214a25ad975339dc7bd87b.pdf?productCode=C80925",
+   "revision": "DS20005045C",
+   "retrieved": "2026-12-25",
+   "sha256": "8e929c31dce4ed40d327fda22b2c0197207bf6d85b1201355ddc9ed6a582b991"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.015,
+   "cond": "IDDR2, read, 50 MHz: max 15 mA",
+   "src": "ds",
+   "loc": "p. 18, table 5-3"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "IDDW, program and erase: max 30 mA",
+   "src": "ds",
+   "loc": "p. 18, table 5-3"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: reading 10 mA at 25 MHz, 15 mA at 50 MHz, program and erase 30 mA, standby 20 uA.",
+   "used": "reading at 50 MHz as nominal, program and erase as the high end."
+  }
+ ]
+}

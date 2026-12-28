@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "K4A4G165WE",
+ "manufacturer": "Samsung",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "K4A4G165WE",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d5df12ea6e6948b35a24774e31043431.pdf?productCode=C2803250",
+   "revision": "Rev. 1.1, Oct. 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "e429cb7cf640c4e9556e79a72378479a53601a6b1eb66bb0ced292dd1ab37f7a"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.087,
+   "cond": "IDD4W, x16, DDR4-2133: max 87 mA",
+   "src": "ds",
+   "loc": "p. 50, IDD specification table"
+  },
+  "supply_max_A": {
+   "max": 0.185,
+   "cond": "IDD7, x16, DDR4-2133: max 185 mA",
+   "src": "ds",
+   "loc": "p. 50, IDD specification table"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed, on the 1.2 V supply, DDR4-2133: write burst 87 mA, read burst 118 mA, one bank activate-read 53 mA, all banks interleaved 185 mA, refresh burst 194 mA, idle 15 mA. The output load is not in it. Other die revisions were not read.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

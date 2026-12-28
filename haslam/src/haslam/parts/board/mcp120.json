@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP130",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MCP1[23]0(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/25a6e8c66a33a13a9916d859ddb2abb9.pdf",
+   "revision": "DS11184D",
+   "retrieved": "2026-12-25",
+   "sha256": "08f3a0576f4b76c02d0c9bf680d4ce7f667d97c6da974af0bcf4933812d3d0f2"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2, DC AND AC CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 4.5e-05,
+   "cond": "VDD = 5.5 V, no load",
+   "src": "ds",
+   "loc": "p. 2, DC AND AC CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 6e-05,
+   "cond": "VDD = 5.5 V, no load, maximum",
+   "src": "ds",
+   "loc": "p. 2, DC AND AC CHARACTERISTICS"
+  }
+ }
+}

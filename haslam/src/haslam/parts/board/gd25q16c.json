@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GD25Q16C",
+ "manufacturer": "GigaDevice",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "GD25Q16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a0bc8e142b707f53708f7affb80af0ba.pdf",
+   "revision": "GD25Q16C data sheet",
+   "retrieved": "2026-12-24",
+   "sha256": "e5567661d1ca628d074526654e0ab7b1545b96b6b4d1f18a5863579d1af44f56"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.013,
+   "cond": "ICC3 operating current (read) at 80 MHz: typ 13 mA",
+   "src": "ds",
+   "loc": "p. 44, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC4 to ICC8 operating current (program, erase): max 20 mA",
+   "src": "ds",
+   "loc": "p. 44, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current depends on the operation: standby 1 uA; reading at a higher clock draws more.",
+   "used": "reading as nominal, the largest printed maximum (program or erase) as the high end."
+  }
+ ]
+}

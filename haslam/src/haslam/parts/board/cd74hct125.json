@@ -1,0 +1,88 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CD74HCT125",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "(CD)?74HCT125(?![0-9])",
+ "summary": "CD74HCT125: quad buffer, 3-state, enable low.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/cd74hct125.pdf",
+   "revision": "SCHS415A - JUNE 2020 - REVISED AUGUST 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "23b68285f521506cae8bcc25ec1ca0d3d1f2f9716fba3ba3b9fc61ea8d847725"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "output_max_mA": {
+   "max": 35.0,
+   "cond": "absolute maximum continuous output current, either sign",
+   "src": "ds",
+   "loc": "p. 4, absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "max": 8.0,
+   "cond": "ICC, static, IO = 0, VCC = 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "input_capacitance_pF": {
+   "max": 10.0,
+   "cond": "Ci, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "power_dissipation_capacitance_pF": {
+   "typ": 34.0,
+   "cond": "Cpd, no load, VCC = 5 V",
+   "src": "ds",
+   "loc": "p. 6, operating characteristics"
+  },
+  "transition_time_ns": {
+   "max": 12.0,
+   "cond": "tt at VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  },
+  "propagation_delay_ns": {
+   "max": 25.0,
+   "cond": "tpd, input to output, VCC = 4.5 V, CL = 50 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 5, switching characteristics"
+  },
+  "theta_ja_K_W": {
+   "min": 103.8,
+   "max": 138.7,
+   "cond": "junction to ambient, by package: N 103.8, D 138.7",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_V"
+   ],
+   "says": "Several makers sell the type number without the SN or CD prefix, each with its own figures.",
+   "used": "the sheet of Texas Instruments"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FIN1101",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "FIN1101(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fin1101-d.pdf",
+   "revision": "Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "79eef5b80595237e3ceb4df920f4ea12714381bffd4b0db16643bae4a19f48d1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0093,
+   "cond": "ICC, driver enabled, RL = 100 ohm: typ 9.3 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0135,
+   "cond": "ICC, driver enabled, RL = 100 ohm: max 13.5 mA",
+   "src": "ds",
+   "loc": "p. 2, DC electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Repeater with its output into 100 ohm; disabled 3.2 mA typ, 5.5 mA max.",
+   "used": "enabled and loaded."
+  }
+ ]
+}

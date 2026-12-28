@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MSP430I2020/2021/2030/2031/2040/2041",
+ "manufacturer": "Texas Instruments",
+ "class": "mcu",
+ "status": "board record",
+ "match": "MSP430I20[234][01]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/msp430i2020.pdf",
+   "revision": "SLAS887C",
+   "retrieved": "2026-12-25",
+   "sha256": "546ca9145d8b88838bd65fd895edd64c84e63ae157d836dde5cd3cff58a26116"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0045,
+   "cond": "active mode from Flash, 16.384 MHz, VCC = 3 V: typ 4.5 mA",
+   "src": "ds",
+   "loc": "p. 14, section 8.4, IAM,16.384MHz"
+  },
+  "supply_min_A": {
+   "typ": 0.0016,
+   "cond": "active mode from Flash, 1.024 MHz, VCC = 3 V: typ 1.6 mA",
+   "src": "ds",
+   "loc": "p. 14, section 8.4, IAM,1.024MHz"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A"
+   ],
+   "says": "The sheet prints typical values only. The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Active at 1.024 MHz as the low end, at 16.384 MHz as the nominal value; no value of the sheet stands for the busiest state, so none is given."
+  }
+ ]
+}

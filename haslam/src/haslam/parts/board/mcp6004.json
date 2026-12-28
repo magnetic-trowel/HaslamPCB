@@ -17,11 +17,36 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "quiescent current per amplifier, IQ typ 100 uA x 4 amplifiers, IO = 0, VDD = 5.5 V, VCM = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, DC ELECTRICAL SPECIFICATIONS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00068,
+   "cond": "quiescent current per amplifier, IQ max 170 uA x 4 amplifiers, IO = 0, VDD = 5.5 V",
+   "src": "ds",
+   "loc": "p. 3, DC ELECTRICAL SPECIFICATIONS",
+   "method": "computed"
+  },
   "gain_bandwidth_MHz": {
    "typ": 1,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 4, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "IQ per amplifier 50 / 100 / 170 uA (min / typ / max) at VDD = 5.5 V.",
+   "used": "the typical and maximum quiescent current of the four amplifiers of the package at 5.5 V."
+  }
+ ]
 }

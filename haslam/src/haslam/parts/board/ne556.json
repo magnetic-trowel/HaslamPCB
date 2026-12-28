@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NE556",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)NE556(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ne556.pdf",
+   "revision": "SLFS023I, April 1978, revised March 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "e8ad610e5c4b666a8fd31d951a2eac4ffacd3c1364272b03a4689cd879d36390"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.006,
+   "cond": "supply current of both timers, output low, no load, VCC = 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.012,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 6, Electrical Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VCC = 15 V, output low: 20 mA typ, 30 mA max; output high at 5 V: 4 mA typ, 10 mA max.",
+   "used": "5 V, output low"
+  }
+ ]
+}

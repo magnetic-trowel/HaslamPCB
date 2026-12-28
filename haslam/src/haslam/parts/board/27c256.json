@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "27C256",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "27C256(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9954a018a5a52bb1f39e00e00f80371c.pdf?productCode=C17294020",
+   "revision": "DS11001N",
+   "retrieved": "2026-12-25",
+   "sha256": "da3c2a83d52381bd62dd298918e98aaae2715165d3fabc206ec0a5eb33f5b75b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.025,
+   "cond": "ICC2, active, f = 1 MHz, industrial: max 25 mA",
+   "src": "ds",
+   "loc": "p. 2, read operation DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: active 25 mA (industrial; 20 mA commercial) at 1 MHz, standby 100 uA with CMOS levels. Other makers sell a 27C256 too.",
+   "used": "the active maximum."
+  }
+ ]
+}

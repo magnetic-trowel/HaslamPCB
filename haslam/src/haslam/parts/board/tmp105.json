@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMP105",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMP105(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmp105.pdf",
+   "revision": "SLLS648D, February 2005, revised September 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "4c252b0a1ad614ae8b0dfc3ab310c343cda85f1519bdf8489482079ee14e42d2"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 5e-05,
+   "max": 8.5e-05,
+   "cond": "IQ, serial bus inactive: typ 50 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0001,
+   "cond": "IQ, serial bus at 400 kHz: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 3, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Bus idle 50 uA typ, 85 uA max, with 400 kHz bus traffic 100 uA typ; shut down 1.5 uA.",
+   "used": "the bus idle as nominal, bus traffic at 400 kHz as the high end."
+  }
+ ]
+}

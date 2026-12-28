@@ -1,0 +1,46 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB1106",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "TUSB1106(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb1106.pdf",
+   "revision": "SCAS818E",
+   "retrieved": "2026-12-25",
+   "sha256": "82d46206cda20726d74b7fa598f5934a0ad67194dd068f8e0c9d1dbc757267c6"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0083,
+   "cond": "computed: 6 mA + 2.3 mA, ICC + ICC(I/O), transmitting and receiving at 12 Mbit/s, typical",
+   "src": "ds",
+   "loc": "p. 8, section 6.5",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0105,
+   "cond": "computed: 8 mA + 2.5 mA, ICC + ICC(I/O), transmitting and receiving at 12 Mbit/s, maxima",
+   "src": "ds",
+   "loc": "p. 8, section 6.5",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supplies, VCC and VCC(I/O); the values are the sum of both. At 12 Mbit/s 6 + 2.3 mA typ, 8 + 2.5 mA max; bus idle at most 520 uA, suspended 40 uA.",
+   "used": "transfer at 12 Mbit/s as nominal and maximum."
+  }
+ ]
+}

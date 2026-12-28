@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BMI325",
+ "manufacturer": "Bosch Sensortec",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "BMI325(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/74e346f4d9cd71674f3a47ee5bcaf522.pdf?productCode=C41398783",
+   "revision": "revision 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "f06c5864abdb2b534d5856afcdea0a5334d9e87f91139f4c581219b3ef0a8aaf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00079,
+   "cond": "accelerometer and gyroscope, high performance: typ 790 uA",
+   "src": "ds",
+   "loc": "p. 2, product overview"
+  },
+  "supply_max_A": {
+   "typ": 0.00079,
+   "cond": "accelerometer and gyroscope, high performance: typ 790 uA, the busiest state",
+   "src": "ds",
+   "loc": "p. 2, product overview"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Both on in high performance 790 uA, normal mode 690 uA, accelerometer alone 145 uA in high performance; suspended 15 uA; all typical.",
+   "used": "both on in high performance as nominal and maximum."
+  }
+ ]
+}

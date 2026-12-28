@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX31740",
+ "manufacturer": "Maxim",
+ "class": "ic",
+ "status": "board record",
+ "match": "MAX31740",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/712bfd4e5178dc9385d3632bff816873.pdf?productCode=C2674105",
+   "revision": "19-6697, Rev 3, 12/20",
+   "retrieved": "2026-12-25",
+   "sha256": "88f0b8daaee65b599a266041443625810890758bfafad9b2bde445d49f4dece1"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0005,
+   "max": 0.0008,
+   "cond": "supply current, 3.3 V: typ 500 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0011,
+   "cond": "supply current, 5.5 V: max 1100 uA",
+   "src": "ds",
+   "loc": "p. 2, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Fan controller. At 3.3 V 500 uA typ, 800 uA max, at 5.5 V 750 uA typ, 1100 uA max. The current of the fan is not in it.",
+   "used": "3.3 V as nominal, 5.5 V as the high end."
+  }
+ ]
+}

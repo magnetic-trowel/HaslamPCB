@@ -1,0 +1,41 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LT1360",
+ "manufacturer": "Linear Technology (Analog Devices)",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)LT1360",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/7d328d9dab3c40d509e94f23c68be4a4.pdf",
+   "revision": "1994 edition",
+   "retrieved": "2026-12-25",
+   "sha256": "9e7790c9df470d7c4099c982db7ece275d2294902634295467c18874dc19e203"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5,
+   "max": 30,
+   "cond": "computed: total of +-2.5 to +-15 V, the specified supplies",
+   "src": "ds",
+   "loc": "p. 1, ",
+   "method": "computed"
+  },
+  "supply_A": {
+   "typ": 0.004,
+   "cond": "quiescent current 4 mA typ, +-15 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "quiescent current 6 mA max, +-15 V, -40 to 85 C (5 mA at 25 C)",
+   "src": "ds",
+   "loc": "p. 5, "
+  }
+ }
+}

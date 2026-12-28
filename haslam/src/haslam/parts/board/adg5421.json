@@ -1,0 +1,55 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADG5421",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ADG5421(?![0-9])",
+ "summary": "ADG5421: dual SPST analog switch, latch-up proof, 40 V.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f704e7bdfb01c572abacb5dbb48361b5.pdf?productCode=C208597",
+   "revision": "Rev. 0 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "8c7d79d44b4d25bb1a3769b0a5fcdf4136dc6bbd071581889c9e8f80eddc1d02",
+   "note": "copy of the maker's sheet kept by LCSC under C208597"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 9.0,
+   "max": 40.0,
+   "cond": "single supply VDD, VSS = 0 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "cond": "IDD, digital inputs = 0 V or VDD, VDD = 13.2 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 6.0,
+   "cond": "CIN, digital input",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 26.0,
+   "max": 30.0,
+   "cond": "RON, VDD = 12 V nominal, VSS = 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 38.0,
+   "cond": "CD(on), CS(on), f = 1 MHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3430",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS3430",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3430.pdf",
+   "revision": "SBVS366A, July 2018, revised October 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "f9887a28788bac6ae6743e211ae50dddd809e3ff7bf0d6a3447c8d71f62c6b4d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.6,
+   "max": 6.5,
+   "cond": "VDD1, VDD2",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_A": {
+   "typ": 1e-05,
+   "cond": "IDD",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.9e-05,
+   "cond": "IDD, maximum",
+   "src": "ds",
+   "loc": "p. 5, 6.5 Electrical Characteristics"
+  }
+ }
+}

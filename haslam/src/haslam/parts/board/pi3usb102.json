@@ -1,0 +1,70 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PI3USB102",
+ "manufacturer": "Diodes Incorporated",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "PI3USB102(?![0-9EG])",
+ "summary": "PI3USB102: dual SPDT switch for USB 2.0.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/26a0a1d067436e2e1b57b947f30be421.pdf?productCode=C500797",
+   "revision": "PS8950C, 11/20/08",
+   "retrieved": "2026-12-25",
+   "sha256": "393e769e51982897ff75173d84ad4a379f3728349b4df9c1579cfcf370e09910",
+   "note": "copy of the maker's sheet kept by LCSC under C500797"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 4.4,
+   "cond": "VDD of the electrical characteristics",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.6,
+   "cond": "absolute maximum supply voltage to ground",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "max": 1.0,
+   "cond": "ICC, VDD = max, OE = GND or VDD",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 2.2,
+   "max": 3.2,
+   "cond": "CIN, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "RON, VDD = min, ION = -40 mA",
+   "src": "ds",
+   "loc": "p. 2, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 2.4,
+   "max": 3.4,
+   "cond": "COFF, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  },
+  "io_on_capacitance_pF": {
+   "typ": 5.5,
+   "max": 7.0,
+   "cond": "CON, f = 1 MHz, 25 C",
+   "src": "ds",
+   "loc": "p. 3, read by hand from the page"
+  }
+ }
+}

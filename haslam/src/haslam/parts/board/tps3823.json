@@ -1,0 +1,39 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3823",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TPS382[3458]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3823.pdf",
+   "revision": "SLVS165O, April 1998, revised March 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "178af015417c5e7beb7c6d3b824cead3910cd17c46cdac666660019cdf2ff575"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.1,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5, 6.3 Recommended Operating Conditions"
+  },
+  "supply_A": {
+   "typ": 1.5e-05,
+   "cond": "WDI, MR and outputs unconnected",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.5e-05,
+   "cond": "WDI, MR and outputs unconnected, maximum",
+   "src": "ds",
+   "loc": "p. 7, 6.5 Electrical Characteristics"
+  }
+ }
+}

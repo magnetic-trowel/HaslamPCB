@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX16150",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)MAX16150(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/147d4662fabf40661a4683a13e575c8b.pdf",
+   "revision": "19-100466; Rev 4",
+   "retrieved": "2026-12-25",
+   "sha256": "83687adcab214bdd50fe8ad32bad861b22b074a185be4cba258ad44f9c76dd50"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.3,
+   "max": 5.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_A": {
+   "typ": 1.5e-05,
+   "cond": "ICC, while the button is detected or INT is given: typ 15 uA",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_min_A": {
+   "typ": 1e-08,
+   "cond": "ISB, 5 V, no button pressed, to 85 C: typ 10 nA",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  },
+  "supply_max_A": {
+   "max": 3e-05,
+   "cond": "ICC, while the button is detected or INT is given: max 30 uA",
+   "src": "ds",
+   "loc": "p. 7, Electrical Characteristics"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AT45DB041E",
+ "manufacturer": "Renesas (Adesto)",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "AT45DB041E",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/at45db041e-datasheet",
+   "revision": "Rev. Q",
+   "retrieved": "2026-12-25",
+   "sha256": "87950b14b902d73215932c4fea53743a21d5ef6791a5d447c0f313fca90e1a5c"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.012,
+   "max": 0.015,
+   "cond": "ICC2, read at 85 MHz: typ 12 mA",
+   "src": "ds",
+   "loc": "p. 53, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.016,
+   "cond": "ICC3, program: max 16 mA",
+   "src": "ds",
+   "loc": "p. 53, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Read 12 mA typ, 15 mA max at 85 MHz; program 14 mA typ, 16 mA max to 85 C, erase 8 mA typ, 12 mA max.",
+   "used": "the fastest read as nominal, the program and erase maximum as the high end."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SI5351C-B-GM",
+ "manufacturer": "Skyworks",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI5351[BC]",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/data-sheets/Si5351-B.pdf",
+   "revision": "Rev. 1.3, August 27, 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "f3bc5285fccafa3fcd06e9a7fa6abb67fb43e8c23f6147b14caecc9a4851101f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0446,
+   "cond": "computed: core 27 mA + 8 output buffers of 2.2 mA, typical",
+   "src": "ds",
+   "loc": "p. 8, table 4, DC characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.022,
+   "cond": "IDD, 3 outputs enabled, without the buffers: typ 22 mA",
+   "src": "ds",
+   "loc": "p. 8, table 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0898,
+   "cond": "computed: core 45 mA + 8 output buffers of 5.6 mA, maxima",
+   "src": "ds",
+   "loc": "p. 8, table 4, DC characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Core supply 22, 24 and 27 mA typ (35, 38 and 45 mA max) with 3, 4 and 8 outputs on; each output buffer takes 2.2 mA typ, 5.6 mA max more into 5 pF. The buffers can run from supplies of their own (VDDO), then their current is not on the core supply.",
+   "used": "all eight outputs on, core plus buffers, as nominal and maximum; three outputs without their buffers as the low end."
+  }
+ ]
+}

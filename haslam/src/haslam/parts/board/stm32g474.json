@@ -1,0 +1,69 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STM32G474xB/xC/xE",
+ "manufacturer": "STMicroelectronics",
+ "class": "mcu",
+ "status": "board record",
+ "match": "STM32G474",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5e25ee9f41248cf5218b49964d980730.pdf",
+   "revision": "DS12288 Rev 5",
+   "retrieved": "2026-12-25",
+   "sha256": "e2e6db47d49faed319524ac87635f94bcc2e8e03c18e713e92db4e1fb793068f"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0295,
+   "cond": "Run mode from Flash in single bank, cache on, range 1 boost, 170 MHz, all peripherals disabled: typ 29.50 mA",
+   "src": "ds",
+   "loc": "p. 90, Table 21"
+  },
+  "supply_min_A": {
+   "typ": 0.0066,
+   "cond": "Sleep mode, Flash on, range 1 boost, 170 MHz, all peripherals disabled: typ 6.60 mA",
+   "src": "ds",
+   "loc": "p. 101, Table 28"
+  },
+  "supply_max_A": {
+   "max": 0.042,
+   "cond": "Run mode from Flash in single bank, cache on, range 1 boost, 170 MHz, all peripherals disabled, 85 C: max 42.0 mA",
+   "src": "ds",
+   "loc": "p. 90, Table 21"
+  },
+  "supply_V": {
+   "min": 1.71,
+   "max": 3.6,
+   "cond": "VDD operating voltage: min 1.71 V, max 3.6 V",
+   "src": "ds",
+   "loc": "p. 84, Table 17"
+  },
+  "clock_max_kHz": {
+   "max": 170000.0,
+   "cond": "core and bus clock fHCLK: max 170 MHz",
+   "src": "ds",
+   "loc": "p. 84, Table 17"
+  },
+  "rise_time_ns": {
+   "max": 3.3,
+   "cond": "output rise and fall time, fastest speed setting (11), 30 pF, VDD 2.7 to 3.6 V: max 3.3 ns",
+   "src": "ds",
+   "loc": "p. 132, I/O AC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The supply current depends on the clock, the voltage range, the enabled peripherals and the temperature. The sheet prints the current with the peripherals disabled only; each enabled one adds to it (their table gives uA/MHz). The current of loads on the I/O pins is not included. A board that runs the core slower draws less; the clock is not known from the board text.",
+   "used": "Sleep mode typical as the low end, run mode typical as the nominal value, the run mode maximum of the hottest grade-6 column (85 C) as the high end, all at the highest clock."
+  }
+ ]
+}

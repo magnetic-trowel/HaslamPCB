@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BTS7008-2EPA",
+ "manufacturer": "Infineon",
+ "class": "driver",
+ "status": "board record",
+ "match": "(?i)BTS7008-?2EPA",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/fa7a3c810720de3916d12831e93dbb13.pdf",
+   "revision": "Rev. 1.20, 2020-12-14",
+   "retrieved": "2026-12-25",
+   "sha256": "8c0a51c96299af6d8fb33b1064ef6e2f32d0689118dcce9f9278564ae677c861"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 6,
+   "typ": 13.5,
+   "max": 18,
+   "cond": "VS, normal operation; 4.1 to 28 V with deviations",
+   "src": "ds",
+   "loc": "p. 9, "
+  },
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "GND pin current, active, both channels on, VS = 18 V, without the load current",
+   "src": "ds",
+   "loc": "p. 19, 6.4.1"
+  },
+  "supply_max_A": {
+   "max": 0.004,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 19, 6.4.1"
+  },
+  "supply_min_A": {
+   "typ": 3e-08,
+   "cond": "sleep, TJ 85 C or less",
+   "src": "ds",
+   "loc": "p. 19, 6.4.1"
+  },
+  "switch_high_side_mohm": {
+   "typ": 9,
+   "cond": "one channel, TJ = 25 C (16 max at 150 C)",
+   "src": "ds",
+   "loc": "p. 27, "
+  },
+  "iout_max_A": {
+   "typ": 7.5,
+   "cond": "nominal load current per channel, both channels active, ambient 85 C",
+   "src": "ds",
+   "loc": "p. 28, "
+  },
+  "sw_abs_max_V": {
+   "max": 28,
+   "cond": "VS, absolute maximum; 35 V suppressed load dump",
+   "src": "ds",
+   "loc": "p. 7, "
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "junction temperature, functional range",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "theta_jc_K_W": {
+   "typ": 0.8,
+   "max": 1.4,
+   "cond": "to the exposed pad, simulated",
+   "src": "ds",
+   "loc": "p. 10, "
+  },
+  "theta_ja_K_W": {
+   "typ": 30.9,
+   "cond": "simulated, JEDEC board",
+   "src": "ds",
+   "loc": "p. 10, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A",
+    "supply_min_A"
+   ],
+   "says": "The load current flows through VS and is not in this number.",
+   "used": "the control part, both channels on"
+  }
+ ]
+}

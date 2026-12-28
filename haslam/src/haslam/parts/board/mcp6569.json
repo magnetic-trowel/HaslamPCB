@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP6569",
+ "manufacturer": "Microchip",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "(?i)MCP6569",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/588ca8c37036252fbfa5f3e87c209ce7.pdf",
+   "revision": "DS22143",
+   "retrieved": "2026-12-25",
+   "sha256": "0bf95014310c37bc00a54ab9935a6ad71013fdec28b78a7b062213f324aae973"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3, "
+  },
+  "supply_A": {
+   "typ": 0.0004,
+   "cond": "quiescent current per comparator 100 uA typ x 4, IOUT = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.00052,
+   "cond": "quiescent current per comparator 130 uA max x 4, IOUT = 0, 25 C",
+   "src": "ds",
+   "loc": "p. 3, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The output is open drain: the current of its pull-up resistor is not in this number.",
+   "used": "the quiescent current"
+  }
+ ]
+}

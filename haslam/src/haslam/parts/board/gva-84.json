@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "GVA-84+",
+ "manufacturer": "Mini-Circuits",
+ "class": "ic",
+ "status": "board record",
+ "match": "GVA-?84(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.minicircuits.com/pdfs/GVA-84+.pdf",
+   "revision": "REV. F",
+   "retrieved": "2026-12-25",
+   "sha256": "49daf1cbb9681715fb613209e925fe3351bf14f6c29065927e4443273215be95"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.108,
+   "cond": "device operating current, 5 V, 25 C: typ 108 mA",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL SPECIFICATIONS"
+  },
+  "supply_max_A": {
+   "max": 0.13,
+   "cond": "device operating current, 5 V, 25 C: max 130 mA",
+   "src": "ds",
+   "loc": "p. 3, ELECTRICAL SPECIFICATIONS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The current enters through the output pin and an outside choke (bias tee), not through a supply pin.",
+   "used": "the current of the 5 V supply that feeds the choke"
+  }
+ ]
+}

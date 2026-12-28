@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MT41J128M16",
+ "manufacturer": "Micron",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "MT41J128M16(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0a2993c2f9c462703016cebc72ef7890.pdf?productCode=C426885",
+   "revision": "2Gb DDR3 data sheet Rev. S, 02/16",
+   "retrieved": "2026-12-25",
+   "sha256": "539e94fac912454eb2a58f42e5c9f0cea5b2b25961f0bc5b2a53bec91d375d99"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.146,
+   "cond": "IDD4W write burst, x16, DDR3-1600: max 146 mA",
+   "src": "ds",
+   "loc": "p. 42, table 20, die rev. K"
+  },
+  "supply_max_A": {
+   "max": 0.202,
+   "cond": "IDD7 all banks interleaved read, x16, DDR3-1600: max 202 mA",
+   "src": "ds",
+   "loc": "p. 42, table 20, die rev. K"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed. x16, DDR3-1600, die revision K: write burst 146 mA, read burst 135 mA, all banks interleaved 202 mA, one bank activate-read 69 mA, idle 23 mA, refresh burst 182 mA. Die revision N takes 155, 138 and 165 mA in the first three; other speeds have columns of their own.",
+   "used": "the write burst maximum for the nominal value, all banks interleaved as the high end."
+  }
+ ]
+}

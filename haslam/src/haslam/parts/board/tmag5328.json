@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMAG5328",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "TMAG5328",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5328.pdf",
+   "revision": "SLYS044C, December 2021, revised April 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "12c09de19ba1e5a2479418307789d71679062f4c8ea8b1768e100f31b67596bf"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 1.4e-06,
+   "max": 1.6e-06,
+   "cond": "average current, 20 Hz, 3.3 V: typ 1.4 uA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.003,
+   "cond": "peak current: max 3 mA",
+   "src": "ds",
+   "loc": "p. 4, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "It samples 20 times a second: on average 1.4 uA typ, 1.6 uA max at 3.3 V, 1.8 mA typ, 3 mA max while a sample is taken. Version A1Z measures without pause and takes 1.8 mA typ, 2.1 mA max.",
+   "used": "the average as nominal, the peak as the high end."
+  }
+ ]
+}

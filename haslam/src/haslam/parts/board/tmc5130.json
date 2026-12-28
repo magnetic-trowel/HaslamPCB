@@ -1,0 +1,95 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TMC5130A",
+ "manufacturer": "Trinamic (Analog Devices)",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)TMC5130",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/366f206478bebf2b4bf9b8844a0b2f69.pdf",
+   "revision": "Rev. 1.14 / 2017-MAY-15",
+   "retrieved": "2026-12-25",
+   "sha256": "961ad26a6c6fa4d6835318adc434b7c5064877b42a643a7dde4e73b9ca090ef4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 5.5,
+   "max": 46,
+   "cond": "VS and VSA with the internal 5 V regulator",
+   "src": "ds",
+   "loc": "p. 115, 30.1 Operational Range"
+  },
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "IVS + IVSA + IVCC, operating, 24 V, fCLK = 16 MHz, 23.4 kHz chopper, no load",
+   "src": "ds",
+   "loc": "p. 116, DC-Characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.022,
+   "cond": "IVS + IVSA + IVCC, driver disabled, 24 V, fCLK = 16 MHz (the only maximum printed)",
+   "src": "ds",
+   "loc": "p. 116, DC-Characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.4,
+   "cond": "rms motor coil current per coil, value for design guideline; 2.0 A sine wave peak",
+   "src": "ds",
+   "loc": "p. 115, 30.1 Operational Range"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500,
+   "max": 600,
+   "cond": "100 mA, 25 C, static state",
+   "src": "ds",
+   "loc": "p. 116, DC-Characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400,
+   "max": 500,
+   "cond": "100 mA, 25 C, static state",
+   "src": "ds",
+   "loc": "p. 116, DC-Characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 49,
+   "cond": "supply voltage with inductive load, absolute maximum",
+   "src": "ds",
+   "loc": "p. 115, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 21,
+   "cond": "dual signal and two internal power plane board",
+   "src": "ds",
+   "loc": "p. 119, Thermal Characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3,
+   "cond": "junction to case, to the heat slug",
+   "src": "ds",
+   "loc": "p. 119, Thermal Characteristics"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "absolute maximum; operating range -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 115, 29 Absolute Maximum Ratings"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "The motor current passes through the VS pins too and is not in this number.",
+   "used": "supply current without motor load"
+  }
+ ]
+}

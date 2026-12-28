@@ -1,0 +1,40 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DAC8164",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "converter",
+ "status": "board record",
+ "match": "(?i)DAC8164",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/dac8164.pdf",
+   "revision": "SBAS410B, February 2008, revised May 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "88f4f8c93b7d3d637d4e8ba8bddc44252385f395388dfd55378d32db9bfe9b5d"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "AVDD",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "typ": 0.001,
+   "cond": "AVDD = IOVDD 3.6 to 5.5 V, normal mode",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_max_A": {
+   "max": 0.0016,
+   "cond": "AVDD = IOVDD 3.6 to 5.5 V, normal mode, maximum",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  }
+ }
+}

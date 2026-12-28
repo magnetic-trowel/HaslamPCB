@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TM1637",
+ "manufacturer": "Titan Micro",
+ "class": "ic",
+ "function": "led",
+ "status": "board record",
+ "match": "(?i)TM1637(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/722921d9a58e46129984d575cbd987fb.pdf",
+   "revision": "V2.1 (Chinese edition)",
+   "retrieved": "2026-12-25",
+   "sha256": "8cc2b14526a716ec1f0e77e259e2ff39279d878bf37c2bdce5e36091bc4135de"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VDD, condition of the table",
+   "src": "ds",
+   "loc": "p. 14, "
+  },
+  "supply_A": {
+   "max": 0.005,
+   "cond": "VDD, no load, display off, maximum only",
+   "src": "ds",
+   "loc": "p. 15, "
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The LED current flows through VDD too and is not in this number.",
+   "used": "display off; state the LED current as a load of its own"
+  }
+ ]
+}

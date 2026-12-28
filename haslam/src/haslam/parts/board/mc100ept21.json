@@ -1,0 +1,52 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC100EPT21",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "status": "board record",
+ "match": "MC100EPT21(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc100ept21-d.pdf",
+   "revision": "Rev. 23, June 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "bc0a6de1dc6069c7bf9a1539868c3cc8437afe9d0595288a5ab5062ff62dcd1b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.021,
+   "max": 0.03,
+   "cond": "ICCL, output low: typ 21 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.017,
+   "max": 0.025,
+   "cond": "ICCH, output high: typ 17 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.03,
+   "cond": "ICCL, output low: max 30 mA",
+   "src": "ds",
+   "loc": "p. 4, DC characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "Output low 21 mA typ, 30 mA max, output high 17 mA typ, 25 mA max; the output load is not in it.",
+   "used": "in operation at 25 C."
+  }
+ ]
+}

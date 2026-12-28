@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TUSB320",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TUSB320(?![0-9L])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tusb320.pdf",
+   "revision": "SLLSEN9F, May 2015, revised March 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "1306e448c3f3b169f3b90854710033b9a1aede1d04ba35088f3d2e3ed260d2c4"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0001,
+   "cond": "IACTIVE_UFP, active mode, VDD = 4.5 V, PORT = L: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 0.0001,
+   "cond": "IACTIVE_UFP, active mode, VDD = 4.5 V, the only operating state printed: typ 100 uA",
+   "src": "ds",
+   "loc": "p. 6, electrical characteristics"
+  },
+  "supply_V": {
+   "min": 2.7,
+   "max": 5,
+   "cond": "VDD supply voltage range",
+   "src": "ds",
+   "loc": "p. 5, recommended operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Attached or unattached as a sink 100 uA typ. The pull-up current of a source port (up to 330 uA on the CC pin) comes on top.",
+   "used": "the printed typical value, the only one; no maximum is printed."
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3DS10224",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "TS3DS10224(?![0-9])",
+ "summary": "TS3DS10224: 2-channel differential 1:4 or 1:2 multiplexer.",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3ds10224.pdf",
+   "revision": "SCDS324E - AUGUST 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "e2a3c8a9171e3f63aca57e673d2219c84f2e400f43cfe66f9e502d87f2356154"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "max": 3.6,
+   "cond": "recommended operating supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "supply_abs_max_V": {
+   "max": 4.0,
+   "cond": "absolute maximum supply voltage",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "ICC, VCC = 3.6 V, IIO = 0, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_A": {
+   "typ": 5e-05,
+   "cond": "ICC, VCC = 3.6 V, IIO = 0, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "supply_max_A": {
+   "max": 0.0001,
+   "cond": "ICC, VCC = 3.6 V, IIO = 0, switch on or off",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "input_capacitance_pF": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "input capacitance, digital, VCC = 3.3 V",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "switch_on_ohm": {
+   "typ": 13.0,
+   "max": 19.0,
+   "cond": "on-resistance, VCC = 3.6 V, VI = VCC, IO = -30 mA",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "io_off_capacitance_pF": {
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "switch off, VCC = 3.3 V, f = 10 MHz",
+   "src": "ds",
+   "loc": "p. 5, read by hand from the page"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.2,
+   "cond": "junction to ambient, package RUK 45.2",
+   "src": "ds",
+   "loc": "p. 4, read by hand from the page"
+  }
+ }
+}

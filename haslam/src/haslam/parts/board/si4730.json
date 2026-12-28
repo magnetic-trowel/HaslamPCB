@@ -1,0 +1,53 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SI4735-D60",
+ "manufacturer": "Skyworks",
+ "class": "ic",
+ "status": "board record",
+ "match": "SI473[0145](?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/375bf4bec05c9d380583a49e366a7dd2.pdf?productCode=C2155559",
+   "revision": "Rev. 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "53ca2ef7619d097f5f53f982efaa7a3ade647383f9eae2332d8652108f3d5e3b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.019,
+   "cond": "computed: analog supply 9.1 mA + digital supply 9.9 mA, FM, analog output, QFN, typical",
+   "src": "ds",
+   "loc": "p. 6, table 2, DC characteristics",
+   "method": "computed"
+  },
+  "supply_min_A": {
+   "typ": 0.015,
+   "cond": "computed: analog supply 6.5 mA + digital supply 8.5 mA, AM, digital output, QFN, typical",
+   "src": "ds",
+   "loc": "p. 6, table 2, DC characteristics",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "max": 0.0231,
+   "cond": "computed: analog supply 10.3 mA + digital supply 12.8 mA, FM, analog output, QFN, maxima",
+   "src": "ds",
+   "loc": "p. 6, table 2, DC characteristics",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "AM/FM radio; two supplies, the values are the sum of both for the QFN package. FM with digital output 8.2 + 10.5 mA typ, with analog output 9.1 + 9.9 mA typ, AM with digital output 6.5 + 8.5 mA typ. In the SSOP package nearly all of it flows through the analog supply, 19.2 mA typ.",
+   "used": "FM with analog output as nominal and maximum, AM with digital output as the low end."
+  }
+ ]
+}

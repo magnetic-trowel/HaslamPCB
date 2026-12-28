@@ -1,0 +1,43 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TS3L500",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "TS3L500(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ts3l500.pdf",
+   "revision": "SCDS212B, September 2005, revised April 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "16bd9d4661893b89901d31f315568957fb7853eab9088c1c8543143c8e9a8515"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.00025,
+   "cond": "ICC, switch on or off: typ 250 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0005,
+   "cond": "ICC, switch on or off: max 500 uA",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "250 uA typ, 500 uA max; the signal passes through the switch.",
+   "used": "the printed values."
+  }
+ ]
+}

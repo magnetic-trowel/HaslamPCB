@@ -1,0 +1,50 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLE2426",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)TLE2426",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tle2426.pdf",
+   "revision": "SLOS098D, August 1991, revised May 1998",
+   "retrieved": "2026-12-25",
+   "sha256": "226e761153e1893b9768f4bfaa8c2d9b5ce66b8f9b1756988d4fa3d2b4399376"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 4,
+   "max": 40,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4, recommended operating conditions"
+  },
+  "supply_A": {
+   "typ": 0.00017,
+   "cond": "VI = 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0003,
+   "cond": "VI = 5 V, no load, 25 C, maximum",
+   "src": "ds",
+   "loc": "p. 5, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VI = 12 V: 195 uA typ, 300 max; the current of the split rail comes on top.",
+   "used": "the 5 V row"
+  }
+ ]
+}

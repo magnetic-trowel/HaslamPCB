@@ -1,0 +1,47 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "THVD8000",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "rs485",
+ "status": "board record",
+ "match": "THVD8000(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/thvd8000.pdf",
+   "revision": "SLLSFD6A",
+   "retrieved": "2026-12-25",
+   "sha256": "2c65cc099691c62ce9b5fa302569f843756983aa087b6c9223d3d754f077a31b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.004,
+   "max": 0.006,
+   "cond": "ICC quiescent, receive mode, no load: typ 4 mA",
+   "src": "ds",
+   "loc": "p. 6, section 6.5"
+  },
+  "supply_max_A": {
+   "typ": 0.055,
+   "cond": "supply current sending into 60 ohm at VCC = 5.5 V, 27 C, carrier 5 MHz, read from the graph (53 mA at 1 MHz)",
+   "src": "ds",
+   "loc": "p. 8, figure 6-1, ICC vs OOK frequency",
+   "method": "digitized",
+   "uncertainty": "+/- 1 mA"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Without a bus load 3.1 mA typ, 5 mA max sending, 4 mA typ, 6 mA max receiving; sending into 60 ohm at 5.5 V about 55 mA, at 3.3 V about 35 mA.",
+   "used": "receiving as nominal, sending into 60 ohm at 5.5 V as the high end."
+  }
+ ]
+}

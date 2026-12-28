@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "W9825G6KH",
+ "manufacturer": "Winbond",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "W9825G6KH(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.winbond.com/resource-files/w9825g6kh_a03.pdf",
+   "revision": "Revision A03, June 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "b7bc2af72fc44a00c2a984434a1b922af52a94df0df54b3fcfa55b2b5aacbe6a"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "VDD power supply voltage",
+   "src": "ds",
+   "loc": "p. 13, recommended DC operating conditions"
+  },
+  "supply_A": {
+   "max": 0.08,
+   "cond": "IDD4 burst operating current, tCK = min, -6/-6I: max 80 mA",
+   "src": "ds",
+   "loc": "p. 14, 9.4 DC Characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only maxima are printed: burst 80 mA, activate-precharge cycling 60 mA, refresh 75 mA, idle with the clock running 25 mA (-6/-6I); the -5 grade draws 5 mA more. The current of the data outputs into their load is not in it.",
+   "used": "the burst maximum, the largest of the ordinary states."
+  }
+ ]
+}

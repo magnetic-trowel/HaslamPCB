@@ -1,0 +1,37 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AS5048A",
+ "manufacturer": "ams OSRAM",
+ "class": "ic",
+ "function": "sensor",
+ "status": "board record",
+ "match": "AS5048[AB]?(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/1c1997738008fabd21440bce08382303.pdf?productCode=C2655184",
+   "revision": "2018-Jan-29",
+   "retrieved": "2026-12-25",
+   "sha256": "fea8c4c785743e0fa364fb48ca3b7dc2115626867be1d0c7a2efec86d7d45db8"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.015,
+   "cond": "ISUP: max 15 mA",
+   "src": "ds",
+   "loc": "p. 7, operating conditions"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Only a maximum is printed.",
+   "used": "that maximum."
+  }
+ ]
+}

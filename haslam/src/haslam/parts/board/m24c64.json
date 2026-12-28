@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "M24C64",
+ "manufacturer": "STMicroelectronics",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "M24C64(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f64c10f5652c4724a62c14b4b44ea9f6.pdf?productCode=C79988",
+   "revision": "DocID16891 Rev 33",
+   "retrieved": "2026-12-24",
+   "sha256": "bc1cf4e6780622949a020f301d65bf9b999ff0144e341d85c426f4dbb76df0dd"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.002,
+   "cond": "ICC supply current, read, 2.5 V < VCC < 5.5 V, 400 kHz: max 2 mA",
+   "src": "ds",
+   "loc": "p. 27, DC characteristics, device grade 6"
+  },
+  "supply_max_A": {
+   "max": 0.0025,
+   "cond": "ICC0 supply current, write, during tW, 2.5 V to 5.5 V: max 2.5 mA",
+   "src": "ds",
+   "loc": "p. 27, DC characteristics, device grade 6"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only maxima are printed: read 2 mA at 400 kHz and 2.5 mA at 1 MHz, write 2.5 mA, standby 2 uA at 2.5 V.",
+   "used": "reading at 400 kHz as the nominal state, writing as the busiest one."
+  }
+ ]
+}

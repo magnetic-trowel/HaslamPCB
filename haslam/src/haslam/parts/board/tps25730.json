@@ -1,0 +1,51 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS25730",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "usb or ethernet",
+ "status": "board record",
+ "match": "(?i)TPS25730(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25730.pdf",
+   "revision": "SLVSGP9, October 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "fb00fbbe2e29104e0631e2b2a2869887a51965313e4e777f678fd2fe6ab6296b"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.003,
+   "cond": "VIN_3V3, active sink, 3.3 V: typ 3 mA",
+   "src": "ds",
+   "loc": "p. 12, characteristics"
+  },
+  "supply_min_A": {
+   "typ": 0.001,
+   "cond": "VIN_3V3, idle sink: typ 1.0 mA",
+   "src": "ds",
+   "loc": "p. 12, characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.006,
+   "cond": "VIN_3V3, active sink: max 6 mA",
+   "src": "ds",
+   "loc": "p. 12, characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_min_A",
+    "supply_max_A"
+   ],
+   "says": "The current of the USB port passes through the switches of the part too and is not in these numbers.",
+   "used": "the controller's own current from VIN_3V3"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "N01S830HA",
+ "manufacturer": "onsemi",
+ "class": "ic",
+ "function": "memory",
+ "status": "board record",
+ "match": "N01S830HA",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/n01s830ha-d.pdf",
+   "revision": "Rev. 3, January 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "1e706d27dc381f9599407d08b188835d56ac3d15635ad1ca4146dd09812bb075"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "max": 0.01,
+   "cond": "ICC, 20 MHz, single or dual interface: max 10 mA",
+   "src": "ds",
+   "loc": "p. 9, operating characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.02,
+   "cond": "ICC, 20 MHz, quad interface: max 20 mA",
+   "src": "ds",
+   "loc": "p. 9, operating characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Only a maximum is printed: 10 mA at 20 MHz with one or two data lines, 20 mA with four; standby 4 uA typ.",
+   "used": "one or two data lines as nominal, four as the high end."
+  }
+ ]
+}

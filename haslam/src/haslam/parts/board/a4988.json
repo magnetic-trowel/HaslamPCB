@@ -1,0 +1,91 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "A4988SET",
+ "manufacturer": "Allegro",
+ "class": "driver",
+ "function": "motor driver",
+ "status": "board record",
+ "match": "(?i)A4988",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://cdn.sparkfun.com/datasheets/Robotics/A4988-Datasheet.pdf",
+   "revision": "4988-DS, Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "6a298357fd1b983f98dd7761945812ba0636070db050c21f46e89d2c09234ad4"
+  }
+ ],
+ "params": {
+  "supply_V": {
+   "min": 8,
+   "max": 35,
+   "cond": "VBB load supply, operating",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "supply_A": {
+   "max": 0.012,
+   "cond": "fPWM < 50 kHz: IBB 4 mA + IDD 8 mA, maximum only",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "iout_max_A": {
+   "max": 2,
+   "cond": "output current, absolute maximum",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 320,
+   "max": 430,
+   "cond": "source driver, IOUT = -1.5 A, TA = 25 C, VBB = 35 V",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "switch_low_side_mohm": {
+   "typ": 320,
+   "max": 430,
+   "cond": "sink driver, IOUT = 1.5 A, TA = 25 C, VBB = 35 V",
+   "src": "ds",
+   "loc": "p. 4, ELECTRICAL CHARACTERISTICS"
+  },
+  "sw_abs_max_V": {
+   "max": 35,
+   "cond": "load supply voltage VBB, absolute maximum; motor outputs -2.0 to 37 V",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "tj_limit_C": {
+   "max": 150,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2, Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 32,
+   "cond": "ET (QFN), 28 contacts, four-layer PCB to the JEDEC standard",
+   "src": "ds",
+   "loc": "p. 5, THERMAL CHARACTERISTICS"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "The motor current passes through the supply pins too and is not in these numbers.",
+   "used": "the driver's own current; state the motor current as a load of its own"
+  },
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Two supplies, VBB and the logic supply VDD; no typical value.",
+   "used": "the sum of both supplies in one state; the parts sit on two rails"
+  }
+ ]
+}

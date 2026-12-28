@@ -1,0 +1,45 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AD9910",
+ "manufacturer": "Analog Devices",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)AD9910",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/248f59d6746232bd0607c4de382f748c.pdf",
+   "revision": "Rev. E, October 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "e84adc31ccf0b2ff73ed57c508cd8a9fbc34e64ab51d9851571c3afc4d5e18ef"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.372,
+   "cond": "computed: all supply pins, 1.8 V 110 + 222 mA and 3.3 V 29 + 11 mA, 1 GHz clock",
+   "src": "ds",
+   "loc": "p. 7, ",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.494,
+   "cond": "computed: 372 mA x 950 mW / 715 mW, the printed maximum and typical power in single tone mode",
+   "src": "ds",
+   "loc": "p. 7, ",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Two supply voltages: 332 mA typ at 1.8 V and 40 mA typ at 3.3 V. Printed power in single tone mode: 715 mW typ, 950 max.",
+   "used": "the sum of all pins"
+  }
+ ]
+}

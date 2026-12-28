@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CS42448",
+ "manufacturer": "Cirrus Logic",
+ "class": "ic",
+ "status": "board record",
+ "match": "(?i)CS42448",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://statics.cirrus.com/pubs/proDatasheet/CS42448_F5.pdf",
+   "revision": "DS648F5",
+   "retrieved": "2026-12-25",
+   "sha256": "f92fd9aa271015e227e6b4709a4752155c0ab138c137f74a233f783d5b4a5f94"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.1406,
+   "cond": "computed: normal operation: VA 80 mA (5 V) + VLS, VLC and VD 60.6 mA (3.3 V), typical only",
+   "src": "ds",
+   "loc": "p. 23, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  },
+  "supply_max_A": {
+   "typ": 0.1406,
+   "cond": "the nominal state again: all converters and ports running; no maximum is printed",
+   "src": "ds",
+   "loc": "p. 23, DC ELECTRICAL CHARACTERISTICS",
+   "method": "computed"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A"
+   ],
+   "says": "Supplies at 5 V and 3.3 V; only typical values are printed.",
+   "used": "the sum"
+  }
+ ]
+}

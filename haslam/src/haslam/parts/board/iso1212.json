@@ -1,0 +1,44 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISO1212",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "logic",
+ "status": "board record",
+ "match": "ISO1212(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/iso1212.pdf",
+   "revision": "SLLSEY7G, June 2017, revised February 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "41e0bc7308dd4e0cc8c7f30efb6a2cd87bcc865d9195095ff849be6036cb2328"
+  }
+ ],
+ "params": {
+  "supply_A": {
+   "typ": 0.0012,
+   "cond": "ICC1, VCC1 supply quiescent current: typ 1.2 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 0.0019,
+   "cond": "ICC1, VCC1 supply quiescent current: max 1.9 mA",
+   "src": "ds",
+   "loc": "p. 10, electrical characteristics"
+  }
+ },
+ "ambiguities": [
+  {
+   "kind": "condition",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "Logic-side supply only, two channels; the field side takes its current from the input signal.",
+   "used": "the printed values."
+  }
+ ]
+}

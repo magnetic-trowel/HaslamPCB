@@ -17,11 +17,34 @@
   }
  ],
  "params": {
+  "supply_A": {
+   "typ": 0.0007,
+   "cond": "Supply current of the four amplifiers, VCC = 5 V, VO = 2.5 V, no load, full temperature range",
+   "src": "ds",
+   "loc": "p. 11, 6.7 Electrical Characteristics for LM324, LM324K, LM224, LM224K, and LM124"
+  },
+  "supply_max_A": {
+   "max": 0.0012,
+   "cond": "same condition, maximum",
+   "src": "ds",
+   "loc": "p. 11, 6.7 Electrical Characteristics for LM324, LM324K, LM224, LM224K, and LM124"
+  },
   "gain_bandwidth_MHz": {
    "typ": 1.2,
    "cond": "typical gain-bandwidth product; no spread given here",
    "src": "ds",
    "loc": "p. 9, Electrical Characteristics"
   }
- }
+ },
+ "ambiguities": [
+  {
+   "kind": "variant",
+   "keys": [
+    "supply_A",
+    "supply_max_A"
+   ],
+   "says": "At VCC = MAX the same table gives 1.4 mA typ, 3 mA max for four amplifiers. The LM324B/LM324BA table (page 8) gives 240 uA typ, 300 uA max per amplifier at VS = 5 V.",
+   "used": "the 5 V row of the LM324 table."
+  }
+ ]
 }
