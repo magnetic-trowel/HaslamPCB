@@ -15,6 +15,10 @@ from pathlib import Path
 import subprocess
 from time import perf_counter
 
+if __name__ == "__main__":
+    from haslam_review.review import cli_threads
+    cli_threads()
+
 from haslam_review.review import access_guard, assist, portfolio, realization
 from haslam_review.review.__main__ import _design
 from haslam_review.review.actions import next_step
@@ -146,6 +150,8 @@ def select(report, ids, count):
         return [by_id[k] for k in ids]
     if count<1:
         raise ValueError("provide a positive trial count or explicit IDs")
+    if options[0]["kind"]=="projected" and any("corridors_from_edit" in t for t in options):
+        return options[:count]
     if options[0]["kind"].startswith(("pulse-","branch-")):
         # The pulse menu interleaves the existing DC control with the
         # opposing switched-node treatment. Preserve the measured order.

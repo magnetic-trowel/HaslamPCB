@@ -301,6 +301,11 @@ def interval(record, axis):
     are a sensitivity check, not a guarantee of numerical accuracy.
     """
     axes = record["samples"]
+    if axis.startswith("alternate_layout_W/"):
+        pulse = axis.replace("alternate_layout_W/","alternate_pulse_W/",1)
+        parts = ["probe_W",pulse,*(k for k in axes if k.startswith("charge_W/"))]
+        if len(parts)==3 and all(k in axes for k in parts):
+            return [math.fsum(interval(record,k)[j] for k in parts) for j in (0,1)]
     if axis=="linked_layout_W":
         parts = ["probe_W",*(k for k in axes if k.startswith(("charge_W/","linked_pulse_W/")))]
         if len(parts)==3 and all(k in axes for k in parts):

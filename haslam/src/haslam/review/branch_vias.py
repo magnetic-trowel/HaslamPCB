@@ -92,7 +92,7 @@ def proposed(snapshot,report,policy):
             continue
         sensitive = set(controls["followers"]+controls["victims"])
         planes = editable - compact - sensitive
-        seeds = [r for r in branch_width.propose(snapshot,report,policy)
+        seeds = [r for r in branch_width.propose(snapshot,report,policy,priced=False)
                  if r["branch"]["net"]==net and set(r["exposed_planes"])<=planes]
         if not seeds:
             seeds = [dict(branch=dict(net=net,pins=sorted(report["results"][net]["injection_A"])),

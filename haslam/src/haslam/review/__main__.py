@@ -114,6 +114,9 @@ def inspect(path, loads, *, pitch=.125, field=False, two_pad=False, refine=False
 
 
 def main(argv=None, *, session=None):
+    if argv is None and session is None:
+        from . import cli_threads
+        cli_threads()
     try:
         return _main(argv, session=session)
     except RuleInputError as exc:

@@ -6,6 +6,9 @@ Only explicitly loaded nets can grow. The editor must recheck native fills,
 clearances, mating, AC, return paths and thermal relief on a separate board.
 """
 from collections import defaultdict
+from contextlib import contextmanager
+from contextvars import ContextVar
+from functools import lru_cache
 import math
 
 import shapely as sh
@@ -23,6 +26,34 @@ from .summary import digest
 _ZONE_GAP = .5
 _ZONE_WEB = .25
 _GRID = 1.e-6  # mm, KiCad's coordinate precision
+
+_unions = ContextVar("proposal_unions",default=None)
+
+
+@contextmanager
+def reuse_unions():
+    """Share identical obstacle queries across alternatives on one board.
+
+    Immutable Shapely geometries, their order and precision are the key.
+    A displaced plane or added branch therefore misses even on the same net.
+    Release all temporary polygons before the next request.
+    """
+    @lru_cache(maxsize=128)
+    def merge(shapes,precision):
+        return sh.union_all(shapes)
+    token = _unions.set(merge)
+    try:
+        yield
+    finally:
+        _unions.reset(token)
+        merge.cache_clear()
+
+
+def _union(items):
+    merge = _unions.get()
+    if merge is None or len(items)<2:
+        return sh.union_all(items)
+    return merge(tuple(items),tuple(sh.get_precision(items)))
 
 
 def infer_compact(snapshot, loads):
@@ -116,7 +147,8 @@ def _profile(snapshot, net, loads, pitch, base=None):
         lookup = {(t.uuid, t.start, t.mid, t.end, t.width): t
                   for t, _ in snapshot._strokes.get((net, layer), ())}
         for row in data["tracks"]:
-            t = lookup[row["uuid"], row["start_mm"], row["mid_mm"], row["end_mm"], row["width_mm"]]
+            mid = tuple(row["mid_mm"]) if row["mid_mm"] else None
+            t = lookup[row["uuid"],tuple(row["start_mm"]),mid,tuple(row["end_mm"]),row["width_mm"]]
             line = sh.LineString(track_coords(t))
             if not line.length or not t.width:
                 continue
@@ -328,16 +360,16 @@ class _Room:
         for other, geom in claimed.items():
             if other != net:
                 block.append(_halo(geom,self.gap_for(net,other)+2*self.tol))
-        clear = desired.difference(sh.union_all(block)) if block else desired
+        clear = desired.difference(_union(block)) if block else desired
         for other, plane in planes:
             if clear.is_empty:
                 break
             # Test cumulative cuts by *all* earlier assigned rails too.
             cuts = [clear, *(g for n,g in claimed.items() if n!=other)]
-            halo = _halo(sh.union_all(cuts),self.gap_for(net,other)+self.tol+_ZONE_WEB/2)
+            halo = _halo(_union(cuts),self.gap_for(net,other)+self.tol+_ZONE_WEB/2)
             if plane.intersects(halo) and not self.preserves(layer,plane,halo,other):
                 clear = clear.difference(_halo(plane,self.gap_for(net,other)+2*self.tol))
-        return clear, sh.union_all(own), planes
+        return clear, _union(own), planes
 
 
 def _strips(room, net, layer, line, width, growth, claimed):

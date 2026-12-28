@@ -154,7 +154,7 @@ def roles(requests):
         if not isinstance(requests.get("loops",{}),dict):
             raise ValueError("expected named loops")
         switching.validate(spec, compact, requests.get("loops", {}))
-        drives = {node["drive"] for node in spec["nodes"].values()}
+        drives = switching.drives(spec)
     return fixed,compact,drives
 
 

@@ -208,9 +208,9 @@ def _reserve_branch(snapshot, branch):
     return view,added
 
 
-def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses):
+def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses, *, prepared=None):
     """Pair a regenerated two-terminal power branch with only compatible other work."""
-    reserved,area = _reserve_branch(snapshot,branch)
+    reserved,area = prepared or _reserve_branch(snapshot,branch)
     room = D._Room(reserved,set(),board_clearance=True)
     donor = _donor(room,wants,rails)
     widths,cuts = R._released_widths(reserved,report,set(rails),fixed,compact)
@@ -236,7 +236,97 @@ def _joint(snapshot, branch, rails, wants, report, fixed, compact, pulses):
     return view,item,area
 
 
-def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, growth=0.):
+def _combine(view,item,proposal,rails):
+    """Use the editor's approved regions as a second choice of current corridors.
+
+    The original projected idea and automatic candidate remain intact.
+    A requested chord or width supplies a desired region. Do not blindly
+    concatenate independently dimensioned solids or omit clearance to
+    the earlier power pours. Never infer new switch or via permissions.
+    """
+    from copy import deepcopy
+    by_layer = defaultdict(list)
+    geometry = proposal.get("geometry",{})
+    for t in geometry.get("tracks",()):
+        if t["net"] in rails:
+            line = sh.LineString([t["start"],t["end"]])
+            by_layer[t["net"],t["layer"]].append(line.buffer(t["width"]/2))
+    for t in view.board.tracks:
+        width = proposal.get("tracks",{}).get(t.uuid)
+        if t.net in rails and not t.mid and width and width>t.width:
+            line = sh.LineString([t.start,t.end])
+            by_layer[t.net,t.layer].append(line.buffer(width/2))
+    for p in geometry.get("pours",()):
+        if p["net"] in rails:
+            by_layer[p["net"],p["layer"]].append(sh.Polygon(p["ring"]))
+    if not by_layer:
+        return
+    candidate = _with_pours(view,item)
+    room = D._Room(candidate,set(),board_clearance=True)
+    wants = {k:sh.union_all(parts) for k,parts in by_layer.items()}
+    donor = _donor(room,wants,rails)
+    changed,added = set(),[]
+    for p in donor["geometry"]["pours"]:
+        n,l = p["net"],p["layer"]
+        free = room.free(n,l,sh.Polygon(p["ring"]),{},False)
+        if free and not free[0].is_empty:
+            candidate.fills.setdefault(n,{}).setdefault(l,[]).extend(_areas(free[0]))
+            added.append(p)
+            changed.add(n)
+    if not added:
+        return
+    result = deepcopy(item)
+    result["edit"].setdefault("geometry",{}).setdefault("pours",[]).extend(added)
+    result.update(nets=sorted(changed|set(item["nets"])),
+                  corridors_from_edit=dict(nets=sorted(changed),pours=len(added)))
+    return candidate,result
+
+
+def _with_pours(view,item):
+    candidate = R._view(view)
+    for p in item["edit"].get("geometry",{}).get("pours",()):
+        candidate._shapes[p["layer"]].append((p["net"],sh.Polygon(p["ring"]),None))
+    return candidate
+
+
+def _flare(view,item,wants):
+    """Let a locally narrow branch fan out into a wider terminal.
+
+    The existing verified centerline supplies every original contact.
+    Intersect the compact hull with the free region *after* reserving
+    solid routes and opposing pours. Exclude overlapping area already
+    charged by the widened core, including any holes.
+    """
+    from copy import deepcopy
+    if item["kind"] not in ("branch-width","branch-paired"):
+        return
+    net = item["branch"]["net"]
+    candidate = _with_pours(view,item)
+    room = D._Room(candidate,set(),board_clearance=True)
+    donor = _donor(room,wants,[net])
+    seen = defaultdict(list)
+    for request in donor["geometry"]["pours"]:
+        l = request["layer"]
+        free = room.free(net,l,sh.Polygon(request["ring"]),{},False)
+        if free:
+            seen[l].extend(_areas(free[0]))
+    if not seen:
+        return
+    extra = 0.
+    for l,parts in seen.items():
+        occupied = [g for n,g,_ in candidate._shapes[l] if n==net]
+        occupied += [g for _,g in view._plated.get(l,())]+list(view._holes)
+        extra += sh.union_all(parts).difference(sh.union_all(occupied)).area
+        candidate.fills.setdefault(net,{}).setdefault(l,[]).extend(parts)
+    if extra<=0:
+        return
+    new = deepcopy(item)
+    new["kind"] = "branch-flare"
+    new["edit"].setdefault("geometry",{}).setdefault("pours",[]).extend(donor["geometry"]["pours"])
+    return candidate,new,extra
+
+
+def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, growth=0., *, states=None):
     base = report["results"]
     delta, drop = {}, {}
     for name in trial["nets"]:
@@ -245,6 +335,8 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
             raise ValueError(r["error"])
         delta[name] = r["loss_W"] - base[name]["loss_W"]
         drop[name] = r["drop_V"]
+        if states is not None:
+            states[name] = [(r,1.)]
     pulse = math.fsum(powers.get("induced_W",{}).values())
     for leg in powers["legs"]:
         name = leg["net"]
@@ -255,8 +347,10 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
             if "error" in r:
                 raise ValueError(r["error"])
             factor = r["loss_W"]/row["loss_W"]
+            if states is not None:
+                states[name].append((r,leg["ac_W"]/row["loss_W"]))
         pulse += leg["ac_W"]*factor
-    extra = growth + R._compact_added(snapshot, view, net)
+    extra = growth if trial["kind"]=="branch-flare" else growth + R._compact_added(snapshot,view,net)
     original = math.fsum(sh.union_all([g for n,g,_ in items if n==net]).area
                          for items in snapshot._shapes.values())
     charge = powers["charge_W"]*(1+extra/original)
@@ -270,7 +364,7 @@ def _screen(snapshot, view, trial, report, powers, pulses, loads, net, pitch, gr
         p["board_clearance"] = True
     return trial
 
-def propose(snapshot, report, loads, policy, pitch, *, skipped=None):
+def propose(snapshot, report, loads, policy, pitch, *, skipped=None, proposal=None):
     """Make a full envelope and a held-node alternative with a common input."""
     switched = report["checks"]["switching"]
     if len(switched)!=1:
@@ -297,12 +391,20 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None):
     room = D._Room(snapshot, set(rails), board_clearance=True)
     widths, width_cuts = R._released_widths(snapshot,report,set(rails),fixed,compact)
     seen = set()
-    def screened(view,item,growth=0.):
+    best = leading_branch = None
+    def screened(view,item,growth=0.,*,recipe=None):
+        nonlocal best, leading_branch
         try:
-            trial = _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch,growth)
+            states = {}
+            trial = _screen(snapshot,view,item,report,powers,pulses,loads,net,pitch,growth,states=states)
             key = digest(trial["edit"])
             if key not in seen:
                 seen.add(key)
+                if best is None or trial["estimated_layout_W"] < best[1]["estimated_layout_W"]:
+                    best = view,trial,growth,states,recipe
+                if trial["kind"] in ("branch-width","branch-paired") and (
+                        not leading_branch or trial["estimated_layout_W"]<leading_branch[1]["estimated_layout_W"]):
+                    leading_branch = view,trial,growth
                 yield trial
         except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
             if skipped is None:
@@ -312,12 +414,12 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None):
         from .branch_width import propose as branches
         for branch in branches(snapshot,report,policy):
             view,item,growth = _joint(snapshot,branch,rails,wants,report,fixed,compact,pulses)
-            yield from screened(view,item,growth)
+            yield from screened(view,item,growth,recipe=branch)
     if obs["request"].get("explore_vias"):
         from .branch_vias import proposed
         for branch in proposed(snapshot,report,policy):
             view,item,growth = _joint(snapshot,branch,rails,wants,report,fixed,compact,pulses)
-            yield from screened(view,item,growth)
+            yield from screened(view,item,growth,recipe=branch)
     def alternatives():
         yield "pulse-envelope", order, wants
         yield "pulse-held", rails, wants
@@ -333,7 +435,49 @@ def propose(snapshot, report, loads, policy, pitch, *, skipped=None):
             continue
         view, item = built
         item["kind"] = kind
-        yield from screened(view,item)
+        yield from screened(view,item,recipe=(kind,selected,regions))
+    if best and rails:
+        # Allocate barrels to measured crossings on the leading proposal.
+        # Preserve its original edit and every independent alternative.
+        from .pulse_array import extend, reserve_first, merge
+        parent,trial,growth,states,recipe = best
+        for view,item in extend(parent,trial,rails,states):
+            yield from screened(view,item,growth)
+        branch = recipe if isinstance(recipe,dict) else None
+        base,area = _reserve_branch(snapshot,branch) if branch else (snapshot,0.)
+        allocation = reserve_first(base,report,rails,powers,pulses)
+        if allocation:
+            reserved,groups = allocation
+        if allocation and branch:
+            view,item,growth = _joint(snapshot,branch,rails,wants,report,fixed,compact,pulses,
+                                      prepared=(reserved,area))
+        elif allocation:
+            kind,selected,regions = recipe
+            room = D._Room(reserved,set(rails),board_clearance=True)
+            widths,cuts = R._released_widths(reserved,report,set(rails),fixed,compact)
+            share = kind not in ("pulse-envelope","pulse-held")
+            donor = _donor(room,regions,selected,cuts if share else None)
+            rebuilt = R._compose(reserved,report,rails,widths,cuts,donor,
+                                 compact.intersection(selected),"paired",({},{}),pulsed=pulses)
+            if rebuilt:
+                view,item = rebuilt
+                item["kind"] = kind
+            else:
+                allocation = None
+        if allocation:
+            merge(item,groups)
+            yield from screened(view,item,growth)
+    if leading_branch:
+        previous,trial,growth = leading_branch
+        flared = _flare(previous,trial,wants)
+        if flared:
+            view,item,extra = flared
+            yield from screened(view,item,growth+extra)
+    if best and proposal:
+        view,item,growth,_,_ = best
+        alternative = _combine(view,item,proposal,rails)
+        if alternative:
+            yield from screened(*alternative,growth)
 
 
 def prioritize(variants):

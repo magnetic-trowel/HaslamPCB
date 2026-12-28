@@ -64,7 +64,7 @@ def _link(a, b, pitch):
     return np.c_[a+(np.arange(n)[:, None]+.5)*step, np.broadcast_to(step, (n, 3))]
 
 
-def contact_sensitivity(snapshot, net, source, sink, pad_v):
+def contact_sensitivity(snapshot, net, source, sink, pad_v, *, pitch=None):
     """Change in I²R per infinitesimal reassignment of a unit-current leg.
 
     A voltage difference is the adjoint for a change to either endpoint.
@@ -75,20 +75,93 @@ def contact_sensitivity(snapshot, net, source, sink, pad_v):
     multiplicity = Counter(key for key,_,_ in snapshot.pads[net])
     rows = []
     for footprint in snapshot.board.footprints:
-        contacts = {f"{footprint.ref}.{pad.number}" for pad in footprint.pads if pad.net==net}
+        roles = {f"{footprint.ref}.{pad.number}":pad.pinfunction or None
+                 for pad in footprint.pads if pad.net==net}
+        contacts = set(roles)
         for selected,sign in ((source,1.),(sink,-1.)):
             if selected not in contacts:
                 continue
             for pin in sorted(contacts-{source,sink}):
-                row = dict(terminal=selected,other=pin)
+                row = dict(terminal=selected,other=pin,terminal_function=roles[selected],
+                           other_function=roles[pin] if multiplicity[pin]==1 else None)
                 if multiplicity[pin]!=1 or pin not in pad_v:
                     row["unavailable"] = "ambiguous or disconnected contact"
                 else:
                     # At unit excitation dR = 2 dI^T V. Sign reverses
                     # when redirecting current OUT of a sheet.
                     row["dR_ohm_per_fraction"] = float(2*sign*(pad_v[pin]-pad_v[selected]).real)
+                    if pitch is not None:
+                        # Fixed linear sheet. The quadratic coefficient is
+                        # positive dissipation under the difference drive.
+                        # A negative initial derivative need not imply a
+                        # benefit at a finite fraction or the other endpoint.
+                        delta = snapshot.solve(net,{selected:1.,pin:-1.},pitch=pitch)
+                        if "error" in delta:
+                            row["quadratic_unavailable"] = delta["error"]
+                        else:
+                            row["pair_ohm"] = delta["loss_W"]
                 rows.append(row)
     return rows
+
+
+def bypass_sensitivity(snapshot, legs, rows, volts, pitch):
+    """Move both contacts of one possible bypass together, on a fixed sheet.
+
+    Only consider populated, uniquely identified, two-terminal C footprints.
+    Treat each pair independently. The two sheets of each substitution are
+    distinct because each loop leg has a different net. The voltage adjoint
+    supplies the cross term. One resistance solve per contact supplies the
+    exact quadratic term, including bends, vias and all parallel copper.
+    """
+    from collections import Counter, defaultdict
+    from haslam.circuit.netlist import Netlist
+
+    nl = Netlist.from_board(snapshot.board)
+    counts = Counter(p.refdes for p in nl.parts.values())
+    terminals = Counter((n,k) for n in volts for k,_,_ in snapshot.pads[n])
+    banks = defaultdict(dict)
+    for ref,p in sorted(nl.parts.items()):
+        if p.prefix != "C" or "dnp" in p.attrs or counts[p.refdes]!=1:
+            continue
+        pins = p.active_pins()
+        if len(pins)!=2 or pins[0].net==pins[1].net:
+            continue
+        pair = {pin.net:f"{ref}.{pin.number}" for pin in pins}
+        if all(terminals[n,k]==1 for n,k in pair.items()):
+            banks[frozenset(pair)][ref] = pair
+
+    result = []
+    for i,(net,_,stop) in enumerate(legs):
+        j = (i+1)%len(legs)
+        other,start,_ = legs[j]
+        group = banks.get(frozenset((net,other)),{})
+        if len(group)<2:
+            continue
+        chosen = next((ref for ref,pair in group.items() if pair[net]==stop and pair[other]==start),None)
+        if not chosen:
+            continue
+        for ref,pair in group.items():
+            if ref==chosen:
+                continue
+            candidate = [list(leg) for leg in legs]
+            candidate[i][2],candidate[j][1] = pair[net],pair[other]
+            record = dict(assumed=chosen,also=ref,drive=candidate)
+            result.append(record)
+            slope = curve = 0.
+            for k,n,old,sign in ((i,net,stop,-1.),(j,other,start,1.)):
+                new = pair[n]
+                if new not in volts[n]:
+                    record["unavailable"] = "unresolved contact on "+n
+                    break
+                delta = snapshot.solve(n,{old:1.,new:-1.},pitch=pitch)
+                if "error" in delta or delta["mesh_sha256"]!=rows[k]["mesh_sha256"]:
+                    record["unavailable"] = delta.get("error","different sheet mesh")
+                    break
+                slope += float(2*sign*(volts[n][new]-volts[n][old]).real)
+                curve += delta["loss_W"]
+            else:
+                record.update(slope_ohm=slope,quadratic_ohm=curve)
+    return result
 
 
 def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None):
@@ -132,7 +205,7 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None)
                          mesh_sha256=response["mesh_sha256"],sample_count=response["sample_count"],
                          nodes=response["nodes"], fills=sorted(snapshot.zones.get(net, ()))))
         if ac:
-            alternatives = contact_sensitivity(snapshot,net,a,b,response["pad_V"])
+            alternatives = contact_sensitivity(snapshot,net,a,b,response["pad_V"],pitch=pitch)
             if alternatives:
                 rows[-1]["same_package_contacts"] = alternatives
     for i, (_, stop) in enumerate(contacts):
@@ -150,6 +223,9 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None)
     info = dict(legs=rows, closure_residual_mm=residual, area_vector_mm2=vector.tolist())
     if ac:
         from .eddy import reduce_loop
+        inventory = bypass_sensitivity(snapshot,legs,rows,voltages,pitch)
+        if inventory:
+            info["possible_bypasses"] = inventory
         idle = []
         for net,amps in sorted((passive or {}).items()):
             if net in voltages:

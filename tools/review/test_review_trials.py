@@ -576,6 +576,10 @@ class TrialHost(unittest.TestCase):
             self.assertEqual(selected(count=5), ["first","safer","middle","held","bridge"])
             self.assertEqual(selected(count=6), ["first","safer","middle","held","bridge","second"])
             self.assertEqual(selected(["second", "first"]), ["second", "first"])
+            rows[0]["kind"] = "projected"
+            rows[2]["corridors_from_edit"] = {"nets":["V"],"pours":1}
+            self.assertEqual(selected(), ["first","second"])
+            self.assertEqual(selected(count=3), ["first","second","safer"])
 
 
 if __name__ == "__main__":

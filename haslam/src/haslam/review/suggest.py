@@ -9,8 +9,62 @@ from haslam.circuit.netlist import Netlist
 
 
 _DEVICES = {"switcher", "load", "high_side", "low_side"}
-_ROLES = _DEVICES | {"capacitor", "inductor", "ignore"}
+_ROLES = _DEVICES | {"capacitor", "inductor", "rectifier", "ignore"}
 _SW = re.compile(r"(?:SW|LX|PH|PHASE|VSW|SW_?NODE)(?:_?\d+|[ABC])?$")
+
+
+def _diode(pins):
+    """Require polarity evidence. A pad called 1 can be either end."""
+    def end(p):
+        value = (p.fn or p.number).strip().upper()
+        return {"A":"anode","ANODE":"anode","K":"cathode","C":"cathode",
+                "CATHODE":"cathode"}.get(value)
+    names = {end(p):p.net for p in pins}
+    if set(names)=={"anode","cathode"}:
+        return names["anode"],names["cathode"]
+
+
+def _function(pin,role):
+    fn = pin.fn
+    if role=="switch":
+        return _SW.fullmatch(fn) or fn in ("L","D","S")
+    if role=="return":
+        return GND_RE.search(fn) or fn=="S"
+    return SUPPLY_PIN.match(fn) or fn in ("OUT","VOUT","D")
+
+
+def _rectified(nl,devices,inductors,diodes,cap,rail,ret,matches,add):
+    """Enumerate oriented, on/off difference loops with one external diode.
+
+    Follow the capacitor, real diode terminals and gated device. Requiring
+    an inductor at the third node rules out the ordinary two-terminal clamp.
+    An unrelated rectifier upstream of the supply is not part of this loop.
+    """
+    for diode,a,k in diodes:
+        if k==rail and a in inductors and a!=ret:
+            node,port,side = a,ret,"output"
+        elif a==ret and k in inductors and k!=rail:
+            node,port,side = k,rail,"input"
+        else:
+            continue
+        if any(rail in nl.parts[r].nets for r in inductors[node]):
+            continue
+        for ref in sorted(nl.nets[node].refs.intersection(nl.nets[port].refs).intersection(devices)):
+            dev = devices[ref]
+            part = nl.parts[ref]
+            if dev=="load" or not matches(node,"switch",part) or not matches(ret,"return",part):
+                continue
+            if dev=="fet" and {p.fn for p in part.active_pins() if p.net in (node,port)}!={"D","S"}:
+                continue
+            if side=="output":
+                if dev=="high_side":
+                    continue
+                path = [[node,ref,diode],[rail,diode,cap],[ret,cap,ref]]
+            else:
+                if dev=="low_side" or not matches(rail,"rail",part):
+                    continue
+                path = [[rail,cap,ref],[node,ref,diode],[ret,diode,cap]]
+            add("rectified_commutation",path,node,side=side)
 
 
 def _survey(snapshot, nl, request):
@@ -29,6 +83,9 @@ def _survey(snapshot, nl, request):
     counts = Counter(p.refdes for p in nl.parts.values())
     pads = Counter((net, key) for net, lands in snapshot.pads.items() for key, _, _ in lands)
     caps, inductors, devices = [], defaultdict(list), {}
+    diodes = []
+    centers = {(net,k):g.centroid for net,lands in snapshot.pads.items() for k,g,_ in lands
+               if pads[net,k]==1}
     for ref, p in sorted(nl.parts.items()):
         kind = roles.get(ref)
         if kind == "ignore":
@@ -37,20 +94,27 @@ def _survey(snapshot, nl, request):
             warnings.append(f"{p.refdes} excluded due to repeated reference or DNP")
             continue
         if not kind:
-            kind = {"C": "capacitor", "L": "inductor", "IC": "ic", "U": "ic", "Q": "fet"}.get(p.prefix)
+            kind = {"C":"capacitor","L":"inductor","D":"rectifier",
+                    "IC":"ic","U":"ic","Q":"fet"}.get(p.prefix)
         if not kind:
             continue
         if ref not in roles and (kind in roles.values() or
                                  (kind in ("ic", "fet") and _DEVICES.intersection(roles.values()))):
             continue
         pins = p.active_pins()
-        if kind in ("capacitor", "inductor"):
+        if kind in ("capacitor", "inductor", "rectifier"):
             if len(pins) != 2 or pins[0].net == pins[1].net:
                 if ref in roles:
                     warnings.append(f"{ref} requires two distinct connected terminals")
                 continue
             if kind == "capacitor":
                 caps.append(ref)
+            elif kind=="rectifier":
+                ends = _diode(pins)
+                if ends:
+                    diodes.append((ref,*ends))
+                elif ref in roles:
+                    warnings.append(f"{ref} needs anode and cathode evidence")
             else:
                 for pin in pins:
                     inductors[pin.net].append(ref)
@@ -66,30 +130,46 @@ def _survey(snapshot, nl, request):
         names = [p.fn for p in part.active_pins() if p.net == net]
         short = nl.nets[net].short
         if role == "switch":
-            return bool(_SW.match(short) or any(map(_SW.match, names)))
+            return bool(_SW.match(short) or any(map(_SW.match,names))
+                        or ("L" in names and net in inductors))
         if role == "return":
             return bool(GND_RE.search(short) or any(map(GND_RE.search, names)))
         return bool(PWR_RE.match(short) or any(map(SUPPLY_PIN.match, names))
                     or any(n in ("VOUT", "OUT") for n in names))
 
-    def add(kind, path, switch=None):
+    def add(kind, path, switch=None, *, side=None):
         item = dict(kind=kind, path=path)
+        if side:
+            item["pulsed_capacitor_side"] = side
         if switch:
             item.update(switch=switch, inductors=inductors.get(switch, []))
+            item["capacitor"] = cap
         drive, unresolved = [], []
         for net, src, dst in path:
             leg = [net]
             for ref in (src, dst):
-                keys = [f"{ref}.{p.number}" for p in nl.parts[ref].active_pins() if p.net == net]
+                pins = [p for p in nl.parts[ref].active_pins() if p.net==net]
+                keys = [f"{ref}.{p.number}" for p in pins]
                 if len(keys) != 1 or pads[net, keys[0]] != 1:
-                    unresolved.append(dict(net=net, component=ref, candidate_pads=keys))
+                    role = "switch" if net==switch else "return" if net==ret else "rail"
+                    labeled = [k for p,k in zip(pins,keys) if _function(p,role) and pads[net,k]==1]
+                    itemized = dict(net=net,component=ref,candidate_pads=keys,
+                                    pin_functions=[p.fn for p in pins])
+                    if len(labeled)==1:
+                        itemized["function_match"] = labeled[0]
+                        leg.append(labeled[0])
+                    unresolved.append(itemized)
                 else:
                     leg.append(keys[0])
             drive.append(leg)
         if unresolved:
             item["unresolved_contacts"] = unresolved
+            if all(len(leg)==3 for leg in drive):
+                item["pending_drive"] = drive
         else:
             item["drive"] = drive
+        if switch and all(len(leg)==3 for leg in drive):
+            item["direct_span_mm"] = round(sum(centers[n,a].distance(centers[n,b]) for n,a,b in drive),5)
         hypotheses.append(item)
 
     def carries_inductor_current(sw, rail):
@@ -102,6 +182,8 @@ def _survey(snapshot, nl, request):
         for rail, ret in ((a.net, b.net), (b.net, a.net)):
             if request.get("switch") in (rail, ret):
                 continue
+            if request.get("rail",rail)==rail:
+                _rectified(nl,devices,inductors,diodes,cap,rail,ret,matches,add)
             left = sorted(nl.nets[rail].refs.intersection(devices))
             right = nl.nets[ret].refs.intersection(devices)
             for ref in left:
@@ -117,7 +199,11 @@ def _survey(snapshot, nl, request):
                                       and not carries_inductor_current(n, rail))
                     if devices[ref] != "load" and switches:
                         for node in switches:
-                            add("integrated_commutation", path, node)
+                            output = any(p.net==rail and p.fn in ("OUT","VOUT") for p in part.active_pins())
+                            if output:
+                                add("integrated_commutation",[[rail,ref,cap],[ret,cap,ref]],node,side="output")
+                            else:
+                                add("integrated_commutation",path,node)
                     elif "switch" not in request:
                         add("decoupling", path)
                     continue
@@ -148,6 +234,52 @@ def _survey(snapshot, nl, request):
                 evidence={r: evidence[r] for r in sorted(used.union(roles).intersection(evidence))},
                 model="Netlist hypotheses only. Verify assembly, rail, switching states, package links, "
                       "current sharing and return choice before passing a drive to loops.")
+
+
+def handoff(survey):
+    """Show one local capacitor per independent commutation hypothesis.
+
+    Pin-span ranks questions only. A direct line is neither a routed loop
+    nor a model of the division of current between parallel capacitors.
+    """
+    groups = defaultdict(list)
+    for row in survey["hypotheses"]:
+        if "switch" not in row:
+            continue
+        cap = row.get("capacitor")
+        key = row["switch"],row["kind"],tuple((n,"" if a==cap else a,"" if b==cap else b)
+                                             for n,a,b in row["path"])
+        groups[key].append(row)
+    if not groups:
+        return {}
+    choices = []
+    for key,group in sorted(groups.items()):
+        row = min(group,key=lambda r:(r.get("direct_span_mm",float("inf")),r.get("capacitor","")))
+        detail = {k:row[k] for k in ("switch","kind","inductors","pulsed_capacitor_side","capacitor",
+                                    "direct_span_mm","unresolved_contacts") if k in row}
+        if row.get("drive") or row.get("pending_drive"):
+            detail["drive_to_confirm"] = row.get("drive") or row["pending_drive"]
+        else:
+            detail["path_to_confirm"] = row["path"]
+        others = sorted({r["capacitor"] for r in group if r.get("capacitor") and r!=row})
+        if others:
+            detail["other_capacitors"] = others
+            # Geometry alone supplies no prior for how much current
+            # actually returns through a bulk or ceramic bypass.
+            detail["bank_to_confirm"] = {
+                ref:dict(value=survey["evidence"][ref]["value"],
+                         pins=[[n,f"{ref}.{p}"] for p,n,_ in survey["evidence"][ref]["pins"]])
+                for ref in sorted([row["capacitor"],*others])}
+        choices.append(detail)
+    return dict(commutation=dict(
+        candidates=choices,
+        interpretation="Hypotheses only. For parallel capacitors the shown drive is a short-span example. "
+                       "Confirm both contacts, impedance and sharing before assigning current. "
+                       "A pin-function match cannot establish exposed-pad, sense or return currents.",
+        needed=["confirm on/off paths, pin functions and polarity",
+                "balanced mean terminal currents including returns",
+                "frequency_Hz, swing_V, current_A step, duty, rise_s, fall_s and hard_edges",
+                "feedback or sense receivers, followers, fixed nets, stackup and operating assumptions"]))
 
 
 def analyze(snapshot, requests):

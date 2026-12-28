@@ -66,6 +66,7 @@ def brief(guide, *, detail="experiments", limit=5):
 
 def netlist(report):
     """Keep parts and connected pins together, even when signal names are uninformative."""
+    from .suggest import handoff
     if "inspect" not in report:
         raise ValueError("a saved report needs --inspect evidence for this view")
     data = report["inspect"]
@@ -74,6 +75,7 @@ def netlist(report):
     return dict(schema="haslam.review.netlist/1", board_sha256=report["board_sha256"],
                 columns=["reference","value",["number","net","function"]],
                 parts=parts, locked=data["overview"]["locked"], warnings=data["survey"]["warnings"],
+                **handoff(data["survey"]),
                 request="Confirm roles, load cases including returns, nets to preserve, and compact switching nodes.")
 
 
@@ -148,6 +150,12 @@ def _identity(report, policy, item):
 
 def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, loops=None):
     """Trials are mutually exclusive children of the same saved board."""
+    from .distribute import reuse_unions
+    with reuse_unions():
+        return _build(snapshot,report,loads,policy,pitch=pitch,edit=edit,automatic=automatic,loops=loops)
+
+
+def _build(snapshot,report,loads,policy,*,pitch,edit,automatic,loops):
     from .distribute import propose
     from .refine import grow, project
     if policy.get("checks_sha256") != report.get("checks_sha256",digest({})):
@@ -264,16 +272,25 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                             **{k:v for k,v in trial.items() if k not in ("kind","edit")})
                 except (ValueError,OverflowError,sh.errors.GEOSException) as exc:
                     response["skipped"]["switch_area"] = str(exc)
+        blend = []
         if report.get("checks",{}).get("switching"):
             from . import commutate
             import shapely as sh
             try:
-                for trial in commutate.propose(snapshot,report,loads,policy,pitch,skipped=response["skipped"]):
+                request = supplied[0]["edit"] if supplied else None
+                for trial in commutate.propose(snapshot,report,loads,policy,pitch,skipped=response["skipped"],
+                                               proposal=request):
                     add(trial["kind"],trial["edit"],**{k:v for k,v in trial.items() if k not in ("kind","edit")})
             except (ValueError, ArithmeticError, sh.errors.GEOSException) as exc:
                 response["skipped"]["pulse"] = str(exc)
                 response["warnings"].append("Pulse trial unavailable. "+str(exc))
-            commutate.prioritize(response["variants"])
+            # A blend can rank first on the screen. It must not displace
+            # the automatic control it was built on, even for a two-slot
+            # budget. Keep the no-edit branch ordering unchanged.
+            variants = response["variants"]
+            blend = [v for v in variants if v.get("corridors_from_edit")]
+            variants[:] = [v for v in variants if not v.get("corridors_from_edit")]
+            commutate.prioritize(variants)
             if "branch_paths_sha256" in policy:
                 from .branch_path import propose as paths
                 variants = response["variants"]
@@ -288,6 +305,8 @@ def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, 
                 else:
                     response["skipped"].setdefault("branch-path",
                         "No supported, unlocked two-terminal replacement passed the local checks.")
+        if blend:
+            response["variants"][1:1] = blend
         response["variants"][:0] = supplied
     return response
 
@@ -337,12 +356,19 @@ def options(report):
         if _identity(report,data["policy"],item)!=item["id"]:
             raise ValueError("changed trial")
         row = dict(id=item["id"],kind=item["kind"],counts=_counts(item["edit"]))
+        if "transition_array" in item:
+            row["additional_drills"] = item["transition_array"]
+        if "corridors_from_edit" in item:
+            row["corridors_from_edit"] = item["corridors_from_edit"]
         additions = item["edit"].get("geometry",{})
         changed = {x["net"] for key in ("tracks","vias","pours") for x in additions.get(key,[])}
         if "branch" in item:
             changed.add(item["branch"]["net"])
             row["branch"] = item["branch"]
             row["scope"] = "Permitted widened power branch. Verify node area, capacitance and return after refill."
+            if item["kind"]=="branch-flare":
+                row["scope"] = ("Wider centerline and a pour inside the original switch hull. "
+                                "Check both the neck and the added displacement current after refill.")
             if item["kind"]=="branch-vias":
                 row["scope"] = ("Parallel transition at current-carrying crossings. Verify barrel sharing, "
                                 "mask, return, charge and pickup on this saved copy.")

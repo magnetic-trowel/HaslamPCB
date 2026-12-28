@@ -155,7 +155,8 @@ def confirm(snapshot,report,row,loads,checks,pitch,film):
         axes["max_drop_V"].append(max(axes["drop_V/"+n][-1] for n in loads))
     if not checks.get("loops"):
         return
-    drives = {node["drive"] for node in checks.get("switching",{}).get("nodes",{}).values()}
+    from .switching import drives as ac_drives
+    drives = ac_drives(checks.get("switching",{}))
     readings = loops.analyze(snapshot,checks["loops"],pitch=h,ac_drives=drives,passive=loads)
     for name,fine in readings.items():
         previous = report["checks"]["loops"][name].get("refinement",{})

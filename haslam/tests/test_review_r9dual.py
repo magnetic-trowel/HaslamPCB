@@ -77,7 +77,7 @@ def test_same_package_contact_adjoint_matches_finite_differences(tmp_path):
     s = Snapshot(pcb(tmp_path,body("A.2",0,2.)+body("B",11,-3.)+track(0,11)))
     drive = {"A.2.1":1.,"B.1":-1.}
     baseline = s.solve("V",drive,pitch=.3)
-    rows = contact_sensitivity(s,"V","A.2.1","B.1",baseline["pad_V"])
+    rows = contact_sensitivity(s,"V","A.2.1","B.1",baseline["pad_V"],pitch=.3)
     assert len(rows)==2
     for row in rows:
         src,alt = row["terminal"],row["other"]
@@ -89,4 +89,7 @@ def test_same_package_contact_adjoint_matches_finite_differences(tmp_path):
         expected = (solve(.001)-solve(-.001))/.002
         assert expected < 0
         assert row["dR_ohm_per_fraction"] == pytest.approx(expected,rel=1.e-8)
+        for f in (.1,.37,.95,1.):
+            predicted = baseline["loss_W"] + expected*f + row["pair_ohm"]*f*f
+            assert solve(f) == pytest.approx(predicted,rel=1.e-9)
     assert drive == {"A.2.1":1.,"B.1":-1.}

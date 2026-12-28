@@ -224,24 +224,32 @@ def _reduce(s, alive, b, kernel, sources, dc, local, order):
     same least-loss sheet current. Project both source fluxes into the
     current-conserving subspace before generating successive moments.
     """
+    # The gauge-fixed sheet normal matrix is symmetric positive definite.
+    # Minimum degree on this sparsity pattern limits fill. Keep numerical
+    # pivoting and the independent current-conservation check below.
     try:
-        factor = linalg.splu((s.T @ s).tocsc())
+        factor = linalg.splu((s.T @ s).tocsc(),permc_spec="MMD_AT_PLUS_A",
+                             options={"SymmetricMode":True})
     except RuntimeError as exc:
         raise ValueError("singular circulation projection") from exc
 
+    st,bt = s.T.tocsr(),b.T.tocsr()
+
     def induction(v):
-        return np.einsum("ij,jk->ik", kernel, v)
+        return kernel @ v
 
     def project(u):
-        return (u - s @ factor.solve(s.T @ u))*alive
+        return (u - s @ factor.solve(st @ u))*alive
 
     fields = [induction(x) for x in sources]
     stored = float(np.dot(local*dc,dc))
     bases = [float(np.vdot(x,f))+stored for x,f in zip(sources,fields,strict=True)]
     if not all(math.isfinite(v) and v>0 for v in bases):
         raise ValueError("non-positive drive energy")
-    initial = [b.T @ f.ravel()+local*dc for f in fields]
-    q = np.empty((len(dc),order*len(sources)))
+    initial = [bt @ f.ravel()+local*dc for f in fields]
+    # Grow a contiguous column basis so both orthogonalization passes
+    # can use dense matrix-vector kernels without copying a strided slice.
+    q = np.empty((len(dc),order*len(sources)),order="F")
     residual = 0.
     flux, currents = [], []
     block = initial
@@ -253,8 +261,8 @@ def _reduce(s, alive, b, kernel, sources, dc, local, order):
             scale = np.linalg.norm(u)
             for sweep in range(2):
                 if j:
-                    v = np.einsum("ij,i->j",q[:,:j],step)
-                    step -= np.einsum("ij,j->i",q[:,:j],v)
+                    v = q[:,:j].T @ step
+                    step -= q[:,:j] @ v
                 if not sweep:
                     # A nearly dependent source can amplify projection
                     # error. Reproject *after* the first subtraction.
@@ -263,11 +271,11 @@ def _reduce(s, alive, b, kernel, sources, dc, local, order):
             if norm <= 1e-10*scale:
                 continue
             q[:,j] = step/norm
-            residual = max(residual,float(np.max(np.abs(s.T @ q[:,j]))))
+            residual = max(residual,float(np.max(np.abs(st @ q[:,j]))))
             currents.append((b @ q[:,j]).reshape(-1,3))
             field = induction(currents[-1])
             flux.append(field)
-            following.append(b.T @ field.ravel()+local*q[:,j])
+            following.append(bt @ field.ravel()+local*q[:,j])
         if not following:
             break
         block = following

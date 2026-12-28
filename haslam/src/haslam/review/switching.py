@@ -42,7 +42,7 @@ def validate(spec, compact, loops):
     for net, row in spec["nodes"].items():
         if net not in compact:
             raise ValueError(f"identify switching node {net} in compact_nets")
-        if not isinstance(row,dict) or set(row)-{"observations","explore_width","explore_path","explore_vias"} != {
+        if not isinstance(row,dict) or set(row)-{"observations","alternate_drives","explore_width","explore_path","explore_vias"} != {
                 "drive","corners","source","assumptions"}:
             raise ValueError("each switch net needs drive, corners, source and assumptions")
         for key in ("explore_width","explore_path","explore_vias"):
@@ -63,6 +63,10 @@ def validate(spec, compact, loops):
                 raise ValueError("switch rail, victims and followers must be distinct nets")
         if not isinstance(row["drive"], str) or row["drive"] not in loops:
             raise ValueError("switch drive must name an ordered loop in checks.loops")
+        others = row.get("alternate_drives",[])
+        if (not isinstance(others,list) or any(not isinstance(k,str) or not k or k not in loops for k in others)
+                or len({row["drive"],*others})!=1+len(others)):
+            raise ValueError("alternate_drives must name distinct additional loops")
         if (not isinstance(row["source"], str) or not row["source"].strip()
                 or not isinstance(row["assumptions"], list)
                 or not all(isinstance(a, str) and a.strip() for a in row["assumptions"])):
@@ -162,7 +166,13 @@ def pulse(legs, corner, thickness, model=None):
                 unmodeled_variance_fraction=unresolved/variance)
 
 
-def _sample(leg_set, node, spec, cap, thickness):
+def drives(spec):
+    """All current paths that need a field solve, even at a third pitch."""
+    return {name for node in spec.get("nodes",{}).values()
+            for name in (node["drive"],*node.get("alternate_drives",()))}
+
+
+def _sample(leg_set, node, spec, cap, thickness, *, other=None):
     values = {}
     for c in node["corners"]:
         ac = pulse(leg_set["drive"]["legs"], c, thickness, leg_set["drive"]["ac"])
@@ -173,6 +183,15 @@ def _sample(leg_set, node, spec, cap, thickness):
                                   hard_edge_J=energy/spec["hard_edges"],
                                   peak_displacement_A=charge/min(c["rise_s"], c["fall_s"]))
         data = values[c["name"]]
+        if leg_set["drive"].get("possible_bypasses"):
+            data["possible_bypasses"] = leg_set["drive"]["possible_bypasses"]
+        for name in node.get("alternate_drives",()):
+            path = other[name]
+            if (path.get("error") or path.get("unverified_links")
+                    or path.get("pitch_mm")!=leg_set["pitch_mm"]):
+                raise ValueError("resolve the alternate path and package connections for "+name)
+            result = pulse(path["drive"]["legs"],c,thickness,path["drive"]["ac"])
+            data.setdefault("alternate_pulse_W",{})[name] = result["pulse_W"]
         if "tracking_pF" in cap:
             data["tracking_charge_W"] = cost*cap["tracking_pF"]/cap["pF"]
         if "coupling" in cap:
@@ -200,7 +219,7 @@ def analyze(snapshot, spec, compact, loops, refine, *, preserve=()):
             if loop.get("error") or loop.get("unverified_links"):
                 raise ValueError("resolve the ordered loop and all inter-component links")
             c0 = capacitance(snapshot, net, fine=False, observations=node.get("observations"))
-            row = _sample(loop, node, spec, c0, snapshot.thickness)
+            row = _sample(loop, node, spec, c0, snapshot.thickness,other=loops)
             rows[net] = dict(row, operating=spec["operating"], hard_edges=spec["hard_edges"],
                              request=node, model=MODEL)
             if "coupling" in c0:
@@ -216,7 +235,11 @@ def analyze(snapshot, spec, compact, loops, refine, *, preserve=()):
                 rows[net]["refinement"] = dict(error="unresolved loop refinement for "+node["drive"])
                 continue
             c1 = capacitance(snapshot, net, fine=True, observations=node.get("observations"))
-            sample = _sample(fine, node, spec, c1, snapshot.thickness)
+            extra = {k:loops[k].get("refinement",{}) for k in node.get("alternate_drives",())}
+            if any(uncertain_refinement(v) for v in extra.values()):
+                rows[net]["refinement"] = dict(error="unresolved alternate loop refinement")
+                continue
+            sample = _sample(fine, node, spec, c1, snapshot.thickness,other=extra)
             if c0["panels"] >= c1["panels"] or c0["pitch_mm"] <= c1["pitch_mm"]:
                 sample["same_mesh"] = True
             rows[net]["refinement"] = sample
@@ -243,10 +266,20 @@ def _axes(net, sample):
     for m in ("pulse_W", "charge_W", "switching_W"):
         yield m+"/"+net, sample[m]
     for name, v in sample["corners"].items():
+        if name==sample["operating"]:
+            for label,power in v.get("alternate_pulse_W",{}).items():
+                yield "alternate_pulse_W/"+_key(net,label),power
         if "straight_links" in v and name==sample["operating"]:
             yield "linked_pulse_W/"+net, v["straight_links"]["pulse_W"]
         yield "corner_switching_W/"+_key(net,name), v["switching_W"]
         yield "displacement_A/"+_key(net,name), v["peak_displacement_A"]
+
+
+def _other_layout(axes,net):
+    for key in list(axes):
+        if key.startswith("alternate_pulse_W/"):
+            name = key.replace("alternate_pulse_W/","alternate_layout_W/",1)
+            axes.setdefault(name,[]).append(math.fsum(axes[k][-1] for k in ("probe_W","charge_W/"+net,key)))
 
 
 def record(report, axes, issues):
@@ -271,6 +304,10 @@ def record(report, axes, issues):
         if "linked_pulse_W/"+net in axes:
             axes["linked_layout_W"] = list(map(math.fsum,zip(axes["probe_W"],axes["charge_W/"+net],
                                                             axes["linked_pulse_W/"+net],strict=True)))
+        for key in list(axes):
+            if key.startswith("alternate_pulse_W/"):
+                name = key.replace("alternate_pulse_W/","alternate_layout_W/",1)
+                axes[name] = list(map(math.fsum,zip(axes["probe_W"],axes["charge_W/"+net],axes[key],strict=True)))
 
 
 def extend(snapshot, report, row, checks, readings):
@@ -281,14 +318,15 @@ def extend(snapshot, report, row, checks, readings):
         node = original["request"]
         loop = readings[node["drive"]]
         cap = original["refinement"]["capacitance"]
-        sample = _sample(loop, node, checks["switching"], cap, snapshot.thickness)
+        sample = _sample(loop, node, checks["switching"], cap, snapshot.thickness,other=readings)
         if net in row.get("switching_evidence",{}):
             row["switching_evidence"][net].update(_layout_case(sample,original["operating"]))
         for k, v in _axes(net, sample):
-            if k.startswith(("pulse_W/", "linked_pulse_W/", "switching_W/", "corner_switching_W/")):
+            if k.startswith(("pulse_W/","alternate_pulse_W/", "linked_pulse_W/", "switching_W/", "corner_switching_W/")):
                 axes[k].append(v)
     if "layout_W" in axes:
         axes["layout_W"].append(math.fsum([axes["probe_W"][-1], axes["switching_W/"+next(iter(nodes))][-1]]))
+        _other_layout(axes,next(iter(nodes)))
     if "linked_layout_W" in axes:
         net = next(iter(nodes))
         axes["linked_layout_W"].append(math.fsum(axes[k][-1] for k in (
@@ -347,9 +385,32 @@ def _transitions(report, case, fine):
 def _closure(case):
     if "straight_links" not in case:
         return {}
-    return dict(**_contacts(case),straight_links_pulse_uW=float(f"{case['straight_links']['pulse_W']*1.e6:.5g}"),
+    return dict(**_contacts(case),**_bypasses(case),
+                straight_links_pulse_uW=float(f"{case['straight_links']['pulse_W']*1.e6:.5g}"),
                 source_fields="Nominal at pads. Straight links add the field of assumed direct paths through parts. "
                               "Compare separately. Package geometry unknown.")
+
+
+def _bypasses(case):
+    """Never assign shares. Name the two pads that move together."""
+    out = {}
+    if case.get("alternate_pulse_W"):
+        out["alternate_pulse_uW"] = {k:float(f"{v*1.e6:.6g}") for k,v in case["alternate_pulse_W"].items()}
+    rows = []
+    for item in case.get("possible_bypasses",()):
+        detail = {k:v for k,v in item.items() if k in ("assumed","also","drive","unavailable")}
+        if "slope_ohm" in item:
+            for k in ("slope","quadratic"):
+                detail[k+"_mohm"] = float(f"{item[k+'_ohm']*1000:.6g}")
+        rows.append(detail)
+    if rows:
+        rows.sort(key=lambda r:-max(abs(r.get("slope_mohm",0.)),r.get("quadratic_mohm",0.)))
+        out["parallel_bypass"] = dict(count=len(rows),examples=rows[:3],
+            scope="Possible parallel capacitors by connectivity. One in-phase transfer f at a time. "
+                  "Delta loop mOhm = slope*f + quadratic*f² in a static sheet. "
+                  "Confirm the capacitor, its impedance and sharing. To test a complete substitution, "
+                  "declare the proposed drive in loops and add its name to alternate_drives.")
+    return out
 
 
 def _contacts(case):
@@ -357,18 +418,24 @@ def _contacts(case):
     for leg in case["legs"]:
         for opt in leg.get("same_package_contacts",()):
             row = dict(net=leg["net"],assumed=opt["terminal"],also=opt["other"])
+            row.update(assumed_function=opt.get("terminal_function"),also_function=opt.get("other_function"))
             if "dR_ohm_per_fraction" in opt:
                 # Resistance derivative of the unit-current sheet response.
                 row["slope_mohm"] = float(f"{opt['dR_ohm_per_fraction']*1000:.5g}")
+                if "pair_ohm" in opt:
+                    row["quadratic_mohm"] = float(f"{opt['pair_ohm']*1000:.5g}")
+                if "quadratic_unavailable" in opt:
+                    row["quadratic_unavailable"] = opt["quadratic_unavailable"]
             else:
                 row.update(unavailable=opt["unavailable"])
             rows.append(row)
     if not rows:
         return {}
-    rows.sort(key=lambda r:-abs(r.get("slope_mohm",0.)))
+    rows.sort(key=lambda r:-max(abs(r.get("slope_mohm",0.)),r.get("quadratic_mohm",0.)))
     return dict(contact_sensitivity=dict(count=len(rows),examples=rows[:3],
-        scope="Confirm tabs, exposed pads and any current split. Same-net pins may serve different purposes. "
-              "Slope is dR per fraction redirected at zero for the DC shape only. Rerun feasible drives separately."))
+        scope="Check package evidence. No suggested pin changes. For one confirmed same-role split f, "
+              "delta DC leg mOhm = slope*f + quadratic*f² on this mesh. A negative slope is typical. "
+              "Never drive a sense pin. Rerun actual simultaneous and AC loads."))
 
 
 def capture(report):
@@ -402,7 +469,7 @@ def alternatives(result):
     records = result["records"]
     primary = records[key]
     out = {}
-    prefixes = ("node_pF/","coupled_pF/","coupled_tracking_pF/","tracking_pF/",
+    prefixes = ("node_pF/","coupled_pF/","coupled_tracking_pF/","tracking_pF/","alternate_layout_W/",
                 "area_mm2/","pulse_W/","magnetic_V/","mutual_nH/","drive_area_mm2/")
     for metric in result["axes"]:
         if metric not in ("land_warnings","max_drop_V","linked_layout_W") and not metric.startswith(prefixes):
@@ -429,7 +496,7 @@ def measured(result):
     axes = selected["samples"]
     deltas = {}
     for k in result["axes"]:
-        if k not in ("layout_W","probe_W","linked_layout_W") and not k.startswith(("pulse_W/","charge_W/")):
+        if k not in ("layout_W","probe_W","linked_layout_W") and not k.startswith(("pulse_W/","charge_W/","alternate_layout_W/")):
             continue
         sequences = base["samples"][k],axes[k]
         paired = [float(f"{(a-b)*1.e6:.5g}") for a,b in zip(*sequences)]
@@ -466,6 +533,14 @@ def brief(report):
                       sensitivity_uW={k:uw(v["switching_W"]) for k,v in value["corners"].items()})
         fields["mesh"] = "second" if value is fine else "first"
         fields.update(_closure(sample))
+        if value is fine and "contact_sensitivity" in fields:
+            coarse = {(leg["net"],v["terminal"],v["other"]):v
+                      for leg in row["corners"][name]["legs"] for v in leg.get("same_package_contacts",())}
+            for v in fields["contact_sensitivity"]["examples"]:
+                old = coarse.get((v["net"],v["assumed"],v["also"]),{})
+                for k,tag in (("dR_ohm_per_fraction","slope"),("pair_ohm","quadratic")):
+                    if k in old:
+                        v["first_mesh_"+tag+"_mohm"] = float(f"{old[k]*1e3:.5g}")
         fields.update(_transitions(report,sample,value is fine))
         if sample.get("induced_W"):
             fields["induced_uW"] = {k:uw(w) for k,w in sample["induced_W"].items()}

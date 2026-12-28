@@ -4,7 +4,7 @@
 """Widen loaded branches of declared switch nets. No rip-up, pad or via changes."""
 from collections import Counter, defaultdict
 from copy import copy
-from math import floor
+from math import floor, pi
 
 import shapely as sh
 
@@ -80,7 +80,74 @@ def _exposed(s,tracks,widths):
     return sorted(exposed)
 
 
-def propose(snapshot,report,policy):
+def _economic_width(width,length,loss,per_area,free):
+    """Minimize the local screen P0*w0/w + q*(length*w+pi*w²/4).
+
+    Include both end caps, conservatively charging them even where a pad
+    covers some of the new area. The joint trial measures the actual union
+    and displaced return. Never narrow an existing trace.
+    """
+    if per_area<=0 or free<=width or length<=0 or loss<=0:
+        return width
+    lo,hi = width,free
+    while hi-lo>1.e-7:
+        mid = (hi+lo)/2
+        if mid==lo or mid==hi:
+            break
+        if mid*mid*per_area*(length+pi*mid/2)<loss*width:
+            lo = mid
+        else:
+            hi = mid
+    return max(width,floor(hi*1.e6)/1.e6)
+
+
+def _priced(snapshot,report,net,space,duplicate):
+    """A second experiment for tapped as well as two-terminal switch nets.
+
+    Use exclusive Joule losses, separately driven by the simultaneous rail
+    load and the zero-mean commutation. Shared sheet losses remain unassigned.
+    Reproduce the solve from the pads during staging.
+    """
+    from .edits import resolved_weight
+    nominal = report["results"][net]
+    node = report["checks"]["switching"][net]
+    corner = node["corners"][node["operating"]]
+    charges = corner.get("charge_W")
+    if not charges or charges<=0:
+        return
+    area = sum(sh.union_all([g for n,g,_ in shapes if n==net]).area
+               for shapes in snapshot._shapes.values())
+    if not area:
+        return
+    cases = [(nominal["injection_A"],None)]
+    for leg in corner["legs"]:
+        if leg["net"]==net:
+            rms = corner["rms_ac_A"]
+            cases.append(({leg["source"]:rms,leg["sink"]:-rms},leg["ac_W"]))
+    paid = defaultdict(float)
+    for drive,ac in cases:
+        row = snapshot.solve(net,drive,pitch=nominal["pitch_mm"],sections=True)
+        if "error" in row or not row.get("attribution") or not row["loss_W"]:
+            return
+        scale = 1. if ac is None else ac/row["loss_W"]
+        for layer in row["attribution"].values():
+            for t in layer.get("tracks",()):
+                paid[t["uuid"]] += scale*resolved_weight(t["exclusive_loss_W"],row["loss_W"])
+    widths = {}
+    for t in snapshot.board.tracks:
+        if t.net!=net or not t.uuid or duplicate[t.uuid]!=1 or t.mid or not paid[t.uuid]:
+            continue
+        free,_ = space.room(t)
+        if free is None:
+            continue
+        length = sh.LineString([t.start,t.end]).length
+        w = _economic_width(t.width,length,paid[t.uuid],charges/area,free)
+        if w>t.width and w>=snapshot.board.rules.track_min:
+            widths[t.uuid] = w
+    return widths
+
+
+def propose(snapshot,report,policy,*,priced=True):
     """Yield keyword arguments for assist.build.add. Regenerable on a fresh snapshot."""
     b = snapshot.board
     switch = report.get("checks",{}).get("switching",{})
@@ -103,6 +170,7 @@ def propose(snapshot,report,policy):
                 or not _clearance(b,net)>0):
             continue
         load = report["results"][net]["injection_A"]
+        seen = []
         for pins,tracks in _arms(snapshot,net):
             if load.get(pins[0],0)*load.get(pins[1],0)>=0:
                 continue
@@ -127,16 +195,29 @@ def propose(snapshot,report,policy):
             exposed = _exposed(snapshot,tracks,widths)
             if set(exposed)-editable:
                 continue
+            seen.append(widths)
             yield dict(kind=KIND,request=dict(tracks=widths),branch=dict(net=net,pins=pins),
                        exposed_planes=exposed,
                        pending=["Recheck switch capacitance, pulse loss, feedback coupling, "
                                 "return continuity and land balance after refill."])
+        if priced:
+            widths = _priced(snapshot,report,net,space,duplicate)
+            if widths and widths not in seen:
+                tracks = [t for t in b.tracks if t.net==net]
+                exposed = _exposed(snapshot,tracks,widths)
+                if set(exposed)<=editable:
+                    pins = sorted(p for p,i in load.items() if i)
+                    yield dict(kind=KIND,request=dict(tracks=widths),
+                               branch=dict(net=net,pins=pins,basis="local conduction and charge"),
+                               exposed_planes=exposed,
+                               pending=["Recheck measured switch area, displacement current, pulse loss, "
+                                        "return, coupling and land balance on actual copper."])
 
 
 def available(live,report,handoff):
     """Validate only the compact part. Stage must still check the complete request."""
     item,policy = handoff["trial"],handoff["policy"]
-    if item.get("kind") not in (KIND,"branch-paired"):
+    if item.get("kind") not in (KIND,"branch-paired","branch-flare"):
         raise ValueError("expected a branch width proposal")
     edit = item["edit"]
     compact = set(policy["compact_nets"])
@@ -150,7 +231,12 @@ def available(live,report,handoff):
         raise ValueError("use exact track IDs for generated branch widths")
     for kind in ("tracks","vias","pours"):
         rows = geometry.get(kind,[])
-        if not isinstance(rows,list) or any(not isinstance(r,dict) or r.get("net") in compact for r in rows):
+        # The normal serializer checks each pour against the *original*
+        # compact hull. Never extend this exception to new strokes or vias.
+        flared = item["kind"]=="branch-flare" and kind=="pours"
+        if not isinstance(rows,list) or any(not isinstance(r,dict) or
+                (r.get("net") in compact and not (flared and r.get("net")==item["branch"]["net"]))
+                for r in rows):
             raise ValueError("branch widths cannot add compact copper geometry")
     selected = {k:v for k,v in tracks.items() if k in full}
     intent = access_guard.bound_intent(report)
