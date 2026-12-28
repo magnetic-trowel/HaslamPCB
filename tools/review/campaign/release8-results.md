@@ -45,6 +45,33 @@ also interpreted all 29 paired decision briefs correctly on the four
 tested fields, using 77,242 fewer reported tokens than the longer record.
 The full [study design](R8.md) covers the other turns and their purpose.
 
+### What if the program just widens tracks?
+
+On these same 29 starts a centered width request capped at eight times
+the original width averaged 40.21% savings after geometric checks. The
+distributed proposal reached 66.64%. The two automatic proposals used
+by the short card reached 72.33%. This compares requested strategies.
+The actual widths depend on local space and protected nets.
+
+| Recorded strategy | Editor failures | Strict wins | Mean saved | Median editor seconds per start |
+|---|---:|---:|---:|---:|
+| Earlier centered requests, scale 8 (`width8`) | 21 | 8 | 13.53% | 5.41 |
+| Revised centered, scale 2 (`center2`) | 0 | 26 | 25.25% | 7.34 |
+| Revised centered, scale 4 (`center4`) | 0 | 26 | 35.89% | 6.88 |
+| Revised centered, scale 8 (`center8`) | 0 | 26 | 40.21% | 6.70 |
+| Distributed copper (`v2distribution`) | 0 | 27 | 66.64% | 23.75 |
+| First automatic (`driver1`) | 0 | 28 | 72.33% | 24.15 |
+| Two automatic (`driver2`) | 0 | 28 | 72.33% | 47.79 |
+| Six automatic (`program6`) | 0 | 28 | 72.33% | 135.33 |
+
+These medians use recorded editor work for each strategy's attempts,
+including reused requests. They exclude private grading and model calls.
+Runs happened under different contention. For end-to-end time use the
+[installed driver measurements](driver8-results.md#public-command-costs).
+One blocked automatic case incurred no editor failure and scored zero.
+The second choice protected a different trade-off even when it never
+improved DC savings on this panel.
+
 ### What changed when the program handled the edits?
 
 These are **reconstructed strategies** using the frozen editor proposals,
@@ -191,7 +218,8 @@ contains the wheel, skill, examples, source comparison and optional host.
 The numerical dependencies and KiCad are separate. Smoke, eight source
 and 22 host tests passed with an empty executable search path. The broader
 suite passed 528 tests with one optional KiCad-source vocabulary check
-skipped. The campaign suite passed 153 tests and 20 subtests.
+skipped. The campaign suite including the portable audit passed 156 tests
+and 27 subtests.
 
 | 0.5.12 file | SHA-256 |
 |---|---|
@@ -218,6 +246,36 @@ These are 84 portable decisions. Two local portfolios were checked in
 place and excluded from public examples. Proposal identifiers are bound
 to their originating request. Use IDs from the current run when staging
 edits. See [reproduction steps](R8.md) for the evidence chain.
+
+The portable verifier's `--audit` recomputes both sample totals from
+the rail values. It checks the actual card against the recorded decision
+and recomputes the extended fronts on the archived comparable axes.
+
+| Archive | Both DC measures lower vs input | Both lower vs human | Visible fine | Visible sampled | Other independent members |
+|---|---:|---:|---:|---:|---|
+| R8-checked | 28/28 | 23/24 | 63/63 | 73/74 | One sampled in `check_next` |
+| R8-hybrid | 28/28 | 23/24 | 75/75 | 84/85 | One sampled in `check_next` |
+| R8-sweep | 21/21 | 18/18 | 85/85 | 92/92 | None |
+| R8-widths | 7/7 | 6/6 | 19/20 | 21/22 | Same unresolved trial at both levels |
+
+On `analog1-347` in R8-widths, trial 01 passed native refill and DRC,
+but one front-layer ground zone had no saved fill polygons. The offline
+reader cannot establish that the void is intentional. It listed this
+trial under `unresolved` with a missing ground and bypass measurement.
+The independent extraction measured 0.3344 µW and 21.16 µV on the
+fine sample versus 0.3299 µW and 18.86 µV for the selected trial 02.
+Trial 01 had lower modeled peak pickup at both field pitches. Preserve
+this branch for a native geometry and receiver check. Counting it as
+either dominated or ready to accept would discard important information.
+
+For a separate cross-check we joined all 378 indexed comparisons and
+references, including repetitions, to the original independent refilled
+files. The native reports had no opens or errors, all tested rails used
+two distinct DC meshes, and the sums of net losses and maximum drops
+matched the distributed measurements. The largest relative difference
+between the recorded source and dissipated power across 2,486 rail
+samples was below 1.98 × 10⁻⁷. This is a conservation check. The
+[Cartesian study](fv8-results.md) separately measures discretization error.
 
 ### Blind operation of the finished kit
 
