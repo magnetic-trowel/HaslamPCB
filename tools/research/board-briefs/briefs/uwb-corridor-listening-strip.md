@@ -1,0 +1,15 @@
+# Eight-ear UWB strip for a care-home corridor
+
+Care-home corridors are being fitted out for a university study on falls. Residents and families have signed up to it, there is a notice on the wall, and nobody has to wear anything or be filmed. A small battery transmitter at the far end of a corridor sends a UWB ping 100 times a second. I need the thing that listens: one long board with eight receivers in a row that hear the same ping together. A person walking, or lying on the floor, changes the echoes, and the researchers work out where from the differences along the row. Corridors are up to 12 m long.
+
+The transmitter exists and uses a Qorvo DW3000-series chip on channel 5 (6.5 GHz, 500 MHz wide). The researchers' code reads the raw channel response from that family, so please keep to it for the receivers. Those chips are never plentiful, so check stock before settling on a package.
+
+**What makes it more than eight radios on a plank.** The row only works as one instrument if all eight run from the same reference clock and their internal counters start from a known, repeatable point. Fixed differences between channels are fine, because we calibrate with the corridor empty. Differences that wander are not. After warm-up the board may add no more than 10 degrees of drift between any two receivers at 6.5 GHz over an eight-hour shift, and that is only about 4 picoseconds. The antennas should all look and behave alike, including the two at the ends, which don't have a neighbour on both sides.
+
+**Getting the data off.** They want the whole response from every receiver for every ping, not just the interesting part. That is roughly 1,000 complex samples, 6 kB, per receiver, so about 40 Mbit/s in all. The last setup took 8 ms to unload a single radio with a shortened record. Here all eight have to be emptied and ready before the next ping, 10 ms later, with no gaps. Each set goes out over 100 Mbit Ethernet with a ping number and a flag for any receiver that missed it. All the number crunching happens on a PC elsewhere, so the strip just has to keep up. Pick any processor.
+
+**Fitting it.** It goes inside white plastic trunking, screwed to the wall at about 2 m, so the board can be 400 mm long but no more than 40 mm wide, and nothing taller than 18 mm. There may be steel studs or pipes behind the plaster and I can't choose where, so the antennas should face the corridor and not care much what is behind them. Printed antennas would suit me. Spread the eight evenly over as much of the length as you can.
+
+One cable only: ordinary PoE (802.3af) from the ceiling switch, up to 60 m away, into a socket at one short end. The receivers are listening nearly all the time and draw around 70 mA each when they do. There is no airflow in trunking, and heat creeping along from the power end is just the sort of thing that makes one end drift against the other. Supply noise on the clock would spoil it too.
+
+I'd like a status light that can be switched off at night, a way to update the firmware over the network, and a recovery connector I can reach with the lid off. We are building four strips.

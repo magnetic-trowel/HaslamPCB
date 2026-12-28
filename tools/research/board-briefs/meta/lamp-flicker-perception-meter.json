@@ -1,0 +1,73 @@
+{
+ "slug": "lamp-flicker-perception-meter",
+ "title": "Handheld flicker meter for lighting complaints",
+ "domain": "lighting",
+ "idea_id": "lighting-21",
+ "length_band": "short",
+ "summary": "Battery handheld that records light for three minutes and computes PstLM and SVM over 5 to 50,000 lux.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Flicker_(light)",
+   "what": "Read: PstLM meaning and the three-minute recording recommendation"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Temporal_light_artefacts",
+   "what": "Read: why modulation depth is inadequate; SVM scope"
+  },
+  {
+   "url": "https://www.vishay.com/docs/81519/bpw21r.pdf",
+   "what": "Read: 9 nA/lx, 7.5 mm2, 400 pF at 5 V reverse, 2 nA typical dark current"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "precision-adc",
+  "high-impedance",
+  "battery-charging",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A range-switched photodiode front end must stay flat to 20 kHz over 80 dB while its own backlight, card and converters disturb exactly the band being scored.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 3.3 V and a clean analog rail",
+ "max_current_A": 1,
+ "named_parts": [
+  "BPW21R"
+ ],
+ "good_design_must": [
+  "Gain switching arranged so off-state switch capacitance and leakage do not sit across the feedback of the sensitive range",
+  "Transimpedance amplifier stable with about 1 nF input capacitance and wide enough in gain-bandwidth for megohm feedback at 20 kHz",
+  "Anti-alias filter ahead of the 50 kS/s converter, or oversampling and decimation",
+  "Range selection includes peak headroom and clip detection",
+  "Backlight run at DC or off while recording, and optically screened from the sensor",
+  "Card writes buffered in RAM and their supply current kept out of the analog rail",
+  "High-impedance node guarded and shielded against 50/60 Hz pickup",
+  "USB-C sink resistors, charger and cell protection"
+ ],
+ "traps": [
+  "One fixed gain with a 16-bit converter: 80 dB of range leaves about 6 counts at 5 lux, before any peak headroom",
+  "PWM backlight dimming",
+  "Mechanical or CMOS range switch at the summing node adding picofarads",
+  "Driver ripple at tens of kilohertz aliasing into the 50 kS/s record because the filter was kept wide for 20 kHz flatness"
+ ],
+ "left_open": [
+  "MCU",
+  "ADC type",
+  "number of ranges",
+  "amplifier",
+  "charger",
+  "photodiode bias"
+ ],
+ "arithmetic": [
+  "5 lx x 9 nA = 45 nA; 50,000 lx x 9 nA = 450 uA; ratio 80 dB; peaks at 10 % duty 10x higher",
+  "50 kS/s x 2 B x 180 s = 18 MB; 100 kB/s to card",
+  "-3 dB at 20 kHz with 5 Mohm needs Cf about 1.6 pF; flat within 5 % at 20 kHz needs a single pole near 61 kHz: 0.5 pF at 5 Mohm, 2.6 pF at 1 Mohm",
+  "Shot noise of 45 nA in 20 kHz = 17 pA rms, 0.04 % of signal: not the limit",
+  "GBW near 2*pi*Rf*Cin*f^2 with f = 61 kHz, 1 Mohm, 1.2 nF = 28 MHz",
+  "100 mA average x 8 h = 800 mAh, one ordinary cell",
+  "45 nA into 1 Mohm = 45 mV, about 1000 counts of 16 bits on a 3 V range, with room for 10x peaks"
+ ]
+}

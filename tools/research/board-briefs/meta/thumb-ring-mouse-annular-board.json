@@ -1,0 +1,79 @@
+{
+ "slug": "thumb-ring-mouse-annular-board",
+ "title": "Ring-shaped board for a finger-worn mouse",
+ "domain": "wearables",
+ "summary": "Single rigid annular board for a Bluetooth finger-ring mouse with motion sensor, two touch zones and a 12 mAh curved cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/07/03/the-ergo-ring-makes-computer-interactions-comfortable/",
+   "what": "use case, breakout-based ring mouse; comment that a touch enable for motion is essential"
+  },
+  {
+   "url": "https://hackaday.com/2026/06/20/the-repair-nightmare-that-are-smart-rings/",
+   "what": "commercial smart ring uses a 10.5 mAh cell"
+  },
+  {
+   "url": "https://hackaday.io/project/34160-cyborg-ring",
+   "what": "finger-sized ring boards broke after days of wear"
+  },
+  {
+   "url": "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi270-ds000.pdf",
+   "what": "six-axis sensor currents: 685 uA full, 210 uA low power"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25100.pdf",
+   "what": "example of a linear charger meant for milliamp-hour cells, 10 mA class"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "odd-outline",
+  "mechanical-constraint",
+  "battery-ultra-low-power",
+  "fine-pitch",
+  "double-sided"
+ ],
+ "distinct_because": "Everything routes around a 3.5 mm band with no centre, the antenna works against a finger inside the loop, and the cell limits current to about what the radio needs at peak.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V cradle; 1.8-3 V logic",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Annular outline with 21.5 mm hole, 3.5 mm band and 8 mm thumb-side crown, all copper kept clear of routed edges",
+  "Radio, crystal and antenna placed in the crown or arranged so the antenna has real clearance and a tunable match for the worn state",
+  "Ground copper not forming an unbroken low-impedance loop round the finger near the antenna, or a justified choice to do so",
+  "Reservoir capacitance and radio supply mode that keep cell current below 12 mA",
+  "Charger that can be set to 12 mA or less with low battery-side leakage",
+  "Charge contacts dead when worn (reverse blocking) and ESD protected",
+  "Motion sensor woken by touch, touch sensing in a low-power scan"
+ ],
+ "traps": [
+  "Antenna matched on the bench without a finger",
+  "A closed ground ring acting as a shorted turn",
+  "Cell voltage visible on the skin contacts, causing corrosion and drain",
+  "A minimum charge current of 50 mA from a common charger"
+ ],
+ "length_band": "terse",
+ "idea_id": "wearables-01",
+ "left_open": [
+  "Bluetooth chip and package",
+  "antenna type and position",
+  "outer edge of the board split or closed",
+  "layer count",
+  "touch sensing method",
+  "charger",
+  "board thickness and stiffness against breakage",
+  "battery gauge and indicator"
+ ],
+ "arithmetic": [
+  "Outer diameter 21.5 + 2 x 3.5 = 28.5 mm; band area about 275 mm2 per side plus roughly 80 mm2 for the crown",
+  "A 6 x 6 mm QFN fits only in the 8 mm crown; a 2.5-3.2 mm chip-scale part fits the band",
+  "Two hours pointing at 2 mA (sensor 0.7, radio at mouse rate and CPU 1.3) = 4 mAh; 14 h idle at 0.2 mA = 2.8 mAh; 6.8 of about 9.6 usable mAh",
+  "12 mA = 1C; a radio at 5-8 mA from the converter plus sensor and CPU approaches it, hence local storage",
+  "Cell space: 3.5 x 2.2 mm section x 33 mm arc = 0.25 cm3, about 45 mWh at 180 Wh/L, matching 12 mAh x 3.7 V",
+  "21.5 mm hole = 19.8 mm size-10 finger plus 0.85 mm of shell per side"
+ ]
+}

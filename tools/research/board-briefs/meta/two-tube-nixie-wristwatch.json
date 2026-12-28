@@ -1,0 +1,74 @@
+{
+ "slug": "two-tube-nixie-wristwatch",
+ "title": "Wristwatch with two IN-16 nixie tubes",
+ "domain": "wearables",
+ "idea_id": "wearables-04",
+ "length_band": "short",
+ "summary": "Single-cell wristwatch board that lights two IN-16 nixie tubes for four seconds on wrist raise.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2019/07/23/nixiewatch-looks-stylish-in-aluminium/",
+   "what": "Two-tube watch showing hours then minutes, accelerometer wake, 350 h standby, milled aluminium case"
+  },
+  {
+   "url": "https://www.jogis-roehrenbude.de/Roehren-Geschichtliches/Nixie/IN-16.htm",
+   "what": "IN-16: 11 mm diameter, 40 mm high, 13 mm digit, firing voltage up to 170 V, 170-190 V supply figure, 2-2.5 mA"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nixie_tube",
+   "what": "About 170 V DC at a few mA, anode resistor current limiting"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "creepage",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "battery-charging"
+ ],
+ "distinct_because": "A fifty-fold, watt-level step-up from a tiny cell sits millimetres from skin and from a microamp-class motion sensor and clock.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V charge; 170-190 V tubes; 1.8-3.3 V logic",
+ "max_current_A": 0.45,
+ "named_parts": [
+  "IN-16 nixie tube"
+ ],
+ "good_design_must": [
+  "Coupled-inductor, tapped-inductor or multiplier step-up with realistic duty cycle and switch rating, current-limited from the cell",
+  "Anode current limiting per lit tube and cathode switches with adequate voltage rating",
+  "HV converter truly off in standby, with no divider or bleed loading the cell, and a discharge that brings the tubes' supply below 30 V in 1 s",
+  "Motion sensor and its supply and interrupt lines kept clear of the converter's switching node and magnetics, or wake events ignored while the converter runs",
+  "HV spacing for about 200 V in a damp enclosure, slots or coating as needed, away from board edges and screws",
+  "Charge input with reverse blocking and reverse-polarity protection; cell charged at a rate suited to 150 mAh with protection",
+  "Logic supply that rides through the converter start-up with a sagging cell",
+  "Converter and any multiplexing above the audible band, soft start, no audible burst mode"
+ ],
+ "traps": [
+  "Plain single-inductor boost from 3 V to 180 V with impossible duty cycle",
+  "Divider or bleed resistor permanently across the battery path",
+  "Ceramic capacitors and low-frequency multiplexing singing",
+  "Charging contacts live at battery voltage, corroding in sweat"
+ ],
+ "arithmetic": [
+  "2 tubes x 2.5 mA x 185 V = 0.93 W; at 75 % = 1.23 W, 330 mA at 3.7 V and 375 mA at 3.3 V (2.5 C from 150 mAh, needs a suitable cell)",
+  "Per look 4 s x 1.23 W = 4.9 J = 1.37 mWh; 40 per day = 55 mWh; 7 days = 383 mWh",
+  "Standby 20 uA x 3.7 V x 168 h = 12 mWh; total 395 mWh against 555 mWh nominal",
+  "The idea's 'weeks' holds only at about 20 looks a day or fewer, so a week was specified",
+  "5 J per look into roughly 8 g of board and parts is under 1 C: heat is not a constraint",
+  "1 minute a month = 23 ppm",
+  "Two 11 mm tubes 40 mm long fit over 45 x 32 mm"
+ ],
+ "left_open": [
+  "Step-up topology",
+  "Direct drive or multiplexing",
+  "Microcontroller and clock",
+  "Motion sensor",
+  "Programming connection",
+  "Charge current and cell protection",
+  "Battery connection"
+ ]
+}

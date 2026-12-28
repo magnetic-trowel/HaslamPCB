@@ -1,0 +1,81 @@
+{
+ "slug": "picture-tube-tester-rejuvenator",
+ "title": "Bench tester and gentle rejuvenator for picture tubes",
+ "domain": "wildcards",
+ "summary": "Bench instrument that measures CRT gun emission and leakage and applies self-terminating, energy-limited restoration.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://archive.org/download/467-service-manual/467_service_manual.pdf",
+   "what": "Opened: heater 0-7 V at 2 A and 7-14 V at 600 mA, G1 -30 to -100 V, G2 0-350 and 180-530 V, emission 0-2 mA"
+  },
+  {
+   "url": "https://xdevs.com/doc/Sencore/Sencore_Tech_Tips/TT156p%20-%20Restoring%20CRTs%20With%20The%20CR70%20BEAMBUILDER.pdf",
+   "what": "Opened: restore at 230 V limited to 100 or 150 mA, 4 s on and 2 s off, 450 V capacitor for shorts"
+  },
+  {
+   "url": "https://crtdatabase.com/faq/introduction-to-crt-testers",
+   "what": "Opened: need for -180 V bias, 700 V G2 on delta guns, 1 mA gentle mode, 50% heater boost, 15-20% life test, 4.5 V heaters"
+  },
+  {
+   "url": "https://www.arcade-museum.com/manuals-test-equipment/BKPrecision_Dynascan_470_CRT_Tester_Rejuvenator_1986_SM.pdf",
+   "what": "Opened: manual button-release procedure based on watching falling current; visible sparking"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cathode-ray_tube",
+   "what": "Opened: last rebuilders closed in 2010 and 2013"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-isolated",
+  "creepage",
+  "safety-interlock",
+  "surge-esd",
+  "precision-adc"
+ ],
+ "distinct_because": "The same electrode wiring alternates between sub-microamp leakage measurement and arcing 100 mA or 450 V capacitor pulses, with firmware-independent dose limits and discharge.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "24 V in; 2-14 V floating heater; 0 to -180 V; 0-700 V; up to 450 V pulse; 5 V, 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide a floating heater supply with insulation for the leakage test voltage, soft start and open detection",
+  "Enforce burst time and current limits in hardware independent of firmware",
+  "Use default-on bleed or discharge on every electrode and the pulse capacitor, working with power removed",
+  "Protect or disconnect the metering during restore and arcs, with clamps whose leakage does not spoil 0.1 uA",
+  "Guard and clean-space leakage nodes, and offer an open-harness zero to subtract harness leakage",
+  "Spread and heatsink the restore current limiter for more than 20 W pulses with temperature protection",
+  "Use creepage and clearances suited to 700 V plus -180 V in a dusty, damp room, including connector and relays",
+  "Isolate USB and controls, and drive the voltage lamp directly from the electrode voltage"
+ ],
+ "traps": [
+  "Counting on firmware to end a pulse or discharge the electrodes",
+  "Clamp diodes or solid-state switches whose off leakage exceeds 0.1 uA",
+  "Rating switches and spacing for 700 V only, forgetting 880 V between G2 and G1",
+  "Sizing the limiter for average rather than burst dissipation"
+ ],
+ "length_band": "long",
+ "idea_id": "wildcards-11",
+ "left_open": [
+  "switching technology",
+  "HV topology and number of converters",
+  "one or three current meters",
+  "isolation boundary placement",
+  "MCU and display",
+  "case and board size",
+  "what potential the focus grid is held at"
+ ],
+ "arithmetic": [
+  "Restore into a short: 230 V x 0.1 A = 23 W; 4 s = 92 J per burst",
+  "Input: 23 W / 0.8 = 29 W plus heater boosted to 9.5 V at up to 1 A = 9.5 W / 0.85 = 11 W, plus 5 W logic = 45 W; the 14 W maximum heater case gives about 50 W; brick is 72 W",
+  "Capacitor pulse 2 J at 450 V: C = 2 x 2 / 450^2 = 20 uF",
+  "Discharge 20 uF from 450 V to 50 V in 1 s: tau = 1 / ln 9 = 0.455 s, R below about 23 kohm, 9 W initial peak",
+  "Maximum G2 to G1 difference 700 + 180 = 880 V",
+  "0.1 uA at 200 V is 2 gigohm, so board and harness leakage need to be several times higher resistance",
+  "Emission 10 uA to 2 mA is 200:1; 2% of 10 uA is 0.2 uA; dynamic range is realistic with one or two ranges",
+  "A common 6.3 V, 0.6-0.7 A heater boosted 50% to 9.45 V draws about 0.8-0.9 A (current rises as roughly V^0.6), hence 1 A up to 10 V"
+ ]
+}

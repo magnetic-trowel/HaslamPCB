@@ -1,0 +1,68 @@
+{
+ "slug": "utility-meter-pulse-counter-pi-hat",
+ "title": "Pulse counter for four house meters, on a Raspberry Pi",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "HAT+ that counts pulses from four utility meters and keeps counting for a year on a coin cell while the Raspberry Pi is off.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: STANDBY with 5 V but no 3.3 V, about 2 kohm pulls on GPIO2/3, ID EEPROM with 3.9 kohm pulls, one mounting hole at least, 15-16 mm spacing for the cooler"
+  },
+  {
+   "url": "https://de.wikipedia.org/wiki/S0-Schnittstelle",
+   "what": "S0 meter output: polarised open collector, pulse and gap at least 30 ms"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "long-cable",
+  "surge-esd",
+  "level-shifting"
+ ],
+ "distinct_because": "Contacts that may stay closed for days must be sensed on a few microamps while the host power and bus disappear underneath.",
+ "size_class": "S",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi; 3 V coin cell",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Raspberry Pi 4 (host)",
+  "HAT+ standard"
+ ],
+ "good_design_must": [
+  "Total under 15 uA from the coin cell with all four contacts closed, shown in a budget",
+  "Contact pull-ups strobed briefly or otherwise limited, with settling allowed for 10 m of cable capacitance",
+  "Sampling fast enough for 30 ms pulses and gaps, with debounce that rejects reed bounce",
+  "I2C isolated or disconnected so nothing is fed into an unpowered Pi in OFF or STANDBY",
+  "Counter supply changes over without a brown-out and without charging the coin cell",
+  "Monotonic totals, multi-byte reads taken coherently, checked non-volatile copies",
+  "ID EEPROM alone on ID_SD/ID_SC with 3.9 kohm pulls to 3.3 V and write protection",
+  "Input protection against surge and ESD whose leakage fits the budget",
+  "Header and spacing for a cooler, a hole aligned with the Pi, coin cell accessible"
+ ],
+ "traps": [
+  "ESD or bus protection diodes back-powering the Pi 3.3 V rail",
+  "Continuous pull-ups on closed contacts",
+  "Schottky or clamp leakage at warm temperature eating the budget",
+  "LEDs or EEPROM powered from the backed-up rail"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-pi-hat-power-io-24",
+ "left_open": [
+  "counter microcontroller",
+  "strobing and debounce scheme",
+  "power changeover circuit",
+  "bus isolation method",
+  "non-volatile storage method",
+  "terminal type and board outline within HAT+ rules"
+ ],
+ "arithmetic": [
+  "220 mAh / 8760 h = 25 uA; 15 uA x 8760 h = 131 mAh, 60 % of the cell",
+  "3 V / 100 kohm = 30 uA per closed contact",
+  "Example: 4 channels, 0.3 mA for 20 us at 100 Hz = 2.4 uA average",
+  "10 m cable about 1 nF; with 10 kohm the time constant is 10 us",
+  "30 ms on + 30 ms off = 16.7 Hz maximum",
+  "Raspberry Pi computer documentation page refused access (403); HAT+ PDF used instead"
+ ]
+}

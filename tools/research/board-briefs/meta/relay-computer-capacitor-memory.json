@@ -1,0 +1,77 @@
+{
+ "slug": "relay-computer-capacitor-memory",
+ "title": "Capacitor memory card for a relay computer, 8 x 16 bits",
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-10",
+ "length_band": "medium",
+ "summary": "6U through-hole card storing 8 x 16 bits on diode-steered capacitors with relay-only sensing, write-back and decoding.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/03/05/capacitor-memory-makes-homebrew-relay-computer-historically-plausible/",
+   "what": "Opened: destructive read, need to clear before writing 0, auto-clear with relays, comments on back-EMF killing electrolytics and relay recharging the cell"
+  },
+  {
+   "url": "https://hackaday.io/project/189725-homebrew-16-bit-relay-computer",
+   "what": "Opened: 16-bit relay CPU with memory implemented on an Arduino, multi-phase clock"
+  }
+ ],
+ "challenges": [
+  "through-hole",
+  "matrix-routing",
+  "inductive-load",
+  "backplane",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 128-cell analog charge matrix has to sense, clear and restore itself with contacts and diodes only, against sneak paths, coil kick and contact inrush.",
+ "size_class": "XL",
+ "est_parts": 490,
+ "est_layers": 2,
+ "voltages": "24 V +/-10 %",
+ "max_current_A": 1.4,
+ "named_parts": [
+  "DIN 41612 96-way connector",
+  "6U Eurocard outline"
+ ],
+ "good_design_must": [
+  "Diode steering in every cell that blocks all backward paths between words for any data pattern",
+  "Sense relay reliably pulls in from the smallest charged cell (21.6 V supply, diode drops, capacitor tolerance, 60 s leakage) with margin for operate time",
+  "Automatic write-back of 1s during the read, with 0s left discharged",
+  "Clear-before-write sequenced on the card inside the 100 ms write",
+  "Suppression on every on-card coil and clamping of the data lines so cells never see reverse voltage",
+  "Current limiting on charge and discharge so contacts stay within rating",
+  "No semiconductor beyond diodes and LEDs",
+  "Regular 8 x 16 cell grid with row and bit legends, fitting 233.35 x 160 mm and 20 mm height",
+  "Flyback parts chosen so relay release time still fits the cycle"
+ ],
+ "traps": [
+  "An LED or bleed path that drains the cells",
+  "Sizing the capacitor at nominal 24 V and forgetting diode drops, tolerance and droop",
+  "Charging 16 empty cells through one signal-relay contact without limiting",
+  "Races between clear, sense and write-back contacts that lose a 1 or write a ghost 1",
+  "A 500 mW coil such as the G5V-2 on a control line, which draws twice the allowed 10 mA"
+ ],
+ "left_open": [
+  "Cell topology",
+  "Capacitor technology and value",
+  "Relay decoding tree",
+  "Sequencing by relay chain or RC delay",
+  "Sense coil voltage",
+  "Backplane contact assignment",
+  "Coil suppression method",
+  "Test points"
+ ],
+ "arithmetic": [
+  "Parts: 128 capacitors + 256 diodes + 24 LEDs with resistors (48) + about 35 relays with diodes = about 500",
+  "24 V sense coil example: 2.88 kohm, 80 % pickup 19.2 V, from 22.6 V for 5 ms needs RC = 5/ln(22.6/19.2) = 31 ms, about 11 uF nominal with no margin; at 21.6 V supply (20.2 V after drops) RC = 98 ms, 34 uF",
+  "A 12 V, about 1 kohm sense coil needs RC of about 5/ln(20.2/9.6) = 6.7 ms, about 7 uF, so coil voltage is a real design choice",
+  "Retention with 22 uF and 5 V allowed droop: 110 uC / 60 s = 1.8 uA, feasible with low-leakage electrolytic or film/ceramic and the wider margin of a lower-voltage coil",
+  "LED on a cell: 22 uF x 10 V / 2 mA = 0.11 s",
+  "Whole word: 16 x 22 uF = 352 uF through one contact, limited only by wiring if no resistor is fitted; signal relays are rated 1-2 A",
+  "Supply: 16 sense coils at 8 mA = 0.13 A, LEDs 0.1 A, control relays 0.1-0.15 A, charge of 352 uF x 24 V per 0.1 s = 0.085 A average; total about 0.45 A, under 0.6 A. Data-line drive current is extra only for the bus loads present",
+  "Area: 128 cells at about 10 x 13 mm = 166 cm2 of 373 cm2",
+  "Timing: 24 V signal relays 4-5 ms operate, 5-7 ms release: 3 decode levels 15 ms + sense 5 ms + margin is inside 50 ms",
+  "Supply contacts: 0.6 A card budget plus 16 lines x 50 mA = 0.8 A of read data gives 1.4 A",
+  "Control lines: common 24 V signal relays draw 6-8 mA (140-200 mW), inside the 10 mA line load; older 500 mW types draw 21 mA and do not fit"
+ ]
+}

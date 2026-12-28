@@ -1,0 +1,71 @@
+{
+ "slug": "zener-tvs-tester-meter-plug-on",
+ "title": "Zener and TVS tester that plugs onto a multimeter",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-06",
+ "length_band": "terse",
+ "summary": "9 V battery powered 1 mA (to 123 V) and 5 mA (to 36 V) current source that lets any multimeter read zener, TVS and LED voltages.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://siliconchip.com.au/Issue/2011/November/2.2-100V+Zener+Diode+Tester",
+   "what": "Opened: 9 V tester for 2.2-100 V that plugs into a multimeter; explains why one fixed 5 mA does not suit all zeners"
+  },
+  {
+   "url": "https://nutsvolts.com/magazine/article/november2014_Hoffman",
+   "what": "Opened: 9 V flyback tester limited to 52-55 V, constant power, push-button test and a resistor that discharges the output"
+  },
+  {
+   "url": "https://www.vishay.com/docs/88390/smaj50a.pdf",
+   "what": "Opened: SMAJ100A breaks down at 111-123 V at 1 mA, which sets the compliance"
+  },
+  {
+   "url": "https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf",
+   "what": "Opened: SOT-23 zeners are specified at 5 mA for low voltages and 2 mA for the high ones"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-voltage",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A touchable 135 V test point whose stored energy must stay on the far side of the current source, with ripple low enough for a steady meter reading.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "7-9.6 V battery; about 140-150 V internal; 0-135 V at the test pads on 1 mA, 0-45 V on 5 mA",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Current source between the high-voltage reservoir and the pads, accurate within 5 % from 2 V to 123 V at 1 mA and to 36 V at 5 mA",
+  "No significant capacitance on the pad side of the current source",
+  "Open-circuit voltage clamped near 135 V on 1 mA and 45 V on 5 mA, well inside device ratings",
+  "Internal reservoir discharged and pads dead soon after the button is released",
+  "Boost able to give about 0.15 W at 145 V and 0.25 W at 50 V from 7 V, with peak current the battery can supply",
+  "Pass device rated for the full voltage and for full current into a short or an LED",
+  "Two bare pads whose gap accepts SOT-23 up to SMB/SMC size, polarity marked",
+  "4 mm plugs at 19 mm, mechanically fixed so the battery weight does not lever on solder joints"
+ ],
+ "traps": [
+  "Putting the smoothing capacitor directly across the test pads",
+  "Choosing 100-120 V compliance, which cannot reach a 100 V TVS at its upper tolerance",
+  "Letting the 5 mA range run from the full 145 V supply, which puts 0.7 W in the current source on an LED and gives fingers 5 mA at over 100 V",
+  "Boost duty cycle or switch rating beyond the chosen controller"
+ ],
+ "left_open": [
+  "boost or flyback",
+  "whether the supply tracks the part voltage to cut heat",
+  "battery-low threshold",
+  "socket type",
+  "box size",
+  "whether a test times out"
+ ],
+ "arithmetic": [
+  "123 V x 1 mA = 0.12 W and 36 V x 5 mA = 0.18 W in the part, inside a SOT-23 rating",
+  "5 mA range from about 50 V: 0.25 W; at 75 % 0.33 W, 48 mA from 7 V, 37 mA from 9 V",
+  "1 mA range from 145 V: 0.145 W; at 75 % 0.19 W, 28 mA from 7 V",
+  "10 Mohm meter at 123 V takes 12 uA, 1.2 % of 1 mA, inside the 5 %",
+  "LED at 2 V, 5 mA from 50 V: 48 V x 5 mA = 0.24 W in the pass element; at 1 mA from 145 V, 0.14 W"
+ ]
+}

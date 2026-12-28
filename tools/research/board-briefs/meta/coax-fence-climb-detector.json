@@ -1,0 +1,71 @@
+{
+ "slug": "coax-fence-climb-detector",
+ "title": "Two-zone fence alarm that listens through ordinary coax",
+ "domain": "security-safety",
+ "summary": "Two-zone triboelectric coax fence sensor with charge inputs, cable supervision, listening output and alarm relays.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Triboelectric_effect",
+   "what": "Flexed cables generate triboelectric noise, documented in medical and underwater cables"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Perimeter_intrusion_detection_system",
+   "what": "Fence sensing classes including microphonic cable"
+  },
+  {
+   "url": "https://catalog.belden.com/techdata/EN/8241_techdata.pdf",
+   "what": "RG-59 capacitance 66.9 pF/m and conductor resistance"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "long-cable",
+  "surge-esd",
+  "high-impedance",
+  "harsh-environment",
+  "industrial-24v"
+ ],
+ "distinct_because": "The cable itself is the sensor: a picocoulomb charge input loaded by 20-30 nF outdoors must also carry surge protection and end-of-line supervision.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "10.5-28 V in; low-noise analogue rail, 3.3 V or 5 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge amplifier noise calculated with 20-30 nF at the input and shown under 0.2 pC rms in 5-300 Hz",
+  "Range to 2 nC without clipping, with headroom for 50 Hz hum ahead of any notch or digital filter",
+  "Surge protection in stages, with low-leakage clamp at the amplifier node and surge current returned away from it",
+  "End-of-line supervision that separates normal, open and short per zone without adding in-band noise, and a stated end part",
+  "C0G or film capacitors at charge-sensitive positions; no high-K ceramic there, since tapping would generate charge",
+  "Fault relay energised in the healthy state",
+  "Relay coil and regulator currents kept from modulating the analogue supply",
+  "Clean, guarded or coated input region for damp conditions"
+ ],
+ "traps": [
+  "Judging noise with an open input and missing the noise gain set by cable capacitance",
+  "A narrow 50 Hz notch placed after a stage already saturated by hum",
+  "Supervision current from a noisy rail injected into the same node",
+  "High-K input capacitors that act as microphones"
+ ],
+ "length_band": "short",
+ "idea_id": "security-safety-23",
+ "left_open": [
+  "analogue or digital discrimination between wind and climbing",
+  "end-of-line part and supervision method",
+  "surge arrangement and shield grounding",
+  "regulator type",
+  "connector and enclosure fit",
+  "distance and wiring to the alarm panel"
+ ],
+ "arithmetic": [
+  "300 m x 67 pF/m = 20 nF for RG-59; RG-58 at about 100 pF/m = 30 nF",
+  "With 1 nF feedback: 1 pC = 1 mV, 2 nC = 2 V; noise gain 31",
+  "10 nV/rtHz x 31 x sqrt(300 Hz) = 5.4 uV, or about 5 fC, so 0.2 pC leaves room for supervision, 1/f and hum residue",
+  "2 nC / 0.2 pC = 80 dB range: 12-bit conversion of one gain is marginal, so oversampling, two gains or more bits",
+  "With 200 mW sensitive coils, three relays at 12 V take 50 mA, leaving 50 mA for electronics and lamps; standard 360-400 mW coils (about 90 mA for three) would break the 100 mA limit",
+  "The 1 pC to 2 nC event range is presented as the customer's own expectation; no opened source confirms it",
+  "1 nC of hum beside a 1 pC event is 60 dB; signal plus hum is about 3 nC, or 3 V peak on 1 nF"
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "density-four-darkroom-densitometer",
+ "title": "Darkroom densitometer head, transmission to 4.0 and reflection to 2.5",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-14",
+ "length_band": "terse",
+ "summary": "Hinged-arm densitometer head with on-board detector, 45 degree reflection lamps, display and USB, plus an off-board transmission lamp.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Densitometer",
+   "what": "Read: transmission and reflection types, use for negatives and prints"
+  },
+  {
+   "url": "https://xrite.com/361t-transmission-densitometer",
+   "what": "Search result, page refused fetch: 0.01-0.02 D repeatability with 2 and 3 mm apertures on a commercial instrument, so the target is realistic"
+  },
+  {
+   "url": "https://github.com/dektronics/printalyzer-densitometer",
+   "what": "Read README: existing open project showing demand for an affordable darkroom reflection and transmission instrument"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "picoamp",
+  "precision-adc",
+  "sensor-placement",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board is part of the optical path: laminate, display and on-board lamps must leak under 5 ppm into a detector on the same board, across four decades of signal.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V logic; quiet analogue rail",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Detector faces down with opaque copper on several layers, edge and via light paths blocked, and a defined seal land for the moulding",
+  "Lamps modulated or pulsed with dark reading subtracted, so ambient and offset cancel",
+  "Dynamic range of about five decades with overlap or calibration between ranges, or one range with enough resolution",
+  "Detector input guarded, solder mask and residue leakage considered",
+  "Constant-current lamp drive plus correction for LED output drift (reference photodiode, temperature or both)",
+  "Display dark or steady during the reading and display supply noise kept from the front end",
+  "Symmetrical reflection lamps at 45 degrees around the detector axis",
+  "ESD protection on the external lamp lead and USB"
+ ],
+ "traps": [
+  "Treating FR-4 as opaque",
+  "Assuming constant LED current means constant light over 10 K",
+  "Range switching with leakage or gain error visible as a density step",
+  "Heat from regulator or display warming the detector and lamps"
+ ],
+ "left_open": [
+  "lamp wavelength",
+  "photodiode with amplifier or integrated light sensor",
+  "controller",
+  "reference scheme for the off-board lamp within six wires",
+  "display type",
+  "layer count"
+ ],
+ "arithmetic": [
+  "10^-4 = density 4.0; 10^0.02 = 1.047, so 0.02 is 4.7 %",
+  "Stray limit: 1e-4 x 0.047 = 4.7e-6 of open light",
+  "If open-aperture current is 1 uA, density 4 is 100 pA and 0.02 is about 5 pA",
+  "LED output drift about 0.3-0.5 %/K (typical assumption) x 10 K = 3-5 % = 0.013-0.022 density, so correction is required",
+  "Reflection 2.5 = 1/316 of a white reference",
+  "45 degrees from 12 mm height puts the lamps on a ring of about 24 mm diameter, inside the 38 mm width",
+  "Power: display 30 mA, lamps 20-60 mA pulsed, logic 50 mA; under 200 mA of 500 mA"
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "slug": "pulsed-pirani-head-club-vacuum",
+ "title": "Hot-wire vacuum gauge head that lives on its tube",
+ "domain": "workshop-tools",
+ "idea_id": "workshop-tools-09",
+ "length_band": "medium",
+ "audience": "education",
+ "summary": "Round tube-mounted pulsed Pirani gauge electronics from atmosphere to 1e-4 torr with RS-485 and logarithmic 0-10 V output.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pirani_gauge",
+   "what": "Opened: heat-loss terms, usual 0.5 to 1e-4 torr range, pulsed method, better resolution above 75 torr, 80 C threshold, longer heat-up"
+  },
+  {
+   "url": "https://patents.google.com/patent/US10845263",
+   "what": "Opened: constant-temperature hot-wire gauges cover 1e-4 to 1000 torr; error from envelope temperature and use of a thermistor on the envelope"
+  },
+  {
+   "url": "https://hackaday.com/2023/07/30/vacuum-chamber-gets-automation/",
+   "what": "Opened: home tube maker monitoring pressure in three pumped sections"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "thermal-isolation",
+  "odd-outline",
+  "rs485-can",
+  "surge-esd"
+ ],
+ "distinct_because": "The electronics must measure sub-milliwatt heat loss from a wire while bolted to the very tube whose wall temperature is the main error.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "15-28 V in; 5 V or lower analogue and logic, about 12 V for the 0-10 V output",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "True four-wire, ratiometric measurement of wire resistance against a low-drift reference resistor",
+  "Drive that spans about 0.2 mW to over 70 mW in a 15-60 ohm wire, with a limit that keeps the wire at or below 100 C, which leaves only about 50 C of rise when the pipe is at 50 C",
+  "Resolution of about 1e-4 of resistance or tens of uV on roughly 100 mV of wire signal",
+  "Tube wall temperature sensor thermally tied to the tube and compensation in firmware",
+  "Low board dissipation, with supply conversion and output stage thermally separated from the socket",
+  "Reverse-polarity, surge and common-mode protection between cable and chamber, with a defined shell connection",
+  "Open-wire and missing-tube detection that drives distinct fault states on RS-485 and the analogue output",
+  "0-10 V output with headroom available down to 15 V input, unaffected by RS-485 traffic"
+ ],
+ "traps": [
+  "Linear regulator from 24 V that heats the tube",
+  "Warm-up timing alone, which loses sensitivity at low pressure when drive power greatly exceeds losses",
+  "Two-wire sensing that includes socket contact resistance",
+  "An open wire reading as high resistance and reported as deep vacuum",
+  "Fixing a 60 C rise above the wall, which takes the wire to 110 C on a 50 C pipe",
+  "Using steady loss alone up to atmosphere, where 30 % of pressure is about 0.2 % of power"
+ ],
+ "left_open": [
+  "timed, balanced or combined method",
+  "ADC and reference",
+  "isolation or not",
+  "MCU",
+  "volts-to-pressure offset of the analogue output",
+  "fault level on the 0-10 V output",
+  "cable connector",
+  "argon/air selection method",
+  "how each head gets its RS-485 address"
+ ],
+ "notes": [
+  "Tube figures are from a worked model (tungsten 12.7 um x 50 mm, 60 K rise, 20 mm tube), not from a specific commercial tube; the brief gives them as approximate.",
+  "The idea's 'times the warm-up' was loosened: at low pressure the thermal time constant is seconds and warm-up time is a weak measure."
+ ],
+ "arithmetic": [
+  "Model wire: 5.6e-8 x 0.05 / 1.27e-10 = 22 ohm cold, area 2.0e-6 m2",
+  "Gas loss at 1e-4 torr (13 mPa): 1.2 W/m2KPa x 2e-6 x 60 x 0.0133 = 1.9 uW",
+  "Radiation 37 uW (emissivity 0.04) + ends 12kS dT/L = 310 uW, total 0.35 mW; gas share 0.55 %",
+  "1 C of wall drift = 0.35 mW / 60 = 5.8 uW = 3.0e-4 torr equivalent",
+  "Atmosphere: 2 pi k L dT / ln(D/d) = 72 mW; 51 mA and 1.4 V in the 28 ohm hot wire",
+  "In vacuum 3.5 mA and 98 mV; 0.5 % power is about 0.27 % voltage, 270 uV",
+  "Heat capacity 16 uJ/K gives a time constant near 3 s in vacuum",
+  "1e-4 to 760 torr is 6.9 decades, so 6.9 V at 1 V per decade fits 0-10 V",
+  "Wire time constant about 50 ms at 1 torr and 2.8 s in vacuum, so ten readings a second above 1 torr is feasible if the wire is held warm",
+  "Near atmosphere steady loss is almost flat: gas loss crosses over near 72 mW / 19 mW per torr = 3.8 torr, so at 760 torr 30 % of pressure moves steady power by only about 0.2 % (0.1 K of wall temperature). Within a pulse of some 10 ms (wire time constant in air is about 14 ms), heat flow depends on ln(4*a*t/r^2) with gas diffusivity a proportional to 1/p, so the same step moves it by about 3 %; 30 % is realistic with short timed pulses"
+ ]
+}

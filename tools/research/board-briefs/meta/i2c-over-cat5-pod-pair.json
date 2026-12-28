@@ -1,0 +1,65 @@
+{
+ "slug": "i2c-over-cat5-pod-pair",
+ "title": "I2C down fifty metres of CAT5, one pod at each end",
+ "domain": "src-vendor-refdesign",
+ "summary": "Identical MCU-free pods carrying bidirectional 100 kHz I2C and power over 50 m of CAT5, tolerant of 15 ms clock stretching.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUEI0",
+   "what": "opened: I2C buffer plus CAN transceivers, 520 ns release delay, 1.2 ms dominant time-out limit on stretching, static offset near 0.8 V, 254 ns setup at 1085 ft"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf",
+   "what": "opened: a 3.3 V CAN transceiver whose datasheet lists no dominant time-out"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "level-shifting",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Bidirectional open-drain signalling over differential pairs where cable drop rules out 5 V transceivers and long clock stretching rules out those with a time-out.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "4.75-5.25 V at the controller end; about 4 V at the far end; 3.3 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Transceivers without dominant time-out, or an arrangement that holds a low for well over 15 ms",
+  "Transceivers and regulator that work from the far-end voltage of about 4 V",
+  "Direction-splitting buffer or logic that cannot latch the bus low",
+  "Low output level at the header below 0.99 V and input threshold reachable by the sensor",
+  "Clock path bidirectional so stretching reaches the controller",
+  "Both pairs terminated at both ends and data pairs assigned to twisted pairs",
+  "Power polarity on the RJ45 the same on both wires of a pair, so Ethernet magnetics do not short it",
+  "ESD parts at the RJ45 with a defined discharge return",
+  "Near-end pod does not drive or load the controller's own 3.3 V pin, while the same board supplies 3.3 V at the far end"
+ ],
+ "traps": [
+  "Copying the common 5 V CAN version: undervoltage at the far end and 1.2 ms stretching limit",
+  "5 V and ground on the two wires of one pair, shorted by a switch's transformer",
+  "Clock made one-way, which breaks the stretching sensor",
+  "Pull-ups that load a sensor with weak pull-down past the buffer's threshold"
+ ],
+ "length_band": "short",
+ "idea_id": "src-vendor-refdesign-16",
+ "left_open": [
+  "buffer scheme",
+  "transceiver family",
+  "RJ45 pin assignment",
+  "regulator and its headroom",
+  "jumper or automatic end selection",
+  "protection scheme"
+ ],
+ "arithmetic": [
+  "24 AWG 0.094 ohm/m x 50 m = 4.7 ohm per wire; two in parallel each way = 4.7 ohm loop",
+  "Far pod with 3.3 V parts: two drivers dominant about 100 mA + sensor 50 mA = 150 mA, 0.7 V drop, 4.05 V left from 4.75 V",
+  "With 5 V parts about 190 mA, 0.9 V drop, 3.9 V left: below a 4.5 V minimum",
+  "Delay 5 ns/m x 50 m = 0.25 us each way, 0.5 us round trip; plus about 0.5 us release delay against a 4.7 us low period leaves over 250 ns setup",
+  "Ground shift on the return = 0.35 V, well within common-mode range",
+  "TI measured setup compliance to 330 m at 100 kHz, so 50 m has margin"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "plant-stake-dry-pot-blinker",
+ "title": "Plant stake that blinks when the pot is dry",
+ "domain": "easy-gadgets",
+ "length_band": "terse",
+ "idea_id": "easy-gadgets-05",
+ "summary": "One-piece capacitive soil stake that blinks when a pot is dry, for two years on a CR2032, tolerating slow water ingress into the blade.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2022/03/02/soil-moisture-sensor-coating-lessons-learned-the-hard-way",
+   "what": "solder mask lets water through, edges need sealing, one user saw calibration lost within a month, polyurethane spray over a year, re-calibration at watering suggested"
+  },
+  {
+   "url": "https://wemakethings.net/chirp/",
+   "what": "comparable CR2032 alarm claims up to one year; high-impedance sense track picks up noise"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/CR2032_battery",
+   "what": "CR2032 220 mAh"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "battery-ultra-low-power",
+  "high-impedance",
+  "harsh-environment",
+  "odd-outline"
+ ],
+ "distinct_because": "The circuit board itself is the wet sensor for two years, so the design must tolerate its own substrate slowly absorbing water.",
+ "size_class": "S",
+ "est_parts": 15,
+ "est_layers": 2,
+ "voltages": "CR2032, 3.0 V falling to about 2.2 V",
+ "max_current_A": 0.01,
+ "named_parts": [
+  "CR2032"
+ ],
+ "good_design_must": [
+  "Sleep, sensing and blink budget totals under 10 uA, sleep in the low microamps",
+  "Sense copper fully covered and set back from every routed edge, with no vias or exposed copper on the blade",
+  "Sensing referenced or guarded so that touch on the head and supply droop do not read as moisture",
+  "Threshold tracks slow drift and re-learns wet after each watering, surviving a cell change or relearning safely",
+  "LED pulse supported by a capacitor and an LED colour that still lights at end-of-life voltage",
+  "Head area arranged for splash protection and tool-free cell change, with polarity safe"
+ ],
+ "traps": [
+  "Always-on oscillator or regulator that uses the whole budget",
+  "Blue or white LED that stops lighting as the cell sags",
+  "Sense electrode run to the board edge, where water wicks into the laminate",
+  "Fixed threshold set on a dry new board"
+ ],
+ "left_open": [
+  "sensing method and microcontroller",
+  "LED colour and brightness",
+  "blade and head width",
+  "button or none",
+  "coating product",
+  "programming contacts"
+ ],
+ "arithmetic": [
+  "220 mAh / 17,520 h = 12.6 uA with nothing in hand; 10 uA uses 175 mAh, leaving 20 % for self-discharge and the sagging tail",
+  "Blink 5 mA x 20 ms every 30 s = 3.3 uA if dry all the time",
+  "Sensing 1 mA x 10 ms every 60 s = 0.2 uA; sleep about 1.5 uA; total about 5 uA, or 88 mAh in two years",
+  "5 mA through 30-50 ohm of an aged cell is a 0.15-0.25 V dip, reduced by a local capacitor (cell resistance is an estimate)"
+ ]
+}

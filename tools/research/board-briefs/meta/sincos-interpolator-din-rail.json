@@ -1,0 +1,69 @@
+{
+ "slug": "sincos-interpolator-din-rail",
+ "title": "Sin/cos encoder interpolator for old machine tools",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-04",
+ "length_band": "short",
+ "summary": "DIN-rail converter from 1 Vpp sin/cos encoder signals over 70 m of cable to RS-422 quadrature and SSI position.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00176",
+   "what": "signal levels, 500 kHz bandwidth, 70 m test, EMC standards"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tidua05a/tidua05a.pdf",
+   "what": "encoder amplitude and supply ranges, 120 ohm termination, noise targets, 2 kV EFT and 1 kV shield surge levels, 24 V input budget"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "long-cable",
+  "surge-esd",
+  "industrial-24v",
+  "mixed-signal"
+ ],
+ "distinct_because": "Two channels need matched gain and phase to 500 kHz yet sub-millivolt standstill noise, behind surge protection on a 70 m cable.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "18-36 V in; about 5-6.5 V encoder supply; 5 V, 3.3 V and logic core rails",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Sine and cosine sampled at the same instant through identical, matched-tolerance signal paths",
+  "Coarse period counting independent of the converter so no period is lost at 500 kHz",
+  "Correct 120 ohm termination and low, equal-capacitance protection on both channels",
+  "Encoder supply that compensates cable drop using sense wires, with a safe adjustable fallback when they are absent, and current limiting",
+  "Quadrature engine enforcing the switch-set minimum edge spacing with interpolated, evenly spread edges",
+  "Loss-of-signal detection from amplitude (sin2+cos2) and broken-wire conditions driving a 24 V fault output that signals on power loss",
+  "RS-422 drivers for A, B, Z and SSI data plus receiver for SSI clock, with protection",
+  "Reverse-polarity and transient protection on the 24 V input"
+ ],
+ "traps": [
+  "Promising x1024 quadrature at 500 kHz",
+  "Mismatched clamp or filter capacitance creating phase error between channels",
+  "Sense regulator running away to an overvoltage when a sense wire is open",
+  "Shield surge current returning through the analogue ground"
+ ],
+ "left_open": [
+  "processor or FPGA",
+  "converter type and rate",
+  "sense method and no-sense fallback",
+  "isolation or not of the outputs",
+  "enclosure and terminal arrangement",
+  "behaviour when the axis outruns the switch-set edge rate (lag and catch up, or fault)",
+  "SSI word framing beyond binary and 32 bits"
+ ],
+ "arithmetic": [
+  "1024 counts x 20 kHz = 20.5 Mcount/s, i.e. about 49 ns edge spacing; the 50 ns setting reaches 19.5 kHz, hence 'about 20 kHz'; at 500 kHz the same limit allows about 40 counts per period; x1024 at 500 kHz would need 512 Mcount/s",
+  "Noise: angle noise = v/0.5 V; 1/20,000 period = 314 urad = 157 uV rms on 1 Vpp; 15 uV rms in 1 MHz (reference design target) leaves 10x margin",
+  "1 count at 1024 = 1/1024 period, about 20x the allowed rms noise",
+  "Cable drop: 70 m x 2 at 0.5 mm2 = 4.9 ohm, x 0.2 A = 0.98 V",
+  "SSI 32 bits: 1024 counts/period leaves 22 bits, 4.2 million periods",
+  "At the weakest 0.6 Vpp input the noise limit is 0.3 V x 314 urad = 94 uV rms, still 6x the 15 uV target",
+  "SSI 32 bits at 1 MHz = 32 us plus timeout"
+ ],
+ "notes": "Pinout is unspecified because the customer uses screw terminals."
+}

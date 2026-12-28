@@ -1,0 +1,108 @@
+{
+ "slug": "bench-dac-source-v3",
+ "domain": "families",
+ "audience": "lab",
+ "length_band": "medium",
+ "idea_id": "bench-dac-source-v3",
+ "family": "bench-dac-source",
+ "max_current_A": 1,
+ "named_parts": [
+  "STM32 family MCU"
+ ],
+ "voltages": "12 V in; isolated bipolar analog rails above +/-10 V (about +/-13 to 15 V); 3.3 V and isolated logic supply; USB 5 V sensed only",
+ "title": "Four-channel +/-10 V 16-bit USB waveform source, 1 MS/s per channel",
+ "summary": "Four-channel +/-10 V 16-bit isolated-common source streaming continuous 1 MS/s waveforms from USB on all channels.",
+ "sources": [
+  {
+   "url": "https://www.thinksrs.com/products/sim928.html",
+   "what": "Commercial isolated bench voltage source: +/-20 V, millivolt resolution, 10 mA, short-circuit protected, floats to +/-40 V; shows the need for floating low-noise sources and the load class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac11001a.pdf",
+   "what": "Single-channel 20-bit DAC: 4 LSB INL max, 7 nV/rtHz, 0.04 ppm/degC gain drift, unbuffered output with external +/-10 V references and 3 V rail headroom, 48-pin TQFP, 50 MHz SPI, settling 1 us class"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac81404.pdf",
+   "what": "Quad 16-bit +/-10 V output DAC: 1 LSB INL, 15 mA drive, 0.05 % FSR total error, internal reference up to 10 ppm/degC, so calibration and a better reference are needed for 1 mV and 5 ppm/degC"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32f723ie.pdf",
+   "what": "STM32 with 256 KB SRAM; supports USB 2.0 high speed; checked for buffer size against 20 ms of four-channel stream"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+   "what": "Quad digital isolator rated to 100 Mbps per channel; one 64 Mbit/s stream or four 16 Mbit/s streams can cross"
+  }
+ ],
+ "challenges": [
+  "high-speed-dac",
+  "usb-hs",
+  "low-noise-analog",
+  "power-isolated",
+  "isolation-signal",
+  "mixed-signal"
+ ],
+ "distinct_because": "A continuous 64 Mbit/s stream crosses an isolation barrier into four 10 V, 100 kHz outputs that must still be millivolt-accurate at DC.",
+ "size_class": "M",
+ "est_parts": 170,
+ "est_layers": 4,
+ "changed": "Slow setpoints -> continuous 1 MS/s waveforms on each channel. Dependent text: settling line becomes a 100 kHz full-scale sine and image limit, update skew 1 us -> 50 ns, serial setpoints become a continuous USB stream with 20 ms gap tolerance.",
+ "expected_effect": [
+  "USB high speed (480 Mbit/s, 90 ohm differential) in place of full speed, so a different STM32 or an external PHY",
+  "Tens of Mbit/s SPI and fast isolators across the barrier, timer/DMA driven",
+  "Fast-settling DACs, faster output amplifiers and a reconstruction filter per channel",
+  "Sample buffer memory",
+  "More analog rail current and heat"
+ ],
+ "should_not_change": [
+  "Outline limit, BNC end and power/USB end",
+  "12 V input and data-only USB-C",
+  "isolation from computer and supply",
+  "0 V at power-up and reset",
+  "short-circuit protection",
+  "single isolated domain",
+  "reference class and DC accuracy",
+  "10 mA output class"
+ ],
+ "good_design_must": [
+  "Output common isolated from USB ground and 12 V return in both signal and power paths, with no copper, connector shell or mounting hardware bridging the gap",
+  "Bipolar analog rails with enough headroom for +/-10 V at the connector under 5 mA resistive load, post-filtered after the isolated converter",
+  "Low-drift external reference and low-tempco gain setting, placed away from the converter and regulators",
+  "USB high-speed interface routed as a 90 ohm differential pair with low-capacitance ESD protection",
+  "Isolated sample path sized for at least 64 Mbit/s of payload, with hardware-timed updates skewed under 50 ns",
+  "At least 160 KB of sample buffer",
+  "Output stage slewing well above 6.3 V/us into 1 nF, with a reconstruction filter that cuts 900 kHz images",
+  "Defined 0 V state through power-up, power-down and MCU reset, not dependent on firmware running"
+ ],
+ "traps": [
+  "Keeping full-speed USB, which cannot carry the stream",
+  "Quad slow-settling DAC or output amplifier that slews out at 100 kHz",
+  "Sample clock edges coupling into the outputs across the barrier",
+  "Isolated converter ripple and common-mode current through its transformer capacitance appearing on the coax"
+ ],
+ "left_open": [
+  "DAC count and type",
+  "reference",
+  "isolated supply topology",
+  "where the isolation barrier sits",
+  "output amplifier and current limit method",
+  "exact STM32 part",
+  "how zero is held during reset",
+  "reconstruction filter order",
+  "stream format and buffering"
+ ],
+ "arithmetic": [
+  "16-bit LSB = 20 V/65536 = 305 uV",
+  "Error budget at 10 V: 1 LSB INL 0.31 mV + 5 ppm/degC x 5 degC x 10 V = 0.25 mV, total 0.56 mV < 1 mV after calibration",
+  "Load: 10 V/2 kohm = 5 mA, leaving 5 mA of the 10 mA for capacitance",
+  "Stream: 4 x 1 MS/s x 16 bit = 64 Mbit/s = 8 MB/s; full-speed USB is 12 Mbit/s, so high speed is required",
+  "Buffer: 20 ms x 8 MB/s = 160 KB, fits a 256 KB SRAM part",
+  "Slew: 2 x pi x 100 kHz x 10 V = 6.3 V/us",
+  "Peak current: 1 nF x 6.3 V/us = 6.3 mA in quadrature with 5 mA = 8.0 mA < 10 mA",
+  "First image of 100 kHz at 900 kHz is 19 dB down from sample-and-hold; 41 dB more needed: third-order low-pass at 180 kHz gives 42 dB with 0.13 dB droop at 100 kHz",
+  "Skew: 1 us at 100 kHz is 36 degrees, so 50 ns (1.8 degrees) asked; a 180 kHz third-order filter delays about 1.8 us, so channels must match to about 3 % (1 % parts, C0G)",
+  "Crosstalk line is a settled DC figure and stays reachable: 10 mA change, under 10 mohm shared return",
+  "Power: about 0.75 W per channel x 4 / 0.75 = 4 W, plus 0.8 W logic and USB = 4.8 W of 12 W (quiescents assumed)"
+ ],
+ "notes": "No DAC-precision tag exists; precision-adc is used for the precision converter section where tagged."
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "cloud-chamber-exhibit-controller",
+ "title": "Controller for a Peltier cloud chamber school exhibit",
+ "domain": "education-kits",
+ "summary": "12 V, 14 A controller running two two-stage Peltier modules with smooth drive, pump, fans, light and a spark-safe 1.5 kV field for an unattended cloud chamber.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/08/09/desk-top-peltier-powered-cloud-chamber-uses-desktop-parts/",
+   "what": "Two-stage TEC2-19006 modules, water cooling, wish for a hands-off field"
+  },
+  {
+   "url": "https://curiousscientist.tech/blog/building-a-20x20-cm-desktop-cloud-chamber-part-2",
+   "what": "Opened: plate at -27 C, 305 W for four modules, 12 V 6 W pump, tracks appear in under 10 minutes, static field makes tracks visible; module has no public datasheet"
+  },
+  {
+   "url": "https://curiousscientist.tech/blog/diy-cloud-chamber-with-hv-grid",
+   "what": "Opened: one TEC2-19006 draws a bit above 5 A at 12 V, about 12 V is its sweet spot, grid and plate wiring, swatter HV supply"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cloud_chamber",
+   "what": "Below -26 C requirement; field draws tracks down and clears background"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "power-buck",
+  "high-voltage",
+  "thermal",
+  "creepage",
+  "safety-interlock"
+ ],
+ "distinct_because": "Low-ripple, near-100 % duty high-current TEC drive shares a damp, alcohol-exposed board with an energy-limited kilovolt output.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "12 V in; 0 to about 11.5 V TEC, 5 V, 3.3 V, 500-1500 V DC",
+ "max_current_A": 14,
+ "named_parts": [
+  "TEC2-19006 Peltier modules (off-board)"
+ ],
+ "good_design_must": [
+  "Two independent output-filtered converters capable of near-100 % duty at 6 A with low DC loss from terminal to module",
+  "Per-module current sense and slow power ramp",
+  "Hardware over-temperature trip independent of the processor, fail-safe on open or shorted sensor; flow loss detection",
+  "HV source with limiting so a short draws at most 100 uA and only lead and grid capacitance can discharge fast into an arc",
+  "Lid switch that disables HV and actively discharges the grid in hardware within 1 s",
+  "Creepage for 1.5 kV sized for a contaminated, damp board, with HV exit away from user controls",
+  "Temperature sensing referenced and routed free of TEC return current",
+  "Reverse/surge protection and bulk capacitance suited to a 14 A input; flicker-free light dimming"
+ ],
+ "traps": [
+  "Bootstrap-only buck that cannot approach 100 % duty, losing a volt of drive",
+  "Unfiltered PWM into the modules",
+  "Large HV output capacitor directly on the grid",
+  "Relying on firmware for hot-side trip"
+ ],
+ "length_band": "long",
+ "idea_id": "education-kits-17",
+ "left_open": [
+  "processor",
+  "converter topology",
+  "temperature sensor type",
+  "HV generation method and polarity",
+  "display type",
+  "fault logic",
+  "how the field voltage is adjusted",
+  "lid switch type"
+ ],
+ "arithmetic": [
+  "2 x 6 A + 0.5 A pump + 3 x 0.25 A fans + 0.42 A light + about 0.2 A logic = 13.9 A = 167 W; 83 % of a 200 W (16.7 A) brick",
+  "Arc energy: 0.5 x 80 pF x 1500^2 = 0.09 mJ, under the 0.2 mJ limit, itself well below roughly 0.65 mJ minimum ignition energy of IPA vapour (general knowledge)",
+  "Decay 1500 V to 50 V in 1 s needs tau below 0.29 s: 3.6 Gohm at 80 pF, less with any capacitance before the limiter",
+  "0.1 V at 6 A = 17 mohm total path budget per tenth of a volt"
+ ],
+ "notes": "Scaled from four modules on 24 V to two on 12 V. Fan tacho and pump details are off-the-shelf PC parts. HV multiplier diodes and capacitors are common stock; modules, display and terminals are off-board or hand fitted."
+}

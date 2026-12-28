@@ -1,0 +1,72 @@
+{
+ "slug": "alarm-keypad-bus-isolated-bridge",
+ "title": "Isolated keypad-bus interface for DSC and Vista alarm panels",
+ "domain": "security-safety",
+ "summary": "Wi-Fi/USB bridge that listens and types on DSC Keybus or Vista ECP keypad buses through a light-loading isolated tap, powered from the panel.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/taligentx/dscKeybusInterface",
+   "what": "Keybus at about 12.6 V, open-collector NPN write, data sampled 250 us after clock edges with panel latency up to 160 us, emulated keypad clock 1 kHz"
+  },
+  {
+   "url": "https://github.com/Dilbert66/esphome-vistaECP",
+   "what": "ECP wiring variants, high-side transmit, ground-isolated optocoupler version least recommended because it loads the bus"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/Dilbert66/esphome-components/main/components/vista_alarm_panel/vista.cpp",
+   "what": "library code using both 2400 and 4800 baud, about 1 ms poll pulses, 2.29 ms bytes"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "level-shifting",
+  "rf-2g4",
+  "surge-esd"
+ ],
+ "distinct_because": "One isolated tap must transmit both as a low-side and a high-side driver on buses that tolerate almost no loading, with a hardware timeout on the transmitter.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "10-15 V panel supply; isolated 3.3 V; 5 V USB",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "ESP32-S3 module with external antenna connector"
+ ],
+ "good_design_must": [
+  "Receive taps with tens of kilohms or more input impedance, buffered before the isolator",
+  "Low-side open-collector drive for DSC and high-side drive for Vista, both off by default",
+  "Hardware one-shot or equivalent that releases the bus after about 20 ms regardless of MCU state, on the panel side of the barrier",
+  "Isolated converter supplying Wi-Fi peaks near 0.5 A at 3.3 V from 10 V in",
+  "Isolator outputs default to the inactive bus state when either side is unpowered",
+  "USB shield, ground and VBUS entirely on the network side, with power OR-ing that avoids back-feed",
+  "Barrier unbroken on all layers, with the antenna lead and its shield on the network side",
+  "Terminal protection against reversed supply, 16 V AC miswiring and surge"
+ ],
+ "traps": [
+  "Driving isolator LEDs directly from the bus",
+  "Watchdog implemented in firmware only",
+  "Powered-down protection diodes clamping the bus",
+  "Module antenna left inside the steel can"
+ ],
+ "arithmetic": [
+  "Wi-Fi average 100 mA x 3.3 V = 0.33 W; at 70 % = 0.47 W, 37 mA at 12.6 V: under 60 mA",
+  "Peak 0.5 A x 3.3 V = 1.65 W; at 70 % 2.4 W, 190 mA at 12.6 V, 235 mA at 10 V",
+  "60 mA x 24 h = 1.4 Ah, noticeable against a typical 4-7 Ah panel battery",
+  "0.5 mA at 12.6 V = 25 kohm minimum tap impedance",
+  "Longest legitimate active time: 12-bit character at 2400 baud = 5 ms, well under 20 ms",
+  "DSC: 500 us half clock, sampled at 250 us with up to 160 us panel latency, leaving 90 us; 10 us is safe"
+ ],
+ "length_band": "terse",
+ "idea_id": "security-safety-07",
+ "left_open": [
+  "isolator and isolated converter type",
+  "timeout circuit",
+  "USB/panel power selection",
+  "peak-current storage",
+  "protection parts",
+  "board size and mounting",
+  "bus drive current: the panels' pull-up and load strength is not stated, so the drivers need margin and current limiting"
+ ]
+}

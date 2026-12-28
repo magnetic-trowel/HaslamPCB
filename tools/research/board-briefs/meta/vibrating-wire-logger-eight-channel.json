@@ -1,0 +1,80 @@
+{
+ "slug": "vibrating-wire-logger-eight-channel",
+ "title": "Eight-channel vibrating-wire logger with LoRa, for boreholes and embankments",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-05",
+ "length_band": "long",
+ "summary": "Battery-powered logger that sweeps eight vibrating-wire sensors on 500 m cables, resolves the ring-down to 0.01 Hz and reports by LoRaWAN for five years.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.korecgroup.com/wp-content/uploads/2025/09/Trimble-VibratingWire_SpecSheet.pdf",
+   "what": "Opened: +/-5 V sweep, 300-7000 Hz, <0.01 Hz resolution, about 0.01 % error, thermistor per channel, barometer, open-sensor detection, 1 kV surge class, C cells"
+  },
+  {
+   "url": "https://s.campbellsci.com/documents/us/manuals/avw200.pdf",
+   "what": "Opened: spectral method, 5 or 12 Vpp excitation, 100-6500 Hz, 0.013 % accuracy, 4.75 kohm input, low-signal threshold of 0.01 mV RMS"
+  },
+  {
+   "url": "https://www.geokon.com/content/manuals/4500_Piezometer.pdf",
+   "what": "Opened: 180 ohm coil (100 ohm on one model), 3 kohm thermistor, 48.5 ohm/km cable, 1400-3500 Hz, lightning protection advice"
+  },
+  {
+   "url": "https://www.worldsensing.com/product/vibrating-wire/",
+   "what": "Opened: commercial 1/2/6-channel loggers with thermistor per channel and barometer"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "long-cable",
+  "surge-esd",
+  "battery-ultra-low-power",
+  "rf-subghz",
+  "mixed-signal"
+ ],
+ "distinct_because": "The same two surge-exposed wires carry a 10 Vpp sweep and then a microvolt-to-millivolt tone, multiplexed over eight channels at a 20 uA sleep budget.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "2.7-3.67 V primary cells; about +/-5 V or 10 V bridge drive; 3.3 V and analog rails",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Per-channel two-stage surge protection to the earth stud, rated for 1 kV with the energy-limiting element ahead of the multiplexer, on coil and thermistor cores",
+  "Differential, balanced low-noise front end with high common-mode rejection and no slow recovery after the sweep (blanking or clamping)",
+  "Multiplexer that passes the full bipolar sweep with off-channels quiet and its on-resistance small or irrelevant against a 100-180 ohm coil",
+  "Frequency reference whose total error over -30 to +60 C and ageing is well inside 100 ppm, shared by sweep and sampling",
+  "Switching converters stopped or placed out of band during the listening second",
+  "All analog, multiplexer and barometer supplies power-gated; sleep total at or under 20 uA; barometer placed where it sees air from the breather membrane",
+  "Cells isolated from each other and from USB power; reservoir for radio and sweep pulses",
+  "50 ohm path to the antenna connector with surge/ESD protection on the side opposite the sensor terminals"
+ ],
+ "traps": [
+  "Large coupling capacitors or high gain ahead of blanking, so the amplifier is saturated during the ring",
+  "TVS leakage or unequal leakage across the pair at 60 C, or surge parts whose current returns through signal ground",
+  "Quoting 0.01 Hz resolution with an unspecified MCU RC oscillator as the timebase",
+  "Paralleling lithium primary cells directly, or relying on them for the 100+ mA pulse when cold and passivated"
+ ],
+ "left_open": [
+  "multiplexer type",
+  "drive topology",
+  "ADC (internal or external)",
+  "MCU",
+  "radio chip or module",
+  "converter topology",
+  "protection scheme"
+ ],
+ "arithmetic": [
+  "Drive: 5 V/180 ohm = 28 mA peak, 18 mA average; from a 10 V supply at 80 % off 3.4 V = about 66 mA",
+  "Scan: 8 x (0.5 s x 66 mA + 1 s x 20 mA) = 424 mAs = 0.12 mAh",
+  "Radio: about 60 bytes per hour as two SF12 packets of 2.5 s at 118 mA = 590 mAs = 0.16 mAh; total 0.28 mAh/hour",
+  "Five years: (0.28 mAh + 0.02 mAh sleep) x 43,800 h = 13.1 Ah against 4 x about 7.5 Ah = 30 Ah nominal (cell capacity from general knowledge, not a fetched datasheet), about 18 Ah after 60 % derating",
+  "Cable: 500 m x 2 x 48.5 ohm/km = 49 ohm; thermistor slope about 130 ohm/C at 25 C, so 0.37 C before correction",
+  "0.01 Hz at 3000 Hz = 3.3 ppm repeatability; 0.01 % = 100 ppm absolute, feasible with a 20-30 ppm crystal",
+  "Estimator bound: 1 mV tone, 20 uV noise per sample, 20 k samples in 1 s gives about 0.0001 Hz, so margin is large for healthy sensors",
+  "Storage: 17,520 records x about 60 bytes = 1.05 MB",
+  "40 terminal ways at 3.5 mm = 140 mm along a 220 mm side",
+  "Sleep sensitivity: 20 uA adds 0.9 Ah in five years, 100 uA adds 4.4 Ah and takes the total to 16.6 Ah, nearly all of the derated 18 Ah",
+  "US915 at DR0 carries 11 bytes per packet, so 60 bytes is about six packets of up to 0.4 s: less airtime than the two SF12 packets assumed; EU868 DR0 allows 51 bytes"
+ ]
+}

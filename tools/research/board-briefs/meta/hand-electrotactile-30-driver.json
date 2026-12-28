@@ -1,0 +1,68 @@
+{
+ "slug": "hand-electrotactile-30-driver",
+ "title": "Touch-picture driver for the back of the hand",
+ "domain": "wearables",
+ "idea_id": "wearables-13",
+ "length_band": "terse",
+ "summary": "Forearm-worn, battery-only 30-electrode electrotactile driver with 1-5 mA biphasic pulses, 120 V compliance and firmware-independent safety limits.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://seeingwiththehands.com/",
+   "what": "Published 5x6 electrotactile display on the back of the hand, 3-5 mA pulses, 0.1 mm sheet"
+  },
+  {
+   "url": "https://seeingwiththehands.com/assets/SeeingWithTheHands_CHI25_Preprint.pdf",
+   "what": "30 electrodes of 8 mm at 15 mm spacing, neighbours used as pairs, 360 us pulses at 200 Hz, per-user current calibration, time division, 12 frames/s"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "safety-interlock",
+  "dense-connector-pinout",
+  "creepage",
+  "power-boost",
+  "battery-charging"
+ ],
+ "distinct_because": "A single precise current source is steered through 30 three-state 120 V channels into a load that varies by an order of magnitude, with limits that hold under firmware failure.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; about 130 V stimulation rail; 3.3 V and possibly 5 V logic",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Provide source, sink and high-impedance states on all 30 electrodes at the full stimulation voltage",
+  "Limit electrode current in hardware independent of the MCU and of the current setpoint",
+  "Limit pulse length with an independent timer and ensure charge balance, with residual charge removed by blocking or shorting",
+  "Remove and discharge the high-voltage rail on watchdog timeout or button release, failing safe if the button wire breaks",
+  "Lock out stimulation in hardware whenever the charging port is occupied",
+  "Use connector pitch and creepage suited to 120 V between neighbouring contacts with sweat present",
+  "Sense load voltage or delivered current to detect poor contact",
+  "Limit energy stored on the high-voltage rail and at the current-source output so a contact change gives no spike"
+ ],
+ "traps": [
+  "Switch-matrix capacitance discharging into the skin when a channel is selected",
+  "Using push-pull high-voltage drivers without a real off state for idle electrodes",
+  "Current source saturating at the rail on a dry contact and overshooting when contact returns",
+  "Making the charging interlock or stop button only a firmware input"
+ ],
+ "left_open": [
+  "high-voltage switch devices",
+  "biphasic method: bridge or two sources",
+  "boost topology",
+  "Bluetooth module",
+  "electrode connector",
+  "interlock and charging arrangement",
+  "how residual charge is verified"
+ ],
+ "arithmetic": [
+  "Idea corrected: the published sheet has 30 electrodes in total, so 30 high-voltage lines, not 60",
+  "5 mA x 24 kohm = 120 V",
+  "Two 360 us phases plus gaps = about 0.8 ms; six dots = 4.8 ms, fits the 5 ms period at 200 Hz",
+  "Charge per phase 5 mA x 360 us = 1.8 uC",
+  "Worst-case power 130 V x 5 mA x (6 x 0.72 ms x 200 Hz = 0.864) = 0.56 W; at 75 % boost efficiency 0.75 W; plus 0.15 W logic and radio = 0.9 W; two hours = 1.8 Wh, against 600 mAh x 3.7 V = 2.2 Wh",
+  "JLCPCB stock checked: HV2801 10, HV507 95, HV513 30, all thin, so no switch chip is named",
+  "If the 30 three-state channels are built from discrete high-voltage transistors: about 5 parts each = 150, plus about 60 for supply, current source, limits, radio and charging = 210, on both sides of 80 x 50 mm"
+ ]
+}

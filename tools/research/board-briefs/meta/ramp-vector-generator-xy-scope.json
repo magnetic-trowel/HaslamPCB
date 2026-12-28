@@ -1,0 +1,72 @@
+{
+ "slug": "ramp-vector-generator-xy-scope",
+ "title": "USB vector generator with true analog ramps",
+ "domain": "retro-computing",
+ "summary": "USB board that draws vector graphics as analog integrator ramps on X and Y with synchronized brightness for XY scopes.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://trmm.net/V.st/",
+   "what": "read: existing stepped 12-bit SPI DAC vector board, +/-12 V module, op-amps, Bresenham too slow and causing hot spots"
+  },
+  {
+   "url": "https://trmm.net/Vectrex/",
+   "what": "read: converted console accepts +/-2.5 V, nearly full screen, 0-5 V beam control"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vectrex",
+   "what": "read: original used DAC-set rates and switched X and Y integrators"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "low-noise-analog",
+  "mixed-signal",
+  "usb-fs"
+ ],
+ "distinct_because": "Accuracy is a time-integral: slope, switch timing, charge injection and leakage accumulate over chained ramps, rather than being set by a DAC value.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "5 V USB; about +/-9 to 12 V analog; 3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "RP2040"
+ ],
+ "good_design_must": [
+  "Matched X and Y integrators with C0G or film capacitors and a common gate timing signal",
+  "Hardware timer or PIO-derived gate timing with resolution near 10 ns or better",
+  "Low charge-injection switches or compensation, sized against the integrator capacitor",
+  "Defined re-zero or re-reference path between shapes",
+  "DAC slope at least 12 bits with simultaneous X/Y update",
+  "Z path delay adjustable or matched to the deflection path within 30 ns",
+  "Hardware watchdog on ramp activity that blanks Z in both polarities, while passing deliberate dots of a few microseconds",
+  "Output amplifiers stable into 2 m coax and rail ripple filtered to around a millivolt"
+ ],
+ "traps": [
+  "Separately timed X and Y switches bend corners",
+  "DAC glitch or settling integrated into the next stroke",
+  "Blanking default wrong when Z polarity is reversed",
+  "Unfiltered 5 V to +/-12 V module ripple on screen"
+ ],
+ "length_band": "short",
+ "idea_id": "retro-computing-08",
+ "left_open": [
+  "re-zero method",
+  "DAC type and resolution",
+  "integrator topology",
+  "analog rail voltage",
+  "Z timing trim",
+  "board size",
+  "behaviour of short lines and brightness compensation",
+  "USB connector type",
+  "Z state with the board unpowered"
+ ],
+ "arithmetic": [
+  "25 ms / 1000 = 25 us per line; 1000 x 8 B x 40 = 320 kB/s, under roughly 1 MB/s practical for full-speed bulk",
+  "0.1 % of 10 V = 10 mV; over 50 strokes a systematic error may be only 0.2 mV per stroke",
+  "Full screen in 10 us: 1 V/us, so 10 ns of X/Y timing error = 10 mV = 0.1 %; 30 ns blanking error = 0.3 % of the stroke",
+  "Two frames x 1000 x 8 B = 16 kB, small against 264 kB of RP2040 RAM",
+  "2 m coax is about 200 pF; analog about 1.5 W plus 0.3 W logic, under 2.5 W"
+ ]
+}

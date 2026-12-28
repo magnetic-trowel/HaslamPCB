@@ -1,0 +1,82 @@
+{
+ "slug": "pc-in-arcade-cabinet-monitor-guard",
+ "title": "PC adapter for original arcade cabinets, with a monitor guard",
+ "domain": "retro-gaming",
+ "summary": "JAMMA-edge adapter that amplifies PC video for a 15 kHz arcade monitor, hardware-blocks wrong scan rates, reads controls over USB and drives the speaker.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.repairfaq.org/sam/deflfaq.htm",
+   "what": "why wrong or irregular horizontal rates can kill the line output transistor, sometimes from one over-long line or lock to a submultiple"
+  },
+  {
+   "url": "https://www.ultimarc.com/arcade-vga-and-video/arcadevga-accessories/arcade-monitor-video-amplifier/",
+   "what": "need for lifting about 1 V VGA video to 4 V for arcade monitors; sync buffered separately"
+  },
+  {
+   "url": "https://forum.arcadecontrols.com/index.php/topic,162002.0.html",
+   "what": "search result: most arcade monitors expect 1.5-4 V p-p, some accept 0.7 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ths7374.pdf",
+   "what": "video amplifier with a fixed 9.5 MHz filter and gain of 2, showing that common SD video buffers do not meet gain or bandwidth unaided"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpa3110d2.pdf",
+   "what": "example 12 V class-D speaker amplifier"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "display-interface",
+  "class-d",
+  "audio-analog",
+  "ground-partition",
+  "usb-fs"
+ ],
+ "distinct_because": "A software-independent line-rate supervisor must cut off sync and video within four lines, on a board where high-swing video shares ground with a speaker amplifier and two separate supplies.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "12 V and 5 V from cabinet; 3.3 V logic",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "JAMMA 56-way edge",
+  "VGA socket"
+ ],
+ "good_design_must": [
+  "Guard implemented in hardware or a dedicated device independent of the USB firmware, blocked by default at power-up",
+  "Window detector with both upper and lower limits and a missing-pulse timeout, measuring horizontal sync before it is combined with vertical",
+  "Sync gated cleanly so no over-long or fragment line pulse reaches the monitor, and RGB blanked at the same time",
+  "Sync combiner that accepts either polarity on H and V",
+  "Three matched video channels with ganged gain, 75 ohm input termination, 4 V output swing and roughly 20 MHz bandwidth",
+  "Bridged or floating speaker drive with output filter and short-circuit protection, supplied from 12 V",
+  "Audio input arrangement that breaks or rejects the PC-to-cabinet ground loop",
+  "Flyback clamps on coin counter outputs, ESD protection and pull-ups on all switch inputs, no back-feeding of the cabinet from the PC through VGA, USB or inputs"
+ ],
+ "traps": [
+  "Detecting on composite sync, so vertical pulses trip the guard or mask a fault",
+  "Guard only checks for too fast and passes over-long lines",
+  "5 V video stage that cannot swing 4 V",
+  "Edge contacts mirrored relative to the harness"
+ ],
+ "length_band": "short",
+ "idea_id": "retro-gaming-11",
+ "left_open": [
+  "how the guard is built",
+  "guard release delay",
+  "video amplifier topology and its supply",
+  "USB microcontroller",
+  "audio isolation method",
+  "edge finger plating and key slot",
+  "lockout coils and -5 V are not mentioned and can be omitted"
+ ],
+ "arithmetic": [
+  "31.5 kHz line = 31.7 us, 15.7 kHz line = 63.7 us; four lines = 127 us or 255 us",
+  "640 pixels in about 47 us active = 13.6 Mpixel/s; crisp edges want about 20 MHz",
+  "Gain 4 V / 0.7 V = 5.7 (15 dB); 4 V into 1 kohm = 4 mA per channel",
+  "5 W into 8 ohm = 6.3 V rms, 8.9 V peak, 1.1 A peak; about 0.5 A from 12 V at 85 %",
+  "12 V load: 0.5 A audio + 2 x 0.25 A counters = 1.0 A, plus video, under 1.5 A",
+  "Inputs: 21 standard (2 coin, 2 start, 8 directions, 6 buttons, service, test, tilt) + 4 = 25"
+ ]
+}

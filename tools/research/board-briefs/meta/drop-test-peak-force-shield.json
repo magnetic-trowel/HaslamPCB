@@ -1,0 +1,67 @@
+{
+ "slug": "drop-test-peak-force-shield",
+ "title": "Uno R4 shield: catch the peak force of a drop test",
+ "domain": "easy-arduino-analog",
+ "summary": "Uno R4 shield that amplifies a 350 ohm load cell with kHz bandwidth, triggers in hardware and holds the true impact peak.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf",
+   "what": "read: UNO R4 Minima 5 V I/O, up to 14-bit ADC, 32 kB SRAM, 8 mA per pin, AREF pin"
+  },
+  {
+   "url": "https://forum.arduino.cc/t/hx711-noise-free-resolution-tests/351959",
+   "what": "read: weighing converter tested at 10 samples/s; noise-free resolution depends on board grounding and shielding"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "mixed-signal",
+  "surge-esd"
+ ],
+ "distinct_because": "A millivolt bridge needs kHz bandwidth, clean overload recovery and an analog peak hold, the opposite of a slow weighing front end.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno; bridge excitation 5 V",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Arduino Uno R4 Minima"
+ ],
+ "good_design_must": [
+  "Bridge excitation and ADC reference (AREF) derive from the same node so the reading is ratiometric",
+  "Instrumentation amplifier common-mode and output range hold at 2.5 V common mode on a 5 V supply",
+  "Output offset above ground, with gain leaving room for rebound, 20 kg tare and 150 % overload",
+  "Peak path bandwidth of roughly 3.5 kHz or more with a sampled path filtered for 10 kS/s",
+  "Peak hold with low-leakage switch, capacitor and buffer, plus a controlled reset",
+  "Input protection and output limiting that keep Uno pins within 0-5 V",
+  "Open-wire detection by a defined bias on the bridge inputs",
+  "Uno R3 header geometry including the offset header, USB and reset reachable"
+ ],
+ "traps": [
+  "Reusing a 10/80 SPS weighing converter",
+  "Filtering so hard for noise that a 1 ms peak is flattened",
+  "Peak detector op-amp saturating between pulses and responding late",
+  "Holding peak on a capacitor loaded directly by the ADC pin"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-arduino-analog-04",
+ "left_open": [
+  "gain and offset",
+  "filter order",
+  "peak detector circuit",
+  "Uno pins",
+  "threshold by potentiometer or DAC"
+ ],
+ "arithmetic": [
+  "2 mV/V x 5 V = 10 mV; 5 V / 350 ohm = 14.3 mA, 71 mW in the bridge",
+  "150 % overload = 15 mV; 20 kg = 196 N = 3.9 % of 5 kN = 0.4 mV",
+  "Worst sample offset 50 us: 1 ms half-sine error 1 - cos(pi x 0.05) = 1.2 %; 5 ms gives 0.05 %",
+  "1 ms half-sine is like 500 Hz; about 3.5 kHz first-order gives 1 % loss",
+  "0.5 s x 10 kS/s x 2 bytes = 10 kB of 32 kB SRAM",
+  "0.1 % of 10 mV = 10 uV peak to peak; 10 nV/rtHz over 5.5 kHz is about 0.74 uV rms, 4.9 uV pp",
+  "0.5 % droop of a 3 V span in 1 s on 100 nF allows 1.5 nA leakage",
+  "Trigger range 6-25 % (0.6-2.5 mV) sits above the 3.9 % resting weight, so the plate alone never trips it"
+ ]
+}

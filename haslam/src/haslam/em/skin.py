@@ -25,7 +25,7 @@ from functools import lru_cache
 
 import numpy as np
 
-from .mesh import SIGMA_CU
+from haslam.materials import SIGMA_CU
 
 MU0 = 4e-7 * math.pi
 

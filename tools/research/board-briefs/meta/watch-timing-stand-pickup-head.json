@@ -1,0 +1,75 @@
+{
+ "slug": "watch-timing-stand-pickup-head",
+ "title": "Pickup and timing board for a watch timing stand",
+ "domain": "wearables",
+ "summary": "USB head board for a watch timing stand: low-noise piezo pickup, audio-class capture and tick timestamps from a 1 ppm local clock.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Timegrapher",
+   "what": "Opened: acoustic measurement of rate, amplitude and beat error"
+  },
+  {
+   "url": "https://hackaday.io/project/188265-external-mic-for-phone-timegrapher-app",
+   "what": "Opened: 20 mm piezo pickup, gain of 1000 and high-pass, hum problems, quiet watches hard to hear"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/vacaboja/tg/master/src/algo.c",
+   "what": "Source opened: amplitude from lift angle and pulse interval, first-sound threshold between 1 % and 20 % of the peak"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/vacaboja/tg/master/src/tg.h",
+   "what": "Source opened: 3 kHz filter cutoff, default lift angle 52 degrees, beat rates 12000 to 72000 per hour"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "audio-analog",
+  "high-impedance",
+  "usb-fs",
+  "clock-jitter",
+  "mixed-signal"
+ ],
+ "distinct_because": "A faint first sound must be timed to 10 microseconds before one fifty times louder, in a band full of USB frame harmonics, on a board that must itself be acoustically silent.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "USB 5 V; quiet analog rail and 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Sample clock and tick timestamps derived from one 1 ppm oscillator, with stored correction, and USB audio rate handled asynchronously; accessible, protected 3.3 V input for a GPS pulse per second, timed by the same oscillator",
+  "Input-referred noise at most 1 uV RMS over 3-20 kHz with a 10-20 nF source",
+  "Defined DC bias path for the piezo input and ESD protection that adds little noise or leakage",
+  "High-pass ahead of the main gain, with clean overload recovery and low ringing",
+  "About 40 dB of gain range under software control",
+  "Analog supply filtered against 1 kHz USB current bursts and harmonics",
+  "Orientation sensor bus quiet during capture",
+  "Film or C0G capacitors in the signal path and no singing inductors or ceramics near the pickup"
+ ],
+ "traps": [
+  "Timestamps based on USB frames or the computer's sample clock",
+  "X7R coupling capacitors that act as microphones",
+  "Gain set by the loud sound, burying the faint one",
+  "Aluminium head tied to noisy USB ground at an unconsidered point"
+ ],
+ "length_band": "medium",
+ "idea_id": "wearables-07",
+ "left_open": [
+  "charge or voltage amplifier",
+  "microcontroller and converter",
+  "automatic or commanded gain",
+  "shield connection",
+  "split of detection between board and computer",
+  "orientation sensor"
+ ],
+ "arithmetic": [
+  "1 s/day = 1/86400 = 11.6 ppm; 1 ppm = 0.086 s/day",
+  "28800 beats/h: full period 250 ms; amplitude 280 deg, lift 52 deg: sin(pi t/T) = 52/560, t = 7.40 ms; 7.40 ms / 280 = 26 us per degree",
+  "36000 beats/h = 10 per second, so 100 ms between ticks",
+  "Noise: 1 uV over 17 kHz bandwidth = 7.7 nV/rtHz total, reachable with a low-noise op amp",
+  "Source impedance: 15 nF at 5 kHz is 2.1 kohm, so voltage noise dominates in band; the pickup is capacitive rather than truly high impedance",
+  "48 kHz sample = 20.8 us, so 10 us onset needs interpolation, or a faster converter",
+  "Audio stream 48 kHz x 24 bit = 144 kB/s, well inside USB full speed"
+ ]
+}

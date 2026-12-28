@@ -1,0 +1,112 @@
+{
+ "slug": "mains-heater-switch-v2",
+ "title": "Heater controller for a herb and seed drying cabinet",
+ "domain": "families",
+ "summary": "As a 230 V, 2 kW relay heater controller, with mains voltage, current and energy measurement to 2 % and totals that survive power loss.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g2rl.pdf",
+   "what": "Read directly: 16 A PCB relay family, 8 mm creepage and clearance and 5 kVAC coil to contact, about 400 mW coil (250 mW sensitive type), 100,000 operations at 16 A 250 VAC for some types and only 30,000 for others"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/bta16.pdf",
+   "what": "Read directly: 16 A triac, 0.85 V threshold and 25 mohm dynamic resistance at 125 °C, Rth j-c 1.2 °C/W bare tab and 2.1 °C/W insulated"
+  },
+  {
+   "url": "https://www.vishay.com/docs/29049/ntcle100.pdf",
+   "what": "Read directly: 10k NTC, B 3977 K with 0.75 % tolerance"
+  },
+  {
+   "url": "https://extension.umn.edu/preserving-and-preparing/drying-food",
+   "what": "Read directly: 140-155 °F for fruit, vegetables and jerky; circulation and low humidity needed"
+  },
+  {
+   "url": "https://www.belling.com.cn/media/file_object/bel_product/BL0942/datasheet/BL0942_V1.06_en.pdf",
+   "what": "Read directly: single-phase energy metering chip, 3.3 V, 10 mW, under 0.1 % error over 4000:1, under 1 % factory gain error"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "safety-interlock",
+  "high-current",
+  "mixed-signal",
+  "isolation-signal"
+ ],
+ "distinct_because": "Energy measurement puts millivolt sensing in the 10 A mains path, with its results needed on the touchable side of the barrier.",
+ "size_class": "M",
+ "est_parts": 66,
+ "est_layers": 2,
+ "voltages": "207-253 VAC in; relay coil rail; 3.3 V",
+ "max_current_A": 9.6,
+ "named_parts": [
+  "10k NTC (generic)",
+  "3.3 V I2C OLED module (generic)"
+ ],
+ "good_design_must": [
+  "Reinforced insulation between mains and the sensor, ribbon and programming side: about 6 mm or more (8 mm preferred) creepage and clearance, held in every copper layer and under the isolating parts",
+  "Isolated low-voltage supply (approved AC-DC module, transformer or proper isolated flyback), never a capacitive or resistive dropper",
+  "Mains terminals on one long edge and sensor, ribbon header on the opposite one, with one unbroken barrier between",
+  "Live, neutral and switched-live copper sized for 10 A continuous with modest rise, and able to survive a fault until the 16 A breaker or on-board fuse clears",
+  "Mains copper, screw heads and mounting hardware kept clear of the earthed box at the edges and below the board, or an insulating sheet called for",
+  "Heater drive defaults off with the MCU in reset or unprogrammed, and a hang is covered by a watchdog or a drive that needs continuous pulses",
+  "NTC input filtered and protected, open and short both giving out-of-range readings, divider resistor tight enough (better than 1 %) to stay within 1 °C at 70 °C uncalibrated",
+  "Relay of 16 A class with rated life above 108,000 operations at under 10 A resistive, coil flyback handled",
+  "Current sensed by shunt with four-terminal connection, or by CT/isolated sensor; heater current does not flow through the sense wiring",
+  "Mains-referenced metering is wholly on the mains side with its own supply, and its data crosses an isolator with reinforced spacing (or voltage and current are sensed through isolating parts)",
+  "Voltage divider from several series resistors that share the 358 V peak",
+  "Totals kept in non-volatile memory with a wear-aware or power-fail write scheme"
+ ],
+ "traps": [
+  "Relay or supply whose pinout is bridged by low-voltage copper on the other layer",
+  "10 A fuse run at 9.6 A in a warm closed box: nuisance blowing",
+  "Routing the NTC trace past the switched live terminal or relay contacts",
+  "Single-pole switching on a reversible plug leaves the element live when off; needs a decision or a warning",
+  "Metering chip ground is a mains conductor: tying it to the MCU ground destroys the isolation",
+  "Shunt placed beside the relay or terminal heat, or sense taken after a high-current solder joint"
+ ],
+ "length_band": "medium",
+ "idea_id": "mains-heater-switch-v2",
+ "left_open": [
+  "single- or double-pole switching",
+  "type of isolated supply",
+  "on-board fuse or reliance on the breaker, surge suppression",
+  "hardware or firmware method for the hang protection",
+  "MCU family",
+  "indicator LEDs",
+  "shunt, CT or isolated current sensor",
+  "metering chip or MCU ADC",
+  "how the mains-side metering is powered if used"
+ ],
+ "arithmetic": [
+  "2000 W / 230 V = 8.70 A; R = 26.45 ohm; at 253 V 9.57 A and 2.42 kW",
+  "10 cycles/h x 24 x 90 days = 21,600 per season; five seasons = 108,000 operations",
+  "NTC worst at 70 °C: 10k x exp(3950 x (1/343.15 - 1/298.15)) = 1.76k, slope 3.35 %/K; 1 % R25 plus 0.75 % B (1.3 % in R) = 2.3 % = 0.69 K. A 0.1 % divider resistor adds 0.03 K; a 1 % one adds 0.30 K and leaves nothing for the ADC and coupled noise",
+  "Divider slope at 70 °C at least 0.2 x 3.35 % = 0.67 % of scale per K = 27 counts at 12 bits",
+  "Low-voltage load: relay coil 0.4 W + MCU and OLED about 45 mA x 3.3 V = 0.15 W, about 0.6 W",
+  "IPC-2221, outer 1 oz, 10 A, 20 K rise: about 4.7 mm of copper width",
+  "Four 7.5-10 mm pitch mains poles take 30-40 mm of a 150 mm edge",
+  "1 mohm shunt at 9.57 A: 9.6 mV rms, 92 mW",
+  "Load is on or off, so accuracy is needed only near 7.8-9.6 A (207-253 V); 2 % at 2 kW = 40 W; under 1 % factory gain error plus one calibration fits",
+  "0.01 kWh step at 2 kW = 18 s",
+  "Season at 45 % duty: 2 kW x 0.45 x 2160 h = 1944 kWh, so a total needs at least 4-5 digits",
+  "253 V x 1.414 = 358 V peak on the divider",
+  "Low-voltage load adds only about 3-10 mA"
+ ],
+ "family": "mains-heater-switch",
+ "changed": "Adds measurement and display of voltage, current, power and energy to 2 %, with totals that survive a power cut (one paragraph).",
+ "expected_effect": [
+  "shunt or current transformer in the heater path",
+  "metering front end and voltage divider on the mains side",
+  "an extra isolated data path across the barrier, probably a second small isolated supply",
+  "non-volatile storage or a power-fail hold-up"
+ ],
+ "should_not_change": [
+  "isolated supply type and barrier position",
+  "NTC input circuit",
+  "sensor and ribbon on the long edge opposite the mains",
+  "outline within 150 x 100 mm, two layers",
+  "relay, terminals and heater current path other than the sensor"
+ ]
+}

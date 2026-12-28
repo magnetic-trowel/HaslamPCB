@@ -1,0 +1,77 @@
+{
+ "slug": "metal-hull-anode-current-controller",
+ "title": "Impressed-current corrosion controller for small steel and aluminium boats",
+ "domain": "marine-rv",
+ "summary": "Two-channel 5 A, 8 V-limited isolated anode supply that holds a metal hull at a set potential against a high-impedance silver-chloride reference.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ww2.eagle.org/content/dam/eagle/rules-and-guides/current/conventional_ocean_service/289_cathodicprotectionofships_2017/cathodic-protection-gn-dec17.pdf",
+   "what": "class guidance: steel -0.80 to -1.10 V, current densities, 8 V limit for platinised titanium, 100 mV RMS ripple limit, use of two reference cells"
+  },
+  {
+   "url": "https://boattest.com/article/corrosion-testing.md",
+   "what": "boat ranges: aluminium -950 to -1100 mV, steel -850 to -1100 mV; aluminium harmed by overprotection"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cathodic_protection",
+   "what": "ship arrangement: inert anodes, supply negative to hull"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Silver_chloride_electrode",
+   "what": "reference electrode use in seawater and its sensitivity"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "precision-adc",
+  "power-isolated",
+  "ground-partition",
+  "safety-interlock",
+  "harsh-environment"
+ ],
+ "distinct_because": "The power return and the measurement reference are the same hull, the supply must be isolated from the boat battery, and a lost sensor must drive the output to zero rather than to full.",
+ "size_class": "M",
+ "est_parts": 125,
+ "est_layers": 4,
+ "voltages": "9-32 V in; isolated 0-8 V at 2 x 2.5 A; 3.3 V logic; low-noise analog rail",
+ "max_current_A": 7,
+ "named_parts": [
+  "Ag/AgCl reference electrodes and platinised titanium anodes (off-board)"
+ ],
+ "good_design_must": [
+  "Galvanic isolation between boat battery and the hull-referenced output and measurement side",
+  "USB isolated or otherwise unable to tie hull to laptop ground",
+  "Differential measurement from reference to a dedicated hull sense wire, not to the power return",
+  "Input bias plus protection leakage below 10 nA at 60 C, with guarding or equivalent leakage control",
+  "Hardware 8 V clamp or shutdown per anode output, independent of the control loop and MCU",
+  "Reference liveness test (impedance or comparison) that does not polarise the electrode, and shutdown on failure",
+  "Default-off anode drive with watchdog",
+  "Good efficiency at 0.3-1 A and 3-5 V, quiescent below 10 mA, total loss coolable in a sealed box"
+ ],
+ "traps": [
+  "Return cable drop counted as hull potential",
+  "Open reference input drifts to a value that asks for full current",
+  "Buck output negative common with battery negative, tying battery to hull",
+  "Over-voltage limit done only in firmware"
+ ],
+ "length_band": "medium",
+ "idea_id": "marine-rv-12",
+ "left_open": [
+  "one or two regulated channels behind the isolation",
+  "isolation topology",
+  "ADC and front end",
+  "whether to measure with current briefly interrupted",
+  "log memory and clock backup",
+  "lamp panel wiring scheme",
+  "board size"
+ ],
+ "arithmetic": [
+  "Hull of 40 m2 coated at 10-28 mA/m2 = 0.4-1.1 A; 5 A leaves room for damaged paint (40 m2 x 10 % bare x 250 mA/m2 = 1 A extra) and a propeller",
+  "Full output 5 A x 8 V = 40 W; at 85 % efficiency 47 W, 5.2 A at 9 V plus margin; about 7 W lost in the sealed box",
+  "Typical 1 A x 4 V / 0.8 = 5 W = 0.42 A at 12 V = 10 Ah per day; 0.3 A x 3 V is about 2.3 Ah per day; 10 mA idle adds 0.24 Ah",
+  "10 m of 4 mm2 at 5 A: 0.043 ohm = 215 mV if the return were used as sense",
+  "10 nA in a 100 kohm aged electrode = 1 mV; 5 mV total leaves room for offset and reference",
+  "Log: 6/h x 8760 = 52,560 records x 24 bytes = 1.3 MB"
+ ]
+}

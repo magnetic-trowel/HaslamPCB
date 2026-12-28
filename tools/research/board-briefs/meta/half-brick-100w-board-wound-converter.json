@@ -1,0 +1,66 @@
+{
+ "slug": "half-brick-100w-board-wound-converter",
+ "title": "48 V to 12 V, 100 W isolated converter with board-wound magnetics",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-18",
+ "length_band": "medium",
+ "summary": "Half-brick-sized 36-75 V to 12 V, 8.3 A isolated converter whose transformer and output inductor are wound in a six-layer board.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5036.pdf",
+   "what": "Half-bridge controller with bias supply and regulated prebias start-up; worked 36-75 V to 12 V, 8 A example, planar 4:3 transformer, 93.5 % at 48 V, UVLO 34/32 V"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "Multilayer copper limited to 2 oz outer and 2 oz inner; six layers is the top of the economical range"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-current",
+  "creepage",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The magnetics are the board: windings, insulation barrier and heat path compete for the same six copper layers.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 6,
+ "voltages": "36-75 V in; 12 V out; internal bias on both sides",
+ "max_current_A": 8.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Windings allocated to layers with a computed DC and AC resistance and a loss budget consistent with 92 %",
+  "Primary-to-secondary dielectric and creepage, including paths via the ferrite core and slot edges, meeting 1500 V DC basic insulation",
+  "Turns ratio that still regulates 12 V at 36 V in after drops and duty limit",
+  "Synchronous rectifiers held off or ramped so that start-up into a live 12 V bus draws no reverse current",
+  "Input filter damped against the 25 m cable and the converter negative input resistance, with hot-plug overshoot controlled",
+  "Switches and windings thermally coupled to the baseplate face while keeping insulation to it",
+  "UVLO with hysteresis larger than the cable drop (about 1.7 V)",
+  "Core part number, gap and height within 13 mm stated",
+  "Isolation to the lid also held at the M3 fixings, not only across the thermal pad"
+ ],
+ "traps": [
+  "Treating the ferrite as an insulator",
+  "Turns ratio with no headroom at 36 V",
+  "Rectifier acting as a boost converter backwards from the precharged bus",
+  "Counting only DC resistance in multi-turn planar windings"
+ ],
+ "left_open": [
+  "topology",
+  "frequency",
+  "core and turns",
+  "feedback across the barrier",
+  "bias supply",
+  "which face carries components"
+ ],
+ "arithmetic": [
+  "Original 198 W, 16.5 A idea rejected: a 5 mm wide, 57 mm mean turn in 2 oz is about 3.6 mohm hot; 4 primary plus 3+3 secondary single-turn layers = 10 layers and about 5 W DC loss before AC effects",
+  "100 W / 0.92 = 108.7 W in, 8.7 W loss; at 36 V and 91 % 3.05 A",
+  "Two turns per layer, 2 primary + 4 secondary layers: roughly 1.2 W + 1.2 W DC copper loss at 8.3 A, so six layers closes",
+  "4:3 half bridge at 36 V: 13.5 V x 0.97 = 13.1 V before drops; adequate but thin",
+  "200 kHz, 4 turns, 78 mm2 core: about 40 uVs per half cycle, 0.13 T peak to peak",
+  "25 m x 2 of 1.5 mm2 = 0.57 ohm, 1.7 V drop at 3 A"
+ ]
+}

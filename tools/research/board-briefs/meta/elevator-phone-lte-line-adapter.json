@@ -1,0 +1,80 @@
+{
+ "slug": "elevator-phone-lte-line-adapter",
+ "title": "LTE adapter that replaces the copper line to an elevator phone",
+ "domain": "src-field-engineers",
+ "idea_id": "src-field-engineers-18",
+ "length_band": "medium",
+ "summary": "Machine-room gateway presenting a supervised analog phone line with ringing to elevator phones and carrying calls over VoLTE, with lead-acid backup.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Plain_old_telephone_service",
+   "what": "48 V idle, 60-105 V RMS 20 Hz ringing, 300-3,300 Hz voiceband, copper retirement"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ringer_equivalence_number",
+   "what": "REN 1 = about 7000 ohm at 20 Hz; loads add"
+  },
+  {
+   "url": "https://doa.nc.gov/sco-scc-2023-plain-old-telephone-service-pots-copper-telephone-line-replacement-service-requirements/open",
+   "what": "State guidance on replacing copper lines: at least 4 hours of auxiliary power for elevator communication (ASME A17.1), 24 hours for alarm equipment"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Voice_over_LTE",
+   "what": "Modules without native VoLTE lose voice where 2G/3G is gone; support varies by carrier"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "audio-analog",
+  "high-voltage",
+  "battery-charging",
+  "surge-esd",
+  "power-boost"
+ ],
+ "distinct_because": "The board acts as the telephone exchange: it generates battery feed and ringing and supervises the pair while an LTE burst load shares its supply and voice path.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "24 V DC in; 12 V lead-acid; about 3.8 V LTE; 3.3 V; line feed and ringing to about 100 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "12 V 7 Ah sealed lead-acid battery (generic format)"
+ ],
+ "good_design_must": [
+  "Subscriber-line interface with ringing supply sized for 3 REN through 300 ohm at 45 V RMS or more at the load",
+  "LTE supply holds the module minimum voltage through 2 A bursts from both adapter and battery, isolated from the line-circuit supply",
+  "Digital (PCM) or otherwise burst-immune audio path between module and line codec, with echo control considered",
+  "Line-side surge path: series current limiting that resets or survives the surge, and shunt protection rated for 100 A 2/10, with voltage above peak ringing so it does not clip",
+  "Creepage and part ratings for the ringing supply and surge nodes, separated from logic",
+  "Temperature-aware lead-acid charging with current limit, reverse-battery protection, load test and low-voltage disconnect",
+  "Pair supervision by AC or capacitance measurement (ringer signature) to tell cut wire from on-hook phone",
+  "Fault relay fails safe: contact drops with total power loss"
+ ],
+ "traps": [
+  "A 2G-dependent voice module",
+  "Declaring the line healthy from DC current alone",
+  "Surge clamp voltage below peak ringing plus DC",
+  "Antenna or module next to the high-impedance line sensing nodes",
+  "Changeover dip resetting the LTE module"
+ ],
+ "left_open": [
+  "line-interface chip and ringing waveform (sine or trapezoid)",
+  "LTE module and digital audio format",
+  "MCU",
+  "converter topologies",
+  "pair test method",
+  "board size",
+  "layer count"
+ ],
+ "arithmetic": [
+  "3 REN = 7000/3 = 2333 ohm; 45 V RMS there is 19 mA and 0.87 W; with 300 ohm in series source is about 51 V RMS, 72 V peak, plus 15-25 V DC offset = 87-97 V peak",
+  "Input 24 V x 1.5 A = 36 W: charge 0.7 A x 14 V = 10 W plus load about 6-8 W average and 2 A x 3.8 V = 7.6 W burst fits",
+  "Energy estimate: 24 h x 0.7 W = 17 Wh; 4 h x 5 W = 20 Wh; total 37 Wh. Battery 84 Wh x 0.6 (aged) = 50 Wh",
+  "Recharge: 7 Ah x 1.2 / 0.7 A = 12 h plus taper, within a day",
+  "Loop at 25 mA: 300 ohm wiring drops 7.5 V plus 6-10 V phone, so talk feed can fall well below 48 V to save power",
+  "UNVERIFIED (general knowledge): surge figures correspond to intra-building telecom practice; LTE FDD power is lower than the 2 A GSM figure but module makers commonly ask for 2 A supply capability",
+  "JLCPCB stock seen: LE9641PQC 75, Si32176-C 9, so no line chip is named",
+  "A fail-safe relay held energised adds about 0.2-0.3 W: 28 h x 0.3 W = 8 Wh, total about 45 Wh, still inside the 50 Wh aged-battery figure but with little margin"
+ ]
+}

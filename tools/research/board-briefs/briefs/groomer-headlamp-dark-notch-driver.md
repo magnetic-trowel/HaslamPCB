@@ -1,0 +1,21 @@
+# Driver board for a snow groomer lamp that dims around what it shouldn't blind
+
+Snow groomers work all night with big flood lamps, and every time another machine comes up the piste, or the beam lands on a reflective sign, somebody gets blinded. Switching the lamp off is worse. We have a new lamp with twelve separate LEDs, each lighting its own vertical slice, and I need the driver that lets us darken any slice and leave the rest alone.
+
+The optics and the LEDs are settled. They're on their own metal-core board: twelve white LEDs in one series string, run at 1 A, about 3.1 V each warm and up to 3.4 V on a cold start. Every junction in the string is brought out, together with a thermistor, to a connector that meets your board through roughly 80 mm of flat cable. The driver is one board, mounted in the back of the same sealed casting.
+
+**What it gets told.** A camera box or a joystick elsewhere on the machine sends twelve brightness values over CAN at 250 kbit/s, up to 30 times a second. The bus is about 8 m long, terminated in the harness, with two lamps on it, left and right, and the lamp should know which one it is from how the harness connector is wired. I want each slice adjustable from fully dark to full in steps of 1 % or finer, and the light to change within 50 ms of the message. Dim at 400 Hz or faster, because the camera is looking at the same snow and slow flicker shows as bands. If messages stop for half a second, go to a fixed dipped pattern stored in the lamp. Never go dark because of a lost message.
+
+**What feeds it.** Nominal 24 V from the machine, and I mean nominal. Full light is needed from 18 to 32 V. Starting the engine pulls it down to 12 V for a second or so; the lamp may dim then, but the controller has to stay awake and come back without a flash. If a battery lead comes off with the alternator charging, we see up to 58 V for about a third of a second, even with the alternator's own clamp. Someone will also connect it backwards. Ordinary spikes from hydraulic valves are constant.
+
+LED power is 37 W, or 41 W cold. I'd like at least 85 % from the 24 V input to the LEDs, because the rest of the heat goes into the same casting.
+
+**The part that killed our prototype.** Blanking a slice means shorting its LED while the other eleven stay lit, so the string voltage falls 3 V in an instant, or 12 V if four go together, and climbs again hundreds of times a second. Our first supply had a comfortable capacitor across its output. Each time an LED was shorted that capacitor emptied itself through the others: they blinked, and after a month two were dead. When any group switches, the remaining LEDs should not see more than 1.2 A even briefly, and their average brightness should move less than 5 %. It must also behave with all twelve slices dark.
+
+Do that without making the switching edges any faster than they need to be. The cab has a VHF radio with its antenna about a metre from the lamp, and operators turned the prototype off so they could hear the dispatcher. The LED cable and the supply cable both leave the board and will radiate whatever you put on them.
+
+The inside of the casting reaches 70 °C on a still night in spring, and in January everything starts at -30 °C. Your board can press its back against a machined pad, no hotter than that air, to lose heat. It has to fit 120 x 70 mm because the casting exists, with parts no taller than 15 mm on the lid side. Machine harness connector on one short end, LED connector on the opposite one. Vibration is severe, so nothing heavy should hang on two thin leads.
+
+I also need it to tell me what's wrong, since I'm the one up a ladder at 3 a.m. One LED failing open must not take out the string: bypass it, carry on, and report which one over CAN. Report shorted LEDs, LED board temperature and input voltage as well. If the LEDs get too hot, bring the whole beam down gradually. An indicator that can be seen with the lid off would help, and so would a small programming header.
+
+The way the current is made, whether the per-LED switches are integrated or discrete, the processor and the connector types are your choice, as long as the harness connector is sealed or takes a sealed pigtail. Four layers is fine. The camera, the joystick and the beam-shaping software are not part of this job.

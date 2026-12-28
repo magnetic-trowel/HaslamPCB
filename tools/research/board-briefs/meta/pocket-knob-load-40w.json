@@ -1,0 +1,65 @@
+{
+ "slug": "pocket-knob-load-40w",
+ "title": "Pocket load with a knob, for checking chargers and adapters",
+ "domain": "easy-power-system",
+ "summary": "Manual 0-3 A constant-current load for 3-24 V adapters with automatic 40 W foldback, a 100 mV/A meter output and no firmware.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/195380-dynamic-electronic-load/log/228493-making-a-current-source-that-doesnt-oscillate",
+   "what": "about 3 uH and 100 mohm of leads makes such a load oscillate near 283 kHz; snubber and slower loop cure it"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/csd19536kcs.pdf",
+   "what": "a modern switching MOSFET data sheet with its safe operating area graph and junction-to-case resistance"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "high-current",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A linear sink whose loop must stay stable against unknown lead inductance and supply impedance while an analogue multiplier-like limit holds power to 40 W.",
+ "size_class": "S",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "3-24 V under test; 12 V own supply",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Pass transistor has a DC safe operating area covering 24 V at 1.7 A at working case temperature",
+  "Junction-to-air sum shown for 40 W at 30 C",
+  "Loop compensation, gate resistor and input damping suit several uH of leads and unknown source impedance",
+  "Power limit depends on voltage and current, acts smoothly and fast enough for a 24 V hot-plug at full knob",
+  "Kelvin-sensed shunt and meter sockets referred to it, giving 100 mV/A within 1%",
+  "Shunt, transistor and copper total under 1 ohm so 3 A flows at 3 V",
+  "Reverse connection from a 5 A supply survived indefinitely: a blocking switch, or a diode heatsunk for 5 A; a fuse sized to carry 3 A may never open at 5 A",
+  "Gate pulled off when unpowered; integrator does not wind up when the source drops out",
+  "Thermal shutdown sensed at the heatsink"
+ ],
+ "traps": [
+  "Choosing a trench MOSFET by its headline watts",
+  "Limiting only current, giving 72 W at 24 V",
+  "Meter ground picking up drop in the 3 A return",
+  "Loop wind-up while the charger is off, then a large overshoot"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-power-system-06",
+ "left_open": [
+  "one or more pass transistors",
+  "power-limit circuit",
+  "shunt value and amplifier",
+  "reverse protection method",
+  "heatsink",
+  "connector edge"
+ ],
+ "arithmetic": [
+  "24 V x 3 A = 72 W; 40 W / 24 V = 1.67 A; full 3 A available up to 13.3 V",
+  "0.1 ohm shunt at 3 A: 0.3 V, 0.9 W",
+  "3 V / 3 A = 1.0 ohm total allowed",
+  "40 W with about 2 K/W junction to air = 80 K rise, 110 C junction at 30 C ambient",
+  "1% at 0.5 A = 0.5 mV on 50 mV",
+  "Reverse diode at 5 A x about 0.9 V = 4.5 W if the fuse does not open"
+ ]
+}

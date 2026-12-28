@@ -1,0 +1,63 @@
+{
+ "slug": "floating-brick-plus-minus-twelve",
+ "title": "Plus and minus 12 V from a single 24 V brick",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-21",
+ "length_band": "medium",
+ "summary": "Splits a floating 24 V, 3 A brick into +12 V and -12 V with a midpoint that sources or sinks 1.5 A, and protects each side from the full 24 V if the other is shorted.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Virtual_ground",
+   "what": "virtual ground nodes have limited current handling and non-zero impedance; op-amp rail splitters"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tle2426.pdf",
+   "what": "rail splitter chip sources and sinks 20 mA typical"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "audio-analog",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "The converter makes the ground, not a rail: it must source and sink, and any loss of the midpoint puts the full 24 V on the healthy side.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "24 V floating in; +12 V and -12 V about a midpoint",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Midpoint converter both sources and sinks 1.5 A; forced continuous conduction, no diode emulation",
+  "Fixed switching frequency well above audio at all loads, with filtering to under 10 mV p-p",
+  "Midpoint regulated to half the measured input within 120 mV, not to a fixed 12 V",
+  "Healthy rail kept under about 15 V when the other is shorted: disconnect or per-rail current-limited switches plus clamp, fast compared with output capacitor charging",
+  "Latched trip with indicator, cleared by removing the input",
+  "Controlled start so both rails rise together into 1000 uF each",
+  "Reverse-polarity protection rated above 3 A and 24 V",
+  "Visible warning by the input that the brick must float"
+ ],
+ "traps": [
+  "Standard buck that cannot sink, so the midpoint runs away when the minus side is the heavier load",
+  "Fuse as the only overvoltage protection",
+  "Pulse-skipping at idle puts ripple in the audio band",
+  "Assuming every brick output floats",
+  "Latch that forgets the trip when the brick itself collapses and restarts during the short",
+  "An earthed-negative brick with an earthed load shorts the minus side; opening only the midpoint converter does not clear it, the brick feed must open too"
+ ],
+ "left_open": [
+  "converter circuit and frequency",
+  "fault detection and disconnect method",
+  "inductor and filter",
+  "how start-up is sequenced"
+ ],
+ "arithmetic": [
+  "Linear splitter: 1.5 A x 12 V = 18 W",
+  "Switched midpoint: 18 W throughput at about 94% loses 1.1 W",
+  "2 A on both sides = 48 W; 2 A with 0.5 A = 30 W; brick 72 W",
+  "1% of 12 V = 120 mV",
+  "Brick tolerance of 5% gives rails of 11.4 to 12.6 V, allowed to track"
+ ]
+}

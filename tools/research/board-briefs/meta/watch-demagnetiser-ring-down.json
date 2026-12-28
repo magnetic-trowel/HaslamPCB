@@ -1,0 +1,73 @@
+{
+ "slug": "watch-demagnetiser-ring-down",
+ "title": "Desktop watch demagnetiser with a before-and-after reading",
+ "domain": "wearables",
+ "idea_id": "wearables-09",
+ "length_band": "short",
+ "summary": "USB-powered capacitor ring-down demagnetiser for watches with an on-board magnetometer that compares field before and after.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Degaussing",
+   "what": "Opened: demagnetising needs an alternating field reduced gradually in amplitude"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Antimagnetic_watch",
+   "what": "Opened: ISO 764 resistance level of 4800 A/m"
+  },
+  {
+   "url": "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5983MADatasheetRevA.pdf",
+   "what": "Opened: example sensor with 0.4 mG RMS noise, 8 G range, 10,000 G exposure limit and set/reset to clear residual magnetisation"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "fast-pulse",
+  "inductive-load",
+  "safety-interlock",
+  "sensor-placement"
+ ],
+ "distinct_because": "A 17 A oscillation must decay cleanly over nearly three decades beside a sensor that then resolves half a microtesla.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V USB in; about 40-75 V on the capacitor, reversing; 3.3 V",
+ "max_current_A": 18,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectional switch that blocks both polarities and stays on until the ring is below 50 uT",
+  "Capacitor bank rated for reversal, with loss and voltage coefficient low enough for a symmetric decay",
+  "Total loop resistance low enough for the 75 % ratio at the chosen frequency, coil included: about 0.35 ohm at 300 Hz, 0.46 ohm at 400 Hz, 0.69 ohm at 600 Hz",
+  "Default-on or passive discharge that works with USB removed",
+  "Charger limited to 500 mA from 5 V with no charging at idle",
+  "Magnetometer with set/reset, exposure rating above 40 mT, read before and after",
+  "Non-magnetic parts and fixings near the sensor, with pulse current return placed clear of it",
+  "Peak current or field check to flag a weak pulse"
+ ],
+ "traps": [
+  "Thyristor or triac switch that stops at holding current",
+  "Single MOSFET whose body diode clips or keeps conducting one polarity",
+  "Polarised electrolytic bank that is reverse biased each half cycle",
+  "Ferrite inductor or steel screws near the magnetometer"
+ ],
+ "left_open": [
+  "capacitance and voltage",
+  "switch type",
+  "charger topology",
+  "magnetometer",
+  "one sensor or a differential pair",
+  "microcontroller",
+  "firmware threshold for still magnetised"
+ ],
+ "arithmetic": [
+  "4800 A/m x 4 pi e-7 = 6 mT; 40 mT is nearly 7 times that",
+  "40 mT / 2.3 mT per A = 17.4 A; 0.5 x 1 mH x 17.4^2 = 0.15 J",
+  "300-600 Hz with 1 mH: 281 uF to 70 uF, about 37-73 V start after first-quarter-cycle loss",
+  "At 400 Hz Z0 = 2.5 ohm, R = 0.4 ohm: Q = 6.3, half-cycle ratio exp(-pi/2Q) = 0.78; at 300 Hz the 75 % limit leaves only 0.045 ohm beyond the coil's 0.3 ohm, so low voltage and slow decay pull against each other",
+  "Decay constant 2L/R = 5 ms; 40 mT to 50 uT is ln(800) = 6.7 time constants, about 33 ms",
+  "Coil check: 125 turns, 31 mm mean radius, 30 mm long gives about 1.0 mH and 2.3 mT/A",
+  "About 0.2 J in 5 s is 0.04 W, far below 2.5 W",
+  "0.4 mG = 0.04 uT noise against 0.5 uT needed"
+ ],
+ "notes": "JLCPCB lookup: MMC5983MA in stock (about 24k); not fixed in the brief. The coil is supplied by the customer and is off-board. High-voltage tag dropped: the design can stay below 75 V."
+}

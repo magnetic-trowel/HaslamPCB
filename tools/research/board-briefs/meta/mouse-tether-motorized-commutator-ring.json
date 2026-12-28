@@ -1,0 +1,77 @@
+{
+ "slug": "mouse-tether-motorized-commutator-ring",
+ "title": "Ring board for a motorised cable swivel above a mouse arena",
+ "domain": "src-hardwarex",
+ "summary": "Annular stationary board for a motorised commutator: torque-driven quiet stepper plus headstage LVDS and coax pass-through.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10209885/fullTextXML",
+   "what": "Open-MAC: two-board structure, Hall torque sensing, NEMA14, SAMD21, PZN-12 and SMA connectors, USB preferred for noise"
+  },
+  {
+   "url": "https://intantech.com/files/Intan_RHD2000_series_datasheet.pdf",
+   "what": "headstage LVDS SPI and 3.2-3.6 V supply"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub913a-q1.pdf",
+   "what": "50 ohm coax video link, 1.4 Gbit/s maximum line rate, power over coax"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hearing_range",
+   "what": "mouse hearing range to about 70 kHz"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "lvds",
+  "emi-sensitive",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A ring-shaped stepper controller has to carry other instruments' LVDS and powered 1.4 Gbit/s coax through without coupling or joining grounds.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "4.5-5.25 V USB in; 5 V, 3.3 V, optional boosted motor rail; pass-through 3.3 V and camera power",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "ATSAMD21 family",
+  "Omnetics PZN-12 (A79623-001 type)"
+ ],
+ "good_design_must": [
+  "Annular outline with 36 mm hole and 100 mm maximum outside diameter, clear of the slip ring",
+  "Keep headstage power and ground as pass-through nets separate from motor and USB supply",
+  "Route five LVDS pairs per headstage as 100 ohm differential pairs from connector to slip-ring landing",
+  "Give the coax a continuous 50 ohm path with a short, controlled transition and 300 mA capacity",
+  "Hold motor driver supply valid when USB sags to 4.5 V, within a 500 mA input limit and inrush limit",
+  "Allow the motor bridge to be fully disabled between moves",
+  "Filter the Hall signals and scale 0-5 V outputs to the 3.3 V ADC, with ratiometric reference",
+  "Break the ground path of the 5 V BNC output, or justify and limit it"
+ ],
+ "traps": [
+  "Common stepper drivers specify 4.75 V minimum and drop out on a sagging USB port",
+  "Tying headstage ground to the motor ground plane",
+  "A 20-40 kHz chopper that is silent to people but audible to mice",
+  "SMA to thin coax transition treated as a plain wire"
+ ],
+ "left_open": [
+  "stepper driver and motor rail",
+  "slip-ring wire and coax termination",
+  "isolation of the BNC output",
+  "motor and sensor connectors",
+  "layer count",
+  "ESD protection that does not load the links"
+ ],
+ "arithmetic": [
+  "Motor 8 ohm per phase: 2*(0.25 A)^2*8 = 1.0 W; 2.25 W available at 4.5 V and 500 mA",
+  "1 turn/s * 3:1 = 3 motor turns/s = 600 full steps/s",
+  "Hall 200 mV on 5 V scaled to 3.3 V = 130 mV, about 160 counts of a 12-bit ADC",
+  "24 headstage + 4 Hall wires = 28 slip-ring circuits plus one coax",
+  "LVDS at 24 MHz clock is slow enough for wires; coax at 1.4 Gbit/s is not",
+  "Headstage wires: 5 LVDS pairs + 3.3 V + ground = 12"
+ ],
+ "notes": "PZN-12 connectors are not a JLCPCB stock item; hand-fitted. The Hall sensors stay on the existing rotating part, as in the published design, so one PCB covers the request.",
+ "length_band": "short",
+ "idea_id": "src-hardwarex-11"
+}

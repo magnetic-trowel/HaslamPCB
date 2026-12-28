@@ -1,0 +1,82 @@
+{
+ "slug": "mapping-robot-time-hub",
+ "title": "One clock for every sensor on my mapping robot",
+ "domain": "robotics",
+ "summary": "GNSS-disciplined time hub that triggers four mixed-voltage cameras at mid-exposure, feeds pulse and serial time to two lidars, timestamps an IMU and acts as PTP master.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://static.ouster.dev/sensor-docs/image_route1/image_route2/time_sync/time-sync.html",
+   "what": "opto-isolated pulse input with selectable polarity, $GPRMC serial, PTP alternative"
+  },
+  {
+   "url": "https://static.ouster.dev/sensor-docs/hw_user_manual_OS1/hw_common_sections_OS1/digital-io.html",
+   "what": "opened: input thresholds 2.0/2.9 V, 3 mA at 3.3-5 V, 5 mA at 24 V, 30 V maximum"
+  },
+  {
+   "url": "https://docs.baslerweb.com/io-timing-characteristics",
+   "what": "opened: opto input 4.5-7.5 us fast edge and 19-28 us slow, opto output 3-6 us and 27-38 us, dependence on load current and temperature"
+  },
+  {
+   "url": "https://arxiv.org/abs/1912.02469",
+   "what": "causes of sync error: changing exposure, filtering, multiple clocks, OS delay; sub-millisecond state of the art"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/ethz-asl/versavis/master/README.md",
+   "what": "open multi-camera/IMU trigger board and exposure compensation"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "isolation-signal",
+  "ethernet",
+  "level-shifting",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Unlike a PPS distribution box, it closes a timing loop through sensors of different voltage, polarity and ground, and must hold 0.1 ppm through outages beside switching supplies.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "20-29.4 V in with 40 V spikes; 24 V trigger, 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "STM32 family",
+  "Ouster lidar inputs"
+ ],
+ "good_design_must": [
+  "Every trigger, exposure and pulse edge handled by hardware timer capture/compare on one time base, with enough channels counted",
+  "Oscillator stable to about 0.1 ppm over minutes, thermally and electrically separated from supplies, and steerable or corrected in the timer domain",
+  "PTP hardware timestamps tied to the same oscillator",
+  "Fast, matched isolators on sensor ports with per-port isolated supplies or a sound shared-domain argument",
+  "24 V outputs able to drive up to 15 mA consistently, and open-collector inputs with defined pull-up current",
+  "24 V and 3.3 V camera ports that cannot be mated to one another, with overvoltage tolerance",
+  "Input protection for 40 V spikes and reverse connection",
+  "Cable-side ESD protection that does not slow edges beyond the budget"
+ ],
+ "traps": [
+  "Slow phototransistor optocouplers whose drift exceeds 1 us",
+  "Isolating signals but rejoining grounds through a common port supply or shield",
+  "Running PTP from the PHY crystal and the triggers from another clock",
+  "TCXO placed next to the buck converter"
+ ],
+ "length_band": "medium",
+ "idea_id": "robotics-22",
+ "left_open": [
+  "oscillator type and disciplining method",
+  "isolation grouping",
+  "PHY",
+  "isolated supplies",
+  "connector families",
+  "trigger output circuits",
+  "exact STM32"
+ ],
+ "arithmetic": [
+  "180 deg/s x 1 ms = 0.18 deg; 20 m x tan 0.18 deg = 6.3 cm",
+  "10 us / 100 s = 0.1 ppm; a 0.5 ppm (-40 to 85 C) TCXO averages about 0.01 ppm/C, so a 10 C warm-up is marginal and thermal isolation or an OCXO is justified",
+  "Timer signals: 4 triggers + 4 exposures + GNSS + 2 lidar + IMU = 12 channels; serial: GNSS, 2 lidar, IMU = 4 UARTs",
+  "IMU 400 Hz at 921600 baud allows about 230 bytes per sample",
+  "5 V x 0.6 A = 3 W plus about 2 W hub and 2 W isolated ports, under 0.4 A at 20 V",
+  "JLCPCB lists several +/-0.5 ppm TCXOs in stock and small OCXO quantities"
+ ]
+}

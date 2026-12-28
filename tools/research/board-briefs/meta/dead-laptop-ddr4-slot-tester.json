@@ -1,0 +1,67 @@
+{
+ "slug": "dead-laptop-ddr4-slot-tester",
+ "title": "DDR4 laptop slot tester that names the bad pin",
+ "domain": "gap-memory-compute",
+ "idea_id": "gap-memory-compute-05",
+ "length_band": "short",
+ "summary": "Card shaped like a DDR4 SO-DIMM that scans about 130 slot signals for opens and shorts with the laptop off and logs the memory supplies with it on.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0062/5007/0131/files/DDR4_SDRAM_SODIMM_Based_on_8Gb_D-die.pdf",
+   "what": "SO-DIMM datasheet: 260-pin pinout, supply ranges, 69.60 mm width, 1.20 mm thickness, 0.50 mm pitch"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1208.pdf",
+   "what": "example low-voltage 8:1 analogue switch, downloaded to confirm the class of part exists; stocked at JLCPCB"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "dense-connector-pinout",
+  "precision-adc",
+  "fine-pitch",
+  "odd-outline",
+  "surge-esd"
+ ],
+ "distinct_because": "A slot-shaped card must fan about 130 pins into a switch tree that measures unpowered silicon at under 0.6 V yet is invisible to a live bus.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "5 V USB in; about 3.3 V logic; measures 0.6, 1.2 and 2.5 V rails and an SPD rail up to 3.6 V",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "260-pin DDR4 SO-DIMM edge outline"
+ ],
+ "good_design_must": [
+  "Edge outline, notches and both finger rows match the DDR4 SO-DIMM drawing at 1.2 mm thickness",
+  "Hardware clamp on test voltage (0.6 V) and current (1 mA) that does not depend on firmware",
+  "Switches tolerate the slightly negative signal if reverse polarity is used, and stay high impedance when the card is unpowered",
+  "Adjacent-contact shorts found by driving one pin while sensing or grounding its neighbour, on the same face (pin n and n+2); most data pins sit next to ground, address and strobe pins next to each other",
+  "Injection interlocked by detected slot supply voltage",
+  "Separate continuous rail measurement at 1 kS/s per rail or faster, not only through the slow signal tree",
+  "ESD protection or series impedance on 130 exposed contacts without adding confusing leakage",
+  "Low component height on the face towards the motherboard"
+ ],
+ "traps": [
+  "Switches back-power the laptop or the card through their protection diodes",
+  "Treating consecutive pin numbers as physical neighbours, though odd and even pins are on opposite faces",
+  "Test source compliance equal to its 3.3 V supply",
+  "Board ordered at 1.6 mm thickness"
+ ],
+ "left_open": [
+  "controller, switch topology and polarity of test current",
+  "display type and which way it faces",
+  "how reference readings are stored",
+  "gold finger finish and bevel",
+  "how legitimately strapped pins (SPD address SA0-SA2) and unused chip selects are kept from reading as faults"
+ ],
+ "arithmetic": [
+  "Non-ECC signals: 64 DQ + 16 DQS + 8 DM + 17 address/command + 4 bank + 4 clock + 2 CKE + 2 to 4 CS + 2 ODT + ACT, PARITY, ALERT, RESET, EVENT + 5 SPD = about 130",
+  "130 pins in 10 s = 77 ms each, ample for settling and a neighbour test",
+  "17 eight-way switches cover 130 pins, plus a second level",
+  "At 100 uA, 10 nA total leakage is 0.01 % and 10 ohm of switch adds 1 mV against a 300 to 600 mV junction reading",
+  "1 % of 0.6 V = 6 mV",
+  "Parts: about 20 switches with decoupling (40), 33 resistor arrays for 130 contacts, about 45 for controller, USB, supply, source, clamp, ADC and rail inputs = about 120"
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "eco-marathon-low-loss-drive",
+ "title": "Motor drive for an ultra-efficient one-person race car",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-09",
+ "length_band": "short",
+ "summary": "48 V hub-motor drive for a mileage-contest car with 99 % efficiency at 50-150 W, under 20 mW coasting draw and 0.3 % energy metering.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ta/ssztad1/ssztad1.pdf",
+   "what": "Opened. Record car used 81.16 Wh per 100 km; team credits precise PWM, constant torque and adaptive dead time"
+  },
+  {
+   "url": "https://digitalcommons.mtu.edu/etdr/523/",
+   "what": "Opened (abstract only). Drive for this contest optimised through component selection, layout and control software"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Shell_Eco-marathon",
+   "what": "Opened. At least 23 km/h average; cars accelerate briefly then coast"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "what": "Opened as feasibility proof: 1 uV offset, 0.05 % gain error, 85 V energy monitor with 5 uA maximum shutdown current"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/csd18540q5b.pdf",
+   "what": "Opened to size the loss budget: 60 V MOSFET with 41 nC gate charge at 10 V"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "gate-drive",
+  "battery-ultra-low-power",
+  "precision-adc",
+  "power-buck"
+ ],
+ "distinct_because": "The loss target is so small that gate charge, bias supplies and sensing rival conduction loss, and the coasting state has its own microamp-level budget at 48 V.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "39-54.6 V pack; gate rail about 10 V, 5 V halls, 3.3 V logic",
+ "max_current_A": 15,
+ "named_parts": [
+  "STM32G4 microcontroller"
+ ],
+ "good_design_must": [
+  "Written loss budget covering conduction, switching, output charge, gate drive, sensing, housekeeping and motor ripple",
+  "Transistors rated for a 54.6 V pack with ringing margin (80-100 V) and chosen for charge as well as resistance",
+  "Efficient low-quiescent 48 V converter; halls, gate drive, CAN and sensing switched off while coasting",
+  "Coast current below about 0.4 mA at 48 V including dividers and capacitor leakage",
+  "Inrush limiting that adds negligible running loss",
+  "Hardware overcurrent and dead-man paths that act without firmware",
+  "Kelvin-connected input shunt and energy meter good to about 1 uV, away from phase switching nodes",
+  "Hall inputs filtered and protected without adding commutation delay"
+ ],
+ "traps": [
+  "Picking the lowest-resistance transistor and losing the gain in charge",
+  "Always-on 5 V hall supply that alone breaks the 20 mW coast limit",
+  "Battery voltage divider or gate-driver quiescent current ignored",
+  "Low PWM frequency that hides loss in the motor",
+  "Series precharge element left in the main path"
+ ],
+ "left_open": [
+  "switching frequency",
+  "transistors and gate drivers",
+  "synchronous rectification and modulation scheme",
+  "housekeeping supply",
+  "current sensing method",
+  "precharge circuit",
+  "wake source"
+ ],
+ "arithmetic": [
+  "81.16 Wh/100 km x 25 km/h = 20.3 W",
+  "100 W x 8 s / 40 s = 20 W average",
+  "1 % of 50 W = 0.5 W; 1 % of 150 W = 1.5 W",
+  "Back-EMF at 25 km/h = 21.4 V; 50 W = 2.3 A, 150 W = 7 A; two 4 mohm (hot) devices: 0.04 W and 0.39 W",
+  "Gate: 2 x 40 nC x 10 V x 20 kHz = 16 mW; output charge about 50 nC x 48 V x 20 kHz = 48 mW; overlap at 7 A, 40 ns about 0.13 W; housekeeping about 0.12-0.15 W; total roughly 0.27 W at 50 W and 0.75 W at 150 W, both under 1 %",
+  "300 W at 25 km/h (21.4 V) = 14 A, just under the 15 A limit; bridge about 1.6 W conduction for 10 s, no heatsink",
+  "Coast: 20 mW / 48 V = 0.42 mA; three halls at 5 mA from 5 V would be 75 mW, so they must be off",
+  "Coast back-EMF 30 V at 35 km/h is below the 39 V minimum pack, so body diodes do not conduct",
+  "Ripple: 48 V x 0.25 / (20 kHz x 0.4 mH) = 1.5 A p-p",
+  "Metering: 10 W at 48 V = 0.21 A; in 5 mohm 1.04 mV, 1 uV offset = 0.1 %, so 0.3 % after calibration is realistic",
+  "An active CAN transceiver alone draws several mA at 5 V (over 20 mW), so the bus sleeps during coasting"
+ ],
+ "notes": "Original idea asked the board to prove 0.1 % efficiency; not credible on PWM outputs, so on-board metering is limited to pack energy at 0.3 % and final efficiency is left to an external analyser. The 20 W figure is an average, so the efficiency target was moved to the pulse power range. Motor constants are plausible assumptions, not from a source. INA228 and STM32G474 are in stock at JLCPCB."
+}

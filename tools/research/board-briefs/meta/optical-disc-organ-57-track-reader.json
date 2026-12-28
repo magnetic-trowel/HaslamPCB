@@ -1,0 +1,77 @@
+{
+ "slug": "optical-disc-organ-57-track-reader",
+ "title": "Reader and mixer board for 1971 optical organ discs",
+ "domain": "wildcards",
+ "idea_id": "wildcards-05",
+ "length_band": "short",
+ "summary": "57 photodiode channels at 1.25 mm pitch with silent analog gates and stereo mixing, played over MIDI from original Optigan discs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Optigan",
+   "what": "57 concentric tracks on 12-inch film disc, stereo split, crosstalk between tracks as a known fault"
+  },
+  {
+   "url": "https://hackaday.com/2011/05/16/resurrecting-the-optigan-disc-format/",
+   "what": "Homemade reader with analog switches under MIDI; comments discuss popping and crosstalk"
+  },
+  {
+   "url": "https://optigan.com/wp-content/uploads/2019/08/panoptigon_manual.pdf",
+   "what": "Modern player: photodiode detector, alignment in thousandths of an inch, causes of crosstalk"
+  },
+  {
+   "url": "https://grokipedia.com/page/Optigan",
+   "what": "Loop length about 1.7-3 s; crosstalk from stray light (secondary source)"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "audio-analog",
+  "matrix-routing",
+  "sensor-placement",
+  "mixed-signal"
+ ],
+ "distinct_because": "57 always-active sub-microamp channels on a 1.25 mm pitch, where the sum of all the notes not being played sets the noise floor.",
+ "size_class": "XL",
+ "est_parts": 420,
+ "est_layers": 4,
+ "voltages": "15 V in; about 5 V or split analog rails, 3.3 V; LED drive up to 12 V",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Place 57 detector active areas on the track radii, staggered in rows or angle if packages need it, inside the 10 mm lit strip, with a flat zone for the mask",
+  "Give each channel a matched current-to-voltage stage close to its detector",
+  "Reach about 80 dB or better off-isolation per gate, for example by shunting as well as opening",
+  "Ramp gates over a few milliseconds to avoid clicks and remove DC before gating",
+  "Drive the light bar with a quiet constant current free of PWM and mains ripple",
+  "Control all 57 gates independently without digital lines coupling into detector nodes",
+  "Optically isolate the MIDI input"
+ ],
+ "traps": [
+  "Checking one gate's leakage and forgetting 56 more add to it",
+  "Detector packages wider than 1.25 mm placed in a single line",
+  "Gate switching a DC offset, heard as a click",
+  "PWM dimming of the light bar"
+ ],
+ "left_open": [
+  "detector type and arrangement",
+  "gate method",
+  "amplifier grouping",
+  "supply rails",
+  "microcontroller",
+  "how easily the layout absorbs a corrected track order or spacing",
+  "gain trimming method",
+  "jack type"
+ ],
+ "arithmetic": [
+  "37 melody + 15 chord + 5 effect tracks = 57",
+  "57 x 1.25 mm = 71 mm; fits radii of about 75-146 mm on a 152 mm radius disc. The pitch is a working assumption, not sourced; the brief says it will be confirmed",
+  "56 leaking tracks add 10 log 56 = 17.5 dB, so -60 dB total needs about -78 dB each",
+  "0.2 uA shot noise over 6 kHz = 20 pA rms, about 80 dB below signal",
+  "Track speed at 75-146 mm radius, 2 s/turn = 236-459 mm/s; 6 kHz is 39-76 um, hence the narrow slit",
+  "Light bar 12 V x 0.3 A = 3.6 W plus electronics about 2-3 W, below 15 W",
+  "57 channels x about 6-7 parts plus support = about 420 parts",
+  "Track order (chords and effects innermost) is a provisional assumption, not sourced; the brief says it will be confirmed"
+ ]
+}

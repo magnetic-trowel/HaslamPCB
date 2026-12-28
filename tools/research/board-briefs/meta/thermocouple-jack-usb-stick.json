@@ -1,0 +1,74 @@
+{
+ "slug": "thermocouple-jack-usb-stick",
+ "title": "Thermocouple USB stick with an isolated type K input",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-15",
+ "length_band": "terse",
+ "audience": "lab",
+ "summary": "Thumb-drive-sized isolated type K thermocouple reader whose socket temperature must be known to 0.3 °C despite USB and converter heat.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/an/sbaa274/sbaa274.pdf",
+   "what": "Opened: cold junction must be measured at an isothermal connection; board gradients create extra thermocouples"
+  },
+  {
+   "url": "https://hackaday.com/2025/10/23/keep-an-eye-on-your-air-cooled-engine/",
+   "what": "Opened: probe bonded to a grounded engine needed an isolated supply"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermocouple",
+   "what": "Opened: type K sensitivity about 41 uV per degree"
+  },
+  {
+   "url": "https://www.dwyeromega.com/en-us/circuit-board-mountable-thermocouple-connectors/PCC-OST-SMP/p/PCC-SMP-K-5",
+   "what": "Search result: horizontal board-mount miniature type K socket is 15.5 mm wide, so it fits an 18 mm board"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "thermal-isolation",
+  "isolation-signal",
+  "usb-fs",
+  "power-isolated"
+ ],
+ "distinct_because": "A heat-producing isolated USB interface sits within a few centimetres of the connector whose temperature is the measurement reference.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 4,
+ "voltages": "5 V USB; isolated 3.3 V",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Cold-junction sensor thermally coupled to both socket contacts, on the isolated side",
+  "Socket region thermally separated from the USB plug, controller and isolated supply, with no copper bridge",
+  "Low total dissipation, with heat sources at the USB end",
+  "Isolation barrier unbroken across supply and data, with spacing suited to 60 V working",
+  "Symmetrical input filtering, 50/60 Hz rejection and defined input bias for a floating or grounded probe",
+  "Open-probe detection whose bias current causes negligible error through lead resistance",
+  "ADC reference, gain and offset errors fit the 1 °C budget at 400 °C",
+  "USB ESD protection and driverless serial device"
+ ],
+ "traps": [
+  "Cold-junction sensor inside a warm ADC or controller far from the socket",
+  "Copper planes carrying plug heat along the whole board",
+  "Isolated DC-DC module with poor light-load efficiency next to the socket",
+  "Earthing the thermocouple negative to USB ground"
+ ],
+ "left_open": [
+  "where the isolation barrier sits",
+  "isolated supply type",
+  "controller and whether a USB bridge is used",
+  "ADC with internal or external cold-junction sensor",
+  "slots or other thermal separation",
+  "extra temperature sensors for gradient correction",
+  "accuracy of calibration at build"
+ ],
+ "arithmetic": [
+  "0.1 °C x 41 uV/°C = 4.1 uV",
+  "400 °C is about 16.4 mV; 0.1 % gain error is about 16 uV or 0.4 °C",
+  "Budget: cold junction 0.3 + gain 0.4 + offset 0.1 + sensor and linearisation 0.1 = 0.9 °C worst case",
+  "100 mW total is 20 mA at 5 V; at an assumed 60-100 °C/W for a stick, 6-10 °C average rise, so gradient control matters more than the average",
+  "15.5 mm socket fits an 18 mm wide board"
+ ]
+}

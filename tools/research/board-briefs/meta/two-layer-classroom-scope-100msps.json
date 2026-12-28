@@ -1,0 +1,76 @@
+{
+ "slug": "two-layer-classroom-scope-100msps",
+ "title": "Two-channel classroom oscilloscope, 100 MS/s, two layers",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-11",
+ "length_band": "medium",
+ "summary": "Two-channel 8-bit 100 MS/s kit oscilloscope read directly by an RP2350B, on two layers.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/188051-rpscope",
+   "what": "opened: RP2040 scope with one multiplexed 100 MS/s ADC, mux too slow, supply and split-plane regrets, aliasing comment, a commenter's periodic noise with a chip-derived 100 MHz clock"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/adc08100.pdf",
+   "what": "opened: feasibility check with an 8-bit 100 MS/s TSSOP ADC: 130-156 mW, output hold 4.4 ns, delay 8.5 ns max, clock high/low 4.5 ns min"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
+   "what": "opened: 520 kB SRAM, 150 MHz rated system clock"
+  },
+  {
+   "url": "https://jpralves.net/post/2024/05/30/quadrupling-the-sample-rate-of-an-rp2040-oscilloscope.html",
+   "what": "opened: internal ADC limited to 500 kS/s"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "mixed-signal",
+  "ground-partition",
+  "high-impedance",
+  "clock-jitter",
+  "display-interface"
+ ],
+ "distinct_because": "Two 100 MS/s parallel buses land directly on a microcontroller beside 1 Mohm inputs with only two copper layers and no FPGA.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 3.3 V digital and analog; small negative rail likely",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "RP2350B"
+ ],
+ "good_design_must": [
+  "One ADC (or one ADC channel) per input, each at a full 100 MS/s, with minimum clock-rate limits respected",
+  "Low-jitter 100 MHz clock near 50 % duty; no fractional PIO divider from a 150 MHz system clock",
+  "Data captured inside the ADC's valid window, about 6 ns at 100 MS/s, with GPIO input delay considered",
+  "Compensated 1 Mohm attenuator with clamp that takes 50 V DC on the most sensitive range indefinitely",
+  "High-impedance buffer and anti-alias roll-off to give 30 MHz and useful rejection above 50 MHz",
+  "ADC bus and display lines kept away from the inputs over continuous reference copper on two layers",
+  "Op amps within supply rating and ADC input protected from over-range drive",
+  "Backlight and any charge pump filtered from the analog rails"
+ ],
+ "traps": [
+  "100 MHz made by fractional division, giving a periodic sampling error",
+  "Split ground crossed by the ADC bus",
+  "Clamp current from 50 V lifting the analog rail",
+  "ADC data grabbed on the edge where it is changing"
+ ],
+ "left_open": [
+  "ADC part",
+  "gain switching and coupling switch",
+  "trigger in software or by comparator",
+  "clock source",
+  "negative rail or single-supply front end"
+ ],
+ "arithmetic": [
+  "2 channels x 8 bit x 100 MS/s = 200 MB/s; 400 kB / 200 MB/s = 2 ms",
+  "As 32-bit DMA words: 50 M/s, below a 100-200 MHz bus rate",
+  "ADC valid window: 10 + 4.4 - 8.5 = 5.9 ns",
+  "6.5 bits = 40.9 dB; ADC SNR 46.5 dB with 50 ps rms jitter at 10 MHz (50 dB) gives about 44.9 dB, leaving margin for front-end noise",
+  "80 mV full scale / 256 = 0.31 mV per count; 10 nV/rtHz over 47 MHz noise bandwidth = 69 uV rms",
+  "Power: ADCs 2 x 50 mA, MCU 60 mA, backlight 80 mA, front end 100 mA: about 340 mA",
+  "GPIO: 16 data + clock + SPI display about 7 + 3 buttons + ranges about 10, fits 48"
+ ]
+}

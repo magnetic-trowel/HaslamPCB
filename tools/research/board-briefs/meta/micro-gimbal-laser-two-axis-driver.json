@@ -1,0 +1,80 @@
+{
+ "slug": "micro-gimbal-laser-two-axis-driver",
+ "title": "Two-motor driver that rides on a 20 g gimbal",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-13",
+ "length_band": "terse",
+ "summary": "A 3 g, 20 x 25 mm board that drives two 5 V gimbal motors with current control, reads two angle sensors and an on-board IMU.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://community.simplefoc.com/t/hot-dog-scary-new-bldc-board-are-you-brave-enough/1569",
+   "what": "Opened: request for a two-motor gimbal for a 20 g laser, 5 V enough, 3S-4S battery, advice to use integrated low-power drivers and a thin board"
+  },
+  {
+   "url": "https://community.simplefoc.com/t/tiny-20mm-bldc-driver/1456",
+   "what": "Fetched; scout notes report assembly shorts at extreme density"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8311.pdf",
+   "what": "Opened as proof of feasibility: 3 x 3 mm three-phase driver with current sensing, gain to 2 V/A, offset up to +/-50 mA, drift +/-150 uA/C"
+  },
+  {
+   "url": "https://github.com/scottbez1/smartknob/issues/83",
+   "what": "Scout note, not opened: driver availability complaint"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "fine-pitch",
+  "double-sided",
+  "mechanical-constraint",
+  "sensor-placement",
+  "flex-interface"
+ ],
+ "distinct_because": "Current control at tens of milliamps, where sense offset rivals the signal, for two motors on a board whose own mass is part of the load.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "6-12.6 V in; 5 V, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Two integrated low-current three-phase drivers in stock, valid across 6 to 12.6 V, with usable phase current sensing",
+  "Enough current sense gain, clean ADC reference and a zero-current calibration path",
+  "MCU with two sets of synchronised three-phase PWM and ADC triggers, floating point, and two SPI-capable sensor links plus the IMU",
+  "IMU away from driver and regulator heat and board flex points",
+  "Hot-plug surge from a lithium pack held under device ratings",
+  "Efficient 5 V supply for the switched 150 mA payload, and quiet 3.3 V",
+  "Realistic double-sided part density with normal assembly clearances, thin board, total mass under 3 g",
+  "Small connectors or solder pads with strain relief for motors, sensors, loom and debug"
+ ],
+ "traps": [
+  "Choosing a big shunt-and-gate-driver stage whose signal vanishes at 30 mA",
+  "Ignoring driver current-sense offset of tens of milliamps",
+  "IMU opposite a motor driver",
+  "Connectors that eat the whole outline"
+ ],
+ "left_open": [
+  "driver part",
+  "MCU part",
+  "sensing method",
+  "IMU part",
+  "connectors or pads",
+  "mounting holes",
+  "supply topology",
+  "reverse battery protection",
+  "stackup and board thickness",
+  "payload and motor behaviour when commands stop"
+ ],
+ "arithmetic": [
+  "20 x 25 mm x 0.8 mm FR4 = 0.4 cm3 x 1.85 = 0.74 g; parts and copper about 1-1.5 g, under 3 g",
+  "At 2 V/A, 30 mA gives 60 mV; a +/-50 mA offset is 100 mV, so it must be calibrated out",
+  "150 uA/C x 30 C = 4.5 mA drift, about 15 % of 30 mA",
+  "14-bit angle = 0.022 degrees per count, finer than the 0.05 degree target",
+  "Peak: 2 motors x about 5 V x 0.4 A = 4 W plus 0.75 W payload; from 6 V about 0.9 A, 1.5 A allows margin",
+  "Two 3 x 3 mm drivers, about 5 x 5 mm MCU and 3 x 2.5 mm IMU take about 50 mm2 of 1000 mm2 double-sided",
+  "A MEMS gyro drifting a few degrees per hour or more cannot hold 0.05 degrees for minutes, so the target covers a few seconds"
+ ],
+ "notes": "DRV8311H (12000+) and DRV8311P (9000+) were in stock at JLCPCB. Double-sided assembly needed. Current range is an estimate for motors of this class."
+}

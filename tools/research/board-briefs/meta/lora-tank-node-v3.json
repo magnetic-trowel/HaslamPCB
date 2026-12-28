@@ -1,0 +1,95 @@
+{
+ "slug": "lora-tank-node-v3",
+ "title": "Battery LoRa node for two submerged tank level probes",
+ "domain": "families",
+ "summary": "Hourly LoRaWAN level node on one LiSOCl2 D cell for two probes in the same water, with two mutually isolated 4-20 mA loop supplies and measurements",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://wiki.dfrobot.com/Throw-in_Type_Liquid_Level_Transmitter_SKU_KIT0139",
+   "what": "typical submersible probe: 0-5 m, 4-20 mA, 12-36 V supply, 0.5 % overall accuracy, -20 to 70 C"
+  },
+  {
+   "url": "https://www.nkon.nl/de/amfile/file/download/file/307/product/3977",
+   "what": "LiSOCl2 D cell datasheet: 19 Ah at 3 mA, 200 mA max continuous, up to 400 mA pulse depending on life and temperature"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32wle5c8.pdf",
+   "what": "STM32WLE5: 868-915 MHz at 14 dBm draws about 26 mA from the low-power PA; 22 dBm needs the separate high-power PA output at 120 mA"
+  },
+  {
+   "url": "https://www.thethingsnetwork.org/docs/lorawan/regional-limitations-of-rf-use/",
+   "what": "EU868 1 % duty cycle and 14 dBm ERP; US902-928 400 ms dwell and 30 dBm EIRP limits"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-isolated",
+  "isolation-signal",
+  "rf-subghz",
+  "long-cable",
+  "surge-esd"
+ ],
+ "distinct_because": "Two current loops shorted together by the water need separate isolated power and measurement from a single passivating cell with a microamp sleep budget",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "3.6 V LiSOCl2 cell; about 3 V logic; two isolated switched loop supplies of roughly 15-24 V",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "STM32WLE5",
+  "ER34615-type D cell"
+ ],
+ "good_design_must": [
+  "Loop supply gives at least 12 V at the probe terminals at 20 mA after sense, protection and cable drops, and can still source above 20 mA so over-range is seen",
+  "Both isolated supplies and both isolated signal paths draw essentially nothing between readings, on either side of the barrier",
+  "Energy buffering and/or inrush limiting sized so that probe start-up and radio bursts on a cold, passivated cell do not brown out the MCU",
+  "Current limit on the loop so a dead short is survived and reported; readings below 4 mA and above 20 mA are distinguishable",
+  "Sense element and reference drift together stay within about 16 uA equivalent from -20 to 50 C, including leakage of the surge clamps",
+  "Surge/ESD parts at the probe terminals with a defined, short discharge path back to loop negative (there is no earth rod to use) that avoids the MCU and radio areas",
+  "Reverse-polarity protection for the cell that costs little voltage and blocks any charging current",
+  "Two loop domains separated from each other and from the board side on all layers, with the surge path of each loop not bridging its barrier; 50 ohm antenna feed at the top edge, away from the converters"
+ ],
+ "traps": [
+  "Isolating the pair of loops from the board but leaving them on one common, so the water still joins them",
+  "Sizing for average current only and ignoring passivation, so the first loop start resets the MCU",
+  "Low-leakage claims broken by a TVS chosen for clamping alone, at 50 C and damp",
+  "Isolators or isolated converters with milliamp idle current left powered in sleep"
+ ],
+ "length_band": "long",
+ "idea_id": "lora-tank-node-v3",
+ "left_open": [
+  "isolated supply topology and loop voltage",
+  "how each current is measured and carried across its barrier",
+  "isolation voltage rating (functional only, no mains present)",
+  "module or bare STM32WLE5",
+  "buffer capacitor type and size",
+  "how to measure cell voltage without a standing drain",
+  "connector types, layer count"
+ ],
+ "arithmetic": [
+  "Loop worst case taken as 24 V x 20 mA = 0.48 W; at 65 % through an isolated converter and 3.4 V that is 217 mA from the cell with one loop on at a time: above the 200 mA continuous rating, inside the 400 mA pulse rating, so buffering or a lower loop voltage matters",
+  "Hourly read, 1.5 s of power for each of two loops at 1.11 J: 1.59 Ah/year",
+  "LoRa SF10/125 kHz, 8 byte payload + 13 overhead: 371 ms, about 35 mA total: 0.03 Ah/year; receive windows <0.01 Ah/year",
+  "Sleep 15 uA: 0.13 Ah/year",
+  "Five years: 8.8 Ah + about 1 Ah self-discharge = 9.8 Ah of 19 Ah nominal, so the five-year life still holds with the cell derated to about 55 %",
+  "5 mm of 5 m = 0.1 % = 16 uA of the 16 mA span",
+  "30 m cable, 60 m of 0.34 mm2 copper = 3.1 ohm, under 0.1 V at 22 mA",
+  "Duty cycle 0.371 s per 3600 s = 0.01 %, against 1 % in the EU sub-band"
+ ],
+ "family": "lora-tank-node",
+ "changed": "two probes in shared water, with the two loops galvanically isolated from each other and from the board; follows from it: title, plural wording, two levels in the message, open choices about isolated supplies and crossing the readings",
+ "expected_effect": [
+  "two isolated loop supplies (or one transformer with two isolated windings) replace the single boost",
+  "an isolated measurement path per loop",
+  "three separate ground regions with clear gaps under the barriers on all layers",
+  "two sets of terminals and surge parts on the bottom edge",
+  "part count and occupied area rise strongly"
+ ],
+ "should_not_change": [
+  "radio, feed and antenna connector at the top edge",
+  "cell input protection and the need for buffering",
+  "programming header, serial, button, LED",
+  "110 x 70 mm outline"
+ ]
+}

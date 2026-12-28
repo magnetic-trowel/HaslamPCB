@@ -1,0 +1,367 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Offer bounded editor requests. Keep geometry out of the model context."""
+from . import access_guard
+from .summary import digest
+
+
+def _sig(v):
+    return float(f"{v:.5g}")
+
+
+def brief(guide, *, detail="experiments", limit=5):
+    """One observation per path before considering a second on the same path."""
+    if detail not in ("rails","traces","experiments") or type(limit) is not int or limit<0:
+        raise ValueError("invalid guide detail or limit")
+    rails=[]
+    work=[]
+    for net,info in guide["nets"].items():
+        if "unavailable" in info:
+            rails.append(dict(net=net,unavailable=info["unavailable"]))
+            continue
+        row=dict(net=net,policy=info["policy"],A=_sig(info["injected_A"]),uW=_sig(info["loss_W"]*1e6),
+                 mV=_sig(info["drop_V"]*1e3),path_mohm=_sig(info["distribution_mohm"]),sink=info["worst_sink"])
+        rails.append(row)
+        if detail=="rails":
+            continue
+        row.update(shared_uW=_sig(info["shared_or_pour_W"]*1e6),via_uW=_sig(info["via_loss_W"]*1e6))
+        for i,r in enumerate(info["tracks"]):
+            if r["exclusive_loss_W"]<=0:
+                continue
+            trial=r["trial"]
+            measured=trial.get("measured") if detail=="experiments" else None
+            # Retain each rail's leading bottleneck as well as tested moves.
+            priority=0 if i==0 else 1 if measured else 2
+            work.append((priority,i,-r["exclusive_loss_W"],net,r,measured))
+    out=dict(rails=rails[:limit] if limit else rails,rail_count=len(rails))
+    if detail=="rails":
+        return out
+    items=[]
+    for _,_,_,net,r,m in sorted(work,key=lambda p:p[:4])[:limit or None]:
+        currents=r["signed_A_range"]
+        item=dict(net=net,uuid=r["uuid"],layer=r["layer"],width_mm=r["width_mm"],
+                  length_mm=_sig(r["length_mm"]),exclusive_uW=_sig(r["exclusive_loss_W"]*1e6),
+                  signed_A=[_sig(i) for i in currents] if currents else None,section_status=r["section_status"])
+        if not r["uuid"]:
+            item.update(start_mm=r["start_mm"],end_mm=r["end_mm"])
+        if r.get("isolated_mohm_per_mm") is not None:
+            item["isolated_mohm_per_mm"] = _sig(r["isolated_mohm_per_mm"])
+        if r.get("loss_fraction") is not None:
+            item["exclusive_pct_of_net"] = _sig(100*r["loss_fraction"])
+        if detail=="experiments":
+            t=r["trial"]
+            if "unavailable" in t:
+                item["blocked"]=t["unavailable"]
+                if t.get("blocker"):
+                    item["by"]=t["blocker"]
+            if m:
+                item.update(tried_mm=t["width_mm"],direction=m.get("loss_direction",m.get("error")))
+                if "delta_W" in m:
+                    item["delta_uW"]=[_sig(sample["delta_W"]*1e6) for sample in (m,m["refined"]) if "delta_W" in sample]
+                    item["delta_mV"]=[_sig(sample["delta_V"]*1e3) for sample in (m,m["refined"]) if "delta_V" in sample]
+        items.append(item)
+    out.update(traces=items,trace_count=len(work),meaning=guide["interpretation"])
+    return out
+
+
+def netlist(report):
+    """Keep parts and connected pins together, even when signal names are uninformative."""
+    if "inspect" not in report:
+        raise ValueError("a saved report needs --inspect evidence for this view")
+    data = report["inspect"]
+    parts = [[p["ref"], p["value"], [[k["pin"], k["net"], k["function"]]
+             for k in p["pads"] if k["net"]]] for p in data["parts"] if p["pads"]]
+    return dict(schema="haslam.review.netlist/1", board_sha256=report["board_sha256"],
+                columns=["reference","value",["number","net","function"]],
+                parts=parts, locked=data["overview"]["locked"], warnings=data["survey"]["warnings"],
+                request="Confirm roles, load cases including returns, nets to preserve, and compact switching nodes.")
+
+
+def lands(snapshot):
+    """Assess entry balance only on usable saved copper, with explicit coverage."""
+    from haslam.route.land_balance import screen
+    from shapely.errors import GEOSException
+    unresolved = sorted(n for n, status in snapshot.zones.items() if status-{"saved_unverified"})
+    if unresolved:
+        return dict(checked=0, complete=False, warnings=[], rows=[], incomplete=[
+            dict(net=n, why="missing or stale saved fill") for n in unresolved])
+    try:
+        # No path-based refill. Copy the mapping so an absent key does not
+        # imply coverage, including for an overlapping copper plane.
+        return screen(snapshot.board, {n:dict(layers) for n,layers in snapshot.fills.items()})
+    except (ArithmeticError, GEOSException, ValueError) as exc:
+        return dict(checked=0, complete=False, warnings=[], rows=[], incomplete=[dict(why=str(exc))])
+
+
+def land_summary(assessment, limit):
+    rows = sorted(assessment["rows"], key=lambda r:-r["entry_reflow"]["worst_abs_dt"])
+    return dict(checked=assessment["checked"], complete=assessment["complete"],
+                geometric_warnings=len(assessment["warnings"]), unavailable=len(assessment["incomplete"]),
+                ramp_K_s=assessment.get("ramp_k_s"), ramp_source=assessment.get("ramp_source"),
+                largest_imbalances=[dict(ref=r["ref"], pins=[[p["number"],p["exits_mm"][0]] for p in r["pads"]],
+                    estimated_abs_delta_K=r["entry_reflow"]["worst_abs_dt"], warning=r["why"])
+                    for r in rows[:limit or None]],
+                coverage="Two-land SMD screen. Pins show first copper exit in mm. Check actual assembly process.")
+
+
+def intent(snapshot, loads, checks):
+    from .distribute import infer_compact
+    from .guide import policy
+    fixed = checks.get("preserve_nets", [])
+    if "compact_nets" in checks:
+        hypotheses = {}
+        compact = checks["compact_nets"]
+    else:
+        hypotheses = infer_compact(snapshot, loads)
+        compact = sorted(hypotheses)
+    policy(snapshot, loads, fixed, compact)
+    result = dict(preserve_nets=sorted(set(fixed)), compact_nets=sorted(set(compact)),
+                  hypotheses=hypotheses, compact_declared="compact_nets" in checks,
+                  checks_sha256=digest(checks))
+    if "parts" in checks:
+        result["parts_sha256"] = digest(checks["parts"])
+    return result
+
+
+def _binding(report):
+    binding = {k:report.get(k) for k in (
+        "board_sha256", "design_sha256", "fill_inputs_sha256", "loads_sha256",
+        "checks_sha256", "solver_version")}
+    if access_guard.bound_intent(report) is not None:
+        binding["intent_sha256"] = report["inspect"]["intent_sha256"]
+    return binding
+
+
+def _identity(report, policy, item):
+    return digest([_binding(report), policy, {k:v for k,v in item.items() if k!="id"}])[:16]
+
+
+def build(snapshot, report, loads, policy, *, pitch, edit=None, automatic=True, loops=None):
+    """Trials are mutually exclusive children of the same saved board."""
+    from .distribute import propose
+    from .refine import grow, project
+    if policy.get("checks_sha256") != report.get("checks_sha256",digest({})):
+        raise ValueError("the role policy must use the same check request as the report")
+    if (report["loads_sha256"]!=digest(loads) or report["board_sha256"]!=snapshot.saved.board_sha256
+            or report["fill_inputs_sha256"]!=digest(snapshot.saved.inputs)):
+        raise ValueError("cannot propose on a different board, rule set or load case")
+    options = dict(fixed=policy["preserve_nets"], compact=policy["compact_nets"])
+    locked = {obj.net for group in (snapshot.board.tracks, snapshot.board.vias, snapshot.board.zones)
+              for obj in group if obj.locked}
+    solved = {n for n,r in report["results"].items() if "error" not in r}
+    policy = dict(policy,editable_nets=sorted(solved-set(options["fixed"])-locked))
+    response = dict(schema="haslam.review.assist/1", policy=policy, variants=[],
+                    skipped={}, warnings=[], pending=[
+                        "Confirm roles, permitted geometry, impedance and access.",
+                        "Edit a separate copy, refill, check connectivity, protected geometry, masks and native DRC.",
+                        "Compare actual copper, drop, loop, pickup, thermal relief and assembly with the parent."])
+    if "parts_sha256" in policy:
+        parts = report.get("checks", {}).get("parts", {})
+        failed = [ref for ref, row in parts.items() if "error" in row]
+        if failed or digest({ref:r.get("expected") for ref,r in parts.items()}) != policy["parts_sha256"]:
+            reason = "Resolve the requested part and pin checks" + (" for " + failed[0] if failed else "")
+            response["skipped"]["all"] = reason
+            response["warnings"].append(reason)
+            return response
+    request_intent = access_guard.bound_intent(report)
+    if request_intent is not None:
+        issues = access_guard.declared(report["inspect"]["preflight"])
+        if issues:
+            response["warnings"].append("Resolve board intent conflict: " + issues[0])
+            response["skipped"]["all"] = issues[0]
+            return response
+    regions = access_guard.regions(request_intent)
+    snapshot = access_guard.constrained(snapshot, regions)
+    seen = set()
+
+    def add(kind, request, **details):
+        if not request or digest(request) in seen:
+            return
+        if regions:
+            from .stage import access_conflicts
+            blocked = access_conflicts(snapshot, request, regions)
+            if blocked:
+                reason = "board intent conflict: " + ", ".join(blocked)
+                response["skipped"][kind] = reason
+                if reason not in response["warnings"]:
+                    response["warnings"].append(reason)
+                return
+        if locked or options["fixed"]:
+            from .stage import protected_zone_conflicts
+            affected = protected_zone_conflicts(snapshot, request, options["fixed"])
+            if affected:
+                response["skipped"][kind] = "protected fill may change on " + ", ".join(affected)
+                return
+        seen.add(digest(request))
+        item = dict(kind=kind, edit=request, **details)
+        item["id"] = _identity(report, policy, item)
+        response["variants"].append(item)
+
+    if edit is not None:
+        result = project(snapshot, report, edit, **options)
+        response["projection"] = {k:result[k] for k in ("edit_sha256", "changes")}
+        add("projected", result["alternative"], changes=len(result["changes"]))
+    if automatic:
+        distribution = propose(snapshot, loads, pitch=pitch, limit=None, _results=report["results"], **options)
+        response["warnings"].extend(distribution.get("warnings", ()))
+        response["skipped"].update(distribution.get("skipped", {}))
+        if "errors" in distribution:
+            response["errors"] = distribution["errors"]
+        from .guarded import propose as shield
+        shielded = shield(snapshot, loads, pitch=pitch, trials=distribution["trials"],
+                          loops=loops, sensitive=policy["preserve_nets"], **options)
+        response["projections"] = shielded["projections"]
+        response["warnings"].extend(w for w in shielded["warnings"] if w not in response["warnings"])
+        if shielded.get("errors"):
+            response.setdefault("errors", {}).update(shielded["errors"])
+        from .reinforce import propose as reinforce
+        trials = shielded["trials"]+distribution["trials"]
+        combined = reinforce(snapshot, loads, report=report, trials=trials, pitch=pitch, **options)
+        response["skipped"].update(combined["skipped"])
+        for trial in combined["trials"]:
+            add(trial["kind"], trial["edit"], model=combined["model"],
+                **{k:v for k,v in trial.items() if k not in ("edit","kind")})
+        result = grow(snapshot, report, **options)
+        add("joint", result["alternative"], changes=len(result["changes"]))
+        for trial in trials:
+            # A changed plane may move a protected return even with all its
+            # saved outlines intact. Require remeasurement after refill.
+            if set(trial.get("exposed_planes", ())) & set(policy["preserve_nets"]):
+                response["warnings"].append(trial["kind"]+" omitted due to a protected plane")
+                continue
+            add(trial["kind"], dict(geometry=trial["geometry"]),
+                **{k:v for k,v in trial.items() if k not in ("geometry","kind")})
+        # Keep the old menu intact. Sample the switch-area trade on the
+        # actual first proposal, with the same feed and return geometry.
+        if options["compact"] and response["variants"]:
+            from . import switch_area
+            import shapely as sh
+            first = response["variants"][0]
+            if first.get("estimated_compact_added_mm2"):
+                try:
+                    for trial in switch_area.alternatives(snapshot,report,loads,first,options["compact"],pitch):
+                        add(trial["kind"],trial["edit"],
+                            **{k:v for k,v in trial.items() if k not in ("kind","edit")})
+                except (ValueError,OverflowError,sh.errors.GEOSException) as exc:
+                    response["skipped"]["switch_area"] = str(exc)
+    return response
+
+
+def _counts(edit):
+    counts = dict(resize=len(edit.get("tracks", {})))
+    counts.update({k:len(edit.get("geometry", {}).get(k, ())) for k in ("tracks", "vias", "pours")})
+    return {k:v for k,v in counts.items() if v}
+
+
+def _estimate(report, item):
+    """Whole-board probes only when the trial priced all directly affected nets."""
+    import math
+    delta = item.get("estimated_delta_W",{})
+    drop = item.get("estimated_drop_V",{})
+    nets = set(item.get("nets",())) | set(item.get("exposed_planes",()))
+    info = {}
+    area = item.get("estimated_compact_added_mm2",{})
+    if area:
+        info["estimated_compact_added_mm2"] = {k:float(f"{v:.5g}") if v is not None else None
+                                               for k,v in area.items()}
+    rx = report.get("results",{})
+    if not rx or not nets or not nets <= rx.keys() or any("error" in r for r in rx.values()):
+        return info
+    if delta and nets <= delta.keys():
+        value = math.fsum(r["loss_W"]+delta.get(n,0.) for n,r in rx.items())
+        info["estimated_total_uW"] = float(f"{value*1e6:.6g}")
+    if drop and nets <= drop.keys():
+        worst = max(drop.get(n,r["drop_V"]) for n,r in rx.items())
+        info["estimated_worst_mV"] = float(f"{worst*1e3:.6g}")
+    return info
+
+
+def options(report):
+    """Small trial table for deciding whether to explore another branch."""
+    data = report.get("assist")
+    if not data:
+        raise ValueError("a trial list requires a saved --assist or --edit report")
+    compact = set(data["policy"]["compact_nets"])
+    rows = []
+    for item in data["variants"]:
+        if _identity(report,data["policy"],item)!=item["id"]:
+            raise ValueError("changed trial")
+        row = dict(id=item["id"],kind=item["kind"],counts=_counts(item["edit"]))
+        additions = item["edit"].get("geometry",{})
+        changed = {x["net"] for key in ("tracks","vias","pours") for x in additions.get(key,[])}
+        if compact & changed:
+            row["compact_additions"] = sorted(compact & changed)
+        if item.get("exposed_planes"):
+            row["exposed_planes"] = item["exposed_planes"]
+        row.update(_estimate(report,item))
+        rows.append(row)
+    return dict(schema="haslam.review.options/1",board_sha256=report["board_sha256"],trials=rows,
+                scope="One parent. Provisional sheet estimates before native refill. Missing figures are unknown. "
+                      "Recheck return planes, loops, drop, coupling, land balance and DRC on each realized board.")
+
+
+def preview(report, limit=5):
+    """One trial to start, plus small handles for alternatives."""
+    data = report["assist"]
+    out = {k:v for k,v in data.items() if k not in (
+        "variants","projection","projections","skipped","schema")}
+    out["omitted_trials"] = len(data["skipped"])
+    out["policy"] = {k:v for k,v in data["policy"].items() if k!="checks_sha256"}
+    if "projection" in data:
+        changes = data["projection"]["changes"]
+        out.update(adjustments=changes[:limit or None], adjustment_count=len(changes))
+    rows = options(report)["trials"]
+    if rows and data["variants"][0].get("nets"):
+        rows[0]["nets"] = data["variants"][0]["nets"]
+    if rows and rows[0].get("compact_additions"):
+        fallback = next((row for row in rows[1:] if not row.get("compact_additions")
+                         and not row.get("exposed_planes")),None)
+        if fallback:
+            rows[0]["without_compact_additions"] = {k:fallback[k] for k in ("id","kind")}
+        high = rows[0].get("estimated_compact_added_mm2",{})
+        def between(row):
+            areas = row.get("estimated_compact_added_mm2",{})
+            return (row["kind"] in ("switch-follow","switch-bridge") and
+                    "estimated_total_uW" in row and high.keys()==areas.keys() and
+                    all(v is not None and high[k] is not None and v<=high[k] for k,v in areas.items()) and
+                    0<sum(areas.values())<sum(high.values()))
+        middle = min((r for r in rows if between(r)), default=None,
+                     key=lambda r:r["estimated_total_uW"])
+        if middle:
+            rows[0]["limited_compact_additions"] = {k:middle[k] for k in (
+                "id","kind","estimated_total_uW","estimated_compact_added_mm2")}
+        rows[0]["verify"] = "Compare switch area, return and coupling after refill."
+    if rows and "estimated_delta_W" in data["variants"][0]:
+        first = data["variants"][0]
+        rows[0].update(estimated_delta_W={n:float(f"{v:.5g}") for n,v in first["estimated_delta_W"].items()},
+                       model=first.get("model","Temporary sheet screen. Native refill required."))
+    if not limit:
+        out["trials"] = rows
+    out.update(try_first=rows[0] if rows else None, alternative_count=max(0,len(rows)-1),
+               alternatives=[(r["id"],r["kind"]) for r in rows[1:limit or None]],
+               scope="Separate trials only. Keep the parent. Expand one ID with --report FILE --variant ID.")
+    return out
+
+
+def expand(report, key):
+    """Detect edits or cross-board handoffs before sending to a trusted host."""
+    data = report.get("assist", {})
+    items = [r for r in data.get("variants", ()) if r.get("id")==key]
+    if len(items)!=1 or _identity(report, data["policy"], items[0])!=key:
+        raise ValueError("unknown, duplicate or changed variant")
+    return dict(schema="haslam.review.variant/1", **_binding(report), policy=data["policy"],
+                trial=items[0], pending=data["pending"])
+
+
+def settle(snapshot, spec, loads, preserve_nets):
+    from .settle import propose
+    if not isinstance(spec, dict) or spec.keys()-{"requested", "fixed", "drive", "limit"}:
+        raise ValueError("settle accepts requested, fixed, drive and limit")
+    fixed = spec.get("fixed", [])
+    refs = {f.ref for f in snapshot.board.footprints}
+    if not isinstance(fixed, list) or not all(isinstance(x, str) and x in refs for x in fixed):
+        raise ValueError("fixed must list known references")
+    if any(n not in snapshot.board.nets for n in preserve_nets):
+        raise ValueError("unknown preserved net")
+    return propose(snapshot, spec.get("requested", {}), fixed=fixed, drive=spec.get("drive", []),
+                   limit=spec.get("limit", 3), loads=loads, preserve_nets=preserve_nets)

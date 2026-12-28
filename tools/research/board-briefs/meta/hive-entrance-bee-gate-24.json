@@ -1,0 +1,73 @@
+{
+ "slug": "hive-entrance-bee-gate-24",
+ "title": "Hive entrance bee counter, 24 tunnels, full sun",
+ "domain": "agriculture",
+ "summary": "Long narrow board forming the roof of 24 bee tunnels, with 48 pulsed optical channels, ambient subtraction, direction logic and an addressed RS-485 link.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/hydronics2/2019-easy-bee-counter",
+   "what": "24 gates, 48 reflective sensors, 14.75 in length, 75 us emitter pulses, black boards, shift registers that will not share SPI"
+  },
+  {
+   "url": "https://hackaday.com/2020/03/22/bee-counter-will-have-you-up-to-your-nectar-in-hive-data/",
+   "what": "why counts matter, sandwiched gates, and a reader asking whether sensors foul"
+  },
+  {
+   "url": "https://www.onsemi.com/pub/Collateral/QRE1113-D.PDF",
+   "what": "reflective sensor: 20 mA drive, 0.1 to 0.9 mA on-current at test distance, 20 us rise time, 1 uA cross-talk"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "sensor-placement",
+  "matrix-routing",
+  "mixed-signal",
+  "battery-ultra-low-power",
+  "harsh-environment"
+ ],
+ "distinct_because": "48 microamp-level optical channels spread over 370 mm must be read during amp-class emitter pulses, with direct sun into the detectors and a milliamp average budget.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 2,
+ "voltages": "9-15 V in; 3.3 V (emitter supply open)",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Emitters fired in banks, with local energy storage along the board so cable current stays below 50 mA",
+  "Lit and unlit samples taken close together for each channel, with detector load chosen so full sun does not saturate it",
+  "Sample taken after the phototransistor has settled within the pulse",
+  "Neighbouring tunnels not lit and read at the same moment unless crosstalk is shown to be harmless",
+  "Detector returns and references not shared with emitter pulse current along the length",
+  "Raw per-channel levels available over RS-485",
+  "Reverse-polarity, hot-plug and surge protection on the cable; hand-set address for eight units",
+  "Night state shuts emitters and detector bias off and fits 0.5 mA including converter and transceiver",
+  "Dark solder mask specified; sensors on the tunnel side with no tall parts there"
+ ],
+ "traps": [
+  "All 48 emitters pulsed together from the far-end connector",
+  "High detector load resistance for sensitivity, which is slow and saturates in sun",
+  "Fixed digital thresholds that fail as propolis builds up",
+  "RS-485 receiver and regulator idle current forgotten in the night budget"
+ ],
+ "length_band": "long",
+ "idea_id": "agriculture-05",
+ "left_open": [
+  "reflective or cross-tunnel sensing",
+  "banking, pulse length and drive current",
+  "analog multiplexing and converter choice",
+  "microcontroller",
+  "supply conversion",
+  "connector type",
+  "poll message format",
+  "optical filtering"
+ ],
+ "arithmetic": [
+  "24 x 14.5 mm = 348 mm, leaving 22 mm of 370 mm for the end area",
+  "5.25 mm / 0.15 m/s = 35 ms; at 200 looks/s that is 7 samples",
+  "48 x 20 mA = 0.96 A if fired together",
+  "48 x 20 mA x 75 us x 200/s = 14.4 mA emitter average; at 3.3 V 48 mW, 4.7 mA from 12 V at 85 %; about 2.4 mA with emitters in series pairs",
+  "Leaves 3 to 5 mA of the 8 mA at 12 V for MCU, analog and RS-485",
+  "10 m of 24 AWG out and back = about 1.7 ohm; 50 mA drops 0.1 V"
+ ]
+}

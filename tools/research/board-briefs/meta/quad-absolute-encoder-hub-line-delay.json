@@ -1,0 +1,74 @@
+{
+ "slug": "quad-absolute-encoder-hub-line-delay",
+ "title": "Encoder hub for a gantry rebuild: four BiSS/SSI channels, any cable length",
+ "domain": "industrial-io",
+ "idea_id": "industrial-io-09",
+ "length_band": "medium",
+ "summary": "Four-channel BiSS-C/SSI master with per-cable delay compensation, aligned capture at the encoders, remote-sensed 5/11 V encoder supplies and Ethernet to the motion PC.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00179",
+   "what": "universal encoder interface: 15-60 V in, 5.25/11 V encoder supply with protection, 100 m cable"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduan5",
+   "what": "5 ns/m cable delay, BiSS clock versus length (10 MHz to 10 m, 1 MHz to 100 m), line-delay range, SSI limited to about 2 MHz without delay compensation"
+  },
+  {
+   "url": "https://forum.linuxcnc.org/27-driver-boards/59427-title-7i92-firmware-with-2x-biss-c-3-encoders-5-stepgens-feasibility-and",
+   "what": "machine retrofitter asking for several BiSS-C channels, frame timeout and clock choice questions"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "long-cable",
+  "rs485-can",
+  "clock-jitter",
+  "surge-esd",
+  "industrial-24v"
+ ],
+ "distinct_because": "Each of four ports needs its own measured sampling phase and start offset so captures align at the far ends of unequal cables, while 5 V is regulated through those same cables.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "19-30 V in; 5 V/11 V encoder supplies (boosted up to about 7 V at the hub to serve 5 V remotely); FPGA core and I/O rails",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Receiver and clock driver per channel rated above 10 Mbit/s with tight, characterised delay, and correct termination on the data pair",
+  "FPGA with enough clock phases or oversampling to sample a 10 MHz stream at any delay, and pins to start each clock independently",
+  "Per-channel supply with remote sense, a hard ceiling on output voltage if sense opens, and hardware default of off or 5 V",
+  "Per-channel current limit and fault report; fault on one does not dip the others",
+  "24 V input protected against surge, reverse polarity and contactor transients",
+  "Surge/ESD parts of low enough capacitance for 10 MHz edges, tolerant of ground offset within RS-422/485 common-mode range or isolated",
+  "One low-jitter clock source for all channels, and sync input captured with under 20 ns uncertainty",
+  "Thermal design for 11 W of encoder load at 55 C without a fan",
+  "Female D-subs wired to the stated pinout, with a deliberate termination for the cable screen"
+ ],
+ "traps": [
+  "Sampling all channels on one clock edge",
+  "Aligning clock edges at the hub instead of at the encoders",
+  "Remote sense that rails the supply upward when a sense wire breaks",
+  "Encoder supply return current shifting the receiver reference"
+ ],
+ "left_open": [
+  "FPGA and any companion processor",
+  "isolated or non-isolated encoder side",
+  "one supply per channel or shared pre-regulator",
+  "Ethernet packet format",
+  "selection interlock for 5 V versus 11 V",
+  "SSI delay calibration method"
+ ],
+ "arithmetic": [
+  "100 m x 5 ns/m x 2 = 1.0 us; one bit at 1 MHz. 10 m x 2 = 100 ns; one bit at 10 MHz",
+  "One-way difference between 1 m and 100 m = 495 ns, so 50 ns alignment requires staggered starts",
+  "0.5 mm2 copper about 0.036 ohm/m; 200 m loop = 7.2 ohm; x 0.25 A = 1.8 V",
+  "Remote 5 V needs up to about 7 V at the hub",
+  "4 x 11 V x 0.25 A = 11 W; about 13 W in, 0.7 A at 19 V",
+  "32-bit BiSS frame at 1 MHz: 32 + 2 flags + 6 CRC + start/CDS + about 15 ack = 57 us, + 1 us cable + 20 us timeout = 78 us, inside 100 us",
+  "25-bit SSI at 1 MHz: 26 us + 20 us pause",
+  "Ethernet: 100-byte frame plus overhead at 100 Mbit/s is about 10 us of each 100 us"
+ ],
+ "notes": "The idea asked for 10 MHz at 100 m; corrected to the published 1 MHz limit for that length. FPGA stock at JLCPCB is thin for several Lattice parts, so no device is named."
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "power-probe-deskew-fixture",
+ "title": "Deskew and compensation fixture for voltage and current probes",
+ "domain": "probes-adapters",
+ "idea_id": "probes-adapters-23",
+ "length_band": "short",
+ "summary": "USB-powered pulse fixture giving coincident 50 V and 2.5 A edges with landings for clamp, Rogowski, passive and differential probes.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://fscdn.rohm.com/en/products/databook/applinote/common/Importance_probe_calibration_descue_an-e.pdf",
+   "what": "24 ns of skew gave +113% and -44% switching energy errors; use of deskew fixtures"
+  },
+  {
+   "url": "https://epc-co.com/epc/Portals/0/epc/documents/application-notes/AN023%20Accurately%20Measuring%20High%20Speed%20GaN%20Transistors.pdf",
+   "what": "rise time against probe bandwidth for GaN edges"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmg1025-q1.pdf",
+   "what": "driver class: 650 ps rise into 220 pF, 1.25 ns minimum pulse, 5 V supply"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "gate-drive",
+  "mechanical-constraint",
+  "emi-source",
+  "power-boost"
+ ],
+ "distinct_because": "The clamp's unavoidable wire loop sets the current rise time, so load resistance, voltage and geometry must be solved together for coincident edges.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "5 V USB in; about 50 V pulse rail; 5 V gate drive",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Load resistance high enough that L/R of the full loop gives 5 ns or faster current rise",
+  "Low-inductance, pulse-rated load made of several parallel resistors",
+  "Voltage landing placed electrically where it tracks the current, not across the loop inductance or shared ground copper",
+  "Local ceramic reservoir large enough at 50 V bias for under 3% droop over 500 ns",
+  "Fast GaN or equivalent switch, placed so the voltage landing can be earth-referenced and still follow the current, with a gate driver suited to nanosecond edges",
+  "Physical clearance for clamp jaws and spring-ground probe tips",
+  "Voltage-landing low side at scope earth through the BNC and probe grounds"
+ ],
+ "traps": [
+  "Asking for a 1 ns, 5 A step through the clamp loop at low voltage",
+  "Wirewound or single long resistor load whose inductance makes the voltage lead the current",
+  "Ground-lead inductance between the BNC, probe spring and switch source showing as ringing"
+ ],
+ "arithmetic": [
+  "20 x 15 mm rectangular loop: about 39 nH in 1 mm wire, about 23 nH in 3 mm conductor. 50 V / 2.5 A = 20 ohm; 2.2 x 40 nH / 20 ohm = 4.4 ns, leaving 2.4 ns for the switch inside 5 ns; 45 nH is the absolute total limit, so a thick conductor buys margin",
+  "The original idea of 5 A in 1 ns with 25 nH needs R = 55 ohm and 275 V, so it was relaxed",
+  "10 pF across a 20 ohm load fed through 25-40 nH with a 2.4 ns switch edge (time-domain simulation): voltage midpoint about 75 ps later, current midpoint about 130 ps earlier, so each edge moves under 200 ps but the pair separates by about 200 ps, inside the 300 ps coincidence limit; 3 nH assumed inserted by the clamp / 20 ohm = 150 ps at most, common to both edges",
+  "2.5 A x 500 ns = 1.25 uC; 3% of 50 V = 1.5 V gives 0.83 uF minimum effective",
+  "50 V x 2.5 A = 125 W peak; x 0.05% duty = 63 mW average"
+ ],
+ "left_open": [
+  "switch and driver",
+  "timebase",
+  "pulse voltage",
+  "load geometry",
+  "boost topology"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "quiet-40a-cove-tape-dimmer",
+ "title": "Five-channel 24 V tape dimmer, 40 A, quiet enough for a radio in the same room",
+ "domain": "lighting",
+ "idea_id": "lighting-19",
+ "length_band": "medium",
+ "summary": "Five-channel 24 V, 8 A per channel LED tape dimmer at 20 kHz with controlled edges, deep dimming, a 15 W loss budget in a sealed box and isolated DMX.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://quinled.info/pwm-frequency-vs-power-handling/",
+   "what": "read: frequency against resolution and heat; slowed edges to stop long strip acting as an antenna"
+  },
+  {
+   "url": "https://quinled.info/quinled-an-penta-boards-running-hot/",
+   "what": "read: heat from connectors, MOSFETs and enclosure; pluggable connectors lossy above about 5 A"
+  },
+  {
+   "url": "https://quinled.info/quinled-an-penta-plus-specifications/",
+   "what": "read: up to 10 A per channel, 10 V gate drivers, freewheel diodes, distributed capacitors"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "emi-source",
+  "gate-drive",
+  "thermal",
+  "long-cable",
+  "led-high-power"
+ ],
+ "distinct_because": "Edge rate is pulled three ways by radio noise, switching loss in a sealed 15 W budget and pulses as short as 50 ns at 0.1 % dimming.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "22-28 V in; gate rail; 3.3 V logic; isolated 5 V for DMX",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Total loss budget at 40 A at or below about 15 W, including fuses, sensing, reverse protection and terminals",
+  "Deliberate, repeatable slew control on both edges with a real gate driver",
+  "Freewheel path to +24 V for each channel, sized for wiring energy at 20 kHz",
+  "Input capacitors rated for the ripple current of five pulsed channels, or phases interleaved",
+  "Per-channel fast short-circuit shut-off",
+  "Modulation able to give stable 0.1 % output, for example lower frequency, dither or combined methods",
+  "Filtering on both supply and tape cables that does not saturate at DC current",
+  "40 A copper and terminals with calculated temperature rise"
+ ],
+ "traps": [
+  "Turning all five channels on at the same instant",
+  "Letting 10 µH of wiring avalanche the MOSFET: over 6 W per channel",
+  "Quoting 13-bit PWM at 20 kHz with 6 ns steps while the edges take hundreds of nanoseconds",
+  "Fast short-circuit trip falsely firing on normal turn-on, or too slow at a dead short near the box",
+  "Assuming light is proportional to duty at the bottom: wiring inductance makes it roughly square-law there, and different for each channel",
+  "Planning the wire entry as one row of terminals: it does not fit the 110 mm width"
+ ],
+ "left_open": [
+  "edge time",
+  "deep-dimming modulation",
+  "electronic protection or fuses",
+  "filter topology",
+  "microcontroller",
+  "terminal type",
+  "how the reverse protection is done",
+  "how the low end is calibrated or regulated against wiring inductance",
+  "where the DMX connectors sit"
+ ],
+ "arithmetic": [
+  "5 x 8 A x 24 V = 960 W",
+  "0.1 % of 50 µs = 50 ns; at 2 kHz 0.1 % = 500 ns; 13-bit step at 20 kHz = 6.1 ns",
+  "Edge loss: 0.5 x 24 V x 8 A x 100 ns x 20 kHz = 0.19 W per 100 ns of transition",
+  "300 ns on plus 300 ns off: 1.15 W per channel, 5.8 W for five; 3 mohm conduction 0.19 W each; leaves about 8 W for 40 A protection, terminals and copper",
+  "Wiring energy 0.5 x 10 µH x 64 = 0.32 mJ; x 20 kHz = 6.4 W per channel",
+  "Box surface about 0.075 m² x 10 W/m²K x 20 K = 15 W",
+  "20 m at 8 A per colour = 9.6 W/m per colour",
+  "Tape about 18 V + 0.75 ohm at 8 A; with 10 µH the time constant is 13 µs, so a 50 ns pulse peaks near 30 mA, and 0.1 % mean current (8 mA) at 20 kHz needs roughly a 0.6 A, 1 µs triangular pulse: low-end dimming depends on wiring length",
+  "Wire entry: 5 channels x 4 ways = 20 ways of 2.5 mm² at 5.08 mm = 102 mm, plus two 10 mm² ways at about 10 mm = 122 mm, over the 110 mm width; two-level tape terminals take about 51 mm, so with the supply about 71 mm, inside 50 mm height"
+ ]
+}

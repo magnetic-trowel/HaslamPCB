@@ -1,0 +1,65 @@
+{
+ "slug": "laptop-charger-pi5-power-hat",
+ "title": "Run a Raspberry Pi 5 from any decent laptop charger",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-05",
+ "length_band": "terse",
+ "summary": "Power HAT+ that converts a USB PD contract to 5.1 V, 5 A for a Pi 5 and sets its advertised power class from the contract won.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "Opened: Power HAT+ classes and EEPROM address suffixes, no connection to GPIO2-27, source-only rule, 3 A minimum and 5 A recommended at 5.1 V, cooler spacing, flex access"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stusb4500.pdf",
+   "what": "Opened: stand-alone PD sink controller with contract status outputs"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "power-buck",
+  "high-current",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The ID EEPROM address is an output of the power negotiation and must be settled before the host gets power.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "9-20 V USB PD in; 5.1 V out; 3.3 V from the Pi for the EEPROM",
+ "max_current_A": 5,
+ "named_parts": [
+  "Raspberry Pi 5",
+  "Raspberry Pi Active Cooler"
+ ],
+ "good_design_must": [
+  "EEPROM at address suffix 10 for the 3 A class and 11 for the 5 A class, latched before 5 V reaches the header",
+  "EEPROM on the ID pins with 3.9 k pull-ups to the Pi's 3.3 V; no connection to GPIO2-27",
+  "Contract test based on power, so 9 V at 3 A selects the 3 A class",
+  "Reverse blocking between the converter and the header 5 V, with low loss at 5 A, so the Pi's own supply cannot feed the board or the charger",
+  "Both 5 V header pins and several grounds share the current",
+  "5.0-5.2 V at the header under load steps",
+  "At least 15 mm spacing for the Active Cooler, flex connectors and PoE pins left clear",
+  "Input survives 20 V hot-plug"
+ ],
+ "traps": [
+  "Address set by a jumper or fixed at 5 A",
+  "Powering the Pi before negotiation ends",
+  "Plain diode for reverse blocking, which drops too much voltage and adds over 1.5 W",
+  "Changing the EEPROM address after boot and assuming the Pi notices"
+ ],
+ "left_open": [
+  "PD controller or small MCU",
+  "behaviour when the charger withdraws the contract",
+  "converter part",
+  "board outline within HAT+ rules",
+  "power button"
+ ],
+ "arithmetic": [
+  "5.1 V x 5 A = 25.5 W; at 93 % = 27.4 W in, loss 1.9 W; 9 V x 3 A = 27 W is short",
+  "30 W charger at 15 V, 2 A: about 14.5 V x 2 A = 29 W at the board, enough",
+  "3 A class: 15.3 W / 0.93 = 16.5 W, met by a 20 W, 9 V charger",
+  "0.3-0.4 V Schottky at 5 A = 1.5-2 W"
+ ]
+}

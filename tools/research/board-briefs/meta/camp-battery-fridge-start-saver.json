@@ -1,0 +1,65 @@
+{
+ "slug": "camp-battery-fridge-start-saver",
+ "title": "Camp battery saver that lets the fridge start",
+ "domain": "easy-power-system",
+ "summary": "12 V 15 A micropower low-voltage disconnect that rides through compressor starts and reconnects only on real charging.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://outcamp.com.au/blogs/electronic-accessories-and-gear/low-voltage-cutout-battery-protection-tips",
+   "what": "From the idea record, page refused direct access here: cutout levels and compressor start dips causing false cutouts"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
+   "what": "Read: interface or surface charge spreads by diffusion with time, the mechanism behind recovery of terminal voltage after unloading"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "battery-ultra-low-power",
+  "inductive-load",
+  "automotive-transient"
+ ],
+ "distinct_because": "The decision depends on how long the voltage has been low or high, with minute-scale timing at microamp budgets, not on a simple threshold.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "9-14.8 V battery, spikes beyond, reversed 12 V",
+ "max_current_A": 15,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate timing for low (seconds ignored, about a minute acts) and for reconnect (minutes above 12.8 V)",
+  "Thresholds within 0.1 V over temperature from a real reference, not scaled from the supply",
+  "Total draw below 1 mA in both states, including gate drive, divider and indicator",
+  "Switch fully enhanced through the 9 V dip and dissipating about 1 W or less at 15 A",
+  "Switch and wiring survive a short until a 20 A blade fuse clears",
+  "Alternator transients clamped, reversed battery blocked or survivable, and load-side inductive kick handled",
+  "Battery sensing not falsified by the 15 A drop in terminals and copper",
+  "Terminals and copper suited to 15 A and 6 mm2 cable"
+ ],
+ "traps": [
+  "Relying on hysteresis alone, which rebound defeats",
+  "A timer that resets on every brief recovery so a cycling fridge never trips it",
+  "Supply for the gate drive or logic collapsing during the start dip",
+  "Electronic overcurrent trip or weak switch that dies before the fuse blows"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-system-10",
+ "left_open": [
+  "analogue and logic or a tiny microcontroller",
+  "high-side switch type and gate drive",
+  "exact delays",
+  "how dips and cycling loads are filtered",
+  "transient clamp and reverse protection",
+  "terminals",
+  "indicator behaviour",
+  "state when a battery is first connected"
+ ],
+ "arithmetic": [
+  "15 A^2 x 4 mohm = 0.9 W",
+  "1 mA x 720 h = 0.72 Ah a month",
+  "2 m run of 6 mm2 cable, 4 m round trip x 2.9 mohm/m = 12 mohm, 0.17 V at 15 A: larger than the 0.1 V tolerance, so the brief refers the cutoff to the box's terminals",
+  "14.8 V in normal charging is above the 12.8 V reconnect level; a full AGM can rest near 12.9 V, but one that has just reached cutout recovers only to about 12-12.5 V",
+  "Adding a second 4 mohm switch for reverse blocking and about 2 mohm of terminals and copper: 15 A^2 x 10 mohm = 2.3 W in the sealed box"
+ ]
+}

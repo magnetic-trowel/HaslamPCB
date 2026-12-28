@@ -1,0 +1,84 @@
+{
+ "slug": "pocket-genlock-master",
+ "title": "Pocket genlock master for LED-wall shoots",
+ "domain": "video-display",
+ "idea_id": "video-display-09",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Battery-capable sync generator with six independent black burst or tri-level outputs, word clock and a glitch-free lock to an external reference.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmh1983.pdf",
+   "what": "Opened: 27 MHz VCXO-based generator for 148.5, 148.5/1.001 and 98.304 MHz, holdover or free-run, slow drift lock, 170 mA typical, ps-level clock jitter"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tri-level_sync",
+   "what": "Opened: ±300 mV pulses of 40 clocks, 4-clock edges at 74.25 MHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Black_and_burst",
+   "what": "Opened: black burst content, -40 IRE sync, burst, timing need"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Colorburst",
+   "what": "Opened: NTSC 315/88 MHz and PAL 4.43361875 MHz subcarriers"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Word_clock",
+   "what": "Opened: TTL-level word clock, 75 ohm source, cable and termination"
+  }
+ ],
+ "challenges": [
+  "clock-jitter",
+  "low-noise-analog",
+  "mixed-signal",
+  "long-cable",
+  "surge-esd",
+  "battery-charging"
+ ],
+ "distinct_because": "Precision oscillator tuning voltage and analog sync edges must stay sub-nanosecond clean next to a charger and seven coax ports with ground-loop current and hot plugging.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "USB-C 5 V; Li-ion cell 3.0-4.2 V; 5 V-class analog, 3.3 V, FPGA core",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Clocks for both the 1/1.001 and integer families derived from one tunable low-noise oscillator",
+  "1 ppm free-run source and a holdover path that leaves the tuning voltage undisturbed when the reference goes",
+  "Six separately sourced 75 ohm outputs with correct levels, reconstruction filtering and short-circuit tolerance",
+  "Settling and noise at the output consistent with 500 ps on a 54 ns edge",
+  "Tuning node and loop filter kept from converter, charger and cable return currents",
+  "Power path that hands over between USB and cell without a rail disturbance",
+  "ESD and hum-current handling at every BNC shield and centre pin",
+  "Reference input that separates sync from both bi-level and tri-level signals"
+ ],
+ "traps": [
+  "Feeding the outputs from one shared driver so a short pulls all of them",
+  "A fractional clock whose spurs land on the sync edges",
+  "Letting the reference loss drive the oscillator control to a rail",
+  "A charger mode change at unplug that steps the oscillator supply",
+  "Charging the cell without a temperature limit in a sealed aluminium box in the sun"
+ ],
+ "left_open": [
+  "clock chip, FPGA or MCU split",
+  "oscillator type and how 1 ppm is met",
+  "DAC count and output filter",
+  "shield grounding scheme",
+  "supply topology including any negative rail",
+  "sync separator or digitised reference input",
+  "BNC arrangement",
+  "whether the reference input is terminated or loops through"
+ ],
+ "arithmetic": [
+  "Tri-level edge 4 / 74.25 MHz = 54 ns for 600 mV = 11 mV/ns; 500 ps = 5.6 mV peak to peak",
+  "1 ppm at 24 frames/s slips one frame in 41,667 s = 11.6 h; NTSC subcarrier shift 3.6 Hz",
+  "Each tri-level output 300 mV / 75 ohm = 4 mA peak; word clock 2 V / 75 ohm = 27 mA peak",
+  "Load estimate: clock generator 0.56 W, FPGA 0.4 W, DACs 0.5 W, drivers 0.5 W, display and MCU 0.25 W = 2.2 W; about 2.7 W from the pack at 82 %",
+  "3 W x 5 h = 15 Wh from a 20 Wh pack; about 1 A at 3 V",
+  "15 W USB - 3 W running leaves about 10 W, 2.5 A into the cell, about 2.5 h charge",
+  "Eight BNCs at 16-18 mm pitch = 128-144 mm on a 160 mm edge",
+  "Relock: 1 ppm for 5 min is 0.3 ms of drift, 6 s to remove at 50 ppm; an hour is 3.6 ms, 72 s at 50 ppm, so the brief sets no relock time"
+ ],
+ "notes": "LMH1983 and LMH1981 are in stock at JLCPCB only in tens; the brief leaves the clock approach open."
+}

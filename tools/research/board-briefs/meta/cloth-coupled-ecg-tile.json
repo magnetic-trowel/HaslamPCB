@@ -1,0 +1,71 @@
+{
+ "slug": "cloth-coupled-ecg-tile",
+ "title": "Dry ECG electrode tile, reads through a shirt",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-04",
+ "length_band": "terse",
+ "summary": "All-analog capacitive ECG electrode tile that senses through clothing and drives a buffered signal down a 2 m cable.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmp7721.pdf",
+   "what": "opened: 20 fA max bias at 25 °C, 900 fA at 85 °C, 1.8-5.5 V supply, 1.3 mA, guard pins; shows the need is met by a stocked part"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8225447/",
+   "what": "opened: chair ECG through cotton, 35 cm2 electrode, 258 pF estimate, bias resistor sets the high-pass corner"
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4570369/",
+   "what": "opened: static on clothing gives 3-15 min stabilisation at low humidity"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "picoamp",
+  "low-noise-analog",
+  "surge-esd",
+  "double-sided",
+  "long-cable"
+ ],
+ "distinct_because": "The electrode is the board itself and the source is a few tens of picofarads of moving cloth, so bias, leakage, static recovery and guarding decide everything.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 4,
+ "voltages": "±2.5 V from isolated battery box",
+ "max_current_A": 0.005,
+ "named_parts": [],
+ "good_design_must": [
+  "Amplifier with input bias of about 1 pA or less at 40 °C and low input capacitance, within a 5 V total supply",
+  "Bias path of at least about 6.4 Gohm effective so the corner is 0.5 Hz or lower at 50 pF",
+  "Driven guard behind the electrode and around the input node, with a shield behind it",
+  "Input protection whose leakage stays in the picoamp range, for example a guarded or bootstrapped clamp plus series resistance",
+  "A fast way to recover from saturation that does not add leakage or noise in normal use",
+  "Output stable into about 200-400 pF of cable",
+  "No vias, holes or test points exposed on the sensing face; electrode covered by insulating mask",
+  "Gain set by precise parts or unity so tiles match within 1 %"
+ ],
+ "traps": [
+  "Standard ESD arrays with nanoamp leakage across gigaohms",
+  "Using a grounded plane directly behind the electrode, which divides the signal and wrecks mains rejection as cloth capacitance changes",
+  "Leaving flux or bare laminate between the gigaohm node and a supply",
+  "Positive feedback instability from an over-aggressive guard or bootstrap"
+ ],
+ "left_open": [
+  "bias method (resistor, bootstrap, diode)",
+  "static recovery method",
+  "gain",
+  "guard and shield arrangement",
+  "cable connector type",
+  "the exact electrode outline"
+ ],
+ "arithmetic": [
+  "42 cm2 at er 1.4: 104 pF through 0.5 mm, 35 pF through 1.5 mm, 17 pF through 3 mm",
+  "R for 0.5 Hz: 15.9 Gohm at 20 pF, 6.4 Gohm at 50 pF, 3.2 Gohm at 100 pF",
+  "Total bias resistor noise sqrt(kT/C) = 9.1 uV rms at 50 pF; about 6.4 uV above a 0.5 Hz corner, so 15 uV leaves room for the amplifier and larger-current-noise schemes",
+  "1 nA in 6.4 Gohm = 6.4 V (saturates ±2.5 V); 1 pA = 6.4 mV",
+  "5 mA against 1.3 mA for one suitable electrometer amplifier",
+  "40 cm2 fits: 75 x 65 mm = 48.75 cm2",
+  "1 % mismatch on 0.1 V mains leaves about 1 mV, comparable to the QRS, so the receiver still needs its mains filter; 0.1 V is the customer's figure"
+ ]
+}

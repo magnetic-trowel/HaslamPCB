@@ -1,0 +1,71 @@
+{
+ "slug": "syringe-pump-quad-pi-hat",
+ "title": "Raspberry Pi HAT for four syringe pumps",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-08",
+ "length_band": "terse",
+ "summary": "Standard-size Raspberry Pi HAT+ that runs four independent syringe-pump steppers with on-board motion generation and powers the Pi from 24 V.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://karpova-lab.github.io/syringe-pump/latest/controller",
+   "what": "Opened: four-pump controller whose driver chips do the step timing and motion profile, relieving the host"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: Power HAT+ must only source current and tolerate USB-C power at the same time; STANDBY state with 5 V but no 3.3 V; ID pins reserved; EEPROM address classes"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/hats/master/designguide.md",
+   "what": "Opened: back-powering through the 5 V pins, 5 V +/-5 %, reverse-blocking advice, Pi 4 has no input blocking circuit"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "power-buck",
+  "mechanical-constraint",
+  "mixed-signal",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Four unrelated axes spanning a 120,000:1 flow range must be timed on the board, while the same HAT feeds a Pi that may also be powered over USB-C.",
+ "size_class": "M",
+ "est_parts": 78,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V 3 A to the Pi; 3.3 V logic from the Pi",
+ "max_current_A": 3,
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Step timing generated on the board (motion-controller drivers or a small MCU), with fine microstepping",
+  "Reaches 10 uL/h: either the step generator goes below about 0.5 microstep/s or slow motion is made from timed position targets",
+  "Limit switches act on the axis in hardware or on-board logic, filtered against motor-lead noise",
+  "Ten-second host-silence timeout implemented on the board, independent of Linux",
+  "5 V converter good for 3 A (HAT+ asks for 5.1 V at the header, limits +/-5 %), with reverse blocking so USB-C power does not feed the converter or 24 V rail",
+  "No harm with the Pi powered and 24 V absent, or 5 V present and 3.3 V off",
+  "ID EEPROM at the standard HAT address on the ID pins only, 40-way header, HAT outline and four holes",
+  "Motor and 24 V bulk capacitance, input reverse-polarity and hot-plug protection"
+ ],
+ "traps": [
+  "Step/dir drivers wired to GPIO and timed by Linux",
+  "A motion-controller chip whose lowest velocity setting is still faster than 10 uL/h",
+  "Synchronous buck that sinks current when the USB supply sits slightly higher",
+  "Using a Power HAT+ EEPROM address although the board uses GPIO signals"
+ ],
+ "left_open": [
+  "driver type and whether an MCU is used",
+  "bus to the Pi",
+  "connector families",
+  "sensing of supply presence",
+  "how the host-silence timer is made",
+  "cooling"
+ ],
+ "arithmetic": [
+  "10 mL syringe, about 14.5 mm bore = 165 mm2; 10 uL/h = 0.061 mm/h; 2 mm / 200 = 0.01 mm per step, so 6 full steps/h, about 0.43 microstep/s at 1/256",
+  "10 mL in 30 s = 60.6 mm at 2.0 mm/s = 202 full steps/s; flow ratio 1200 mL/h / 0.01 mL/h = 120,000",
+  "Pi 15 W / 0.88 = 17 W = 0.71 A at 24 V",
+  "Motors: 0.6 A, about 5.6 ohm, two phases = 4 W each worst case, 16 W for four, 19 W with driver loss = 0.8 A; total 1.5 A of 2.5 A",
+  "Board heat about 2 W converter plus 2-3 W drivers",
+  "JLCPCB lists a TQFP-48 motion-controller stepper driver (TMC5130A) in the thousands; low-speed limit of that class about 0.7 microstep/s is from engineering knowledge, datasheet not reachable"
+ ]
+}

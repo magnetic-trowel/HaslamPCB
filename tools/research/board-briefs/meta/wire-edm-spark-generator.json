@@ -1,0 +1,72 @@
+{
+ "slug": "wire-edm-spark-generator",
+ "title": "Spark generator for a small wire-EDM machine",
+ "domain": "src-hackaday",
+ "summary": "48-80 V pulsed current generator for hobby-scale wire EDM that classifies every pulse, survives dead shorts and gives isolated feed signals to the motion controller.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://github.com/Almostcompletedprojects/EnderSpark",
+   "what": "opened: existing 48 V, 10 A, 60 kHz generator, 5 A supply, short detection, long wire radiating and glitching the display"
+  },
+  {
+   "url": "https://hackaday.com/2026/01/11/enderspark-convert-your-broken-creality-fdm-printer-into-an-edm-machine/",
+   "what": "opened: comments that the power section is too simple and good machines measure each spark and back off on shorts"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "emi-source",
+  "fast-pulse",
+  "isolation-signal",
+  "inductive-load"
+ ],
+ "distinct_because": "The load jumps between open, arc and dead short inside microseconds, and each pulse must be classified as well as limited.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "48-80 V in; gate-drive and logic rails; isolated 3.3/5 V signals",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Current limit or regulation fast enough for about 80 A/us in a short",
+  "Power switches and clamps with voltage margin above 80 V plus inductive overshoot",
+  "Defined freewheel or recovery path for lead energy at up to 60 kHz",
+  "Gap voltage and current sensed within a 1 us pulse with blanking for ringing",
+  "Hardware lid interlock and gap discharge below 10 V in one second",
+  "Average current limit of 5 A independent of the pulse settings",
+  "Isolated controller signals with low coupling capacitance",
+  "Input reservoir with adequate ripple rating"
+ ],
+ "traps": [
+  "Judging the gap from average current only",
+  "Software-only short protection",
+  "Resistor current limiting that cooks at 80 V in a long short",
+  "A USB port that bypasses the isolation and carries noise to the controller or a PC",
+  "Turning off at the 2 A setting with ordinary 100 ns reaction time: at 80 A/us the short overshoots by 8 A unless the current source itself limits it"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-hackaday-18",
+ "left_open": [
+  "current-source topology",
+  "polarity and whether the work is earthed",
+  "processor or logic",
+  "USB isolation",
+  "fault reset",
+  "thresholds for spark and short",
+  "board size",
+  "input reverse-polarity protection",
+  "allowed overshoot and accuracy of the current setting",
+  "lid switch contact type"
+ ],
+ "arithmetic": [
+  "80 V / 1 uH = 80 A/us; 20 A in 0.25 us",
+  "0.5 x 1 uH x 20^2 = 0.2 mJ, x 60 kHz = 12 W at worst",
+  "60 kHz period 16.7 us; 10 us on = 60 % duty, so 20 A x 0.6 = 12 A would exceed the 5 A limit and must be curtailed",
+  "10 A x 5 us x 60 kHz = 3 A average",
+  "About 25 V arc (typical, assumed) x 10 A x 5 us = 1.25 mJ per spark",
+  "48 V supply, about 25 V arc, 1 uH: 23 A/us, so 20 A takes 0.87 us; a 1 us pulse barely reaches 20 A at the lowest supply",
+  "5 A x 80 V = 400 W in; a series-resistor limiter would turn most of it into heat, all of it in a short"
+ ]
+}

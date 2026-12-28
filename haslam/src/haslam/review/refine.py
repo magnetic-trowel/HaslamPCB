@@ -1,0 +1,293 @@
+# SPDX-FileCopyrightText: 2026 HaslamPCB contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Offer a conservative alternative to a designer's copper edit.
+
+Keep the original request separately. An alternative can omit or reduce
+operations. It is never a screen approval or a native write command.
+"""
+from collections import Counter, defaultdict
+from copy import copy
+from dataclasses import replace
+import math
+
+import shapely as sh
+
+from haslam.board.model import Track, Via
+from .edits import _ranked, _via_screen
+from .guide import Space, policy
+from .probe import _clearance
+from .summary import digest
+
+_GRID = 1_000_000
+
+
+def _size(value):
+    if type(value) not in (float,int) or not math.isfinite(value) or value<=0 or value*_GRID>=2**31:
+        raise ValueError("invalid positive mm dimension")
+    return value
+
+
+def _point(p):
+    if not isinstance(p,(list,tuple)) or len(p)!=2 or any(
+            type(x) not in (int,float) or not math.isfinite(x) or abs(x)*_GRID>=2**31 for x in p):
+        raise ValueError("invalid point")
+    return tuple(round(x,6) for x in p)
+
+
+def _requests(snapshot, edit, allowed, compact, changes):
+    """Only uniquely identified editable originals. Never narrow a trace implicitly."""
+    if not isinstance(edit,dict) or edit.keys()-{"width","tracks","geometry","why"}:
+        raise ValueError("expected width, tracks, geometry and optional why")
+    by_net,by_id=edit.get("width",{}),edit.get("tracks",{})
+    if not isinstance(by_net,dict) or not isinstance(by_id,dict):
+        raise ValueError("expected track width maps")
+    index=defaultdict(list)
+    requested={}
+    unmapped=set(by_net)
+    for t in snapshot.board.tracks:
+        if t.uuid:
+            index[t.uuid].append(t)
+            if len(t.uuid)>8:
+                index[t.uuid[:8]].append(t)
+        if t.net in by_net:
+            unmapped.discard(t.net)
+            if not t.uuid:
+                changes.append(dict(net=t.net,reason="missing track ID"))
+            else:
+                requested[t.uuid]=_size(by_net[t.net])
+    for n in sorted(unmapped):
+        changes.append(dict(net=n,reason="no matching original tracks"))
+    for key,value in by_id.items():
+        if len(index[key])!=1:
+            changes.append(dict(uuid=key,reason="unknown or ambiguous identifier"))
+            continue
+        requested[index[key][0].uuid]=_size(value)
+    for uid,width in requested.items():
+        tracks=index[uid]
+        reason=None
+        if len(tracks)!=1:
+            reason="nonunique track"
+        else:
+            t=tracks[0]
+            if t.net not in allowed or t.locked or t.mid:
+                reason="unloaded, protected, locked or curved"
+            elif t.net in compact:
+                reason="compact node, review switching area separately"
+            elif width<t.width:
+                reason="intentional narrowing needs independent review"
+            elif width==t.width:
+                continue
+        if reason:
+            changes.append(dict(uuid=uid,reason=reason))
+        else:
+            yield t,width
+
+
+def _allocate(board, candidates, changes):
+    """Share available space using a separable local loss estimate.
+
+    Each pair of parallel or crossing centerlines imposes an upper bound on
+    the sum of the two widths. At fixed split, minimizing p_i*w_i/new_i +
+    p_j*w_j/new_j gives widths in proportion to sqrt(p*w). Pair projections
+    shrink only. Restore slack left by later conflicts in marginal-loss order.
+    The exact sheet solve after refill decides whether the joint edit helped.
+    """
+    answer={}
+    for layer,items in candidates.items():
+        spines=[sh.LineString((t.start,t.end)) for t,_,_ in items]
+        radius=[width/2 for _,width,_ in items]
+        gap=[_clearance(board,t.net) for t,_,_ in items]
+        bounds=[2*r for r in radius]
+        lower=[t.width for t,_,_ in items]
+        scores=[math.sqrt(max(0.,p)*t.width) for t,_,p in items]
+        original=list(bounds)
+        tree=sh.STRtree(spines)
+        edges=[]
+        reach=max(radius)+max(gap)+2e-6
+        for i,line in enumerate(spines):
+            for j in sorted(tree.query(line,predicate="dwithin",distance=radius[i]+reach)):
+                if i>=j or items[i][0].net==items[j][0].net:
+                    continue
+                cap=2*(line.distance(spines[j])-max(gap[i],gap[j])-2e-6)
+                if bounds[i]+bounds[j]>cap:
+                    edges.append((i,int(j),max(cap,lower[i]+lower[j])))
+        adjacent=defaultdict(list)
+        for i,j,cap in edges:
+            adjacent[i].append((j,cap))
+            adjacent[j].append((i,cap))
+            if bounds[i]+bounds[j]<=cap:
+                continue
+            best=cap*scores[i]/(scores[i]+scores[j]) if scores[i]+scores[j]>0 else cap/2
+            lo=max(lower[i],cap-bounds[j])
+            hi=min(bounds[i],cap-lower[j])
+            bounds[i]=max(lo,min(hi,best))
+            bounds[j]=cap-bounds[i]
+        for i in sorted(adjacent,key=lambda k:-scores[k]/bounds[k]):
+            bounds[i]=min(original[i],min(cap-bounds[j] for j,cap in adjacent[i]))
+        for i,(t,target,_) in enumerate(items):
+            width=math.floor(bounds[i]*_GRID+1e-8)/_GRID
+            if width<target-1e-8:
+                changes.append(dict(uuid=t.uuid,reason="space shared with another requested rail",
+                                    target_mm=target,alternative_mm=max(width,t.width)))
+            if width>t.width:
+                answer[t.uuid]=width
+    return answer
+
+
+def _widths(snapshot,report,edit,allowed,compact,changes,space):
+    weight={t.uuid:w for n,r in report["results"].items()
+            if n in allowed and "attribution" in r and all("error" not in d for d in r["attribution"].values())
+            for w,t in _ranked(snapshot,r,n)}
+    candidates=defaultdict(list)
+    for t,width in _requests(snapshot,edit,allowed,compact,changes):
+        proposal=space.screened(t,width/t.width)
+        target=proposal.get("width_mm",t.width)
+        if target<width-1e-7:
+            changes.append(dict(uuid=t.uuid,target_mm=width,alternative_mm=target,by=proposal.get("blocker"),
+                                reason=proposal.get("unavailable","width constrained by available space")))
+        if target>t.width:
+            candidates[t.layer].append((t,target,weight.get(t.uuid,0.)))
+    return _allocate(snapshot.board,candidates,changes)
+
+
+def _additions(snapshot,req,allowed,compact,widths,changes,space):
+    if not isinstance(req,dict) or req.keys()-{"tracks","vias","pours","pending"}:
+        raise ValueError("invalid geometry")
+    b=snapshot.board
+    view=copy(snapshot)
+    view._shapes=defaultdict(list,{k:list(v) for k,v in snapshot._shapes.items()})
+    view._plated=defaultdict(list,{k:list(v) for k,v in snapshot._plated.items()})
+    view.board=replace(b,vias=list(b.vias))
+    def reserve(t):
+        spine=sh.LineString((t.start,t.end))
+        space.added[t.layer].append((t.net,spine,t.width/2))
+        # Circumscribe the ends for clearance to new vias.
+        view._shapes[t.layer].append((t.net,spine.buffer(t.width/2/math.cos(math.pi/64),quad_segs=16),None))
+    for t in b.tracks:
+        if t.uuid in widths:
+            reserve(replace(t,width=widths[t.uuid]))
+    additions=defaultdict(list)
+    for kind in ("tracks","pours","vias"):
+        items=req.get(kind,[])
+        if not isinstance(items,list):
+            raise ValueError("expected arrays of geometry")
+        for index,r in enumerate(items):
+            tag=dict(kind=kind,index=index)
+            try:
+                if not isinstance(r,dict) or not isinstance(r.get("net"),str):
+                    raise ValueError("expected geometry by net")
+                net=r["net"]
+                if net not in allowed:
+                    raise ValueError("unloaded, locked or protected net")
+                if net in compact:
+                    raise ValueError("compact node, review switching area separately")
+                if kind=="vias":
+                    if set(r)!={"net","layers","at","size","drill"} or r["layers"]!=["F.Cu","B.Cu"]:
+                        raise ValueError("expected through via")
+                    at=_point(r["at"])
+                    v=Via("",net,*at,_size(r["size"]),_size(r["drill"]),list(snapshot.z))
+                    choice=_via_screen(view,v)
+                    if isinstance(choice,str):
+                        raise ValueError(choice)
+                    view.board.vias.append(v)
+                    for layer in v.layers:
+                        view._shapes[layer].append((net,sh.Point(*at).buffer(v.size/2),None))
+                        view._plated[layer].append((net,sh.Point(*at).buffer(v.drill/2)))
+                    additions[kind].append(dict(r,at=at))
+                    continue
+                layer=r.get("layer")
+                if not isinstance(layer,str) or layer not in snapshot.z:
+                    raise ValueError("unknown layer")
+                if kind=="tracks":
+                    if set(r)!={"net","layer","start","end","width"}:
+                        raise ValueError("expected start, end, width")
+                    a,c=_point(r["start"]),_point(r["end"])
+                    if a==c:
+                        raise ValueError("coincident ends")
+                    requested=_size(r["width"])
+                    t=Track("",net,layer,requested,a,c)
+                    room,blocker=space.room(t)
+                    width=math.floor(min(requested,room-2e-6 if room is not None else requested)*_GRID)/_GRID
+                    if width<=0 or width<b.rules.track_min:
+                        raise ValueError("no room at process minimum")
+                    if width<requested-1e-7:
+                        changes.append(dict(tag,reason="limited room",by=blocker,alternative_mm=width))
+                    reserve(replace(t,width=width))
+                    additions[kind].append(dict(r,start=a,end=c,width=width))
+                else:
+                    if set(r)!={"net","layer","ring"} or not isinstance(r["ring"],list) or not 3<=len(r["ring"])<=513:
+                        raise ValueError("expected pour ring")
+                    ring=[_point(x) for x in r["ring"]]
+                    shape=sh.Polygon(ring)
+                    if not shape.is_valid or not shape.area:
+                        raise ValueError("invalid pour polygon")
+                    # Remove collinear vertices on the editor's integer grid.
+                    # GEOS simplify(0) misses floating round-off and the seam.
+                    cleaned=_corners(ring)
+                    if len(cleaned)>512:
+                        raise ValueError("too many vertices")
+                    if len(cleaned)!=len(ring):
+                        changes.append(dict(tag,reason="redundant vertices removed"))
+                    additions[kind].append(dict(r,ring=cleaned))
+            except (ValueError,sh.errors.GEOSException) as exc:
+                changes.append(dict(tag,reason=str(exc)))
+    return dict(additions)
+
+
+def _corners(ring):
+    pts=[(round(x*_GRID),round(y*_GRID)) for x,y in ring]
+    if pts[0]==pts[-1]:
+        pts.pop()
+    while len(pts)>2:
+        for i,(x,y) in enumerate(pts):
+            a,b=pts[i-1]
+            u,v=pts[(i+1)%len(pts)]
+            if (x-a)*(v-y)==(y-b)*(u-x):
+                pts.pop(i)
+                break
+        else:
+            return [(x/_GRID,y/_GRID) for x,y in pts]
+    raise ValueError("degenerate pour polygon")
+
+
+def project(snapshot, report, edit, *, fixed=(), compact=()):
+    """Return an explicit counterproposal to an approximate additive edit.
+
+    Existing widths use full UUIDs, input also accepts unambiguous 8-character
+    IDs. Native clipping, disconnected pieces and protected fills must be checked
+    before either the input or alternative is used.
+    """
+    results=report["results"]
+    policy(snapshot,results,fixed,compact)
+    if report["board_sha256"]!=snapshot.saved.board_sha256 or report["fill_inputs_sha256"]!=digest(snapshot.saved.inputs):
+        raise ValueError("report does not match the board and rules")
+    locked={obj.net for items in (snapshot.board.tracks,snapshot.board.vias,snapshot.board.zones)
+            for obj in items if obj.locked}
+    allowed={k for k,v in results.items() if "error" not in v}-set(fixed)-locked
+    space=Space(snapshot)
+    changes=[]
+    widths=_widths(snapshot,report,edit,allowed,compact,changes,space)
+    geom=_additions(snapshot,edit.get("geometry",{}),allowed,compact,widths,changes,space)
+    proposal={}
+    if widths:
+        proposal["tracks"]=widths
+    if geom:
+        proposal["geometry"]=geom
+    return dict(board_sha256=report["board_sha256"],fill_inputs_sha256=report["fill_inputs_sha256"],
+                loads_sha256=report["loads_sha256"],edit_sha256=digest(edit),
+                preserve_nets=sorted(fixed),compact_nets=sorted(compact),changes=changes,
+                alternative=proposal,pending=["review requested intent and every omission",
+                "native refill and DRC including unconnected additions and mask",
+                "check protected copper, heat, loop and victim metrics under the same loads"])
+
+
+def grow(snapshot,report,*,fixed=(),compact=(),scale=4.):
+    """Try to allocate width jointly on active, editable strokes."""
+    _size(scale)
+    if scale<=1:
+        raise ValueError("growth factor must exceed one")
+    widths={t.uuid:t.width*scale for net,row in report["results"].items()
+            if net not in fixed and net not in compact and "attribution" in row and
+            all("error" not in d for d in row["attribution"].values())
+            for w,t in _ranked(snapshot,row,net) if w>0 and t.uuid and not t.mid and not t.locked}
+    return project(snapshot,report,{"tracks":widths},fixed=fixed,compact=compact)

@@ -1,0 +1,75 @@
+{
+ "slug": "16mm-camera-crystal-sync-motor",
+ "title": "Crystal-sync motor drive for a 16 mm camera",
+ "domain": "timing-sync",
+ "summary": "Phase-locked brushed motor drive for a 16 mm film camera with exact 23.976, 24 and 25 fps, a shaft-derived pilot tone, clapper outputs and index parking.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://forum.pololu.com/t/camera-motor-project/8653",
+   "what": "owner's request: 1440 rpm camera drive at about 8 oz-in, answered with closed loop and an encoder"
+  },
+  {
+   "url": "https://tfgtransfer.com/motors.htm",
+   "what": "historic camera motors: 60 Hz sine at 24 fps, 8 V clapper signal to the recorder, 10 ppm crystal accuracy, shutter parking, out-of-sync lamp"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pilottone",
+   "what": "how the 50/60 Hz pilot was recorded and used"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Arriflex_16S",
+   "what": "12 V crystal motor and 8-48 fps range on a common 16 mm camera"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "emi-source",
+  "mechanical-constraint",
+  "audio-analog",
+  "clock-jitter"
+ ],
+ "distinct_because": "The loop must hold shaft phase against a once-per-turn load jerk, and an audio-grade isolated sine that tracks the shaft leaves the same small board as the motor PWM.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "11-17 V in; 5 V encoder; 3.3 V logic; 6 V lamp; 8 V clapper signal",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Timebase with total error of 10 ppm or better over 0-40 C, able to generate the 24000/1001 ratio exactly",
+  "Phase accumulation from the encoder, counting whole turns so no frames are lost",
+  "PWM above hearing, with drive able to brake or decelerate as well as accelerate within the load cycle",
+  "Jam detection from current and encoder that distinguishes a 4 A start from a stall",
+  "Pilot sine synthesised from encoder position and filtered, not from the crystal",
+  "Pilot and clapper outputs free of a ground loop, by transformer or other isolation",
+  "Encoder inputs filtered and protected against brush noise, with its supply kept clean",
+  "Reverse-battery protection and bulk capacitance suited to ripple and regeneration"
+ ],
+ "traps": [
+  "Speed loop only, so phase drifts and frames slip",
+  "Pilot generated from the crystal, hiding real speed errors from the recorder",
+  "Motor return current shared with encoder or pilot reference",
+  "Jam threshold trips on every start"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "controller and loop design",
+  "half bridge, full bridge or other drive",
+  "crystal or TCXO",
+  "pilot isolation method",
+  "pilot and clapper connector type",
+  "how the jam cut-out is reset",
+  "pilot at 23.976 fps (59.94 Hz follows from tracking the shaft)"
+ ],
+ "arithmetic": [
+  "24 rev/s x 60 = 1440 rpm; 8 oz-in = 0.0565 N m, 8.5 W at the shaft",
+  "At about 55 % motor efficiency: 15.5 W, 1.7 A at 9 V, leaving about 1.5 V at an 11 V battery for lead, protection and bridge drop and for correcting the claw load",
+  "Pilot: 60/24 = 2.5 cycles per turn; 50/25 = 2 cycles per turn; 2.5 x 23.976 = 59.94 Hz",
+  "10 ppm over 10 minutes = 6 ms, 0.14 of a frame",
+  "1/20 turn = 18 degrees = 100 of 2000 quadrature counts; count rate 48 kHz at 24 fps",
+  "Two frames at 24 fps = 83 ms to cut a jam"
+ ],
+ "idea_id": "timing-sync-10"
+}

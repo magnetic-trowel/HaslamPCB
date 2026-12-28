@@ -1,0 +1,69 @@
+{
+ "slug": "kilowatt-hf-coupler-wattmeter-head",
+ "title": "In-line 1.5 kW power and SWR sensing head, 1.8 to 54 MHz",
+ "domain": "rf-test",
+ "idea_id": "rf-test-04",
+ "length_band": "terse",
+ "summary": "In-line 1.5 kW HF/6 m directional coupler with on-board forward and reflected detectors, PEP measurement and a hardware SWR trip.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://ARRL.org/files/file/Product%20Notes/2012%20Handbook/KAUNE.pdf",
+   "what": "Tandem coupler with 31-turn toroids (1/N^2 sampling), measured directivity at least 35 dB, log detectors behind attenuators, PEP and average computed by a microcontroller"
+  },
+  {
+   "url": "https://www.mikrocontroller.net/attachment/26744/n2pk_ad8307_power_meter.pdf",
+   "what": "Search result, not opened (403): in-line return loss and power meter, limits at 1.8 MHz"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-voltage",
+  "high-current",
+  "emi-sensitive",
+  "mixed-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "A 1.5 kW line and 30 dB directivity detectors share one board, so symmetry and shielding between two hand-wound samplers decide the result.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "387 V peak RF line (580 V at 3:1); 12 V in; 5 V / 3.3 V",
+ "max_current_A": 8.3,
+ "named_parts": [
+  "SO-239 connectors"
+ ],
+ "good_design_must": [
+  "50 ohm through path with copper for 8 A rms at the current maximum and spacing for about 600 V peak plus margin",
+  "Two samplers laid out as mirror images with shielding between them, and electrostatic shielding of the through conductor grounded at one end only",
+  "Power-rated non-inductive terminations and attenuators on the sample ports (about 1.6 W continuous at 31 turns, and the reflected port also sized for a bad load)",
+  "Detector input range that places 1 W to 1500 W forward, and reflected levels down to the directivity floor, inside the log range with 50 ohm terminated inputs",
+  "Detector video bandwidth wide enough for speech envelope peaks and simultaneous forward/reflected sampling",
+  "SWR trip made in analogue hardware from the difference of log outputs, gated by forward level, latched until a local reset, driving an output that is open when unpowered",
+  "Filtering and common-mode choking on the 3 m cable entry"
+ ],
+ "traps": [
+  "Log detectors directly on the sample port: 1.5 W is far above their limit",
+  "Core with too little magnetising inductance, losing directivity and match at 1.8 MHz",
+  "Averaging filter on the detectors that hides PEP or delays the trip",
+  "Trip comparing with absolute reflected power rather than ratio"
+ ],
+ "arithmetic": [
+  "sqrt(1500 x 50) = 274 V rms, 387 V peak; 5.48 A rms",
+  "At 3:1, |gamma| = 0.5: 581 V peak and 8.2 A rms at the maxima for 1500 W forward",
+  "31 turns: 1/961 = -29.8 dB; 1500 W gives 1.56 W (+31.9 dBm), 1 W gives +0.2 dBm",
+  "Range: 31.8 dB forward plus 30 dB of reflected resolution = about 62 dB, within a 90 dB class log detector",
+  "5 % = 0.21 dB, demanding temperature compensation and calibration of the log slope",
+  "3:1 SWR = 9.5 dB return loss",
+  "Leakage error on forward power, about 2 x gamma x 10^(-D/20): 30 dB at 3:1 gives 3 %, 25 dB at 1.5:1 gives 2.2 %, inside 5 %; 25 dB at 3:1 would be 5.6 %, hence 'a decent match'"
+ ],
+ "left_open": [
+  "Coupler topology, core and turns",
+  "Detector type",
+  "Where average and PEP are computed and the link format",
+  "How the trip limit is set",
+  "Box size and shielding construction",
+  "Overvoltage behaviour with an open antenna at full power"
+ ],
+ "notes": "Toroids and SO-239 sockets are hand-fitted. AD8310ARMZ was in stock at JLCPCB when checked (about 8000), AD8307ARZ a few hundred."
+}

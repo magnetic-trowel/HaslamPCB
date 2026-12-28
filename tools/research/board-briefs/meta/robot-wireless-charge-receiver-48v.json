@@ -1,0 +1,67 @@
+{
+ "slug": "robot-wireless-charge-receiver-48v",
+ "title": "500 W wireless charging receiver for a 48 V warehouse robot",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-12",
+ "summary": "85 kHz inductive pickup receiver that tunes, rectifies and regulates up to 10 A into a 16S LiFePO4 pack and survives sudden battery disconnection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://mdpi.com/2032-6653/16/6/322",
+   "what": "Opened: 48 V 100 Ah AGV charger, 1 kW, over 80 % overall at 15 cm; its LCC-S topology gives a voltage-source receiver, showing source behaviour depends on compensation"
+  },
+  {
+   "url": "https://chrismi.sdsu.edu/publications/155.pdf",
+   "what": "Opened: AGV inductive charger; compares series-series and LCC compensation and states that LCC works as a current source"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "high-current",
+  "thermal",
+  "safety-interlock",
+  "mechanical-constraint",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The source is a current source that cannot be switched off for 200 ms, so load-loss protection is the reverse of a normal charger: it must short or divert, never open.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "85 kHz, 200 V rms on tuning parts; 40-58.4 V battery; logic rails",
+ "max_current_A": 16,
+ "named_parts": [],
+ "good_design_must": [
+  "On overvoltage or load loss, divert coil current (for example short the bridge AC side) and hold 16 A rms for 200 ms or indefinitely",
+  "Protection starts from the coil's own energy with no battery and no firmware",
+  "Film or C0G tuning capacitance near 146 nF, rated for 16 A rms at 85 kHz with voltage margin above 290 V peak",
+  "Rectifier and output capacitor sized so the bus rises slowly enough for the clamp to act, with devices rated above the clamp level",
+  "Block reverse current from battery to rectifier and coil, and limit live-connection inrush",
+  "Use the coil's own excess current correctly: up to about 14.4 A DC available while only 1-10 A is wanted",
+  "Low-loop-area, filtered current sensing in an 85 kHz field, synchronous or averaged measurement",
+  "Flat heat path to the chassis plate with insulation, and total height under 20 mm"
+ ],
+ "traps": [
+  "Opening a series switch on overvoltage as in an ordinary charger",
+  "Assuming misalignment lowers the current",
+  "Class II ceramic capacitors in the resonant position",
+  "Synchronous rectifiers draining the battery into the coil when the robot leaves"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "shunt regulation or post-converter",
+  "diode or synchronous rectification",
+  "tuning capacitor technology",
+  "controller",
+  "current-sensing method",
+  "layer count and copper weight"
+ ],
+ "arithmetic": [
+  "Bridge average DC = 2*sqrt(2)/pi x Irms = 0.90 x Irms: 12 A gives 10.8 A, 16 A gives 14.4 A",
+  "Coil reactance 2*pi*85 kHz*24 uH = 12.8 ohm; at 16 A = 205 V rms, 290 V peak; tuning C = 146 nF",
+  "10 A x 54 V = 540 W; at 95 % input is 568 W, loss 28 W",
+  "14.4 A into 20 uF = 0.72 V/us: from 54 V to 65 V in 15 us; 100 uF gives about 76 us",
+  "100 uT over 1 cm2 at 85 kHz: 5.34e5 x 1e-4 x 1e-4 = 5.3 mV peak",
+  "0.5 mohm shunt at 10 A = 5 mV"
+ ],
+ "grading_notes": "The idea called every tuned pickup a current source; true for a voltage-fed series-series link (I = V/(omega M), so current rises with offset), not for LCC-S. The brief therefore states the pad's behaviour. The idea's 'few cycles' is about 1 to 7 cycles depending on output capacitance. The 100 uT figure is an estimate."
+}

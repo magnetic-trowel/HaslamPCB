@@ -1,0 +1,67 @@
+{
+ "slug": "two-ring-turntable-power-data",
+ "title": "Power and lighting data over two slip rings",
+ "domain": "src-vendor-refdesign",
+ "summary": "Identical boards at each end of a two-contact slip ring that carry 24 V at 5 A and one-way 100 kbit/s RS-485 data on a modulated carrier.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/gpn/THVD8000",
+   "what": "on-off-keyed RS-485 transceiver: 125 kHz-5 MHz carrier, 10:1 carrier to bit rate, per-node inductor and capacitor rules"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/slla496",
+   "what": "375 ohm aggregate choke impedance, capacitor below 5 ohm, supply current passes through four inductors, termination advice"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "high-current",
+  "emi-sensitive",
+  "industrial-24v",
+  "surge-esd",
+  "inductive-load"
+ ],
+ "distinct_because": "A megahertz data carrier shares two bouncing brush contacts with 5 A of noisy DC, and the same board passes power in opposite directions at the two ends.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "21.6-26.4 V in and out; 3.3 or 5 V logic",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Carrier at about 1 MHz or higher for 100 kbit/s",
+  "Chokes in both power conductors keeping the required impedance at 5 A plus ripple, below saturation and above any self-resonance problem",
+  "Load-side and supply-side noise filtered before it reaches the carrier side of the chokes",
+  "About 4.5 mF or more effective hold-up at low line on the prop (or an equivalent converter-based scheme), isolated from the carrier by the chokes and blocked from discharging back into the rings",
+  "Inrush limiting on first contact and after each bounce, with a limit that still passes the 5 A load while the hold-up recharges",
+  "Coupling capacitors and transceiver bus pins protected from brush-bounce and choke kick transients",
+  "Protected 24 V output that tolerates motor start and clamps motor kickback",
+  "Power path and protection valid for current in either direction by role"
+ ],
+ "traps": [
+  "Choke inductance taken at zero current",
+  "Bulk capacitance placed directly across the ring side, shorting the carrier",
+  "Hold-up capacitors recharging through the brushes with no current limit",
+  "Protection that only works for one direction of power flow on the shared board"
+ ],
+ "arithmetic": [
+  "100 kbit/s x 10 = 1 MHz carrier; 375 ohm / (2 pi x 1 MHz) = 60 uH aggregate; two nodes in parallel need 120 uH each, 60 uH per conductor. At 5 MHz: 24 uH per node, 12 uH per conductor",
+  "The idea notes gave 60 uH as the total; that is the parallel aggregate, so per-board value is double",
+  "Coupling capacitor below 5 ohm at 1 MHz: at least 32 nF",
+  "Hold-up at 21.6 V supply: 6 m of 1.5 mm2 two-core is 0.14 ohm, 0.7 V at 5 A; chokes 0.4 V, contacts and switches about 0.3 V, leaving 20.2 V; 5 A x 2 ms / 2.2 V = 4.5 mF before ESR and tolerance. From 24 V nominal, 22.6 V and 2.2 mF",
+  "Four choke passes at 20 mohm x 5 A = 0.4 V, 2 W total, 1 W per board",
+  "Data: 100 kbit/s at 10-11 bits a byte = about 9 kB/s, about 225 bytes per refresh at 40 Hz"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-vendor-refdesign-17",
+ "left_open": [
+  "modulated RS-485 transceiver or other coupling (THVD8000 fits but JLCPCB showed only 11 in stock on the lookup date)",
+  "carrier frequency",
+  "choke construction",
+  "inrush and hold-up scheme",
+  "output current limit",
+  "connectors",
+  "role selection and unused parts"
+ ]
+}

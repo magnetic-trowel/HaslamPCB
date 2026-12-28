@@ -1,0 +1,73 @@
+{
+ "slug": "mooring-wire-clamp-modem",
+ "title": "Modem that talks through a mooring wire",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-13",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Battery inductive modem using a clamp-on ferrite ring around a jacketed mooring wire, 4.8 kHz phase-keyed at 1200 baud, with a 50 uA tone wake-up.",
+ "sources": [
+  {
+   "url": "https://misclab.umeoce.maine.edu/ftp/instruments/CTD%2037SI%20June%202011%20disk/website/technical_references/IMtutorialR2.htm",
+   "what": "Opened: commercial inductive mooring principle; DPSK at 1200 baud on 4800 Hz, steady tone as wake-up, split coupler, 100-turn winding, seawater return, up to 100 instruments"
+  },
+  {
+   "url": "https://misclab.umeoce.maine.edu/ftp/instruments/CTD%2037SI%20June%202011%20disk/website/products/spec_sheets/IMMdata.htm",
+   "what": "Opened: commercial module, 15 mW active, 300 uW idle, half duplex, about 120 bytes per second, 31 x 70 x 16 mm"
+  },
+  {
+   "url": "https://patents.google.com/patent/US6271767",
+   "what": "Opened: earlier inductive modem; induced line current 0.1 % or less of that in the toroid, low line noise, jacket cuts add loss"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "battery-ultra-low-power",
+  "microvolt",
+  "mixed-signal",
+  "long-cable",
+  "harsh-environment"
+ ],
+ "distinct_because": "One uncontrolled-inductance winding is both a 10 V transmit load and a 50 uV receive source, and a 4.8 kHz detector must watch it for a year on microamps.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "2.7-4.8 V battery; 3.3 V logic; about 10 V winding swing",
+ "max_current_A": 0.15,
+ "named_parts": [],
+ "good_design_must": [
+  "Receive input protected from the 10 V transmit swing without adding noise or loading, recovered within 20 ms",
+  "Transmitter output that presents a high or defined impedance when idle",
+  "Tuning broad enough, or adjustable in place, for 30-60 mH while passing 1200 baud phase flips at 4.8 kHz",
+  "Input-referred noise of a few microvolts or less in the signal band",
+  "Separate wake-tone detector at 50 uA or less total, selective enough to ignore neighbours' data",
+  "Runs down to 2.7 V and holds 3.3 V logic, with regulator idle current inside the 50 uA",
+  "Band filtering and supply isolation against the logger's switching supply",
+  "Address check and prompt return to sleep"
+ ],
+ "traps": [
+  "A sharp fixed resonance that misses with clamp tolerance and smears the phase flips",
+  "Waking the full receiver and processor for every neighbour's packet",
+  "Clamping the shared winding so the idle transmitter shorts the received signal",
+  "A boost supply for the transmitter left running in sleep"
+ ],
+ "left_open": [
+  "transmit voltage generation and bridge",
+  "tuning method",
+  "analog or digital demodulation",
+  "controller",
+  "wake detector circuit",
+  "message format and addressing",
+  "wake-up tone frequency and length"
+ ],
+ "arithmetic": [
+  "Sleep 50 uA x 8760 h = 0.44 Ah",
+  "200 bytes at 120 B/s = 1.7 s; 52 560 a year = 24 h; at an assumed 50 mA = 1.2 Ah",
+  "If all 11 neighbours' replies kept a 5 mA receiver on: 24.3 h x 11 x 5 mA = 1.3 Ah, total 3.0 Ah, so 4 Ah works only if transmit and wake stay controlled",
+  "1200 baud on 4.8 kHz = 4 carrier cycles per bit, so loaded Q must stay around 4 or below",
+  "30 to 60 mH shifts a fixed resonance by a factor of 1.41",
+  "50 uV signal in 2.4 kHz with 10 nV/rtHz = 0.5 uV noise, 40 dB; 10 V to 50 uV is 106 dB",
+  "10 V across 30 mH at 4.8 kHz (905 ohm) is about 11 mA of mostly reactive winding current, so the 50 mA battery assumption is generous",
+  "The 50 uV, 10 V and 30-60 mH figures are design estimates, not from a source"
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "slug": "fridge-brownout-guard-230v",
+ "domain": "mains-offline",
+ "title": "Plug-in brownout guard for a household fridge",
+ "summary": "Transformerless, MCU-free 230 V guard that disconnects a fridge outside 200-265 V and delays reconnection three minutes.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.sollatek.com/fridgeguard/",
+   "what": "commercial equivalent: 3 minute reconnect delay, 1 s low-voltage response to ride through load inrush, 265 V high and 185 V low limits on a sister product, floating-neutral cases"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Capacitive_power_supply",
+   "what": "dropper current and hazards"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "surge-esd",
+  "inductive-load",
+  "through-hole",
+  "safety-interlock"
+ ],
+ "distinct_because": "The non-isolated supply must run a relay from the very mains it judges, across 160 to 400 V, while telling a self-inflicted start dip from a real outage.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "230 V AC nominal, 160-265 V working, 400 V fault; low-voltage DC for relay and logic",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Safety-rated dropper capacitor with voltage margin for the 400 V fault, bleed resistor, inrush-limiting fusible resistor",
+  "Low-voltage clamp rated for dropper current with the relay both on and off",
+  "Relay supply holds at 160 V and does not overheat at 265 V",
+  "Hysteresis on both thresholds",
+  "Separate slow path for sags and fast path for true outages; quick over-voltage trip",
+  "Timer resets fully on a short dropout",
+  "Relay with motor or inrush rating",
+  "Mains-rated creepage, slots where needed, fuse ahead of the surge protector"
+ ],
+ "traps": [
+  "275 V varistor cooking for an hour at 400 V",
+  "Sag at compressor start trips the guard, and it cycles for ever",
+  "Large reservoir hides a one-second dropout so the delay never restarts",
+  "Treating the low-voltage side as safe to touch"
+ ],
+ "length_band": "short",
+ "idea_id": "mains-offline-17",
+ "left_open": [
+  "relay coil voltage",
+  "timer and comparator parts",
+  "sag and outage discrimination method",
+  "surge and 400 V strategy: survive or fuse",
+  "single- or double-pole switching",
+  "fuse arrangement"
+ ],
+ "arithmetic": [
+  "Example 0.47 uF at 50 Hz: 148 uS, so about 27 mA average rectified at 200 V, 35 mA at 265 V, 21 mA at 160 V (before clamp drop)",
+  "A 0.4 W 24 V relay needs 17 mA, leaving about 4 mA at 160 V",
+  "35 mA x 24 V = 0.85 W total in relay and clamp at 265 V; 53 mA at 400 V gives 1.3 W",
+  "10 A start on about 5 ohm feeder drops 50 V: 210 V falls to 160 V",
+  "400 V RMS = 566 V peak, above the roughly 430 V varistor voltage of a 275 V AC part"
+ ]
+}

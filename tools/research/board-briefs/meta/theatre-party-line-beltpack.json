@@ -1,0 +1,74 @@
+{
+  "slug": "theatre-party-line-beltpack",
+  "title": "Single-channel party-line intercom beltpack",
+  "domain": "audio-analog",
+  "idea_id": "audio-analog-12",
+  "length_band": "medium",
+  "audience": "professional",
+  "summary": "Line-powered one-channel party-line beltpack with two-way audio on one conductor, adjustable sidetone null, DC call signalling and a loud headset amplifier.",
+  "sources": [
+    {
+      "url": "https://www.fullcompass.com/common/files/37670-RS702Datasheet.pdf",
+      "what": "opened: beltpack datasheet: 12-30 V, 25 mA idle, 40 mA max, call 16.5 V DC sent and 3.3 V detected, 4-pin headset pinout, 86x114x43 mm"
+    },
+    {
+      "url": "https://www.fullcompass.com/common/files/28279-RTSBP325UserManual.pdf",
+      "what": "opened: user station manual: 10 kohm bridging, 200 ohm line, 8 V p-p headphone output, 50-600 ohm phones, 150 mW into 50 ohm, AC-coupled 200 ohm feed"
+    },
+    {
+      "url": "https://www.multidyne.com/uploads/products/manual/1496347997.pdf",
+      "what": "opened: interface manual: 28 V DC source, 200 ohm termination, -14 dBu nominal level, line nulling range 120-350 ohm, >35 dB trans-hybrid loss at 1 kHz"
+    }
+  ],
+  "challenges": [
+    "audio-analog",
+    "long-cable",
+    "surge-esd",
+    "high-impedance",
+    "mechanical-constraint",
+    "low-noise-analog"
+  ],
+  "distinct_because": "Talk, listen and DC call share one conductor and a return that also carries supply current, so hybrid nulling and quiet line-current draw decide the design.",
+  "size_class": "M",
+  "est_parts": 105,
+  "est_layers": 2,
+  "voltages": "18-30 V line (degraded below 18 V); internal analog rail(s)",
+  "max_current_A": 1.2,
+  "named_parts": [],
+  "good_design_must": [
+    "High-impedance current-source style talk injection keeping at least 15 kohm bridging from 200 Hz to 8 kHz, powered or not",
+    "Adjustable sidetone null reaching 25 dB at 1 kHz with 0 to 30 nF of cable; resistive trim just meets it at 30 nF, so component tolerance and phase shift need margin or a capacitive balance",
+    "Supply feed that isolates earphone current from the line (current-source or heavily filtered feed) below 1 mA RMS in 200 Hz-4 kHz",
+    "Call sender current limited to 30 mA with ramped edges, and a detector filtered so speech cannot trigger it",
+    "AC coupling of audio to a line that may sit at call voltage, with protection when pin 3 is shorted to pin 2",
+    "Earphone amplifier delivering 8 V p-p into 50 ohm (80 mA peak) from stored charge or rail within the 60 mA average limit",
+    "Switchable electret bias that does not disturb dynamic microphones",
+    "Through-wired XLRs mechanically supported by case or board fixings",
+    "Pin 1 and pin 2 through-wiring between the XLRs sized for the whole downstream line (up to about 1.2 A), with little drop in the shared return"
+  ],
+  "traps": [
+    "Voltage-drive talk output that loads the shared line",
+    "Earphone amplifier decoupled straight to pin 2, modulating the shared return and motorboating",
+    "Resistive-only sidetone balance on 300 m of cable with no margin: ideal limit is about 28 dB at 1 kHz and 19 dB at 3 kHz",
+    "Inrush into bulk capacitance on hot-plug clicking the line",
+    "Sizing the through path for one pack instead of the packs daisy-chained behind it"
+  ],
+  "left_open": [
+    "hybrid topology and trim arrangement",
+    "logic or microcontroller for latch",
+    "internal rail scheme",
+    "single-ended or bridged earphone amplifier",
+    "connector mounting",
+    "voice limiter"
+  ],
+  "arithmetic": [
+    "20 packs x 15 kohm in parallel = 750 ohm; with 200 ohm = 158 ohm, -2.1 dB",
+    "-14 dBu = 155 mV RMS, 0.77 mA RMS into 200 ohm",
+    "100 m of 0.32 mm2 pair about 10.6 ohm loop; 20 packs x 30 mA = 0.6 A drops 6.4 V: 28 V becomes 21.6 V; 18 V leaves margin",
+    "Return conductor 5.3 ohm x 10 mA speech-rate current = 53 mV, only 9 dB under speech; 1 mA gives 5.3 mV, 29 dB under",
+    "30 nF at 1 kHz = 5.3 kohm; error against 200 ohm about 0.038, so 28 dB null possible with resistive trim alone, only about 19 dB at 3 kHz",
+    "8 V p-p into 50 ohm = 160 mW, 57 mA RMS, 80 mA peak, about 25 mA average class AB; plus 25 mA idle = 50 mA, inside 60 mA",
+    "Terminator assumed AC-coupled (one manual's wiring shows this), so 10 V call needs little DC current; 30 mA limit is an engineering choice",
+    "20 packs x 60 mA = 1.2 A worst case through the first pack's XLR-to-XLR copper; the pack itself draws 0.06 A"
+  ]
+}

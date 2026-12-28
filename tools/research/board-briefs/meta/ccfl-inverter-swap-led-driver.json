@@ -1,0 +1,70 @@
+{
+ "slug": "ccfl-inverter-swap-led-driver",
+ "title": "LED driver to replace a dead CCFL inverter",
+ "domain": "easy-power-split-isolated",
+ "idea_id": "easy-power-split-isolated-18",
+ "length_band": "medium",
+ "summary": "Long, thin 12 V LED backlight driver with three matched 40 mA strings that accepts a CCFL inverter's on/off and 0-5 V brightness lines.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/document-viewer/lit/html/SLVAFQ9/GUID-72FE7151-91BF-497E-9FC6-10D103DD0FCF",
+   "what": "Opened: filtering PWM into an analog current setting removes flicker in video, at a cost in linearity and accuracy"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61194-q1.pdf",
+   "what": "Opened: a boost with four 100 mA sinks, 1 % typical matching, 4.5-40 V in, up to 45 V out, open and short LED detection shows the job is practical"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Backlight",
+   "what": "Opened: CCFL backlights need an inverter and were the usual LCD backlight until about 2010"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "display-interface",
+  "mechanical-constraint",
+  "odd-outline",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A boost LED driver squeezed into an inverter's 18 mm trough that must obey a legacy analog brightness line of either polarity and survive open strings.",
+ "size_class": "S",
+ "est_parts": 42,
+ "est_layers": 2,
+ "voltages": "10.8-13.2 V in; about 29 V LED strings, limited below about 45 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Outline within 110 x 18 mm with a mounting hole at each end, height including connectors within 8 mm, machine and LED connectors at opposite ends",
+  "Three individually regulated sinks matched to a few percent, not strings tied in parallel",
+  "Output overvoltage limit above the highest string voltage and below the ratings of switch, diode, capacitors and sinks",
+  "An open string is dropped while the other two stay in regulation",
+  "Brightness polarity selectable, with a missing wire giving full brightness in both settings",
+  "Dimming by current or by chopping fast enough not to band in phone pictures, still matched at 5 %",
+  "Soft start and input filtering so the shared 12 V does not dip",
+  "Survives a string wire shorted to chassis: a plain boost has a direct path from input to output, so a fuse, disconnect switch or equivalent is needed"
+ ],
+ "traps": [
+  "One current regulator feeding three paralleled strings",
+  "A pull resistor on the brightness input that gives a dark screen in the inverted setting",
+  "Low-frequency PWM that beats with phone cameras",
+  "Bottom-side parts or exposed joints touching the metal trough"
+ ],
+ "left_open": [
+  "driver chip or discrete sinks",
+  "analog or high-frequency PWM dimming",
+  "switching frequency",
+  "connector family",
+  "jumper or solder link",
+  "short-circuit protection method",
+  "insulation from the trough"
+ ],
+ "arithmetic": [
+  "9 x 3.2 V = 28.8 V; 3 x 40 mA = 120 mA; 3.46 W",
+  "At 12 V and 85 % overall: 4.07 W in, 0.34 A, 0.61 W lost; 0.38 A at 10.8 V; 0.7 W allows 83 %",
+  "Boost ratio 29/10.8 = 2.7, duty about 0.63-0.65; average inductor current about 0.38 A",
+  "String spread at 3.4 V per LED = 30.6 V, plus about 1 V sink headroom, so a limit around 36-42 V leaves room",
+  "5 % of 40 mA = 2 mA per string",
+  "Trough size, temperature and signal thresholds are the customer's figures, typical of such inverters"
+ ]
+}

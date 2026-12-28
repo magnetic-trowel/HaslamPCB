@@ -1,0 +1,72 @@
+{
+ "slug": "cut-tape-part-counter-lit-digits",
+ "title": "Pocket counter for parts on 8 mm carrier tape",
+ "domain": "src-crowdfunding",
+ "summary": "Pocket counter on user-changed cells that reads sprocket holes on opaque and clear 8 mm tape in both directions and shows the count through the bare laminate.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/NPoole/BeanCounter/main/README.md",
+   "what": "existing product: two photointerrupters, opaque 8 mm tape only, slower when direction is sensed, pause for empty tape"
+  },
+  {
+   "url": "https://hackaday.com/2022/04/20/smt-part-counter-aims-to-ease-taking-inventory/",
+   "what": "uses, CR2032, through-board digits and a reader complaint about light bleeding into off segments"
+  },
+  {
+   "url": "https://www.vishay.com/docs/79265/tapeinfomlp5x7.pdf",
+   "what": "carrier tape drawing: 1.5 +0.1 mm sprocket hole, 10-pitch tolerance 0.2 mm"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "mechanical-constraint",
+  "display-interface",
+  "led-matrix",
+  "double-sided"
+ ],
+ "distinct_because": "Optical quadrature on low or inverted contrast clear tape while the same board forms, lights and optically isolates its own digits.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "replaceable primary cells, e.g. two AAA: 3.2 V fresh to about 1.8 V",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Two sensing points at an offset that gives usable quadrature with 4 mm pitch and 1.5 mm holes, held by board features and the guide",
+  "Pulsed emitters with ambient subtraction, sampled at 2 kHz or more per gate",
+  "Analog readings with adaptive thresholds of either polarity, not a fixed logic threshold",
+  "LED drive and logic supply that hold up over the full cell discharge, so the digits stay readable and the count stays valid at end of life",
+  "Copper-free windows on every layer, opaque copper around each segment, and light barriers between segments",
+  "No display light reaching the photodetectors",
+  "Sleep current in the low microamps with the analog front end unpowered",
+  "Cell holder and buttons clear of the tape path",
+  "Battery choice covers 15 h of digits and sensing plus a year of standby, with a low-battery warning measured under load"
+ ],
+ "traps": [
+  "Digital photointerrupters that never trigger on clear tape",
+  "Copper left on the opposite layer behind a segment window",
+  "Sampling and display multiplexing colliding, so counts are missed as digits change",
+  "Choosing LEDs whose forward voltage exceeds the worn battery voltage without a boosted supply; or a coin cell, which cannot carry a readable display for 15 h"
+ ],
+ "length_band": "short",
+ "idea_id": "src-crowdfunding-17",
+ "left_open": [
+  "reflective or through-beam sensing",
+  "sensor offset",
+  "controller",
+  "LED type and drive",
+  "board thickness",
+  "indication above 9999 and of half parts",
+  "battery type and number of cells",
+  "brightness and dimming",
+  "auto-off time"
+ ],
+ "arithmetic": [
+  "1 m/s / 4 mm = 250 holes/s; hole passes in 1.5 ms, so 2 kHz sampling gives 3 samples in a hole",
+  "Budget with 2 x AAA alkaline: 15 h x 35 mA = 525 mAh, plus 5 uA x 8760 h = 44 mAh, total 570 mAh against roughly 800-1000 mAh usable (typical figure, datasheet not opened)",
+  "Two emitters x 10 mA x 10 us x 4 kHz = 0.8 mA average",
+  "28 segments at 1 mA average = 28 mA, about seven times what the earlier coin-cell version allowed; dimming remains available",
+  "Fit: two AAA cells side by side about 52 x 25 mm, digits about 40 x 14 mm, tape lane about 12 mm: 25 + 14 + 12 = 51 mm of a 60 mm width even when stacked"
+ ]
+}

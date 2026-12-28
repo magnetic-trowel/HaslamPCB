@@ -1,0 +1,72 @@
+{
+ "domain": "agriculture",
+ "idea_id": "agriculture-03",
+ "length_band": "medium",
+ "summary": "Potted line-powered decoder that takes power and commands from a shared reversing pair, stores energy slowly and pulses a DC latching solenoid.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://crysberg.com/wp-content/uploads/2024/06/Tech-Specs-Output-decoders-for-irrigation.pdf",
+   "what": "Opened: commercial decoder with 40 V peak line, 21 V minimum, 0.3 mA standby, floating output, acknowledge and solenoid check; shows the current target is reachable"
+  },
+  {
+   "url": "https://www.twl-irrigation.com/wp-content/uploads/2022/04/DataSheetTWNGdecoderFamily3a.pdf",
+   "what": "Opened: 1.2 mA standby, protection without grounding along the path, no DC anywhere to avoid electrolytic damage, up to 5 km"
+  },
+  {
+   "url": "https://hackaday.com/2026/02/09/converting-ac-irrigation-valves-to-dc-operation/",
+   "what": "Opened: valve background and comments on corrosion of buried DC wiring"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "long-cable",
+  "inductive-load",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "Power, data and reply share one sagging reversing pair with 99 other units, so quiescent, charging and leakage currents are all system limits while the output is an ampere-class pulse.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "20-42 V reversing line; stored rail line-level or boosted (about 45 V); 9-12 V pulse; about 3 V logic",
+ "max_current_A": 1.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Polarity-independent input with equal loading, and hold-up through each reversal",
+  "Charging current limited to 5 mA in hardware from an empty store, including before firmware runs",
+  "Energy store sized for at least 0.54 J delivered at 9 V plus losses at 20 V line, with capacitor ageing and cold",
+  "Pulse voltage held to 9-12 V as the store falls (PWM bridge or converter), with solenoid flyback handled",
+  "Bridge held off by hardware during power-up, brown-out and reset",
+  "Surge clamp for 1 kA 8/20 with let-through below the rating of downstream parts, standoff above 42 V and low leakage",
+  "Microcontroller, regulator and dividers totalling well under 0.5 mA including electrolytic leakage",
+  "Controlled 20 mA reply load that stays constant over line voltage, with charging paused in others reply slots",
+  "One-sided programming and test pads; layout within 26 x 100 mm with a large capacitor lying in a 30 mm tube"
+ ],
+ "traps": [
+  "Uncontrolled inrush of a hundred capacitors collapsing the line",
+  "Ignoring electrolytic leakage, whose datasheet limit can exceed the whole standing budget",
+  "Storing at line voltage with a capacitor sized for 36 V when only 20 V arrives",
+  "Relying on an earth connection for surge protection"
+ ],
+ "left_open": [
+  "storage voltage and capacitor type",
+  "microcontroller",
+  "pulse regulation method",
+  "line receiver",
+  "surge protection arrangement",
+  "detection of loss of line"
+ ],
+ "arithmetic": [
+  "Standing: 100 x 0.5 mA = 50 mA; 2 km of 2.5 mm2 loop about 28 ohm; evenly spread load drop about 0.7 V",
+  "All recharging: 100 x 5 mA = 0.5 A; spread drop about 7 V in 2.5 mm2, about 12 V in 1.5 mm2 (46-48 ohm loop); 36 V less 10 % less 12 V = 20.4 V, hence the 20 V floor",
+  "Pulse: 9 V / 7.5 ohm = 1.2 A, x 50 ms = 0.54 J (0.96 J if held at 12 V, 1.6 A); about 0.68 J from store at 80 %",
+  "Store at line level: 18.6 V to 11 V needs about 6000 uF; boosted to 45 V needs about 710 uF",
+  "Recharge: 20 V x 5 mA = 100 mW, less 10 mW standing and conversion loss gives about 70 mW: 0.68 J in about 10 s; 6000 uF to 18.6 V at 5 mA takes 22 s; both under 30 s",
+  "Tube: 26 mm board in 30 mm bore can sit 7.5 mm below centre, leaving room for a 16 mm capacitor on its side"
+ ],
+ "notes": "Solenoid resistance, pulse and surge level are design assumptions, not from an opened source. Idea range of 4 ohm for 100 ms (up to 3.6 J) was cut to a defined 7.5 ohm coil so the store fits the tube.",
+ "slug": "two-wire-latching-irrigation-decoder",
+ "title": "Buried decoder for a latching irrigation valve on a shared pair"
+}

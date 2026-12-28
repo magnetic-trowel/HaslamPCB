@@ -1,0 +1,72 @@
+{
+ "slug": "phantom-to-t12-mic-barrel",
+ "domain": "audio-analog",
+ "idea_id": "audio-analog-18",
+ "length_band": "medium",
+ "summary": "In-line barrel adapter that runs 12 V T-powered film microphones from a recorder's 48 V phantom supply.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "6.81 k feeds, T12 through 180 ohm legs with pin 2 positive, supply noise as the reason it was dropped, adapter barrels exist"
+  },
+  {
+   "url": "https://dpamicrophones.com/mic-university/know-the-basics-about-phantom-power",
+   "what": "P48 is 44-52 V, 7 mA rated and 10 mA maximum"
+  },
+  {
+   "url": "https://music.manualsonline.com/manuals/mfg/sennheiser/mkh_124_1.html?p=8",
+   "what": "maker's manual for T-powered mics: 12 V +/-2 V, about 6 mA, supply noise below 5 uV unweighted and 2 uV weighted, 2 x 180 ohm, load of at least 200 ohm, about 20 ohm source"
+  },
+  {
+   "url": "https://de.wikipedia.org/wiki/Tonaderspeisung",
+   "what": "DIN 45595 polarity, damage to dynamic microphones, supply noise adds directly to signal"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "audio-analog",
+  "mechanical-constraint",
+  "surge-esd",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The microphone's supply sits directly across the audio pair, so a microvolt-quiet 12 V source has to be made from a few milliamps of phantom power inside an XLR barrel.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "44-52 V phantom through 6.81 k per leg; 12 V T-power",
+ "max_current_A": 0.014,
+ "named_parts": [],
+ "good_design_must": [
+  "Draw phantom current equally from both legs without loading the audio differentially",
+  "Total draw about 7 mA at 6 mA mic load, with the regulator still in regulation at 44 V phantom",
+  "12 V feed below 5 uV unweighted, 20 Hz-20 kHz, measured ahead of the 180 ohm resistors, with a quiet reference and filtering",
+  "Matched 180 ohm feed in each leg, positive on pin 2, audio polarity preserved",
+  "DC blocking capacitors in both legs rated for the unloaded phantom voltage, right polarity, and large enough for flat response at 40 Hz into the recorder load",
+  "Clamp both sides of the blocking capacitors against their stored charge at plug and unplug",
+  "RF filtering at both connectors with pin 1 bonded to the shell",
+  "No switching converter noise in the audio band or beating with RF"
+ ],
+ "traps": [
+  "Ordinary three-terminal regulator or bare zener whose tens of microvolts appear as hiss",
+  "Regulator quiescent current pushes the phantom voltage out of headroom",
+  "Blocking capacitors rated 25 V see far more with the microphone unplugged",
+  "Unequal phantom draw leaves DC across a recorder input transformer"
+ ],
+ "left_open": [
+  "regulator topology",
+  "how phantom is picked off",
+  "blocking capacitor type",
+  "board-to-connector attachment",
+  "which face carries the tall parts"
+ ],
+ "arithmetic": [
+  "Feed impedance 6.81k/2 = 3.4 k: at 7 mA 48 V falls to 24.2 V; from 44 V to 20.2 V; at 10 mA from 44 V only 10 V, so 10 mA cannot be supported",
+  "6 mA x 360 ohm = 2.2 V, so the mic sees 9.8 V",
+  "Shorted pair: 12 V/360 = 33 mA demanded, but phantom can give only about 48/3.4k = 14 mA, so the rail folds",
+  "Recorder load of 2 k in parallel with 360 ohm = 305 ohm, above the 200 ohm minimum",
+  "14 x 55 mm board, both faces: about 30 small parts plus two 63 V blocking capacitors; 0.5 dB at 40 Hz means a corner below 14 Hz, about 11 uF per leg into 2 k, e.g. 5 mm diameter radial parts laid flat",
+  "Reverse-wired mics exist (general knowledge, not in the opened sources), so excluded"
+ ],
+ "title": "Barrel adapter: 48 V phantom in, 12 V T-power out"
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "breadboard-quiet-split-rail-usb",
+ "title": "Quiet ±12 V for a breadboard, from USB-C",
+ "domain": "easy-power-split-isolated",
+ "summary": "Plug-in breadboard supply making low-noise +/-12 V at 100 mA per rail from 5 V USB-C, tolerant of rail shorts.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://learn.adafruit.com/adafruit-tps65131-split-power-supply-boost-converter",
+   "what": "read: existing split-rail breakout, 3-5.5 V in, 150 mA per rail at +/-12 V from 4.5 V, no post-regulation described"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps65131.pdf",
+   "what": "read: 2.7-5.5 V dual converter, power-save mode at light load, about 10 mV design ripple"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a39.pdf",
+   "what": "read: dual +/- LDO, 150 mA per channel, 21 uV RMS 10 Hz-100 kHz, dropout up to 0.5 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "read: 500 mA for a USB 2.0 device; USB-C sources may advertise 1.5 A and 3 A"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "thermal"
+ ],
+ "distinct_because": "A noisy dual converter and two quiet linear regulators share a small board whose only output path is the breadboard ground strip, and the short-circuit case sets the thermal design.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; about +/-13.5 V intermediate; +/-12 V out",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Correct USB-C sink resistors on both CC pins and detection of the advertised current",
+  "Input or output current limited so a 500 mA port is not overloaded",
+  "Converter held in fixed-frequency operation at light load, or its bursts shown to be filtered below 100 uV",
+  "Linear post-regulation of both rails with headroom covering dropout and ripple",
+  "Short-circuit dissipation bounded by foldback, hiccup or shutting the converter down, with no thermal damage after ten minutes",
+  "Clamps so neither rail is pulled to the opposite polarity in a rail-to-rail short",
+  "Converter return current kept out of the output ground pins"
+ ],
+ "traps": [
+  "Relying on the linear regulators current limit alone, which leaves over 1.5 W in each during a short",
+  "Leaving power-save mode enabled, putting burst ripple in the audio band",
+  "Assuming any USB-C source supplies 0.7 A"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-split-isolated-01",
+ "left_open": [
+  "converter and regulator parts",
+  "intermediate voltage",
+  "how shorts are limited",
+  "exact outline and pin positions",
+  "how port current is sensed"
+ ],
+ "arithmetic": [
+  "The two strip pairs of an 830-point board are roughly 48 mm apart, so the board is about 55 mm wide and only shallow in the other direction",
+  "Load 2 x 12 V x 0.1 A = 2.4 W",
+  "With 1.5 V headroom: 27 V x 0.1 A = 2.7 W; at 80 % 3.4 W, or 0.68 A at 5 V",
+  "500 mA port: 2.5 W x 0.8 / 27 V = 74 mA per rail, so 60 mA is safe",
+  "Normal heat: 0.3 W linear + 0.7 W converter = 1.0 W",
+  "Short: 13.5 V x 0.13 A = 1.8 W per regulator, 3.5 W for both if nothing folds back; regulators limit higher than that (TPS7A39 typically about 0.3 A, or 4 W each) unless the converter runs out of power first",
+  "electrical values without a source are engineering estimates"
+ ]
+}

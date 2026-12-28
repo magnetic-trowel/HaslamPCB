@@ -1,0 +1,71 @@
+{
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-19",
+ "summary": "Through-hole Arduino Nano carrier driving two unknown five- or six-wire steppers from 24 V with adjustable held current and a fast, safe turn-off clamp.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Stepper_motor",
+   "what": "Opened: unipolar windings, centre taps, six leads or five when the commons are joined"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",
+   "what": "Opened: Nano pinout, 7-15 V unregulated input on pin 30, 5 V on pin 27, A6/A7 listed as analog inputs"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Flyback_diode",
+   "what": "Opened: background on diode clamps and their slow current decay"
+  }
+ ],
+ "challenges": [
+  "through-hole",
+  "inductive-load",
+  "motor-drive",
+  "thermal"
+ ],
+ "distinct_because": "Coupled centre-tapped windings of unknown value need current chopping and a high-voltage clamp at once, all in through-hole parts.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "24 V in; 5 V logic; about 50-80 V at winding ends",
+ "max_current_A": 2,
+ "named_parts": [
+  "Arduino Nano"
+ ],
+ "good_design_must": [
+  "Eight low-side switches rated around 100 V, with clamp level above 48 V plus margin and below the switch rating",
+  "Current regulation per winding pair, set per motor from 0.2 to 1 A, with a measurable reference",
+  "Clamp takes only the leakage energy where possible, the rest returning to the supply through the coupled half; clamp heat sized with margin at the chopping rate",
+  "Switches fully on from 5 V gate drive, gates held off during reset or with no Nano",
+  "USB serial pins left free",
+  "Nano powered from a 24 V tolerant converter, not its own regulator",
+  "Bulk capacitance and reverse protection for 2 A"
+ ],
+ "traps": [
+  "Clamp below twice the supply, which conducts all the time the other half is driven",
+  "Plain diodes to 24 V on a centre-tapped winding, shorting the coupled half",
+  "Feeding 24 V to the Nano's 7-15 V input",
+  "Blanking left out, so switching spikes trip the current comparator"
+ ],
+ "left_open": [
+  "how current is regulated, in hardware or partly by the Nano",
+  "clamp type",
+  "5 V supply",
+  "heatsinking",
+  "end-stop type and connectors",
+  "board size"
+ ],
+ "arithmetic": [
+  "Four windings x 1 A^2 x 5 ohm = 20 W; with about 5-8 W of switch, sense, clamp and Nano loss about 28 W, 1.2 A at 24 V, inside 2 A",
+  "Resistor dropping: 4 x 1 A x 24 V = 96 W, twice the 48 W brick",
+  "Off transistor: 2 x 24 = 48 V plus leakage spike",
+  "10 mH at 1 A = 5 mJ; 600 steps/s x 2 motors = 6 W upper bound if none is recovered by the coupled half; 10-20 % leakage gives 0.6-1.2 W",
+  "Chopping: 2 % leakage of 10 mH at 1 A = 0.1 mJ per turn-off; at 8 kHz 0.8 W per winding, 3.2 W for four, more than the step losses",
+  "Current rise at 24 V in 10 mH, 5 ohm to 1 A: L/R x ln(1/(1-5/24)) = 0.47 ms against 1.67 ms per step: 600 steps/s is reachable",
+  "50 ohm windings reach only 24/50 = 0.48 A, set by resistance",
+  "Pins: 8 phases + 2 end stops + 2 serial = 12, Nano has enough without expansion"
+ ],
+ "slug": "nano-two-salvaged-unipolar-steppers",
+ "title": "Nano board for two stepper motors out of dead printers",
+ "length_band": "short"
+}

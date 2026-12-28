@@ -1,0 +1,69 @@
+{
+ "slug": "garage-two-door-devkit-carrier",
+ "title": "Garage door board for an ESP32 DevKit",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-13",
+ "length_band": "short",
+ "summary": "ESP32-DevKitC carrier powered from a garage opener's 12-24 V AC or DC accessory terminals, with two isolated button contacts that cannot close at boot or in a crash.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+   "what": "DevKitC V4 pinout and mutually exclusive supply options; risk of damage if more than one is used"
+  },
+  {
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+   "what": "strapping pins GPIO0, GPIO2, MTDI, MTDO and GPIO5 and their default pulls"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/16/1211.14",
+   "what": "US rule for unattended closing: audible alarm plus flashing light of at least 360 lumens for at least 5 seconds"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "surge-esd",
+  "long-cable",
+  "power-buck",
+  "led-high-power"
+ ],
+ "distinct_because": "The board is judged by what its outputs do while the processor is not in control, on a supply that may be AC or DC and is shared with safety beams.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 2,
+ "voltages": "12-24 V AC or DC in (to about 45 V peak); 5 V; 3.3 V from the DevKit",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "ESP32-DevKitC V4"
+ ],
+ "good_design_must": [
+  "Contacts need a deliberate sequence or pulse train, not one static pin level, and stay open with the DevKit absent or in reset",
+  "Hardware releases a contact within 2 s if firmware locks up mid-press",
+  "Input stage and converter rated beyond about 45 V plus surge, and still working from 12 V AC or DC during dips",
+  "Relay and strobe circuits kept off strapping pins or harmless to their levels",
+  "Fully isolated contacts, separate from each other and from the supply",
+  "Door inputs with surge protection, filtering and enough wetting current for 10 m of bell wire",
+  "No back-feed between USB and the board's 5 V in either direction",
+  "Antenna end of the DevKit at a board edge, clear of copper, relays and wiring"
+ ],
+ "traps": [
+  "Relay on a pin that is pulled up or pulses during boot",
+  "Buck rated 36 V fails on a lightly loaded 24 V transformer",
+  "With a bridge rectifier, board ground is not the opener's common, so an earthed laptop on USB can short a bridge diode through an earthed transformer",
+  "Watchdog resets only the processor while the contact is latched"
+ ],
+ "left_open": [
+  "arming circuit for the contacts",
+  "relay or solid-state contacts",
+  "rectifier and converter, isolated or not",
+  "warning beeper and light parts",
+  "board size"
+ ],
+ "arithmetic": [
+  "24 V AC x 1.414 = 33.9 V; +20% light-load rise = 40.7 V; +10% mains = 44.8 V",
+  "12 V AC -10% x 1.414 - 1.4 V = 13.9 V peak",
+  "ESP32 with WiFi on, about 100-150 mA average at 5 V = 0.75 W, 0.9 W at 85%, leaves room under 2 W",
+  "500 mA WiFi peaks at 5 V = 2.5 W for milliseconds, met by input storage",
+  "360 lm at about 100 lm/W = 3.6 W while lit, 1.8 W average at 50% flash duty, for 5 s or so per closing"
+ ]
+}

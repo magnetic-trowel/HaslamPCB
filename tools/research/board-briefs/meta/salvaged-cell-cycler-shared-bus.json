@@ -1,0 +1,71 @@
+{
+ "slug": "salvaged-cell-cycler-shared-bus",
+ "title": "Four-channel cell cycler that recycles its own discharge energy",
+ "domain": "battery-systems",
+ "idea_id": "battery-systems-03",
+ "length_band": "long",
+ "audience": "hobbyist",
+ "summary": "Four independent 10 A bidirectional cell channels on a shared 12 V bus for grading salvaged LFP and NMC cells, with four-wire precision and firmware-independent safety.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/tag/battery-tester/",
+   "what": "Opened: a builder needed to grade 768 used LFP cells and automated it"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-010086",
+   "what": "Opened: 10 A bidirectional tester, under 0.02 % current error, CV error under 1 mV, bipolar ADC inputs direct to the cell"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-01040",
+   "what": "Opened: tester with 8-16 V bus, 0-4.5 V cell, up to 50 A, 0.01 % full-scale current control"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "precision-adc",
+  "mixed-signal",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Four bidirectional converters share a bus whose supply cannot sink, while each holds milliamp and millivolt accuracy beside the others' chopped current.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 4,
+ "voltages": "12 V bus (15 V maximum), cells 1.5-4.2 V, 5 V and 3.3 V housekeeping, precision reference",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectional synchronous stage per channel with CC and CV control in both directions",
+  "Disconnect per channel that blocks both directions and tolerates a reversed cell with the board on or unpowered",
+  "Four-wire sensing with sense inputs that survive a reversed cell and detect an open sense lead",
+  "Current shunt and amplifier with low enough drift and self-heating for 10 mA over 0.2-10 A, calibrated at both polarities",
+  "Bus over-voltage protection in hardware, sized for about 155 W, plus defined behaviour if the dump resistor is not connected",
+  "Independent over-voltage (chemistry-selectable), overcurrent and over-temperature trips with a watchdog, all ending in disconnect",
+  "Converters synchronised or otherwise controlled to avoid beat products in the readings",
+  "USB ground path that cannot carry cell current, such as isolation"
+ ],
+ "traps": [
+  "Relying on the 12 V supply to absorb returned energy",
+  "High-side body diode connecting a cell to a dead bus, or both body diodes conducting with a reversed cell",
+  "Voltage sensing after the leads, losing 200 mV at 10 A",
+  "One fixed over-voltage threshold used for both LFP and NMC"
+ ],
+ "left_open": [
+  "dump, throttle or both",
+  "analogue or digital loops",
+  "MCU, ADC and converter choice",
+  "switching frequency",
+  "USB isolation method",
+  "copper weight",
+  "board size"
+ ],
+ "arithmetic": [
+  "Charge worst case: 4 x 4.2 V x 10 A = 168 W; at 91 % = 185 W = 15.4 A at 12 V, inside a 20 A supply",
+  "Discharge worst case: 168 W x 0.92 = 155 W returned; 10-13 A at 12-15 V",
+  "10 mA error on 10 A is 0.1 %; two channels opposite in sign differ by 0.2 %, so the capacity figure holds only for a discharge near 10 A (10 mA is 0.33 % at 3 A)",
+  "10 A x 1 mohm = 10 mV; 5 % = 0.5 mV",
+  "90 % at 3.2-4.2 V x 10 A gives 3.2-4.7 W loss per channel, up to 19 W total",
+  "Two half-metre leads of 1.5 mm2 are about 12 mohm, plus about 10 mohm of contacts: 0.2 V at 10 A"
+ ]
+}

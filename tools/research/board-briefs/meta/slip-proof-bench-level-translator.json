@@ -1,0 +1,66 @@
+{
+ "slug": "slip-proof-bench-level-translator",
+ "title": "Logic level translator that forgives a slip onto 24 V",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-20",
+ "length_band": "short",
+ "summary": "Eight-channel switched-direction 1.8-3.3 V to 3.3-5 V translator whose every pin survives a minute on 24 V while still passing 10 MHz.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/product/TXS0108E",
+   "what": "Opened: common auto-direction translator, 1.4-3.6 V to 1.65-5.5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn74lxc8t245.pdf",
+   "what": "Opened: direction-controlled translator, 1.1-5.5 V on both sides, one DIR pin for eight bits, high-impedance with a supply missing"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmux7411f.pdf",
+   "what": "Opened: 60 V fault-protected switches, about 8 ohm and 14 pF, but need at least 8 V supply and trip about 0.7 V above it, with about 0.4 us response"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The protection must block a stiff 24 V on a pin that is actively driven low, yet be nearly invisible to a 10 MHz edge.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "1.8-3.3 V side A; 3.3-5 V side B; 5 V USB; 24 V fault",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Every signal pin on both sides has a series element that blocks or limits at 24 V, powered or not",
+  "Voltage reaching the translator during a fault stays within its absolute maximum, including the time before protection acts",
+  "Fault current into an output driven low is limited so no part overheats for a minute",
+  "Both logic supply pins protected against 24 V without a large drop at a few tens of milliamps",
+  "Total series resistance and capacitance keep 50 pF edges near 20 ns or better at 10 MHz",
+  "Translator covers 1.8 V on A and 5 V on B with separate direction control for each four channels",
+  "No bus fight during direction change, and high-impedance outputs if either supply is missing",
+  "USB-C sink resistors on both CC pins, and lamps not powered from the target"
+ ],
+ "traps": [
+  "Fault-protected switch run from 8 V or more that passes several volts into a low-voltage buffer",
+  "Steering diodes that dump the 24 V into the logic rail and raise it for the whole board and target",
+  "Translator limited to 3.6 V used on the 5 V side",
+  "Protecting the signals and forgetting the supply pins"
+ ],
+ "left_open": [
+  "protection method",
+  "one or several translator devices",
+  "lamp arrangement and any fault lamp",
+  "connector pitch and ordering",
+  "board size",
+  "ESD parts"
+ ],
+ "arithmetic": [
+  "10 MHz period 100 ns, half period 50 ns",
+  "2.2 x 1 kohm x 50 pF = 110 ns rise; 2.2 x 100 ohm x 70 pF = 15 ns",
+  "8 outputs x 50 pF x 5 V x 10 MHz = 20 mA dynamic, inside the 50 mA allowance",
+  "24 V across 100 ohm alone would be 0.24 A and 5.8 W, so a resistor by itself is not enough for a minute",
+  "Simple route: 50 mA resettable fuse per pin (1206, 30-60 V, 3.6-50 ohm, stocked), low-capacitance diodes into a dedicated shared clamp below 6.5 V, then about 100 ohm to the translator; 150 ohm x 70 pF x 2.2 = 23 ns worst case; a tripped fuse holds about 0.7 W and runs hot, so keep it away from the headers. Alternative: series MOSFET pass elements that clamp near the logic rail, plus current limiting; or low-threshold fault switches with a secondary clamp"
+ ]
+}

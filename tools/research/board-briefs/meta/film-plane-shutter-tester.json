@@ -1,0 +1,84 @@
+{
+ "slug": "film-plane-shutter-tester",
+ "title": "Film-plane shutter tester for 35 mm cameras",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-15",
+ "length_band": "long",
+ "audience": "professional",
+ "summary": "Flat USB board that lies on 35 mm film rails and times shutter exposure at three points, curtain travel and flash-contact delay.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Focal-plane_shutter",
+   "what": "Opened: two-curtain operation, travelling slit at high speed; X-sync typically 1/60 horizontal and 1/125 vertical"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Flash_synchronization",
+   "what": "Opened: class M bulbs peak 20 ms after ignition, class F about 5 ms, X fires when fully open"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Hot_shoe",
+   "what": "Opened: older flashes have trigger voltages up to hundreds of volts; some negative or AC"
+  },
+  {
+   "url": "https://www.botzilla.com/page/strobeVolts.html",
+   "what": "Opened: user-measured trigger voltages, including a 200 V example"
+  },
+  {
+   "url": "https://www.filmomat.eu/photoplug",
+   "what": "Opened: existing single-sensor tester for a phone headphone jack and how it is used"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "odd-outline",
+  "sensor-placement",
+  "surge-esd",
+  "usb-fs",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board outline is set by the inside of a camera and its sensors work in the film plane, where the moving edge itself is a ramp that turns threshold error into timing error.",
+ "size_class": "S",
+ "est_parts": 39,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 3.3 V; up to 300 V either polarity on the flash contact",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Outline at most 34.5 mm wide and 76 mm long, ending within 5 mm of the 36 mm opening on one side",
+  "Sensors with small apertures, well under 1.4 mm, spread across both width and height, such as a diagonal",
+  "Camera face bare over the rails and at most 1.2 mm proud inside the opening",
+  "Threshold at a fixed fraction of the actual peak for each sensor and shot, or full waveform processing, with no droop over 1 s",
+  "Usable light range of at least 20:1 without saturation; flicker detected",
+  "Flash input withstands 300 V of either polarity with adequate spacing and resistor voltage rating, and loads a fitted flash so lightly that it does not fire",
+  "Contact sensing with debounce and enough wetting to read a dirty contact with no flash present",
+  "USB-C with proper sink resistors, standard device class, cable exits on the rear face"
+ ],
+ "traps": [
+  "Fixed comparator threshold, so exposure depends on lamp brightness",
+  "AC-coupled or fast-decaying peak detector that sags in a 1 s exposure",
+  "Large bare photodiode wider than the slit",
+  "Low-impedance pull-up on the flash input that fires an old strobe or feeds 300 V back into the 3.3 V rail",
+  "Phototransistor or high-value load that is too slow at tens of nanoamps, so edges change with brightness"
+ ],
+ "left_open": [
+  "ADC or comparator timing",
+  "microcontroller",
+  "sensor type and any aperture mask",
+  "sensor arrangement",
+  "sensors on the front or looking through holes",
+  "flash lead connector",
+  "single- or double-sided assembly"
+ ],
+ "arithmetic": [
+  "Cloth curtain: 36 mm / 13 ms = 2.8 m/s; slit at 1/2000 = 1.4 mm, at 1/1000 = 2.8 mm",
+  "Metal blades: 24 mm in 4-8 ms = 3-6 m/s; slit at 1/2000 = 1.5-3 mm",
+  "2 % of 1 ms = 20 us; 5 % of 0.5 ms = 25 us; timer or ADC steps of 5 us or better are enough",
+  "0.5 mm aperture at 2.8 m/s gives a 180 us edge; a duration error of 20 us is about 11 % of the edge height summed over both edges",
+  "Three channels at 200 kS/s = 600 kS/s, within ordinary MCU ADC or comparator-timer capability",
+  "Length 5 + 36 + 35 = 76 mm",
+  "300 V across 10 Mohm = 30 uA and 9 mW",
+  "Shot data: a few dozen bytes of edge times, trivial for full-speed USB; load under 100 mA",
+  "Lens cone at the curtain, 2 mm in front of the sensor: 0.5 mm at f/4, 1.0 mm at f/2; with a 0.5 mm aperture the edge is about 1.0 mm at f/4, still inside the 1.4 mm slit",
+  "Tablet at about 500 cd/m2 through f/4: pi x 500 / (4 x 16) = 25 lx; 0.2 mm2 of silicon gives roughly 10-50 nA, so the dim end needs megohm-range gain at about 10 kHz"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "slug": "hear-the-waveform-scope",
+ "title": "A scope I can listen to",
+ "domain": "src-accessibility-care",
+ "summary": "Battery instrument for a blind technician that samples a repetitive waveform at a hand-set point of the sweep and turns its voltage into pitch.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ski.org/sktf-summer-1984/",
+   "what": "Prior auditory oscilloscope circuit; opened during idea research (supplies, hold capacitors, knob calibration). The site refused automated access when rechecked, so only the earlier notes were used"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lf398-n.pdf",
+   "what": "Hold step, acquisition time and droop all trade against hold capacitor; microsecond acquisition rules out a classic part at 1 us sweeps"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "fast-pulse",
+  "clock-jitter",
+  "mixed-signal",
+  "audio-analog"
+ ],
+ "distinct_because": "Equivalent-time sampling with a manual delay control across five decades of sweep, where the output is an audible tone that can couple back into the sample.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "6 x AA, about 5.4-9.6 V; analog rails and logic chosen by the designer",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Compensated 1 Mohm attenuator with clamp that survives 100 V on every range",
+  "Sampling aperture and trigger-to-sample jitter within 10 ns on the 1 us sweep",
+  "Hold droop under 0.5 percent over 250 ms, by hold capacitor choice, a second hold stage or digitising",
+  "Exponential voltage-to-pitch conversion with temperature drift under half a semitone, or digital equivalent",
+  "Tone oscillator, headphone current and any converter kept out of the sample node and its reference",
+  "Missing trigger detected and made audible",
+  "Hardware limit on headphone level",
+  "Average draw near 100 mA with rails valid down to a flat set of cells"
+ ],
+ "traps": [
+  "One hold capacitor for all sweeps: too slow at 1 us or too leaky at 100 ms",
+  "Charge injection that varies with signal level, heard as distortion",
+  "Tone synchronous pickup that sounds like a real signal",
+  "Switching converter ripple aliased by the sampler into an audible wobble"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-accessibility-care-03",
+ "left_open": [
+  "analog or digital implementation",
+  "rail generation from the cells",
+  "sweep step values",
+  "how loss of trigger sounds",
+  "enclosure size"
+ ],
+ "arithmetic": [
+  "1 percent of 1 us = 10 ns",
+  "10 MHz bandwidth gives about 35 ns rise time",
+  "Droop 0.5 percent of 0.8 V = 4 mV in 250 ms; at 100 pF that allows only 1.6 pA, at 10 nF 160 pA",
+  "200 Hz to 3200 Hz = 4 octaves = 48 semitones; 1 percent = 0.48 semitone",
+  "2000 to 2500 mAh AA / 20 h = 100 to 125 mA"
+ ]
+}

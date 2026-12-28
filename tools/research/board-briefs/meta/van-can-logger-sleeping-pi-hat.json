@@ -1,0 +1,74 @@
+{
+ "slug": "van-can-logger-sleeping-pi-hat",
+ "title": "Pi board that logs a camper van's CAN bus and goes to sleep with it",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-09",
+ "length_band": "medium",
+ "summary": "Board for a Raspberry Pi Zero 2 W that listens to a camper van CAN bus, cuts the Pi power when the bus goes quiet and restores it on traffic, drawing under 1 mA asleep.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1043-q1.pdf",
+   "what": "wake-capable CAN transceiver: 15-30 uA sleep supply current, inhibit output for a regulator, passive when unpowered"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/firmware/master/boot/overlays/README",
+   "what": "overlays for power-off signalling, shutdown request and CAN controllers with an oscillator parameter"
+  },
+  {
+   "url": "https://copperhilltech.com/pican-2-can-bus-interface-for-raspberry-pi/",
+   "what": "common CAN HAT with SPI controller and 120 ohm termination on board"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "read: Zero 2 W typical bare-board current 350 mA, recommended supply 2 A"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "power-buck",
+  "battery-ultra-low-power",
+  "surge-esd"
+ ],
+ "distinct_because": "The board must sequence its own host off and on from bus activity, including the race where traffic returns mid-shutdown, on a sub-milliamp budget.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "9-16 V in; 5 V, 3.3 V, always-on low-current supply",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "Raspberry Pi Zero 2 W"
+ ],
+ "good_design_must": [
+  "CAN transmit path disconnected or disabled in hardware (no acknowledge, no error frames)",
+  "Bus activity detected with the Pi and its 5 V off",
+  "No terminator across the bus",
+  "Total sleep draw under 1 mA including reverse protection, dividers, always-on supply and converter shutdown current",
+  "Input survives reverse connection and ordinary 12 V switching spikes",
+  "5 V at 1.5 A at 45 C with roughly 1 W converter loss spread",
+  "Power cut only on confirmed halt or after 90 s; traffic during shutdown leads to a full off-on cycle",
+  "CAN controller with a standard Raspberry Pi OS driver, at 3.3 V logic on the Pi side"
+ ],
+ "traps": [
+  "Relying on the driver listen-only flag",
+  "Pi halted with 5 V still present and no wake path when traffic resumes",
+  "Unpowered Pi fed through its GPIO pins by the always-on circuit",
+  "Always-on supply or divider that alone uses the sleep budget"
+ ],
+ "left_open": [
+  "CAN controller and transceiver",
+  "sequencing by logic or a tiny controller",
+  "whether the Pi or the board times the silence",
+  "converter",
+  "which GPIOs",
+  "board outline"
+ ],
+ "arithmetic": [
+  "Zero 2 W typical active current 350 mA x 5 V = 1.75 W; at about 88% 2.0 W; / 12 V = 0.17 A = 4 Ah a day; 100 Ah lasts 25 days",
+  "1 mA x 8760 h = 8.8 Ah a year",
+  "5 V x 1.5 A = 7.5 W; at 88% 8.5 W in, 1.0 W lost; 0.95 A at 9 V",
+  "1.5 A covers the 350 mA typical board current, its peaks and a USB stick; the official supply rating is 2 A",
+  "Wake-capable transceiver such as TCAN1043: 30 uA maximum on the battery pin asleep, leaving over 0.9 mA for the rest",
+  "Parts: converter 11, input protection 6, CAN 12, always-on supply and sequencing 10, connectors, light and decoupling 9"
+ ]
+}

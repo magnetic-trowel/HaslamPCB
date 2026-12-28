@@ -1,0 +1,63 @@
+{
+ "slug": "boxes-queue-roller-zone-card",
+ "title": "Zone card for a 24 V roller conveyor",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Identical per-zone card that runs one 24 V motorised roller from a photo-eye and its two neighbours to queue cartons without contact.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.beckhoff.com/en-en/products/i-o/ethercat-box/mdr-controllers/",
+   "what": "decentralised roller controllers with built-in zero pressure logic, frame mounting, power looped along the line and voltage drop concerns at 24 V"
+  },
+  {
+   "url": "https://www.cisco-eagle.com/uploads/Omni/24-Volt-Catalog.pdf",
+   "what": "24 V roller conveyor: drive card carries the accumulation logic without a PLC; empty zones shut down"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "inductive-load",
+  "long-cable",
+  "surge-esd",
+  "rs485-can"
+ ],
+ "distinct_because": "A chain of identical peers whose neighbour signals must survive ground shift and default to occupied when anything breaks.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "20-28 V in; 0-10 V out; low-voltage logic",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Neighbour link tolerates at least ±2 V ground difference (isolated, current loop or differential with margin)",
+  "Link and eye inputs read occupied when the cable is open or the neighbour is unpowered, while the last card still accepts a plain contact closure as clear",
+  "High-side switch passes 5 A for 0.5 s yet limits or latches off on a short and a sustained jam",
+  "Regenerated roller current clamped or returned without overvoltage",
+  "Starts staggered on power-up and on release without addresses",
+  "0-10 V output and pluggable terminals survive being unplugged live",
+  "Surge and ESD protection on every cable, inrush and live unplugging considered",
+  "Connectors on one long edge, indicators visible"
+ ],
+ "traps": [
+  "Single-ended logic signal between cards using the trunk minus as reference",
+  "Fixed identical power-up delay on every card, so all start together",
+  "Overcurrent trip set below the start current, or so high that a jam cooks the roller",
+  "Dead card reading as zone clear"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-motor-dc-servo-bldc-09",
+ "left_open": [
+  "signalling scheme over two cores",
+  "stagger method",
+  "protection device",
+  "microcontroller or logic",
+  "how jam detection and reset work"
+ ],
+ "arithmetic": [
+  "20 x 0.75 m = 15 m",
+  "10 x 5 A = 50 A against 30 A; nine running plus one starting = 23 A; eight running plus two starting = 26 A",
+  "2 A squared x 30 mohm = 0.12 W and 5 A gives 0.75 W for 0.5 s, so no heatsink",
+  "If the trunk is 10 mm2: 7.5 m for ten zones is 13 mohm per core, about 0.13 V drop with 20 A spread evenly; the 2 V shift comes from thin taps, terminals and starts, and is a design figure",
+  "Roller currents are design assumptions within the usual class for 24 V motorised rollers"
+ ]
+}

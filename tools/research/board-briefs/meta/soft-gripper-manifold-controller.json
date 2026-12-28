@@ -1,0 +1,68 @@
+{
+ "slug": "soft-gripper-manifold-controller",
+ "title": "Pneumatic control board for a four-finger soft gripper",
+ "domain": "robotics",
+ "summary": "Manifold-mounted USB controller for a four-finger soft gripper: eight hold-reduced valves, two pumps and six pressure sensors plugged straight into a printed air manifold.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/179845-flowio-platform/details",
+   "what": "open soft-robot pneumatic platform: valves on a common manifold channel, inflation and vacuum pumps, pressure hold and passive release, -26 to +30 psi, up to 3.2 L/min"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Soft_robotics",
+   "what": "fluidic elastomer actuators; valves let a pneumatic actuator hold its shape with no further air"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "sensor-placement",
+  "mechanical-constraint",
+  "mixed-signal",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "Air passages fix the sensor row and flat mounting face, so valve kick, pump noise, coil heat and board bending all act on the pressure sensors directly.",
+ "size_class": "M",
+ "est_parts": 118,
+ "est_layers": 4,
+ "voltages": "12 V in, 24 V survivable; 5 V sensors if needed; 3.3 V logic; USB 5 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Pull-in then reduced hold current per valve, with hold power around a tenth of full power",
+  "Fast, contained flyback path for each valve and pump rated for the clamped voltage at 24 V fault or with the input cut off",
+  "Input protection for reverse polarity and sustained 24 V",
+  "Staggered or soft-started pumps so 5 A is not exceeded",
+  "Independent watchdog that removes valve and pump drive in under 0.5 s when commands or firmware stop",
+  "Six sensors in one line at 20 mm pitch, ports toward the manifold, no tall parts on the mating face between them",
+  "Screws placed to clamp near the ports without bending across the sensors",
+  "Sensor supply and reference filtered from valve and pump return current; ratiometric reading if analog",
+  "USB power for logic without back-feeding 12 V or the laptop"
+ ],
+ "traps": [
+  "Treating normally open and normally closed valves alike so a hang leaves a finger inflated",
+  "Hold PWM edges or frequency aliasing into the 100 Hz readings",
+  "Digital sensors that all share one fixed I2C address",
+  "Choosing sensors that only read positive gauge pressure"
+ ],
+ "length_band": "medium",
+ "idea_id": "robotics-12",
+ "left_open": [
+  "MCU",
+  "analog or digital sensors",
+  "hold-current method",
+  "watchdog scheme",
+  "mounting hole positions",
+  "valve and pump connectors",
+  "which board side carries the electronics"
+ ],
+ "arithmetic": [
+  "Valve 12 V x 0.17 A = 2.04 W; four held = 8.2 W; at one third current, coil loss is one ninth = 0.9 W total",
+  "All eight valves pulling in = 1.36 A; pumps 2 x 0.6 = 1.2 A; sum 2.56 A",
+  "One pump starting while the other runs and all valves pull in: 1.36 + 2.5 + 0.6 = 4.46 A, under 5 A; both starting = 6.36 A, over",
+  "Six ports at 20 mm pitch span 100 mm, fits in 150 mm",
+  "0.1 kPa in 150 kPa span = 1 part in 1500, needs 12 bits or more",
+  "Idea listed nine sensors; four chambers and two galleries need six"
+ ]
+}

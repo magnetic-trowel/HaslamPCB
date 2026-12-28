@@ -1,0 +1,64 @@
+{
+ "slug": "milliohm-esr-tweezers",
+ "title": "ESR tweezers for polymer capacitors, down to half a milliohm",
+ "domain": "src-reddit",
+ "summary": "Battery tweezer meter reading the resistive part of a capacitor's impedance at 100 kHz from 0.5 to 200 milliohm in circuit.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/esr-meter-with-a-very-low-measurement-range-of-0-5-m-to-500-m/",
+   "what": "Opened: analog design at 100 kHz, 10 mVpp, 33 milliohm loads, hand-wound transformer; readings of 1.8 milliohm for 820 uF and 1.2 milliohm for five in parallel; reader's note that 100 uF is 16 milliohm reactive"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "odd-outline",
+  "mechanical-constraint",
+  "mixed-signal",
+  "battery-charging"
+ ],
+ "distinct_because": "Resolving 0.2 milliohm of resistance under 16 milliohm of reactance needs sub-degree phase accuracy with a moving four-wire tip.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Force and sense conductors separate from both tips, with low mutual coupling between their loops",
+  "Phase-sensitive detection referenced to measured current, giving R and X",
+  "Phase error calibrated to well under 1 degree across tip opening",
+  "Input and drive protection for 25 V, 1000 uF either polarity without adding error or leakage",
+  "Current drive efficient enough for eight hours, with auto-off",
+  "Outline of 130 mm with narrow tip and usable grip, charger and display clear of the front end"
+ ],
+ "traps": [
+  "Reading impedance magnitude as ESR",
+  "Clamp diodes that rectify or shift phase at the sense input",
+  "Force current's magnetic field inducing voltage in the sense pair",
+  "Display or converter noise near 100 kHz harmonics",
+  "Deriving capacitance only from 100 kHz reactance, where a few nH of capacitor and tip inductance cancels a 1000 uF part"
+ ],
+ "length_band": "short",
+ "idea_id": "src-reddit-02",
+ "left_open": [
+  "drive topology",
+  "analog or sampled detection",
+  "MCU and display",
+  "cell size",
+  "protection method",
+  "moving-arm joint",
+  "how capacitance is measured"
+ ],
+ "arithmetic": [
+  "1/(2 pi 100 kHz 100 uF) = 15.9 milliohm; 1 nH = 0.63 milliohm",
+  "10 mVpp / 33.5 milliohm = 0.30 App; x 0.5 milliohm = 150 uVpp",
+  "0.2 milliohm error in 16 milliohm = 0.72 degree phase",
+  "200 milliohm: 10 mVpp/0.233 = 43 mApp, 8.6 mVpp",
+  "1000 uF at 25 V = 0.31 J",
+  "Example budget 50 mA x 8 h = 400 mAh cell",
+  "1000 uF = 1.6 milliohm and 2.5 nH = 1.6 milliohm at 100 kHz (series resonance), so rough capacitance needs a lower frequency or another method; 16 milliohm at 10 kHz"
+ ],
+ "notes": "Accuracy is limited to 100 uF and above so the phase requirement stays reachable with calibration. Parallel ceramics on a real board will still bias the in-circuit reading."
+}

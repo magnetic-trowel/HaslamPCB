@@ -1,0 +1,77 @@
+{
+ "slug": "phase-steered-oven-exciter-2450",
+ "title": "Four-channel phase-steered exciter for a 2.45 GHz research oven",
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-10",
+ "length_band": "long",
+ "summary": "Four coherent 2.40-2.50 GHz drive outputs with phase and level control, eight co-frequency power detectors and a microsecond hardware reflected-power trip for a solid-state oven.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ampleon.com/documents/data-sheet/BPC2425M9X2S250-1.pdf",
+   "what": "250 W 2.4-2.5 GHz pallet: 32.5 dB typical gain, ruggedness rated at VSWR 2:1"
+  },
+  {
+   "url": "https://www.ampleon.com/documents/data-sheet/BLP2425M10S250P.pdf",
+   "what": "250 W 2.45 GHz transistor: about 15 dB gain, 64 % efficiency, so a driver is needed ahead of it"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Microwave_oven",
+   "what": "Household oven band and uneven heating"
+  },
+  {
+   "url": "https://microwavejournal.com/articles/print/34902-ampleon-cost-optimized-250-w-ldmos-for-245-ghz-ism-applications-and-solid-state-cooking",
+   "what": "Solid-state cooking market, 2400-2500 MHz, 32 V supply"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "rf-2g4",
+  "thermal",
+  "safety-interlock",
+  "mixed-signal",
+  "ethernet"
+ ],
+ "distinct_because": "Transmit outputs and precision detectors share one frequency, so only physical isolation and thermal symmetry deliver the accuracy, with a protection path that bypasses software.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 4,
+ "voltages": "20-28 V in; 5 V RF; 3.3 V logic and low-noise rails",
+ "max_current_A": 0.75,
+ "named_parts": [],
+ "good_design_must": [
+  "One synthesizer with matched distribution to four channels, outputs muted until lock is confirmed",
+  "At least 60 dB isolation from outputs to detector inputs, 40 dB between outputs, by shielding, spacing and supply decoupling",
+  "Hardware comparator and latch per channel driving an RF switch or equivalent, 5 us total including detector response and any filter",
+  "Trip thresholds default safe before firmware sets them; a hung MCU cannot clear or mask the latch",
+  "Fail-safe door loops and amplifier enables: open wire, unplugged cable or no power means off",
+  "50 ohm controlled-impedance RF lines with equal length and similar thermal surroundings across channels",
+  "Input attenuation or limiting so +15 dBm is harmless while -20 to +4 dBm stays in the detector's accurate range",
+  "Dissipation of about 10 W taken to the mounting plate, regulators away from phase-critical parts"
+ ],
+ "traps": [
+  "Relying on the MCU ADC loop to shut down on reflected power",
+  "Choosing a phase shifter whose guaranteed band stops below 2.4 GHz",
+  "A detector filter slow enough to break the 5 us limit",
+  "Common LO or bias supply coupling one channel into another"
+ ],
+ "left_open": [
+  "phase and level method",
+  "synthesizer and detector parts",
+  "MCU and Ethernet interface",
+  "shield can arrangement",
+  "dielectric and layer count",
+  "supply architecture",
+  "door loop voltage"
+ ],
+ "arithmetic": [
+  "250 W = 54 dBm; 54 - 32 dB gain = +22 dBm drive",
+  "54 dBm - 50 dB coupler = +4 dBm; 1 W = 30 dBm gives -20 dBm",
+  "VSWR 2:1: gamma 0.333, 11.1 % of 250 W = 27.8 W, -5.6 dBm at the detector; trip range 10-100 W = -10 to 0 dBm",
+  "1 dB amplitude error needs a coherent interferer at -18.3 dBc: -38.3 dBm, i.e. 60.3 dB below +22 dBm",
+  "40 dB isolation with 20 dB level difference gives -20 dB relative, 5.7 degree worst-case pull at the lowest level; 0.6 degree at equal levels",
+  "Free-space wavelength 122 mm; about 67 mm on FR-4 microstrip, 5.4 degrees per mm",
+  "RF drive +22 dBm = 0.16 W per channel; drivers about 1 W each, modulators about 1 W each, rest 3-5 W: 11-13 W against 15 W; 15 W at 20 V = 0.75 A",
+  "JLCPCB lookup: ADL5375 (400 MHz-6 GHz), LMX2572, ADL5513 and MAX2871 in stock; PE44820 only listed 1.7-2.2 GHz"
+ ]
+}

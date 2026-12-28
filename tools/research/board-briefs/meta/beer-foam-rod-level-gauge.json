@@ -1,0 +1,75 @@
+{
+ "slug": "beer-foam-rod-level-gauge",
+ "title": "Rod gauge that finds the beer under the foam",
+ "domain": "sensors-specialty",
+ "idea_id": "sensors-specialty-20",
+ "length_band": "short",
+ "summary": "Single-rod guided-wave (TDR) level gauge for foaming fermenters, with a stretched echo trace for teaching, 4-20 mA and USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Time-domain_reflectometer",
+   "what": "TDR level measurement along a metal rod"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Level_sensor",
+   "what": "Foam and vapour defeat ultrasonic gauges; guided-wave radar as the alternative"
+  },
+  {
+   "url": "https://www.isa.org/web/acom/article/understanding-guided-wave-radar-level-sensors",
+   "what": "Guided wave radar is less sensitive to foam than non-contact types; mounted from the top with the probe clear of the wall"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "clock-jitter",
+  "mixed-signal",
+  "surge-esd",
+  "industrial-24v",
+  "isolation-signal"
+ ],
+ "distinct_because": "Picosecond equivalent-time sampling of a badly mismatched open rod, where a few-percent foam echo and a strong liquid echo must both be found next to a huge launch reflection.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V, 3.3 V and an isolated loop supply",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Launched edge about 200 ps or faster, with matched 50 ohm source so re-reflections are absorbed",
+  "Equivalent-time sampling with timebase drift and jitter well below 33 ps after averaging",
+  "A reference echo (fitting or rod end) used to cancel temperature drift",
+  "ESD protection at the coax whose capacitance does not spoil the edge, plus a DC bleed for the rod",
+  "Isolation such that tank, panel and laptop earths do not form a loop through the measurement",
+  "Fitting echo mapped or subtracted, with an explicit full state in the blind zone",
+  "4-20 mA stage with compliance for 500 ohm plus line",
+  "Total consumption within 100 mA at 24 V"
+ ],
+ "traps": [
+  "Ordinary TVS on the pulse output loading the edge",
+  "Treating the foam as air and claiming 5 mm through it",
+  "Switching regulator ripple modulating the sampling ramp or offset clock",
+  "BNC shell quietly defeating the isolation"
+ ],
+ "left_open": [
+  "edge generator",
+  "sampler type and time-stretch method",
+  "timebase",
+  "processor and converter",
+  "isolation boundary placement",
+  "fault current on the loop output",
+  "BNC amplitude and trigger scheme",
+  "coax connector",
+  "board size"
+ ],
+ "arithmetic": [
+  "Round trip in air 6.67 ps/mm: 5 mm = 33 ps, 1 m = 6.7 ns",
+  "150 mm of foam at permittivity 1.2 looks 150 x (1.095 - 1) = 14 mm longer, hence the 15 mm figure (permittivity is an estimate)",
+  "Foam-top reflection (1 - 1.095)/(1 + 1.095) = -4.5 %; beer at permittivity about 80: (1 - 8.9)/(1 + 8.9) = -80 %",
+  "Fitting: (250 - 50)/(250 + 50) = +67 %",
+  "150 mm of coax at 5 ns/m = 0.75 ns one way, 1.5 ns for a re-reflection, equal to 225 mm of level",
+  "Edge 200 ps = 30 mm of round trip, consistent with a 100 mm blind zone",
+  "20 mA x 500 ohm = 10 V, within a 24 V supply; total power 2.4 W",
+  "Relative to the launched pulse, two-way transmission through the fitting is 1.667 x 0.333 = 0.556, so beer returns about 45 % and the foam top about 2.5 %"
+ ]
+}

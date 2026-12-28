@@ -1,0 +1,72 @@
+{
+ "slug": "two-wire-31v-string-light-driver",
+ "title": "Smart driver for two-wire 31 V string lights",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-03",
+ "length_band": "terse",
+ "summary": "Hardware-timed bipolar driver for two reverse-polarity two-wire LED strings at 31 V, with asynchronous PWM brightness inputs and a 3.3 V supply for the controller.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://community.home-assistant.io/t/h-bridge-2-wire-fairy-light-controller/633484",
+   "what": "Opened: people replacing two-wire string controllers, original bricks 12 W, flicker reports, off-the-shelf unit limited to 31-33 V 8.4 W"
+  },
+  {
+   "url": "https://esphome.io/components/light/hbridge.html",
+   "what": "Opened: software-switched H-bridge light may glitch when other tasks run"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8870.pdf",
+   "what": "Opened: a 6.5-45 V integrated bridge exists, so 31 V drive is feasible with ordinary parts"
+  },
+  {
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+   "what": "Opened: 3.3 V supply should deliver 500 mA or more"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "inductive-load",
+  "level-shifting",
+  "power-buck",
+  "long-cable"
+ ],
+ "distinct_because": "Polarity timing is free-running hardware while brightness arrives as unsynchronised PWM, so the two must be reconciled without beating or shoot-through.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "31 V in (up to about 33 V); 3.3 V out",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "On-board oscillator alternates polarity well above visible flicker with guaranteed non-overlap",
+  "Brightness PWM converted or resynchronised to the polarity cycle so no low beat frequency reaches the LEDs",
+  "No combination of stuck, floating or fast-changing inputs can turn on both switches of a bridge leg",
+  "Inputs pulled to dark when the controller is absent",
+  "Separate short-circuit protection per string that leaves the other running",
+  "Bridge parts rated above 33 V with margin for cable inductance and a hot-plugged brick",
+  "Switching converter for 3.3 V rather than a linear drop from 31 V",
+  "Equal A and B timing so the two LED sets match"
+ ],
+ "traps": [
+  "ANDing 1 kHz PWM with an unrelated polarity clock",
+  "Using the inputs directly as bridge direction pins",
+  "Linear regulator dissipating up to 14 W",
+  "One shared current limit, or per-string limits too slow or too high for a 1 A brick, so one short darkens both strings"
+ ],
+ "left_open": [
+  "alternation frequency",
+  "integrated bridge or discrete transistors",
+  "how PWM is turned into synchronised duty",
+  "one or two bridges",
+  "automatic retry or latched short protection",
+  "connectors and how the string plug is reused"
+ ],
+ "arithmetic": [
+  "12 W / 31 V = 0.39 A, enough for only one string at full",
+  "Two strings: 0.8 A x 31 V = 24.8 W; plus 1.65 W / 0.8 = 2.1 W for 3.3 V; 27 W of 31 W",
+  "Linear 3.3 V: (31 - 3.3) x 0.5 = 13.9 W at full load, unacceptable",
+  "Bridge loss at 0.6 ohm total: 0.4^2 x 0.6 = 0.1 W per string",
+  "1 kHz PWM gated by, say, a 495 Hz alternation gives a beat at 1000 - 2 x 495 = 10 Hz"
+ ]
+}

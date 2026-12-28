@@ -1,0 +1,75 @@
+{
+ "slug": "zero-flux-clamp-scope-probe",
+ "title": "DC to 2 MHz clamp-on current probe for a school electronics club",
+ "domain": "probes-adapters",
+ "idea_id": "probes-adapters-08",
+ "length_band": "short",
+ "summary": "Closed-loop compensated clamp probe electronics, DC to 2 MHz, 30 A, 100 mV/A, running from a 500 mA scope USB port.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/tag/current-probe/",
+   "what": "cheap clamps limited to 200 kHz, 800 kHz and 2 MHz USB-powered models, compensation winding explained"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv401.pdf",
+   "what": "function set of a closed-loop conditioner: H-bridge compensation drive, degauss, error flag, 2 MHz amplifier"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv411.pdf",
+   "what": "Hall version: spinning-current excitation, 250 mA bridge, 200 kHz system bandwidth, so not a drop-in answer here"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "inductive-load",
+  "odd-outline",
+  "sensor-placement",
+  "mixed-signal"
+ ],
+ "distinct_because": "One winding is a transformer above about 1 kHz and a DC actuator below it, and the two must blend flat to half a decibel while 300 mA comes out of a 500 mA port.",
+ "size_class": "M",
+ "est_parts": 75,
+ "voltages": "4.5-5.25 V USB; bridge drive or split rails chosen by designer",
+ "max_current_A": 0.5,
+ "good_design_must": [
+  "Bipolar 300 mA continuous drive at 4.5 V input without exceeding 500 mA from USB, plus a small negative rail (or equivalent) so the ground-referenced output can swing +/-3 V",
+  "Loop compensation matched to the L/R corner of 0.4 mH and winding plus shunt resistance",
+  "Shunt and difference amplifier flat past 2 MHz, sensed across the shunt itself, with shunt inductance accounted for",
+  "Amplifier stable into an inductive winding and presenting low impedance above crossover",
+  "Decaying bipolar degauss drive, followed by auto-zero with the jaw empty",
+  "Overrange detection from the drive running out of voltage or current",
+  "Field sensor signal kept apart from drive current and converter ripple",
+  "Pickup from the fast-switching wire handled at the winding and front end"
+ ],
+ "traps": [
+  "250 mA integrated drivers fall short of 30 A with 100 turns",
+  "Splitting USB into two rails with an inefficient converter breaks the 500 mA limit",
+  "Peaking or a dip at crossover",
+  "Forgetting that BNC ground is USB ground, so a 5 V single-supply output cannot reach -3 V"
+ ],
+ "left_open": [
+  "field sensor type",
+  "bridge or split-rail drive",
+  "shunt value",
+  "degauss waveform",
+  "auto-zero method without firmware",
+  "USB inrush and suspend behaviour",
+  "layer count"
+ ],
+ "arithmetic": [
+  "30 A / 100 turns = 300 mA",
+  "Corner: (1.5 + about 1.5 ohm) / (2 pi x 0.4 mH) = 1.2 kHz",
+  "Gap-only inductance: u0 x 60 mm2 / 2 mm x 100^2 = 0.38 mH, consistent with the stated 0.4 mH",
+  "10 mA over a 2 mm gap = 6.3 uT, about 13 uV from an InSb element at 2 mV/mT",
+  "Winding drop 0.45 V, dissipation 0.14 W",
+  "USB power 5 V x 0.5 A = 2.5 W; bridge drive takes 1.5 W, leaving 200 mA for everything else",
+  "30 A x 100 mV/A = 3.0 V out; 15 mA RMS noise = 1.5 mV RMS; 50 mA zero = 5 mV",
+  "Output swing 6 V peak to peak about scope ground, more than the 4.5 V supply: needs a negative rail for the output stage only",
+  "Noise: with a 1 ohm shunt 15 mA in the jaw is 150 uV RMS; over 3.1 MHz noise bandwidth that allows 85 nV/rtHz",
+  "Zero: 50 mA in the jaw is 31 uT in the gap, below the Earth field of about 50 uT, so the figure only makes sense with the probe held still"
+ ],
+ "est_layers": 4,
+ "named_parts": []
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "hot-accelerometer-charge-converter",
+ "title": "Two-wire charge converter for 600 °C accelerometers",
+ "domain": "thermal-extreme",
+ "idea_id": "thermal-extreme-21",
+ "length_band": "short",
+ "summary": "Differential charge-to-IEPE converter running from 4 mA that tolerates 100 kohm hot-sensor insulation.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://meggittdefense.com/wp-content/uploads/2025/02/1772M3.pdf",
+   "what": "Opened: commercial differential converter, 1 mV/pC, needs 8-16 mA, source >=10 kohm, 40 dB CMRR, 40 uV rms noise at 1 nF, -5 to 85 C"
+  },
+  {
+   "url": "https://pcb.com/ContentStore/MktgContent/Endevco/Datasheet/2771CM2_DS_082019.pdf",
+   "what": "Opened: single-ended converter at 4-20 mA for 650 C sensors, 10 kohm minimum source, 10 V pk-pk, bias 11.5-16 V"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Integrated_Electronics_Piezo-Electric",
+   "what": "Opened: 2-20 mA constant current, commonly 4 mA, 24-30 V compliance"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Charge_amplifier",
+   "what": "Opened: feedback capacitor sets gain; cable motion generates charge"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "high-impedance",
+  "long-cable",
+  "emi-sensitive",
+  "harsh-environment",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The source is a leaky, unbalanced 100 kohm at temperature and the entire balanced amplifier must live on under about 3 mA of a two-wire signal line.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "10-13 V bias on a 24-30 V compliance current source; internal rail about 5 V",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Balanced charge inputs with matched feedback capacitors (C0G or equivalent) and matched subtraction for 40 dB rejection",
+  "Choose amplifiers for low 1/f voltage noise, since noise gain into 100 kohm dominates at 5-10 Hz",
+  "Keep amplifier offset times DC noise gain from saturating the first stage when the source falls to 100 kohm unevenly",
+  "Total circuit current below about 3 mA so the output can still slew the coax from a 4 mA source",
+  "Output trough at bias minus 5 V still leaves the internal rail regulated",
+  "Input protection with low leakage that absorbs a charged sensor and cable",
+  "State one deliberate signal-return/tube/sheath scheme avoiding an engine-to-analyser ground loop",
+  "Fit 20 x 65 mm and 6 mm total height without massive parts"
+ ],
+ "traps": [
+  "Choosing a femtoamp op amp with high 1/f voltage noise",
+  "Internal rail collapsing on negative peaks",
+  "High-K feedback or coupling capacitors that are microphonic or drift",
+  "Direct-coupled gain amplifying offset once insulation drops"
+ ],
+ "left_open": [
+  "input topology and op amps",
+  "feedback resistor/T-network choice",
+  "internal supply reference method",
+  "grounding scheme",
+  "EMI filtering"
+ ],
+ "arithmetic": [
+  "500 g * 10 pC/g = 5000 pC = 5 V at 1 mV/pC",
+  "100 kohm at 873 K: current noise 0.69 pA/rtHz; integrated as charge above 5 Hz = 0.049 pC rms = 49 uV, one third of 150 uV; 150 uV = 15 mg",
+  "Bias 10-13 V with +/-5 V gives 5-18 V, below 24 V compliance with margin",
+  "30 m * 100 pF/m = 3 nF; 5 V peak at 10 kHz needs 0.94 mA, leaving about 3 mA for the circuit at 4 mA",
+  "5 % loss at 10 Hz allows a first-order corner no higher than 3.3 Hz: 1 nF feedback then needs at least 48 Mohm; DC noise gain with 100 kohm about 480, so 1 mV offset becomes 0.48 V",
+  "10 nV/rtHz over 100 kohm is 0.1 pA/rtHz, below the thermal noise; 5 nF total over 1 nF gives high-frequency noise gain about 5, about 5 uV rms",
+  "Dissipation at 10 mA * 13 V = 0.13 W"
+ ],
+ "notes": "Sensor values are engineering estimates in the range of commercial parts. The low-current differential case is a gap between the two datasheets opened, not a claim that no such product exists."
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "usb-quiet-12v-coax-antenna-feed",
+ "title": "USB-powered 12 V antenna feed that you can't hear",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-08",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "USB-C powered 5 V to 12 V, 120 mA coax feed passing 10 kHz-60 MHz with self-generated noise below 0.2 uV at the receiver port.",
+ "sources": [
+  {
+   "url": "https://sites.google.com/site/randomwok/Home/electronic-projects/aerials/mla-30-active-loop-noise-reduction",
+   "what": "Opened: boost regulator in a USB-fed bias tee puts noise over 0.1-5 MHz on the receiver port; passive tee on a linear supply up to about 50 dB quieter at 3 MHz"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "emi-source",
+  "emi-sensitive",
+  "rf-hf",
+  "low-noise-analog"
+ ],
+ "distinct_because": "A boost converter's fundamental and harmonics fall inside the passband of the sub-microvolt line it feeds, by both differential and USB-ground common-mode paths.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "4.5-5.25 V in; 12 V out",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Cascaded filtering and/or low-dropout post regulation giving roughly 90 dB or more from converter ripple to the receiver port",
+  "Common-mode treatment between USB ground/shield and coax ground",
+  "Feed inductance about 0.8 mH or more at 120 mA bias, built so self-resonances do not notch the band to 60 MHz",
+  "DC block with low reactance at 10 kHz, a bleed on the receiver side, and a clamp or slew limit so 12 V steps (hot-plug, coax short) do not couple through the block into the receiver",
+  "Current limit with acceptable dissipation in a continuous short, starting into several hundred microfarads",
+  "Total input below 500 mA at 4.5 V",
+  "CC pull-downs for USB-C 5 V",
+  "Low-capacitance surge/ESD protection on the antenna port",
+  "12 V rail noise at the feed point of order 10 nV/rtHz at 10 kHz, regulator noise included, because the feed inductance gives almost no attenuation there"
+ ],
+ "traps": [
+  "A single large choke that saturates at 120 mA or resonates below 60 MHz",
+  "A linear regulator that overheats in a week-long short",
+  "Boost converters without output disconnect pass 5 V straight into the short",
+  "Clean rail but unfiltered USB ground current on the coax screen",
+  "Pulse-skipping mode putting audio-rate and LF spurs in band",
+  "Assuming the DC block alone protects the receiver: a shorted antenna port puts a 12 V step straight through it"
+ ],
+ "left_open": [
+  "switching frequency",
+  "isolated or non-isolated converter",
+  "single or multiple feed inductors",
+  "post filter or linear regulator",
+  "protection method",
+  "board size"
+ ],
+ "arithmetic": [
+  "12 V x 120 mA = 1.44 W; with 0.5 V post drop 1.50 W; at 87 % boost efficiency 1.72 W = 383 mA at 4.5 V; an isolated supply at 75 % overall would take 445 mA, still under 500 mA",
+  "Shunt feed impedance across 25 ohm: 1 dB loss at X = 49 ohm, so about 0.78 mH at 10 kHz before the capacitor's share",
+  "0.2 uV rms in 50 ohm = 0.8 fW = -121 dBm; kTB in 1 kHz = -144 dBm, so it is measurable",
+  "10 mV converter ripple to 0.2 uV needs 94 dB",
+  "At 10 kHz, 0.8 mH (50 ohm) into 25 ohm passes 0.45 of the rail noise; 0.2 uV in 1 kHz = 6.3 nV/rtHz at the port, so the rail must be below about 14 nV/rtHz"
+ ]
+}

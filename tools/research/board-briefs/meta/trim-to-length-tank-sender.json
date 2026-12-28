@@ -1,0 +1,69 @@
+{
+ "slug": "trim-to-length-tank-sender",
+ "title": "Trim-to-length stick-on level sender for RV waste tanks",
+ "domain": "marine-rv",
+ "idea_id": "marine-rv-03",
+ "length_band": "short",
+ "summary": "Adhesive capacitive strip, sawable to length, that reads tank level through plastic and shares a two-wire power and data bus.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.rvgauge.com/",
+   "what": "Opened: external senders avoid sewage buildup errors, 1/4 inch accuracy, can be shortened or stacked, two-wire common bus, self-adhesive"
+  },
+  {
+   "url": "https://www.ti.com/lit/ug/tidu736a/tidu736a.pdf",
+   "what": "Opened: capacitive level reference design, 507 fF per cm through a 2 mm plastic wall, sensitivity to hand proximity"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/fdc1004.pdf",
+   "what": "Opened: capacitance converter excites at 25 kHz with 400 pF shield drive limit"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "odd-outline",
+  "sensor-placement",
+  "mechanical-constraint",
+  "long-cable",
+  "harsh-environment"
+ ],
+ "distinct_because": "The board is the sensor, must survive being sawn off, and must tell a conductive film from bulk liquid through a plastic wall.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "9-16 V two-wire bus with automotive transients; 3.3 V",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Electronics and all power conductors confined to the uncut end",
+  "Conductors crossing cut lines are electrode or guard lines whose shorting is tolerated or detected",
+  "Tens-of-MHz excitation, or phase or multi-frequency measurement, that separates a thin film from bulk liquid within the 12 mm limit",
+  "Guard or shield behind the electrodes and their feed lines against rain, hands and metal",
+  "Length detection or a no-PC setting after trimming",
+  "Reverse-polarity and transient protection on the pair",
+  "Bus signalling that lets four senders share the pair without a stuck unit pulling it down",
+  "Unobstructed flat tank face and parts under 4 mm"
+ ],
+ "traps": [
+  "Low-frequency capacitance converter that reads a residue film as liquid",
+  "Supply or bus conductors running the length of the strip and ending at a wet saw cut",
+  "Feed traces to far electrodes picking up level themselves",
+  "Assuming a flat rear reference when metal or rain is behind the strip"
+ ],
+ "left_open": [
+  "electrode pattern and count",
+  "capacitance measurement method and frequency",
+  "MCU",
+  "signalling and addressing",
+  "length setting",
+  "board thickness"
+ ],
+ "arithmetic": [
+  "Source design: 0.51 pF/cm through 2 mm; scaled to 6 mm wall about 0.17 pF/cm, so 0.1 pF per 6 mm",
+  "Film 0.1 mm at 0.2 S/m = 50 kohm per square; per cm of height, about 100 kohm of film path in series with 0.17-0.25 pF of wall: the film shows over 99.9 % of the full-tank capacitance at 25 kHz, 29-47 % at 10 MHz, 4-9 % at 30 MHz. 12 mm over a 300 mm film is 4 %, so capacitance at 10 MHz alone fails; it takes about 30 MHz, or using phase or several frequencies",
+  "4 senders x 2 mA = 8 mA on the pair",
+  "300 mm cut to 150 mm at 25 mm pitch gives seven possible lengths"
+ ],
+ "notes": "Film rejection figure is derived from an estimate, not measured; it is the ambitious part. A thicker film (about 0.5 mm) could not be promised."
+}

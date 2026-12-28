@@ -1,0 +1,68 @@
+{
+ "slug": "wire-chamber-preamp-card-32",
+ "title": "32-wire preamp card for a proportional chamber",
+ "domain": "src-stackexchange",
+ "idea_id": "src-stackexchange-01",
+ "length_band": "short",
+ "audience": "lab",
+ "summary": "Detector-mounted card with 32 high-voltage-coupled charge preamps, shaping and differential outputs for 10 fC wire chamber pulses.",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/692756/potential-issues-with-an-alternative-charge-amplifier-op-amp-circuit",
+   "what": "Read through the Stack Exchange API: about 10 fC over 10-100 ns, 2.5 mV on 4 pF, crowded on-detector preamps, stray capacitance concern, virtual-ground input reduces wire crosstalk"
+  },
+  {
+   "url": "https://pdg.lbl.gov/2023/reviews/rpp2023-rev-particle-detectors-accel.pdf",
+   "what": "Opened: wire chamber review, anode wire arrangement, capacitance and rates"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "fast-pulse",
+  "high-voltage",
+  "creepage",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Thirty-two femtocoulomb inputs sit on a 2.54 mm pitch next to their own 1.8 kV coupling parts and must survive sparks.",
+ "size_class": "XL",
+ "est_parts": 780,
+ "est_layers": 6,
+ "voltages": "+/-6 V in; +1.8 kV bias, 2.2 kV test",
+ "max_current_A": 0.7,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge-sensitive input per wire so wire capacitance does not set the gain",
+  "Coupling capacitors and feed resistors rated with margin above 2.2 kV, series resistors where one part's voltage rating is not enough",
+  "Creepage and slots or coating for 2.2 kV between bias copper and inputs or ground, with rounded high-voltage copper",
+  "Input protection that takes the 1.8 kV step energy with low capacitance and leakage",
+  "Shaping that returns within 5 % in 2 us",
+  "Output-to-input stray capacitance held to a few femtofarads by ordering, shielding or both",
+  "100 ohm differential drivers on two 34-way headers",
+  "Test pulse injection to odd and even groups",
+  "Total dissipation under 8 W, about 250 mW per channel"
+ ],
+ "traps": [
+  "Rating the bias resistors by power and ignoring voltage",
+  "Protection diodes whose capacitance dominates the noise",
+  "1808-size coupling parts that do not fit side by side at 2.54 mm pitch with clearance to low-voltage copper",
+  "Gain dependent on uncontrolled stray across the feedback capacitor",
+  "Filtered HV capacitors left charged with no bleed path"
+ ],
+ "left_open": [
+  "discrete or op-amp input stage",
+  "feedback capacitance and shaping",
+  "HV entry position",
+  "shield can and coating",
+  "safe discharge of the HV filter",
+  "supply filtering and regulation"
+ ],
+ "arithmetic": [
+  "10 fC on 4 pF = 2.5 mV",
+  "100 fC to 0.5 V = 5 mV/fC; 2 % of 10 fC is 0.2 fC against 50 mV output, so 4 fF of stray",
+  "ENC estimate: 5 nV/rtHz x 30 pF / sqrt(100 ns) = about 0.47 fC, so 1 fC rms is reachable and 0.5 fC takes care",
+  "32 pins at 2.54 mm span 78.7 mm, inside 120 mm; two shrouded 34-way 2.54 mm headers at about 51 mm each total 102 mm and fit side by side",
+  "1 nF x 1.8 kV = 1.8 uC and 1.6 mJ per spark; 1 nF 3 kV 1808 X7R parts are stocked at JLCPCB",
+  "8 W / 32 = 250 mW per channel; 8 W / 12 V = 0.67 A"
+ ]
+}

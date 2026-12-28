@@ -1,0 +1,20 @@
+{
+ "slug": "inline-servo-stall-guard",
+ "sound": 4,
+ "clear": 4,
+ "open": 4,
+ "interest": 4,
+ "difficulty": 2,
+ "rank": 1,
+ "blocking_questions": [],
+ "fixed": [
+  "simplified: dropped the later 8.4 V servos, the backwards-plug survival and the blocked control pulse",
+  "start burst now equals the 2.5 A stall current instead of 3 A; trip current left to the designer; timing tolerance stated; loss relaxed to 100 mV",
+  "meta: sums redone against an electronic fuse datasheet, fast-trip and short-retry traps added"
+ ],
+ "left": [
+  "a jammed servo with a small position error may chop its current, which can reset a simple overcurrent timer",
+  "the unpowered servo may still draw a little through its signal wire"
+ ],
+ "keep": true
+}

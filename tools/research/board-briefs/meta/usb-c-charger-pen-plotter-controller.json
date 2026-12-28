@@ -1,0 +1,75 @@
+{
+ "slug": "usb-c-charger-pen-plotter-controller",
+ "title": "Pen plotter controller that runs from one USB-C charger",
+ "domain": "easy-motor-steppers",
+ "idea_id": "easy-motor-steppers-02",
+ "length_band": "terse",
+ "summary": "ESP32 two-axis pen plotter controller with pen-lift servo, powered by a USB-C PD charger, with motors locked out until the charger grants 15 V or more.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.cnx-software.com/2024/06/14/esp32-based-cnc-controller-board-pen-plotters-lasers-fluidnc-open-source-firmware/",
+   "what": "Opened: ESP32 two-axis pen/laser board running FluidNC, needs a separate 12-30 V supply of 3 A minimum, RC servo connection"
+  },
+  {
+   "url": "https://evil-mad.github.io/EggBot/ebb.html",
+   "what": "Opened: plotter board command set with servo power timeout and motor supply voltage query"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/bdring/FluidNC/main/README.md",
+   "what": "Opened: FluidNC targets ESP32, configured by file over USB/serial or Wi-Fi, web UI"
+  },
+  {
+   "url": "https://www.ti.com/lit/wp/slyy109b/slyy109b.pdf",
+   "what": "Opened: USB PD power rules; 5, 9 and 15 V at up to 3 A for a 45 W source, 20 V above that"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "usb-fs",
+  "motor-drive",
+  "power-buck",
+  "inductive-load"
+ ],
+ "distinct_because": "The motor supply is negotiated and may never arrive, so the board must work, explain itself and keep motors off on 5 V alone.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "5 V default, 15 V (optionally 20 V) from USB-C PD; 5 V servo; 3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [
+  "ESP32",
+  "FluidNC firmware"
+ ],
+ "good_design_must": [
+  "PD sink that requests 15 V (20 V optional) and logic that runs at 5 V as well as at the negotiated voltage",
+  "Hardware gate on motor drivers from actual supply voltage, defaulting off during boot",
+  "Weak-charger light that works without firmware",
+  "Servo 5 V supply good for over 1 A, decoupled from logic so a stall does not brown out the ESP32",
+  "Separate data USB-C with its own CC terminations, and power-path blocking in both directions",
+  "Bulk capacitance on the motor supply for chopping and deceleration energy, respecting the USB-C sink inrush limit until the contract is made",
+  "Filtered limit inputs and an ESP32 antenna kept clear of copper and motor wiring",
+  "Driver heat spread for two motors held at standstill current with no fan"
+ ],
+ "traps": [
+  "Assuming the charger cable can also carry G-code",
+  "Servo fed from the logic regulator",
+  "5 V servo buck that drops out or misbehaves when only 5 V is present",
+  "Driver enable floating while the ESP32 boots"
+ ],
+ "left_open": [
+  "15 V only or 15 and 20 V",
+  "PD sink controller",
+  "stepper driver chips, soldered or modules",
+  "USB-serial bridge or ESP32 variant with native USB, subject to FluidNC support",
+  "whether the servo works on 5 V input",
+  "idle current reduction"
+ ],
+ "arithmetic": [
+  "Motor copper, assuming about 4 ohm per phase: 2 phases x 0.8^2 x 4 = 5.1 W each, 10.2 W for two",
+  "Servo stall 5 V x 1 A / 0.88 = 5.7 W; logic about 1.5 W peak; drivers about 2 W; total about 20 W plus mechanical, inside 45 W",
+  "45 W at 15 V = 3 A",
+  "Driver loss at about 0.35 ohm high plus low side: 2 x 0.64 x 0.35 = 0.45 W conduction, about 0.7-1 W each with switching",
+  "Pitch corrected: a wall charger is not a data host, so a second USB-C socket carries G-code"
+ ]
+}

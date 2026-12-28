@@ -1,0 +1,79 @@
+{
+ "slug": "z80-core-memory-1kbit",
+ "title": "A kilobit of real core memory for my Z80 trainer",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-01",
+ "length_band": "medium",
+ "summary": "128-byte magnetic core memory for a Z80 bus: bipolar 300 mA X/Y drive around a hand-threaded 32 x 32 plane, strobed sense amplifier, automatic write-back and temperature tracking.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "http://www.corememoryshield.com/report.html",
+   "what": "Measured surplus cores: 250-340 mA half-select window, 35 mV peak, above 20 mV for 600 ns, strobe 500-900 ns, transformer spikes"
+  },
+  {
+   "url": "https://sites.google.com/site/wayneholder/one-bit-ferrite-core-memory",
+   "what": "1 mm surplus cores flipped from 5 V through 10 ohm per line; sample taken about 1.2 us after the edge"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Magnetic-core_memory",
+   "what": "Destructive read, half-select noise summing on the sense wire, temperature sensitivity, shmoo testing"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "low-noise-analog",
+  "mixed-signal",
+  "matrix-routing",
+  "mechanical-constraint",
+  "retro-5v-bus"
+ ],
+ "distinct_because": "The storage element is a hand-threaded magnetic plane in the board's centre, with 64 bipolar current-driven lines and one 35 mV sense wire crossing all of them.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "12 V in; regulated drive rail; 5 V logic and analogue",
+ "max_current_A": 1,
+ "named_parts": [
+  "Z80 bus (customer's trainer)",
+  "1 mm surplus ferrite cores"
+ ],
+ "good_design_must": [
+  "Bipolar selection of 32 X and 32 Y lines with sneak paths blocked (diode-steered matrix or equivalent)",
+  "Current-regulated or accurately set drive near 300 mA per axis, trimmable, with adjustable slope from a sensor at the plane",
+  "Sense input accepts both polarities, rejects common-mode drive spikes and recovers before the strobe",
+  "Strobe delay adjustable over at least 0.5-1.2 us and threshold adjustable, each with a scope test point",
+  "Read-then-write-back sequencing for every bit, with WAIT held until the byte has been restored",
+  "Supply monitor blocks new cycles and inhibits drive at power-up and power-down; hold-up energy lets the cycle in progress finish",
+  "Hardware timeout limits drive pulse width independent of the sequencer",
+  "Bus interface stays harmless when the trainer or the board is unpowered",
+  "Decodes memory reads, writes and opcode fetches but ignores refresh cycles, and pulls WAIT low without fighting other drivers"
+ ],
+ "traps": [
+  "Drive return current sharing a path with the sense input",
+  "Finishing only the current bit and leaving the byte write half done at power loss",
+  "WAIT asserted too late for the Z80 to sample it",
+  "Threading pads with no thought to sense-wire direction, so half-select noise adds up instead of cancelling"
+ ],
+ "left_open": [
+  "driver topology and drive rail",
+  "sense amplifier circuit",
+  "sequencer technology",
+  "hold-up method",
+  "sense wire pattern and pad positions",
+  "board outline",
+  "layer count",
+  "whether the core area is an opening or bare board"
+ ],
+ "arithmetic": [
+  "32 x 32 = 1024 bits = 128 bytes; one sense wire gives one bit per core cycle, 8 cycles per byte",
+  "About 2 us read + 2 us write + 1-2 us recovery = 5-6 us per bit, 40-48 us per byte, inside 50 us",
+  "Half-selected cores per read: 31 + 31 = 62",
+  "Temperature: 25 K x 0.5 %/K = 12.5 % against a 250-340 mA window (about 31 % wide in total, -17/+13 % about 300 mA)",
+  "The 0.5 %/K slope is a customer estimate, not from a source; the brief asks for it to be trimmable",
+  "Drive power: 2 lines x 0.3 A x 12 V = 7.2 W while on, about 5 W at 70 % duty; 12 V 2 A = 24 W covers it",
+  "Hold-up: 0.6 A x 50 us = 30 uC, e.g. 100 uF drops 0.3 V",
+  "Pitch: 75 mm / 32 = 2.3 mm per line",
+  "Z80 at 4 MHz samples WAIT on the falling edge of T2, about when WR falls on a write, so WAIT must be decoded from MREQ and address, not WR"
+ ]
+}

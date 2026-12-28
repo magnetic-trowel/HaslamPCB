@@ -1,0 +1,71 @@
+{
+ "slug": "can-fd-eight-branch-active-star",
+ "title": "Eight-branch isolated active star for CAN FD",
+ "domain": "industrial-comms",
+ "summary": "DIN-rail hub giving each of eight CAN FD branches its own isolated, terminated transceiver and repeating dominant bits between them without latching, with automatic removal of stuck branches.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1463-q1.pdf",
+   "what": "SIC transceiver: loop delay max 190 ns, received bit 170-210 ns for a 200 ns bit, dominant timeout 1.2-3.8 ms, operation with unterminated stubs"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+   "what": "Digital isolator: propagation delay max 17 ns and pulse width distortion max 5.9 ns at 5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/slla270/slla270.pdf",
+   "what": "CAN physical layer: length against rate, stubs and loop delay"
+  }
+ ],
+ "challenges": [
+  "rs485-can",
+  "isolation-signal",
+  "power-isolated",
+  "emi-source",
+  "industrial-24v",
+  "surge-esd"
+ ],
+ "distinct_because": "The logic between ports has to tell its own echo from a real dominant bit within a 200 ns bit, across isolation, while eight isolated domains share one small board.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "18-32 V in with 60 V transients; isolated 5 V x8; 5 V, 3.3 V logic",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Per-branch echo state in the repeating logic, so arbitration between branches resolves and the hub never latches dominant",
+  "Port-to-port delay budget from datasheet maxima at or below 280 ns including both isolator crossings",
+  "Bit asymmetry budget at 2 and 5 Mbit/s including isolator pulse-width distortion, with the resulting sample point stated",
+  "Eight separate isolated supplies and bus grounds with barriers between neighbours as well as to the logic side",
+  "Stuck-dominant removal in under 1 ms and return after about 100 ms, in hardware or logic independent of the microcontroller",
+  "Transceiver inputs held recessive during power-up, configuration and microcontroller reset",
+  "Low-capacitance bus protection and 120 ohm termination at every branch",
+  "Common-mode noise control for the isolated converters: spread clocks, chokes, or low-capacitance transformers; input protected against 60 V spikes and reversal"
+ ],
+ "traps": [
+  "Wired-AND of all receivers driving all transmitters, which latches dominant on the first bit",
+  "Relying on the transceiver's own dominant timeout of 1.2-3.8 ms, which misses the 1 ms requirement",
+  "Routing the repeat path through microcontroller firmware",
+  "Counting isolation to the logic side only while adjacent branch copper is millimetres apart",
+  "5.08 mm pitch branch connectors, which cannot fit eight across the 160 mm edge"
+ ],
+ "length_band": "long",
+ "idea_id": "industrial-comms-12",
+ "left_open": [
+  "logic device (CPLD, FPGA or discrete)",
+  "integrated isolated transceivers or separate isolators",
+  "isolated supply topology",
+  "whether the hub retimes bits",
+  "how branch ringing is suppressed (signal-improvement transceivers are the natural answer)"
+ ],
+ "arithmetic": [
+  "Port to port: receive path + transmit path up to about 190 ns, two isolators 34 ns, logic about 30 ns = about 254 ns, under 280 ns",
+  "Round trip at 500 kbit/s: 2 x (node loop share 190 + 30 m cable 150 + hub 280) = 1240 ns, under the 1600 ns sample point; about 1310 ns with isolated nodes",
+  "5 Mbit/s: two transceiver loops at -30 ns each plus 12 ns isolator distortion shorten a 200 ns bit to about 128 ns worst case, below a 140 ns (70 %) sample point: hence the brief asks for the sum and allows a changed sample point",
+  "2 Mbit/s: 500 - 72 = 428 ns against a 350 ns sample point, positive margin",
+  "Eight drivers x 70 mA = 0.56 A at 5 V = 2.8 W; about 4-5 W from 24 V at 70 % plus logic, about 0.2 A",
+  "Longest legal dominant run at 500 kbit/s: 12 superposed error-flag bits = 24 us",
+  "Connector edge: eight 4-way plugs at 5.08 mm pitch need at least 8 x 20.3 = 163 mm and do not fit 160 mm; at 3.5-3.81 mm pitch they take about 8 x 16 = 128 mm, leaving roughly 4 mm between neighbours for the barrier"
+ ]
+}

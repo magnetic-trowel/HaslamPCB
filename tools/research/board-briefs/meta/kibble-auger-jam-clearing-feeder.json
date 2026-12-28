@@ -1,0 +1,70 @@
+{
+ "slug": "kibble-auger-jam-clearing-feeder",
+ "title": "Controller for a cat feeder that gets itself unstuck",
+ "domain": "easy-gadgets",
+ "idea_id": "easy-gadgets-07",
+ "length_band": "short",
+ "summary": "Pet feeder controller that detects and clears auger jams, counts portions from a shaft sensor and remembers the time and the turns served through a power cut.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/02/29/piano-feeder-gets-pets-playing-for-their-supper/",
+   "what": "Opened: feeder mechanism was the hardest part because such mechanisms tend to jam"
+  },
+  {
+   "url": "https://hackaday.com/2024/09/06/an-automatic-cat-feeder-built-with-a-4060-binary-counter/",
+   "what": "Opened: 12 V gearmotor drum feeder with lead-acid backup and a hall sensor marking each revolution"
+  },
+  {
+   "url": "https://hackaday.com/2020/05/14/piston-powered-pellet-pusher-for-peckish-pets/",
+   "what": "Opened: feeder that starts counting hours at power-up"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "inductive-load",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Current and shaft position must be read together to separate start, dense food and jam, with the shaft sensor cable running beside the motor wires.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "12 V adapter; 3.3 or 5 V logic; clock backup cell",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Bidirectional motor drive rated above 2 A stall with current limit and current measurement readable by the MCU",
+  "Current sensing that resolves 0.3, 0.6 and 2 A clearly, so firmware can ignore the 100 ms start and dense food",
+  "Shaft sensor input filtered and protected against motor-wire coupling, without losing a real pulse",
+  "Logic supply and MCU reset undisturbed by motor start, stall and reversal on the 12 V rail",
+  "Clock with a crystal of about 20 ppm and its own backup cell",
+  "Turns served kept in nonvolatile or clock-backed memory rated for the write count",
+  "Motor off by default at reset and with no firmware loaded",
+  "Display and buttons on the panel face, keyed connectors of different types along the bottom edge"
+ ],
+ "traps": [
+  "Counting the magnet twice after backing up",
+  "Reversing instantly and pumping the 12 V rail with no path to absorb it",
+  "Jam detection by missing pulse alone: a normal turn takes 6 s",
+  "Clock backup cell drained by feeding the whole logic rail"
+ ],
+ "left_open": [
+  "MCU",
+  "motor driver",
+  "current sensing method",
+  "sensor type",
+  "display type",
+  "clock and backup cell",
+  "where the turn count is stored",
+  "board size"
+ ],
+ "arithmetic": [
+  "Stall 12 V x 2 A = 24 W; adapter 3 A covers 2 A stall plus under 0.2 A of logic, display and buzzer",
+  "10 rpm = 6 s a turn, 24 s for a four-turn meal; a missing pulse alone is too slow for the one-second jam rule, so current is needed",
+  "Bridge of about 0.3 ohm: 1.2 W at 2 A but for a second at a time; 0.03 W at 0.3 A",
+  "Two minutes a month = 46 ppm; 20 ppm crystal plus temperature and load error fits",
+  "Turn count writes: 16 a day at most = 5840 a year, 17 years on 100,000-cycle EEPROM even at one address",
+  "Clock backup at 1-3 uA for a few days uses under 1 mAh"
+ ]
+}

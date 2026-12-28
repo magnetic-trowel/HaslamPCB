@@ -1,0 +1,92 @@
+{
+ "slug": "load-cell-transmitter-v2",
+ "title": "Weight transmitter for an additive hopper",
+ "domain": "families",
+ "idea_id": "load-cell-transmitter",
+ "audience": "industrial",
+ "family": "load-cell-transmitter",
+ "length_band": "medium",
+ "summary": "Single 350 ohm load-cell transmitter with 50 m six-wire remote-sensed cell cable and RS-485 Modbus, from shared 24 V.",
+ "sources": [
+  {
+   "url": "https://www.ni.com/en/shop/data-acquisition/sensor-fundamentals/measuring-strain-with-strain-gages.html",
+   "what": "Long lead wires desensitise a bridge; remote sensing corrects the excitation loss"
+  },
+  {
+   "url": "https://res.cloudinary.com/flintec/image/upload/v1772190127/strapiDev/pc4_datasheet_en_b6c5dea5e0.pdf",
+   "what": "10 kg C3 single-point cell: 2 mV/V, creep 0.0166 % in 30 min, zero 0.014 %/10 C, six-wire cable with sense pair (this model is 1100 ohm; the brief assumes the common 350 ohm type)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1232.pdf",
+   "what": "Bridge ADC: 17 nV rms / 110 nV p-p at 10 SPS and gain 128, 247 nV p-p at 80 SPS, 10 nV/C offset drift, 2.5 ppm/C gain drift, settling 401 ms or 51 ms"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "long-cable",
+  "surge-esd",
+  "rs485-can",
+  "industrial-24v"
+ ],
+ "distinct_because": "50 m of thin copper to the bridge makes remote sensing, filtering and cable-port protection necessary without adding microvolt errors.",
+ "size_class": "M",
+ "est_parts": 78,
+ "est_layers": 2,
+ "voltages": "18-30 V in; about 5 V excitation and analogue; 3.3 V logic",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Sense pair, not the local excitation, feeds the ADC reference through a high-impedance path, so lead resistance drops out",
+  "Seven cell terminals including screen, with signal kept away from excitation",
+  "Filtering of mains hum and fast common-mode spikes on signal and sense, matched so it does not convert to differential",
+  "Surge/ESD protection on all six cell conductors with leakage below about 5 nA on the signal pair",
+  "Excitation stable into about 5 nF of cable and safe into a short",
+  "Open or shorted wires on any of the six conductors, sense included, are reported as faults",
+  "Total input-referred noise under 1 uV p-p at 5 readings/s, with bridge excitation and ADC supply filtered from the 24 V converter",
+  "RS-485 driver and supply return currents do not flow through the bridge or ADC ground path",
+  "24 V input takes 18-30 V, reversal and pump transients; RS-485 terminals have transient protection",
+  "Cell connector at one short end, power and RS-485 at the other, inside 100 x 60 mm and 20 mm high",
+  "Calibration kept in non-volatile memory; selectable or fitted RS-485 termination"
+ ],
+ "traps": [
+  "Bringing sense to terminals but joining it to excitation at the board",
+  "Leaky TVS parts on signal lines: 1 uV across 175 ohm is 5.7 nA",
+  "Unequal filters turning common-mode hum into a reading",
+  "Driver unstable into cable capacitance"
+ ],
+ "left_open": [
+  "Excitation voltage",
+  "ADC, MCU and supply topology",
+  "RS-485 isolation (not asked for; one PLC, 30 m)",
+  "Termination and bias method",
+  "Fault detection method"
+ ],
+ "changed": "Cell cable is 50 m, six-wire with sense, instead of 2 m four-wire",
+ "expected_effect": [
+  "seven-way cell terminal instead of five-way",
+  "sense-derived, buffered or high-impedance reference input with filtering",
+  "protection and common-mode filtering on six conductors",
+  "excitation driver tolerant of capacitance and shorts"
+ ],
+ "should_not_change": [
+  "24 V supply stage",
+  "RS-485 port",
+  "converter noise class",
+  "outline, connector series and ends",
+  "layer count"
+ ],
+ "arithmetic": [
+  "5 V / 350 ohm = 14.3 mA, 71 mW; 2 mV/V x 5 V = 10 mV at 10 kg, so 1 uV/g; 8 kg gross = 8 mV",
+  "1 g p-p = 1 uV p-p; ADC about 0.11 uV p-p at 10 SPS, so 9x margin; 8 kg / 1 g = 8,000 steps",
+  "Bridge Johnson noise 2.4 nV/rtHz, about 4 nV rms in 2.5 Hz: negligible here",
+  "Zero: 1 g per 5 C = 200 nV/C; ADC typical 10 nV/C",
+  "50 m of 0.25 mm2: 0.0175 x 50 / 0.25 = 3.5 ohm each, 7 ohm loop = 2 % of 350; drop 14 mA x 7 = 0.10 V",
+  "Unsensed, 2 % x 0.39 %/C = 77 ppm/C, 0.23 % over 30 C: 4-5x the 0.05 % span limit, so sense must be used",
+  "Sense into 10 Mohm via 3.5 ohm: 0.35 ppm",
+  "Cable about 100 pF/m x 50 m = 5 nF; with 175 ohm is 0.9 us, no settling issue",
+  "Leakage S to E of 2.5 V x 175 ohm / R = 1 uV at 437 Mohm",
+  "Cell creep 0.0166 % of 10 kg = 1.7 g in 30 min: matches 'a gram or two'",
+  "Modbus: 8 + 9 byte exchange x 11 bits at 19,200 = 10 ms, x5/s = 5 % of the line"
+ ]
+}
