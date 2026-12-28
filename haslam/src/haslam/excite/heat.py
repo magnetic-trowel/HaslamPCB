@@ -31,6 +31,9 @@ R_on's temperature coefficient are flagged priors in the ledger; the intent file
 """
 from __future__ import annotations
 
+import math
+import re
+
 import numpy as np
 
 from haslam import materials as MAT
@@ -41,7 +44,7 @@ from .beliefs import Param, corners, intent_value, n_points
 
 T_MAX = {"ic": 125.0, "module": 85.0, "diode": 125.0, "transistor": 125.0, "inductor": 125.0,
          "capacitor": 105.0, "resistor": 125.0, "ferrite": 125.0, "led": 85.0, "connector": 85.0}
-V_F = (0.3, 0.4, 0.5)           # V, a small Schottky's forward drop (lo, typ, hi)
+V_F = (0.3, 0.4, 0.5)           # V, a small Schottky's forward drop (lo, typ, hi), where part_heat is given none
 R_ON = (0.03, 0.1, 0.3)         # ohm, an integrated switch's on-resistance without a datasheet value
 # parts that pass the power they draw on to another rail or a battery: what they draw is not their heat
 # (a charger's or regulator's own loss is its conversion loss, haslam.excite.dc's feeds)
@@ -185,9 +188,65 @@ def junction_param(bd, intent, ref):
                  f"parts.{ref}.theta_jc_bot_C_W, psi_jb_C_W or theta_jb_C_W")
 
 
-def params(bd, dcp, P, intent=None):
+DIODE_KINDS = {"schottky": ("Schottky",), "rectifier": ("PN",), "signal": ("PN",), "bridge": ("PN",), "zener": ("PN",), "tvs": ("PN",), "esd_array": ("PN",)}
+
+
+_MAKER = re.compile(r"(manufacturer|mfr\.?|mfg\.?|maker|brand)([ _]?name)?$", re.I)      # the footprint field that names a part's maker
+
+
+def forward_drop(ref, intent, text, amps, subtype=None, fields=None):
+    """Param heat:<ref>.V_f_V of a rectifying diode, at the current it carries: the intent file's parts.<ref>.V_f_V, else the library record its text
+    names (haslam.parts.board.forward_V), else the range over the records of its kind (kind_V): the kind the board's text tells
+    (haslam.circuit.roles' subtype), both kinds where it tells none. A drop that rests on an assumption, on several records or on a kind
+    is a prior, so the ledger asks for it. text, amps, fields: {ref: value and footprint name}, {ref: A}, {ref: footprint fields}: a field may name
+    the maker of the part, and the description its ratings."""
+    from haslam.parts import board as part_records
+    from .beliefs import intent_value, lookup
+    iv = intent_value(intent, "parts", ref, "V_f_V")
+    if iv:
+        return Param(f"heat:{ref}", "V_f_V", *iv, "V", "intent", "the intent file")
+    i = (amps or {}).get(ref) or None
+    at = f"forward drop at {f'the {i:.3g} A it carries' if i else 'its rated current'}"
+    name, own = (text or {}).get(ref, ""), (fields or {}).get(ref) or {}
+    v = lookup(name, i, next((str(x) for k, x in own.items() if x and _MAKER.match(k)), "")).get("vf_V")
+    if v:
+        open_ = "ASSUMED" in v[3] or "AMBIGUOUS" in v[3]
+        ask = f" (state parts.{ref}.V_f_V{' or its full part number' if 'AMBIGUOUS (variant)' in v[3] else ' or its maker and full part number' if 'AMBIGUOUS (maker)' in v[3] else ''})" if open_ else ""
+        return Param(f"heat:{ref}", "V_f_V", *v[:3], "V", "prior" if open_ else "part_table", f"{at}{ask}: {v[3]}")
+    kinds = DIODE_KINDS.get(subtype, ("Schottky", "PN"))
+    says = part_records.stated(f"{name} {own.get('Description') or ''}")
+    got = [part_records.kind_V(k, i, **says) for k in kinds]
+    n = 2 if subtype == "bridge" else 1             # a bridge conducts through two of its diodes in series
+    return Param(f"heat:{ref}", "V_f_V", n * math.prod(g[0] for g in got) ** (1 / len(got)), n * min(g[1] for g in got), n * max(g[2] for g in got),
+                 "V", "prior", f"{at} (state parts.{ref}.V_f_V or its part number): ASSUMED: no record names it; the range over "
+                 + " and ".join(f"{g[3]} {k} record{'s' * (g[3] > 1)}" + f" of {g[4]}" * bool(g[4]) for k, g in zip(kinds, got)) + ("" if len(kinds) == 1 else ", as its text tells no kind"))
+
+
+def _subtype(bd, ref):
+    k = bd.part_kind.get(ref) or ()
+    return k[1] if len(k) > 1 else None
+
+
+def rectified_A(bd, dcp, cv):
+    """{diode ref: A} while it conducts, at a corner cv of the DC flow: the inductor current of the cell it rectifies, what a rail fed
+    through it draws."""
+    from . import dc as DC
+    out, inj = {}, None
+    for r, f in dcp.feeds.items():
+        if f["kind"] == "cell" and f["cell"]["rect"]:
+            i, ref = (cv.get(f["cell"]["src"]) or {}).get("I_A", 0.0), f["cell"]["rect"]
+        elif f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
+            inj = DC.injections(dcp, cv) if inj is None else inj
+            i, ref = DC._sign(dcp, r) * sum(inj.get(q, 0.0) for q in f.get("out") or []), f["ref"]
+        else:
+            continue
+        out[ref] = max(out.get(ref, 0.0), i)
+    return out
+
+
+def params(bd, dcp, P, intent=None, text=None, amps=None, fields=None):
     """The heat band's own parameters: ambient, surface cooling, rectifier drops, switches' R_on, every
-    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient."""
+    dissipating part's junction-to-pads R_jp, every controller's R_on temperature coefficient. text, amps, fields: forward_drop."""
     from .beliefs import intent_value
     out = []
     iv = intent_value(intent, "requirements", "thermal", "T_amb_C")
@@ -232,6 +291,10 @@ def params(bd, dcp, P, intent=None):
     for ref in sorted(r for r in hot if r):
         out.append(junction_param(bd, intent, ref))
     for f in dcp.feeds.values():
+        if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "diode":
+            drop = forward_drop(f["ref"], intent, text, amps, _subtype(bd, f["ref"]), fields)
+            if (drop.subject, drop.name) not in {(p.subject, p.name) for p in out}:
+                out.append(drop)
         if f["kind"] == "linear" and bd.part_kind.get(f["ref"], ("",))[0] == "transistor":
             t = f.get("ron") or ((*iv, "intent", "the intent file") if (iv := intent_value(intent, "parts", f["ref"], "R_on_ohm")) else None)
             out.append(Param(f"heat:{f['ref']}", "R_on_ohm", *t[:3], "ohm", *t[3:]) if t else
@@ -245,8 +308,7 @@ def params(bd, dcp, P, intent=None):
             continue
         c = f["cell"]
         if c["rect"]:
-            out.append(Param(f"heat:{c['rect']}", "V_f_V", V_F[1], V_F[0], V_F[2], "V", "prior",
-                             "rectifier forward drop (small Schottky class range)"))
+            out.append(forward_drop(c["rect"], intent, text, amps, _subtype(bd, c["rect"]), fields))
         have = {(p.subject, p.name) for p in out}
         for ref, t in sorted((c.get("ron") or {}).items()):
             # external switch FETs: each one's own on-resistance (haslam.excite.params.fet_on_resistance) and tempco
@@ -302,11 +364,20 @@ def switching_loss(V, IL, v):
     return V * IL * v.get("t_i_s", 3e-9) * f + edge * f
 
 
-def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evidence=None):
+def recorded_inputs(dcp, P, heat_params):
+    """{(subject or source, name)} of the loss inputs that are stated or recorded, not assumed: part_heat's efficiency cap leaves what they give alone."""
+    known = {(p.subject, p.name) for p in heat_params if p.source != "prior"}
+    for f in dcp.feeds.values():
+        for src in (f["cell"]["src"], f["cell"].get("src2")) if f["kind"] == "cell" else ():
+            known |= {(src, p.name) for p in (P.get(src) or {}).values() if p.source != "prior"}
+    return known
+
+
+def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, recorded=(), evidence=None):
     """{part ref: W} at one corner. cv: the DC band's corner (haslam.excite.dc); val: {(subject, name): value}
     of the heat parameters; inj: the DC flow's injections at this corner. losses: a dict that gets each
     part's loss alone (the heat without the loads' own consumption, which is the board's purpose, not a loss).
-    Optional evidence receives cell inputs and allocations before temperature feedback."""
+    recorded: recorded_inputs. Optional evidence receives cell inputs and allocations before temperature feedback."""
     from . import dc as DC
     out = {}
 
@@ -364,16 +435,27 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
                     evidence.append(dict(rail=r, source=c["src"], model="idle", vin_V=vin, iq_A=v["I_q_A"],
                                          allocated_W={c["ctrl"]: vin * v["I_q_A"]}))
                 continue
-            ron = v.get("R_on_ohm", val.get((f"heat:{c['ctrl']}", "R_on_ohm"), R_ON[1]))
+            src = c["src"]
+            ron_at = (src, "R_on_ohm") if "R_on_ohm" in v else (f"heat:{c['ctrl']}", "R_on_ohm")
+            ron = v.get("R_on_ohm", val.get(ron_at, R_ON[1]))
             # each switch conducts I_L at its own R_on: the cell's stated or tabled one (main switch R_on, synchronous
             # R_sync), else the external FET's own parameter, else the controller's (an integrated switch).
             # I_L^2 D and I_L^2 (1 - D) include both the average and the alternating part of the pulsed channel currents
             sws = switch_parts(c, D)
-            own = lambda ref: val.get((f"heat:{ref}", "R_on_ohm"), ron)
-            main_w = IL**2 * v.get("R_on_ohm", own(sws[0][0])) * D
-            sync_w = 0. if c["rect"] else IL**2 * v.get("R_sync_ohm", own(sws[-1][0])) * (1-D)
-            chan = [main_w + sync_w] if len(sws) == 1 else [main_w, sync_w]
-            cond = main_w + sync_w
+
+            def r_on(ref, key=None):
+                """(ohm, is it recorded): the cell's own value `key`, else the part's, else the main switch's."""
+                if key in v:
+                    return v[key], (src, key) in recorded
+                at = (f"heat:{ref}", "R_on_ohm")
+                return (val[at], at in recorded) if at in val else (ron, ron_at in recorded)
+            r_main, r_sync = r_on(sws[0][0], "R_on_ohm"), r_on(sws[-1][0], "R_sync_ohm")
+            legs = [IL ** 2 * r_main[0] * D, 0.0 if c["rect"] else IL ** 2 * r_sync[0] * (1 - D)]
+            fixed = [w * known for w, (_, known) in zip(legs, (r_main, r_sync))]      # W of recorded resistances, which no prior caps
+            chan = legs
+            if len(sws) == 1:
+                chan, fixed = [sum(legs)], [sum(fixed)]
+            cond = sum(chan)
             top = c.get("top") or c["cls"]
             I_out = CV.output_from_inductor(top, IL, D)
             vo = abs(dcp.volts.get(r) or 0.0) or None              # magnitudes: dcp.volts carries the rail's sign
@@ -419,29 +501,36 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
                     v = dict(cv.get(active) or {}, I_A=IL)
                     V = v.get("V_V", vo)
                 sws = switch_parts(c, min(max(v.get("D", 0.5), 0.02), 0.98), boosting)
-                chan = [2 * IL ** 2 * kc * own(ref) for ref, kc, _ in sws]
+                legs = [(2 * IL ** 2 * kc * r, known) for ref, kc, _ in sws for r, known in (r_on(ref),)]
+                chan, fixed = [w for w, _ in legs], [w * known for w, known in legs]
                 cond = sum(chan)
                 I_out = IL / max(1.0, DC._ratio(dcp, r, cv))
             w_c = cond + switching_loss(V, IL, v)
             w_r = val.get((f"heat:{c['rect']}", "V_f_V"), V_F[1]) * CV.rectifier_current(top, IL, D) if c["rect"] else 0.0
-            # a working converter: no more loss than the efficiency prior of a switching regulator without a cell
-            # model allows (haslam.excite.dc.ETA, its low end). The class priors' corners alone (C_sw 1.3 nF, a 48 V bus
-            # guessed for a 13.5 V input, 2 MHz) read 6 W in a 3.3 V, 0.35 A buck: 1332 C at its junction
+            # a working converter: the switches' assumed losses are held to what the efficiency prior of a switching regulator
+            # without a cell model allows (haslam.excite.dc.ETA, its low end). The class priors' corners alone (C_sw 1.3 nF, a 48 V
+            # bus guessed for a 13.5 V input, 2 MHz) read 6 W in a 3.3 V, 0.35 A buck: 1332 C at its junction. A loss that recorded
+            # values give stands, and so does the diode's V_f I: no guess there runs away, and a 1.2 V output with a 0.5 V diode is
+            # well below that efficiency (the cap took a quarter of an SS14's 0.49 W, and more at the high corner than at the typical)
             cap = (1 / DC.ETA[0] - 1) * vo * I_out if vo and I_out > 0 else None
-            k = min(1.0, cap / (w_c + w_r)) if cap is not None and w_c + w_r > 0 else 1.0
+            raw = cond, w_c - cond
+            k_s = all((active, q) in recorded for q in ("V_V", "t_i_s", "C_sw_F", "f_sw_Hz"))
+            guess = cond - sum(fixed) + (0.0 if k_s else raw[1])
+            k = min(1.0, cap / guess) if cap is not None and guess > 0 else 1.0
+            chan = [f + k * (w - f) for w, f in zip(chan, fixed)]
+            w_sw = raw[1] * (1.0 if k_s else k)
             # each switch takes its own conduction (the share of cond its on-time carries) and the main switch the
             # switching loss (it commutates; a synchronous FET turns on and off at its body diode's few hundred mV);
             # an integrated switch is the controller's. R_on(T) follows the part that conducts.
-            w_sw = w_c - cond
             alpha = val.get((f"heat:{c['ctrl']}", "R_on_tc_per_K"), R_ON_TC[1])
             allocated = {}
             for (ref, _, main), w in zip(sws, chan):
-                w_ = k * (w + (w_sw if main else 0.0))
+                w_ = w + (w_sw if main else 0.0)
                 allocated[ref] = allocated.get(ref, 0.0) + w_
                 add(ref, w_)
-                if tsens is not None and k * w > 0:
-                    tsens.setdefault(ref, []).append((k * w, val.get((f"heat:{ref}", "R_on_tc_per_K"), alpha), R_ON_T_REF_C))
-            add(c["rect"], k * w_r)
+                if tsens is not None and w > 0:
+                    tsens.setdefault(ref, []).append((w, val.get((f"heat:{ref}", "R_on_tc_per_K"), alpha), R_ON_T_REF_C))
+            add(c["rect"], w_r)
             if evidence is not None:
                 evidence.append(dict(rail=r, source=c["src"], active_source=active, model="switch",
                                      topology=c["cls"], controller=c["ctrl"], external_bridge=bool(c.get("ext")),
@@ -449,9 +538,9 @@ def part_heat(bd, dcp, cv, val, inj, ac_parts=None, losses=None, tsens=None, evi
                                      inductor_A=IL, primary_duty=D, swing_V=abs(V), f_sw_Hz=v.get("f_sw_Hz", 1e6),
                                      t_i_s=v.get("t_i_s", 3e-9), C_sw_F=v.get("C_sw_F"),
                                      fallback_t_v_s=None if "C_sw_F" in v else v.get("t_v_s", 1e-9),
-                                     R_on_ohm=v.get("R_on_ohm", own(sws[0][0])), alpha_per_K=alpha, reference_C=R_ON_T_REF_C,
-                                     raw_conduction_W=cond, raw_switching_W=w_sw, raw_rectifier_W=w_r,
-                                     cap_W=cap, scale=k, rectifier=c["rect"], rectifier_W=k*w_r,
+                                     R_on_ohm=v.get("R_on_ohm", r_on(sws[0][0])[0]), alpha_per_K=alpha, reference_C=R_ON_T_REF_C,
+                                     raw_conduction_W=raw[0], raw_switching_W=raw[1], raw_rectifier_W=w_r,
+                                     cap_W=cap, scale=k, rectifier=c["rect"], rectifier_W=w_r,
                                      allocated_W=allocated))
             continue
         # the current it delivers into its rail: on a rail below ground the feed's output pads take current out of
@@ -787,7 +876,6 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
     from . import dc as DC
     from . import harm as HA
     t0 = time.time()
-    hp = params(bd, dcp, P, intent)
     for feed in dcp.feeds.values():
         if feed["kind"] != "cell":
             continue
@@ -799,10 +887,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         elif "R_sync" not in P.get(cell["src"], {}):
             notes.append(f"{cell['src']}: no separate synchronous R_on in the thermal ledger; "
                          "assumed equal to the main switch for conduction heat")
-    for p in hp if ledger is not None else []:
-        ledger.add(p)
     ncp = n_points(n_corners)
-    hc = corners(hp, n=n_corners, seed=seed + 2)
     own = corners(dcp.params, n=n_corners, seed=seed + 1) if dcp.params else [{} for _ in range(ncp)]
     # a package's thermal time constant is seconds: its temperature follows the sustained draw, not a
     # radio's transmit burst or a boot peak, so the loads' currents sit at their typical point here (the
@@ -838,10 +923,14 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
                 cell_out[f["cell"]["src2"]] = cell_out[f["cell"]["src"]]
     idle = idle_cells(bd, cell_out)
     nlp = noload_params(dcp, idle, intent)
-    for p in nlp if ledger is not None else []:
-        ledger.add(p)
     nlc = corners(nlp, n=n_corners, seed=seed + 3) if nlp else [{}] * ncp   # own samples: the others stay as they were
     cvs, ac_scale = cell_points(dcp, srcs, cps, own, cell_out, nlc, idle, P)
+    hp = params(bd, dcp, P, intent, {fp.ref: f"{fp.value} {fp.lib_id}" for fp in b.footprints}, rectified_A(bd, dcp, cvs[0]),
+                {fp.ref: fp.fields for fp in b.footprints})
+    for p in hp + nlp if ledger is not None else []:
+        ledger.add(p)
+    hc = corners(hp, n=n_corners, seed=seed + 2)
+    known = recorded_inputs(dcp, P, hp)
     # what a series part leaves its loads, and the most they may draw, follow from the same resistance as its loss
     cvs = [{**cv, **{(f"heat:{q}", "R_on_ohm"): hc[c][f"heat:{q}", "R_on_ohm"] for f in dcp.feeds.values() for q in f.get("ohms") or ()
                      if (f"heat:{q}", "R_on_ohm") in hc[c]}} for c, cv in enumerate(cvs)]
@@ -945,7 +1034,7 @@ def evaluate(bm, b, bd, dcp, P, net_dc, op_dc, cps, srcs, n_corners, seed, tot, 
         lc, ts = {}, {}
         start = len(records)
         heat = part_heat(bd, dcp, cvs[c], val, injs[c], {k: v[c] for k, v in (ac_parts or {}).items()}, losses=lc,
-                         tsens=ts, evidence=records if evidence_out is not None else None)
+                         tsens=ts, recorded=known, evidence=records if evidence_out is not None else None)
         for row in records[start:]:
             row["corner"] = c
         # the lumped parts' own DC loss at their pads (part_heat leaves inductors, ferrites and resistors
