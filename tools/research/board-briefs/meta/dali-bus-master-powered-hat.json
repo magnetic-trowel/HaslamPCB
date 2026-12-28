@@ -1,0 +1,77 @@
+{
+ "slug": "dali-bus-master-powered-hat",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-13",
+ "length_band": "short",
+ "summary": "Raspberry Pi HAT that masters a 30-driver DALI bus and supplies its current-limited 16 V, with the bus insulated from the Pi.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://datasheet.sic-components.com/AL-DALI-HAT.pdf",
+   "what": "commercial DALI HAT with on-board bus supply; not isolated, supply ground tied to bus"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/AppNotes/01465A.pdf",
+   "what": "DALI electrical basics: 9.5 to 22.5 V high, 250 mA limit, limiter response under 10 us, 2 mA per device, 416.67 us half-bit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Digital_Addressable_Lighting_Interface",
+   "what": "bus is FELV, basic insulation from mains and supplementary insulation to accessible parts; low 0 +/- 4.5 V, high 16 +/- 6.5 V"
+  },
+  {
+   "url": "https://github.com/davideloba/daliMaster_rpi",
+   "what": "hobby DALI HAT with bus supply from 24 V"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "ID EEPROM and reserved ID pins, header rules"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "long-cable",
+  "creepage",
+  "thermal"
+ ],
+ "distinct_because": "The bus supply is a fast current limiter that is shorted in normal operation and must survive a permanent short, with the whole bus side behind a safety barrier from the Pi.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "24 V in; 16 V bus; Pi 3.3 V",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "Raspberry Pi 4 or 5 (host)"
+ ],
+ "good_design_must": [
+  "Current limit above 80 mA and below 250 mA over tolerance and temperature, acting within 10 us of a short",
+  "Limiter survives a permanent short at 45 C ambient in a closed box, by copper and package or by a timed foldback that restarts by itself without breaking normal signalling",
+  "Signal couplers with a rated barrier and at least supplementary creepage and clearance for 230 V between the bus side (24 V input included) and everything tied to the Pi, header and mounting holes included",
+  "No copper, supply or ground link from the 24 V side to the Pi",
+  "Transmit pulls the bus below 4.5 V at the limiter's maximum current, with controlled edges, and is off at reset",
+  "Receiver threshold between 6.5 and 9.5 V",
+  "Bit timing handled in hardware or a microcontroller, not Linux user code",
+  "GPIO0 and GPIO1 left unconnected as no ID EEPROM is fitted; bus-fault state readable by the Pi"
+ ],
+ "traps": [
+  "Linear limiter sized for half duty burns about 3 W in a permanent short",
+  "Joining the 24 V ground to the Pi ground",
+  "Foldback that mistakes normal low signalling for a fault or never restarts",
+  "Optocoupler delay skew distorts Manchester half-bits"
+ ],
+ "left_open": [
+  "limiter circuit and current",
+  "fault policy",
+  "microcontroller or other hardware timing",
+  "couplers",
+  "which side the logic sits on"
+ ],
+ "arithmetic": [
+  "30 x 2 mA = 60 mA for drivers; 80 mA leaves 20 mA margin",
+  "Limiter set near 120 mA: permanent short burns 24 V x 0.12 A = 2.9 W if linear; at the 250 mA ceiling it would be 6 W, so a low setting pays",
+  "Idle bus: (24 - 16) V x 60 mA = 0.5 W; during a message about half of 2.9 W = 1.4 W plus the idle share",
+  "Input at 0.12 A plus logic: under 0.15 A at 24 V, 3.5 W",
+  "150 m of 1.5 mm2: about 3.5 ohm loop x 0.12 A = 0.4 V, inside the 2 V DALI allows",
+  "Half-bit = 1 / 2400 s = 417 us; 10 us is 2.4 % of it"
+ ],
+ "title": "DALI master HAT with built-in bus supply"
+}

@@ -1,0 +1,75 @@
+{
+ "slug": "duplex-hf-exciter-linearising-receiver",
+ "title": "HF exciter and receiver that can listen to its own amplifier",
+ "domain": "gap-converters-dsp",
+ "summary": "Direct-sampling 1.8-54 MHz full-duplex transceiver core with a separate, well isolated feedback receiver for amplifier predistortion and gigabit Ethernet.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/softerhardware/Hermes-Lite2/wiki/PureSignal",
+   "what": "Opened: feedback levels from a real coupler (36 dB tap, +14 dBm at 100 W), attenuation range used by software, and relay leakage/strays alone being enough to activate the correction"
+  },
+  {
+   "url": "https://groups.google.com/g/hermes-lite/c/S39CWXGFmyE",
+   "what": "Opened: users fighting predistortion trouble; poor TX to feedback isolation named; narrow window of good feedback level"
+  },
+  {
+   "url": "https://groups.google.com/g/hermes-lite/c/03cl7KLlbqM",
+   "what": "Opened: a dedicated receiver returns the samples sent to the DAC for comparison; users trying to rely on leakage as feedback"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-speed-adc",
+  "high-speed-dac",
+  "fpga-bga",
+  "ethernet",
+  "clock-jitter"
+ ],
+ "distinct_because": "Transmit output and a feedback receiver at the same frequency must be isolated by about 80 dB on one small board while both run from one clock and FPGA.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "11-15 V in; about 5 V, 3.3 V, 2.5 V, 1.8 V, 1.0-1.1 V, quiet analog rails",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Anti-alias filter flat to 54 MHz with strong rejection at 88-108 MHz (first image of 54 MHz is at 68.88 MHz), on receive, feedback and transmit paths",
+  "Feedback path with software attenuator and input protection rated for 1 W, on its own filtered supply and physically separated or shielded from the exciter output stage",
+  "One low-jitter 122.88 MHz-class oscillator distributed directly to ADCs and DAC, not through FPGA fabric or a frequency-synthesising PLL (a narrow loop steering that oscillator to the 10 MHz reference is fine)",
+  "Enough FPGA pins, multipliers and memory for the converter buses, at least 4 receive DDCs, one DUC and a gigabit MAC, plus configuration flash",
+  "Transmit driver able to deliver +20 dBm PEP with linear headroom into 50 ohm",
+  "Switchers synchronised, filtered or shielded so spurs do not fall in 1.8-54 MHz above the receiver noise",
+  "Keying output held off by hardware until the FPGA is configured",
+  "Surge/ESD protection on the antenna input that does not add intermodulation, reverse polarity protection on the DC input"
+ ],
+ "traps": [
+  "Sharing a dual ADC between main and feedback receivers without checking package crosstalk against the 60 dB requirement",
+  "Forgetting FM broadcast aliasing: 88-108 MHz folds to 14.9-34.9 MHz",
+  "Letting driver supply current modulate the feedback ADC or clock supply",
+  "Clipping diodes at the antenna input that generate intermodulation from strong broadcasters"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-converters-dsp-12",
+ "left_open": [
+  "converter parts and whether feedback shares a package",
+  "FPGA family and package",
+  "shield cans",
+  "preamp and driver topology",
+  "supply architecture",
+  "external reference locking method",
+  "length of the full-rate bursts and where they are buffered",
+  "RF connector type"
+ ],
+ "arithmetic": [
+  "122.88 - 108 = 14.88 MHz, 122.88 - 88 = 34.88 MHz: FM band aliases into HF; image of 54 MHz is 68.88 MHz, so the filter has a 54 to 68.88 MHz transition for images and 54 to 88 MHz for broadcast",
+  "Two 16-bit streams at 122.88 MS/s = 3.93 Gbit/s, cannot go raw over gigabit; 4 x 384 kS/s x 48 bit = 73.7 Mbit/s fits easily",
+  "100 mW = +20 dBm = 2.24 V rms, 6.3 Vpp in 50 ohm",
+  "Normal feedback level about 0 dBm at the ADC; 60 dB lower is -60 dBm, so exciter (+20 dBm) to feedback ADC isolation is about 80 dB",
+  "Assuming +10 dBm full scale and 77 dBFS SNR over 61.44 MHz: noise -145 dBm/Hz (NF 29 dB); a 20 dB, 4 dB NF preamp gives total NF about 10 dB, -137 dBm in 500 Hz, so -130 dBm leaves 7 dB margin",
+  "Estimated consumption: FPGA 3 W, converters 2 W, driver 2 W, PHY 0.7 W, clock/preamp 1 W, conversion loss 2 W = about 11 W, under 15 W",
+  "Feedback +20 dBm with 31 dB attenuation reaches -11 dBm; -10 dBm input with 0 dB attenuation is still usable near -10 dBm (20 dB below full scale, about 57 dB SNR over full Nyquist and far more after decimation)",
+  "Stock check: AD9744 class 14-bit DAC and KSZ9031 class PHY in stock at JLCPCB; most 16-bit 125 MS/s ADCs show zero, a quad LVDS AD9653-equivalent (LKAD9653-125) shows about 245, so ADCs may need global sourcing and the brief names none",
+  "110 dB in 500 Hz needs -137 dBc/Hz at 10 kHz offset; a -150 dBc/Hz 122.88 MHz oscillator clears it even at 54 MHz, where phase noise is a further 7 dB lower; the converter itself has about 128 dB from full scale to noise in 500 Hz"
+ ]
+}

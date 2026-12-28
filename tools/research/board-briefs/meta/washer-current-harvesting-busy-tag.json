@@ -1,0 +1,76 @@
+{
+ "slug": "washer-current-harvesting-busy-tag",
+ "title": "Self-powered busy tag for laundromat washers",
+ "domain": "src-small-business",
+ "idea_id": "src-small-business-10",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Battery-free Bluetooth LE tag that harvests from and measures with one SCT-013-000 split-core transformer on a washer supply conductor.",
+ "sources": [
+  {
+   "url": "https://docs.openenergymonitor.org/electricity-monitoring/ct-sensors/yhdc-sct-013-000-ct-sensor-report.html",
+   "what": "Opened: SCT-013-000 has no burden but an internal TVS, 0.504 mA at 1 A, saturates above about 140 A; phase errors about 4 deg at 22 ohm and nearly 8 deg at 120 ohm"
+  },
+  {
+   "url": "https://www.ti.com/lit/gpn/bq25570",
+   "what": "Opened: 600 mV typical (700 max) and 15 uW cold start, 100 mV running, 488 nA quiescent"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Current_transformer",
+   "what": "Opened: open-secondary hazard and core saturation limit"
+  },
+  {
+   "url": "https://www.whirlpool.com/content/dam/global/documents/201109/dimension-guide-CAM2742TQ-D-WH.pdf",
+   "what": "Search result only (fetch refused): commercial front loader 120 V, 9.8 A maximum rated, 15 A circuit"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "battery-ultra-low-power",
+  "rf-2g4",
+  "surge-esd",
+  "antenna-pcb"
+ ],
+ "distinct_because": "One inductive, current-driven winding is both the sub-milliwatt supply and the calibrated sensor, over a load range of nearly 1000:1.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "CT input, clamped; storage about 2-4 V",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "SCT-013-000"
+ ],
+ "good_design_must": [
+  "Permanent bidirectional clamp or shunt rated for repeated 20 mA secondary current, effective with storage full and electronics dead",
+  "Low-drop rectification or converter that cold starts at 2 A primary",
+  "Harvester loading matched to an inductive current source rather than shorting or overloading it",
+  "Measurement interval with harvesting disconnected into a known burden, with no open-secondary moment",
+  "Power gating so the MCU does not brown-out loop during cold start",
+  "Low-leakage storage sized for five minutes without input",
+  "PCB antenna clear of copper and the CT cable",
+  "Bench supply/programming input that cannot fight the harvester"
+ ],
+ "traps": [
+  "Clamp that works only when firmware runs",
+  "Taking current from the rectifier voltage while the store loads it",
+  "Electrolytic or supercapacitor leakage comparable to the harvested current",
+  "Radio start-up current collapsing the partly charged store"
+ ],
+ "left_open": [
+  "boost harvester or direct rectifier",
+  "storage type and voltage",
+  "radio SoC or module",
+  "sample timing",
+  "thresholds and calibration",
+  "jack mounting"
+ ],
+ "arithmetic": [
+  "2000:1: 2 A = 1 mA, 8 A = 4 mA, 40 A = 20 mA, 60 mA = 30 uA",
+  "From phase data (22 ohm 4 deg, 120 ohm 8 deg, 50 Hz): winding about 76 ohm, magnetising reactance about 1.4 kohm, 1.7 kohm at 60 Hz",
+  "Best real power I^2 X/2: 2 A 0.84 mW; 60 mA 0.75 uW; open-circuit at 2 A 1.7 V rms, 2.4 V peak, so 600 mV cold start is possible",
+  "Assume 0.4 mW usable and 50 % tumble duty: 3 min = 36 mJ",
+  "Five minutes from store: about 10 uW x 300 s = 3 mJ plus ten reports at 0.1 mJ = 4 mJ; 680 uF from 4 V to 2 V gives 4.1 mJ, so choose about 1 mF (8 mJ to charge, well inside 36 mJ)",
+  "Idea corrected: a clamp must enclose one conductor, so an adapter lead is needed",
+  "While the tub fills only valves draw current, so the three-minute start is counted from the first tumble"
+ ]
+}

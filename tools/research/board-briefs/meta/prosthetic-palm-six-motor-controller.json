@@ -1,0 +1,76 @@
+{
+ "slug": "prosthetic-palm-six-motor-controller",
+ "title": "Palm board for a six-motor prosthetic hand",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-12",
+ "length_band": "terse",
+ "summary": "Single in-palm board driving six brushed finger motors with current and position feedback, two muscle-sensor inputs and Bluetooth from a 2S pack.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Myoelectric_prosthesis",
+   "what": "muscle signals compared with a threshold drive the limb; battery serves motors and sensing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Electromyography",
+   "what": "surface EMG amplitudes from tens of microvolts to millivolts before amplification"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8212.pdf",
+   "what": "small H-bridge class: 1.65-11 V, 280 mohm total, 4 A overcurrent trip"
+  },
+  {
+   "url": "https://www.pololu.com/category/60/micro-metal-gearmotors",
+   "what": "small 6 V gearmotor stall currents 0.36 to 1.6 A; advice to run at 25 % of stall or less"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "thermal",
+  "odd-outline",
+  "mixed-signal",
+  "rf-2g4",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Six motors that stall as normal operation share a tiny sealed palm and one battery cable with low-level muscle command signals, creating a possible positive feedback path.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "6.0-8.4 V in; 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Per-motor current sensing accurate enough to resolve 0.3 A hold from 0.25 A run and 1.3 A stall",
+  "Muscle inputs referenced and filtered so 5 A returning in the shared battery cable does not appear as signal, for example differential sensing of the sensor ground",
+  "Drivers rated above 8.4 V plus regenerative rise, with motor voltage limited by PWM for 6 V motors",
+  "Bridges default off at reset through hardware pull-downs",
+  "Aggregate current limit of 5 A enforced across motors, not only per-channel",
+  "Efficient 3.3 V supply that rides through battery sag during motor start",
+  "2.4 GHz antenna at an edge, clear of battery, motor leads and copper",
+  "Connector exits match top edge, cut corner and wrist, all under 9 mm total"
+ ],
+ "traps": [
+  "Cable ground drop from motor current read as a muscle squeeze",
+  "Relying on the driver overcurrent trip (about 4 A) as grip limiting",
+  "Antenna shadowed by the motors or wiring",
+  "Two-sided assembly exceeding the 9 mm height"
+ ],
+ "left_open": [
+  "MCU or radio module",
+  "driver arrangement and current-sense method",
+  "PWM frequency",
+  "how the muscle signal is kept clean",
+  "supply topology",
+  "connector families",
+  "ADC resolution",
+  "left- and right-hand variants (same board flipped or mirrored)",
+  "programming and debug access"
+ ],
+ "arithmetic": [
+  "six running 6*0.25 = 1.5 A; six stalled 7.8 A, so a 5 A cap must be actively managed",
+  "stall at 8.4 V unlimited: 1.3*8.4/6 = 1.8 A",
+  "bridge at about 0.4 ohm hot: 1.3 A gives 0.68 W each, 4 W for six; at 0.3 A 0.036 W each, 0.22 W for six",
+  "hold budget 0.22 W bridges + about 0.4 W MCU/radio and supply loss = 0.6 W, below 1 W",
+  "5 A in 25 cm of 0.5 mm2 wire (about 9 mohm) = 43 mV plus contacts, comparable with a 100 mV squeeze"
+ ]
+}

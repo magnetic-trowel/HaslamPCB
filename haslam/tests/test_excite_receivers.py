@@ -158,3 +158,93 @@ def test_filtered_peak_of_one_harmonic():
 def test_capacitive_spike_lasts_the_edge_and_the_node_decay():
     assert rx_gain(None, 1e-9, 1e-7) == 1.0
     assert rx_gain(1e5, 1e-9, 1e-7) == pytest.approx(1 - math.exp(-2 * math.pi * 1e5 * 1.01e-7))
+
+
+def _amp(value, sub, fn="IN+", cls="sense", facts=None, bus="", ohms=None, out="OUT"):
+    """U1's input receiver. bus: a further pin's name; ohms: {resistor: ohm} from its OUT pin to ground."""
+    ohms = ohms or {}
+    brief = {"parts": {"u": {"ref": "U1", "value": value, "lib_id": ""}, **{r: dict(ref=r, kind="resistor", attrs={"ohms": x}) for r, x in ohms.items()}}}
+    intent = {"parts": {"U1": {"pins": {fn: facts}}}} if facts else {}
+    bd = _bd(fn, sub, "SIG")
+    bd.pin_fn.update({"U1.1": out, **({"U1.9": bus} if bus else {})})
+    bd.pads_of = {"ISENSE": ["U1.1"] + [f"{r}.1" for r in ohms], "GND": [f"{r}.2" for r in ohms]}
+    bd.net_of = {t: n for n, ts in bd.pads_of.items() for t in ts}
+    return RX.build(Ledger(), _obs("SIG", cls), bd, brief, {}, intent, lambda r: None, lambda r: None)
+
+
+@pytest.mark.parametrize("value, sub, f, source", [
+    ("INA282AIDR", "current_sense", (10e3, 10e3, 10e3), "part_table"),
+    ("INA240A2PWR", "current_sense", (400e3, 400e3, 400e3), "part_table"),
+    ("INA219AIDCNR", "current_sense", (0.442946 / 532e-6, 0.442946 / 532e-6, 0.442946 / 84e-6), "part_table"),   # one conversion's average
+    ("LMV358IDR", "opamp", (1e6, 1e6, 1e6), "part_table"),              # its gain-bandwidth product
+])
+def test_an_amplifiers_recorded_bandwidth_is_its_inputs_pole(value, sub, f, source):
+    r = _amp(value, sub)
+    assert r.kind == "amplifier" and (r.f_rx.typ, r.f_rx.lo, r.f_rx.hi) == pytest.approx(f) and r.f_rx.source == source
+
+
+@pytest.mark.parametrize("value, bus, lo, typ, hi", [("LMP8640", "", 1e3, 1e5, 1e6), ("INA2XX monitor", "SDA", 10, 1e3, 1e4)])
+def test_an_unknown_current_sense_amplifier_gets_the_range_of_its_own_kind_assumed(value, bus, lo, typ, hi):
+    """Analog amplifiers pass some 200 kHz, power monitors, which average over a conversion, some 400 Hz: a bus pin tells them apart."""
+    r = _amp(value, "current_sense", bus=bus)
+    assert r.f_rx.source == "prior" and "f_bw_Hz" in r.f_rx.basis and ("power monitors" in r.f_rx.basis) == bool(bus)
+    assert lo < r.f_rx.lo < r.f_rx.typ < r.f_rx.hi and (r.f_rx.typ > typ and r.f_rx.hi > hi if not bus else r.f_rx.typ < typ and r.f_rx.hi < hi)
+    assert _amp(value, "current_sense", facts={"f_bw_Hz": 5e4}).f_rx.source == "intent"
+    assert _amp(value, "current_sense", fn="").f_rx is not None            # an unnamed pin on the shunt
+    assert _amp(value, "current_sense", fn="", cls="analog").f_rx is None  # an unnamed pin elsewhere may be anything
+
+
+def test_the_assumed_ranges_are_the_records():
+    from haslam.parts import board as PB
+    bw = {r["mpn"]: r["params"] for r in PB.records().values() if r["class"] == "ic"}
+    for monitor, key in ((False, "bandwidth_kHz"), (True, "conversion_time_us")):
+        typ, lo, hi, n = PB.sense_bandwidth(monitor)
+        assert n == len([p for p in bw.values() if key in p and "bandwidth_load_kohm" not in p]) > 5 and lo < typ < hi
+
+
+@pytest.mark.parametrize("value, ohms, f, source", [
+    ("INA169NA/3K", {"R1": 10e3}, (440e3,) * 3, "part_table"), ("INA139", {"R1": 100e3, "R2": 100e3}, (88e3,) * 3, "part_table"),
+    ("INA138", {"R1": 1e3}, (4e6,) * 3, "part_table"),                  # the sheet's 800 kHz holds at 5 kohm, it is no limit
+    ("INA168", {}, (160e3, 32e3, 800e3), "prior")])
+def test_a_current_output_amplifiers_bandwidth_follows_the_boards_load_resistor(value, ohms, f, source):
+    r = _amp(value, "current_sense", ohms=ohms)
+    kicad = _amp(value, "current_sense", fn="+", ohms=ohms, out="")          # KiCad's symbol: inputs + and -, the output unnamed
+    assert (kicad.f_rx.typ, kicad.f_rx.source) == (r.f_rx.typ, source)
+    assert (r.f_rx.typ, r.f_rx.lo, r.f_rx.hi) == pytest.approx(f) and r.f_rx.source == source
+    assert "load resistor" in r.f_rx.basis
+
+
+@pytest.mark.parametrize("value", ["INA138NA/3K", "INA139", "INA168", "INA169"])
+def test_a_current_output_shunt_monitor_is_a_current_sense_amplifier(value):
+    from haslam.circuit import roles
+    first = lambda v: next((k for k, rule in roles.IC_RULES if rule.search(v)), None)      # noqa: E731
+    assert first(value) == "current_sense" and first("INA128U") == "opamp"
+
+
+@pytest.mark.parametrize("value", ["INA300", "INA333AIDGKR", "INA326", "INA2126", "ACS712ELCTR-20A", "ACS70331"])
+def test_a_comparator_an_instrumentation_amplifier_and_a_hall_sensor_get_no_sense_amplifiers_range(value):
+    r = _amp(value, "current_sense")
+    assert r.f_rx is None and "f_bw_Hz" in r.basis and "sees the spike" in r.basis
+
+
+def test_a_converter_near_a_harmonic_of_a_monitors_sampling_rate_is_named():
+    from haslam.excite.beliefs import Param
+    fs = lambda lo, hi: Param("c", "f_sw_Hz", (lo + hi) / 2, lo, hi, "Hz", "part_table", "")       # noqa: E731
+    r = _amp("INA233AIDGSR", "current_sense")                          # 500 kHz +/- 10 %
+    assert RX.sampled(r, [("a", fs(200e3, 300e3)), ("b", fs(600e3, 800e3)), ("clk", None)]) == ""
+    for lo, hi in ((500e3, 500e3), (300e3, 460e3), (1e6, 1e6), (2.1e6, 2.3e6)):
+        assert "cell:x may switch at a harmonic" in RX.sampled(r, [("a", fs(2e5, 2e5)), ("cell:x", fs(lo, hi))])
+    assert RX.sampled(_amp("INA240", "current_sense"), [("c", fs(5e5, 5e5))]) == ""
+
+
+@pytest.mark.parametrize("value, sub", [("LM393", "opamp"), ("ADS1115", "adc_dac")])
+def test_a_comparator_and_an_adc_still_see_the_spike(value, sub):
+    assert _amp(value, sub).f_rx is None
+
+
+def test_far_above_the_pole_the_spikes_area_counts_not_its_peak():
+    """The same L I at a 2 ns and a 12 ns edge: six times the peak, the same output of a 10 kHz amplifier."""
+    r = _amp("INA282AIDR", "current_sense")
+    u = {t: HA.pair_u("victim", 1e-3, 0.0, 1e-9, dict(I_A=5.0, t_i_s=t, f_sw_Hz=3e5, D=0.5), rx=r.at())[1] for t in (2e-9, 12e-9)}
+    assert u[2e-9]["volts"] == pytest.approx(6 * u[12e-9]["volts"])
+    assert u[2e-9]["effect"] == pytest.approx(5e-9 * 2 * math.pi * 1e4, rel=1e-3) == pytest.approx(u[12e-9]["effect"], rel=1e-3)

@@ -1,0 +1,75 @@
+{
+ "slug": "haptic-sleeve-32-actuator-driver",
+ "title": "Driver board for a 32-actuator haptic forearm sleeve",
+ "domain": "health-assistive",
+ "summary": "Wearable single-cell board driving 32 linear resonant actuators with independent amplitude, frequency and phase from an on-board microphone.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv2605l.pdf",
+   "what": "Opened: single-channel LRA driver, fixed I2C address 0x5A, auto resonance tracking, 20.5 kHz output PWM"
+  },
+  {
+   "url": "https://www.vybronics.com/product/vg0832020l",
+   "what": "Opened: 8 mm coin LRA 1.8 V rms, 68 mA typical, 90 mA max, 235 Hz, rise 50 ms max, fall 80 ms max"
+  },
+  {
+   "url": "https://www.vybronics.com/linear-lra-vibration-motors",
+   "what": "Opened: LRAs are narrow-band, resonance varies unit to unit, auto-tracking advised"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Pacinian_corpuscle",
+   "what": "Opened: vibration receptors most sensitive near 250 Hz"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "dense-connector-pinout",
+  "inductive-load",
+  "battery-charging",
+  "audio-digital",
+  "mixed-signal"
+ ],
+ "distinct_because": "Sixty-four low-voltage AC load conductors with synchronised per-channel waveforms next to a microphone in the same frequency band.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "3.3-4.2 V cell; 5 V USB; 3.3 V or 1.8 V logic; actuator rail",
+ "max_current_A": 1.5,
+ "named_parts": [
+  "1.8 V, 235 Hz coin LRA (off-board load)"
+ ],
+ "good_design_must": [
+  "32 bipolar drives with synchronous update and per-channel frequency and phase",
+  "Drive headroom for overdrive and braking at low cell voltage",
+  "Per-channel or multiplexed back-EMF or current sensing for resonance, open and short detection",
+  "Total power limiter plus hardware watchdog or timeout that turns outputs off",
+  "Logic rail that holds through a 1.5 A burst at 3.3 V cell voltage",
+  "Microphone placed and supplied away from output return currents, with acoustic port and gasket area",
+  "Four tail connectors on the long edges with mating cycles stated and room to route 64 conductors",
+  "Charging and body-worn drive kept mutually exclusive (USB is never connected while worn); cell protection"
+ ],
+ "traps": [
+  "Single-channel haptic driver chips that all share one fixed bus address",
+  "Return currents at 200-300 Hz shared with the microphone supply",
+  "Assuming 5 ms updates give 5 ms tactile response",
+  "Resetting on simultaneous starts"
+ ],
+ "length_band": "medium",
+ "idea_id": "health-assistive-10",
+ "left_open": [
+  "output stage architecture",
+  "processor or FPGA",
+  "boost rail or direct from cell",
+  "sensing method",
+  "tail connectors",
+  "charge current"
+ ],
+ "arithmetic": [
+  "32 x 1.8 V x 68 mA = 3.92 W; at 85 % and 3.3 V = 1.40 A, at 3.7 V = 1.25 A",
+  "20 % average: 0.78/0.85 + 0.35 W processing = 1.27 W; 3.7 Wh x 0.9 / 1.27 = 2.6 h, above 2 h goal",
+  "1.8 V rms sine peak 2.55 V, below 3.3 V cell, so rated drive is possible without boost",
+  "32 x 2 = 64 conductors, four tails of 16"
+ ],
+ "notes": "Different frequencies per channel make fixed relative phase meaningless; the brief limits the timing requirement to channels sharing a frequency. DRV2605L (about 9000) and DRV8837 (about 140000) in JLCPCB stock show feasibility; neither is prescribed."
+}

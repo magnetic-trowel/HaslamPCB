@@ -1,0 +1,109 @@
+{
+ "slug": "usb-powered-class-d-amp-v2",
+ "title": "USB speaker amplifier for music practice rooms (with FM radio)",
+ "domain": "families",
+ "summary": "Stereo USB audio class-D amplifier, 2 x 2 W from 5 V USB-C, with an FM tuner on the same board.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/PAM8406.pdf",
+   "what": "5 V stereo class-D: 2.55 W per channel into 4 ohm at 1 % THD from 5 V, 87 % efficient at 4 ohm; sets what 5 V can deliver"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf",
+   "what": "5 V class-D with digital input: 25 uV output noise, about 0.02 % THD+N, 3.2 W into 4 ohm at 10 % THD; shows the noise and distortion targets are reachable from 5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm2706c.pdf",
+   "what": "USB audio DAC: bus-powered from 4.35-5.25 V, 100/500 mA power declaration, suspend flag, 32/44.1/48 kHz 16 bit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "USB current classes (500 mA, 1.5 A, 3 A at 5 V), inrush limit, and the PD power rules that place 20 V on supplies above 45 W"
+  },
+  {
+   "url": "https://www.skyworksinc.com/-/media/Skyworks/SL/documents/public/data-sheets/Si4704-05-D60.pdf",
+   "what": "FM tuner covering 76-108 MHz: 2.2 uV EMF typical sensitivity for 26 dB (S+N)/N, about 10-20 mA supply"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "usb-fs",
+  "rf-subghz",
+  "emi-sensitive",
+  "emi-source",
+  "mixed-signal"
+ ],
+ "distinct_because": "A microvolt FM front end must work centimetres from a class-D stage, whose harmonics, like those of the USB clock, land in its band.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "4.6-5.5 V in; 5 V bridge, 3.3 V logic/analog",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "USB-C sink presents Rd on both CC pins and reads the advertised current, so power is limited on 500 mA sources",
+  "Capacitance seen by VBUS at attach respects the USB inrush limit (about 10 uF) while bulk capacitance for the bridges is brought up softly",
+  "Audio and logic supplies are filtered or regulated separately from the bridge supply so 1 kHz USB frame noise and load steps do not reach the audio",
+  "Both outputs are bridge-tied, floating, and filtered at the board edge for 2 m unshielded leads",
+  "Bridge decoupling sits at the amplifier supply pins and its return current does not cross the DAC or volume circuit",
+  "USB D+/D- are routed as a short 90 ohm differential pair with ESD protection at the socket",
+  "Amplifier is held muted through power-up, enumeration, suspend and unplug",
+  "USB socket mid rear edge with speaker terminals either side; knob at the left end of the front edge, LED mid front edge; within 90 x 45 mm; three buttons beside the LED",
+  "Tuner and aerial connection are at the right-hand end, separated from the bridge outputs, USB pair and crystals",
+  "Tuner supply is filtered from the 5 V bridge supply, and the reference clock is not a source of in-band harmonics",
+  "Radio works with VBUS present and no USB host"
+ ],
+ "traps": [
+  "Tying one speaker wire to ground on a bridge-tied output",
+  "Putting several hundred microfarads straight on VBUS so the computer port trips at plug-in",
+  "Assuming 1 A is always available and resetting the USB audio chip on a loud passage",
+  "Picking a 5 V amplifier on output power alone: a common one (PAM8406) is typically 100 uV A-weighted and 0.15 % THD, so it misses both audio targets",
+  "Running a high-impedance volume wiper past the switching outputs",
+  "12 MHz USB crystal harmonics at 96 and 108 MHz landing on stations",
+  "Speaker leads re-radiating the switching noise into the whip even when the board itself is quiet"
+ ],
+ "length_band": "medium",
+ "idea_id": "usb-powered-class-d-amp-v2",
+ "left_open": [
+  "USB audio chip or MCU",
+  "amplifier and digital or analog input",
+  "output filter type",
+  "potentiometer, encoder or digital volume",
+  "how power is limited on a weak port",
+  "FM tuner",
+  "aerial matching",
+  "shielding",
+  "controller"
+ ],
+ "arithmetic": [
+  "2 W into 4 ohm = 2.83 Vrms, 4.0 V peak, 1.0 A peak per channel; at 4.6 V the PAM8406 figure scales to 2.55 x (4.6/5)^2 = 2.16 W at 1 % THD, so 2 W is just met",
+  "Input: 4 W / 0.85 = 4.7 W plus 0.3 W electronics = 5.0 W; 1.0 A at 5 V, 1.09 A at 4.6 V; inside a 1.5 A source",
+  "500 mA port: 2.5 W - 0.3 W = 2.2 W x 0.85 / 2 = 0.93 W per channel continuous sine, so limiting is required",
+  "Hiss: 100 uV is 89 dB below 2.83 V; 86 dB at 1 m is 92 dB at 0.5 m, so hiss is about 3 dB SPL; 89 dB fits in 16 bit (98 dB)",
+  "Targets reachable at 5 V: MAX98357A class of part gives 25 uV and about 0.02 % THD+N; the PAM8406 (100 uV, 0.15 % typical) does not pass",
+  "Heat: about 1.0 W worst case; box about 200 cm2 at 10 W/m2K = 0.2 W/K, about 5 K rise, 40 C inside",
+  "Rear edge 90 mm: one USB-C 9 mm + two 2-way terminals 11 mm = 31 mm",
+  "Tuner about 20 mA and controller about 30 mA: 50 mA x 5 V = 0.25 W; total 5.25 W, 1.05 A at 5 V, 1.14 A at 4.6 V; still inside 1.5 A",
+  "75 cm is a quarter wave at 100 MHz",
+  "Tuner needs 2.2-3.5 uV EMF for 26 dB, so a 50 uV station leaves about 23-27 dB for noise added by the board",
+  "12 MHz x 8 = 96 MHz and x 9 = 108 MHz; a 400 kHz bridge puts a harmonic every 400 kHz through the band"
+ ],
+ "family": "usb-powered-class-d-amp",
+ "changed": "An FM radio is added. Dependent: runs from a charger with no computer, stays awake while the radio plays, source and tuning buttons, whip aerial at the right-hand end, and a reception requirement with the amplifier at full power.",
+ "expected_effect": [
+  "tuner with aerial matching and ESD protection at the right-hand end, away from bridges and USB",
+  "small MCU (or programmable USB audio MCU) for tuning and source selection",
+  "stronger output filtering and possibly a shield can over tuner or amplifier",
+  "clock and switching frequencies chosen with the FM band in mind",
+  "separate quiet supply for the tuner",
+  "three buttons at the front"
+ ],
+ "should_not_change": [
+  "USB-C input and power level",
+  "speaker terminals and USB on the rear edge",
+  "knob at the left end",
+  "board envelope",
+  "noise and distortion targets"
+ ]
+}

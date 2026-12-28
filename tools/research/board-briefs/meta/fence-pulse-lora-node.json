@@ -1,0 +1,75 @@
+{
+ "slug": "fence-pulse-lora-node",
+ "title": "Fence pulse monitor with long-range radio, one per paddock",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-07",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Battery LoRaWAN node that measures 1-12 kV electric fence pulses and reports faults for three years on one AA lithium cell.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Electric_fence",
+   "what": "Opened: about one pulse per second, no-load peaks above 10 kV, voltage falls as leakage rises, vegetation shorting"
+  },
+  {
+   "url": "https://cdn.standards.iteh.ai/samples/2975/6085cc0cfcf541aa9a82576e3a06ac83/IEC-60335-2-76-1997-AMD1-1999.pdf",
+   "what": "Search result only (download was not readable): impulse duration limit 10 ms into 500 ohm; measuring load at least 1 megohm and at most 100 pF"
+  },
+  {
+   "url": "https://environmentalbiophysics.org/tag/lightning-surge",
+   "what": "Opened: lightning's electromagnetic pulses and earth current transients damage field sensors"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32wle5jc.pdf",
+   "what": "Datasheet opened: 12-bit ADC at up to 2.5 Msps"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "creepage",
+  "fast-pulse",
+  "surge-esd",
+  "battery-ultra-low-power",
+  "rf-subghz"
+ ],
+ "distinct_because": "A 12 kV microsecond pulse measured against a poor earth by a circuit that averages under 70 uA and must never hang.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "3.6 V Li-SOCl2; 1-12 kV pulse input; 3.3 V or direct cell rail",
+ "max_current_A": 0.12,
+ "named_parts": [
+  "STM32WL family",
+  "AA lithium thionyl chloride cell"
+ ],
+ "good_design_must": [
+  "Divider of many series high-voltage parts, each within its pulse voltage rating with one shorted, 10 megohm or more total",
+  "Frequency-compensated divider so microsecond edges and the slower tail scale equally, with stray capacitance considered",
+  "Creepage of tens of millimetres from fence input to low-voltage circuits, slots or equivalent, valid for wet and dirty conditions",
+  "Surge clamp and series impedance at the low end of the divider, with surge current returned to the earth lead away from the MCU and radio, which leaves at the far end of the board",
+  "Handles negative swing without driving the ADC below ground",
+  "Reservoir (hybrid layer or large low-leakage capacitor) for the 100 mA radio burst from the Li-SOCl2 cell",
+  "Independent watchdog and brown-out handling that recovers without a visit",
+  "50 ohm RF path with matching and harmonic filter for 915 MHz, at the opposite end from the fence lead"
+ ],
+ "traps": [
+  "One or two ordinary chip resistors carrying 12 kV",
+  "Uncompensated high-value divider whose stray capacitance sets the reading",
+  "Clamp leakage or reservoir leakage that uses up the microamp budget or shifts accuracy at 60 °C",
+  "Running the cell directly into the transmitter after months of passivation"
+ ],
+ "left_open": [
+  "resistive, capacitive or mixed divider",
+  "comparator wake and direct ADC sampling versus peak hold",
+  "internal or external antenna",
+  "cell reservoir type",
+  "slots, potting or both"
+ ],
+ "arithmetic": [
+  "2.4 Ah x 0.8 / 26280 h = 73 uA allowance",
+  "Per pulse 2 ms at 5 mA = 10 uC, at 1 Hz 10 uA; sleep, RTC and comparator about 5 uA; hourly 100 mA x 0.5 s = 50 mC = 14 uA; total about 30 uA",
+  "1 MS/s x 0.5 ms = 500 samples; the STM32WL 12-bit ADC is specified to 2.5 MS/s (STM32WLE5 datasheet opened)",
+  "12 kV into 10 megohm = 1.2 mA, 14 W for 300 us = 4 mJ, small against a joule-class energiser",
+  "1 kV of 12 kV range on 12 bits = about 340 counts, 0.3 % resolution"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "rgbw-strip-mid-run-repeater",
+ "title": "Mid-run repeater for long RGBW strip",
+ "domain": "easy-interface-driver",
+ "summary": "Narrow isolated four-channel PWM repeater that drives the second half of a long 24 V RGBW strip from its own supply with matched low-end dimming.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/LED_strip_light",
+   "what": "read: 12/24 V constant-voltage strip is sensitive to voltage drop along long lengths fed from one point"
+  },
+  {
+   "url": "https://www.vishay.com/docs/84732/6n137.pdf",
+   "what": "read: fast optocoupler, 48/50 ns typical delays and 35 ns maximum pulse-width distortion, but needs a 4.5-5.5 V supply; shows the timing target is reachable"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "high-current",
+  "isolation-signal",
+  "thermal",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The key requirement is pulse-width fidelity from a floating, slowly recovering open-drain LED line across isolation, inside a 16 mm wide strip.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "20-24 V PWM input side; separate 24 V output side with a local gate and logic rail",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Turn-on and turn-off delays matched so pulse-width error stays under 0.3 us on all channels",
+  "Input threshold defined well away from the slow tail of the floating line and tolerant of 20-24 V",
+  "No conductive link between the two supplies, positives included",
+  "Outputs off with input unpowered and during local supply ramp",
+  "12 A positive path and terminals sized for 50 C ambient inside 16 mm width",
+  "Low-side switches with low loss at 3 A and gate slew controlled equally in both directions",
+  "Reverse supply protection that carries 12 A within the 2 W total"
+ ],
+ "traps": [
+  "General-purpose optocouplers with microseconds of turn-off storage time",
+  "A series diode for reverse protection that alone burns several watts at 12 A",
+  "Joining the positives because the strip is common-positive",
+  "Slowing the gate with one resistor so on and off delays differ"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-interface-driver-04",
+ "left_open": [
+  "isolator type",
+  "input side supply and threshold",
+  "switch and driver",
+  "reverse protection method",
+  "fusing",
+  "terminal type",
+  "edge rate"
+ ],
+ "arithmetic": [
+  "28.8 W/m x 10 m = 288 W; / 24 V = 12 A; / 4 = 3 A per colour",
+  "1 % at 1 kHz = 10 us; 0.3 us = 3 % brightness error at that level; at 2 kHz 1 % is 5 us and the error 6 %",
+  "Four switches at 15 mohm hot: 4 x 9 x 0.015 = 0.54 W",
+  "Reverse protection FET at 4 mohm: 144 x 0.004 = 0.58 W; Schottky at 0.5 V would be 6 W",
+  "Copper and terminals budget about 0.5 W, about 3.5 mohm at 12 A",
+  "2 W over 100 x 16 mm in still air (both faces, 10 W/m2K = 0.032 W/K) would rise about 60 K, so heat should go into the channel floor through an insulating pad",
+  "The idea gave 4 A per colour (38 W/m); reduced to 3 A to suit a 28.8 W/m strip"
+ ]
+}

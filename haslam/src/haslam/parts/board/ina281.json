@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INA281",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "INA281(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ina281.pdf",
+   "revision": "SBOSA29A – JUNE 2020 – REVISED NOVEMBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "19bdcf3979e64146aca95a3cd90a581ca6ca77d7fd1ca5a6811859f94c23c1d5"
+  }
+ ],
+ "params": {
+  "bandwidth_kHz": {
+   "min": 900,
+   "max": 1300,
+   "cond": "typical small-signal bandwidth by gain option: A1 and A2 1300, A3 1000, A4 and A5 900 kHz",
+   "src": "ds",
+   "loc": "p. 5, Electrical Characteristics"
+  }
+ }
+}

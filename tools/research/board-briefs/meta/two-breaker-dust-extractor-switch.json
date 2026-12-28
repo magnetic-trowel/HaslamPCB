@@ -1,0 +1,73 @@
+{
+ "slug": "two-breaker-dust-extractor-switch",
+ "title": "Dust extractor switch for a saw on a different breaker",
+ "domain": "workshop-tools",
+ "summary": "Mains box that senses a saw's current on one 120 V branch circuit and switches a 10 A dust extractor on another, with run-on and reinforced separation between circuits.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/07/09/solder-smarts-hands-free-fume-extractor-hack/",
+   "what": "automatic extractor start from monitored tool power draw"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Split-phase_electric_power",
+   "what": "120 V branches taken from either leg, 240 V between legs"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Inrush_current",
+   "what": "motors draw several times full-load current for the first cycles"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Current_clamp",
+   "what": "current transformer sensing of an AC conductor"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "high-current",
+  "inductive-load",
+  "through-hole",
+  "harsh-environment"
+ ],
+ "distinct_because": "Two unrelated mains circuits meet on one board with possibly 240 V between them, so the barrier runs through the sensing path rather than between mains and low voltage.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 2,
+ "voltages": "2 x 120 VAC on separate branches (up to 240 VAC between them); low-voltage control rail",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Saw and extractor circuits separated by reinforced insulation for 240 VAC, with creepage chosen for pollution degree 3 or an equivalent coating or slot measure",
+  "Neutrals kept separate; only protective earth common",
+  "Sensing element provides the barrier (insulated current transformer or equivalent) and its output is clamped for an 80 A surge",
+  "Trip level between about 0.3 and 1 A, working on phase-chopped current, with hysteresis",
+  "Control supply taken from one circuit only, and any user switch on that circuit insulated accordingly",
+  "Switching element rated for motor inrush, not only 10 A resistive, with suppression",
+  "12 A copper and terminals sized for under 30 C rise in an unvented box, or the conductor kept off the board",
+  "Power-up state in automatic is off, and the run-on timer does not fire at power-up"
+ ],
+ "traps": [
+  "Treating the two circuits as one 120 V system and using 120 V spacing",
+  "Joining neutrals to make the control supply easier",
+  "Relay chosen on its resistive rating welds on motor inrush",
+  "Threshold so low that soft-start standby current runs the extractor all day"
+ ],
+ "length_band": "medium",
+ "idea_id": "workshop-tools-13",
+ "left_open": [
+  "current sensor and whether the conductor crosses the board",
+  "relay, contactor or triac",
+  "timer circuit",
+  "control supply type and which circuit feeds it",
+  "fusing and surge protection",
+  "board outline"
+ ],
+ "arithmetic": [
+  "12 + 10 = 22 A against a 15 A breaker",
+  "120 V legs in antiphase: 240 V rms, 339 V peak between hots",
+  "Threshold window 30 mA to 2 A is 66:1; geometric middle about 0.25 A, practical range 0.3-1 A",
+  "80 A / 2 A = 40:1 sensor overload; with a 1000:1 transformer 2 mA to 80 mA secondary",
+  "12 A saw x 6-7 locked-rotor = 72-84 A; the standby, sander and surge currents are engineering estimates"
+ ]
+}

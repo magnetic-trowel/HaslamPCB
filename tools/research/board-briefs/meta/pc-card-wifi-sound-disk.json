@@ -1,0 +1,78 @@
+{
+ "slug": "pc-card-wifi-sound-disk",
+ "title": "One PC Card to replace three failing parts in 1990s laptops",
+ "domain": "gap-tiny-dense",
+ "summary": "Type II 16-bit PC Card presenting Wi-Fi networking, an ATA disk on microSD and stereo sound to 1990s laptops from the slot's 5 V.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/PC_Card",
+   "what": "85.6 x 54 mm, 5.0 mm Type II, 68 contacts, extended cards with an outer lump"
+  },
+  {
+   "url": "https://hackaday.com/2022/09/25/pi-pico-w-does-pcmcia-gets-this-ibm-pc110-online/",
+   "what": "microcontroller Wi-Fi card emulating NE2000, with a CPLD for multiplexing and level shifting; wish for sound and a smaller card"
+  },
+  {
+   "url": "https://www.farnell.com/datasheets/39782.pdf",
+   "what": "CompactFlash card manual, PC Card I/O mode timing: data 100 ns after IORD, 165 ns strobe, 70 ns address setup"
+  },
+  {
+   "url": "https://www.hackster.io/news/the-picopcmcia-packs-everything-you-could-ever-need-into-your-vintage-portable-s-pcmcia-slot-2cc7a10d2b6b",
+   "what": "search result only, from the idea notes: single-slot network, sound and storage card"
+  }
+ ],
+ "challenges": [
+  "retro-5v-bus",
+  "level-shifting",
+  "mechanical-constraint",
+  "double-sided",
+  "dense-connector-pinout",
+  "rf-2g4"
+ ],
+ "distinct_because": "A full 5 V parallel bus, radio and headphone output must fit within a 5 mm metal-lidded card with tight height on both faces.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 6,
+ "voltages": "4.75-5.25 V slot; 5 V USB; 3.3 V and core rail",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "RP2350"
+ ],
+ "good_design_must": [
+  "Level translation that tolerates 5 V inputs and stays high impedance while the 3.3 V rail is down",
+  "READY/busy and wait driven to safe states by hardware from power-on, before firmware runs",
+  "Wait asserted by logic or a dedicated I/O engine soon after the strobe (tens of ns), well inside the 100 ns read window",
+  "A signal count that closes: about 16 data, up to 26 address and a dozen control lines, plus peripherals, through multiplexing or programmable logic",
+  "Component heights checked per face against the 5.0 mm shell and thinner rails, on a thin board",
+  "Antenna in the outer extension, clear of lids and copper, using a certified module",
+  "Controlled inrush, and energy storage that holds peaks to about half an amp",
+  "Audio supply and output filtered against transmit bursts; USB and slot supplies unable to back-feed"
+ ],
+ "traps": [
+  "Antenna inside the metal shell",
+  "Assuming RP2350 5 V tolerance holds with its I/O supply off",
+  "3.5 mm jack placed in the 5 mm body",
+  "Relying on firmware to answer the first bus cycle"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-tiny-dense-03",
+ "left_open": [
+  "programmable logic or transceivers with multiplexing",
+  "address width decoded",
+  "Wi-Fi module",
+  "audio converter and headphone driver",
+  "regulator type",
+  "layer count and board thickness",
+  "which sound device the firmware imitates"
+ ],
+ "arithmetic": [
+  "16 data + 26 address + about 12 control = 54 lines, above the 48 GPIO of the largest RP2350 package",
+  "Transmit peak 350 mA + logic 100 mA + SD write 100 mA at 3.3 V = 1.82 W; at 90 % = 2.0 W, 403 mA at 5 V",
+  "Average about 300 mA at 3.3 V = 1.1 W, 220 mA at 5 V",
+  "5.0 mm minus two 0.2 mm lids minus 0.8 mm board = 3.8 mm shared between two faces, less insulation",
+  "16 bit x 44.1 kHz x 2 = 1.41 Mbit/s, trivial for the processor",
+  "Peak limit about 500 mA against 403 mA computed (425 mA at 4.75 V): 75-100 mA margin before any local energy storage"
+ ],
+ "notes": "Card-side connector: Hirose IC1F-68RD-1.27SH(52), 68-way receptacle, is listed at LCSC (C7603628) but out of stock; current production not confirmed, hence the salvage option."
+}

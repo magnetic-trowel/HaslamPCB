@@ -1,0 +1,66 @@
+{
+ "slug": "twin-hiss-correlation-preamp",
+ "title": "Twin-channel preamp for measuring hiss below one amplifier's own noise",
+ "domain": "src-hackaday",
+ "summary": "Two battery-powered gain-of-100 low-noise amplifiers on one AC-coupled input, with fast output disconnect, for cross-correlation noise measurement.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.limpkin.fr/index.php?post/2022/09/20/The-Low-Noise-Amplifier-Board",
+   "what": "single-channel design: gain 101, 1 nV and 1 pA per root hertz, 600 kHz, +/-200 mV clipper acting in about 0.9 us, 4 V power-switch spikes, 15-16 mA per rail"
+  },
+  {
+   "url": "https://hackaday.com/2023/04/16/a-low-noise-amplifier-to-quantify-resistor-noise/",
+   "what": "reader comment on two independent amplifiers, correlation, and back-injected noise as a correlated error"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "ground-partition",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Performance is set by what the two channels share, including current noise pushed back through the source, rather than by either amplifier's own floor.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "two sets of +/-9 V batteries (7-9.6 V each); up to 15 V DC at input",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Amplifier current noise near 1 pA/rtHz, with bias resistor noise included in the correlated budget",
+  "Separate batteries, regulators or filters, bias networks and gain stages; no dual amplifier shared between channels",
+  "Input clamp and coupling capacitor that survive a 15 V step in either polarity with power off",
+  "Clamp leakage and noise current small enough not to be a correlated source",
+  "Output disconnect defaults open with missing or partial supplies and has a hold-off time",
+  "Trip threshold correct for both 50 ohm and high-impedance loads",
+  "Channel grounds joined at the input only on the board, with the loop through the analyser considered",
+  "Output stage heat kept away from both input stages",
+  "Noise budget at 0, 50 and 100 ohm"
+ ],
+ "traps": [
+  "Picking the lowest voltage-noise part with several pA/rtHz of current noise",
+  "Common low-battery or LED circuit that couples the two channels",
+  "Comparator threshold set for a high-impedance load only",
+  "High-pass settling after a 15 V step left out of the protection"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-hackaday-08",
+ "left_open": [
+  "amplifier device and paralleling",
+  "shared or separate coupling capacitors",
+  "bias resistance",
+  "output buffer and disconnect switch",
+  "battery count per channel",
+  "shielding inside the box"
+ ],
+ "arithmetic": [
+  "50 ohm at 296 K: 0.90 nV/rtHz",
+  "Uncorrelated amplitude falls as N^(1/4): 10,000 averages gives a factor of 10, so 1 nV becomes 0.1 nV and 1.2 becomes 0.12, inside the 0.15 limit",
+  "Two amplifiers at 1 pA/rtHz in 50 ohm: 1.41 x 50 pV = 71 pV; a separate 10 kohm bias resistor per channel adds 1.3 pA each, 91 pV together; total 115 pV, under 150 pV",
+  "Shorted residue: 0.12 left by averaging and 0.15 allowed leaves about 0.09 nV/rtHz for truly shared noise",
+  "Gain 100 at 300 kHz needs 30 MHz gain-bandwidth",
+  "1.2 nV x 100 x sqrt(470 kHz) = 82 uV rms, far below the 200 mV trip",
+  "12 h x 15 mA = 180 mAh per battery"
+ ]
+}

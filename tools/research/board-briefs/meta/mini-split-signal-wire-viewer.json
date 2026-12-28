@@ -1,0 +1,72 @@
+{
+ "slug": "mini-split-signal-wire-viewer",
+ "title": "Signal-wire viewer for ductless heat pumps",
+ "domain": "src-field-engineers",
+ "idea_id": "src-field-engineers-05",
+ "length_band": "terse",
+ "summary": "Battery handheld that shows pulse levels, noise and missing replies on the mains-referenced signal wire between mini-split units.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://assist.fujitsugeneral.com.au/support/solutions/articles/6000094299-system-signal-test",
+   "what": "signal measured to neutral; 40-250 V DC by model, static about 200 V or 295 V on some families"
+  },
+  {
+   "url": "https://www.hvacrschool.com/how-do-communicating-systems-work/",
+   "what": "meters miss pulses, levels vary by maker, protocols are proprietary"
+  },
+  {
+   "url": "https://media.base44.com/files/public/6a0feff22094888eac5292a5/5d855f82e_TS02-L-INV_communicationerror_250227.pdf",
+   "what": "service flow chart for judging the S-to-neutral voltage as alternating, fixed or always positive"
+  },
+  {
+   "url": "https://www.hvacrschool.com/refrigeration-communication-troubleshooting-using-oscilloscopes/",
+   "what": "good and bad bus waveforms on a scope"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "mains-isolation",
+  "high-voltage",
+  "creepage",
+  "high-impedance",
+  "battery-charging"
+ ],
+ "distinct_because": "A 10 megohm, 20 kHz front end must resolve small pulses on a line up to 300 V DC while keeping touchable USB behind reinforced insulation.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "±450 V measuring input; 3-4.2 V cell; 5 V USB; 3.3 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced insulation between leads and all user-accessible circuits, including the isolated supply for the front end",
+  "Creepage and clearance sized for CAT III 300 V (4 kV impulse) with no copper crossing the barrier",
+  "Divider built from several series resistors rated for the voltage and surge, so one short is not fatal",
+  "Frequency-compensated or guarded divider so stray capacitance around a 10 megohm string leaves the response flat to 20 kHz",
+  "Converter resolution and noise that give 0.5 V steps over ±450 V",
+  "Correct operation with leads reversed and recognition of 50/60 Hz mains",
+  "Lithium cell charging with the measurement still safe"
+ ],
+ "traps": [
+  "Relying on the plastic case and battery while USB is tied to neutral",
+  "A single high-value resistor carrying the full voltage",
+  "Uncompensated divider distorts the pulse edges: stray across the top string causes overshoot, stray from mid-string to ground rounds them",
+  "Isolated supply ripple appearing as line noise"
+ ],
+ "left_open": [
+  "position of the isolation barrier (analogue or digital)",
+  "controller, screen and cell size",
+  "input fusing location (fused leads are given)",
+  "how talker direction is inferred; one-point voltage only gives a probable answer",
+  "pollution degree and altitude",
+  "capture length and export format"
+ ],
+ "arithmetic": [
+  "240 VAC + 10 % = 373 V peak, inside ±450 V; 295 V DC static also fits",
+  "900 V / 4096 = 0.22 V per step, so 12 bits covers 0.5 V",
+  "300 V / 10 Mohm = 30 uA load",
+  "2 pF of stray across a 10 Mohm string has a corner at 8 kHz, inside the 20 kHz band, so the division ratio changes with frequency unless compensated",
+  "8 h x about 100 mA = 800 mAh, a small lithium cell"
+ ]
+}

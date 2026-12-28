@@ -1,0 +1,65 @@
+{
+ "slug": "worn-lipo-bench-simulator",
+ "title": "Fake LiPo with an ageing knob",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-04",
+ "length_band": "terse",
+ "summary": "Bench single-cell LiPo simulator that sources 2 A, sinks 1 A, and has a knob for 0-500 milliohm of synthetic internal resistance.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.eenewseurope.com/en/build-an-electronic-battery-simulator/",
+   "what": "Opened: need for low source impedance and two-quadrant operation, and why resistor strings and multiple lab supplies disappoint"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa569.pdf",
+   "what": "Opened: a 2 A power op amp on 2.7-5.5 V swings within 150 mV of the rails, with adjustable current limit, shows a linear output stage is practical"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "low-noise-analog",
+  "high-current",
+  "power-buck"
+ ],
+ "distinct_because": "A two-quadrant output whose resistance is a control setting, crossing smoothly from source to sink into unknown capacitance.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "12 V in; intermediate rail near 5 V; 2.8-4.2 V output",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Output stage both sources 2 A and sinks 1 A without a dead band at zero current",
+  "Resistance made by feeding back measured signed current, so voltage falls on load and rises on charge",
+  "Lead, connector and output-stage resistance together under 50 milliohm at the gadget end, by short heavy wiring, compensation or sensing at the far end",
+  "Stable from near zero to 470 uF ceramic at both ends of the resistance knob",
+  "Efficient step-down ahead of the linear stage, with sunk current going to ground and not pumping up the intermediate rail",
+  "Heat spreading or a heatsink for about 7 W continuous, with touch temperature considered",
+  "Output clamped or controlled below 4.4 V at power-up, power-down, enable and load release",
+  "Current limit near 2.5 A in source, plus thermal protection for a sustained short"
+ ],
+ "traps": [
+  "An ordinary regulator that cannot sink, so the charger lifts the output",
+  "Loop that oscillates into a few hundred microfarads of ceramic",
+  "Calculating heat only at full cell voltage and missing low output at 2 A",
+  "Lead and connector resistance using up the 50 milliohm target"
+ ],
+ "left_open": [
+  "power op amp or discrete output pair",
+  "intermediate rail voltage, fixed or tracking",
+  "current sensing method",
+  "remote sensing and lead connector",
+  "heatsink",
+  "behaviour when the charger pushes more than 1 A",
+  "dummy thermistor for three-wire packs"
+ ],
+ "arithmetic": [
+  "2 A x 0.5 ohm = 1.0 V; 1 A charging raises it 0.5 V, so a 3.7 V setting reads 4.2 V, where the gadget's charger goes to constant voltage and tapers; the 4.4 V ceiling applies to what the board itself drives",
+  "Linear from 12 V: (12 - 2.8) x 2 = 18.4 W; from 5 V: (5 - 2.8) x 2 = 4.4 W, or (5 - 1.8) x 2 = 6.4 W with the added resistance",
+  "Sinking 1 A at 4.2 V = 4.2 W, up to 4.7 W at the terminals with 0.5 ohm added; this is the long-lasting case during a charge, about 7 K/W from 25 to 60 C, so a finned heatsink",
+  "Short at 2.5 A from 5 V = 12.5 W, so thermal limiting is needed",
+  "Input: 5 V x 2.5 A / 0.9 = 13.9 W of 24 W",
+  "50 milliohm at 2 A = 100 mV; 15 cm of 22 AWG pair is about 16 milliohm before connectors; 4.2 V full setting leaves 200 mV to the 4.4 V ceiling"
+ ]
+}

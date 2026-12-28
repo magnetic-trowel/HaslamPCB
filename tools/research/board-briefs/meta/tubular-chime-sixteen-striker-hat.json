@@ -1,0 +1,68 @@
+{
+ "slug": "tubular-chime-sixteen-striker-hat",
+ "title": "Raspberry Pi board that strikes sixteen tubular chimes",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-19",
+ "length_band": "short",
+ "summary": "Pi-mounted board firing sixteen 24 V, 1 A chime solenoids with timed pulses, fast coil release and an on-board limit on every strike.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: STANDBY with 5 V but no 3.3 V, weak pulls either way at power-on, ID pins reserved for EEPROM with 3.9 k pull-ups, one mounting hole aligned, 15-16 mm spacers over a cooler"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "official documentation source: 16 mA per GPIO, 50 mA combined"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "safety-interlock",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Short, repeatable solenoid strikes need fast coil release and a time limit that does not depend on the Pi, on a board mounted right over it.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "24 V hammers; Pi 5 V and 3.3 V for logic",
+ "max_current_A": 4,
+ "named_parts": [
+  "Raspberry Pi 4 and its 40-pin header"
+ ],
+ "good_design_must": [
+  "End each strike by 50 ms on the board, whatever state the Pi or its bus is in, with a watchdog if a microcontroller does the timing",
+  "Hold every driver off with 3.3 V absent, during boot and with either weak GPIO pull, using external pulls",
+  "Demagnetise coils within 5 ms with a clamp well above the 24 V rail and drivers rated for it, not a bare diode",
+  "Generate pulse timing on the board or in a hardware peripheral, not with Linux sleep calls",
+  "Leave GPIO0 and GPIO1 unconnected",
+  "No path between the 24 V supply and the Pi 5 V or 3.3 V rails; pulse return current kept out of the Pi ground pins",
+  "Local 24 V bulk capacitance and copper good for 4 A pulses",
+  "Clearance over the Pi's heatsink and fan, with terminals clear of its sockets"
+ ],
+ "traps": [
+  "Plain flyback diode holds the hammer on the tube for many milliseconds",
+  "A timeout that is reset by the same frozen software",
+  "Driver inputs floating when the Pi has 5 V but no 3.3 V",
+  "Clamp current of four coils returning through the Pi header ground"
+ ],
+ "left_open": [
+  "driver type and pulse generator",
+  "bus or GPIO to the Pi",
+  "coil clamp method",
+  "bulk capacitance and fusing",
+  "terminal pitch and arrangement",
+  "whether repeated retriggering is also limited"
+ ],
+ "arithmetic": [
+  "Four hammers x 1 A = 4 A peak against a 5 A brick",
+  "Coil 24 V x 1 A x 30 ms = 0.72 J upper bound; four notes at four chords/s = 11.5 W average",
+  "L/R = 100 mH / 24 ohm = 4.2 ms; current reaches about 0.7 A at the end of a 5 ms pulse",
+  "Release from 1 A: plain 0.7 V diode about 15 ms to zero; clamp 24 V above the rail 2.9 ms; 15 V above the rail 4.0 ms",
+  "Stored energy 0.05 J per coil, 16 strikes/s = 0.8 W; a clamp across the coil absorbs only this, a clamp from the switch to ground also absorbs energy from the supply",
+  "16 two-way terminals at 3.81 mm = 122 mm, so they need two edges of a 100 mm board",
+  "Parts: 16 drivers (or 8 duals), 16 clamp paths, resistor arrays, 8-16 terminals, one small controller and its support: about 75",
+  "Coil resistance and inductance are typical assumptions"
+ ]
+}

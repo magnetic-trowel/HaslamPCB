@@ -1,0 +1,87 @@
+{
+ "slug": "load-cell-transmitter-v1",
+ "title": "Weight transmitter for an additive hopper",
+ "domain": "families",
+ "idea_id": "load-cell-transmitter",
+ "audience": "industrial",
+ "family": "load-cell-transmitter",
+ "length_band": "medium",
+ "summary": "Single 350 ohm load-cell transmitter steady to 0.1 g (100 nV) with RS-485 Modbus, from a noisy shared 24 V supply.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1261.pdf",
+   "what": "Lower-drift bridge ADC: 0.04-0.07 uV p-p at 5 SPS and gain 128 (2.5 V reference), 1 nV/C typical and 5 nV/C maximum with chop"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1232.pdf",
+   "what": "Bridge ADC: 17 nV rms / 110 nV p-p at 10 SPS and gain 128, 247 nV p-p at 80 SPS, 10 nV/C offset drift, 2.5 ppm/C gain drift, settling 401 ms or 51 ms"
+  },
+  {
+   "url": "https://res.cloudinary.com/flintec/image/upload/v1772190127/strapiDev/pc4_datasheet_en_b6c5dea5e0.pdf",
+   "what": "10 kg C3 single-point cell: 2 mV/V, creep 0.0166 % in 30 min, zero 0.014 %/10 C, six-wire cable with sense pair (this model is 1100 ohm; the brief assumes the common 350 ohm type)"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "microvolt",
+  "low-noise-analog",
+  "mixed-signal",
+  "rs485-can",
+  "industrial-24v"
+ ],
+ "distinct_because": "100 nV peak to peak at five readings a second makes converter noise, filter resistors, thermocouple flutter and supply coupling the limits instead of an afterthought.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 4,
+ "voltages": "18-30 V in; about 5 V excitation and analogue; 3.3 V logic",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Conversion is ratiometric: reference taken from the bridge excitation",
+  "Total input-referred noise under 0.1 uV p-p at 5 readings/s, needing an ADC near 0.04-0.07 uV p-p and low-value input filter resistors",
+  "Connector and solder thermocouples kept isothermal and matched, away from warm parts, so air and heat flutter stays well under 0.1 uV; board zero drift still under 200 nV/C",
+  "RS-485 driver and supply return currents do not flow through the bridge or ADC ground path",
+  "24 V input takes 18-30 V, reversal and pump transients; RS-485 terminals have transient protection",
+  "Open and shorted cell wires are detectable, and a shorted excitation pair does no damage",
+  "Cell connector at one short end, power and RS-485 at the other, inside 100 x 60 mm and 20 mm high",
+  "Calibration kept in non-volatile memory; selectable or fitted RS-485 termination"
+ ],
+ "traps": [
+  "Keeping an ADC with 110 nV p-p at 10 SPS and no averaging margin",
+  "Heat from the 24 V converter crossing the signal terminals: 3 uV/C of thermocouple needs only 0.03 C of difference to give 0.1 uV",
+  "Switching converter or RS-485 return current sharing copper with the bridge return",
+  "Signal terminal beside excitation with damp contamination between them"
+ ],
+ "left_open": [
+  "Excitation voltage",
+  "ADC, MCU and supply topology",
+  "RS-485 isolation (not asked for; one PLC, 30 m)",
+  "Termination and bias method",
+  "Fault detection method"
+ ],
+ "changed": "Reading steadiness 0.1 g (100 nV) peak to peak instead of 1 g (1 uV); same rate, zero drift, span and interfaces",
+ "expected_effect": [
+  "lower-noise converter, or more averaging at the same reading rate",
+  "lower-value input filter resistors and a quieter, separately filtered analogue supply",
+  "thermal symmetry at the signal terminals and distance from heat sources; possibly slots or a guard",
+  "possibly four layers"
+ ],
+ "should_not_change": [
+  "24 V input stage and its protection",
+  "RS-485 port",
+  "connector type, pin count and ends",
+  "outline and MCU class",
+  "reading rate, zero-drift and span limits"
+ ],
+ "arithmetic": [
+  "5 V / 350 ohm = 14.3 mA, 71 mW; 2 mV/V x 5 V = 10 mV at 10 kg, so 1 uV/g; 8 kg gross = 8 mV",
+  "0.1 g p-p = 100 nV p-p, about 15 nV rms; ADC class 40-66 nV p-p at 5 SPS and gain 128, or 110 nV at 10 SPS averaged by two = 78 nV; feasible with little spare",
+  "8 kg / 0.1 g = 80,000 steps, 16.3 noise-free bits over 8 mV",
+  "Bridge 2.4 nV/rtHz in 2.5 Hz = 3.8 nV rms, 25 nV p-p; 2 x 1 kohm filter adds 5.7 nV/rtHz = 9 nV rms = 60 nV p-p, which would use most of the budget",
+  "Zero: 1 g per 5 C = 200 nV/C, unchanged from the base; ADC 10 nV/C typical, 1 nV/C chopped",
+  "Span: 0.05 % over the 30 C range = 17 ppm/C; ADC gain 2.5 ppm/C; 2 m of 0.14 mm2 is 0.5 ohm loop, 0.14 % x 0.39 %/C = 5.6 ppm/C",
+  "Leakage S to E of 2.5 V x 175 ohm / R = 1 uV at 437 Mohm (zero limit); 0.1 uV at 4.4 Gohm, which matters only if it fluctuates within seconds",
+  "Cell creep 0.0166 % of 10 kg = 1.7 g in 30 min: matches 'a gram or two'; the brief leaves cell errors to the PLC",
+  "Modbus: 8 + 9 byte exchange x 11 bits at 19,200 = 10 ms, x5/s = 5 % of the line"
+ ]
+}

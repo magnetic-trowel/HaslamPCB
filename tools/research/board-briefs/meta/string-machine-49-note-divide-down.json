@@ -1,0 +1,77 @@
+{
+ "domain": "src-dense-monsters",
+ "idea_id": "src-dense-monsters-02",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Fully polyphonic divide-down string synthesiser with 49 individual envelopes, two registers and a triple BBD chorus on one board.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/ARP_String_Ensemble",
+   "what": "Opened: 12 tone generators with octave divide-down, 49 keys, full polyphony, AR envelope, triple BBD chorus with two LFOs"
+  },
+  {
+   "url": "https://www.experimentalistsanonymous.com/diy/Datasheets/MN3207.pdf",
+   "what": "Opened: 1024 stages, 4-10 V supply, 2.56-51.2 ms, 10-200 kHz clock, 73 dB S/N, 8-pin DIP"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Bucket-brigade_device",
+   "what": "Opened: MN3207 and MN3102 production recommissioned"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "matrix-routing",
+  "mixed-signal",
+  "low-noise-analog",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Sixty-one tones never stop, so leakage and crosstalk of 49 parallel closed gates into one sum, not single-voice noise, sets the design.",
+ "size_class": "XL",
+ "est_parts": 700,
+ "est_layers": 4,
+ "voltages": "12 V DC in; audio rails, BBD 5-9 V, logic 5 V/3.3 V",
+ "max_current_A": 1,
+ "named_parts": [
+  "MN3207 / V3207 (socketed, customer supplied)"
+ ],
+ "good_design_must": [
+  "49 independent attack/release envelopes and gates, with both registers handled per note",
+  "Per-gate off isolation of about 77 dB relative to an open note (about 80 dB if each stop has its own gate per note), including layout coupling",
+  "One master clock feeding a twelve-note divider with error under 2 cents, octaves by division",
+  "Square waves shaped or summed into a sawtooth-like spectrum before the gate",
+  "Summing node with headroom for a full chord and low impedance to crosstalk",
+  "Three BBD clocks isolated from each other and from audio, with anti-alias and reconstruction filters",
+  "LFO phases/rates for three lines from a slow and a fast sweep",
+  "Supply filtering against adaptor switching noise and separate logic and audio supplies",
+  "Repeated note cells labelled in key order; MIDI input isolated",
+  "MCU holds gates closed through reset"
+ ],
+ "traps": [
+  "Specifying one gate and forgetting that 49 leaks add",
+  "Hiding the leak with a keyed master mute",
+  "BBD clocks coupling through a shared supply and producing audible difference tones",
+  "Running long tone buses beside the summing bus",
+  "Relying on obsolete top-octave chips or JLCPCB stock of BBDs"
+ ],
+ "left_open": [
+  "gate type (OTA, transistor, diode or analog switch with shaped control)",
+  "divider in logic, programmable logic or timers",
+  "envelope generation by RC or controlled voltage",
+  "waveform shaping method",
+  "rail scheme",
+  "chorus clock range and mixing matrix",
+  "layer count, one- or two-sided assembly",
+  "tone controls"
+ ],
+ "arithmetic": [
+  "49 keys + 12 for the octave-up stop = 61 tones; 65.4 Hz to 65.4 x 2^5 = 2093 Hz",
+  "10 log 49 = 16.9 dB, so 60 dB total needs about 77 dB per gate; 98 gates (one per note and stop) give 19.9 dB, so about 80 dB",
+  "A 2.005 MHz master with integer dividers for the top octave (C7 2093 Hz down) gives worst error 0.41 cent (recomputed)",
+  "MN3207 delay = 1024 / (2 f): 50 kHz gives 10.2 ms; 50.0 and 51.2 kHz clocks beat at 1.2 kHz",
+  "If OTAs: 25 duals (one gate per note) to 49 duals (one per note and stop) at about 2.6 mA = 65-130 mA, logic and MCU under 100 mA, op-amps about 60 mA: under 0.3 A of the 1 A",
+  "400 x 180 mm = 720 cm2 for about 700 parts, about 1 cm2 each"
+ ],
+ "notes": "V3207 shows zero JLCPCB stock: hand-fitted in sockets. LM13700 is well stocked (several thousand).",
+ "slug": "string-machine-49-note-divide-down",
+ "title": "String machine on one board: 49 notes, all at once"
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "torque-off-dual-channel-module",
+ "title": "Two-channel torque-off module for low-cost servo drives",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-09",
+ "length_band": "terse",
+ "audience": "industrial",
+ "summary": "Isolated two-channel module that cuts a servo drive's 12 V gate supply and 5 V driver logic supply independently from a dual 24 V emergency-stop signal, with a proof-of-off feedback contact.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-01599",
+   "what": "Opened: dual-channel 1oo2 torque-off architecture cutting primary and secondary gate-driver supplies; +/-60 V tolerant isolated inputs"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tiduds9",
+   "what": "Opened design guide: test pulses under 1 ms at up to 500 Hz, valid stop over 2 ms, 10 ms nominal response, isolated 24 V feedback"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "redundancy",
+  "industrial-24v",
+  "isolation-signal",
+  "surge-esd",
+  "ground-partition"
+ ],
+ "distinct_because": "The design is judged by single-fault independence between two small supply switches and by monitoring that cannot defeat them, not by electrical performance.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "24 V isolated inputs (survive +/-60 V); 12 V and 5 V switched; drive ground on a bus up to 75 V",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate input, isolator, filter and switch per channel with no shared IC, reference or bias supply",
+  "Pulse filter rejects 1 ms lows yet total off time with 220 uF stays under 20 ms",
+  "Active discharge that is sized for 220 uF and is safe if it fails on",
+  "Default-off switches: open wire, lost supply or lost isolator bias gives off",
+  "Feedback contact driven by sensing the actual output rails, closed only when both are low",
+  "Monitor taps with enough series impedance that a shorted monitor part cannot power a rail or a switch gate",
+  "Spacing between A and B copper and connector pins so one bridge cannot defeat both",
+  "Functional isolation between 24 V side and drive ground, with clearance for 75 V plus transients",
+  "Controlled turn-on into 220 uF so that closing a channel does not collapse the drive's own 12 V or 5 V regulator"
+ ],
+ "traps": [
+  "One dual-channel optocoupler, dual switch or quad comparator used for both channels",
+  "Feedback that reports the command and not the rail",
+  "Slow decay of the drive's capacitors ignored",
+  "A failed-short pass switch that nobody detects because the feedback closes anyway"
+ ],
+ "left_open": [
+  "isolator type",
+  "pass switch type and polarity",
+  "whether the isolated side is fed from the switched rails",
+  "discharge method",
+  "relay or solid-state feedback contact, and how it closes with the drive supply present or lost",
+  "surge level",
+  "board size",
+  "turn-on slope and voltage drop allowed in each switch",
+  "mounting"
+ ],
+ "arithmetic": [
+  "1 ms low per 10 ms leaves 90 % duty; filter of 2-4 ms leaves at least 16 ms for discharge",
+  "220 uF from 12 V to 1 V needs ln 12 = 2.5 time constants; 15 ms gives 6 ms, about 27 ohm, 0.44 A peak, 16 mJ",
+  "5 V to 1 V: 1.6 time constants, about 42 ohm for 15 ms",
+  "0.5 A through 0.1 ohm loses 50 mV"
+ ],
+ "notes": "Borrowed principles only; no certification claimed. Bus limited to 75 V to avoid mains-level insulation."
+}

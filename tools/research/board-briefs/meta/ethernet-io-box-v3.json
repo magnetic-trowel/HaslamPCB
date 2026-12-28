@@ -1,0 +1,105 @@
+{
+ "slug": "ethernet-io-box-v3",
+ "title": "Ethernet I/O board for a brewery cabinet: eight inputs, four relays",
+ "domain": "families",
+ "summary": "Modbus TCP remote I/O board with a two-port gigabit switch: eight isolated 24 V inputs, four relays for 24 V DC valves, 24 V supply, STM32H563.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.waveshare.com/wiki/Modbus_POE_ETH_Relay",
+   "what": "Opened: commercial Ethernet relay board on PoE or 7-36 V; advises RC snubbers or varistors for inductive loads and fusing the relay circuit"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32h563vg.pdf",
+   "what": "Opened: STM32H563 has one Ethernet MAC with DMA, MII and RMII timing"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1212.pdf",
+   "what": "Opened: isolated 24 V digital input receiver, 2.2-2.47 mA current limit for type 3 inputs; two channels independent on the field side"
+  },
+  {
+   "url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5le.pdf",
+   "what": "Opened: G5LE SPDT relay, 8 A at 30 VDC resistive, 4 A inductive; coil to contact only 2000 VAC and 4.5 kV impulse"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/KSZ9893R-Data-Sheet-DS00002420D.pdf",
+   "what": "Opened: 3-port gigabit switch, two copper PHYs plus RGMII/MII/RMII host port; supply currents with both ports at 1000BASE-T"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "industrial-24v",
+  "inductive-load",
+  "isolation-signal",
+  "surge-esd",
+  "fine-pitch"
+ ],
+ "distinct_because": "Unsuppressed inductive loads are broken by contacts a few centimetres from an Ethernet PHY, on a board whose edges and holes are already fixed.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "19-30 V in; 3.3 V logic; 24 V field inputs; 24 V DC contacts",
+ "max_current_A": 2,
+ "named_parts": [
+  "STM32H563"
+ ],
+ "good_design_must": [
+  "Eight 100 ohm pairs routed over an unbroken reference from switch to magnetics and jacks on the left edge, away from the relay contacts",
+  "Two input groups with separate commons, isolated from each other and from logic, thresholds and sink current meeting the 5 V / 1.5 mA off and 11 V on limits",
+  "Relay drivers default off by hardware during power-up and reset, and a hardware watchdog path releases them when the processor hangs",
+  "Contact suppression at the relay terminals suited to the load, with its current loop kept off the logic side",
+  "Contact copper and terminals carry 2 A continuously and survive until a 4 A fuse clears",
+  "Corner holes and standoffs treated as earthed metal, with no logic or field copper under the screw heads",
+  "24 V input survives reversal and the kick from valves on the same supply, and rides through 19 V",
+  "Switch forwards between the two ports without waiting for the processor, and a processor reset does not reset it"
+ ],
+ "traps": [
+  "Coil flyback diodes fitted but nothing across the contacts, so the arc still upsets the PHY",
+  "Both input groups tied to one common or to logic ground",
+  "Relay pins floating on while the processor is in reset",
+  "Switch reset tied to processor reset, so the camera drops at every firmware update",
+  "24 V relay coils run straight from the supply: pull-in near 18 V at 23 °C rises to about 20 V at 55 °C, so relays may not pull in at 19 V"
+ ],
+ "length_band": "medium",
+ "idea_id": "ethernet-io-box-v3",
+ "left_open": [
+  "input isolation method",
+  "relay part and coil voltage",
+  "suppression type",
+  "switch choice and host interface",
+  "supply topology",
+  "address setting method",
+  "debounce split between hardware and firmware",
+  "firmware adaptation to the new pin assignment and network chip, and the programming connector"
+ ],
+ "arithmetic": [
+  "Loads on the board: 4 relay coils x 0.4 W (assumed, typical for this relay class) = 1.6 W; gigabit switch 2.5 V x 0.14 A + 3.3 V x 0.035 A + 1.2 V x 0.44 A = 1.0 W; MCU about 0.35 W; lights and isolator logic about 0.1 W; total 3.05 W",
+  "Input current: 8 x 2.5 mA = 20 mA, 0.6 W at 30 V, supplied by the sensors, not by the board supply",
+  "Off state: 1.5 mA leakage must stay below 5 V, so the input must sink at least 1.5 mA at 5 V, consistent with IEC 61131-2 type 3",
+  "Latency: about 3 ms debounce plus 1 ms scan and stack time fits 10 ms",
+  "Bottom edge: 12 ways x 5.08 mm = 61 mm; top edge: 8 inputs + 2 commons = 10 x 5.08 = 51 mm; both fit 160 mm",
+  "24 V feed: 1.6 W coils direct + 1.45 W / 0.85 = 3.3 W nominal; at 30 V unregulated coils take 2.5 W, total 4.2 W: over the base's 4 W, so the limit is 5 W",
+  "Left edge: two RJ45 at about 16 mm each plus a 10 mm supply terminal is about 45 mm of 100 mm",
+  "Coil at 19 V: 75% pull-in (typical relay limit, not read from a datasheet) of a 24 V coil is 18 V at 23 °C, x 1.13 for copper at 55 °C = 20.3 V, above 19 V; coils on a regulated or lower-voltage rail instead: 3.05 W / 0.85 = 3.6 W, under 5 W"
+ ],
+ "family": "ethernet-io-box",
+ "changed": "Two switched gigabit ports instead of one 10/100 port. Follows from it: camera and restart behaviour described, processor link allowed at 100 Mbit/s, board power limit raised from 4 W to 5 W",
+ "expected_effect": [
+  "3-port gigabit switch with two copper PHYs replaces the 10/100 PHY",
+  "second RJ45 and gigabit magnetics on the left edge",
+  "eight 100 ohm pairs instead of two",
+  "extra core and analogue rails for the switch and a larger supply",
+  "thermal pad and heat spreading for the switch",
+  "4 layers become necessary rather than convenient"
+ ],
+ "should_not_change": [
+  "STM32H563 and firmware interface",
+  "board outline and hole positions",
+  "two isolated input groups on the top edge",
+  "relays along the bottom edge",
+  "relay outputs and suppression",
+  "input circuits",
+  "24 V input range and protection"
+ ],
+ "notes": "KSZ9893R is one suitable switch; JLCPCB stock was only a few pieces when checked, so it may need consignment."
+}

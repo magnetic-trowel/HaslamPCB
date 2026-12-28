@@ -1,0 +1,83 @@
+{
+ "slug": "heavy-lifter-12s-soft-start-switch",
+ "title": "Master switch for a 12S heavy-lift hexacopter",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-23",
+ "length_band": "short",
+ "summary": "Inline positive-side solid-state battery switch that pre-charges up to 8 mF at 50 V, then carries 150 A continuous and 300 A peak and never opens in flight.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5069.pdf",
+   "what": "9-80 V hot-swap controller; power limiting keeps the pass FET in its safe area; 55 mV current-limit threshold (8 W at 150 A if used for the main path)"
+  },
+  {
+   "url": "https://discuss.ardupilot.org/t/as150u-connectors-sparking/75032",
+   "what": "42 kg hexacopter on 12S whose connectors melted from sparking; resistor plus bypass advice"
+  },
+  {
+   "url": "https://discuss.ardupilot.org/t/power-module-with-on-off-switch/40771",
+   "what": "debate over an electronic switch as a new single point of failure in flight"
+  },
+  {
+   "url": "https://oscarliang.com/capacitors-mini-quad/",
+   "what": "capacitor sizes by prop size, supply spikes and voltage headroom"
+  },
+  {
+   "url": "https://www.hobbywing.com/en/news/info/139",
+   "what": "ESC bus capacitance of several hundred to several thousand uF and why pre-charge is needed (high-voltage systems)"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "high-current",
+  "thermal",
+  "surge-esd",
+  "battery-ultra-low-power",
+  "safety-interlock"
+ ],
+ "distinct_because": "Unlike an electronic breaker, it must not protect itself by opening once on; the difficulty is linear-mode charging of 8 mF with a live load, then sub-half-milliohm conduction, with a fault-tolerant latch at microamp standby.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "36-50.4 V pack, dips to 20 V, spikes to 70 V; about 10-12 V gate supply above the pack",
+ "max_current_A": 300,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate pre-charge path or a FET whose DC/long-pulse SOA is shown to cover the charge, not reliance on paralleled trench FETs sharing in linear mode",
+  "Pre-charge sized for 8 mF plus a constant 10 W load, and closes the main path only when the voltage difference is small",
+  "Time or energy limit for a shorted bus, with cooldown between repeated attempts",
+  "Parallel 80-100 V FETs with hot resistance and copper loss within 10 W at 150 A, with symmetric current sharing",
+  "Gate supply for the high side that holds through 20 V, 10 ms dips and 300 A steps",
+  "Off command that needs more than one open or short in the button cable",
+  "Off-state draw under 20 uA including clamps, dividers, gate bleed and the off indication",
+  "Shorted-FET indication based on bus voltage before switch-on",
+  "Clamping of source and drain nodes for lead inductance, with FET ratings above the clamp voltage"
+ ],
+ "traps": [
+  "Charging through the parallel main FETs, where one hogs the current and fails",
+  "Hot-swap controller left in charge of the main path so its current or undervoltage trip opens in flight",
+  "A low-value pre-charge resistor cannot reach a high final voltage with the 10 W load connected, so the main FETs close on a large step",
+  "Clamp or divider leakage, or a steady off light, breaking the 20 uA limit"
+ ],
+ "left_open": [
+  "resistor, linear or switched pre-charge",
+  "number and type of FETs",
+  "how off is commanded",
+  "logic with or without a microcontroller",
+  "copper weight, busbars and heat path",
+  "light colours and position",
+  "what a button cable that fails while the switch is off may do (a short looks like a press)"
+ ],
+ "arithmetic": [
+  "0.5 x 8 mF x 50.4^2 = 10.2 J in the limiter; 5 mF gives 6.4 J",
+  "8 mF x 50.4 V / 2 s = 0.2 A average with no load. With 10 W of constant power starting near 15 V the load alone takes 0.67 A, so a 0.5 A limit stalls there; 1 A reaches 50.4 V in about 0.6 s, with 50 W in the limiter at the start",
+  "10 W at 25 V = 0.4 A extra during the ramp, comparable to the charging current",
+  "10 W / 150^2 = 0.44 mohm total; five 1.5 mohm FETs give 0.30 cold, about 0.42 near 100 C, so copper needs six or more FETs or cooler ones",
+  "At 300 A: 40 W for 3 s = 120 J, needing thermal mass in copper",
+  "20 uA x 90 days = 43 mAh",
+  "25 kg at about 180 W/kg = 4.5 kW = 100 A at 45 V",
+  "Eight 1.5 mohm 100 V FETs: 0.19 mohm cold, about 0.27 hot = 6 W at 150 A, leaving about 0.17 mohm (4 W) for copper",
+  "Off blink: 2 mA for 5 ms every 2 s = 5 uA average"
+ ]
+}

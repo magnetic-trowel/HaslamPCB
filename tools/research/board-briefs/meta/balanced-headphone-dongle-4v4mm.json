@@ -1,0 +1,74 @@
+{
+ "slug": "balanced-headphone-dongle-4v4mm",
+ "title": "Pocket USB-C headphone dongle with a 4.4 mm balanced socket",
+ "domain": "audio-digital",
+ "summary": "Finger-sized high-speed USB audio dongle with DC-coupled 4 V RMS balanced 4.4 mm output, low noise and immunity to phone transmit bursts.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "Audio Adapter Accessory Mode deprecated October 2024; passive adapters contain no electronics"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tpa6120a2.pdf",
+   "what": "0.9 uV output noise shows the noise target is reachable; its 10 V minimum total supply and high quiescent current show why power matters"
+  },
+  {
+   "url": "https://pentaconnglobal.com/connector/4-4mm-balanced/",
+   "what": "search result: a 5-pole 4.4 mm jack family exists; dimensions not given"
+  }
+ ],
+ "challenges": [
+  "usb-hs",
+  "audio-analog",
+  "power-boost",
+  "low-noise-analog",
+  "emi-sensitive",
+  "fine-pitch"
+ ],
+ "distinct_because": "Bipolar rails, a high-speed USB bridge and microvolt-quiet balanced outputs share 50 x 18 mm beside a transmitting phone.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "5 V USB in; about +/-3.6 to +/-5 V amplifier rails; 3.3 V, 1.8 V and core rails",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "USB-C receptacle",
+  "4.4 mm five-contact balanced jack"
+ ],
+ "good_design_must": [
+  "Enumerate as a UAC2 high-speed device with correct CC pull-downs and 90 ohm differential USB routing",
+  "Provide low-noise bipolar rails with enough headroom for 2.83 V peak per leg, filtered or post-regulated for the audio stage",
+  "Drive all four legs DC-coupled, with the negative legs never tied to ground",
+  "Include RF filtering and ESD protection at the 4.4 mm socket that does not destabilise the amplifiers or add distortion",
+  "Limit current and survive any output-to-output or output-to-ground short",
+  "Mute or sequence outputs through power-up, unplug and suspend",
+  "Use low-jitter clocks for both 44.1 and 48 kHz families",
+  "Keep total quiescent draw compatible with 100 mA at 5 V, and meet USB suspend current"
+ ],
+ "traps": [
+  "Choosing a high-quiescent headphone amplifier that burns the whole 100 mA budget at idle",
+  "Placing the inverting/boost converter next to the output stage or DAC reference",
+  "Leaving the output lead without RF filtering, so transmit bursts are rectified in the amplifier inputs",
+  "Assuming a named USB audio bridge is purchasable: CT7601 and CM6642 showed zero JLCPCB stock"
+ ],
+ "length_band": "medium",
+ "idea_id": "audio-digital-14",
+ "left_open": [
+  "USB bridge, DAC and amplifier",
+  "rail topology and voltage",
+  "shielding",
+  "jack part, which may need hand soldering or consignment",
+  "layer count"
+ ],
+ "arithmetic": [
+  "4 V RMS = 5.66 V peak differential = 2.83 V per leg; into 300 ohm 13.3 mA RMS, 18.9 mA peak, 53 mW per channel",
+  "60 mA peak into 16 ohm = 0.96 V peak, 29 mW per channel for a sine",
+  "Full sine at 4 V/300 ohm both channels: average rail current 12 mA per channel across 10 V = 240 mW, about 60 mA at 5 V at 80 % converter efficiency, plus idle",
+  "16 ohm at 60 mA peak: 38 mA average x 10 V x 2 = 764 mW, /0.8 = 190 mA at 5 V, plus about 75 mA idle = 265 mA, under 300 mA",
+  "Idle estimate: amplifiers 130 mW + DAC 80 mW + USB and clocks 160 mW = 370 mW = 74 mA",
+  "3 uV against 4 V = 122.5 dB",
+  "24-bit/192 kHz stereo = 9.2 Mbit/s, over the 8.18 Mbit/s of one full-speed isochronous endpoint (1023 bytes/ms)",
+  "Body area about 29 cm2 at 10 W/m2K: 0.4 W gives about 14 K rise"
+ ]
+}

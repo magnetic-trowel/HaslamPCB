@@ -1,0 +1,72 @@
+{
+ "slug": "over-ear-body-sensor-recorder",
+ "title": "Main board for an over-ear research recorder",
+ "domain": "gap-tiny-dense",
+ "summary": "Tiny rigid main board for an over-ear research recorder: Bluetooth processor, audio output, microSD, charger and motion sensor, feeding a sensor flex tail.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://publikationen.bibliothek.kit.edu/1000180676/159683121",
+   "what": "Opened: board partition, 12-way connector, power table (60 mW with sensors and audio, 330 mW maximum), 108 mAh cell and discharge limits, card sampling rates, LED pulse setting, outer dimensions, JLCPCB assembly"
+  },
+  {
+   "url": "https://open-earable.teco.edu/",
+   "what": "Opened: sensor list and research uses"
+  }
+ ],
+ "challenges": [
+  "fine-pitch",
+  "rf-2g4",
+  "audio-digital",
+  "photodiode",
+  "battery-charging",
+  "flex-interface"
+ ],
+ "distinct_because": "Card, radio, pulse-LED and audio currents share one coin cell and a 12-contact flex connector on a 32 x 25 mm board whose antenna is loaded by a head.",
+ "size_class": "L",
+ "est_parts": 130,
+ "est_layers": 6,
+ "voltages": "3.0-4.2 V cell, 5 V USB; 3.3 V, 1.8 V",
+ "max_current_A": 0.22,
+ "named_parts": [
+  "nRF5340",
+  "Hirose BM46B-12DS-0.35V"
+ ],
+ "good_design_must": [
+  "Antenna at a board edge with its keep-out clear of cell, card socket and USB, plus a matching network that can be tuned in the shell",
+  "Peak load of card, radio, LEDs and driver kept within 220 mA with local storage for LED flashes",
+  "Charge current near 60-110 mA, termination, temperature limits and undervoltage cutoff suited to a 108 mAh lithium cell",
+  "True low-leakage off state, well below 0.28 mW from the cell",
+  "LED supply and return through the tail connector separated from microphone and driver returns by contact choice and filtering",
+  "All sensors timed from one crystal-derived clock, with interrupts or sample clocks captured by the processor",
+  "Memory to buffer at least 0.25 s at 230 kB/s, about 58 kB",
+  "32 MHz and 32.768 kHz crystals, nRF5340 supply inductors and debug pads placed per its reference design"
+ ],
+ "traps": [
+  "Tail contacts used up by signals, leaving one ground for LEDs and earphone driver",
+  "Cell or card socket placed over the antenna region",
+  "Card supply switched without local storage, dipping the 1.8 V or 3.3 V rail",
+  "Magnetometer beside the earphone driver or its wires"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-tiny-dense-05",
+ "left_open": [
+  "audio codec or amplifier",
+  "charger and gauge",
+  "antenna type",
+  "motion sensor",
+  "contact assignment on the tail connector",
+  "layer count and via technology",
+  "board outline"
+ ],
+ "arithmetic": [
+  "108 mAh x 3.7 V = 400 mWh; /5 h = 80 mW, 75 mW leaves 6 % margin; published platform reports 60 mW with sensors and audio",
+  "Two months shelf: 400 mWh / 1440 h = 0.28 mW",
+  "2 mics x 48 kHz x 2 B = 192 kB/s; bone 3.2 kHz x 6 B = 19; motion 800 x 18 B = 14; pulse 400 x 4 x 3 B = 5; total 230 kB/s, 4.1 GB in 5 h",
+  "LED average 3 x 20 mA x 124 us x 400 Hz = 3.0 mA",
+  "Clock agreement 1 ms in 18000 s is 0.06 ppm, so one shared timebase is needed rather than separate sensor oscillators",
+  "0.25 s stall x 230 kB/s = 58 kB, inside nRF5340 RAM",
+  "4.1 GB over the nRF5340 full-speed USB at 0.5-1 MB/s takes roughly 70-140 min, hence the stated copy time; the card can also be removed"
+ ],
+ "notes": "The original idea fixed a codec; ADAU1860 showed only 17 at JLCPCB and ADAU1787 none, so the need is stated. BQ25120A had 1 in stock. nRF5340 QKAA over 4000 in stock; BM46B-12DS-0.35V(51) 124 in stock. The antenna and shell limits differ from the published design; it is a source of needs, not a template."
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "ice-maker-tray-sensing-controller",
+ "title": "Ice-maker controller that checks the tray before it adds water",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-08",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Replacement ice-maker controller that senses eight tray pockets capacitively at several frequencies, with gearmotor drive and a fail-safe water valve.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/11/26/diagnosing-a-failed-lg-fridge-ice-maker/",
+   "what": "Opened: open-loop timed fill, temperature sensor and feeler arm; control board swap did not help; reader reports 2-3 cubes left behind; reader suggests capacitive level sensing"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Relative_permittivity",
+   "what": "Opened: ice about 96 at low frequency at -10.8 C, falling to 3.15 at high frequency"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Water_(data_page)",
+   "what": "Opened: water dielectric constant 88.0 at 0 C"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "high-impedance",
+  "motor-drive",
+  "inductive-load",
+  "harsh-environment",
+  "safety-interlock"
+ ],
+ "distinct_because": "Water, ice and air must be told apart by the frequency dependence of sub-picofarad changes at the end of a moving tail, beside a valve that must fail closed.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "12 V in; 5 V or 3.3 V, quiet analogue rail",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Eight-channel capacitance measurement at a low frequency (about 1 kHz or less) and at 100 kHz or more, resolving about 0.02 pF",
+  "Drive and shielding scheme that rejects tail capacitance of about 20 pF and its change with bending",
+  "Reference or baseline channel so frost and temperature drift can be tracked",
+  "Hardware valve timer of 20 s or less that is not rearmed by a processor reset",
+  "Two independent switches in the valve path, or equal, with a way to detect one failed short",
+  "Bridge current sensing for stall, and a hardware or firmware lockout between motor and valve within the 1 A limit",
+  "Flyback clamping for the valve on 3 m wire and filtering of the 12 V input",
+  "Guarding and connector placement so moisture leakage does not mimic water"
+ ],
+ "traps": [
+  "Using an ordinary touch-sensing chip at one frequency, which cannot tell ice from water or from nothing",
+  "A watchdog reset that restarts the valve timer",
+  "Fixed thresholds that drift with frost",
+  "Ignoring the tail, whose capacitance is a hundred times the leftover-ice signal"
+ ],
+ "left_open": [
+  "measurement method and frequencies",
+  "processor",
+  "extra conductors in the film and tail (drive, guard, shield) and its connector",
+  "motor driver",
+  "form of the independent timer",
+  "temperature compensation scheme"
+ ],
+ "arithmetic": [
+  "Electrode 30 x 30 mm through 1.5 mm polypropylene (2.2): 11.7 pF; split in two halves in series about 2.9 pF, so 2-3 pF for water",
+  "Ice at 3.2 raises the fringe capacitance by a few tenths of a pF; a third of a cube 0.1-0.2 pF (estimate, not measured)",
+  "Tail 250 mm x 50-100 pF/m = 12-25 pF",
+  "8 pockets x 15 ml = 120 ml; at 1.5 l/min = 25 ml/s it takes 4.8 s; at 0.5 l/min 14.4 s, inside the 20 s limit",
+  "10 % of the fill = 12 ml = 0.48 s, so 10 readings a second gives about 2 % steps; 80 channel readings a second",
+  "Valve 5 W/12 V = 0.42 A; motor stall 0.6 A; not together, so within 1 A with electronics",
+  "Worst case 20 s at 25 ml/s = 500 ml, caught by the ice bin, not a kitchen flood",
+  "3 pF at 1 kHz = 53 Mohm, so leakage matters"
+ ]
+}

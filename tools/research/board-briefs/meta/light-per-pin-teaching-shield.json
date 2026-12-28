@@ -1,0 +1,79 @@
+{
+ "slug": "light-per-pin-teaching-shield",
+ "title": "A teaching shield that shows what every Uno pin is doing",
+ "domain": "easy-arduino-io",
+ "summary": "Pass-through Uno R3 shield with a high-impedance light per digital pin, pulse catching that leaves PWM fades intact, and a movable ten-step analog bar.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.gammon.com.au/forum/?id=11955",
+   "what": "internal pull-ups are about 50k and weak"
+  },
+  {
+   "url": "https://www.rugged-circuits.com/10-ways-to-destroy-an-arduino",
+   "what": "40 mA per pin and 200 mA total limits that directly driven LEDs eat into"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf",
+   "what": "I/O pull-up 20-50 k; ADC is meant for sources of about 10 k or less"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Uno R3 pinout: A4/A5 carry I2C and appear twice; ICSP header"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm3914.pdf",
+   "what": "a ten-step bar driver input takes 100 nA at most, so the loading limit is realistic"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "dense-connector-pinout",
+  "led-matrix",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Fourteen near-zero-load observers must catch microsecond events yet leave PWM brightness truthful, with floating inputs left floating.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Every pin observed through an input with leakage under 2 uA and little capacitance, no pull resistors to either rail",
+  "Schmitt inputs or equivalent so slow and floating inputs do not oscillate and couple back into the pin",
+  "Pulse capture for both polarities at 1 us on all 14 pins",
+  "PWM at 490 and 980 Hz displayed with true average brightness, separate from or not triggering the stretch",
+  "Bar scaled to the 5 V rail with an unloaded tap from the selected analog pin only",
+  "Worst-case current under 100 mA with all LEDs lit",
+  "Uno R3 header pattern including SCL/SDA, IOREF and ICSP pass-through, LEDs outside the headers (small overhang allowed), clear of the USB shell",
+  "LED return currents kept from disturbing the analog readings on the shared ground"
+ ],
+ "traps": [
+  "A retriggerable stretcher turns any PWM into a solid light",
+  "Stretching only high pulses misses activity on idle-high serial",
+  "Polling MCU too slow to catch 1 us on 14 pins",
+  "LED pull-down or bias resistor defines the floating input"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-arduino-io-23",
+ "left_open": [
+  "discrete one-shots, latches or a small MCU",
+  "one or two colours per pin",
+  "selector for the bar",
+  "LED current and drive scheme",
+  "blink length",
+  "how reset is reached",
+  "how far the board overhangs beside the headers"
+ ],
+ "arithmetic": [
+  "2 uA x 50 k = 0.1 V shift on the weakest pull-up",
+  "14 state + 14 pulse + 10 bar LEDs at 2 mA = 76 mA, leaving about 24 mA for logic",
+  "Bar step 5 V / 10 = 0.5 V",
+  "At 490 Hz a 1 % duty pulse is 20 us, longer than the 1 us event, so width alone cannot separate PWM from single pulses; repetition can",
+  "A 50 ms blink at 490 Hz would span about 24 PWM periods",
+  "Uno header rows sit about 2.5 mm from the board edge, so there is little over 1 mm outside the socket body for LEDs and labels without an overhang"
+ ]
+}

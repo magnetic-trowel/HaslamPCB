@@ -17,10 +17,10 @@ from pathlib import Path
 from shapely import LineString, Point, STRtree, get_parts, union_all
 from shapely.errors import GEOSException
 
-from . import pad_balance as PB
+from . import land_model as PB
 from . import tombstone as TS
 from .copper import arc_points
-from .critical_recheck import fills_of, pad_poly
+from .land_model import pad_poly
 
 _EPS = 1e-6  # KiCad's nanometre coordinate grid, in mm
 
@@ -94,10 +94,11 @@ def screen(board, fills=None, *, refs=None, sizes=PB.SIZES, operating=None):
         from haslam.board.kicad_file import load
         board = load(path)
         if fills is None and board.zones:
+            from .critical_recheck import fills_of
             fills = fills_of(path)
     fills = {} if fills is None else fills
     origin = path or getattr(board, "path", None)
-    ramp, pasty, source = PB.declared_process(origin or "board", operating)
+    ramp, pasty, source = PB.declared_process(origin, operating)
     if not all(math.isfinite(value) and value > 0 for value in (ramp, pasty)):
         raise ValueError("invalid process assumptions")
     env, thickness = PB._board_env(board, ramp, pasty, origin)

@@ -1,0 +1,79 @@
+{
+ "slug": "thumbstick-magnetic-pot-replacement",
+ "title": "Magnetic replacement for the worn pots on a gamepad thumbstick",
+ "domain": "wildcards",
+ "summary": "Three-pin magnetic angle sensor boards that imitate the 10 k potentiometers of an Alps-pattern thumbstick, including on a pulsed 1.7-3.6 V supply.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/05/24/hall-sensors-offer-drop-in-replacement-for-drifting-game-console-joysticks/",
+   "what": "Opened. The approach: diametral magnet on each shaft end, bracketed PCB with an angle sensor giving an analogue voltage; demand"
+  },
+  {
+   "url": "https://tech.alpsalpine.com/e/products/detail/RKJXV122400R/",
+   "what": "Opened. 10 k pots, 5 V max, 23 degrees each direction, lever return precision"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/sparkfun/SparkFun-Eagle-Libraries/main/SparkFun-Switches.lbr",
+   "what": "Opened. JOYSTICK footprint: three pot pins at 2.54 mm on two perpendicular sides"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmag5253.pdf",
+   "what": "Opened. Feasibility: ratiometric linear Hall, 1.65-3.6 V, 2 mA typical, 5 mA max at 3.3 V, 20 us typical and 45 us max power-on, 15 kHz bandwidth"
+  },
+  {
+   "url": "https://www.ifixit.com/News/115707/tmi-about-tmr",
+   "what": "Opened. Wear mechanism; vendor currents of 0.1-0.3 mA for TMR against 0.5-2 mA for Hall; calibration needed after fitting"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "odd-outline",
+  "sensor-placement",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The board must imitate a passive divider on a rail that exists for only 250 us at a time, inside a 3 mm gap, which rules out ordinary angle sensor chips with millisecond start-up.",
+ "size_class": "S",
+ "est_parts": 10,
+ "est_layers": 2,
+ "voltages": "1.7-3.6 V pulsed; ratiometric analogue output",
+ "max_current_A": 0.005,
+ "named_parts": [
+  "Alps RKJXV stick pattern"
+ ],
+ "good_design_must": [
+  "Use a ratiometric magnetic sensor that starts and settles, including filter and output capacitance, within 150 us at 1.7 V",
+  "Draw under 5 mA per axis, with decoupling small enough to charge from a weak switched pin",
+  "Place the sensor where its sensitive axis sees a field that varies with rotation of a diametric disc",
+  "Match field range to magnet and gap so the output does not saturate at 23 degrees",
+  "Keep board, sensor, air gap and magnet inside 3 mm, with nothing tall on the frame side",
+  "Provide true mirrored variants with supply and ground on the correct outer pins and the correct output direction for each axis",
+  "Make any calibration non-volatile and reachable from pads on a jig"
+ ],
+ "traps": [
+  "Using a 12-bit I2C angle sensor whose supply current and start-up suit a permanently powered rail",
+  "A Z-axis Hall sensor centred on the shaft, where a diametric magnet's field lies in the plane and gives almost nothing",
+  "One pin order for both axes, which a pot tolerates but which powers a sensor backwards; or a large decoupling capacitor that never charges in the burst",
+  "A fixed-reference output that does not track the pad's supply",
+  "Storing the trim in a part whose non-volatile recall at power-up takes longer than the 150 us allowed"
+ ],
+ "length_band": "short",
+ "idea_id": "wildcards-21",
+ "left_open": [
+  "Hall or TMR",
+  "sensor position relative to the magnet",
+  "whether trimming is needed at all, and how it is stored",
+  "tab or edge-pad attachment to the original holes",
+  "filtering"
+ ],
+ "arithmetic": [
+  "Settling with a 20-45 us start and 15 kHz bandwidth (time constant 10.6 us): six time constants 64 us, total 84-109 us, under 150 us",
+  "Average current at 25 % duty: 2 mA gives 0.5 mA per axis, 2 mA for four axes; the original 10 k pot at 1.8 V draws 180 uA while on",
+  "Sine against straight line at 23 degrees: 0.3907 against 0.4014, 2.7 % error at the ends, acceptable for a thumbstick",
+  "Crosstalk, dipole 1/r^3: 2.5 mm against 12 mm gives 0.9 %, up to twice that for axial orientation, so 1 % needs sensible orientation or a smaller gap",
+  "Noise: 2.3-9.2 mVpp at 3.3 V for the example sensor is 0.07-0.28 % of supply; travel is 80 % of supply, so the least sensitive ranges fit 0.3 %",
+  "Stack: magnet 1.0 + gap 0.5 + sensor 0.4 + board 0.6-0.8 = 2.5-2.7 mm of 3 mm",
+  "Supply burst timing and output end points are plausible assumptions standing in for the customer's measurements; they vary by controller",
+  "At 1.7 V the 10 % end is 0.17 V, just under the 0.2 V linear limit of the example sensor, so the ends are tight on the lowest supply; \"about 10 %\" leaves room for this"
+ ]
+}

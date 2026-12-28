@@ -1,0 +1,70 @@
+{
+ "slug": "power-rail-probe-24v-offset",
+ "idea_id": "probes-adapters-05",
+ "title": "In-line rail probe: millivolts of ripple on top of 24 volts",
+ "domain": "probes-adapters",
+ "summary": "Near-unity in-line power-rail probe: 50 kohm at DC with +/-24 V offset, 50 ohm AC path to 2 GHz, protected against hot connection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/tszaboo/PRP1",
+   "what": "Reference specs: +/-24 V, 50 kohm, 1.3:1, 65 uV rms in 20 MHz, +/-500 mV, 20 mA"
+  },
+  {
+   "url": "https://download.kamami.pl/p1206374-PRP1%20Power%20Rail%20Probe%20User%20manual.pdf",
+   "what": "Manual: transient danger to the scope termination, pulse-skipping disturbed by 50 ohm load, current injection when not nulled, earth sharing"
+  },
+  {
+   "url": "https://circuitcellar.com/research-design-hub/projects/building-a-power-rail-probe/",
+   "what": "DIY two-path probe: crossover notch near 160 kHz, 30.9 uV calculated noise, measured flat only to about 100 MHz"
+  },
+  {
+   "url": "https://www.teledynelecroy.com/oscilloscope/blog/build-your-own-low-cost-power-rail-probe/",
+   "what": "Why 50 ohm and 1 Mohm direct connections fail on rails"
+  },
+  {
+   "url": "https://prc.keysight.com/Content/PDF_Files/5992-0141EN.pdf",
+   "what": "Search result: 2 GHz -3 dB, +/-24 V offset, 50 kohm, +/-850 mV class instrument"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "low-noise-analog",
+  "emi-sensitive",
+  "fast-pulse",
+  "mixed-signal"
+ ],
+ "distinct_because": "A DC amplifier path and a multi-gigahertz capacitor path must sum flat across the crossover while the capacitor sees variable bias and hot-plug steps.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 4,
+ "voltages": "+/-24 V sensed (+/-30 V max); 5 V USB; low-voltage bipolar analog",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Continuous 50 ohm line from SMA to SMA with the coupling capacitor and taps compensated (pads, ground cut-outs) for 2 GHz",
+  "Use a capacitor whose value is stable with bias (C0G/film, or heavily derated and justified) so the crossover does not move from 0 to 24 V",
+  "Make LF and HF gains equal and cross over smoothly with damping of any LC notch",
+  "Isolate the amplifier output and input tap from the RF line at high frequency",
+  "Limit the output to <5 V peak on +/-24 V connect and discharge events, unpowered too, with sub-pF clamps that do not conduct at 500 mV",
+  "Derive the offset from a low-drift reference, summed as a current so high-voltage rails are not needed, with coarse and fine controls",
+  "Filter USB 5 V and any charge pump/inverter to microvolt level within the DC amplifier's bandwidth",
+  "USB-C sink CC resistors and input resistor rated for 30 V"
+ ],
+ "traps": [
+  "X7R coupling capacitor losing half its value at 24 V",
+  "Large ESD diode or clamp loading the 2 GHz line",
+  "Forgetting the negative transient when a charged capacitor is grounded",
+  "Generating +/-24 V with a noisy boost when current summing would do"
+ ],
+ "arithmetic": [
+  "80 uV rms x 6.6 = 0.53 mV pp, so 5 mV pp is about ten times larger",
+  "5 mV / 24 V = 208 ppm",
+  "24 V into 50 ohm would be 11.5 W peak, 0.48 A; 5 V limit is 0.5 W",
+  "With 100 nF from a near-zero-ohm rail into the 50 ohm scope the corner is 32 kHz and the unclamped hot-plug decay is 5 us; stored energy at 24 V is 29 uJ",
+  "50 kohm thermal noise 29 nV/rtHz over 1.57 x 800 kHz = 32 uV rms: sets a limit on how high the crossover can go",
+  "0.5 V into 50 ohm = 10 mA output drive; 24 V / 50 kohm = 0.48 mA input current, 12 mW",
+  "Clamp of 0.3 pF at 25 ohm node: corner 21 GHz, harmless at 2 GHz; 5 pF gives 1.3 GHz, not acceptable"
+ ],
+ "notes": "Idea corrected: flatness relaxed to +/-1 dB to 1 GHz and -3 dB at 2 GHz as in commercial data; high-voltage offset rails are optional. SMA connectors and potentiometers may be hand-fitted."
+}

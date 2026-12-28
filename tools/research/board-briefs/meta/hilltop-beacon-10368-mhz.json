@@ -1,0 +1,80 @@
+{
+ "slug": "hilltop-beacon-10368-mhz",
+ "title": "Unattended 10 GHz beacon for a hilltop mast",
+ "domain": "rf-transmit",
+ "summary": "GPS-disciplined 10368.82 MHz amateur beacon with JT4G and CW keying, harmonic-selective filtering and about 100 mW output, for years of unattended hilltop service.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.qsl.net/yo4fng/10_GHz_beacon.htm",
+   "what": "beacon project at 10368.820 MHz: ADF4350 at 1152.0911 MHz into a x9 board, 20 dB amplifier added, external 10 MHz reference, RP2040 and GPS for JT4G"
+  },
+  {
+   "url": "https://w7fu.com/wp-content/uploads/2018/11/ADF-5355-Microwave-Sources-AA5C.pdf",
+   "what": "measured synthesizer spurs and phase noise; a better reference lowered spurs by about 10 dB"
+  },
+  {
+   "url": "http://www.w1ghz.org/Beacon/Qbeacon_Board.pdf",
+   "what": "10 GHz beacon board with three pipe-cap filters, 23 MHz bandwidth, +12 dBm, unwanted products 48-57 dB down; use of a mixer to avoid tiny frequency steps"
+  },
+  {
+   "url": "https://www.w1ghz.org/Preamps/MMIC_Amplifiers_for_10GHz.pdf",
+   "what": "gain of low-cost MMICs at 10 GHz on ordinary board"
+  },
+  {
+   "url": "https://wsjt.sourceforge.io/wsjtx-doc/wsjtx-main-2.6.1.html",
+   "what": "JT4G: 4-FSK, 4.375 baud, 315 Hz spacing, 47.1 s"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "rf-gnss",
+  "clock-jitter",
+  "mechanical-constraint",
+  "thermal-isolation",
+  "emi-sensitive"
+ ],
+ "distinct_because": "One harmonic must be isolated at 10 GHz while hertz-level FSK steps, GPS accuracy and supply noise all pass through a 19 dB multiplication.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "11-15 V in; 5 V RF, 3.3 V synthesizer, GPS and logic",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Frequency plan that yields 315 Hz output steps, with resolution shown for the chosen synthesizer or a modulated reference or mixer",
+  "Two or more filter stages separating wanted from adjacent multiples by at least 50 dB, with bandwidth wide enough for thermal drift",
+  "Gain and compression budget with laminate, filter and connector losses to 50-100 mW at the connector",
+  "Low-noise regulation between the switching converter and oscillator, with converter ripple considered after 19 dB",
+  "Reference oscillator thermally separated from the output stage, disciplined with holdover and a timed shutdown",
+  "Hardware transmit inhibit through an isolated input",
+  "50 ohm launch and lines dimensioned for a stated laminate, with grounded exposed pads carrying heat to the enclosure",
+  "Current-limited active antenna bias and surge protection on the GPS and DC inputs"
+ ],
+ "traps": [
+  "Fractional PLL with 12-bit modulus cannot step 35 Hz at 1152 MHz",
+  "High-gain 10 GHz chain in a metal box oscillates through cavity modes",
+  "Narrow cavity filters detune in winter",
+  "FR4 loss ignored between the amplifier and connector"
+ ],
+ "left_open": [
+  "multiplier, direct synthesizer or mixing plan",
+  "reference type",
+  "filter type",
+  "laminate and layers",
+  "output MMIC",
+  "controller"
+ ],
+ "arithmetic": [
+  "1152.0911 x 9 = 10368.820 MHz; 20 log 9 = 19.1 dB",
+  "50 Hz / 10368.82 MHz = 4.8e-9; 1 kHz = 9.6e-8 for holdover",
+  "315 / 9 = 35 Hz at 1152 MHz; a 10 MHz comparison frequency with modulus 4095 steps 2.44 kHz, or 1.22 kHz after divide by 2",
+  "206 symbols / 4.375 baud = 47.1 s; four tones span 945 Hz",
+  "8 x 1152.09 = 9216.7 MHz; 10 x 1152.09 = 11520.9 MHz",
+  "-70 dBc/Hz at 10 GHz requires about -89 dBc/Hz at 1152 MHz, 1 kHz offset",
+  "Power: about 1.3 A at 5 V = 6.5 W; at 85 % = 7.7 W from 12 V, 0.7 A at 11 V",
+  "JLCPCB lists 5-18 GHz MMICs in stock with P1dB near 20 dBm (AVA-183A+, 189 pcs, 5 V 131 mA): one just meets the minimum after losses, a combined pair reaches 100 mW"
+ ],
+ "length_band": "medium",
+ "idea_id": "rf-transmit-12"
+}

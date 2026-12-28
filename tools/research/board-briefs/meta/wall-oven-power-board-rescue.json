@@ -1,0 +1,77 @@
+{
+ "slug": "wall-oven-power-board-rescue",
+ "title": "Replacement power board for wall ovens with dead, discontinued controls",
+ "domain": "appliances-kitchen",
+ "idea_id": "appliances-kitchen-11",
+ "length_band": "long",
+ "summary": "Generic mains power board for 120/240 V wall ovens: three heating elements, fans, lamp, lock motor, RTD sensing, isolated panel link and a redundant heat cut-off.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/02/05/dishwasher-repair-nightmare-chasing-down-3-faults/",
+   "what": "comment: a board relay heated, unsoldered itself and sometimes caused fires"
+  },
+  {
+   "url": "https://hackaday.com/2024/04/07/fixing-an-expensive-smart-toaster-is-worth-the-time/",
+   "what": "comment: under-rated push-on mains connection burned off the board; a relay joint unsoldered"
+  },
+  {
+   "url": "https://hackaday.com/2023/01/11/dead-washer-lives-again-with-attiny/",
+   "what": "comment: stove control board 450 dollars, five months out"
+  },
+  {
+   "url": "https://partsdr.com/blog/how-to-test-oven-temperature-sensor/",
+   "what": "search result only (page itself not readable): oven sensors about 1080-1090 ohm at room temperature"
+  },
+  {
+   "url": "https://powertool.manualsonline.com/manuals/mfg/garland/200.html?p=51",
+   "what": "search result only: range manual sensor table, 350 F = 1654 ohm"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "mains-isolation",
+  "thermal",
+  "creepage",
+  "safety-interlock",
+  "inductive-load"
+ ],
+ "distinct_because": "Hours of 15-17 A through relays and push-on joints in 70-85 C still air, where joint temperature and welded-contact tolerance decide the design rather than logic.",
+ "size_class": "L",
+ "est_parts": 135,
+ "est_layers": 2,
+ "voltages": "208/240 V split phase with neutral; relay supply, 5 V and logic rail isolated",
+ "max_current_A": 17,
+ "named_parts": [],
+ "good_design_must": [
+  "Element relays rated well above 15 A resistive at 85 C ambient or hotter, with contact life of 80k cycles or more at load",
+  "A series disconnect, separately driven, that can break the full 17 A when an element relay is welded",
+  "Contact-state sensing on the load side across an isolation barrier, able to identify a welded relay or disconnect before starting heat",
+  "Heavy copper, multiple or reinforced joints, or relays with top-side tabs/wire terminals so element joints at up to 15 A and the shared disconnect path at 17 A stay below 105 C in 70 C air",
+  "Reinforced isolation between mains and the earthed sensor/panel side, with creepage chosen for polluted surfaces and slots where needed",
+  "Hardware watchdog and hardware limit on RTD plus lock switch that drop the disconnect without firmware",
+  "Coil holding power reduced or budgeted in the thermal design and the supply",
+  "Lock motor and fan switching with no meaningful off-state leakage, and suppression for inductive turn-off"
+ ],
+ "traps": [
+  "Choosing a 16 A relay by its headline rating and running it at 15 A in 70-85 C air",
+  "Putting both the element relay and the backup cut-off under one driver or one firmware path",
+  "Snubbers or solid-state switch leakage that let the small lock motor creep",
+  "Referencing the RTD to the mains side although its sheath is on the chassis"
+ ],
+ "arithmetic": [
+  "2600/240 = 10.8 A; 3600/240 = 15 A; 1500/240 = 6.25 A; bake+convection = 17.1 A; all three = 32.1 A, above the 30 A circuit",
+  "At 208 V resistive current falls to 87%, so 240 V is the worst case",
+  "5 h/week x 30 cycles/h x 52 x 10 = 78,000 contact cycles",
+  "Pt1000 at 20.5 C = 1080 ohm; at 177 C = 1672 ohm (service tables about 1650); at 480 C about 2740 ohm; about 3.7 ohm/C at bake, so 3 C is about 11 ohm (0.7%)",
+  "5 mohm of contact plus joint at 15 A = 1.1 W",
+  "Supply: about five 1 W coils plus 1 W panel plus logic = under 8 W"
+ ],
+ "left_open": [
+  "relay types and count",
+  "through-board versus off-board heavy current",
+  "supply topology",
+  "weld detection method",
+  "MCU"
+ ]
+}

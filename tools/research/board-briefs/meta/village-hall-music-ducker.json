@@ -1,0 +1,62 @@
+{
+ "slug": "village-hall-music-ducker",
+ "title": "Box that turns the music down when somebody speaks",
+ "domain": "easy-analog-no-mcu",
+ "idea_id": "easy-analog-no-mcu-04",
+ "length_band": "short",
+ "summary": "Analogue stereo line-level ducker that fades background music by 3-27 dB when speech appears on an announcement line, without cadmium photocells.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://sound-au.com/project183.htm",
+   "what": "ducking unit: works from about 10 mV, 1.1 to 27 dB attenuation, 300 ms to 3.3 s release, leakage in the timing part delays or prevents release"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Resistive_opto-isolator",
+   "what": "LED/photocell attenuators use CdS or CdSe, are slow with a memory effect, and lost their EU RoHS allowance for professional audio"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "mixed-signal"
+ ],
+ "distinct_because": "A side-chain controls a matched stereo gain element, so the difficulty is control feedthrough, tracking and self-triggering rather than plain audio gain.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "12 V DC in; internal mid-rail or split analogue supply",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Gain element without CdS/CdSe, with left and right matched within 1 dB from 0 to 27 dB of attenuation",
+  "Unity gain at rest with headroom for 2 V RMS (5.7 V p-p) from the 12 V supply",
+  "Control voltage smoothed and its feedthrough into the audio kept inaudible, so no thump on attack",
+  "High-impedance speech tap with threshold adjustable from well below 100 mV to above the 10-20 mV hall noise",
+  "Release timing from 0.3 to 3 s not dominated by capacitor or bias leakage; short hold or smoothing across word gaps",
+  "Adapter switching noise filtered before the audio stages and the bias reference",
+  "Signal grounds of music and speech handled so that the added connection does not create a hum loop",
+  "No loud thump into the amplifier at power-up"
+ ],
+ "traps": [
+  "Two unmatched JFETs used as attenuators, so the channels diverge mid-fade and distort at 2 V",
+  "Single-supply bias shift coupled into the audio when the gain changes",
+  "Threshold fixed at 10 mV, so loudspeaker spill holds the music down or makes it pump",
+  "Specifying an LED/photocell part anyway"
+ ],
+ "left_open": [
+  "gain element (VCA, OTA, matched FETs with limited swing, switched steps with smoothing)",
+  "attack time and hold behaviour",
+  "single or split internal supply",
+  "ground isolation method for the speech tap",
+  "speech-band filtering in the detector",
+  "what happens to the music when the box is unpowered"
+ ],
+ "arithmetic": [
+  "2 V RMS = 5.66 V p-p, fits inside a 12 V supply with about 3 V to spare at each end",
+  "100 mV speech over 10-20 mV spill = 20 to 14 dB of threshold window",
+  "27 dB = factor 22: 2 V becomes 89 mV",
+  "Assumed load under 50 mA at 12 V = 0.6 W, no thermal issue",
+  "Speech and spill levels are engineering estimates"
+ ]
+}

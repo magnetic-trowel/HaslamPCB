@@ -1,0 +1,67 @@
+{
+ "slug": "sensor-eavesdropper-433-receive-hat",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-15",
+ "length_band": "terse",
+ "summary": "Receive-only HAT+ delivering raw OOK/FSK data and signal strength from 433.92 MHz household sensors to a Raspberry Pi.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/merbanan/rtl_433",
+   "what": "README read: decoder for 433.92/868/315/345/915 MHz sensors, usually fed by an SDR dongle; many differing OOK and FSK formats"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "HAT+ rules: ID pins only for EEPROM with 3.9k pull-ups, 5 V present with 3.3 V off, weak GPIO pulls, 15-16 mm spacing, keep flex connectors reachable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/cc1101.pdf",
+   "what": "typical sub-GHz receiver: about 15-17 mA receiving, sensitivity -111 to -116 dBm at 0.6-1.2 kBaud, OOK supported"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "emi-sensitive",
+  "low-noise-analog",
+  "surge-esd"
+ ],
+ "distinct_because": "Receive-only range is set by the noise of the host computer below it and by raw-data slicing, not by transmit power or a packet radio link.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi header; local quiet 3.3 V or lower",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Raspberry Pi HAT+ format"
+ ],
+ "good_design_must": [
+  "Receiver has a raw (direct/asynchronous) data output for both OOK and FSK, not only a packet FIFO",
+  "Receive bandwidth about 200 kHz or otherwise covers +/-75 kHz offset plus modulation",
+  "433 MHz band filter and 50 ohm match, with antenna ESD protection of low capacitance",
+  "Local filtered or regulated receiver supply, separated from the raw 5 V rail",
+  "Signal strength readable digitally or through an ADC, since the Pi has no analog input",
+  "ID EEPROM of 16-bit-addressed 24Cxx type alone on the ID pins with 3.9k pull-ups and write protect",
+  "No back-feed into the Pi GPIO when 5 V is on and 3.3 V is off",
+  "RF section away from the header with continuous ground under it and provision for a shield can",
+  "SMA and wire antenna selectable without leaving a stub in circuit"
+ ],
+ "traps": [
+  "Choosing a packet-only radio that cannot pass unknown formats",
+  "Running the receiver straight from the Pi 5 V or 3.3 V rail",
+  "Leaving both SMA and wire antenna connected at once"
+ ],
+ "left_open": [
+  "receiver chip and filter",
+  "control bus and GPIO choice",
+  "supply arrangement",
+  "shield can or not",
+  "how the antenna option is selected"
+ ],
+ "arithmetic": [
+  "Noise: -174 + 10log10(200e3)=53 gives -121 dBm; with about 6 dB noise figure including filter loss -115 dBm; 10 dB detection SNR gives -105 dBm, so the target is attainable but has no spare margin",
+  "Bandwidth: 2 x 75 kHz offset plus about 20-40 kHz signal = 170-190 kHz",
+  "Quarter wave at 433.92 MHz: 173 mm free space",
+  "Receiver about 17 mA plus small overhead, under 50 mA"
+ ],
+ "title": "Receive-only 433.92 MHz HAT for cheap weather sensors"
+}

@@ -146,7 +146,7 @@ class _Circuit:
         from haslam.excite import sources as S
         self.M, self.O = M, O
         self.b = board
-        self.bd = M.build(board, brief)
+        self.bd = M.build(board, brief, intent)
         for spec in edits:
             EV.apply_edit(self.bd, board, spec)
         self.base_edits = list(edits)

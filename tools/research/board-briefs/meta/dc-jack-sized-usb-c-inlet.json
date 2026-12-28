@@ -1,0 +1,71 @@
+{
+ "slug": "dc-jack-sized-usb-c-inlet",
+ "title": "USB-C power inlet that drops into a DC jack's holes",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-04",
+ "length_band": "terse",
+ "summary": "USB-PD sink in the volume and pin pattern of a 5.5 mm barrel jack, with voltage and polarity set at assembly and no output on mismatch.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/12/24/c-portify-usb-b-replacement-that-fits/",
+   "what": "drop-in USB-C replacement for another connector using pins in the old holes and a second thin bezel board"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25730.pdf",
+   "what": "resistor-strapped sink controller with 16-29 mohm switch; its strap modes enable the sink path regardless of a capability mismatch"
+  },
+  {
+   "url": "https://www.cuidevices.com/product/resource/pj-002a.pdf",
+   "what": "jack drawing: 9.0 x 14.4 x 11.0 mm body, hole axis 6.5 mm up, pin positions, 24 V 2.5 A rating, switched third contact"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "mechanical-constraint",
+  "double-sided",
+  "surge-esd",
+  "thermal"
+ ],
+ "distinct_because": "The outline, pin pattern and opening height belong to a different connector, and a refused voltage must leave the output off rather than at 5 V.",
+ "size_class": "S",
+ "est_parts": 25,
+ "est_layers": 4,
+ "voltages": "5-20 V on USB-C; 9, 12, 15 or 20 V out",
+ "max_current_A": 3,
+ "named_parts": [
+  "Same Sky PJ-002A hole pattern (the part replaced)"
+ ],
+ "good_design_must": [
+  "Output switch gated by a contract at the selected voltage and current, not merely by attach or by the controller's default power-path behaviour",
+  "Exact PJ-002A pin positions, with receptacle opening centred 6.5 mm above the host board",
+  "Receptacle that really fits a 10 mm width with its anchor legs, and height within 11 mm",
+  "Polarity option that swaps both conductors at 3 A, with shell clearance or isolation from the reversed output and host chassis",
+  "Controlled output slew so 1000 uF or more does not trip the charger",
+  "CC and VBUS protection for hot-plug at 20 V",
+  "Mechanical load path from receptacle anchors through the board into the three host pins",
+  "Total path resistance low enough for 3 A in a closed case at 45 C"
+ ],
+ "traps": [
+  "Strap-configured controller that passes 5 V when the charger lacks the wanted voltage",
+  "Shell anchored to the host's sleeve pin on a centre-negative product: that pin is then positive, and the cable shield shorts it to charger ground",
+  "Common receptacle whose anchor pads need more than the available width",
+  "More than 10 uF placed directly on VBUS before the switch",
+  "Overlooking that the jack's switch pin sits 4.7 mm off the centre line, almost at the edge of the 10 mm width"
+ ],
+ "left_open": [
+  "controller choice, and whether extra logic gates the switch",
+  "board standing upright, lying flat or on tall pins",
+  "voltage and polarity selection method",
+  "LED meaning for each fault",
+  "how pins are made",
+  "how the required current is set"
+ ],
+ "arithmetic": [
+  "20 V x 3 A = 60 W, within a standard 3 A cable",
+  "50 mohm total path x 9 A2 = 0.45 W; a 29 mohm hot switch alone is 0.26 W",
+  "1000 uF to 20 V in 20 ms needs 1 A",
+  "JLCPCB showed two strap-configured sink controllers in stock (TPS25730D 322, CYPD3177 784) at the time of checking",
+  "USB-C shell about 8.9 mm wide leaves nothing for anchors in 9.0 mm, hence the 10 mm allowance"
+ ]
+}

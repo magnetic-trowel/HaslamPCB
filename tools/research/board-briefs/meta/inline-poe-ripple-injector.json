@@ -1,0 +1,68 @@
+{
+ "slug": "inline-poe-ripple-injector",
+ "title": "Inline box that adds known ripple to a powered Ethernet line",
+ "domain": "src-eevblog",
+ "idea_id": "src-eevblog-09",
+ "length_band": "short",
+ "summary": "Gigabit PoE pass-through that superimposes 10 kHz to 5 MHz ripple either between the power conductors or common to all wires, with isolated scope monitors.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/rf-microwave/poe-injector-noise-showing-up-in-2-4ghz-evm-how-would-you-isolate-it/",
+   "what": "Opened: access point 2.4 GHz EVM worsens on a cheap PoE injector, a linear supply clears it, coupling path unknown"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "Opened: 44-57 V at the source, 600 mA pairs, detection at 2.7-10.1 V with 19-26.5 kohm signature, pair usage"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps23861.pdf",
+   "what": "Opened: PSE controller operating range 44-57 V"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "ethernet",
+  "emi-source",
+  "isolation-signal",
+  "mixed-signal"
+ ],
+ "distinct_because": "Injection magnetics carry the full DC line current while adding wideband ripple in one mode only, without upsetting gigabit pairs or PoE detection.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "44-57 V pass-through; 12 V in",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Series injection that stays DC-transparent so detection and classification pass",
+  "Differential-mode injection magnetics that do not saturate at 0.6 A plus margin",
+  "Separate common-mode path acting equally on all eight conductors",
+  "Generator, amplifier and both monitors galvanically isolated from the floating 48 V line",
+  "100 ohm balanced pairs through the box, with matched parasitics from any power tap",
+  "Amplifier protected against transients coupled back at hot plug and disconnect"
+ ],
+ "traps": [
+  "Capacitive shunt coupling across the line that breaks PoE detection",
+  "Earthing the 48 V return through a BNC shell",
+  "Core saturating at full load so that ripple falls with load current",
+  "Monitoring the amplifier output instead of what is on the line"
+ ],
+ "left_open": [
+  "coupling topology and core",
+  "how power is separated from data",
+  "amplifier type",
+  "monitor scaling",
+  "that monitors should be isolated by transformer",
+  "connector placement",
+  "behaviour when mode switch changes live"
+ ],
+ "arithmetic": [
+  "1 Vpp into 25 ohm = 40 mApp; 0.3 Vpp = 12 mApp: small amplifier is enough, most drive goes into magnetising current",
+  "Magnetising: 100 uH at 10 kHz = 6.3 ohm, 0.5 V peak gives 80 mA peak, fine from 12 V",
+  "AC flux at 10 kHz: 0.5 / (2 pi 1e4) = 8 uVs, small against DC flux from 0.6 A, 100 uH = 60 uVs",
+  "2 m cable loop about 1 uH = 31 ohm at 5 MHz, so the 25 ohm loop assumption is reasonable at the top end",
+  "57 V x 0.6 A = 34 W passes through; 0.5 ohm added = 0.18 W and 0.3 V drop"
+ ],
+ "notes": "The original wish of 1 V to 5 MHz into any load was reduced: a powered device with 0.1 uF at its input would demand amps at 5 MHz, so a minimum loop impedance is stated. A real powered device has microfarads behind its bridge, so the loop can be only a few ohms at mid frequencies: the brief lets the level sag there and the line monitor reports what was reached."
+}

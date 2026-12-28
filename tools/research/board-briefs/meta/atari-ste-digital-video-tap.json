@@ -1,0 +1,68 @@
+{
+ "slug": "atari-ste-digital-video-tap",
+ "title": "Digital video tap for the Atari STE",
+ "domain": "src-reddit",
+ "idea_id": "src-reddit-16",
+ "summary": "L-shaped 13-line 5 V buffer board taking colour bits and sync from wires on the motherboard resistors and driving a 200 mm ribbon to a converter.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/beginners/diy-pcb-design-to-fit-in-a-tight-space/",
+   "what": "13 signals, 17 mm strip width (not height), resistor row at 0.1 inch, two board versions, 16-way output, advice to use flexible wires, series damping and several grounds"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Atari_ST",
+   "what": "STE has a 4096-colour palette, i.e. four bits per colour"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "retro-5v-bus",
+  "long-cable",
+  "level-shifting"
+ ],
+ "distinct_because": "Thirteen simultaneous 5 V edges go down a ribbon with too few spare wires for return current, from an L-shaped board that must not load the live analogue picture.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "5 V from the computer",
+ "max_current_A": 0.06,
+ "named_parts": [],
+ "good_design_must": [
+  "Two TTL-threshold 5 V octal buffers of one fast family (AHCT or ACT type) so channel skew stays under 5 ns across both packages, unused inputs tied; plain HCT has too wide a delay spread to guarantee it",
+  "Source damping on each ribbon output suited to about 100 ohm ribbon",
+  "More ground returns in the ribbon than a 16-way header allows, spread among the signals",
+  "Ground wire from the pickup point as well as the supply pair",
+  "4 x 4 selection for the last four lines without long stubs on the unbuffered side",
+  "L-shaped outline that respects the 17 mm finger, with wire pads in resistor order and strain relief",
+  "Header whose height plus board and insulation stays inside 10 mm with the plug mated; a finer-pitch or right-angle type, checked against its drawing",
+  "Local decoupling and bulk, with hand-solderable packages"
+ ],
+ "traps": [
+  "Putting damping at the ribbon receiving end or omitting it",
+  "All ground on one end pin of the ribbon",
+  "Vertical box header plus plug exceeding the headroom",
+  "Using 3.3 V CMOS thresholds or low-voltage buffers on 5 V inputs"
+ ],
+ "left_open": [
+  "connector size and pin order",
+  "buffer family",
+  "where the jumpers sit relative to the buffers",
+  "damping values",
+  "input series resistors",
+  "how wires are strain-relieved",
+  "supply entry protection",
+  "how the board is held and insulated above the chips"
+ ],
+ "arithmetic": [
+  "Shortest colour pixel at 16 MHz pixel rate = 62.5 ns; lines toggle at most at 8 MHz",
+  "Ribbon 0.2 m at about 50 pF/m plus 10 pF input and 10 pF pad = 30 pF; 13 x 30 pF x 5 V x 8 MHz = 16 mA worst case plus buffer internal power, inside 60 mA",
+  "Ribbon delay about 1 ns one way, 2 ns round trip: comparable with an AHCT edge, so source damping is worthwhile",
+  "16 ways - 13 signals = 3 spare; 26 ways leaves 13, one return per signal",
+  "Row of 13 at 2.54 mm = 30.5 mm, fits the 40 mm finger",
+  "Idea note called 17 mm a height; the source shows it is the width of the strip. The 40 mm length, 45 x 40 mm area, 10 mm headroom and position of the four swapped lines are customer assumptions, not from the source",
+  "TTL-level inputs (AHCT/ACT) can add up to about 1.5 mA each: 13 x 1.5 = 20 mA, total still about 40-50 mA"
+ ],
+ "length_band": "terse"
+}

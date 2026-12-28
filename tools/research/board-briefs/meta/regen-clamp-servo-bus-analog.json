@@ -1,0 +1,74 @@
+{
+ "slug": "regen-clamp-servo-bus-analog",
+ "title": "Inline regen clamp for 24 to 48 V servo drives",
+ "domain": "motor-bldc",
+ "summary": "Processor-free box between a DC supply and servo drives that passes 40 A forward with little loss and burns returned energy in an external resistor.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://docs.odriverobotics.com/v/latest/hardware/regen-clamp-datasheet.html",
+   "what": "Opened: ratings, thresholds, on-board capacitance, resistor sizing and over-temperature behaviour of an existing unit"
+  },
+  {
+   "url": "https://community.simplefoc.com/t/paratrain-a-paragliding-simulation-and-training-device/3371",
+   "what": "From the scout notes, not reopened: electronics destroyed by back-EMF overvoltage"
+  },
+  {
+   "url": "https://blog.mjbots.com/2019/11/04/flux-braking-with-the-moteus-controller/",
+   "what": "From the scout notes, not reopened: bus runaway when the source disconnects during regeneration"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "inductive-load",
+  "gate-drive",
+  "thermal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Combines an ideal diode at 40 to 80 A with an analog hysteretic brake chopper whose own thermal shutdown is dangerous unless the source of energy is stopped first.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "20-52 V bus, up to 56 V clamped; about 12 V gate drive and low-voltage analog",
+ "max_current_A": 90,
+ "named_parts": [
+  "PT1000 sensor (customer resistor)"
+ ],
+ "good_design_must": [
+  "Reverse-blocking MOSFETs fully enhanced, under about 1.25 mohm total path including copper and terminals, rated above 60 V with margin",
+  "Reverse-current turn-off and chopper threshold referenced to the supply side so it works at 24 and 48 V without adjustment",
+  "Freewheel path for the resistor and cable inductance rated for the chopped current and its loss",
+  "Local low-ESR capacitance able to carry the chopping ripple, not relying on the drives",
+  "Defined hysteresis with bounded chopping frequency; detection plus gate delay well inside 67 us",
+  "PT1000 circuit with two thresholds and open/short detection failing to hot, enable contact dropping before braking is inhibited; isolated contact open when unpowered",
+  "A stated answer for a shorted brake transistor, for example a fuse, second switch or thermal cutout in the resistor lead",
+  "Copper, terminals and thermal path sized for 40 A continuous forward, with parts laid out so the board can sit flat on a plate"
+ ],
+ "traps": [
+  "No freewheel diode because the load is called a resistor",
+  "Fixed voltage threshold that works at only one bus voltage",
+  "Thermal trip that stops braking with no warning to the drives",
+  "Comparator sensing across a shared high-current return"
+ ],
+ "arithmetic": [
+  "40 A x 50 mV = 2 W in the positive path; 1.25 mohm total",
+  "60 A into 1000 uF rises 4 V in 67 us; into 5000 uF in 333 us",
+  "Resistor current 28 V/0.35 = 80 A (90 A from a 24 V supply trimmed to 27.5 V), 56 V/0.7 = 80 A; at nominal 24/0.35 = 68 A and 48/0.7 = 68 A, above the 60 A returned",
+  "10 uH/0.35 ohm = 29 us rise time constant: about 40 us to reach 60 A of 80 A, so detection must be quick and local capacitance helps",
+  "Peak brake power 56 V x 80 A = 4.5 kW; 10 A average at 48 V = 480 W, dissipated off board",
+  "10 uH at 80 A stores 32 mJ, or 320 W at 10 kHz if not recirculated",
+  "52 V + 4 V = 56 V, below the 60 V damage level"
+ ],
+ "length_band": "short",
+ "idea_id": "motor-bldc-01",
+ "left_open": [
+  "ideal-diode method",
+  "chopper control and frequency",
+  "bus capacitance",
+  "copper weight or bus bars",
+  "protection against a shorted brake transistor",
+  "terminal type",
+  "how long braking continues after a sensor fault"
+ ],
+ "notes": "Ideal-diode controllers rated 65 to 80 V showed stock at JLCPCB (LM74700, LM5050, LTC4359). High-current terminals are likely hand fitted."
+}

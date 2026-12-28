@@ -269,7 +269,7 @@ IC_RULES = [  # specific families first: the first match the part's body allows 
                        r'\bMIC44\d{2}|\bTC44\d{2}|\bADUM4\d{3}|\bLTC70\d{2}|\bMAX1561|\bgate driver|\bEPC23104|\bLM5113|\bLMG1\d{3}')),
     ('audio_amp', rx(r'\bMAX9835\d|\bMAX9836\d|\bTPA\d{4}|\bPAM8\d{3}|\bTAS\d{4}|\bSSM2\d{3}|\bNS4168|\bLM386|\bTDA\d{4}|\bCS4\d{3}|\bPCM\d{4}|'
                      r'\bWM8\d{3}|\bTLV320|\bSGTL5000|\bES8\d{3}|\bAK4\d{3}|\bCS42\d{2}|\bmax98357')),
-    ('current_sense', rx(r'\bINA1[89]\d|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
+    ('current_sense', rx(r'\bINA1([36][89]|[89]\d)|\bINA2[0-9]\d|\bINA3\d{2}|\bINA4\d{2}|\bACS7\d{2}|\bMAX4(069|07[0-3]|08[01]|17[23]|37[2-8])|\bMAX9938|\bLMP86\d{2}|\bAD8418|'
                          r'\bZXCT\d|\bLT6106|\bINA2\d{2}A|\bcurrent sense')),
     ('load_switch', rx(r'\bTPS22\d{3}|\bMAX4020[0-3]|\bAP21[4-9]\d|\bAP226\d|\bTPS2[01]\d{2}|\bAP22[89]\d|\bAP25\d{2}|\bSLG5NT|\bRT9742|\bMAX17613|\bNCP4556\d|\bSY62\d{2}|\bMIC20\d{2}|'
                        r'\bLTC4412|\bTPS2115|\bLM6600|\bpower switch|\bload switch|\bideal diode|\bLM5050|\bLTC435\d|\bTPS2116|'
@@ -831,6 +831,11 @@ def shunt_ohms(text: str) -> float | None:
 
 
 # =============================================================================== part kinds
+# words of a value, footprint or description that call a part a link
+LINK_TEXT = rx(r'\blink\b|jumper|zero[\s_-]?ohm|(?<![\w.])0[\s_-]?(ohm|R\b|Ω)')
+LINKS = ('link', 'inductor_link')      # subtypes of a 0-ohm resistor in a bead's and in an inductor's position
+
+
 def normally_open(part: Part) -> bool:
     """Explicit open assembly evidence for a jumper. NO-SILK is artwork."""
     for field in (part.value, part.lib_id):
@@ -878,12 +883,15 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
     if cap is not None and re.search(r'\d\s*[pnuµμ]|\d[pnu]\d|F\b', val):
         add('capacitor', 1.5, ev('value', f"value '{val}' reads as {V.si(cap, 'F')}", 1.5))
     ind = V.inductance(val)
-    if ind is not None and re.search(r'H\b|H\s|[nu]H|\d[nu]\d', val, re.I):
+    if V.zero_inductance(val):
+        add('inductor', 1.5, ev('value', f"value '{val}' states an inductance", 1.5))
+    elif ind is not None and re.search(r'H\b|H\s|[nu]H|\d[nu]\d', val, re.I):
         add('inductor', 1.5, ev('value', f"value '{val}' reads as {V.si(ind, 'H')}", 1.5))
     res = V.resistance(val)
-    if res is not None and (re.search(r'\d\s*[kKM]\b|\d[kKMR]\d|\dR\b|^R\d|\dm\b|^0$|^0R$', val) or re.search(r'\d\s*(Ω|ohm)', val, re.I)):
+    e_ohm = V.e_ohms(val)[0] is not None          # '330E': E for ohm, as '330R'
+    if res is not None and (e_ohm or re.search(r'\d\s*[kKM]\b|\d[kKMR]\d|\dR\b|^R\d|\dm\b|^0$|^0R$', val) or re.search(r'\d\s*(Ω|ohm)', val, re.I)):
         add('resistor', 1.2, ev('value', f"value '{val}' reads as {V.si(res, 'Ω')}", 1.2))
-        if re.search(r'Ω|ohm|\dR\b', val, re.I) and sc.get('inductor', 0) > 0 and res >= 10:
+        if (e_ohm or re.search(r'Ω|ohm|\dR\b', val, re.I)) and sc.get('inductor', 0) > 0 and res >= 10:
             # inductors are never specified in ohms; beads are (impedance at 100 MHz)
             add('ferrite', 4.0, ev('value', f"impedance value '{val}' on an inductor-like part", 4.0))
             sc['inductor'] -= 1.5
@@ -964,6 +972,14 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
                                                                           for f in fns):
         add('oscillator', 1.5, ev('pinfunction', 'a supply or output pin (active oscillator)', 1.5))
     kind, p = softmax_pick({k: v for k, v in sc.items() if v > 0}, unknown=1.0)
+    if kind in ('ferrite', 'inductor') and (V.zero_ohm(val) or V.zero_inductance(val) and LINK_TEXT.search(f"{text} {lib}")):
+        # the position is a bead's or an inductor's, the part fitted is a link: every reader gets a 0-ohm resistor, and the
+        # subtype keeps that it stands in a supply's filter position (the rail rules: the net behind it is the same rail).
+        # An inductor on a converter's switch pin is taken back (_unfilled_inductors)
+        sub['resistor'] = ('link' if kind == 'ferrite' else 'inductor_link', 0)
+        evs['resistor'] += [ev('value', f"value '{val}': a 0-ohm link in {'a bead' if kind == 'ferrite' else 'an inductor'}"
+                                        f" position", STRONG)]
+        kind = 'resistor'
     subtype = sub.get(kind, (None, 0))[0]
     if kind == 'ic':
         subtype = isub
@@ -1184,6 +1200,7 @@ def infer_roles(nl: Netlist, inverting: bool = False) -> Roles:
                 roles.parts[ref].evidence = list(evs) + [e for e in sevs if e.fact not in {x.fact for x in evs}]
                 roles.parts[ref].confidence = min(p, confidence(sevs, prior=0.0)) if sub else p
     _grounds(nl, roles)
+    _unfilled_inductors(nl, roles)
     if inverting:
         _demote_inverter_outputs(nl, roles)
     _caps_index(nl, roles)
@@ -1519,6 +1536,59 @@ def _caps_index(nl: Netlist, roles: Roles):
 
 
 # ------------------------------------------------------------------------------- switch nodes
+def _on_switch_pin(nl: Netlist, roles: Roles, net: str, far: str, ref: str) -> str | None:
+    """What of a converter switches the net `net` that `ref` leads away from to `far` (words), or None: a switch-named
+    pin of an IC, the unnamed pins of one switching regulator alone on the net, or a transistor with another transistor or
+    a rectifier. A net with a capacitor to ground is no switch node."""
+    g = set(roles.grounds)
+
+    def capped(n):
+        return any(roles.parts[p.ref].kind == 'capacitor' and nl.other_net(nl.parts[p.ref], n) in g for p in nl.nets[n].pins)
+    if net in g or capped(net):
+        return None
+    pins = [p for p in nl.nets[net].pins if p.ref != ref]
+    ics = [p for p in pins if roles.parts[p.ref].kind in ('ic', 'module')]
+    sw = next((p for p in ics if SW_PIN.match(p.fn or '')), None)
+    if sw:
+        return f"switch pin {sw.label}"
+    if ics and len({p.ref for p in ics}) == 1 and roles.parts[ics[0].ref].subtype in SWITCHER_SUBS and (far in g or capped(far)) \
+            and all(p in ics or roles.parts[p.ref].kind == 'capacitor' for p in pins) \
+            and not any(p.fn or p.ptype not in ('', 'passive') for p in ics):
+        return f"unnamed pin {ics[0].label} of the switching regulator"
+    qs = {p.ref for p in pins if roles.parts[p.ref].kind == 'transistor' and (p.fn or '').upper() not in ('G', 'B', 'GATE', 'BASE')}
+    ds = {p.ref for p in pins if roles.parts[p.ref].kind == 'diode'
+          and roles.parts[p.ref].subtype not in ('tvs', 'esd_array', 'zener', 'led')}
+    if len(qs) >= 2 or qs and ds:
+        return f"switches {', '.join(sorted(qs | ds))}"
+    return None
+
+
+def _unfilled_inductors(nl: Netlist, roles: Roles):
+    """The inductors whose value field states nothing usable, marked `attrs['L_unstated']` (why): the part stays an inductor of
+    unknown value, assumed by the readers and asked for (haslam.circuit.resolve). A converter cannot run into a link, so an
+    inductor position valued '0' on its switch pin is an unfilled field, not a link; an inductance of zero ('0nH') is one
+    anywhere. A value a part number states in the other fields stands (haslam.excite.models.inductance_of)."""
+    from haslam.excite.models import inductance_of
+    for ref, part in nl.parts.items():
+        pr = roles.parts[ref]
+        t = nl.two_nets(part)
+        if not t or part.dnp:
+            continue
+        on = None
+        if pr.subtype == 'inductor_link' or pr.kind == 'inductor' and V.zero_inductance(part.value):
+            on = _on_switch_pin(nl, roles, t[0], t[1], ref) or _on_switch_pin(nl, roles, t[1], t[0], ref)
+        if pr.subtype == 'inductor_link':
+            if not on:
+                continue
+            pr.kind = pr.role = 'inductor'
+            pr.subtype = None
+            pr.evidence = [ev('topology', f"value '{part.value}' on a converter ({on}): an unfilled value, not a link", STRONG)]
+        elif not (pr.kind == 'inductor' and V.zero_inductance(part.value)):
+            continue
+        if inductance_of(part.value, part.text())[0] is None:
+            pr.attrs['L_unstated'] = f"its value field says '{part.value}'" + (f" and it is a converter's inductor ({on})" if on else '')
+
+
 def _is_power_inductor(part: Part, pr: PartRole) -> tuple[bool, float | None]:
     if pr.kind != 'inductor':
         return False, None
@@ -2063,7 +2133,8 @@ def _rails(nl: Netlist, roles: Roles):
             evs.append(ev('topology', f"decoupled pin {reg_pin[0].label} of {roles.parts[reg_pin[0].ref].subtype} "
                                       f"{reg_pin[0].ref} (its input or output)", MODERATE))
         fed_rail = False
-        feed = [p for p in pins if roles.parts[p.ref].kind in ('diode', 'fuse', 'ferrite') and roles.parts[p.ref].subtype not in
+        feed = [p for p in pins if (roles.parts[p.ref].kind in ('diode', 'fuse', 'ferrite') or roles.parts[p.ref].subtype in LINKS)
+                and roles.parts[p.ref].subtype not in
                 ('tvs', 'esd_array', 'zener', 'led') and len(nl.parts[p.ref].nets) == 2]
         if (name or weak) and feed:
             o = nl.other_net(nl.parts[feed[0].ref], net)
@@ -2141,7 +2212,8 @@ def _rails(nl: Netlist, roles: Roles):
         iface_, _ = name_iface(s)
         if iface_ and iface_ not in ('i2c', 'uart') and not name and not weak:
             evs.append(ev('name', f"interface name ({iface_})", -2.5))
-        filt = [p for p in pins if roles.parts[p.ref].kind in ('ferrite', 'inductor') and roles.parts[p.ref].ref not in
+        filt = [p for p in pins if (roles.parts[p.ref].kind in ('ferrite', 'inductor') or roles.parts[p.ref].subtype in LINKS)
+                and roles.parts[p.ref].ref not in
                 {i for d in roles.switch_nodes.values() for i in d.get('inductors', [])}]
         if caps and filt:
             o = nl.other_net(nl.parts[filt[0].ref], net)

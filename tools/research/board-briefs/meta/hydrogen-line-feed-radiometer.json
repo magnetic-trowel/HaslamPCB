@@ -1,0 +1,87 @@
+{
+ "slug": "hydrogen-line-feed-radiometer",
+ "title": "Calibrated 1420 MHz front end for our 2.3 m hydrogen-line dish",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-03",
+ "length_band": "medium",
+ "summary": "Feed-mounted 1420 MHz low-noise front end that switches between sky and a known-temperature load and adds a repeatable noise step, for a student radio telescope.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://groups.google.com/g/sara-list/c/r_SXLqZJUNY",
+   "what": "Opened. Amateurs weigh switch loss against calibration value; quotes about -0.1 dB per 10 C gain drift"
+  },
+  {
+   "url": "https://groups.google.com/g/sara-list/c/DvB5m8HHCyI",
+   "what": "Opened. Load switching corrects gain variation only and degrades noise figure"
+  },
+  {
+   "url": "https://lso.fe.uni-lj.si/literatura/Razno/Diplome/Radioteleskop/clanek/radioteleskop.pdf",
+   "what": "Opened. Clouds up to 100 K, +/-1 MHz Doppler span, 1400-1427 MHz protected band, system noise 50-100 K, urban interference"
+  },
+  {
+   "url": "https://www.nooelec.com/store/sawbird-h1.html",
+   "what": "Opened. Existing amplifier: about 0.8 dB noise figure without and 1.05 dB with the reference switch, 40 dB gain"
+  },
+  {
+   "url": "https://www.psemi.com/pdf/datasheets/pe4259ds.pdf",
+   "what": "Opened as feasibility proof: common SPDT switch, 0.35 dB typical at 1 GHz and 0.5 dB at 2 GHz, 30 dB isolation at 1 GHz"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "low-noise-analog",
+  "thermal",
+  "thermal-isolation",
+  "emi-sensitive",
+  "harsh-environment"
+ ],
+ "distinct_because": "The calibration switch, load and noise coupler must sit ahead of the first transistor, where their loss and temperature directly set the measurement error.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "12 V over cable; low-noise 5 V and 3.3 V",
+ "max_current_A": 0.7,
+ "named_parts": [
+  "SMA connectors",
+  "RS-485 over Cat5e"
+ ],
+ "good_design_must": [
+  "Input loss budget (connector, line, switch, coupler) near 0.55 dB or less with a first amplifier around 0.3 dB noise figure",
+  "Band filtering after the first stage, with any pre-filter justified against its noise cost, and second stage headroom for the 1.8 GHz mast",
+  "Weak noise coupling with a stabilised bias current and pad, held or corrected for temperature to 0.3 %, with negligible off-state leakage",
+  "Load, switch and first amplifier thermally tied together, with a sensor on the load itself and the parts isolated from regulator heat and enclosure swings",
+  "Switch isolation considered: sky leakage into the load state",
+  "Amplifier stability with a poorly matched feed and with 40 dB in one cavity: compartments or shield, supply decoupling",
+  "Converter and microcontroller kept quiet: linear post-regulation, sleep or low clock during integration, filtered cable entry",
+  "Surge and ESD protection on the cable, with input protection that does not add loss"
+ ],
+ "traps": [
+  "SAW filter ahead of the first amplifier",
+  "Sensor reads the board rather than the load resistor",
+  "Noise source with bias drift larger than the gain drift it is meant to correct",
+  "Cat5e drop ignored when a heater is added",
+  "High-speed clock harmonic landing in 1400-1427 MHz"
+ ],
+ "left_open": [
+  "heated or only measured",
+  "switch and amplifier parts",
+  "filter technology",
+  "noise source type",
+  "injection before or after the switch",
+  "microcontroller",
+  "substrate"
+ ],
+ "arithmetic": [
+  "0.1 dB at 290 K = 6.8 K; 75 K = 1.0 dB noise figure",
+  "Switch 0.45 dB + connector, line and coupler 0.10 dB = 0.55 dB = 39 K; plus 25 K amplifier x 1.135 = 28 K; total 68 K before second-stage contribution, which is under 1 K at 19 dB first gain",
+  "1 MHz x 1 s: 1/sqrt(1e6) = 0.1 % = 0.004 dB; at 150 K system that is 0.15 K",
+  "Drift 0.01 dB/C = 0.23 %/C = 0.35 K/C at 150 K system; 15 C gives 5 K uncorrected against a 1 K goal",
+  "Noise step: 100 K from a 30 dB ENR source (290000 K) needs about 35 dB total coupling",
+  "-30 dBm at input, +19 dB first stage = -11 dBm; unfiltered 40 dB would give +10 dBm",
+  "Cat5e: 15 m, two conductors per pole, 0.084 ohm/m = 1.26 ohm loop; 0.7 A drops 0.9 V; about 7.8 W available at the board",
+  "Amplifiers about 0.2 A at 5 V = 1 W, leaving several watts for an optional heater",
+  "Cold sky near 20 K is about 270 K below the load, so a gain-scale error of 1 % from the noise step would be 2.7 K; 0.3 % gives 0.8 K, which with 0.2 K for the load stays inside 1 K"
+ ],
+ "notes": "Low-noise amplifiers around 0.3 dB and PE4259-class switches are in stock at JLCPCB; dedicated 1420 MHz SAW parts and ceramic filters checked had zero stock, so filter technology is left open (lumped, printed or consigned). SMA connectors may be hand soldered. City masts at 1.45-1.5 GHz in some countries would tighten filtering and are not mentioned. Cost figure is a customer wish, not verified by quotation."
+}

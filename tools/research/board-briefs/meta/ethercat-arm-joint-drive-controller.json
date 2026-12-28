@@ -1,0 +1,81 @@
+{
+ "slug": "ethercat-arm-joint-drive-controller",
+ "title": "EtherCAT joint controller for a seven-axis arm",
+ "domain": "robotics",
+ "idea_id": "robotics-07",
+ "length_band": "medium",
+ "summary": "56 mm round EtherCAT motor-control board with two BiSS-C encoders and two-channel safe torque off, stacked on an existing 48 V power stage.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00001909A.pdf",
+   "what": "LAN9252: two integrated PHYs, SPI/SQI up to 80 MHz, about 0.53-0.65 W with 3.3 V magnetics, magnetics guidance"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/EtherCAT",
+   "what": "cycle-time and synchronisation goals"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/BiSS_interface",
+   "what": "10 MHz over RS-422, CRC-secured"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-01599",
+   "what": "dual-channel (1oo2, HFT=1) safe-torque-off concept for a three-phase inverter"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "safety-interlock",
+  "mixed-signal",
+  "emi-sensitive",
+  "dense-connector-pinout",
+  "thermal"
+ ],
+ "distinct_because": "Ethernet, two 10 MHz encoder links, current sensing and a single-fault-tolerant shutdown packed on a thumb-sized annulus directly above the inverter.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 6,
+ "voltages": "18-30 V in; 12 V, 5 V, 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "LAN9252",
+  "STM32G4 family"
+ ],
+ "good_design_must": [
+  "Implement two diverse shut-off paths (stage enable and gate supply), each driven by its own input with no shared single point of failure",
+  "Filter STO test pulses of 1 ms yet act within 10 ms, with diagnostic readback that cannot feed back into the safety path",
+  "Protect and current-limit each encoder supply separately",
+  "Terminate encoder data pairs and use transceivers comfortable at 10 MHz",
+  "Drive the MCU timers and encoder start from the distributed-clock sync signal",
+  "Keep the LAN9252 and its supply running through encoder, processor and gate-supply faults",
+  "Protect the 24 V feed against reversal and transients, and carry 3 A through board and connectors",
+  "Give LAN9252, MCU and regulators a thermal path to the mounting ring"
+ ],
+ "traps": [
+  "Both STO channels ending in one buffer or one supply switch",
+  "Routing encoder or current-sense returns through the same path as the gate-supply and pass-through current",
+  "Magnetics rated only to 85 C or taller than the envelope",
+  "Bonding cable shields to 0 V at every joint, making a loop with the motor cable shield"
+ ],
+ "left_open": [
+  "port coupling: magnetics or capacitive",
+  "isolation strategy",
+  "connector families",
+  "layer count",
+  "chassis connection at the joint",
+  "part split between faces",
+  "STO input current and thresholds"
+ ],
+ "arithmetic": [
+  "LAN9252 0.65 W + MCU 0.4 W + RS-422 and misc 0.15 W + encoders 2 x 5 V x 0.15 A = 1.5 W + gate 12 V x 0.08 A = 0.96 W = 3.7 W; at 85 % efficiency 4.3 W, under 5 W",
+  "7 x 5 W = 35 W; at 18 V 1.94 A, inside the 3 A pass-through",
+  "On-board heat: 0.65 + 0.4 + 0.15 + 0.65 conversion loss = about 1.9 W",
+  "Gate supply decay: 47 uF at 80 mA falls 4 V in 2.4 ms, but far slower with an idle stage, so 10 ms may need an active discharge",
+  "STM32G4 ADC ENOB is about 10.9 bits typical differential and less single-ended, so 11 bits needs several samples per 50 us",
+  "Annulus area pi x (28^2 - 7^2) = 2310 mm2 per face; 1.9 W over both faces at 10 W/m2K gives about 41 C rise, so 91 C from 50 C air without conduction",
+  "BiSS-C frame of about 45 bits at 10 MHz = 4.5 us, both read in parallel within 50 us",
+  "250 us cycle is five 50 us control periods"
+ ],
+ "notes": "LAN9252 and STM32G4 parts stocked at JLCPCB when checked. Certification out of scope; the STO is a concept-level requirement."
+}

@@ -1,0 +1,84 @@
+{
+ "slug": "water-tower-lora-lte-poe-gateway",
+ "title": "Water-tower gateway carrier: LoRaWAN, LTE and GNSS timing on one Ethernet cable",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-17",
+ "length_band": "long",
+ "summary": "Outdoor compute-module carrier with LoRaWAN concentrator, LTE modem and GNSS timing, PoE+ with 12 V backup, hold-up shutdown and a co-site desensitisation limit.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://docs.rakwireless.com/product-categories/wislink/rak5146/datasheet/",
+   "what": "mini-PCIe SX1303 card: 3.0-3.6 V, 512 mA TX at 27 dBm, 82 mA RX, -139 dBm SF12, SPI or USB variants, GPS_PPS, u.FL"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/cm4/cm4-datasheet.pdf",
+   "what": "CM4: 4.75-5.25 V, 400 mA idle, 1400 mA load typical, one USB 2.0, -20 to 85 C, gigabit PHY"
+  },
+  {
+   "url": "https://forum.rakwireless.com/t/hardening-915mhz-gateways-against-5g-lte-out-of-band-blocking-signals/16977",
+   "what": "915 MHz gateways desensitised by nearby cellular transmitters; band-pass add-on"
+  },
+  {
+   "url": "https://www.semtech.com/design-support/faq/faq-gateway",
+   "what": "separate 3.3 V rails advised for baseband and radio sections"
+  },
+  {
+   "url": "https://quectel.com/content/uploads/2024/02/Quectel_EM05_Hardware_Design_V1.2-2.pdf",
+   "what": "search result: M.2 LTE modem, 3.135-4.4 V supply rated 2 A or more, class 3 23 dBm, USB 2.0"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "rf-cellular",
+  "rf-subghz",
+  "rf-gnss",
+  "emi-sensitive",
+  "redundancy"
+ ],
+ "distinct_because": "An LTE transmitter and a -139 dBm receiver share a box, so filtering in both RF paths, supply noise and source switchover must be solved together.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 4,
+ "voltages": "PoE 42.5-57 V isolated; 10.5-14.8 V battery; 5 V, 3.3 V rails, GNSS bias",
+ "max_current_A": 5,
+ "named_parts": [
+  "Raspberry Pi Compute Module 4",
+  "SX1303 mini-PCIe concentrator card",
+  "M.2 key B LTE modem"
+ ],
+ "good_design_must": [
+  "Isolated class 4 PoE PD converter with 1500 V isolation and capacity of about 21 W at the PD input",
+  "Seamless OR-ing of PoE and battery, with reverse-battery protection and PoE priority",
+  "Energy storage of at least 50 J usable after losses, with charging current limited and power-fail signalling",
+  "Latched restart sequence that handles power returning mid-shutdown",
+  "Filter in the LoRa path rated for 27 dBm and a filter that removes LTE noise at 902-928 MHz in the LTE main transmit path",
+  "Separate or well-filtered 3.3 V supplies for modem and concentrator, each switchable",
+  "USB 2.0 allocation that works with the CM4's single port: hub, or SPI concentrator",
+  "PPS routed to both concentrator and compute module",
+  "Surge protection on Ethernet, battery and all four coax lines with low capacitance where RF or gigabit passes",
+  "50 ohm RF paths kept away from converters, thermal path for the CM4"
+ ],
+ "traps": [
+  "Filtering only the LoRa receive side, which leaves in-band LTE noise",
+  "Routing PCIe to the mini-PCIe slot, which these cards do not use",
+  "Hold-up sized for full load or placed where the radios drain it",
+  "LoRa filter that cannot take 27 dBm transmit power"
+ ],
+ "left_open": [
+  "SPI or USB concentrator",
+  "filter types and split",
+  "GNSS receiver",
+  "converter topology",
+  "hold-up storage type and voltage",
+  "layer count"
+ ],
+ "arithmetic": [
+  "Peak loads: CM4 1.4 A x 5 V = 7 W; LoRa 0.51 x 3.3 = 1.7 W; LTE 2 x 3.3 = 6.6 W; GNSS and misc 0.6 W; total 15.9 W",
+  "15.9 / (0.88 x 0.88) = 20.5 W at the PD input, inside 25.5 W; 802.3af's 12.95 W is not enough",
+  "12 V path: 15.9 / 0.88 / 10.5 V = 1.7 A",
+  "Hold-up 5 W x 10 s = 50 J; two 15 F 2.7 V cells in series from 5.4 to 3 V give 0.5 x 7.5 x (29.2 - 9) = 76 J",
+  "LTE at LoRa input: +23 - 25 = -2 dBm",
+  "Noise floor in 125 kHz with 6 dB NF: -174 + 51 + 6 = -117 dBm; SF12 decodes about 20 dB below it"
+ ]
+}

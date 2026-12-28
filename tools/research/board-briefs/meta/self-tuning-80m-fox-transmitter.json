@@ -1,0 +1,85 @@
+{
+ "slug": "self-tuning-80m-fox-transmitter",
+ "title": "Replacement 80 m fox transmitter that tunes its own antenna",
+ "domain": "rf-transmit",
+ "summary": "Battery-powered 3.5 MHz radio-orienteering beacon, 0.3-3 W, that automatically resonates a 5-8 m wire and keeps slot timing for days.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.qsl.net/g3zoi/docs/80m-ant/",
+   "what": "Opened: 5 m wire with L-match, 150-180 mA antenna current, high voltage and arcing at the variable capacitor, several 2 m counterpoises work"
+  },
+  {
+   "url": "https://www.qsl.net/g3zoi/docs/80m-10ch-transmitter",
+   "what": "Opened: event power classes of 0.3-1 W and up, internal antenna tuner, synthesiser chip no longer made"
+  },
+  {
+   "url": "https://pa0nhc.nl/ARDFtx80-2W/Pa0nhc_2WardfTX80.htm",
+   "what": "Opened: 2.5 W out for 0.49 A at 12.6 V, 1 min on 4 min off, survival with open and shorted output, heat figures"
+  },
+  {
+   "url": "https://qsl.net/on7yd/atx80.htm",
+   "what": "Opened: 1-5 W need, 60-70 % output stage efficiency, tolerance to any SWR"
+  },
+  {
+   "url": "https://www.qsl.net/om3cug/rxrob80m/80m_antennas_on_ardf.pdf",
+   "what": "Opened: formula for the capacitance of a short vertical, used in the sums"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "high-voltage",
+  "battery-ultra-low-power",
+  "harsh-environment",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "An automatic matching network for an electrically tiny, high-Q wire at over 900 V peak, sharing a small board with a 3 ppm microamp timekeeper.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "9.0-12.6 V in; 3.3 V logic; up to about 950 V peak RF at the antenna",
+ "max_current_A": 0.7,
+ "named_parts": [
+  "3-cell Li-ion pack"
+ ],
+ "good_design_must": [
+  "Tuning range covering roughly 40-67 uH series inductance equivalent (900-1500 ohm) with steps finer than the antenna bandwidth",
+  "Tuning parts and terminals rated and spaced for over 1 kV peak RF with low loss",
+  "Bistable or mechanical holding of the tuning setting",
+  "Forward/reflected, current or phase sensing to steer the tuning, at reduced power",
+  "Output stage tolerant of open and shorted load for 60 s in still air",
+  "Low-pass filtering for 43 dB suppression independent of antenna selectivity",
+  "Temperature-compensated timekeeper, protected against RF and brown-out, with standby below 50 uA including regulators and sensing",
+  "Reverse polarity protection; hot terminals at the far end from button and battery"
+ ],
+ "traps": [
+  "Semiconductor switches whose off-capacitance detunes or whose breakdown is exceeded at the coil",
+  "Coil next to battery or copper pour, losing Q",
+  "Relying on the high-Q antenna as the harmonic filter",
+  "Plain 20 ppm crystal clock",
+  "Coil saturation or heating at 3 W"
+ ],
+ "length_band": "long",
+ "idea_id": "rf-transmit-16",
+ "left_open": [
+  "matching topology and switching method",
+  "output stage class",
+  "frequency source",
+  "processor and radio link",
+  "tuning sensor",
+  "static bleed and surge protection of the antenna terminal"
+ ],
+ "arithmetic": [
+  "C = h/1.8/ln(1.15 h/d), 1 mm wire: 5 m = 32 pF, 8 m = 49 pF; at 3.55 MHz 1397 and 921 ohm; 63 and 41 uH to resonate",
+  "Radiation resistance about 395 (h/lambda)^2 = 1.4 ohm at 5 m, 3.5 ohm at 8 m",
+  "3 W in 15 ohm: 0.63 A peak x 1397 = 884 V peak; in 40 ohm 541 V",
+  "Q in 40 ohm = 35, bandwidth about 100 kHz; in 15 ohm Q = 93, 38 kHz; 5 % capacitance change moves resonance 89 kHz",
+  "0.5 s / 172800 s = 2.9 ppm; 100 Hz / 3.55 MHz = 28 ppm",
+  "3 W / 0.6 = 5 W = 0.45-0.55 A; 12 h x 1/5 x about 0.5 keying x 5 W = 6 Wh, plus about 1.2 Wh of control, against 28 Wh",
+  "50 uA x 168 h = 8.4 mAh",
+  "30 pF at 3.55 MHz = 1494 ohm; 0.63 A peak x 1494 = 945 V",
+  "50 uA x 180 days = 0.22 Ah of 2.6 Ah"
+ ],
+ "notes": "openardf.org refused automated access, so its pages were not used; the DIP switch complaint comes from the idea notes only. The 43 dB spurious figure is from general knowledge of US amateur rules, not opened. The brief leaves licensing to the club."
+}

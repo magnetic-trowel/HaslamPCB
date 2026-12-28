@@ -1,0 +1,70 @@
+{
+ "slug": "optical-isolated-scope-probe",
+ "title": "Isolated scope probe with a light link, all on one board",
+ "domain": "probes-adapters",
+ "idea_id": "probes-adapters-04",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "One-board optically isolated DC-10 MHz oscilloscope probe with servo-linearised LED link, three ranges and self-calibration, floating at 600 V.",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/202093-oscilloscope-probe-with-optical-isolation",
+   "what": "Opened: revision log; 10 MHz limit from LED asymmetry, 150 mV output from 4 kV burst, PWM noise, flexing, fibre failure, about 2 mV rms noise with LED"
+  },
+  {
+   "url": "https://epc-co.com/epc/Portals/0/epc/documents/application-notes/AN023%20Accurately%20Measuring%20High%20Speed%20GaN%20Transistors.pdf",
+   "what": "Opened: table of common-mode error at 500 V; ordinary HV differential probe 1.6 V at 1 MHz and 22.3 V at 100 MHz"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "photodiode",
+  "high-voltage",
+  "creepage",
+  "emi-sensitive"
+ ],
+ "distinct_because": "An analogue optical servo has to match two photodiode paths to 2 % while its receiver sits millimetres from a node moving at 30 kV/us, with the whole barrier under 10 pF.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V USB in; isolated hot-side rails; +/-100 V input; 600 V peak floating",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Reinforced creepage and clearance for 600 V peak across the slot on every layer and part, including supply and control crossings",
+  "Total barrier capacitance below 10 pF with the isolated supply counted; low-capacitance transformer or a battery",
+  "Receiver photodiode and its transimpedance input shielded to the grounded side, with shields on each side tied to their own reference",
+  "Frequency-compensated, trimmable input divider with overload clamping that survives 100 V on the 1 V range",
+  "Servo loop stable with LED and photodiode poles for 10 MHz closed-loop bandwidth",
+  "Calibration applies hot-side zero and known reference internally and commands cross the barrier without breaking isolation",
+  "Trim and control lines static or heavily filtered during measurement; supply switching noise kept out of the 3 mV rms budget",
+  "Mounting and connector strain relief keep bending away from the optical path"
+ ],
+ "traps": [
+  "Off-the-shelf isolated DC-DC module whose interwinding capacitance alone uses the 10 pF or whose ripple swamps the output",
+  "Copper or shield running through the slot region and cutting the creepage",
+  "Bare BNC or SMA shell on the hot input within reach",
+  "Matching only the LED and ignoring that the two photodiode couplings differ and drift"
+ ],
+ "left_open": [
+  "emitter and photodiodes",
+  "light pipe or free space",
+  "isolated supply or cell",
+  "range switching manual or commanded",
+  "how calibration crosses the barrier",
+  "shield can design",
+  "insulated input connector",
+  "overvoltage category and pollution degree assumed for the creepage"
+ ],
+ "arithmetic": [
+  "600 V in 20 ns = 30 kV/us; 10 pF x 30 kV/us = 0.3 A through the barrier during an edge",
+  "Receiver: 1 fF x 30 kV/us = 30 uA, comparable with a photocurrent of tens to hundreds of uA, so femtofarads into the photodiode matter",
+  "10 MHz = 35 ns rise time; 50 mV is 5 % of 1 V full scale; settling in 200 ns is about 6 rise times",
+  "Noise 3 mV rms = 0.3 % of 1 V; the hobby LED build reached about 2 mV rms at 15 MHz",
+  "USB 5 V x 0.5 A = 2.5 W; estimated load about 0.5-0.7 W per side; a 4 h cell at 0.6 W needs 2.4 Wh, about 650 mAh at 3.7 V",
+  "Reinforced for 600 V working, pollution degree 2: roughly 12 mm on ordinary FR-4, which fits a 50 mm wide board as a slotted gap",
+  "850 nm emitters such as VSMY2850 are stocked at JLCPCB (thousands); suitable fast photodiodes have thinner stock",
+  "Input tip can stand 600 V + 100 V = 700 V peak from ground, so the insulated input connector and case are judged at 700 V"
+ ]
+}

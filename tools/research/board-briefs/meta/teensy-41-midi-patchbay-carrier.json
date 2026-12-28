@@ -1,0 +1,71 @@
+{
+ "slug": "teensy-41-midi-patchbay-carrier",
+ "title": "MIDI patchbay carrier for a Teensy 4.1",
+ "domain": "easy-small-hosts",
+ "summary": "Desktop Teensy 4.1 carrier with four isolated MIDI inputs, four outputs, a 500 mA USB host port and USB-C power that never back-feeds the computer.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.pjrc.com/teensy/td_libs_MIDI.html",
+   "what": "31250 baud on hardware serial ports, input needs optical isolation, output needs two resistors"
+  },
+  {
+   "url": "https://www.pjrc.com/store/teensy41.html",
+   "what": "Eight serial ports, 3.3 V pins not 5 V tolerant, about 100 mA, VIN joined to VUSB until pads are cut, host port power through an on-board current-limited switch"
+  },
+  {
+   "url": "https://midi.org/5-pin-din-electrical-specs",
+   "what": "2014 update covers 3.3 V signalling, optional ferrites and optional shield grounding"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "Type-C sources advertise 1.5 A or 3 A at 5 V through the configuration channel"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "usb-hs",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Four separately isolated inputs, a hot-plugged 500 mA host port and two simultaneous USB supplies meet on one plug-in carrier whose rear edge is filled by eight DIN sockets.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in; 5 V and 3.3 V on board",
+ "max_current_A": 0.8,
+ "named_parts": [
+  "Teensy 4.1"
+ ],
+ "good_design_must": [
+  "Optocoupler per input fast enough for 31250 baud, output pulled up to 3.3 V, reverse diode across its LED",
+  "Input DIN shield or ground pin not connected to board ground directly; output shield grounded",
+  "Four full-duplex hardware serial ports assigned, one per input and output pair, on pins that suit the routing",
+  "USB-C sink identified on both configuration pins",
+  "VIN fed only with the Teensy VUSB link cut, stated on the board, and no path from the charger rail to the computer",
+  "USB host 5 V current-limited at or a little above 500 mA with bulk capacitance, isolated from dips on the Teensy rail; Teensy on-board switch checked for this duty",
+  "USB host pair routed as a 90 ohm differential pair with ESD protection at the socket",
+  "Eight DIN sockets fit the 200 mm width and Teensy USB socket reaches the side edge"
+ ],
+ "traps": [
+  "Optocoupler pulled up to 5 V into a 3.3 V pin",
+  "Grounding the shield on the input sockets and recreating the hum loop",
+  "USB-C socket without configuration resistors, so a C-to-C charger gives nothing",
+  "Slow optocoupler distorting the 32 us bits"
+ ],
+ "arithmetic": [
+  "Teensy 100 mA + USB 500 mA + four outputs at about 10 mA + eight LEDs at 2 mA = about 660 mA, 3.3 W; well under 3 A",
+  "One bit at 31250 baud = 32 us",
+  "Eight DIN sockets at about 20 mm pitch = 160 mm, leaves room for USB-C in 200 mm",
+  "4 inputs + 4 outputs need four full-duplex serial ports of the eight available"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-small-hosts-05",
+ "left_open": [
+  "optocoupler and output buffer",
+  "whether to use the Teensy on-board host power switch or bypass it",
+  "whether activity lights are driven by hardware or firmware",
+  "back-feed protection method",
+  "board outline within the box"
+ ]
+}

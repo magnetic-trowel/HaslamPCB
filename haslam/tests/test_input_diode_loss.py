@@ -54,7 +54,9 @@ def test_an_input_diode_takes_from_the_rail_what_it_turns_into_heat(path):
     assert I == pytest.approx(.2) and amps == {"D5": pytest.approx(I)} and .15 < V_f < .4
     assert abs(pl.volts["+12V"]) == pytest.approx(12 - V_f, abs=1e-6)
     assert heat["D5"] == pytest.approx(V_f * I)
-    assert heat["D5"] + heat["U1"] == pytest.approx((12 - 5) * I)                              # what comes in less what goes out
+    ohmic = I ** 2 * sum(R for f in pl.feeds.values() for R in (f.get("ohms") or {}).values())   # the fuse's, in the copper solve (heat.lumped_heat)
+    assert heat["D5"] + ohmic + heat["U1"] == pytest.approx((12 - 5) * I)                      # what comes in less what goes out
+    assert (ohmic > 0) == any(q.ref == "F1" for q in path)
 
 
 def test_a_rail_whose_voltage_the_facts_state_keeps_it():
@@ -200,6 +202,26 @@ def test_a_rail_that_a_regulator_makes_keeps_its_voltage_beside_a_battery_diode(
     assert pl.volts["+3V3"] < 3.1
 
 
+def _r(a, b):
+    return _two("R1", "0.5", a, b, "Resistor_SMD:R_1206_3216Metric")
+
+
+@pytest.mark.parametrize("path", [
+    [D5, C("C3", "10uF", "+12V", "GND"), _r("+12V", "+12VA")],
+    [_r("+12V", "+12VB"), C("C3", "10uF", "+12V", "GND"), C("C4", "10uF", "+12VB", "GND"), D("D5", "SS34-E3/57T", "+12VA", "+12VB", lib=SMA)],
+    [_r("VJ", "VR"), D("D5", "SS34-E3/57T", "+12VA", "VR", lib=SMA)]],
+    ids=["diode then resistor", "resistor then diode", "resistor then diode, unnamed nets"])
+def test_the_input_power_is_the_load_and_every_loss(path):
+    """A linear regulator behind them, 0.2 A at 5 V: what each part turns into heat is what the source delivers beyond the load."""
+    named = any(q.ref == "C4" for q in path)
+    pl, inj, _, val, heat = _plan(_parts(*path, rail="+12VA", jack="+12V" if named else "VJ"), **({"+12V": dict(V_V=12.)} if named else {}))
+    I = inj["J1.1"]
+    assert I == pytest.approx(.2) and heat["D5"] == pytest.approx(val["heat:D5", "V_f_V"] * I)
+    assert heat.get("R1", 0.) == 0. and [f["ohms"] for f in pl.feeds.values() if f.get("ohms")] == [dict(R1=pytest.approx(.5))]
+    ohmic = .5 * I ** 2                                                                       # R1's own, in the copper solve (heat.lumped_heat)
+    assert heat["D5"] + ohmic + heat["U1"] + 5 * .2 == pytest.approx(12 * I, abs=1e-6)
+
+
 def test_the_raised_input_covers_the_regulators_dropout_and_has_a_range():
     """AMS1117-3.3 needs its dropout above 3.3 V at its input, and the jack the diode's drop more; no value stands for a range of no width."""
     pl, br = _low()
@@ -249,6 +271,13 @@ def test_a_name_below_its_sources_voltage_states_the_diodes_drop():
     assert pl.volts["+1V8"] == 1.8 and val["heat:D5", "V_f_V"] < 1. and any("its name states 1.8 V" in n for n in pl.notes)
 
 
+def test_the_drop_that_the_names_state_is_taken_once():
+    """3.3 V in, a rail named +2V8 behind the diode, a consumer on the board: what comes in is the load and the diode's loss."""
+    pl, inj, _, val, heat = _named("+2V8")
+    assert DC.left_volts(pl, {}, lambda f, I: val["heat:D5", "V_f_V"])["+2V8"] == pytest.approx(2.8)
+    assert heat["D5"] + 2.8 * inj["J1.1"] == pytest.approx(3.3 * inj["J1.1"])
+
+
 def _fused(jack="+BATT", rail="VBUS", *extra):
     return [_two("J1", "DC jack", jack, "GND", JACK), C("C4", "10uF", jack, "GND"), FUSE(jack, rail), C("C1", "10uF", rail, "GND"), *extra,
             _two("J2", "Out", rail, "GND", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")]
@@ -267,6 +296,7 @@ def test_an_assumed_net_before_a_fuse_has_the_stated_voltage_behind_it():
     """No diode on the board: the net at the jack was assumed apart from the 5 V that VBUS, behind the fuse, has by its name."""
     pl, br = _brief_plan(_fused(), dict(parts=dict(J2=dict(I_A=.2)), nets={}))
     assert br["nets"]["+BATT"]["volts_assumed"] and pl.feeds["VBUS"]["rin"] == "+BATT"
+    assert DC.left_volts(pl, {})["VBUS"] == pytest.approx(5.)                                   # what the fuse drops is taken once
     assert pl.volts["VBUS"] == 5. and 5. < pl.volts["+BATT"] < 5.1 and not pl.volt_params       # the fuse's own few milliohm; nothing to ask
     assert not [a for a in br["assumptions"] if a["subject"] == "+BATT"] and not br["nets"]["+BATT"]["volts_dc"]["assumed"]
     pl, _ = _brief_plan(_fused(), dict(parts=dict(J2=dict(I_A=.2)), nets={"+BATT": dict(V_V=4.8)}))

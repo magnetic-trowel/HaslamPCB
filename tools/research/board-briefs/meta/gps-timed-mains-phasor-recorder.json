@@ -1,0 +1,70 @@
+{
+ "slug": "gps-timed-mains-phasor-recorder",
+ "title": "Three-phase mains recorder that agrees with its twin in another city",
+ "domain": "precision-metrology",
+ "summary": "Three-phase voltage phasor recorder with GPS-disciplined sampling, reinforced isolation, PoE Ethernet and holdover.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Phasor_measurement_unit",
+   "what": "47 us disagreement between vendors, 1 us timing goal, reporting rates"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+   "what": "a typical low-cost GNSS module time pulse is 30 ns rms"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "creepage",
+  "precision-adc",
+  "rf-gnss",
+  "poe",
+  "clock-jitter"
+ ],
+ "distinct_because": "Absolute delay through divider, filter, converter and isolation barrier is the measured quantity and must match between units to 1 us over temperature.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "100-277 V AC L-N inputs; 37-57 V PoE; 5 V, 3.3 V, isolated front-end rail",
+ "max_current_A": 1.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Keep reinforced isolation for 300 V CAT III between mains inputs and antenna, network and SD card",
+  "Discipline or timestamp the ADC sample clock against the GNSS pulse in timer hardware",
+  "Sample all phases simultaneously",
+  "Keep front-end filter delay small or tightly toleranced so drift and unit spread fit inside 1 us",
+  "Use a pulse- and voltage-rated divider chain per input, including neutral",
+  "Oscillator good to roughly 0.08 ppm over a five-minute holdover after disciplining",
+  "Provide a current-limited antenna bias, antenna surge protection and a 50 ohm feed",
+  "Use an isolated PoE powered-device supply with a budget under 6 W and an isolated supply for the front end"
+ ],
+ "traps": [
+  "Relying on nominal RC delay with 10 % capacitors",
+  "Isolator or modulator clock not tied to GPS time",
+  "Assuming neutral is at earth",
+  "Earthing the antenna shield across the barrier"
+ ],
+ "left_open": [
+  "where to put the isolation barrier",
+  "converter type and sample rate",
+  "clock disciplining method",
+  "oscillator type",
+  "GNSS receiver",
+  "processor",
+  "lock status indication",
+  "DIN box width",
+  "antenna bias current limit"
+ ],
+ "arithmetic": [
+  "1 degree at 60 Hz = 46.3 us; 1 us = 0.022 degree",
+  "A 5 kHz RC pole delays 32 us; 1 % drift is 0.32 us, 5 % spread is 1.6 us and fails",
+  "25 us in 300 s = 0.083 ppm",
+  "20 m coax at 5 ns/m = 100 ns",
+  "277 V rms = 392 V peak; 480 V L-L if neutral and live are swapped",
+  "60 phasors/s * 3 * 16 bytes * 86400 = 250 MB per day",
+  "1 % total vector error = 0.57 degree = 26 us at 60 Hz, which sets the holdover figure"
+ ],
+ "length_band": "short",
+ "idea_id": "precision-metrology-22"
+}

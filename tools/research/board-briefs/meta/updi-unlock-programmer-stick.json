@@ -1,0 +1,74 @@
+{
+ "slug": "updi-unlock-programmer-stick",
+ "title": "USB stick that rescues AVRs whose UPDI pin was given away",
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-10",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "USB stick that power-cycles a locked AVR, applies the right family-specific high-voltage pulse and then programs over the same UPDI wire.",
+ "sources": [
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny417-814-816-817-DataSheet-DS40002288A.pdf",
+   "what": "Opened: 11.5-12.5 V detection, 13 V absolute maximum on RESET, 100 us-1 ms pulse, handshake windows, 8.8 ms GPIO output hold-off, 225 kbps default and 0.9 Mbps maximum; bit-rate table gives 0.9 Mbps only for VDD 2.7-5.5 V, 225 kbps down to 1.8 V"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/AVR64DD32-28-Prelim-DataSheet-DS40002315B.pdf",
+   "what": "Opened: pulse goes to a separate RESET pin, whose absolute maximum is 9.0 V; all other pins, UPDI included, are limited to VDD + 0.3 V"
+  },
+  {
+   "url": "https://developerhelp.microchip.com/xwiki/bin/view/software-tools/programmers-and-debuggers/avr-updi-info/",
+   "what": "Search result: AVR DD needs a pulse of about VDD + 2 V, older ATtiny 12 V"
+  },
+  {
+   "url": "https://onlinedocs.microchip.com/oxy/GUID-9D10622A-5C16-4405-B092-1BDD437B4976-en-US-4/GUID-A92C1757-40E2-4062-AB6D-2536D4C33FB7.html",
+   "what": "Opened: fused pin needs a 12 V pulse, external parts can be damaged, JTAGICE3 cannot do it"
+  }
+ ],
+ "challenges": [
+  "level-shifting",
+  "power-boost",
+  "usb-fs",
+  "surge-esd",
+  "mixed-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "A fast variable-voltage one-wire UART shares its pin with a pulse only 0.5 V below the chip's destruction limit, and the other chip family dies at that level.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "USB 5 V; 1.8-5.5 V target; 12 V and about VDD+2 V pulse rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Pulse regulated to 11.5-12.5 V at the lead end with no overshoot above 13 V, and a separately limited lower level for the RESET line",
+  "Hardware default of all high-voltage switches off during reset, boot and firmware crash",
+  "12 V physically unable to reach the RESET-line output, and unable to reach a newer chip's UPDI pin through a forgotten setting: for example separate keyed leads per family, or a selection that lapses after each use",
+  "UART buffer protected against 12 V with low added capacitance and level translation following target VDD from 1.8 to 5.5 V",
+  "Target supply switch with current limit, reverse blocking and active discharge",
+  "Target voltage and pulse voltage measured so a failed pulse is reported",
+  "Pulse current limited to tens of milliamps",
+  "ESD protection on target pins that does not clamp below 12.5 V on the UPDI line"
+ ],
+ "traps": [
+  "Applying 12 V to an AVR DD whose RESET pin is rated 9 V",
+  "A 5 V ESD diode or MCU pin clamping the 12 V pulse",
+  "Series resistor protection that slows 900 kbaud edges",
+  "Target kept alive by back-feed through the UPDI pull-up so power-on reset never happens",
+  "Guarding only the RESET line: on the AVR DD the UPDI pin is an ordinary pin rated VDD + 0.3 V, so 12 V on the shared UPDI wire destroys it too"
+ ],
+ "left_open": [
+  "MCU choice",
+  "how the pulse voltages are generated",
+  "blocking switch topology",
+  "target connector style",
+  "how the chip family is selected and how a stale selection is prevented",
+  "fuse or electronic current limit"
+ ],
+ "arithmetic": [
+  "1 / 900 kbaud = 1.11 us per bit, 1/225 kbaud = 4.4 us; 900 kbaud only specified for VDD of 2.7 V and up",
+  "Highest low-level pulse 5.5 + 2 = 7.5 V, 1.5 V under the 9 V limit; 12 V would exceed it by 3 V",
+  "12.5 V upper operating limit to 13 V destruction = 0.5 V overshoot margin",
+  "30 mA into 100 nF to 12 V takes 40 us, well under the 1 ms pulse",
+  "200 mA target + about 60 mA stick is under a 500 mA USB port"
+ ]
+}

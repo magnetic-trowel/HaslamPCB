@@ -1,0 +1,77 @@
+{
+ "slug": "st506-drive-replacement-ride-through",
+ "title": "Solid-state replacement for ST-506 hard drives in plant controllers",
+ "domain": "retro-computing",
+ "summary": "ST-506/ST-412 drive emulator and reader on microSD that saves its data on 5 s of stored energy without backfeeding the host.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.pdp8online.com/mfm/mfm.shtml",
+   "what": "existing emulator/reader: need, hold-up capacitors, diode-fed terminators added to stop backfeed"
+  },
+  {
+   "url": "https://www.pdp8online.com/mfm/code/emu/mfm_emu_doc.html",
+   "what": "flash write delays hidden by buffers, which must be written before the hold-up capacitors drain; two drives"
+  },
+  {
+   "url": "https://www.pdp8online.com/mfm/revb/revb_board_build.shtml",
+   "what": "half-height bay mounting, write jumper to prevent corruption in hot plugging, restart logic after short power loss"
+  },
+  {
+   "url": "https://ftp.mirrorservice.org/sites/www.bitsavers.org/pdf/seagate/mfm/ST-412/ST406_ST412_ST419_Product_Manual_Jan84.pdf",
+   "what": "5 Mbit/s, 220/330 ohm terminators, 48 mA open-collector outputs, 18 s typical ready, supply currents, 3 ms step"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "power-boost",
+  "level-shifting",
+  "retro-5v-bus",
+  "long-cable",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "It must outlive its host's power for seconds while every cable pin into the dead host goes unpowered.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "5 V and 12 V from host, USB 5 V; 3.3 V and core rails, hold-up store",
+ "max_current_A": 1,
+ "named_parts": [
+  "ST-506/ST-412 interface (34-way and 20-way edge connectors)"
+ ],
+ "good_design_must": [
+  "Provide 34-way and two 20-way card-edge fingers with correct ST-506 pinout and keying, board thickness to suit",
+  "Feed terminators from the host rail or a blocked supply that is dead during hold-up",
+  "Outputs go high impedance on power failure, with 48 mA open-collector capability and no clamp path to the host",
+  "Differential receivers and drivers for the data pairs, correctly terminated, that do not back-power through their pins",
+  "Hold-up energy sized for aged capacitors, high temperature, converter efficiency and minimum converter input voltage",
+  "Charge current limited and state of charge measured, with READY gated on it",
+  "Clean reset and restart when power returns during or just after hold-up",
+  "Hardware write-gate block in reader mode, safe with the logic unpowered or in reset",
+  "RAM for a full cylinder of both drives, and hardware-timed pulse capture and playback"
+ ],
+ "traps": [
+  "Ideal diode on the 5 V input but terminators still tied to the held-up rail",
+  "Supercapacitor sized at nominal capacitance and room temperature, or inrush exceeding the old supply",
+  "Floating write gate at power-up erasing the drive being archived",
+  "Brown-out leaving the processor hung when power returns before the store is empty"
+ ],
+ "length_band": "medium",
+ "idea_id": "retro-computing-04",
+ "left_open": [
+  "MCU, MCU plus RAM, or FPGA",
+  "storage voltage and capacitor chemistry",
+  "shared or separate connectors for reader mode",
+  "power-fail thresholds",
+  "isolation of host lines",
+  "how the board is powered on the bench, drive plug or USB"
+ ],
+ "arithmetic": [
+  "Track: 5 Mbit/s x 16.67 ms = 83.3 kbit data, 166.7 kbit raw cells = 20.8 kB; x 16 heads = 333 kB per drive, 667 kB for two",
+  "Flush of 667 kB at a pessimistic 1 MB/s = 0.7 s plus card stalls: 5 s leaves margin",
+  "Hold-up at about 1.5 W x 5 s = 7.5 J, about 9 J at 85 % efficiency; 2.5 F from 5 V to 3 V gives 20 J, leaving room for aging",
+  "Charge of 2.5 F to 5 V is 12.5 C: 0.7 A for 18 s, leaving 0.3 A on 5 V, or draw some from 12 V; a smaller store charges faster",
+  "220/330 ohm terminator: 9 mA idle and 5 V/220 ohm = 23 mA low, below the 48 mA rating",
+  "ST-412 manual: 5 V 1.1 A and 12 V 1.6 A typical, so 1 A per rail is indeed less than the old drive"
+ ]
+}

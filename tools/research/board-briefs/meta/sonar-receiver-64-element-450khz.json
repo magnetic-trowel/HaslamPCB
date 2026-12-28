@@ -1,0 +1,80 @@
+{
+ "slug": "sonar-receiver-64-element-450khz",
+ "title": "64-element imaging sonar receiver for our survey robot",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-19",
+ "length_band": "medium",
+ "summary": "Simultaneous 64-channel 450 kHz sonar receiver with on-board beamforming and gigabit Ethernet, sized to lie in a 100 mm pressure tube.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-00419",
+   "what": "Sonar receive path with an 8-channel ultrasound AFE: 30 kHz-32.5 MHz, 10-65 MSPS, -4 to 54 dB"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/afe5818.pdf",
+   "what": "16-channel AFE: 140 mW/channel, 0.75 nV/rtHz, 40 dB attenuator range, sonar listed as application (out of stock at JLCPCB when checked)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/afe5832.pdf",
+   "what": "32-channel AFE: 35-52 mW/channel, 1.3-2.1 nV/rtHz, 1.2 pA/rtHz, 12-51 dB gain; LP variant stocked at JLCPCB when checked"
+  },
+  {
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7922857/",
+   "what": "Published FPGA multibeam sonar: synchronous acquisition, time-varying gain, gigabit Ethernet, volume-limited electronics"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "low-noise-analog",
+  "fpga-bga",
+  "ethernet",
+  "dense-connector-pinout",
+  "emi-sensitive"
+ ],
+ "distinct_because": "64 matched sub-microvolt channels sampled together beside their own beamforming FPGA, where any ping-synchronous interference becomes a false object in the image.",
+ "size_class": "XL",
+ "est_parts": 480,
+ "est_layers": 6,
+ "voltages": "18-29.4 V in; about 5 V, 3.3 V analog and digital, 1.8 V, 1.2 V, 1.0 V FPGA core",
+ "max_current_A": 4,
+ "named_parts": [
+  "AMD/Xilinx FPGA family (preference)"
+ ],
+ "good_design_must": [
+  "Digitise all 64 channels on every ping from one low-jitter clock shared with the transmit key; any fixed sampling skew between channels is known and corrected",
+  "Place the front ends at the array-connector end with matched, shielded or ground-interleaved input routing",
+  "Use low-noise ultrasound-type front ends with a common, clean time-gain control delivered to every chip",
+  "Choose or synchronise switching frequencies so harmonics stay out of 450 kHz +/- 20 kHz, with filtered analog rails",
+  "Provide an FPGA with enough LVDS inputs for all data lanes plus bit and frame clocks, DSP and buffering for 128 beams",
+  "Clamp inputs so direct transmit pickup recovers within 1.3 ms",
+  "Handle 18-29.4 V with hot-plug and input filtering, and give FPGA and front ends a heat path to the tube wall",
+  "Isolate the 5 V transmit key output"
+ ],
+ "traps": [
+  "Free-running bucks or ping-synchronous processing bursts whose harmonics fall in band and draw rings",
+  "Array connector with too few grounds, giving neighbour crosstalk above -40 dB",
+  "Planning on front-end gain control alone for the full 80 dB when typical parts give about 40 dB",
+  "Ignoring the lower usable frequency of front-end high-pass and coupling networks",
+  "Ignoring the fixed sampling offset between channels in front ends where two channels share a converter (half a 40 MSPS period is 2 degrees at 450 kHz)"
+ ],
+ "left_open": [
+  "front-end chip and channel count per chip",
+  "FPGA size and whether external memory is needed",
+  "array connector and cable type",
+  "supply topology and switching frequencies",
+  "test-tone injection method",
+  "transmit key isolator and connector"
+ ],
+ "arithmetic": [
+  "1500/450e3 = 3.33 mm wavelength; half = 1.667 mm; x64 = 107 mm, so the array cannot sit across the 100 mm tube and is placed in an outside head",
+  "2 x 50 m/1500 = 66.7 ms; 1 m = 1.33 ms; 10 pings/s leaves 33 ms spare",
+  "1/(2 pi 450k 300p) = 1.18 kohm; 3 nV/rtHz x sqrt(30 kHz) = 0.52 uV rms",
+  "40 log(50) = 68 dB spreading plus about 10 dB two-way absorption (0.1 dB/m assumed) = about 80 dB",
+  "Range bin 1500/(2 x 30k) = 25 mm; 128 beams x 2500 bins x 16 bit x 10/s = 51 Mbit/s",
+  "64 x 50 kS/s complex x 32 bit = 102 Mbit/s raw baseband, plus 51 = needs gigabit",
+  "0.886 x 3.33/107 = 1.6 degree beamwidth; 120/128 = 0.94 degree spacing",
+  "64 x 50-140 mW = 3.2-9 W front ends, FPGA/DDR/PHY about 5 W, 85 % conversion: about 10-16.5 W of 20 W",
+  "Chord: at 85 mm width in a 100 mm bore half-height is 26 mm"
+ ]
+}

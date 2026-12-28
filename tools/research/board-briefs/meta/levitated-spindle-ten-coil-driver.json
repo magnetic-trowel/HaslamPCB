@@ -1,0 +1,75 @@
+{
+ "slug": "levitated-spindle-ten-coil-driver",
+ "title": "Drive and gap-sensing board for a five-axis magnetic bearing rig",
+ "domain": "motor-bldc",
+ "idea_id": "motor-bldc-07",
+ "length_band": "medium",
+ "summary": "Ten 48 V, 3 A coil current drives, five differential eddy-current gap channels and a real-time MCU for a levitated spindle, with a controlled set-down on power loss.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Magnetic_bearing",
+   "what": "Opened: opposed coils with equal bias offset by the controller, PWM amplifiers, inductive differential gap sensors, microprocessor controller"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1614.pdf",
+   "what": "Opened: inductance-to-digital converter limited to 4.08 kSPS on one channel, too slow here (faster single-channel types such as LDC1101 at 180 kSPS exist)"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8962.pdf",
+   "what": "Opened: 4.5-65 V four half-bridge driver, showing integrated stages exist for this bus range"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "mixed-signal",
+  "low-noise-analog",
+  "emi-source",
+  "safety-interlock",
+  "thermal"
+ ],
+ "distinct_because": "Ten power stages and micrometre-class carrier position sensing close an unstable loop on one board, which must also store enough energy for a soft landing.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 4,
+ "voltages": "36-58 V bus (48 V nominal); 12 V, 5 V, 3.3 V, analogue rails",
+ "max_current_A": 5,
+ "named_parts": [
+  "Cortex-M4F or M7 MCU class"
+ ],
+ "good_design_must": [
+  "Coil stages that apply full bus voltage in both directions of current change, with current sensing valid over the whole cycle",
+  "Bus-side parts rated with margin above 58 V plus transients",
+  "Hold-up energy of about 2.4 J with early power-fail detection",
+  "Fast carrier front end with probe excitation synchronised or planned against the PWM, sampled at quiet instants",
+  "Hardware watchdog that zeros all coils and opens the healthy contact independently of firmware",
+  "Power stages, bulk capacitors and probe front ends physically separated, probe and coil connectors on opposite sides",
+  "Heat path to the plate for all ten stages without tall parts in the way",
+  "Short-circuit protection on each coil output"
+ ],
+ "traps": [
+  "Slow freewheel decay that halves the force bandwidth",
+  "Using an inductance-to-digital converter whose rate, resolution or delay falls short of 1 um over 5 kHz sampled in step with the PWM",
+  "Return current from coil stages shared with the probe front end",
+  "Inrush into the added hold-up capacitance, or board capacitance also feeding the spindle drive when the bus collapses"
+ ],
+ "left_open": [
+  "integrated or discrete power stages",
+  "switching frequency",
+  "probe carrier frequency and demodulation",
+  "on-chip or external ADC",
+  "hold-up voltage and capacitance",
+  "isolation of USB and CAN",
+  "layer count"
+ ],
+ "arithmetic": [
+  "dI/dt = 48 V / 4 mH = 12 A/ms; 1.5 A amplitude sine at 1 kHz needs 9.4 A/ms, limit about 1.27 kHz before resistive drop",
+  "Bias loss: 10 x 1.5^2 x 1.1 = 25 W; worst: 5 coils at 3 A x 9.9 W = 50 W; 5 A x 48 V = 240 W available",
+  "Hold-up: about 40 W x 60 ms = 2.4 J; from 48 to 34 V, C = 2 x 2.4 / (48^2 - 34^2) = 4.2 mF",
+  "Free fall of 0.25 mm takes about 7 ms, so set-down over 40 ms must be controlled",
+  "1 um rms in +/-250 um travel = 48 dB of range; carrier SNR needed is higher because inductance changes only by some 10 %: 1 um is about 0.02-0.04 % of L",
+  "25 uH with about 60 pF of coax and strays resonates near 4 MHz, so a carrier of a few hundred kHz to about 1 MHz is usable",
+  "Rotor: 3 kg, assumed 40 mm radius disc, 0.0024 kg m2 at 1257 rad/s = 1.9 kJ, about 45 s of 40 W"
+ ],
+ "notes": "Coil, probe and rotor numbers are plausible customer values, not from a source."
+}

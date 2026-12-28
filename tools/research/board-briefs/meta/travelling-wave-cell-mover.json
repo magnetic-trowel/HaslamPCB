@@ -1,0 +1,82 @@
+{
+ "slug": "travelling-wave-cell-mover",
+ "title": "Four-phase electrode board for pushing yeast around",
+ "domain": "src-odd-physics",
+ "idea_id": "src-odd-physics-11",
+ "length_band": "terse",
+ "summary": "USB-controlled four-phase 10 kHz-10 MHz sine driver with an on-board interdigitated electrode field for travelling-wave dielectrophoresis.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Dielectrophoresis",
+   "what": "Travelling-wave DEP needs complex multiphase drive; crossover behaviour; low-conductivity models"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9313092/fullTextXML",
+   "what": "Review: phase-shifted parallel electrodes, live/dead yeast separation by twDEP, Joule heating limits, gold electrodes"
+  },
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22travelling%20wave%20dielectrophoresis%22%20yeast%20conductivity&format=json&resultType=core&pageSize=8",
+   "what": "Abstract stating that such work usually uses low ionic strength to limit electrolysis and heating"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ths3491.pdf",
+   "what": "Feasibility: an amplifier with 8000 V/us, 420 mA, +/-7 to +/-16 V supplies for capacitive loads"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "0.1/0.1 mm trace and gap is within process"
+  }
+ ],
+ "challenges": [
+  "high-speed-dac",
+  "mixed-signal",
+  "thermal",
+  "matrix-routing",
+  "sensor-placement",
+  "usb-fs"
+ ],
+ "distinct_because": "The load is a wet four-phase electrode pattern in the board itself, so crossings, matching, DC balance and heat are all layout problems.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "12 V in; about +/-12 to +/-15 V amplifier rails, 3.3 V and lower logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Four coherent phases from one clock, with 90 degree steps held over 10 kHz-10 MHz and reversible order",
+  "Reconstruction filters and amplifiers matched between phases",
+  "Amplifiers stable into 200 pF or more with slew rate above 314 V/us at 10 V peak to peak, 10 MHz",
+  "AC coupling or servo at each phase that keeps residual DC under 10 mV and still passes 10 kHz",
+  "Symmetric feed and crossover pattern so the four phase buses have like capacitance and resistance",
+  "Electrode patch free of solder mask, vias under the seal and tall parts",
+  "Amplifier heat spread away from the patch",
+  "Gold finish that covers the nickel and copper on the stripes"
+ ],
+ "traps": [
+  "Two phases taken through vias and two not, giving unequal delay and coupling",
+  "Coupling capacitors so small that 10 kHz amplitude or phase shifts, or without a DC bleed",
+  "Switching ripple from the bipolar supply appearing on the electrodes",
+  "Ignoring reactive drive current when estimating amplifier heat"
+ ],
+ "left_open": [
+  "waveform generator architecture",
+  "amplifier and rails",
+  "amplitude control",
+  "phase monitoring at the electrodes",
+  "electrode finish",
+  "USB connector and controller",
+  "safe start-up state",
+  "outline and flow-cell clamp"
+ ],
+ "arithmetic": [
+  "10 mm / 0.2 mm pitch = 50 stripes, 12.5 per phase",
+  "Water-side capacitance about 7 pF per stripe for neighbours at 90 degrees, x 12.5 = about 90 pF per phase; 200 pF allows for substrate, crossings and wiring",
+  "5 V peak, 10 MHz, 200 pF: Z = 80 ohm, 63 mA peak; 10 V peak at 1 MHz: 12.6 mA",
+  "Slew: 2 pi x 10 MHz x 5 V = 314 V/us",
+  "10 mS/m, relative permittivity 80: time constant 71 ns, about 800 ohm per phase; at 10 V peak 63 mW x 4 = 0.25 W in the liquid (self-heating at full amplitude, separate from the 3 C limit, which covers amplifier heat)",
+  "Amplifier heat at +/-12 V: about 2 x 12 x 0.063 / pi = 0.48 W + 0.4 W quiescent, x 4 = 3.5 W; 24 W brick is ample",
+  "3 degrees at 10 MHz = 0.83 ns",
+  "Idea corrected: salty water at 1.5 S/m would dissipate about 38 W at 20 V peak to peak, so the liquid is low conductivity; amplitude is halved above 1 MHz"
+ ]
+}

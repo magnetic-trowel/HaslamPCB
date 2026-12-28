@@ -1,0 +1,65 @@
+{
+ "slug": "solder-class-memory-game",
+ "title": "Memory game a ten-year-old can solder",
+ "domain": "easy-gadgets",
+ "summary": "All-leaded light-and-sound sequence game and kitchen timer for a children's soldering class, on three AA cells with no power switch and tolerant of parts fitted backwards.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2020/09/26/soldering-practice-kit-remains-useful-after-completion/",
+   "what": "class kit argued to need a use afterwards; DIP microcontroller chosen for easy soldering"
+  },
+  {
+   "url": "https://hackaday.com/2024/07/23/2024-tiny-games-challenge-improving-reaction-time/",
+   "what": "pocket game with four large lit buttons"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf",
+   "what": "example DIP MCU: 2.7-5.5 V operation, power-down mode"
+  }
+ ],
+ "challenges": [
+  "through-hole",
+  "battery-ultra-low-power",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The design problem is assembly error: every polarised part, including a socketed chip turned end for end, must survive being wrong on a stiff AA supply.",
+ "size_class": "S",
+ "est_parts": 22,
+ "est_layers": 2,
+ "voltages": "3 x AA, 4.8 V fresh to 3.3 V",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Only through-hole parts, large pads, clear polarity and orientation marks, 80 joints or fewer including the socket",
+  "Reverse battery blocked with little drop at 3.3 V (low-drop series element, not a plain silicon diode)",
+  "Fault current with the chip reversed limited to a level that neither heats nor destroys it",
+  "All four LED colours visible at 3.3 V after pin and protection drops, with currents set per colour",
+  "Sleep current under 5 uA in total, no regulator or divider drain, wake on any button, and a held button handled",
+  "Timebase good to 3% over 3.3 to 4.8 V (crystal, resonator or calibration)",
+  "No sharp leads or hot parts under the palms; cells placed so the board is balanced and pads are covered or clear of fingers"
+ ],
+ "traps": [
+  "180-degree chip rotation swaps supply and ground on common 8-pin and 14-pin parts, shorting the AA cells through it",
+  "Silicon diode for reverse protection leaves about 2.6 V, too little for blue and green LEDs",
+  "Uncalibrated internal RC oscillator is up to 10% out",
+  "Pull-up on a stuck button draws 100 uA or more"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-gadgets-20",
+ "left_open": [
+  "microcontroller and pin count",
+  "sounder type",
+  "button and LED style",
+  "how reversed-chip current is limited",
+  "timing source",
+  "board shape and cell position"
+ ],
+ "arithmetic": [
+  "5 uA x 8760 h = 44 mAh a year against roughly 2000 mAh AA cells",
+  "4.8 V reverse is just inside the usual 5 V LED reverse rating",
+  "Joint estimate: chip socket 8-14, buttons 16, LEDs 8, resistors 10, sounder 2, supply parts 8, battery 2 = 54-60",
+  "3% of 10 min = 18 s",
+  "4.5 V / 40 kohm pull-up = 110 uA for a held button"
+ ]
+}

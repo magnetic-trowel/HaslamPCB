@@ -1,0 +1,74 @@
+{
+ "slug": "classroom-rack-usb-unplugger",
+ "title": "USB hub that can really unplug eight student boards",
+ "domain": "logic-debug",
+ "summary": "Eight-port USB 2.0 hub that disconnects VBUS and both data lines per port, discharges the port, limits faults and measures current for a remote teaching rack.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/mvp/uhubctl/master/README.md",
+   "what": "Few hubs switch power correctly; many drop data and leave VBUS on; uses standard per-port power switching"
+  },
+  {
+   "url": "https://hackaday.com/2023/09/11/flip-the-switch-on-this-i2c-controlled-usb-hub",
+   "what": "Readers report that compatible hubs are no longer sold"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00001692C.pdf",
+   "what": "Hub chip with individual port power and overcurrent pins"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf",
+   "what": "USB data switch: 6 ohm max, 6 pF max on, 1 GHz, powered-off leakage specified"
+  }
+ ],
+ "challenges": [
+  "usb-hs",
+  "high-current",
+  "hot-swap",
+  "surge-esd",
+  "mixed-signal",
+  "thermal"
+ ],
+ "distinct_because": "Each port must be electrically absent when off while eight switched 480 Mb/s paths stay clean and one shorted port leaves a shared 5 V rail undisturbed.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "12 V in; 5 V at 7.2 A plus fault margin; 3.3 V",
+ "max_current_A": 9,
+ "named_parts": [],
+ "good_design_must": [
+  "Hub port-power output controls VBUS switch, data switch and discharge together",
+  "Data switches stay high impedance with a driven or self-powered target attached",
+  "Per-port current limit and response time keep the common 5 V within limits during a hard short, yet a 1000 uF target can still be switched on",
+  "Reverse-current blocking on every port, including while off",
+  "90 ohm differential pairs matched through switch, ESD part and connector, with low added capacitance",
+  "5 V converter sized for 7.2 A plus one port in current limit, and cooled without a fan",
+  "Upstream VBUS only sensed, never loaded or back-fed",
+  "Overcurrent reported on the correct hub port"
+ ],
+ "traps": [
+  "Only VBUS is cut and the target is fed through D+/D-",
+  "Discharge resistor fights the switch or is overloaded by a self-powered target",
+  "A 5 V rail that dips during a short and resets the hub chips",
+  "Current sense and polyfuse drop eating the 4.75 V budget"
+ ],
+ "length_band": "medium",
+ "idea_id": "logic-debug-11",
+ "left_open": [
+  "hub chip count and tree",
+  "data and power switch parts",
+  "controller and how readings reach the PC",
+  "board size, with only rack width and height fixed",
+  "discharge method",
+  "port state while the PC is off or before it has enumerated the hub"
+ ],
+ "arithmetic": [
+  "8 x 0.9 A = 7.2 A; x 5 V = 36 W",
+  "36 W / 0.9 = 40 W, 3.3 A of the 5 A at 12 V",
+  "5 V to 0.5 V is 2.3 RC; 300 ms with 1000 uF needs about 130 ohm, 38 mA peak",
+  "Eight external ports plus one internal controller port: a four-port hub feeding two four-port hubs gives ten",
+  "1 A range with a few mA resolution needs 10 bits or more"
+ ],
+ "notes": "Ethernet control dropped from the original idea to keep the core problem clear. USB2514B, TS3USB221 and TMUX1511 were in stock at JLCPCB when checked."
+}

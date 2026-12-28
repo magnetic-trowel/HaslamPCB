@@ -1,0 +1,72 @@
+{
+ "slug": "bicycle-valve-cap-pressure-sender",
+ "title": "Bicycle valve-cap tyre pressure sender",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-16",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "14 mm round Bluetooth LE pressure and temperature sender in a bicycle valve cap, one year from a CR1225.",
+ "sources": [
+  {
+   "url": "https://data.energizer.com/pdfs/cr1225.pdf",
+   "what": "CR1225: 50 mAh typical to 2.0 V at 45 kohm, 12.5 mm diameter, 0.9 g"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/lps28dfw.pdf",
+   "what": "example sensor: 260-4060 hPa absolute, water-resistant, 1 MPa overpressure, 0.9 uA power-down, accuracy at high range"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Tire-pressure_monitoring_system",
+   "what": "page from the idea notes on valve-cap senders and their battery and exposure limits; downloaded, not relied on for numbers"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "antenna-pcb",
+  "battery-ultra-low-power",
+  "odd-outline",
+  "sensor-placement",
+  "harsh-environment"
+ ],
+ "distinct_because": "Cell, antenna and a pressurised sealing face share a 14 mm disc that sits under tens of g of steady centripetal load beside a metal valve.",
+ "size_class": "S",
+ "est_parts": 28,
+ "est_layers": 4,
+ "voltages": "2.0-3.2 V coin cell",
+ "max_current_A": 0.015,
+ "named_parts": [
+  "CR1225 cell",
+  "Nordic nRF52 or nRF54 family"
+ ],
+ "good_design_must": [
+  "Use a sensor whose absolute range covers 4.0 bar and which survives at least 7 bar absolute",
+  "Total sleep current of 2 uA or less over radio SoC, sensor and motion detector",
+  "Buffer the cell with local storage sized for the radio burst, with leakage counted in the sleep budget",
+  "Keep copper and cell away from the antenna as far as the disc allows, and provide a tunable matching network",
+  "Hold the cell against a load of about 0.7 N towards the rim",
+  "Reserve a clear flat annulus around the pressure port for the seal",
+  "Detect riding with a method that still works when an axis is saturated",
+  "Offer programming and supply test pads reachable by pogo pins"
+ ],
+ "traps": [
+  "Choosing a barometer that stops at 1.26 bar absolute",
+  "Tuning the antenna without cell, valve and housing",
+  "A leaky bulk capacitor that eats the sleep budget",
+  "Vias or parts inside the sealing face, which leak tyre air"
+ ],
+ "left_open": [
+  "antenna type",
+  "pressure sensor",
+  "motion detection",
+  "cell contact style",
+  "stackup and side allocation",
+  "parked reporting interval"
+ ],
+ "arithmetic": [
+  "2 uA x 8760 h = 17.5 mAh; 400 h x about 12 uA riding average = 4.6 mAh; total 22 mAh of 50 mAh, leaving margin for cold and ageing",
+  "3.0 bar gauge + 1.0 = 4.0 bar absolute, just inside a 4.06 bar range",
+  "70 km/h = 19.4 m/s on 0.37 m wheel radius = 52.6 rad/s; at 0.26 m valve radius 718 m/s2 = 73 g; 0.9 g cell gives about 0.65 N",
+  "36 km/h already gives 19 g, over a 16 g range",
+  "CR1225 is 12.5 mm on a 14 mm board"
+ ]
+}

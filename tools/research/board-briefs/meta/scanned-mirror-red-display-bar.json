@@ -1,0 +1,66 @@
+{
+ "slug": "scanned-mirror-red-display-bar",
+ "title": "224-LED light bar and mirror servo for a scanned red display",
+ "domain": "retro-gaming",
+ "idea_id": "retro-gaming-05",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "One-eye display engine with a straight 224-LED column at 0.5 mm pitch, microsecond column refresh and a 50 Hz voice-coil mirror servo.",
+ "sources": [
+  {
+   "url": "https://www.copetti.org/writings/consoles/virtual-boy/",
+   "what": "Opened: 224-LED unit, 384 column positions, 50 Hz voice-coil mirror, photo-interrupter feedback, column table for varying mirror speed, eyes driven 10 ms apart to spread load"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "fine-pitch",
+  "matrix-routing",
+  "motor-drive",
+  "mechanical-constraint",
+  "mixed-signal"
+ ],
+ "distinct_because": "The picture is made by motion: LED timing must track measured mirror phase to microseconds while the LED load pulses at the servo's own frequency.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.3 V logic; core rail if needed",
+ "max_current_A": 2.3,
+ "named_parts": [],
+ "good_design_must": [
+  "224 individually driven LEDs in one 0.5 mm pitch line or two staggered 1 mm pitch lines",
+  "Constant-current drivers with fast latch and output enable able to give four levels inside about 12 us",
+  "Total shift bandwidth of at least about 40-60 Mbit/s, split over several chains",
+  "Column clock locked to the photo-interrupter with a variable-duration table",
+  "LED pulse energy supplied without disturbing coil drive or interrupter bias, for example separate filtering and bulk storage",
+  "Bidirectional coil drive to 150 mA with amplitude and phase control across 47-53 Hz",
+  "Hardware missing-pulse blanking of the LEDs within 20 ms, independent of firmware",
+  "LED edge free of tall parts, with drivers and mounting arranged so the column stays straight and flat"
+ ],
+ "traps": [
+  "PWM display drivers whose greyscale cycle takes milliseconds",
+  "Driving at a fixed 50 Hz regardless of flexure resonance and mirror phase",
+  "Letting the synchronous 2 A pulse modulate the servo",
+  "Uniform column times that stretch the picture edges"
+ ],
+ "left_open": [
+  "single or staggered column",
+  "LED package",
+  "MCU with parallel I/O or FPGA",
+  "linear or switched coil drive",
+  "brightness calibration method",
+  "host bus protocol"
+ ],
+ "arithmetic": [
+  "224 x 0.5 mm = 112 mm",
+  "Middle 5 ms of a 20 ms sine is ±45 deg; speed at edge is 0.707 of centre",
+  "Column at centre: 2 sin45 / 384 / (2 pi 50) = 11.7 us; at edge 16.6 us; mean 13.0 us",
+  "Quarter of 11.7 us = 2.9 us",
+  "224 bits x 2-3 subfields / 11.7 us = 38-57 Mbit/s",
+  "224 x 10 mA = 2.24 A for 5 ms in 20 = 0.56 A average; 11 mC per sweep",
+  "384 x 224 x 2 bits = 21.5 kB; x 50 = 1.08 MB/s = 8.6 Mbit/s",
+  "Stationary to swept duty at each column: 5 ms / 13 us = 384 times",
+  "16-bit PWM at 33 MHz = 2 ms per cycle; 12-bit = 124 us",
+  "Coil 150 mA x 8 ohm = 1.2 V, inside 5 V supply; 0.18 W peak"
+ ]
+}

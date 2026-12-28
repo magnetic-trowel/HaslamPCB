@@ -1,0 +1,72 @@
+{
+ "slug": "capacitance-voltage-tracer-400v",
+ "title": "Capacitance-versus-bias tracer, 0 to 400 V",
+ "domain": "src-crowdfunding",
+ "idea_id": "src-crowdfunding-10",
+ "length_band": "medium",
+ "summary": "USB-powered C-V tracer: 0-400 V bias, 100 kHz/1 MHz synchronous capacitance measurement from 3 pF to 30 nF with guarded three-terminal fixture and lid interlock.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2015/12/11/measuring-capacitance-against-voltage/",
+   "what": "Crowdfunded capacitance-versus-bias meter; its author and commenters on series resistance upsetting the simple circuit"
+  },
+  {
+   "url": "https://www.infineon.com/dgdl/Infineon-IPW60R041P6-DS-v02_00-en.pdf",
+   "what": "Superjunction MOSFET: Coss 310 pF at 100 V but time-related effective value 1200 pF over 0-400 V; leakage 5 uA max at 25 C, 10 uA typical hot at 600 V"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "low-noise-analog",
+  "precision-adc",
+  "power-boost",
+  "safety-interlock",
+  "creepage"
+ ],
+ "distinct_because": "A microamp synchronous AC measurement sits directly on a node biased to 400 V whose stored energy must not destroy the amplifier at device breakdown.",
+ "size_class": "L",
+ "est_parts": 140,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 0-400 V bias; low-voltage analogue and digital rails",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Virtual-ground or equivalent low-side current input with guard, so strays from High to guard do not enter the reading",
+  "Automatic ranging over four decades of current at each frequency, five overall (94 nA to 9.4 mA)",
+  "Synchronous I/Q detection at both frequencies",
+  "Bias measured at the part side of the feed impedance, or corrected for measured leakage, without the divider loading it",
+  "HV-rated blocking parts whose own capacitance does not vary with bias (C0G or film) or is outside the measurement",
+  "Clamp and series limiting between Low and the amplifier that add little leakage or capacitance",
+  "Hardware lid switch path that removes bias and discharges, single-failure tolerant bleeder",
+  "Creepage and clearance for 400 V around fixture, relays and dividers",
+  "Boost ripple filtered, and synchronised or stopped during the reading",
+  "Gate and source contacts can each be switched between the measuring input and guard, so reverse-transfer capacitance is measured directly and not as a difference"
+ ],
+ "traps": [
+  "X7R blocking capacitors that lose capacitance with bias and appear in the curve",
+  "Input clamp diodes whose own capacitance varies",
+  "Reporting the programmed bias while the part leaks through a megohm",
+  "Discharge that depends on the microcontroller"
+ ],
+ "left_open": [
+  "detector architecture",
+  "boost topology and post-regulation",
+  "range switching",
+  "blocking capacitor size against energy",
+  "USB isolation",
+  "processor",
+  "case material",
+  "gate and source switching devices"
+ ],
+ "arithmetic": [
+  "I = 2 pi f C V: 3 pF, 1 MHz, 50 mV = 0.94 uA; 0.2 pF = 63 nA; 3 pF at 100 kHz = 94 nA",
+  "30 nF: 5.3 ohm and 9.4 mA at 1 MHz; 53 ohm and 0.94 mA at 100 kHz",
+  "10 uA through a 1 Mohm feed = 10 V bias error",
+  "100 nF at 400 V = 8 mJ stored",
+  "Settling: 1 Mohm x (30 + 100) nF = 0.13 s, seven time constants 0.9 s; 60 points = 55 s, inside two minutes",
+  "400 V x 1 mA = 0.4 W, about 0.6 W from USB at 70 %, of 2.5 W available",
+  "Tens of nanofarads near 0 V for large superjunction parts is general knowledge, not read from the cited table",
+  "Accuracy at 3 pF: 5 % (0.15 pF) plus 0.2 pF = 0.35 pF, about 12 %, 11 nA at 100 kHz and 50 mV"
+ ]
+}

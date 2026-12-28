@@ -1,0 +1,72 @@
+{
+ "slug": "winch-deck-remote-display-receiver",
+ "title": "Display-end receiver for a sonar screen on an open winch deck",
+ "domain": "gap-serdes-video",
+ "summary": "Receives 1080p60 over 10 m of shielded pairs, drives a dual-link LVDS panel, touch and a 20 W backlight, and is powered through the same harness from a boat 12 V system.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub948-q1.pdf",
+   "what": "deserializer: 170 MHz at -15 dB and typically 10 m, 25 mVpp limit on 1.2 V supply noise, 1.15 W max, dual LVDS output, I2C over the link"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ds90ub949-q1.pdf",
+   "what": "matching HDMI serializer: 170 MHz TMDS clock, up to 15 m of cable, I2C on the same interconnect"
+  }
+ ],
+ "challenges": [
+  "lvds",
+  "long-cable",
+  "automotive-transient",
+  "power-boost",
+  "display-interface",
+  "emi-source"
+ ],
+ "distinct_because": "An attenuated multi-gigabit receiver near its cable limit shares its harness and return path with a pulsing 20 W backlight load and vehicle transients, next to a VHF receiver.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 4,
+ "voltages": "10.5-15 V in (7 V dips, 40 V transients); 36 V LED; 3.3 V, 1.8 V, 1.2 V",
+ "max_current_A": 3.5,
+ "named_parts": [
+  "DS90UB948-Q1",
+  "DS90UB949-Q1 (at the far end, not on this board)"
+ ],
+ "good_design_must": [
+  "100 ohm differential path from connector to deserializer with minimal stubs and ESD parts of very low capacitance",
+  "1.2 V supply under 25 mVpp with the backlight running, with filtering between converters and deserializer rails",
+  "Video rails operate from the 7 V dip (less cable drop) while the backlight sheds load",
+  "Backlight driver for six matched strings with 0.5 % dimming above visible flicker rate, soft steps, and open/short string protection",
+  "Reverse polarity protection and 40 V surge rating before the converters",
+  "Panel sequencing in hardware or firmware, including an orderly power-down on sudden loss of input",
+  "Backlight gated by link lock",
+  "Heat from the boost, LED driver and deserializer taken to the back plate at 70 C ambient",
+  "LVDS pairs length matched, 100 ohm, over unbroken reference"
+ ],
+ "traps": [
+  "Using the HDCP variant or a single-lane set-up that cannot carry 1080p60",
+  "High-capacitance ESD diodes on the link that eat the loss margin",
+  "Letting supply return current flow in the pair screens",
+  "PWM dimming at full current straight onto the harness, giving sag and flicker"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-serdes-video-07",
+ "left_open": [
+  "harness connector",
+  "converter topologies and LED driver",
+  "whether to add a microcontroller",
+  "screen termination scheme",
+  "layer count",
+  "surge protection scheme",
+  "panel, backlight and touch connector parts (check JLCPCB stock; a 100 ohm locking automotive connector may need hand fitting)",
+  "exact panel connector pinout and sequencing times (panel not named; make delays adjustable)"
+ ],
+ "arithmetic": [
+  "1080p60 = 148.5 MHz; x 35 bits / 2 lanes = 2.6 Gbit/s per lane, Nyquist 1.3 GHz, below the 170 MHz / 10 m row",
+  "Backlight 6 x 0.1 A x 36 V = 21.6 W; /0.9 = 24 W; logic 3.3 + touch 0.33 + deserializer 1.15 W, about 5.5 W at input: 30 W total",
+  "Cable 20 m of 1 mm2 at 18 mohm/m = 0.36 ohm",
+  "At 10.5 V: 30 W solves to 3.2 A and 1.15 V drop, 9.35 V at the board",
+  "At 7 V with backlight off: 6 W gives 0.9 A, 6.7 V at the board; full 30 W would sag to about 4.7 V, so load shedding is needed",
+  "LVDS clock in dual link 74.25 MHz; its data harmonics can fall within 156-162 MHz"
+ ]
+}

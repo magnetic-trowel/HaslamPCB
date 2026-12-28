@@ -1,0 +1,67 @@
+{
+ "slug": "eight-inch-floppy-dock",
+ "title": "One-box dock for reading 8 inch floppy drives over USB",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-05",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "Bench dock that powers one 8 inch floppy drive from a 24 V brick, captures raw flux over USB and makes accidental writes impossible.",
+ "sources": [
+  {
+   "url": "https://www.bitsavers.org/pdf/shugart/SA8xx/50574-4_SA800_OEM_May80.pdf",
+   "what": "SA800/801 rails (24 V 1.7 A max, 5 V 1.0 A, -5 V 70 mA), ripple limits, separate 24 V return, 150 ohm inputs at 40 mA max, 10 ft ribbon, active-low write gate, 360 rpm"
+  },
+  {
+   "url": "https://github.com/keirf/greaseweazle/wiki/V4-Setup",
+   "what": "8 inch drives need an adapter board; termination warning; removable write-enable jumper"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "inductive-load",
+  "safety-interlock",
+  "retro-5v-bus",
+  "long-cable",
+  "mixed-signal"
+ ],
+ "distinct_because": "A write line that is dangerous when low must be provably inert through every power state, while nanosecond flux timing shares grounds with a stepper and solenoid.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "24 V in; switched 24 V, 5 V, -5 V to drive; 5 V, 3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [
+  "Shugart SA800 interface"
+ ],
+ "good_design_must": [
+  "Write gate driver physically disconnected without the jumper, and held off by rail supervision independent of the MCU when fitted",
+  "No path from USB that partly powers the drive or the drive interface",
+  "Drivers rated for at least 40 mA sink at 0.4 V or less",
+  "150 ohm class pull-ups and hysteresis receivers on drive outputs",
+  "24 V rail filtered to 100 mV p-p with little DC drop, 5 V to 50 mV p-p, and a -5 V rail",
+  "Separate 24 V return conductor to the drive, joined to other grounds at the board supply",
+  "Per-rail switching with short-circuit cut-off, and catch for the energy returned by solenoid and stepper cable",
+  "Hardware timer capture of read data and index on one timebase, with USB throughput and buffering for the worst case"
+ ],
+ "traps": [
+  "Forgetting the -5 V rail",
+  "MCU reset state or an unpowered buffer pulling write gate low",
+  "ULN-style drivers whose saturation voltage misses the 0.4 V logic low",
+  "Full-speed USB with no margin at 500k transitions per second"
+ ],
+ "left_open": [
+  "MCU and USB speed",
+  "converter types",
+  "drive power connector on the board",
+  "how write gate is supervised",
+  "layer count",
+  "flux encoding on the wire"
+ ],
+ "arithmetic": [
+  "24 x 1.7 + 5 x 1.0 + 5 x 0.07 = 46.2 W; with conversion loss and logic about 48-50 W, 2.1 A from a 3 A brick",
+  "MFM minimum interval 2 us = 500 k transitions/s; at 1 byte each 500 kB/s, 2 bytes 1 MB/s, near the full-speed USB limit",
+  "25 ns = 40 MHz capture; 360 rpm = 166.7 ms, up to 83 k transitions per turn",
+  "5 V / 150 ohm = 33 mA per line, manual allows 40 mA; about 10 low lines = 0.4 A in the ribbon ground",
+  "Brick within 2 % is 0.48 V, leaving about 0.7 V of the 1.2 V allowance for filter and switch drop at 1.7 A"
+ ]
+}

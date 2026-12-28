@@ -1,0 +1,79 @@
+{
+ "slug": "no-common-wire-thermostat-base",
+ "title": "Thermostat wall base for houses with no common wire",
+ "domain": "mains-offline",
+ "summary": "Four-output solid-state 24 VAC thermostat base that powers itself and a display head from the switched wires, on or off, with an accurate room sensor.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/TIDUC87",
+   "what": "Opened TIDA-01064 guide: 20-30 VAC input, 43 V peak, 190/370 uA on/off consumption, sub-microsecond switching, brief switch opening to recharge storage"
+  },
+  {
+   "url": "https://www.ti.com/tool/TIDA-00751",
+   "what": "Opened: isolated solid-state switch for 24 VAC, off-mode energy harvest, under 200 uA"
+  },
+  {
+   "url": "https://honeywellhome.com/us/en/support/what-is-phantom-power-or-power-stealing",
+   "what": "Opened: power stealing trickles a supercapacitor when idle and takes more when equipment runs"
+  },
+  {
+   "url": "https://support.google.com/googlenest/answer/9235232?hl=en",
+   "what": "Opened: misbehaving heating and cooling traced to thermostat power or missing C wire"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Thermostat",
+   "what": "Opened: 24 V control transformer, Rh, Rc and C terminals"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "energy-harvesting",
+  "isolation-signal",
+  "inductive-load",
+  "thermal-isolation",
+  "sensor-placement"
+ ],
+ "distinct_because": "The switch being controlled is also the power source: milliwatts must be harvested both across an open switch and from slivers of a closed one, from two possibly opposed transformers.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 2,
+ "voltages": "20-30 VAC from one or two transformers; about 28-43 V rectified; 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "AC switches (back-to-back MOSFETs or equal) rated for the peak between two opposed transformers wherever Rh and Rc circuits meet, not just 43 V",
+  "Default-off gates with hardware timeout or equivalent so a hung or unpowered controller drops all calls",
+  "Off-state draw limited per wire to 0.5 mA, with selectable wires and C-only operation",
+  "On-state harvesting (brief opening of the switch or a small controlled drop) that works from 40 mA to 1 A load, with coil energy clamped or snubbed",
+  "Reservoir supporting 20 mA/50 ms bursts and a ten-second outage, plus clean cold start from flat",
+  "Nanoamp/microamp-class regulators, references and gate drive to stay within 2 mW",
+  "Rh, Rc and head domains arranged so that the head does not tie the two transformers together",
+  "Sensor thermally isolated at the board edge away from switches and wall hole, short-circuit survival on outputs"
+ ],
+ "traps": [
+  "Using 60 V switches where two out-of-phase transformers add to about 85 V",
+  "Budgeting harvest from more than one wire when the worst house has only R and W",
+  "Gate drive that stays latched when the supply collapses",
+  "Harvesting that takes a fixed large voltage slice and makes contactors buzz"
+ ],
+ "length_band": "medium",
+ "idea_id": "mains-offline-23",
+ "left_open": [
+  "switch type and gate drive",
+  "how power is taken while a call is on",
+  "storage element",
+  "isolation scheme",
+  "microcontroller",
+  "sensor type",
+  "short-circuit protection method"
+ ],
+ "arithmetic": [
+  "20 Vrms = 28.3 V peak x 0.5 mA = 14.1 mW gross upper bound; head 3.3 V x 1.5 mA = 5 mW plus base 2 mW = 7 mW, so 50 % overall conversion is needed (0.5 mA is an average, drawn near the crest; the same 0.5 mA as rms gives at most 10 mW)",
+  "30 Vrms = 42.4 V peak; two opposed transformers 85 V peak",
+  "Three outputs at 1 A with 80 mohm per switch pair = 0.24 W, leaving about 0.15 W for harvesting and electronics under 0.4 W",
+  "Radio burst 20 mA x 50 ms = 1 mC, 3.3 mJ; ten-second ride-through at 7 mW = 70 mJ, e.g. 220 uF from 28 V to 10 V holds 75 mJ before losses, so more or a small supercapacitor at low voltage",
+  "40 mA light load on a 5 V average sliver is up to 0.2 W, far more than 7 mW, so slivers can be short"
+ ],
+ "notes": "No published false-call threshold was found; 0.5 mA is set near the 0.37 mA of the opened TI design. Not a mains board: powered from class 2 24 VAC."
+}

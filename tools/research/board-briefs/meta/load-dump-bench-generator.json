@@ -1,0 +1,74 @@
+{
+ "slug": "load-dump-bench-generator",
+ "title": "Load-dump pulse generator for pre-testing 12 V vehicle accessories",
+ "domain": "src-hackaday",
+ "summary": "Bench generator that plays a 12 V system load-dump pulse with synthesised 1-4 ohm source resistance from a charged energy store.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://seventransistorlabs.com/Articles/LoadDump.html",
+   "what": "ISO 7637-2:2004 pulse 5a table, calibration tolerances of 10 % and 20 %, energy figures for passive networks"
+  },
+  {
+   "url": "https://seventransistorlabs.com/Articles/LoadDump2.html",
+   "what": "hysteretic switching generator at 50-100 kHz, isolator delay limits, shock and discharge hazards"
+  },
+  {
+   "url": "https://hackaday.com/2024/10/13/building-an-automotive-load-dump-tester/",
+   "what": "comments on clamped versus unclamped pulses and a USB charger pulling 100 V down to 60 V as it failed"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "power-buck",
+  "high-current",
+  "gate-drive",
+  "high-voltage",
+  "safety-interlock"
+ ],
+ "distinct_because": "A pulsed-power stage must synthesise both voltage and source resistance for 400 ms at up to 65 A, and survive a load that fails short.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "24 V and 13.5 V in; store about 150-200 V; output to 100 V; 12 V, 5 V, 3.3 V",
+ "max_current_A": 65,
+ "named_parts": [],
+ "good_design_must": [
+  "Size the store so it stays above the required output through the longest 1 ohm pulse, including losses",
+  "Regulate output as V minus I times the selected resistance, stable into open, resistive and clamping loads to about 1 kHz, with a decay that shortens under load so duration halves into a matched load",
+  "Use isolators or level shifters with short delay and high dV/dt immunity for the gate drive",
+  "Trip on a shorted load within the inductor and switch ratings, and include an independent series disconnect or fuse for a shorted main switch",
+  "OR the pulse with the 13.5 V feed using a path rated for 10 A continuous, with reverse blocking to at least 100 V",
+  "Bleed the store below 60 V in 10 s with pulse-rated parts that also act when power is lost",
+  "Put lid, stop, arm and fire in hardware, and light the charged lamp directly from the store",
+  "Isolate USB and take voltage and current monitors from Kelvin points"
+ ],
+ "traps": [
+  "Treating the pulse as a simple capacitor discharge with series resistors",
+  "Feedback or current-sense returns sharing the pulse current path",
+  "A bleed resistor rated for average power but not for the single-shot energy",
+  "ORing diode sized for the pulse but overheating at 10 A continuous",
+  "Replaying a fixed-time waveform behind a synthetic resistance, which doubles the energy into a matched load compared with the standard's calibration"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-hackaday-13",
+ "left_open": [
+  "store voltage and capacitance",
+  "single or multiphase stage and switching frequency",
+  "analogue or digital control",
+  "charger topology",
+  "whether capacitors and inductor sit on the board",
+  "discharge circuit"
+ ],
+ "arithmetic": [
+  "Matched load: 100 V / (1+1) ohm = 50 A, 50 V, 2.5 kW peak",
+  "Clamping product: (100-35)/1 = 65 A",
+  "Energy in matched 1 ohm, 86.5 V exponential on 13.5 V: 135 J with duration halved to 200 ms as the standard's calibration requires (270 J if it stayed 400 ms)",
+  "Source confirms loaded peak and duration both halve; its 56.8 J for 85 V, 2 ohm counts generator current only and excludes the DC supply's share, about 114 J scaled to 1 ohm",
+  "Store example: 15 mF at 200 V = 300 J",
+  "Recharge of 500 J in 60 s = 8 W from a 120 W supply",
+  "Discharging 300 J in 10 s = 30 W average, much higher at the start",
+  "ORing at 10 A: 0.6-0.9 V diode drop gives 6-9 W continuous, a thermal question for the designer",
+  "Product clamping at 35 V behind 1 ohm absorbs about 107 J (200 ms decay) to 213 J (400 ms decay)"
+ ]
+}

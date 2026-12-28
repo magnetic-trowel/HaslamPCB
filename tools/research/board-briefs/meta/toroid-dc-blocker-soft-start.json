@@ -1,0 +1,72 @@
+{
+ "slug": "toroid-dc-blocker-soft-start",
+ "title": "Mains DC blocker and soft start for a 1 kVA toroid",
+ "domain": "mains-offline",
+ "length_band": "terse",
+ "idea_id": "mains-offline-03",
+ "summary": "Through-hole 230 V board combining a series-capacitor DC blocker and a fast-resetting relay-bypassed soft start for a 1 kVA toroidal amplifier transformer.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/beginners/are-these-dc-blocker-any-good",
+   "what": "debate over diode-shunted series electrolytics, diodes failing short, household DC offsets reported from millivolts upward"
+  },
+  {
+   "url": "https://www.sound-au.com/articles/xfmr-dc.htm",
+   "what": "search result only (direct fetch refused): well-known article on DC on the mains and toroids"
+  },
+  {
+   "url": "https://www.vishay.com/docs/88612/gbpc12.pdf",
+   "what": "bridge fusing ratings: 375 A2s for 25 A type, 660 A2s for 35 A type; surge 300-400 A"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "high-current",
+  "creepage",
+  "thermal",
+  "through-hole",
+  "surge-esd"
+ ],
+ "distinct_because": "Low-voltage electrolytics in the live path must ride out a transformer short until the fuse clears, while an MCU-free relay timer has to re-arm within 150 ms.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "207-253 V AC mains; relay rail 12-24 V, not isolated from mains",
+ "max_current_A": 6.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Bypass diodes with I2t and peak surge above the fuse's total let-through at 1.5 kA, compared explicitly",
+  "Capacitors of a few thousand uF effective, with reverse voltage limited to what the arrangement tolerates and ripple rating for the shared load current",
+  "Diode heat at full load (about 5 W) handled and kept, with the limiter, away from the electrolytics",
+  "Limiter gives under 15 A peak from 253 V mains, second surge at bypass under 25 A with the stated reservoir, and is energy-rated for repeated starts",
+  "Relay supply collapses and timer resets in under 150 ms, with decisive pull-in and drop-out",
+  "Thermal cut-out or fusible limiter covers a relay that never closes",
+  "Mains creepage and clearance to mounting hardware and the earthed case; wide or reinforced copper for 6.3 A and fault current",
+  "Any X capacitor has a bleed path; bleeder and dropper resistors rated for mains voltage"
+ ],
+ "traps": [
+  "Large reservoir on the relay coil holding it in through a dip",
+  "A single diode pair per direction conducting on ripple plus DC so nothing is blocked at useful load",
+  "NTC still hot after a dip and giving no protection",
+  "Capacitor-dropper supply treated as if it were isolated",
+  "Not considering relay contacts welding on the bypass surge or the fault let-through, which silently removes the soft start"
+ ],
+ "left_open": [
+  "fixed resistors or NTC",
+  "relay supply method",
+  "series capacitor arrangement and diode count",
+  "order of blocker and soft start",
+  "heatsinking",
+  "board size",
+  "blocking capability beyond 0.5 V"
+ ],
+ "arithmetic": [
+  "1000 VA / 230 V = 4.35 A",
+  "253 V rms = 358 V peak; 15 A peak needs at least 24 ohm total",
+  "2000 uF at 50 Hz = 1.59 ohm; 1.1 A rms gives 1.75 V rms, 2.5 V peak, near the conduction point of a multi-diode string plus 0.5 V DC, so the quarter-load goal drives capacitance and diode count",
+  "Full load average current 3.9 A x about 1.5 V = up to 5.9 W in diodes, less the capacitor share",
+  "1.5 kA rms prospective = 2.1 kA peak, above ordinary bridge surge ratings, so fuse let-through decides",
+  "Reservoir: 10,000 uF across 120 V reflects to about 1.4 mF at the primary; simulated with 22 ohm limiter and 2.6 ohm winding resistance: 14.5 A first peak, about 18 A at bypass after 0.3 s (23 A after 0.2 s), about 70 J in the limiter per start"
+ ]
+}

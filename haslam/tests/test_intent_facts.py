@@ -368,8 +368,8 @@ def test_every_circuit_builder_takes_the_stated_winding_resistance(tmp_path, mon
     class Built(Exception):
         pass
 
-    def build(board, brief=None):
-        seen.append(real(board, brief).inductors["L1"]["DCR"])
+    def build(board, brief=None, intent=None):
+        seen.append(real(board, brief, intent).inductors["L1"]["DCR"])
         raise Built
     monkeypatch.setattr(models, "build", build)
     calls = dict(pnr=lambda: pnr.PhysRouter(str(p), str(tmp_path / "o"), intent=facts, work=tmp_path / "w"),

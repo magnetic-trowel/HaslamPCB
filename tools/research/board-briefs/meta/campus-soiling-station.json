@@ -1,0 +1,73 @@
+{
+ "slug": "campus-soiling-station",
+ "title": "Dirt meter for the college solar roof",
+ "domain": "solar-power",
+ "idea_id": "solar-power-17",
+ "length_band": "medium",
+ "summary": "Rooftop logger comparing a clean and a dirty reference cell at near short circuit, plus a passive thermopile pyranometer.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Pyranometer",
+   "what": "Thermopile output about 10 uV per W/m2, individual sensitivity"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Soiling_(solar_energy)",
+   "what": "Soiling ratio from clean and exposed devices under IEC 61724-1"
+  },
+  {
+   "url": "https://www.sevensensor.com/irradiance-sensor-with-modbus-rtu",
+   "what": "Commercial shunt-loaded reference cell with Modbus and temperature correction"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1220.pdf",
+   "what": "Offset and drift of an ordinary low-cost delta-sigma ADC: about 4 uV and 0.08 uV/degC"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "long-cable",
+  "surge-esd",
+  "rs485-can",
+  "thermal-isolation"
+ ],
+ "distinct_because": "A single cell's 0.25 V limit leaves almost no burden voltage for multi-amp sensing, next to a 10 uV per W/m2 input.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 2,
+ "voltages": "15-30 V in; 5 V, 3.3 V; isolated RS-485 supply",
+ "max_current_A": 3.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Total cell path on the board, terminals included, low enough to keep the cell under 0.25 V at 3.6 A with hot cable (about 20 mohm at most), with Kelvin sensing at the shunt",
+  "Matched low-drift shunts, or one shared measuring chain, so the ratio is stable",
+  "Bipolar pyranometer input with bias path, filtering and low-leakage protection",
+  "Offset cancelled by chopping, reversal or shorted-input reading",
+  "Isolated or otherwise surge-tolerant RS-485 and supply entry sharing the outdoor cable",
+  "Warm shunts and power terminals thermally separated from pyranometer terminals",
+  "Cell current continues to flow safely when the board is unpowered",
+  "Clock retained through power cuts"
+ ],
+ "traps": [
+  "A larger shunt or fuse for better resolution that pushes the cell off short circuit",
+  "Unipolar ADC that hides night readings",
+  "Grounding each sensor shield and cell separately at the board",
+  "Protection leakage through 200 ohm source resistance"
+ ],
+ "left_open": [
+  "ADC arrangement",
+  "shunt value",
+  "RTD wiring",
+  "isolation scheme",
+  "microcontroller",
+  "board size"
+ ],
+ "arithmetic": [
+  "8 m of 4 mm2 at 5.1 mohm/m (20 degC) = 41 mohm, 47 mohm at 60 degC; 3.6 A gives 0.15 to 0.17 V; that leaves about 80 mV hot, or 22 mohm for the board; a 15 mohm board adds 54 mV, total 0.22 V",
+  "5 mohm shunt at 1 A = 5 mV; 0.3 % = 15 uV, reachable; dissipation at 3.6 A is 65 mW",
+  "0.5 W/m2 = 5 uV over an 80 K box range, so 0.06 uV/degC, needs auto-zero or offset cancellation; 0.1 % of 1000 W/m2 = 1 W/m2",
+  "Silicon cell current changes about 0.05 %/K, so 1 degC is enough",
+  "One-minute records: 525,600 a year x 64 B = 34 MB"
+ ]
+}

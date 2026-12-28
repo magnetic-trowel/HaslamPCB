@@ -1,0 +1,71 @@
+{
+ "slug": "twin-channel-phase-noise-front-end",
+ "title": "Two-channel cross-correlation phase-noise front end, 5 to 100 MHz",
+ "domain": "rf-test",
+ "idea_id": "rf-test-09",
+ "length_band": "short",
+ "summary": "Dual independent mixer, phase-lock, low-noise baseband and synchronous ADC channels for cross-spectrum phase-noise measurement of quiet oscillators.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://eprints.whiterose.ac.uk/id/document/3356265",
+   "what": "Opened: 100 MHz residual system, about -177 dBc/Hz at 0 dBm, quadrature mixers, gain of 900 baseband amps, 5 dB per decade of averages, 1 MS/s capture"
+  },
+  {
+   "url": "https://arxiv.org/abs/1003.0113",
+   "what": "Opened abstract: average cross spectrum converges to DUT noise below the instruments' own background"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "precision-adc",
+  "ground-partition",
+  "clock-jitter",
+  "mixed-signal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The specification is on noise common to two nominally identical channels, so shared supplies, references and grounds matter more than the noise of either one.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "18 V in; low-noise analog rails; 3.3 V and lower digital",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate regulation, ADC reference and return paths per channel, with residual coupling estimated against 0.4 nV/rtHz",
+  "Baseband amplifier near 1 nV/rtHz with a low-impedance mixer termination and RF sum-product absorption",
+  "Splitter with good isolation, plus reverse isolation so one reference does not leak through to the other channel",
+  "Synchronous ADC sampling from one low-jitter clock with anti-alias filtering",
+  "Quiet 0-5 V tune drivers, a loop bandwidth range down to about 0.1 Hz and a hold or open-loop state",
+  "Gain switching and overload flag for the beat-note calibration",
+  "Galvanic barrier for the PC link at the needed data rate, digital section away from mixers",
+  "Channel gain and phase alike, or calibratable, so the averaged result is right to 0.5 dB up to 100 kHz"
+ ],
+ "traps": [
+  "One shared low-noise rail or ADC reference that correlates the channels",
+  "Full-speed USB, which cannot carry 256 kS/s x 2 x 24 bit",
+  "Switching converter ripple or harmonics inside the 1 Hz to 100 kHz band or mixing with the carrier",
+  "Injection between the two references through the splitter"
+ ],
+ "left_open": [
+  "mixer type and drive level",
+  "splitter type",
+  "lock implementation, analog or digital",
+  "PC link and isolation method",
+  "ADC and MCU",
+  "gain plan",
+  "supply topology and layer count",
+  "close-in (1 Hz to 10 Hz) floor: no number given, so flicker of the baseband amplifier is a judgement"
+ ],
+ "arithmetic": [
+  "0.5 dB on the cross-spectrum is 12 % in the product of the two gains, about 6 % per channel; a 10 degree phase mismatch costs only 0.07 dB if the real part is used",
+  "-180 dBc/Hz: S_phi = -177 dBrad2/Hz = 1.41 nrad/rtHz; x 0.3 V/rad = 0.42 nV/rtHz",
+  "-165 dBc/Hz: 7.9 nrad/rtHz x 0.3 = 2.4 nV/rtHz total at mixer output, feasible with about 1 nV/rtHz amplifier",
+  "10,000 averages = 20 dB: uncorrelated residue -185, leaving about 5 dB for common noise",
+  "10 dBm DUT less 3 dB split: thermal L = -177 - 7 = -184 dBc/Hz per channel, below target",
+  "256 kS/s x 2 x 24 = 12.3 Mbit/s (16.4 in 32-bit words): more than full-speed USB, fine for USB high speed or 100 Mbit",
+  "10,000 averages with 1 ms records is 10 s; with 1 s records for 1 Hz bins it is 2.8 h",
+  "Tune noise 10 nV/rtHz x 1 Hz/V at 10 Hz offset = 1 nrad/rtHz, about -183 dBc/Hz at the low end of tuning slope; at 50 Hz/V it is about -149, private to each channel and falling 20 dB per decade of offset (-209 at 10 kHz)"
+ ],
+ "notes": "Thermal noise from the splitter can itself bias the cross-spectrum near these levels; the 5 dB margin is thin and assumes +10 dBm DUT power."
+}

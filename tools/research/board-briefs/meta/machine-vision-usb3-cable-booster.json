@@ -1,0 +1,78 @@
+{
+ "slug": "machine-vision-usb3-cable-booster",
+ "title": "In-line USB 3 booster for our six-metre camera cable",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-22",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "13 x 40 mm mid-cable board that restores USB 5 Gbit/s in both directions and passes USB 2 and 900 mA between two soldered 3 m cable halves.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tusb522p.pdf",
+   "what": "Opened: dual-channel 5 Gbit/s redriver, 98 mA active at 3.0-3.6 V, 3/6/9 dB equalisation, 100 mV supply noise limit, AC coupling needs, active cables listed as a use"
+  },
+  {
+   "url": "https://www.usb.org/sites/default/files/327216.pdf",
+   "what": "Opened: USB 3 noise in the 2.4 GHz band, nearly 20 dB rise near a drive, and benefit of full shielding"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/American_wire_gauge",
+   "what": "Opened: 22 AWG copper is 52.96 mohm per metre"
+  }
+ ],
+ "challenges": [
+  "usb-ss",
+  "long-cable",
+  "mechanical-constraint",
+  "emi-source",
+  "surge-esd",
+  "fine-pitch"
+ ],
+ "distinct_because": "No connectors: raw lossy cable pairs land on opposite edges of a cable-width board, where near-end crosstalk between boosted outputs and attenuated inputs limits the usable gain.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 4,
+ "voltages": "4.0-5.25 V in; 3.3 V",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Redriver or retimer channels oriented correctly, host TX to camera RX and the reverse, transparent to receiver detect, LFPS and low-power states",
+  "AC coupling on both SuperSpeed outputs, inputs coupled or direct as the chip and cable-side capacitors allow",
+  "90 ohm differential routing with continuous reference and controlled pad discontinuities at the cable solder joints",
+  "Input and output pairs at each end separated and shielded from each other to limit near-end crosstalk",
+  "Chip supply that holds over the real mid-cable voltage range and keeps noise below the chip limit (100 mV for a TUSB522P)",
+  "VBUS and ground path together around 30-50 mohm or less including joints; or a boost that restores 5 V, with inrush, noise and the 1.5 A port limit handled",
+  "Equaliser and output settings changeable per direction on prototypes, before potting",
+  "Both cable screens bonded with low impedance across the board, and low-capacitance ESD protection at the live lines"
+ ],
+ "traps": [
+  "Leaving out AC coupling capacitors because cables normally have none",
+  "Wide cable solder pads over a plane acting as impedance dips",
+  "Running equalisation at maximum both ways regardless of crosstalk",
+  "Joining cable screens through a thin wire or pigtail",
+  "Long USB 2 stubs to protection parts",
+  "Ignoring that the moulding resin lowers the impedance of outer-layer pairs and pads",
+  "Adding a 5 V boost without counting its extra input current in the upstream wires or its noise beside the SuperSpeed inputs"
+ ],
+ "left_open": [
+  "regulator",
+  "ESD parts",
+  "pad arrangement and which side each pair uses",
+  "method of setting boost",
+  "shield can, foil or board edge bonding",
+  "redriver or retimer, and which",
+  "pass the 5 V through or boost it",
+  "number of layers and sides populated"
+ ],
+ "arithmetic": [
+  "22 AWG 0.053 ohm/m x 12 m loop = 0.636 ohm; 0.9 A = 0.57 V, plus 0.1 A x 0.318 ohm = 0.03 V; from 4.75 V the camera sees 4.15 V, less 30 mV board = 4.12 V",
+  "Mid-cable voltage 4.75 - 1.0 A x 0.318 ohm = 4.43 V passed through, about 4.35 V with a 5 V boost; the brief says as low as 4.3 V, 1.0 V above a 3.3 V rail",
+  "Regulator loss 0.1 A x (5.25 - 3.3) = 0.2 W",
+  "Pass-through: camera at 4.15 V less the board drop, so 50 mohm (45 mV) still leaves 4.1 V, 0.1 V above dropout",
+  "6 dB per half is within the 3/6/9 dB equaliser steps; 12 dB unboosted total is well beyond a normal passive cable",
+  "One 4 x 4 mm chip in a 13 mm width leaves about 4 mm each side; cable pads can use both faces",
+  "Port load passed through: 0.9 A camera + 0.1 A booster = 1.0 A of 1.5 A",
+  "Boost option: 0.9 A x 5 V / 0.9 = 5.0 W plus 0.45 W for the chip = 5.45 W at the middle; 4.75 V source behind 0.318 ohm gives I = 1.25 A at 4.35 V, inside 1.5 A; loss about 0.5 W in the resin",
+  "Cost: 25 euros x 10 = 250 euros for ten small four-layer boards with one-off setup and extended-part fees; estimate, not quoted"
+ ]
+}

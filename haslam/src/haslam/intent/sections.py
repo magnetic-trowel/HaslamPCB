@@ -8,6 +8,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from haslam.circuit import cellid
+
 
 @dataclass
 class Section:
@@ -47,6 +49,12 @@ def from_brief(brief):
             v = st.get(k)
             nets |= {n for n in (v if isinstance(v, list) else [v]) if isinstance(n, str)}
         out[st["id"]] = Section(st["id"], st.get("kind", ""), parts, nets, {st["id"]})
+        whole = cellid.shared(st["id"])
+        if whole:                       # the controller's channels together, under the id they share
+            s = out.setdefault(whole, Section(whole, st.get("kind", ""), set(), set(), set()))
+            s.parts |= parts
+            s.nets |= nets
+            s.structures.add(st["id"])
     return out
 
 
@@ -73,6 +81,8 @@ def apply(sections, spec, brief=None):
         if i not in secs:
             raise SectionError(f"sections.drop: unknown '{i}'")
         del secs[i]
+        for c in [c for c in secs if cellid.shared(c) == i]:       # a controller's cell dropped: every channel of it
+            del secs[c]
     for old, new in (spec.get("rename") or {}).items():
         if old not in secs:
             raise SectionError(f"sections.rename: unknown '{old}'; this board's sections: {sorted(secs)[:40]}")

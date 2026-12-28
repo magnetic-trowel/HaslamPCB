@@ -1,0 +1,74 @@
+{
+ "slug": "on-call-868-wake-module",
+ "title": "Radio doorbell module that wakes a sleeping sensor",
+ "domain": "energy-harvest",
+ "idea_id": "energy-harvest-06",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Castellated 868 MHz-band on-off-keyed wake-up receiver, passive detector plus nanopower analog and address check, about 1.5 uA always on.",
+ "sources": [
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7697874",
+   "what": "Opened: PCB receiver with no active RF parts reached about -50 dBm using an AS3933 decoder; match landed at 607 MHz instead of 868 MHz and cost 10 dB, blamed on part tolerance and parasitics"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2103.15969",
+   "what": "Opened: comparator table (3 mV offset gives -32 dBm, 0.3 mV gives -55 dBm), nanopower op-amp ahead of the comparator, claimed -70 dBm at 580 nA"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lpv811.pdf",
+   "what": "Opened: example nanopower op-amp, 425-450 nA, 300 uV max offset, 8 kHz gain-bandwidth, 340 nV/rtHz"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Short-range_device",
+   "what": "Opened: 869.4-869.65 MHz allows 500 mW ERP at 10 % duty or LBT"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "battery-ultra-low-power",
+  "microvolt",
+  "high-impedance",
+  "castellated-module",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The receiver has no powered RF stage, so sensitivity rests entirely on a high-Q passive match that includes the board parasitics and on sub-millivolt DC offset at nanoamp bias.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 4,
+ "voltages": "2.2-3.6 V single rail",
+ "max_current_A": 0.01,
+ "named_parts": [],
+ "good_design_must": [
+  "Zero-bias Schottky detector with a high-Q match computed including pad, trace and diode capacitance, with swappable tuning parts in fine value steps",
+  "RF connection or pads for a network analyser that do not load the match in normal use",
+  "Effective input offset below roughly 0.1 mV over -10 to 50 C, by AC coupling, self-referenced threshold or low-offset gain ahead of the comparator",
+  "Gain staging that fits nanopower gain-bandwidth: gain of 100 in one 8 kHz GBW op-amp leaves only 80 Hz",
+  "Bit rate and address length that complete a call within 100 ms",
+  "Total listening current at or below 1.5 uA including decoder leakage and bias dividers",
+  "High-impedance detector node kept short, clean and away from the digital edge and the wake line",
+  "Supply rejection so that the host's transmit sag does not trip the comparator"
+ ],
+ "traps": [
+  "Designing the match from ideal component values and landing hundreds of MHz low",
+  "Choosing the lowest-current comparator with millivolts of offset and losing 20 dB",
+  "A processor that wakes on every phone burst and breaks the average current",
+  "Choosing a low-frequency wake decoder without checking its standing current: the AS3933 needs 3.1 uA typical with one channel always listening (2.3 uA only when duty-cycled) and at least 2.4 V, so it misses both the 1.5 uA budget and the 2.2 V limit unless its supply is gated"
+ ],
+ "left_open": [
+  "bit rate, preamble and coding",
+  "processor, decoder chip or logic for the address",
+  "SAW or other front filter against its insertion loss",
+  "one or more detector stages",
+  "how the board is retuned",
+  "layer count"
+ ],
+ "arithmetic": [
+  "500 mW ERP = 27 dBm ERP = 29.2 dBm EIRP; path budget to -55 dBm = 84 dB; free-space loss at 1 m, 869.5 MHz = 31 dB; with distance exponent 3, 20 m costs 39 dB more = 70 dB, leaving 14 dB for switch, aerial and walls",
+  "-55 dBm = 3.2 nW; at a textbook 40 mV/uW (not from an opened source) = 0.13 mV from one matched diode, up to about twice that from a doubler",
+  "16-bit address + 8-bit preamble at 500 b/s = 48 ms, inside 100 ms",
+  "Amplifier noise 340 nV/rtHz over 500 Hz = 7.6 uV, about 25 dB below 0.13 mV, so offset and tuning limit rather than noise",
+  "450 nA amplifier + 120-300 nA comparator + up to 0.5 uA decoder and bias = 1.1-1.25 uA",
+  "JLC search: AS3933 and LPV811 listed with stock; Schottky detectors such as SMS7630-005LF only about 100 pieces, so no part is fixed"
+ ]
+}

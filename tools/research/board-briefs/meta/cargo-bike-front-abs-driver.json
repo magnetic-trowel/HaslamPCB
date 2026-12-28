@@ -1,0 +1,75 @@
+{
+ "slug": "cargo-bike-front-abs-driver",
+ "title": "Front-wheel ABS driver for a cargo e-bike test rig",
+ "domain": "bike-micromob",
+ "summary": "Development controller for a hydraulic front ABS block: two peak-and-hold valves, a return pump, two passive wheel-speed channels and hardware-enforced fallback to plain braking.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/08/29/fat-tire-brakes-get-wireless-upgrade/",
+   "what": "Opened. Electronic bike brake build with ABS; commenters worry about battery and link loss and suggest keeping the hydraulic coupling"
+  },
+  {
+   "url": "https://webthesis.biblio.polito.it/37399/1/tesi.pdf",
+   "what": "Opened. Bicycle ABS thesis: hold valve normally open, release valve normally closed, 3 ms and 1 ms valve times, 50 Hz switching, 10-100 Hz practical limit"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv110.pdf",
+   "what": "Opened. Peak-and-hold solenoid current control as an existing technique"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "motor-drive",
+  "low-noise-analog",
+  "emi-sensitive",
+  "safety-interlock",
+  "automotive-transient"
+ ],
+ "distinct_because": "Millisecond valve current shaping and brush noise beside 30 mV wheel pickups, with a firmware-independent limit that always returns to plain braking.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "9-15 V in; 5 V, 3.3 V; about 40 V flyback clamp",
+ "max_current_A": 5,
+ "named_parts": [
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "Current-regulated peak and hold per valve, reaching 1.5 A within 1.5 ms at 10.5 V with a hot coil",
+  "Fast decay through a clamp of roughly 25 V or more across the coil, rated for repetitive energy at 50 Hz",
+  "Second, independent shut-off in series with the valve supply so a shorted driver cannot hold a valve on",
+  "Hardware timer limiting each valve's energised time to 0.5 s even with the MCU hung, with a means of testing it",
+  "Pump inrush limited so total supply current stays under 5 A",
+  "Differential, filtered, overvoltage-protected pickup inputs with adaptive or small hysteresis valid at 30 mV peak and at larger high-speed amplitude",
+  "Open and shorted sensor-wire detection",
+  "Hot-plug, reverse polarity and transient protection on the 12 V input; warning lamp fails towards lit"
+ ],
+ "traps": [
+  "Relying on the MCU watchdog alone for the fail-safe",
+  "Plain freewheel diodes, giving about 3 ms release",
+  "Pump direct-on start collapsing the folded-back 12 V supply",
+  "Fixed comparator threshold that misses 5 km/h or counts valve edges as teeth",
+  "A hardware timer that a crashed processor toggling its outputs keeps resetting"
+ ],
+ "arithmetic": [
+  "5 km/h = 1.39 m/s / 2.1 m = 0.66 rev/s x 100 teeth = 66 Hz; 50 km/h = 661 Hz",
+  "Hot coil 5.2 ohm at 10.5 V: 2.02 A final, tau 0.96 ms, 1.5 A at 0.96 x ln(2.02/0.52) = 1.30 ms (driver and sense drop leave about 0.2 ms margin)",
+  "Below 10.5 V: 9 V/5.2 ohm = 1.73 A final, 1.5 A takes about 1.9 ms, hence the no-intervention limit",
+  "Decay cold coil: 0.7 V diode 1.25 x ln(6.7/0.7) = 2.8 ms; 28 V net across coil 1.25 x ln(34/28) = 0.24 ms",
+  "Coil energy 0.5 x 5 mH x 1.5^2 = 5.6 mJ, x 50 Hz = 0.28 W per valve plus supply contribution",
+  "Supply: pump 1.5 A + two valves peaking 3 A = 4.5 A, under 5 A; direct pump start of 6 A alone exceeds it",
+  "Pickup amplitude scales with speed: 30 mV peak at 5 km/h gives about 300 mV peak at 50 km/h"
+ ],
+ "length_band": "short",
+ "idea_id": "bike-micromob-12",
+ "left_open": [
+  "valve driver topology and clamp",
+  "integrated VR interface or discrete front end",
+  "pump start method",
+  "how the hardware time limit and second shut-off are built",
+  "MCU part",
+  "dead-board warning lamp method"
+ ],
+ "notes": "Valve, pump and pickup values are the customer's own hardware, from engineering estimates, not a published part. Development unit only, stated in the brief."
+}

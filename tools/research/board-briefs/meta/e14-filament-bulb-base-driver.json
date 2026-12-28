@@ -1,0 +1,76 @@
+{
+ "slug": "e14-filament-bulb-base-driver",
+ "title": "Driver to fit inside the screw base of a filament bulb",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-11",
+ "length_band": "short",
+ "summary": "Non-isolated 230 V, 70 V / 57 mA constant-current LED filament driver that fits an 11.5 mm bore in an E14 cap.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2021/09/14/salvaging-working-leds-from-dead-light-bulbs/",
+   "what": "Failed bulbs flicker and some contain only a capacitive dropper"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Edison_screw",
+   "what": "E14 is 14 mm across the thread peaks, common in 220-240 V countries"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/LED_filament",
+   "what": "Supply in a clear bulb must fit the base; simple regulators flicker at twice mains frequency; filament voltages"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28880.pdf",
+   "what": "Example of an integrated 700 V, 100 mA, 62 kHz switcher usable as an LED buck, showing the class of part exists"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "led-high-power",
+  "thermal",
+  "creepage",
+  "emi-source",
+  "odd-outline"
+ ],
+ "distinct_because": "A mains switcher with an electrolytic, inductor and filter must share an 11.5 mm bore at 80 °C, where creepage and capacitor life fight for the same millimetres.",
+ "size_class": "S",
+ "est_parts": 18,
+ "est_layers": 1,
+ "voltages": "207-253 V AC in; about 290-360 V DC peak; 64-76 V DC out",
+ "max_current_A": 0.06,
+ "named_parts": [],
+ "good_design_must": [
+  "Everything including capacitor and inductor clears an 11.5 mm bore and 30 mm length",
+  "Mains-voltage creepage and clearance held between line, neutral, bus and switch node, with slots or coating if needed",
+  "Fusible element rated to interrupt a shorted bridge or switch",
+  "Bulk capacitance large enough to keep the bus above the string voltage through the mains trough, with a 105 °C part of enough rated hours for 15,000 h at its real temperature, placed away from the heat",
+  "True current regulation within about 7 % over 207-253 V and 64-76 V",
+  "Open-string voltage limited to what the output parts withstand",
+  "Differential filter for conducted noise that is damped and fits",
+  "Bus and switch parts rated above 358 V peak plus surge"
+ ],
+ "traps": [
+  "Falling back on a capacitive dropper",
+  "Electrolytic pressed against the inductor or switcher",
+  "Unfused bridge",
+  "Output capacitor rated only for 70 V, with no open-string protection",
+  "Part heights checked at the board centre but not at the edges of a round bore"
+ ],
+ "left_open": [
+  "switcher chip",
+  "buck arrangement",
+  "board shape and orientation",
+  "capacitor position",
+  "sleeve or coating for insulation",
+  "EMI filter form"
+ ],
+ "arithmetic": [
+  "70 V x 57 mA = 4.0 W; 0.8 W loss = 83 % efficiency",
+  "253 V x 1.414 = 358 V peak; 207 V gives 293 V",
+  "Bulk: 4.8 W for 8 ms = 38 mJ; from 293 V down to 150 V needs 1.2 uF, so 2.2 uF 400 V (about 6.3 x 11 mm) suffices",
+  "11.5 mm bore: a 10 mm wide board on the diameter has 2.8 mm each way at its edges, 5.7 mm at centre, so a 6.3 mm capacitor must sit beyond the board end or in a cut-out",
+  "4 mA of 57 mA = 7 %",
+  "105 °C, 5000 h capacitor: 15,000 h needs a factor of 3, so its own temperature must stay below about 89 °C, only 9 °C above the cap interior; with 0.8 W of loss in the same bore a 10,000 h type (good to about 99 °C) is the safer choice",
+  "Inductor stores about 50 uJ per cycle at 62 kHz whichever way it is run: about 7.7 mH with 0.11 A peak at the edge of continuous conduction, or 1 mH with 0.32 A peak in discontinuous mode (325 V bus). A 1 mH part means a switch with a current limit above that; a higher frequency shrinks it"
+ ]
+}

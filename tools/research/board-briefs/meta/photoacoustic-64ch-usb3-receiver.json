@@ -1,0 +1,75 @@
+{
+ "slug": "photoacoustic-64ch-usb3-receiver",
+ "title": "64-channel photoacoustic receiver, laser-synchronous, USB 3",
+ "domain": "gap-converters-dsp",
+ "summary": "Receive-only 64-channel 14-bit 40 MS/s ultrasound digitiser timed to a pulsed laser, streaming every raw shot over USB 3.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://jsss.copernicus.org/articles/15/89/2026/",
+   "what": "Read: 8-channel board, 540 frames/s against a 1 kHz laser, SNR 6.5 without and 3.4 with an added preamplifier; 50 us window"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/afe5808a.pdf",
+   "what": "Read: 8 channels, 14 bit, 101 mW/ch at 1.1 nV/rtHz and 40 MSPS, one LVDS pair per channel, 135-ball 9x15 mm package"
+  },
+  {
+   "url": "https://pubmed.ncbi.nlm.nih.gov/22828830/",
+   "what": "Search result only, not opened: a 64-channel 40 MHz system made of four 16-channel modules"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "microvolt",
+  "lvds",
+  "fpga-bga",
+  "usb-ss",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Repeating shot-synchronous interference and unknown light-to-sample phase survive averaging, so timing and digital activity matter as much as random noise across 64 inputs.",
+ "size_class": "XL",
+ "est_parts": 850,
+ "est_layers": 8,
+ "voltages": "12 V in; analog 5 V, 3.3 V, 1.8 V; FPGA core, I/O and memory rails",
+ "max_current_A": 4,
+ "named_parts": [
+  "AFE5808A or similar (preference)"
+ ],
+ "good_design_must": [
+  "Eight 8-channel AFEs (or equivalent) with bit rates and lane counts matched to an FPGA that has enough LVDS pairs (64 data plus 8 bit and 8 frame clocks)",
+  "Common low-jitter sample clock distributed to all AFEs with matched delay, and a way to align the converters",
+  "Either derive the laser trigger from the sample clock and timestamp the photodiode, or resolve photodiode time to better than 1 ns",
+  "Per-shot buffering plus external memory sized for a 100 ms host stall (over 25.6 MB)",
+  "Fast low-capacitance, low-noise input clamping on each channel",
+  "USB 3 link that sustains 256 MB/s with SuperSpeed pairs at 90 ohm",
+  "Clean separate analog supplies with converters synchronised or filtered so ripple is not shot-coherent in band",
+  "Dedicated shield contact per element at the array connector"
+ ],
+ "traps": [
+  "Adding a preamplifier that raises noise",
+  "Leaving the 40 MHz clock asynchronous to the light pulse with no phase measurement",
+  "Streaming or memory activity that repeats at a fixed time after the trigger",
+  "Sizing external memory for the 5.1 GB/s burst when one shot fits in FPGA block RAM"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-converters-dsp-03",
+ "left_open": [
+  "Front-end part",
+  "FPGA and memory",
+  "USB bridge or transceiver",
+  "array connector",
+  "synchronise versus measure the trigger phase",
+  "input termination and protection"
+ ],
+ "arithmetic": [
+  "64 x 40 MS/s x 14 bit = 35.84 Gb/s during the window; 560 Mb/s per LVDS lane, below the part's 910 Mb/s",
+  "50 us x 40 MS/s = 2000 samples; x 64 x 2 B = 256 kB per shot; x 1000/s = 256 MB/s, against roughly 400 MB/s practical on 5 Gb/s USB",
+  "100 ms stall = 25.6 MB",
+  "One shot = 1.8-2.05 Mbit, fits mid-size FPGA block RAM; memory then needs about 512 MB/s read plus write",
+  "1.1 nV/rtHz x sqrt(10 MHz) = 3.5 uV rms single shot; 1000 averages gives 0.11 uV",
+  "AFEs 64 x 0.101 = 6.5 W; whole board estimated 12-18 W against 48 W supply",
+  "25 ns clock uncertainty is 0.125 cycle at 5 MHz: only about 0.2 dB amplitude loss, but about 37 um range blur at 1.5 mm/us",
+  "JLCPCB lookup: AFE5808A about 180 in stock, 8 needed per board",
+  "Laser pickup of 10 V for 0.5 us is an assumed figure, added in review so the input clamp and recovery can be designed"
+ ]
+}

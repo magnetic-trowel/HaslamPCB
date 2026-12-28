@@ -1,0 +1,70 @@
+{
+ "slug": "lightning-down-conductor-recorder",
+ "title": "Ten-year lightning strike recorder for a down-conductor",
+ "domain": "environment-sci",
+ "idea_id": "environment-sci-21",
+ "length_band": "medium",
+ "summary": "Sealed, ten-year battery recorder that logs peak, impulse charge, polarity and time of each lightning stroke from a loop around a down-conductor.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Lightning",
+   "what": "30 kA / 15 C average negative, 120 kA / 350 C large positive, 1-10 us rise, 0.52 s median flash, multiple strokes"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rogowski_coil",
+   "what": "Derivative output, integrator need, no DC response, used in lightning research"
+  },
+  {
+   "url": "https://dnaop.com/html/62502_5.html",
+   "what": "Search result only: standard lightning parameters, subsequent stroke 50 kA, 0.25 us front, 200 kA/us; first positive impulse 200 kA 10/350"
+  }
+ ],
+ "challenges": [
+  "surge-esd",
+  "fast-pulse",
+  "battery-ultra-low-power",
+  "emi-sensitive",
+  "harsh-environment"
+ ],
+ "distinct_because": "A one-shot sub-microsecond event must be caught from a microamp sleep state while the measured field induces tens of volts in the board itself.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "3.6 V primary lithium cell; loop input up to +/-400 V transient",
+ "max_current_A": 0.1,
+ "named_parts": [],
+ "good_design_must": [
+  "Attenuate the loop signal before any clamp conducts, with voltage-rated parts good for 400 V, so 200 kA stays linear",
+  "Use an integrator (passive or always-on nanopower) whose state is held in analog form until the MCU is awake, for both polarities",
+  "Handle integrator droop and offset, or correct them, so the 2 ms charge figure stays within 20 % for strokes above 20 kA",
+  "Detect a wake threshold from about 0.4 V loop output at nanoamp-to-microamp standing current",
+  "Keep the input and all high-impedance nodes in minimal loop area, with a shield or full plane, and supply bypassing local to the MCU",
+  "Buffer the lithium thionyl cell with a low-leakage capacitor for the wake and write pulse",
+  "Commit records to non-volatile memory with enough stored energy to finish after battery loss",
+  "Provide a bench injection point for a known test pulse",
+  "Hold the clock within 46 ppm averaged over the climate, by temperature correction or a compensated oscillator, inside the 12 uA budget"
+ ],
+ "traps": [
+  "Relying on MCU wake-up plus ADC start to catch a peak that occurs in 0.25 to 10 us",
+  "Clamping the coil directly, which truncates dI/dt and corrupts the integral",
+  "Zener or TVS leakage and comparator bias consuming the sleep budget",
+  "Assuming the coil reports continuing-current charge"
+ ],
+ "left_open": [
+  "processor and radio or NFC readout",
+  "sampled waveform versus peak hold",
+  "wake scheme",
+  "whether continuing current is sensed at all",
+  "board thickness and shield method"
+ ],
+ "arithmetic": [
+  "Field at 10 cm from 100 kA: 2e-7 x 1e5 / 0.1 = 0.2 T; over 2 us = 1e5 T/s; x 1 cm2 = 10 V; at 200 kA/us 40 V",
+  "Loop 2 V per kA/us = 2 nH mutual; 200 kA/us gives 400 V; 2 kA in 10 us gives 0.4 V",
+  "Flux 2 nH x 2 kA = 4 uV.s to 2 nH x 200 kA = 400 uV.s: with a 1 ms integrator 4 mV to 400 mV, 40 dB range",
+  "1.9 Ah / 87600 h = 21.7 uA; 12 uA target uses 1.05 Ah, leaving margin",
+  "2 min/month = 46 ppm; a bare 32 kHz crystal is about 0.035 x 55^2 = 106 ppm slow at -30 C, so cold sites need correction",
+  "200 A at 10 cm = 0.4 mT, within Hall or magnetoresistive range when duty-cycled",
+  "Charge error: a 70 us decay at 20 kA is 1.4 C; 20 % over 2 ms is a 140 A equivalent offset, 0.28 uV.s, or 0.28 mV on a 1 ms integrator: feasible with baseline correction. At 2 kA it would be 28 uV, so the charge figure is only asked for above 20 kA"
+ ]
+}

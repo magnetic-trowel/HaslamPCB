@@ -1,0 +1,61 @@
+{
+ "slug": "egg-to-wrench-gripper-head",
+ "title": "Gripper head that can hold an egg or a wrench",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Round 50 mm gripper controller that regulates a 24 V gearmotor from 80 to 800 mA as a stand-in for force, with four 24 V signals.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/gpn/drv8871",
+   "what": "Opened: brushed driver 6.5-45 V, limit set by resistor as 64 kV/R with 59-69 kV spread at 1 A and 15 kohm minimum, no figure for tens of milliamps"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "motor-drive",
+  "safety-interlock",
+  "mechanical-constraint",
+  "surge-esd"
+ ],
+ "distinct_because": "Force is inferred from motor current over a 10:1 range whose low end sits just above friction current, and loss of signal must mean keep holding.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "24 V in; local logic rail",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Regulates motor current from 80 to 800 mA, with error within about 10 mA at 80 mA including amplifier offset",
+  "Current is sensed so that recirculation in the bridge does not hide it",
+  "Start-up current is ignored without being blind to a grip that arrives early",
+  "Approach speed or available torque is limited at gentle settings so momentum does not break the egg",
+  "Eases to about half current after a firm grip and stays there indefinitely",
+  "No signal, both signals or a broken cable keep the present state; power-up is idle",
+  "24 V inputs read open wires as off; outputs survive shorts to either rail",
+  "Fits a 50 mm circle with dial, connectors and any programming access reachable",
+  "24 V rail tolerates the motor's returned energy and a hot-plugged 3 m cable"
+ ],
+ "traps": [
+  "Using a driver chip's resistor-set limit at 80 mA, far below where it is accurate",
+  "Interpreting the start-up pulse as a successful grip",
+  "Easing the gentle 80 mA setting to 40 mA, below friction, without thinking about whether it still holds",
+  "Treating loss of command as a reason to release"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-dc-servo-bldc-23",
+ "left_open": [
+  "MCU or comparators",
+  "bridge and current sensing",
+  "how approach speed is limited",
+  "how a drop is detected, with or without the switch",
+  "easing rule at gentle settings",
+  "connectors and board thickness"
+ ],
+ "arithmetic": [
+  "24 V / 24 ohm = 1 A stalled",
+  "0.8 A squared x 24 ohm = 15.4 W; at 0.4 A 3.8 W; at 80 mA 0.15 W",
+  "800/80 mA = 10:1; 10 mA in a 0.1 ohm shunt is 1 mV, in 0.5 ohm 5 mV with 0.32 W at 0.8 A",
+  "80 mA is only 30-40 mA above free-running current",
+  "motor figures are design assumptions for a small 24 V gearmotor"
+ ]
+}

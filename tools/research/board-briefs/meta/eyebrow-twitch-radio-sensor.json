@@ -1,0 +1,73 @@
+{
+ "slug": "eyebrow-twitch-radio-sensor",
+ "domain": "src-accessibility-care",
+ "idea_id": "src-accessibility-care-22",
+ "length_band": "terse",
+ "summary": "Two-gram stick-on accelerometer radio that reports a tiny voluntary twitch within 30 ms and runs 16 hours on a 12 mAh cell.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/Twitch-Switch/main/README.md",
+   "what": "Users, sensor sites, adjustable sensitivity, cost of about 360 dollars for one"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/makersmakingchange/Twitch-Switch/main/Documentation/Twitch_Switch_BOM.csv",
+   "what": "Existing sensor uses a plug-in 2.4 GHz module and a 110 mAh cell"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/lis2dw12.pdf",
+   "what": "Noise and supply current by mode: 90 ug/rtHz at 120 uA, 130 ug/rtHz at 77 uA (200 Hz)"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "antenna-pcb",
+  "battery-charging",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "sensor-placement"
+ ],
+ "distinct_because": "Board mass and stiffness degrade the measurement itself while an on-skin antenna and a 12 mAh cell set the radio design.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "5 V cradle; 3.0-4.2 V cell; 1.8-3 V rail",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "Nordic nRF52 series"
+ ],
+ "good_design_must": [
+  "Accelerometer noise about 1 mg rms or less over roughly 1-50 Hz at a current that fits the budget",
+  "Charger programmable to 0.5C-1C, i.e. about 6-12 mA, with suitable termination current and cell protection",
+  "Contacts survive reverse polarity and ESD and are not live from the cell when worn",
+  "Antenna at a board edge with its required copper clearance, away from the cell, with matching footprint for tuning on skin",
+  "Local energy storage and the DC-DC mode or filtering keep radio bursts off the accelerometer supply",
+  "Accelerometer rigidly coupled and away from the cell's flexing or swelling, parts low and light",
+  "Pads or test points for programming that need no connector"
+ ],
+ "traps": [
+  "Common charger chip whose minimum programmed current exceeds 1C for the cell",
+  "Antenna tuned in free air only",
+  "Accelerometer in lowest-power mode with noise of several mg",
+  "Exposed contacts connected directly to the battery on sweaty skin"
+ ],
+ "left_open": [
+  "antenna type",
+  "accelerometer",
+  "chip or module radio",
+  "rigid or thin-board construction",
+  "programming access",
+  "cell protection arrangement",
+  "charge termination and rail regulation",
+  "radio protocol (Bluetooth LE or proprietary 2.4 GHz), same hardware either way"
+ ],
+ "arithmetic": [
+  "16 h x 0.5 mA = 8 mAh, 67 % of 12 mAh",
+  "0.2 mm amplitude at 4 Hz: 0.0002 x (2*pi*4)^2 = 0.126 m/s2 = 13 mg; 0.25 s period matches a move of about 0.1 s",
+  "90 ug/rtHz x sqrt(50) = 0.64 mg rms, about 20:1 on 13 mg",
+  "Bare board 12 x 18 x 0.6 mm at 1.85 g/cm3 = 0.24 g; cell about 0.4-0.5 g; parts about 0.3 g; leaves about 0.9 g for cover and adhesive",
+  "Budget: accelerometer 0.12 mA leaves 0.38 mA for radio and CPU; a 15 ms connection interval leaves half the 30 ms for detection"
+ ],
+ "notes": "The cell size and current are design estimates. nRF52833-QDAA (5x5 mm) and LIS2DW12 were in stock at JLCPCB.",
+ "title": "Two-gram twitch sensor for an eyebrow or fingertip"
+}

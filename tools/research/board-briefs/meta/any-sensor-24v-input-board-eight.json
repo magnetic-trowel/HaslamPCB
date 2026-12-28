@@ -1,0 +1,74 @@
+{
+ "slug": "any-sensor-24v-input-board-eight",
+ "title": "Eight 24 V inputs that take whatever sensor is in the drawer",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-12",
+ "length_band": "medium",
+ "summary": "Eight isolated 24 V inputs that accept NPN, PNP, two-wire and dry-contact sensors in any position without configuration, with individually protected sensor supplies.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso1212.pdf",
+   "what": "isolated 24 V digital input part following IEC 61131-2: current-limited inputs near 2.2-2.5 mA, configured as sinking or sourcing by wiring"
+  },
+  {
+   "url": "https://www.fargocontrols.com/sensors/inductive_op.html",
+   "what": "two-wire DC sensors pass a residual current when open and drop voltage when closed; minimum load must be respected"
+  },
+  {
+   "url": "https://www.vishay.com/docs/83675/sfh620a.pdf",
+   "what": "bidirectional-input optocoupler still transfers 22-45% or more at 1 mA, so leakage alone can turn it on"
+  },
+  {
+   "url": "https://wiki.dfrobot.com/dfr0911/",
+   "what": "commercial 12 V to 3.3 V opto module sold with common-anode, common-cathode and polarity options"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "isolation-signal",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Each input must recognise drive towards either rail and reject two-wire leakage in both directions, so the reference between the rails must source and sink all eight channels.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "24 V +/-10% field side; 3.3 V logic side",
+ "max_current_A": 0.8,
+ "named_parts": [],
+ "good_design_must": [
+  "Detection of current in both directions with the threshold between 1 mA and 3 mA over 21.6-26.4 V",
+  "At least 3 mA through a two-wire sensor with its 5 V drop at minimum supply, and at least 5 V left across it when off at 1 mA",
+  "Mid-level reference that sources and sinks the full eight-channel current without shifting or overheating",
+  "Fast current limiting per sensor supply so a hard short does not dip the shared 24 V, with automatic recovery, and no overheating while a short persists",
+  "Lamps driven from the field side with the same threshold as the logic output",
+  "Isolation gap kept clear across the board between sensor and ribbon edges",
+  "Glitch filtering of a few microseconds with total delay under 0.5 ms",
+  "Logic side within 30 mA with all channels on"
+ ],
+ "traps": [
+  "Bare bidirectional optocoupler that already conducts at 1 mA leakage",
+  "Resistive divider as the middle level, which moves when channels switch on together",
+  "Resettable fuse alone, which lets the 24 V sag before it trips",
+  "Middle-level source that can only source, not sink"
+ ],
+ "left_open": [
+  "how the middle level is made or avoided",
+  "optocoupler or digital isolator",
+  "sensor supply protection type",
+  "threshold circuit",
+  "board size",
+  "total supply fuse"
+ ],
+ "arithmetic": [
+  "Minimum supply 21.6 V: middle 10.8 V, less 5 V sensor drop and about 1.2 V LED leaves 4.6 V, so at most about 1.5 kohm for 3 mA",
+  "At 26.4 V a three-wire sensor then drives (13.2 - 1.2)/1.5 k = 8 mA, about 0.1 W per channel",
+  "Eight in one direction: 64 mA at the middle level; a linear source drops about 13 V x 64 mA = 0.85 W",
+  "Off state at minimum supply: 10.8 V less about 1.5 V in the input at 1 mA and about 1 V LED leaves about 8 V, above the 5 V the two-wire sensors need but below the 10 V minimum of common types",
+  "Sensor supply worst case 8 x 100 mA = 0.8 A from 2 A",
+  "200 Hz gives 2.5 ms half period against 0.5 ms delay",
+  "Logic side 8 x 2 mA = 16 mA within 30 mA",
+  "Two-wire limits of 1 mA, 3 mA and 5 V are stated customer limits typical of DC two-wire switches, not from a single datasheet"
+ ]
+}

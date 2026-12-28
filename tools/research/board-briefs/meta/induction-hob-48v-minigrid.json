@@ -1,0 +1,70 @@
+{
+ "slug": "induction-hob-48v-minigrid",
+ "title": "1 kW induction hob power board running directly from 48 V DC",
+ "domain": "src-developing-world",
+ "summary": "Resonant inverter driving one induction hob coil at up to 1 kW directly from a 44-58 V village DC grid, with pan detection and a remote power limit.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Induction_cooking",
+   "what": "Opened. Early hobs: 20-200 V DC bus, 27 kHz, 30 A peak half bridge series resonant; aluminium and copper pans unsuitable and rejected"
+  },
+  {
+   "url": "https://eescholars.iitm.ac.in/sites/default/files/eethesis/ee18m027.pdf",
+   "what": "Search result only (server returned 503): thesis on a 1 kW induction stove from 48 V DC, a current-fed full-bridge parallel resonant converter, stating that low-voltage stoves are little explored"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "gate-drive",
+  "inductive-load",
+  "thermal",
+  "emi-source",
+  "safety-interlock"
+ ],
+ "distinct_because": "At 48 V the induction bridge and tank carry about 28 A rms through a load whose damping vanishes when the pot is lifted, and the pulsed input current must be kept off a shared household feeder.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "44-58 V in; gate supply, 5 V, 3.3 V, isolated RS-485 supply; tank above 200 V peak",
+ "max_current_A": 40,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a topology that reaches 1 kW into 1.3 ohm from 44 V (a full bridge does, a plain series half bridge does not)",
+  "Choose resonance and control so the bridge stays zero-voltage switching with and without the pot, with fast tank overcurrent protection in hardware",
+  "Use film capacitors rated for about 28 A rms and over 200 V peak at 33 kHz, paralleled and cooled",
+  "Include input capacitors with ripple rating of order 10 A plus a filter damped against the feeder inductance",
+  "Rate MOSFETs for 58 V plus feeder kick when power stops",
+  "Detect pot presence and material from tank response at low energy",
+  "Regulate from 100 W to 1 kW without second-scale cycling",
+  "Cut heating in hardware on coil or heatsink over-temperature"
+ ],
+ "traps": [
+  "Dividing 1 kW by 48 V and sizing the tank for 21 A rather than about 28 A rms",
+  "Tuning to resonance with the pot on and letting power control sweep into resonance once damping disappears",
+  "Treating the coil terminals as safe low voltage",
+  "An undamped input filter that resonates with the long feeder"
+ ],
+ "length_band": "short",
+ "idea_id": "src-developing-world-13",
+ "left_open": [
+  "bridge topology and matching",
+  "control: frequency, phase shift or both",
+  "operating frequency around the measured coil data",
+  "controller",
+  "current sensing",
+  "reverse polarity and inrush handling (customer did not mention it)",
+  "panel serial protocol and connector",
+  "board size"
+ ],
+ "arithmetic": [
+  "Tank current: sqrt(1000 W / 1.3 ohm) = 27.7 A rms, 39 A peak",
+  "Full bridge fundamental at 44 V: 0.9 x 44 = 39.6 V rms; into 1.3 ohm at resonance = 1.2 kW, so 1 kW is just available after losses; half bridge gives 19.8 V rms and 0.3 kW",
+  "Input at 44 V: 1000 W in the coil plus up to 50 W lost on the board = 1050 / 44 = 23.9 A",
+  "Coil reactance at 33 kHz, 30 uH = 6.2 ohm; 27.7 A x 6.35 ohm = 176 V rms, 249 V peak",
+  "Resonance with 0.82 uF: 32.1 kHz with pot, 26.2 kHz without; lifting the pot moves operation further above resonance, but damping falls by more than ten times",
+  "Rectified-sine bridge input ripple is about 0.48 of the DC value: about 11 A rms to be absorbed before the 0.5 A feeder limit",
+  "Loss: two FETs at 3.5 mohm hot x 27.7^2 = 5.4 W; tank capacitors, copper, input filter, gate and fan supply within 50 W (5 %)",
+  "Coil values are scaled estimates from typical mains hob coils (Q about 4-5), given as the customer's measurement"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "ebike-pack-last-resort-fuse",
+ "title": "One-shot overvoltage guard for rebuilt e-bike packs",
+ "domain": "battery-systems",
+ "summary": "Processor-free secondary overvoltage and overtemperature guard for 10S-14S e-bike packs that opens a heater-type three-terminal fuse once.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq77216.pdf",
+   "what": "3-16 cell secondary protector: threshold, delay, OT and open-wire options per suffix, 2 uA typ / 3.5 uA max, output may assert during cell attach"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c392546dc6e80b16a63e0ff7821316f9.pdf",
+   "what": "ITV9550 45 A fuse table: heater voltage band and resistance per cell count, 62 V max, 120 A interrupt"
+  },
+  {
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9dc0ed55589db7dc0ea8fcf1e2412b92.pdf",
+   "what": "WSFD3050 30 A fuse, 36.2-58.5 V heater band, 80 A interrupt; stocked when checked"
+  },
+  {
+   "url": "https://hackaday.com/2018/12/03/fail-of-the-week-how-not-to-electric-vehicle/",
+   "what": "from the idea notes, not reopened: fire after omitting battery management"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "high-current",
+  "battery-ultra-low-power",
+  "creepage",
+  "thermal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A one-shot irreversible actuator must fire with certainty yet never during harness connection or from controller noise, with no firmware and a non-destructive full-chain test.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "30-58.8 V pack",
+ "max_current_A": 45,
+ "named_parts": [
+  "heater-type three-terminal fuse (class, not part number)",
+  "2.5 mm balance connector (JST XH style)"
+ ],
+ "good_design_must": [
+  "Use a secondary protector whose variant trips at 4.25-4.30 V with >=1 s delay; undervoltage and open-wire must not reach the fuse driver",
+  "Name a fuse variant per cell count with heater band covering 3.4 V/cell to full: about 34-42, 44-55 and 48-59 V",
+  "Heater switch rated well above 60 V, fully enhanced by a weak 6 V output, off by default with a defined gate state",
+  "Arming scheme that keeps the heater path open during cell attach, with an unmistakable armed/test state",
+  "Hold the heater on until the link opens even if the cell voltage sags below the trip hysteresis; heater must lose supply from both sides afterwards",
+  "RC filtering on each sense input and balance taps tied for unused upper channels at 10S and 13S",
+  "Copper sized for 30 A continuous at 55 C air with enough heat spreading around the fuse (datasheet test board uses 25 mm wide 2 oz)",
+  "Spacing between the ends of the sense connector and high-current copper suited to 60 V and damp; limit fault current in sense lines"
+ ],
+ "traps": [
+  "Choosing a detector suffix that also trips the fuse output on open wire or undervoltage",
+  "One heater resistance for all pack sizes, leaving it unable to melt at 10S or overheated at 14S",
+  "Protector output pulses active while cells are being attached and spends the fuse",
+  "Taking heater current through a balance lead"
+ ],
+ "arithmetic": [
+  "14S full 58.8 V, 10S at 3.4 V/cell = 34 V, 13S = 44.2 V, 14S = 47.6 V; fuse bands 33.0-46.9 V (9-10S) and 43.7-62 V (12-14S)",
+  "Heater current: 42 V/22 ohm = 1.9 A at 10S full, 47.6 V/68 ohm = 0.7 A, 34 V/38.7 ohm = 0.9 A",
+  "Link loss at 30 A: 1 mohm 0.9 W, 2 mohm 1.8 W",
+  "Drain 10 uA x 8760 h = 88 mAh a year",
+  "Parts: 14 sense resistors + 14-15 capacitors is already about 30 before fuse, heater switch, arming, test load and connectors: about 60",
+  "BQ7721606: 4.275 V, 1 s, OT 75 C, open-wire disabled; about 4900 at JLCPCB when checked. 45 A fuse stock there was thin (10 of the 9-10S version, none seen of 12-14S), so fuses may need consigning",
+  "Top-entry XH header: about 9.8 mm mated, over the 8 mm limit; a side-entry one is needed"
+ ],
+ "length_band": "long",
+ "idea_id": "battery-systems-21",
+ "left_open": [
+  "detector choice",
+  "fuse variant per build",
+  "arming and test method",
+  "copper weight",
+  "lost-sense-wire indication"
+ ]
+}

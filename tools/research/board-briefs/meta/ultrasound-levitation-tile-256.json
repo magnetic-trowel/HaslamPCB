@@ -1,0 +1,72 @@
+{
+ "domain": "fpga-boards",
+ "idea_id": "fpga-boards-08",
+ "length_band": "short",
+ "summary": "Tileable 16 x 16, 40 kHz phased-array board with 256 individually phased capacitive drivers, FPGA, USB and inter-tile sync.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/upnalab/SonicSurface",
+   "what": "open array project: purposes and structure (README opened)"
+  },
+  {
+   "url": "https://doi.org/10.3390/app11072981",
+   "what": "paper opened: 16 x 16 on one PCB, 74HC595 plus dual MOSFET drivers, 1.28 MHz latch, 10.24 MHz shift clock, 203 kbaud host link"
+  },
+  {
+   "url": "https://www.murata.com/-/media/webrenewal/products/sensor/ultrasonic/open/datasheet_maopn.ashx",
+   "what": "MA40S4S: 9.9 +/-0.3 mm diameter, 5 mm pin pitch, 2550 pF +/-20 %, 20 Vpp max square wave, 120 dB at 30 cm"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "thermal",
+  "double-sided",
+  "through-hole",
+  "mechanical-constraint",
+  "power-buck"
+ ],
+ "distinct_because": "256 identical capacitive drivers must fit behind a through-hole grid whose pitch and edges are fixed by the acoustics, with simultaneous edges and hand-solder access.",
+ "size_class": "XL",
+ "est_parts": 780,
+ "est_layers": 4,
+ "voltages": "24 V in; 5-18 V adjustable drive, 5 V, 3.3 V, FPGA core",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "Murata MA40S4S (or equivalent)"
+ ],
+ "good_design_must": [
+  "Keep the 10.5 mm grid continuous across tile seams, with half-pitch or less from outer element centre to board edge",
+  "Provide distributed ceramic charge near every driver plus bulk, sized for about 12 uC simultaneous edges",
+  "Use drivers rated above 18 V with margin and logic thresholds compatible with the shift-register or FPGA level",
+  "Pull driver inputs or enables to a silent state before FPGA configuration and on watchdog timeout, plus a hardware off path",
+  "Keep transducer pins clear of tall or fine-pitch parts so they can be hand soldered after assembly",
+  "Distribute shift and latch clocks across a 168 mm board with buffering or termination",
+  "Spread about 10 W over the back without a hot corner by the regulator",
+  "Share clock and phase reference between tiles, not only a trigger"
+ ],
+ "traps": [
+  "Placing back-side parts over transducer pin holes",
+  "Counting only CV2f and ignoring the resistive load at resonance when sizing the drive supply",
+  "DC left across transducers or all outputs stuck on when the FPGA is unconfigured"
+ ],
+ "left_open": [
+  "FPGA and memory",
+  "serial expansion versus direct drive",
+  "adjustable supply topology",
+  "sync connector and signalling",
+  "reversed-element detection circuit",
+  "fan and heat spreading"
+ ],
+ "arithmetic": [
+  "16 x 10.5 mm = 168 mm",
+  "Charge per aligned edge set: 256 x 2.55 nF x 18 V = 11.8 uC",
+  "CV2f: 2.55 nF x 18^2 x 40 kHz = 33 mW, x256 = 8.5 W (10.2 W at +20 %)",
+  "Resistive part: 18 Vpp square has 8.1 Vrms fundamental; if about 650 ohm at resonance (assumed) = 0.10 W, x256 = 26 W; total about 35 W against a 60 W brick",
+  "1/32 cycle = 0.78 us; 256 x 1.28 MHz = 328 Mb/s across expanders, or 32 lines at 10.24 MHz",
+  "1000 frames/s x 512 bytes = 512 kB/s, about 4.1 Mb/s: fits USB full-speed bulk (about 1 MB/s in practice) but not a slow UART bridge; gives 5 samples per cycle of 200 Hz flutter",
+  "168 mm board edge minus grid: outer centre is 5.25 mm from the edge, more than the 5.1 mm maximum can radius"
+ ],
+ "slug": "ultrasound-levitation-tile-256",
+ "title": "A 256-speaker ultrasound tile for the school science club"
+}

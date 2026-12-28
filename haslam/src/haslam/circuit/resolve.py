@@ -407,6 +407,12 @@ def assumptions(brief):
             out.append(_row(dict(subject=s['id'], what=f, value=s['excite'][f], unit=UNIT.get(f, ''), interval=a['interval'],
                                  source=a['source'], basis=a['basis'],
                                  fact=a['fact'] + (' (seconds)' if f == 't_sw_ns' else ''))))
+    from haslam.excite.models import L_DEFAULT
+    for p in (brief.get('parts') or {}).values():
+        why = (p.get('attrs') or {}).get('L_unstated')
+        if why:
+            out.append(_row(dict(subject=p['ref'], what='L', value=L_DEFAULT, unit='H', interval=[L_DEFAULT, L_DEFAULT],
+                                 source='prior', basis=f"{why}; state its inductance", fact=f"value field of {p['ref']}")))
     rank = {'prior': 0, 'derived': 1, 'part_table': 2}
     out.sort(key=lambda r: (rank.get(r['source'], 3), r['what'] not in ('I', 'volts'), r['subject']))
     return out

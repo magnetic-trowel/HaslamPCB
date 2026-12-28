@@ -1,0 +1,74 @@
+{
+ "slug": "four-adc-architectures-lab-board",
+ "title": "Four converters, one input: lab board for a mixed-signal course",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-12",
+ "length_band": "long",
+ "summary": "Teaching board with discrete flash, SAR, dual-slope and delta-sigma converters sharing one input, reference and clock, streamed over USB.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/190528-multislope-adc",
+   "what": "Opened: discrete integrating converter log, residue plotting to trace noise and banding, decoupling and layout faults"
+  },
+  {
+   "url": "https://hackaday.com/2025/10/04/a-high-resolution-dac-from-scratch/",
+   "what": "Opened: readers disputing whether a home-built converter is delta-sigma or single-slope"
+  },
+  {
+   "url": "https://hackaday.com/2023/04/21/a-high-precision-adc-that-you-can-understand/",
+   "what": "Opened: interest in an understandable discrete converter"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "mixed-signal",
+  "ground-partition",
+  "clock-jitter",
+  "low-noise-analog",
+  "surge-esd"
+ ],
+ "distinct_because": "Four discrete converter architectures with conflicting demands must share a reference, clock and USB supply while every delicate node is exposed to student probes.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "5 V USB in; regulated analog rails chosen by designer; 3.3 V logic; 2.5 V reference",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Build all four converters without ADC ICs in the signal path, sequenced by logic and not by the MCU",
+  "Buffer or separate the 2.5 V reference per converter so ladder kickback and one-bit feedback charge do not interact",
+  "Clock the delta-sigma feedback from a crystal oscillator path retimed next to the switches, with well under 300 ps RMS jitter",
+  "Isolate summing-node posts so 15 pF or a short to a neighbour neither destabilises nor damages anything",
+  "Filter USB-derived rails and place converter switching away from the 1 kHz band and its aliases",
+  "Use low-leakage switches and a clean, guarded integrator node with a socketed capacitor in the dual slope",
+  "Use comparators with about 100 ns or faster response in the flash and settle SAR trials within about 2 us",
+  "Use 0.1 % matching or better in the SAR DAC for no missing codes"
+ ],
+ "traps": [
+  "LM339-class comparators, far too slow for 2 MS/s",
+  "Direct wire from a virtual ground to a post",
+  "Delta-sigma feedback switched by an MCU timer pin supplied from noisy 3.3 V",
+  "Continuous flash streaming over full-speed USB",
+  "Single-step SAR limited by hold-capacitor droop"
+ ],
+ "left_open": [
+  "Delta-sigma topology",
+  "Supply rails",
+  "SAR DAC type and single-step hold method",
+  "Logic family or a small CPLD-free approach",
+  "MCU",
+  "Input scaling of the modulator"
+ ],
+ "arithmetic": [
+  "Flash LSB = 2.5/16 = 156 mV; SAR LSB = 9.8 mV; dual-slope LSB = 0.61 mV",
+  "2nd-order 1-bit at OSR 512k/(2x1k) = 256: ideal SQNR = 7.78 - 12.9 + 50 log10(256) = 115 dB, so 80 dB is limited by analog error",
+  "80 dB below a 0.88 V RMS full-scale sine is 88 uV RMS",
+  "NRZ 1-bit feedback jitter: SNR about 11.4/(sigma/T)^2 at half scale; 80 dB gives sigma/T = 3.4e-4, or 660 ps at 1.95 us; 300 ps gives about 87 dB",
+  "Flash 2 MS/s x 4 bit packed = 1 MB/s, about the practical full-speed USB limit; SAR 50 kB/s + bitstream 64 kB/s = 114 kB/s streams easily",
+  "8.192 MHz master: /4 = 2.048 MS/s, /16 = 512 kHz, /160 = 51.2 kS/s, /40 = 204.8 kHz giving 4096 counts in 20 ms; 16.7 ms gives only 3413 counts, so 60 Hz needs a faster count (512 kHz: 10240 and 8533 counts) or a scaled reference",
+  "Dual slope: 20 ms + 20 ms + auto-zero fits in 100 ms",
+  "SAR step mode: 8 decisions at 2/s = 4 s; 100 pA on 1 nF droops 0.4 V, about 40 LSB",
+  "Parts: flash 60, SAR 50, dual slope 40, delta-sigma 40, power/reference/MCU/USB 70 = 260"
+ ]
+}

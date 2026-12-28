@@ -1,0 +1,77 @@
+{
+ "slug": "magnet-viewer-256-hall-plate",
+ "title": "Live magnetic field plate for a motor rewind shop",
+ "domain": "imaging-sensing",
+ "summary": "USB plate with a 16x16 linear Hall sensor grid at 5 mm pitch showing magnet and rotor fields at 30 frames per second.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv5055.pdf",
+   "what": "Opened, June 2026 revision. 3 mA typ / 5 mA max at 5 V, 2/4 mA at 3.3 V, 12.5 mV/mT over +/-169 mT, half-supply offset 2.43-2.57 V, 1 % offset temperature drift, 130 nT/rtHz, element 0.65 mm high"
+  },
+  {
+   "url": "https://hackaday.com/tag/magnetic-field/",
+   "what": "From the scout notes, not reopened: builders mapping fields by sweeping two sensors by hand"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Magnetic_flux_leakage",
+   "what": "From the scout notes, not reopened: Hall arrays used to image steel defects"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "sensor-placement",
+  "double-sided",
+  "low-noise-analog",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "256 ratiometric sensors on a bare face with a 500 mA budget: supply droop, self-heating and settling of a scanned array appear directly as false field.",
+ "size_class": "XL",
+ "est_parts": 620,
+ "est_layers": 4,
+ "voltages": "5 V USB; 5 V or 3.3 V sensor rail; 3.3 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "TI DRV5055 family or equivalent"
+ ],
+ "good_design_must": [
+  "Power-scan or otherwise duty-cycle the sensors so total draw stays under 500 mA including inrush",
+  "Uniform sensor supply, or measure each group's actual supply and correct ratiometrically",
+  "Decoupling at each sensor that is compatible with the row switching and settling time",
+  "Equal duty and dwell for every sensor so self-heating is uniform",
+  "ADC resolution near 0.1 mT with buffered multiplexed channels",
+  "Sensor rail stays inside the sensor's supply range when an old port and cable sag to about 4.4 V",
+  "Top face holding only equal-height sensors; other parts under 5 mm on the bottom, ferromagnetic and ferrite parts well away from the grid",
+  "Grid centres within 6 mm of one board edge and USB at the opposite end"
+ ],
+ "traps": [
+  "Leaving all sensors powered from a 500 mA port",
+  "Regulating at one corner and ignoring droop across the grid",
+  "Row turn-on inrush into 16 decouplers",
+  "Steel-shelled connector, steel screws or an inductor beneath the grid",
+  "Running 5 V sensors straight from VBUS, which can fall below their 4.5 V minimum"
+ ],
+ "arithmetic": [
+  "All on: 256 x 3 mA = 0.77 A typical, 256 x 5 mA = 1.28 A maximum; one row of 16 is 48-80 mA",
+  "30 fps x 16 rows gives 2.08 ms per row; 7680 samples/s x 2 bytes = 15 kB/s, easy for USB full speed",
+  "1 % droop on 5 V moves the output 25 mV: 1 mT at 25 mV/mT, 2 mT at 12.5 mV/mT",
+  "0.5 mT at 12.5 mV/mT = 6.25 mV, i.e. 0.25 % of supply",
+  "12 bits on 5 V = 1.22 mV = 0.1 mT",
+  "Noise 130 nT/rtHz x sqrt(3.1 kHz) = 7 uT rms, negligible against 0.5 mT",
+  "80 mA in one line 1.5 mm away gives 11 uT; the full 1.3 A would give about 170 uT",
+  "Sensitivity tolerance +/-5 % means the 3 % match needs per-sensor calibration",
+  "Zero drift: 1 % of 5 V over about 100 C is 0.5 mV/C, or 0.04 mT/C at 12.5 mV/mT, so 0.5 mT allows roughly 12 C of warm-up"
+ ],
+ "length_band": "medium",
+ "idea_id": "imaging-sensing-13",
+ "left_open": [
+  "sensor supply voltage and scan grouping",
+  "multiplexers or MCU with many ADC inputs",
+  "ADC",
+  "MCU",
+  "board outline beyond the grid",
+  "calibration storage"
+ ],
+ "notes": "Scout figure of 6 mA per sensor corrected from the current datasheet. DRV5055A4 in SOT-23 had about 14000 in stock at JLCPCB. Size class raised from L to XL because of one capacitor per sensor."
+}

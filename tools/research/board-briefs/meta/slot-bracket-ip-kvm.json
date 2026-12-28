@@ -1,0 +1,80 @@
+{
+ "slug": "slot-bracket-ip-kvm",
+ "title": "Remote-console card on a low-profile slot bracket",
+ "domain": "linux-mcu",
+ "idea_id": "linux-mcu-07",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Low-profile bracket IP-KVM with HDMI capture, USB device emulation, isolated front-panel control and PoE, built so that nothing back-feeds a dead server.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/07/03/this-kvm-runs-a-p4-instead-of-a-pi/",
+   "what": "1080p IP-KVM using an HDMI-to-CSI adapter; comments on reliability expectations"
+  },
+  {
+   "url": "https://wiki.sipeed.com/hardware/en/kvm/NanoKVM/introduction.html",
+   "what": "commercial small IP-KVM structure: HDMI-to-CSI, ATX control, auxiliary power"
+  },
+  {
+   "url": "https://docs.pikvm.org/v4/",
+   "what": "feature set of an IP-KVM and its selectable back-power protection"
+  },
+  {
+   "url": "https://docs.pikvm.org/faq/",
+   "what": "USB power must be split from data to stop back-powering the host"
+  },
+  {
+   "url": "https://www.analog.com/en/resources/design-notes/pci-express-power-and-mini-card-solutions.html",
+   "what": "search result: 0.375 A for 3.3 V auxiliary per connector"
+  }
+ ],
+ "challenges": [
+  "hdmi-dp",
+  "mipi",
+  "usb-hs",
+  "poe",
+  "power-isolated",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The card connects independently powered domains, and every signal conductor to the host, including HDMI terminations and USB pull-ups, is a possible phantom supply.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "37-57 V PoE; 5 V USB-C; 3.3 V, 1.8 V and core rails",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "HDMI receiver termination supply or data pairs disconnected when host 5 V is absent",
+  "USB pull-up only when host VBUS is present, and VBUS never driven or used as a supply",
+  "Hot-plug, DDC and CEC pull-ups not fed from card rails into a dead host",
+  "Capture chip fully discharged or isolated when the card is off with a live host",
+  "EDID readable from host 5 V before Linux is up",
+  "Isolated, polarity-tolerant front-panel contacts whose default is open through reset and power loss",
+  "Isolated PoE converter and ORing between PoE and USB-C",
+  "100 ohm HDMI (and CSI, if used) and 90 ohm USB pairs with low-capacitance ESD parts at the connectors"
+ ],
+ "traps": [
+  "Blocking only the 5 V pins while TMDS terminations feed the dead graphics output",
+  "Processor pin that floats or pulses at boot and presses the power button",
+  "Running the card from slot standby power, which offers only about 1.2 W",
+  "Choosing a bridge chip with no obtainable stock"
+ ],
+ "left_open": [
+  "processor and whether memory is in the package",
+  "bridge chip",
+  "OS storage",
+  "method of disconnecting the video lines",
+  "microSD position",
+  "card length",
+  "whether a mechanical slot tongue is used"
+ ],
+ "arithmetic": [
+  "1080p60: 148.5 MHz x 10 = 1.485 Gbit/s per lane",
+  "1920 x 1080 x 60 x 16 bit = 2.0 Gbit/s active video, fits 4 CSI lanes at about 600 Mbit/s with blanking",
+  "375 mA x 3.3 V = 1.24 W, below the 3-5 W the card needs",
+  "802.3af gives 12.95 W at the PD, ample for 5 W; 5 V x 1 A at the USB-C input",
+  "8 terminated conductors x up to 10 mA is far beyond acceptable leakage into a dead host",
+  "RK628D bridge showed 288 in stock at JLCPCB; TC358743 and LT6911 showed none",
+  "RV1106G3, a camera SoC with in-package memory, showed 1631 in stock; its suitability is for the designer to check"
+ ]
+}

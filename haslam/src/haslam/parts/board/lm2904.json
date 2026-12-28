@@ -1,0 +1,28 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2904",
+ "manufacturer": "Texas Instruments",
+ "class": "ic",
+ "function": "amplifier",
+ "status": "board record",
+ "match": "LM2904(?![0-9])",
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2904.pdf",
+   "revision": "SLOS068AB, revised October 2024",
+   "retrieved": "2026-12-24",
+   "sha256": "a01aef67807ccdde0f6789f9578bf7282d4be11ac871ed5340ddddb14aaec912"
+  }
+ ],
+ "params": {
+  "gain_bandwidth_MHz": {
+   "min": 0.7,
+   "max": 1.2,
+   "cond": "typical gain-bandwidth product; no spread given here: LM2904 0.7, LM2904B 1.2 MHz",
+   "src": "ds",
+   "loc": "p. 6 and 10, Electrical Characteristics"
+  }
+ }
+}

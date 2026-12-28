@@ -1,0 +1,80 @@
+{
+ "slug": "bolt-on-busbar-bms-280ah",
+ "title": "Bolt-on 100 A protection board for four 280 Ah cells",
+ "domain": "battery-systems",
+ "idea_id": "battery-systems-07",
+ "length_band": "terse",
+ "summary": "4S LFP protection board that is also the series links and pack terminals, 100 A continuous, bolted straight to four EVE LF280K cells.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/03/26/integrated-bms-makes-battery-packs-easy/",
+   "what": "Opened: BMS merged with bus work for large LFP cells; comments raise cell swelling, thermal movement and the maker's 300 kgf compression advice"
+  },
+  {
+   "url": "https://akkudoktor.net/uploads/short-url/maYfKTLNOcRNqlYZNRluaz43RTL.pdf",
+   "what": "Opened: LF280K specification: 173.6 x 72.0 x 207.5 mm, terminal distance 123.0 +/-0.3 mm, M6 thread 6 mm deep, torsion under 8 Nm, 0.25 mohm max AC impedance, 1C charge and discharge, 3.65 V / 2.5 V limits"
+  },
+  {
+   "url": "https://rcscomponents.kiev.ua/datasheets/LF280K_with_M6_threaded.pdf",
+   "what": "Opened: second LF280K drawing confirming 123 mm centres, 16 mm terminal diameter, 72 mm under 300 kgf"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq76952.pdf",
+   "what": "Opened: example 3-16S monitor, sleep modes of tens of uA, high-side NFET drive"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "thermal",
+  "mechanical-constraint",
+  "odd-outline",
+  "mixed-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "The board is itself the cell interconnect, so mechanical compliance, bolted-joint resistance and millivolt cell sensing are one problem.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "10.0-14.6 V pack (4 x 2.5-3.65 V); 3.3 V and 5 V logic/CAN",
+ "max_current_A": 150,
+ "named_parts": [
+  "EVE LF280K cells"
+ ],
+ "good_design_must": [
+  "Hole pattern: two rows 123 mm apart, four positions at 72 mm pitch, alternating polarity, with the vents left clear",
+  "Slots, flexible links or compliant tabs that take about 1 mm movement without loading terminals or cracking parts",
+  "Total on-board resistance of about 1.5 mohm or less at temperature, with copper bars or heavy copper sized for 150 A",
+  "Cell sense taken separately from the current-carrying joint, with Kelvin shunt connections",
+  "Some measurement able to reveal a bad joint: drop across the joint, or temperature at each terminal",
+  "Back-to-back switching with sharing between parallel FETs, short-circuit turn-off energy and inductive spike handled",
+  "Precharge or inrush limiting for the inverter capacitors",
+  "Low-temperature charge block, balancing heat kept off the cells, sleep current under 1 mA including CAN and regulators"
+ ],
+ "traps": [
+  "Cell voltage sensed after the joint, so 0.05 mohm at 100 A already uses up the 5 mV",
+  "Rigid FR4 used as the structural tie between moving cells",
+  "Aluminium terminals against bare plated copper with no thought for corrosion or creep",
+  "Several kA of fault current: FETs avalanche before an external fuse clears"
+ ],
+ "left_open": [
+  "monitor and controller",
+  "copper thickness versus fitted bars",
+  "high-side or low-side switch",
+  "precharge method",
+  "CAN protocol, isolation and connector",
+  "dry contact rating",
+  "how movement is absorbed",
+  "board outline"
+ ],
+ "arithmetic": [
+  "15 W at 100 A = 1.5 mohm total; at 150 A = 34 W for 30 s = 1 kJ",
+  "Copper-only link: 72 mm long, 60 mm wide, 140 um total: 1.72e-8 x 0.072/(0.06 x 140e-6) = 0.15 mohm; three links 0.44 mohm; eight joints at 0.02 = 0.16; shunt 0.1; FETs 0.2-0.3; terminals and spread 0.2: about 1.2 mohm, so the target is reachable but not loose",
+  "Joint fault: 0.2 mohm x 100 A = 20 mV and 2 W, detectable",
+  "100 A is 0.36C on a 280 Ah cell, within the 1C rating; run time about 2.8 h",
+  "1 mA x 90 days x 24 h = 2.2 Ah, under 1 % of capacity",
+  "Fault: 13.2 V over 4 x 0.25 mohm + 1.5 mohm + cable = up to about 4-5 kA",
+  "Inverter input: 10,000 uF at 13.2 V = 0.87 J to be handled by precharge"
+ ],
+ "notes": "Shift of 1 mm and 15 W are customer-side assumptions; the maker data gives no movement figure. Heavy copper or bars may be fitted after SMT assembly. The 10,000 uF inverter input is also an assumed customer figure."
+}

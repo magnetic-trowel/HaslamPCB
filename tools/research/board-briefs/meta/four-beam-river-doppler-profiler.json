@@ -1,0 +1,74 @@
+{
+ "slug": "four-beam-river-doppler-profiler",
+ "title": "Four-beam 1 MHz current profiler for a tethered river float",
+ "domain": "environment-sci",
+ "summary": "Four-channel coherent 1 MHz pulsed Doppler sonar transceiver with 200 Vpp drive, time-varied gain receivers, simultaneous sampling and raw logging, on a 4S battery in a tube.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Acoustic_Doppler_current_profiler",
+   "what": "read: beam geometry, broadband coded pulses, frequencies, need for compass, tilt and temperature"
+  },
+  {
+   "url": "https://pubs.usgs.gov/tm/3a22/pdf/tm3a22_lowres.pdf",
+   "what": "read: USGS moving-boat ADCP practice; blanking about 25 cm, 20-degree beams, ambiguity velocity 3.4 m/s on a small profiler, compass 1-2 degrees, 5 degC temperature error gives 2 % discharge error"
+  },
+  {
+   "url": "https://github.com/bluerobotics/ping-dev-kit",
+   "what": "opened repository page: open sonar development board (that it is single-channel comes from the idea notes)"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "fast-pulse",
+  "high-speed-adc",
+  "low-noise-analog",
+  "emi-sensitive",
+  "mixed-signal"
+ ],
+ "distinct_because": "Four phase-coherent channels must go from 200 Vpp transmit to microvolt receive in 90 us, and any on-board tone near 1 MHz is a velocity bias rather than noise.",
+ "size_class": "XL",
+ "est_parts": 340,
+ "est_layers": 6,
+ "voltages": "12-16.8 V in; about +/-100 V (or transformer-coupled) transmit; 5 V, 3.3 V, low-voltage analog and logic",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Converter frequencies chosen or synchronised so no harmonic lands in about 0.875-1.125 MHz, or converters held off during listening",
+  "Transmit reservoir sized for about 70 mJ per ping with under 10 % droop, refilled at limited current",
+  "T/R protection and gain stages that recover inside 90 us, with gain held low during transmit",
+  "Four receive channels separated and shielded enough for -50 dB crosstalk, including through shared supplies and gain-control lines",
+  "One clock source for transmit carrier and ADC sampling",
+  "Compass located away from transmit magnetics and battery current loops, or moved off board",
+  "High-voltage rail has bleed-down, clearance and a safe off state",
+  "Card writes and radio bursts do not disturb the analog rails during listening"
+ ],
+ "traps": [
+  "A 250, 333 or 500 kHz switcher puts an exact harmonic at 1 MHz",
+  "Receiver coupling capacitors charge during transmit and take milliseconds to recover",
+  "Unshielded inductors or pulse transformers next to the magnetometer",
+  "Judging the receivers on noise density only and missing coherent leakage"
+ ],
+ "length_band": "medium",
+ "idea_id": "environment-sci-20",
+ "left_open": [
+  "processor or FPGA",
+  "linear, bridge or transformer-coupled transmitter",
+  "integrated ultrasound front end or discrete amplifiers",
+  "I/Q demodulation in analog or after the ADC",
+  "compass on board or on a cable",
+  "high-voltage generation and its behaviour during listening"
+ ],
+ "arithmetic": [
+  "Shift = 2*v*f/c: 1 cm/s radial at 1 MHz, 1480 m/s = 13.5 Hz; over 200 us = 0.97 deg; horizontal 1 cm/s times sin20 = 0.33 deg",
+  "Ambiguity: c/(4*f*lag) = 1.85 m/s radial = 5.4 m/s horizontal",
+  "Nearest echo at 0.3 m depth: slant 0.319 m, 431 us round trip, less 340 us burst = 91 us",
+  "10 m depth: slant 10.64 m, 14.4 ms round trip, so 10 pings/s is easy; 25 cm cells give about 39 cells",
+  "1 % tone: up to 0.57 deg = 1.7 cm/s horizontal; -50 dB (0.32 %) = 0.18 deg = 0.55 cm/s",
+  "200 Vpp sine into 100 ohm = 50 W peak-envelope; x 340 us x 4 = 68 mJ per ping, 0.7 W at 10 Hz",
+  "Raw data: 4 ch x 32 bit x 500 kS/s = 8 MB/s for 14.4 ms = 115 kB per ping = 1.15 MB/s; 8 h = 33 GB",
+  "Energy: 5 W electronics + 1.2 W transmit supply + 1.5 W radio worst case = 7.7 W x 8 h = 62 Wh against about 95 Wh (4S2P of 3.3 Ah cells), leaving margin for the capacity lost near 0 degC",
+  "Receiver noise: about 1.6 nV/rtHz x sqrt(250 kHz) = 0.8 uV, so few-uV echoes are usable with averaging"
+ ],
+ "notes": "JLCPCB lookup 2026-12-25: AFE5808A about 180 in stock, HV7351 zero, AD9276 not listed; no chip is named in the brief. Transducer impedance, echo levels and drive are engineering estimates, not from a source."
+}

@@ -1,0 +1,71 @@
+{
+ "slug": "wifi-speaker-amp-18v-sequenced",
+ "title": "Wi-Fi speaker amplifier that starts up every time",
+ "domain": "src-hackaday",
+ "idea_id": "src-hackaday-21",
+ "length_band": "terse",
+ "audience": "hobbyist",
+ "summary": "Mono 15 W I2S class-D Wi-Fi speaker board with two protected, sequenced and observable supply domains.",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/204771-wireless-speaker-beaker/log/245461-rev2-circuit-results",
+   "what": "Opened: eFuse clamped 18 V rail at 5.6 V, amplifier NACKs when rails mis-sequenced, wanted rail LEDs, clock probe and grounds"
+  },
+  {
+   "url": "https://hackaday.io/project/204771-wireless-speaker-beaker",
+   "what": "Opened: first revision high-side switch failure, 15 W 8 ohm goal"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tas5711.pdf",
+   "what": "Opened: supply sequence: logic up before power stage, and logic held above 3 V until power rail is below 6 V on the way down"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "audio-digital",
+  "rf-2g4",
+  "hot-swap",
+  "power-buck",
+  "emi-source"
+ ],
+ "distinct_because": "The hard part is not the audio but two protected supply domains that must order themselves correctly at plug-in, sudden unplug and fault.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "18 V in; 3.3 V always-on; switched 3.3 V and 18 V amplifier rails; 5 V USB",
+ "max_current_A": 2.5,
+ "named_parts": [
+  "ESP32-S3 module"
+ ],
+ "good_design_must": [
+  "Logic rail valid before the 18 V amplifier rail rises, and held up until that rail has collapsed on unplug",
+  "High-side switch or eFuse whose gate drive, voltage rating and overvoltage clamp all suit 18 V",
+  "Input-loss detection that mutes the amplifier within a couple of milliseconds with stored energy to finish",
+  "Fault or short on the amplifier rail does not pull down the ESP32 supply",
+  "USB VBUS and the 18 V-derived supply isolated from backfeeding each other",
+  "I/O to the unpowered amplifier not back-powering it",
+  "Rail LEDs fed from the switched side of each rail, with fault or power-good lines to the MCU",
+  "Module antenna at the board edge away from amplifier outputs, output filter and buck"
+ ],
+ "traps": [
+  "Choosing a 5 V clamping eFuse variant for the 18 V rail",
+  "P-channel switch gate driven from 3.3 V directly or exceeding its gate-source limit",
+  "LEDs on the enable signals instead of the rails",
+  "Bleeding the logic rail faster than the 18 V bulk capacitor"
+ ],
+ "left_open": [
+  "amplifier chip",
+  "eFuse or discrete switch and sequencing in hardware or firmware",
+  "digital audio clock source",
+  "output filter",
+  "speaker connector",
+  "volume control and mounting",
+  "mixing stereo down to mono"
+ ],
+ "arithmetic": [
+  "15 W into 8 ohm: 11.0 Vrms, 15.5 V peak, 1.94 A peak; 18 V -5 % less about 0.8 V bridge drop = 16.3 V, sufficient",
+  "15 W / 0.88 = 17 W plus about 2 W for Wi-Fi = 19 W, 1.06 A average from an 18 V 2 A brick",
+  "Hold-up: logic at 50 mA for 5 ms needs 250 uC, 500 uF for 0.5 V sag at 3.3 V, or far less taken from the 18 V bulk through the buck",
+  "JLCPCB check: TAS5711PHPR 21 in stock, TAS5825MRHBR 177, ESP32-S3-WROOM-1 thousands; amplifier left unnamed"
+ ]
+}

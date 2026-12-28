@@ -1,0 +1,76 @@
+{
+ "slug": "18650-always-on-5v-supply",
+ "title": "Always-on 5 V supply with one 18650 that really gets full",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-01",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "USB-C fed 5 V 1 A supply with 18650 backup, true power path so charging terminates under load, and dip-free handover.",
+ "sources": [
+  {
+   "url": "https://ttsiodras.github.io/loadsharing.html",
+   "what": "Load on a TP4056 output keeps the charger from detecting full; load-sharing fix"
+  },
+  {
+   "url": "https://dlnmh9ip6v2uc.cloudfront.net/datasheets/Prototyping/TP4056.pdf",
+   "what": "Common charger ends charging at one tenth of the programmed current"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq24075.pdf",
+   "what": "Power-path chargers exist: 1.5 A input limit, load priority, battery supplement; OUT is 4.4 V or 5.5 V depending on version; input dropout up to 475 mV at 1 A"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "VBUS range and drop allowances, upper limit raised to 5.5 V"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "power-boost",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The load must be invisible to the charger yet the 5 V output must ride through repeated plug removal with an input that may itself be below 5 V.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "4.5-5.5 V USB-C in; 3.0-4.2 V cell; 5 V out",
+ "max_current_A": 2,
+ "named_parts": [
+  "18650 cell"
+ ],
+ "good_design_must": [
+  "Separate load path so charge termination depends on cell current only",
+  "Output always regulated, since 4.5 V at the socket cannot simply be passed through",
+  "Regulator that also holds 5.25 V maximum when the input or system rail is at 5.5 V",
+  "Input current limited according to what the USB-C source advertises (or a safe default), never above 1.5 A, with charge current reduced first",
+  "Correct separate CC terminations on the USB-C socket",
+  "Break-free handover with enough stored charge for repeated transitions, and no back-feed to the USB socket",
+  "Latching low-cell cut-off with under 20 uA drain, plus protection for reversed cell, overcharge, overdischarge and short circuit",
+  "Cell temperature sensing at the holder, and charger and converter heat kept away from the cell"
+ ],
+ "traps": [
+  "Passing USB straight to the output, which falls below 4.75 V on a long cable",
+  "Plain boost after a 5.5 V system rail, which lets the output rise above 5.25 V",
+  "Low-voltage cut-off without latch, cycling as the unloaded cell recovers",
+  "Diode-only handover whose drop pushes battery current up and the output down"
+ ],
+ "left_open": [
+  "integrated power-path charger or separate parts",
+  "converter type",
+  "charge current",
+  "how the USB source capability is read",
+  "protection circuit",
+  "board outline and holder type"
+ ],
+ "arithmetic": [
+  "5 V x 1 A / 0.9 = 5.56 W; at 3.3 V 1.68 A, at 3.0 V 1.85 A",
+  "1 A load from 4.5 V input: 5.56/4.5 = 1.23 A, leaving about 0.27 A for charging within 1.5 A",
+  "Overnight case: 2.5 W/0.9/4.5 V = 0.62 A for the load; 0.5 A charge fills 3 Ah in about 7 h with taper; total 1.12 A",
+  "On a 500 mA port at 4.5 V, 2.25 W is available, so a load above about 0.4 A is helped by the cell",
+  "Linear charger at 0.5 A from 5 V into 3.3 V = 0.85 W; converter loss at 1 A = 0.56 W",
+  "Power-path charger sleep current up to 6.5 uA plus a few uA of cell protection leaves little under 10 uA, hence 20 uA",
+  "Cell warmth: roughly 1.5 to 2 W over about 100 cm2 of board and cell at 10 W/m2K is 15-20 C average, the cell cooler than the board, so 15 C is demanding but possible",
+  "Runtime at 1 A: 3 Ah x 3.6 V x 0.9 / 5 W = 1.9 h"
+ ]
+}

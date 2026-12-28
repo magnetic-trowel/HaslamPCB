@@ -1,0 +1,76 @@
+{
+ "slug": "alarm-voice-caller-without-buzz",
+ "title": "Alarm voice caller that doesn't buzz",
+ "domain": "src-stackexchange",
+ "idea_id": "src-stackexchange-15",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "12 V cellular voice dialler with 5 W loudspeaker whose 2G transmit bursts must be inaudible and whose emissions must meet Class B.",
+ "sources": [
+  {
+   "url": "https://github.com/Xinyuan-LilyGO/LilyGo-Modem-Series/tree/HEAD/datasheet/A76XX",
+   "what": "Opened the A7670 series hardware manual V1.06 held here: 3.4-4.2 V supply, 2 A GSM burst peak, at most 300 mV drop, analog audio only on certain variants"
+  },
+  {
+   "url": "https://www.johansondielectrics.com/tech-notes/gsm-rfi-suppression-with-emi-filters/",
+   "what": "Opened: 217 Hz burst rate is audible; amplifiers pick it up at power feed, input and speaker cables"
+  },
+  {
+   "url": "https://e2e.ti.com/support/power-management-group/power-management/f/power-management-forum/967254/lmr36520-audible-noise-on-gsm-module-during-call",
+   "what": "Opened: another designer with audible noise from a buck feeding a GSM module during calls"
+  },
+  {
+   "url": "https://electronics.stackexchange.com/questions/458322/are-input-filters-always-required-for-switching-power-supplies",
+   "what": "Not opened (403). The buzzing alarm product, dummy load test and 90 dBuV at 150 kHz come from the idea's earlier research notes"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "power-buck",
+  "audio-analog",
+  "emi-sensitive",
+  "emi-source",
+  "long-cable"
+ ],
+ "distinct_because": "The supply cable, converter filter, burst load and wide-open loudspeaker amplifier form one coupled problem with an audible and a conducted-emission limit.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "10.5-14.4 V in; about 3.8 V modem, amplifier rail, 3.3 V logic, 1.8 V modem I/O",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Supply 2 A bursts while keeping the modem within its 3.4-4.2 V range and under about 300 mV of drop",
+  "Reduce the 217 Hz current ripple reflected to the 12 V input by storage or input current shaping, not only filter switching noise",
+  "Damp the input filter and check its stability against the converter's negative input resistance and the 1.4 ohm cable",
+  "Give the amplifier a supply or rejection good enough for under 4 mV RMS residual with bursts present",
+  "Keep call audio balanced or digital from modem to amplifier, away from modem return current",
+  "Filter the speaker and input cables against RF pickup and radiated emission, especially with class D",
+  "Match the 1.8 V modem I/O levels",
+  "Use a 50 ohm feed to the SMA, ESD protection on SIM and antenna, and surge protection on field cables"
+ ],
+ "traps": [
+  "An LC filter for 150 kHz that does nothing at 217 Hz or rings with it",
+  "Choosing a module variant without analog or PCM call audio",
+  "Shared return between modem and audio reference",
+  "Undamped input filter oscillating at 10.5 V"
+ ],
+ "left_open": [
+  "module",
+  "class AB or class D",
+  "analog or PCM audio path",
+  "how burst energy is stored",
+  "amplifier supply",
+  "processor and message storage"
+ ],
+ "arithmetic": [
+  "2 A x 3.8 V = 7.6 W; at 85 % and 12 V = 0.75 A peak on the input, x 1.4 ohm = about 1.0 V dip at 217 Hz if nothing smooths it",
+  "One of eight slots: average about 0.1 A at 12 V from bursts",
+  "5 W in 8 ohm = 6.3 Vrms, 8.9 V peak: a bridged amplifier manages it at 12 V in less cable drop; at 10.5 V in, full power is not demanded",
+  "4 mV RMS in 8 ohm = 2 uW; with an 88 dB/W/m speaker about 31 dB SPL at 1 m; 64 dB below 5 W",
+  "Class B conducted limit at 150 kHz is 66 dBuV quasi-peak: 90 dBuV is 24 dB over, so about 30 dB of improvement with margin",
+  "20 m x 2 of 0.5 mm2 at 0.035 ohm/m = 1.4 ohm",
+  "JLCPCB lookup 2026-12: A7670E-FASE 572 and SIM7600E-H 494 in stock; suitability of each variant for voice left to the designer",
+  "Ordinary 0.22 mm2 alarm cores would be about 3.1 ohm for the same loop, so the brief states 0.5 mm2"
+ ]
+}

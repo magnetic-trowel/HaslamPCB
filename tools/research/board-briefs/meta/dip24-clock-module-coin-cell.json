@@ -1,0 +1,70 @@
+{
+ "slug": "dip24-clock-module-coin-cell",
+ "title": "Replacement for potted DIP-24 real-time clock modules",
+ "domain": "retro-computing",
+ "idea_id": "retro-computing-20",
+ "summary": "DIP-24 plug-in replacement for potted DS12887-type RTC modules with changeable CR1225.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/necroware/nwX287",
+   "what": "Opened README: compatible modules, CR1225 holder, 6 pF crystal, absent pins 2,3,16,20,21,22, RCL conflict and Motorola/Intel mode problem on floating pin 1"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq3285.pdf",
+   "what": "Opened: 0.3 uA typ / 0.5 uA max battery current at 3 V, switchover, 30 kohm internal RCL pull-up and MOT pull-down, VRT flag, 6 pF crystal"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "high-impedance",
+  "mechanical-constraint",
+  "retro-5v-bus",
+  "through-hole"
+ ],
+ "distinct_because": "A nearly trivial circuit whose difficulty is nanoamp leakage, a 6 pF crystal beside a 5 V bus, and stacking chip, board and cell under 9.5 mm.",
+ "size_class": "S",
+ "est_parts": 12,
+ "est_layers": 2,
+ "voltages": "5 V host; 3 V coin cell",
+ "max_current_A": 0.015,
+ "named_parts": [
+  "bq3285 (SO-24)",
+  "DS12885 compatible",
+  "CR1225"
+ ],
+ "good_design_must": [
+  "No connection from chip crystal and battery pins to host pins 2, 3 and 20; host pins 16 and 22 also open, while chip pin 16 (VSS) is still grounded on the board",
+  "Pin 21 connected to RAM clear only through a solder jumper, with the as-shipped state documented",
+  "Reverse-charge protection that survives a single fault without excessive drop or leakage",
+  "Total non-chip battery drain under 0.2 uA",
+  "Crystal beside the chip pins, with bus lines and battery metal kept clear and no excess load capacitance",
+  "Local decoupling on the 5 V pin",
+  "Slim round or flat DIP pins, not 0.64 mm square header",
+  "Stack of pins, board, chip and holder fits 9.5 mm"
+ ],
+ "traps": [
+  "Wiring all 24 chip pins straight through to the socket",
+  "Leaky Schottky diode or a battery-sense divider across the cell",
+  "Adding the usual 12-22 pF load capacitors to a 6 pF crystal",
+  "CR2032 holder or square pins that break the height limit or the socket",
+  "Leaving chip pin 16 floating because the host position is absent: it is a ground on the bare chip"
+ ],
+ "arithmetic": [
+  "48 mAh / (8 x 8760 h) = 0.685 uA total; less 0.5 uA chip max = 0.185 uA for the rest",
+  "48 mAh / 0.5 uA = 96,000 h = 11 years before self-discharge",
+  "1 minute/month = 60 / 2,592,000 = 23 ppm; a 20 ppm crystal leaves little for load error",
+  "Height: about 2.7 mm chip and clearance below + 1.6 mm board + about 3.5 mm holder = 7.8 mm, under 9.5 mm",
+  "Outline and height of the original are recalled package figures, not re-opened in a datasheet",
+  "With an assumed 1 % a year self-discharge about 44 mAh remains over 8 years: 0.63 uA total, so aim for nearer 0.13 uA outside the chip"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "Chip position",
+  "Holder",
+  "Pin type",
+  "Charge blocking",
+  "RTC chips showed zero or near-zero JLCPCB stock, so they are customer supplied and hand fitted",
+  "As-shipped state of the RAM-clear jumper"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "twin-linear-ccd-dual-beam-absorbance",
+ "title": "Detector board for a student double-beam spectrometer",
+ "domain": "imaging-sensing",
+ "idea_id": "imaging-sensing-01",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "USB detector board reading two TCD1304 linear CCDs simultaneously at 16 bits for a double-beam absorbance spectrometer.",
+ "sources": [
+  {
+   "url": "https://github.com/drmcnelson/TCD1304-Sensor-Device-with-Linear-Response-and-16-Bit-Differential-ADC",
+   "what": "Opened README: 48 e-/mV, 40 e- read noise, 1.8 V swing from 2.5 V, 600 pF shift gate, four clocks per pixel, 3694 elements, residual charge cleared by repeated shift pulses, gate-drive noise reaching the ADC via rails"
+  },
+  {
+   "url": "https://tcd1304.wordpress.com/",
+   "what": "Idea-stage lead, not reopened: common driver limited to a 12-bit MCU ADC"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "mixed-signal",
+  "sensor-placement",
+  "mechanical-constraint",
+  "usb-fs"
+ ],
+ "distinct_because": "The result is a ratio of two CCD channels, so channel matching and clock feedthrough that neither averages nor divides out set performance, with both long DIPs fixed by the optics.",
+ "size_class": "M",
+ "est_parts": 90,
+ "est_layers": 4,
+ "voltages": "5 V USB; about 4-5 V CCD and analog, 3.3 V digital",
+ "max_current_A": 0.3,
+ "named_parts": [
+  "TCD1304DG",
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "Two simultaneously sampling 16-bit converters (or one dual) triggered in fixed phase with the CCD clock",
+  "Identical buffered paths that tolerate the CCD's variable output impedance and use the 0.7-2.5 V range",
+  "Shift-gate drivers able to slew about 600 pF per sensor (about 50 mA each for a 50 ns edge), matched to both sensors, at the CCD supply level",
+  "Gate-driver charge current kept out of the analog reference and return paths",
+  "CCD, amplifier and reference supplies filtered from USB 5 V",
+  "Both CCDs on the optical side, parallel at 20 mm, pixel 1 aligned, everything else low or on the back",
+  "Mounting that does not stress the sensor plane",
+  "USB data rate and RAM sized for about 600 kB/s"
+ ],
+ "traps": [
+  "Daisy-chained clocks giving the two sensors different edges",
+  "Sampling while clock edges are still settling",
+  "Sizing the gain for the datasheet's 600 mV saturation rather than the wanted swing",
+  "Interleaving one ADC between sensors, or MCU 12-bit ADC"
+ ],
+ "left_open": [
+  "ADC and amplifier types",
+  "STM32 part",
+  "CCD supply voltage",
+  "sampling phase",
+  "sockets or soldered sensors",
+  "layer count",
+  "mounting hole positions and where the sensor pair sits in the outline"
+ ],
+ "arithmetic": [
+  "500 kpixel/s x 4 = 2 MHz clock; 3694 elements x 2 us = 7.4 ms readout, fits 10 ms minimum exposure and 25 ms frames",
+  "3694 x 2 ch x 2 B x 40 fps = 591 kB/s, inside practical full-speed USB",
+  "1.2 V signal x 48 e-/mV = 57600 e-: shot 0.42 % per channel, 0.59 % in ratio = 0.0026 A per frame; 40 frames gives 0.0004 A, margin to 0.001",
+  "0.001 A = 0.23 %: 2.8 mV on 1.2 V, but only 0.09 mV at A = 1.5 (38 mV signal), so 16 bits is useful",
+  "4 V x 600 pF / 50 ns = 48 mA per sensor",
+  "TCD1304DG listed at JLCPCB, 195 in stock when checked; customer holds sensors, hand soldering of the DIPs likely"
+ ]
+}

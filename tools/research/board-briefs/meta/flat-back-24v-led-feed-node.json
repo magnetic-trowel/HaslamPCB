@@ -1,0 +1,62 @@
+{
+ "slug": "flat-back-24v-led-feed-node",
+ "title": "24 V to 5 V feed node that clamps flat to an LED channel",
+ "domain": "dcdc-converters",
+ "summary": "Potted 5 V, 8 A point-of-load buck whose bare back face is the only heat path, with a latching per-node shutdown.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/07/27/the-bappr-keeps-your-addressable-led-system-cool/",
+   "what": "opened: 5 A LED converter; commenters note 2.5 W with no heat-sink provision, ask for a flat back with 1 mm silicone pad, 24 V input and per-node safe shutdown"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "thermal",
+  "mechanical-constraint",
+  "long-cable",
+  "harsh-environment",
+  "surge-esd"
+ ],
+ "distinct_because": "The whole thermal design runs through a component-free, electrically safe back face, and faults must be contained per node on a shared cable.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "20-28 V in with hot-plug ringing; 5 V out",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "All components, wire pads and tooling on the front; vias on the back filled, tented or masked so the face is flat",
+  "No exposed live copper on the back; insulation to earthed channel does not depend on the thermal pad alone",
+  "Low thermal resistance from FETs and inductor through the board to the back over a wide area",
+  "Input parts rated for, or clamped below, hot-plug ringing near twice 28 V",
+  "Overcurrent or undervoltage fault latches off and resets only on input power cycling, without tripping at strip inrush",
+  "Input fuse that opens on a failed converter without loading the shared cable for long",
+  "Output protected against a shorted high-side switch (for example clamp or crowbar that blows the fuse)",
+  "Synchronous converter with losses about 3 W or less at 8 A"
+ ],
+ "traps": [
+  "Hiccup-mode controller accepted as if it were a latch",
+  "Low-ESR ceramic input alone, which doubles the voltage on live plugging",
+  "Through-hole connector or fuse holder whose leads spoil the flat back",
+  "Exposed switch-node vias under a pad against earthed metal"
+ ],
+ "length_band": "short",
+ "idea_id": "dcdc-converters-21",
+ "left_open": [
+  "converter and switching frequency",
+  "fuse type",
+  "latch method",
+  "24 V-on-output protection method",
+  "layer count and copper weight",
+  "screw positions within the outline"
+ ],
+ "arithmetic": [
+  "5 V x 8 A = 40 W; at 93 % input 43 W, loss 3.0 W; at 94 % 2.6 W",
+  "Input current 43/20 = 2.15 A at 20 V, 1.8 A at 24 V; ten nodes about 18-22 A on the main cable, not through any board",
+  "30 x 60 mm of 1 mm pad at 3 W/mK = 0.19 K/W, under 1 K at 3 W, so spreading and via resistance dominate",
+  "60 C channel to 105 C part = 45 K, 15 K/W allowed overall",
+  "Undamped LC step from 28 V peaks near 56 V",
+  "8 A at 60 mA per LED is about 133 LEDs at full white"
+ ]
+}

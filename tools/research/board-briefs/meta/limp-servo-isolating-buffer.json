@@ -1,0 +1,64 @@
+{
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-24",
+ "length_band": "terse",
+ "summary": "Isolated eight-channel servo signal buffer with a hardware missing-pulse detector that cuts and softly restores a 6 V 10 A servo supply.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Servo_control",
+   "what": "1-2 ms pulses about every 20 ms; position is held only for a timeout that differs between servos"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/iso7741.pdf",
+   "what": "digital isolators as one way to carry logic pulses across a barrier with small width distortion"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "high-current",
+  "safety-interlock",
+  "emi-source"
+ ],
+ "distinct_because": "The board has to judge that a pulse train is alive in plain hardware, then act on a 10 A rail with thousands of microfarads behind it.",
+ "size_class": "M",
+ "est_parts": 50,
+ "est_layers": 2,
+ "voltages": "3.3 V logic side; 6 V servo side",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Detector responds to edges, so a line stuck high or low both time out at about 200 ms",
+  "Unplugged ribbon and unpowered controller side give a defined off state",
+  "Isolator default output level is low, so loss of the controller side does not drive servos",
+  "Signal outputs held low or high impedance whenever servo power is off",
+  "High-side switch on-resistance plus copper under 10 mohm at 6 V gate-drive conditions",
+  "Controlled ramp keeps charging current far below 12 A, with the switch inside its safe operating area",
+  "Ground separation maintained under the isolators and between connectors, with no shared copper",
+  "Isolation part draw on the controller side fits 20 mA for eight channels"
+ ],
+ "traps": [
+  "Level-triggered timer that treats a line stuck high as healthy",
+  "Back-powering unpowered servos through their signal pins",
+  "Isolator with default-high outputs",
+  "Hard turn-on into 5000 uF tripping the supply, which then looks like a new fault"
+ ],
+ "left_open": [
+  "how many channels the detector watches",
+  "isolator type",
+  "timer circuit",
+  "switch and ramp time",
+  "overcurrent protection beyond the supply's own",
+  "connector type for the ribbon"
+ ],
+ "arithmetic": [
+  "200 ms / 20 ms = 10 missed frames",
+  "5000 uF x 6 V / 50 ms = 0.6 A charging current; at 1 ms it would be 30 A",
+  "Energy 0.5 x 5000 uF x 36 = 90 mJ, about the same lost in the switch during the ramp",
+  "0.1 V at 10 A = 10 mohm total and 1 W",
+  "2 us of a 1000 us span is 0.2%, about 0.2 degree on a 90 degree travel",
+  "8 channels at 50 Hz: isolator current is static, so 20 mA is enough only with low-power digital isolators, not eight LED optocouplers at 5 mA each (40 mA); two default-low quad parts (ISO7740F) take at most about 5 mA each at 1 Mbps on the input side"
+ ],
+ "slug": "limp-servo-isolating-buffer",
+ "title": "Eight-servo buffer that lets the puppet relax"
+}

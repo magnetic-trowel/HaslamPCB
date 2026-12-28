@@ -1,0 +1,70 @@
+{
+ "domain": "physics-lab",
+ "idea_id": "physics-lab-18",
+ "length_band": "medium",
+ "summary": "Thumbnail transimpedance preamp, bias receiver and piezo wire landing for the head of a home-built tunnelling microscope.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://dberard.com/home-built-stm/",
+   "what": "Opened: 100 Mohm preamp, obsolete OPA124, 50 mV ground offset, mains pickup cured by shielding, linear supplies, parasitic capacitance of 0.05-0.2 pF, 50 mV typical bias, thin wires against vibration"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa828.pdf",
+   "what": "Opened: bias current 1 pA typical, 8 pA maximum at 25 C, 4 nV/rtHz, 5.5 mA supply current; used to test the zero and heat limits"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "low-noise-analog",
+  "mechanical-constraint",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A 100 Mohm summing node shares a 32 x 24 mm board with five moving 10 V scan drives, and both signal and bias must reject a ground offset between head and controller.",
+ "size_class": "S",
+ "est_parts": 34,
+ "est_layers": 4,
+ "voltages": "+/-12 V in; +/-10 V scan lines; +/-2 V bias",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Input amplifier with picoamp-class maximum bias current, stable with about 20 pF at the input and 0.3 pF or less of feedback capacitance",
+  "Guarded summing node with shielding between it, the feedback resistor and the scan lines",
+  "Differential or ground-sensing receiver for bias and differential output for current",
+  "Bias driver stable into 100 pF and current-limited so a tip crash cannot damage or latch the input",
+  "Piezo lines grouped near the cable end and on the far side of guard or shield from the tip pad",
+  "Total supply current about 8 mA or less from +/-12 V",
+  "Local supply filtering without injecting ripple return current into the input reference",
+  "Provision for a grounded shield and contact to the head cover"
+ ],
+ "traps": [
+  "Adding a 1 pF capacitor across 100 Mohm, which cuts bandwidth to 1.6 kHz",
+  "Protection diodes at the input whose leakage or capacitance exceeds the signal",
+  "Taking bias single-ended against local ground",
+  "Choosing a fast amplifier whose supply current alone uses most of the heat budget"
+ ],
+ "left_open": [
+  "amplifier",
+  "feedback resistor construction and value",
+  "output gain and driver",
+  "cable connector",
+  "guard scheme",
+  "shield type",
+  "layer count"
+ ],
+ "arithmetic": [
+  "100 Mohm: 13 fA/rtHz x sqrt(5 kHz x 1.57) = 1.14 pA rms, inside 2 pA",
+  "1/(2 pi x 100 Mohm x 0.32 pF) = 5 kHz",
+  "Amplifier noise through 20 pF at 5 kHz: 14 nV/rtHz x 2 pi x 5 kHz x 20 pF = 9 fA/rtHz worst at band edge, still inside 2 pA",
+  "10 nA x 100 Mohm = 1 V, so a gain of a few is needed after it",
+  "Scan coupling: 0.01 pF x 400 V/s = 4 pA; +/-10 V triangle at 10 Hz is 400 V/s",
+  "At 1 nA and 50 mV the gap is 50 Mohm: 30 uV rms bias noise gives 0.6 pA",
+  "24 V x 8 mA = 192 mW",
+  "Stability: sqrt(20 pF / (2 pi x 100 Mohm x 2 MHz)) = 0.13 pF needed with a 2 MHz amplifier, below the 0.32 pF limit",
+  "Bias: 1 mV at 2 V is 0.05 %, so the receiver needs matched resistors of about that grade or an instrumentation amplifier; 50 mV ground offset needs only about 40 dB of rejection"
+ ],
+ "notes": "14 nV/rtHz and 2 MHz used in the sums are the ADA4530-1 figures from its JLCPCB listing; its datasheet could not be fetched. ADA4530-1ARZ-R7 stock 1751, OPA828IDR stock 7037, 100 Mohm 1206 1 % in stock at JLCPCB. Piezo landing on this board, crash recovery and heat limit are this brief author's requirements, not from the source. The ADA4530-1 is limited to 16 V total supply, so on +/-12 V it needs reduced local rails, whose drop counts in the 200 mW.",
+ "slug": "stm-scan-head-current-preamp",
+ "title": "Replacement tip preamplifier for a home-built tunnelling microscope"
+}

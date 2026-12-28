@@ -1,0 +1,75 @@
+{
+ "slug": "groomer-headlamp-dark-notch-driver",
+ "title": "Driver board for a snow groomer lamp that dims around what it shouldn't blind",
+ "domain": "lighting",
+ "idea_id": "lighting-08",
+ "length_band": "long",
+ "audience": "industrial",
+ "summary": "24 V vehicle driver for a 12-LED series string at 1 A with every LED individually shunt-dimmed over CAN.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92662-q1.pdf",
+   "what": "Opened: 12 integrated bypass switches, 20 V per switch, 62 V to ground, programmable slew, open/short detection"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92664-q1.pdf",
+   "what": "Opened: 16-switch successor, 10-bit PWM, fail-safe defaults, ADC; boost + buck + matrix architecture"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps92515.pdf",
+   "what": "Opened: constant off-time buck to 2 A, 65 V HV version, shunt FET dimming with no output capacitor"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/snva681",
+   "what": "Opened: unsuppressed 24 V system load dump 123-174 V, 1-8 ohm, 100-350 ms; motive for clamping or disconnecting"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "led-high-power",
+  "power-boost",
+  "fast-pulse",
+  "emi-source",
+  "thermal"
+ ],
+ "distinct_because": "The load itself changes voltage by several LED drops hundreds of times a second, so the source must behave as a current source with almost no stored charge.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "18-32 V in full output, 12 V crank, 58 V load dump; about 48-50 V rail; 0-41 V string; 5/3.3 V logic",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Current stage with little or no output capacitance, fast ripple-based or equivalent control",
+  "Intermediate rail above 41 V plus buck headroom",
+  "Load dump cannot pass through an ordinary boost diode or inductor path to parts rated near the string voltage; input disconnect, clamp or adequate ratings with margin",
+  "Reverse battery protection and logic supply that holds through a 12 V crank",
+  "Bypass switches with controlled slew and staggered PWM phases",
+  "Open LED bypass and per-LED fault reporting",
+  "CAN-loss fallback done by the lamp, with bypass default states considered at power-up",
+  "Input and LED cable filtering, and heat path from hot parts to the pad on the board back"
+ ],
+ "traps": [
+  "Output capacitor across the LED string that dumps charge through the remaining LEDs",
+  "Assuming a boost blocks a surge higher than its output",
+  "Fast switch edges on an 80 mm unshielded cable beside a VHF antenna",
+  "Bypass gate supply collapsing when all LEDs are shorted"
+ ],
+ "left_open": [
+  "boost plus buck or another two-stage topology",
+  "integrated matrix switch or discrete",
+  "MCU and firmware split",
+  "connectors",
+  "surge disconnect or high-voltage-rated input stage",
+  "PWM phasing",
+  "dipped pattern values"
+ ],
+ "arithmetic": [
+  "12 x 3.1 V x 1 A = 37.2 W; 12 x 3.4 = 40.8 V and 41 W cold",
+  "37.2 W / 0.85 = 44 W: 1.8 A at 24 V, 2.4 A at 18 V (cold 48 W, 2.7 A); 6.6 W lost on the board",
+  "boost 94 % x buck 93 % = 87 %, leaving about 2 % for bypass switches and logic",
+  "12 bypassed switches at about 0.2 ohm x 1 A^2 = 2.4 W",
+  "30 updates/s x 2 frames x about 130 bits x 2 lamps = 16 kbit/s on 250 kbit/s",
+  "JLCPCB check: TPS92664QPHPRQ1 3880 in stock, TPS92662 243, TPS92515HV only tens, so no chip is fixed"
+ ]
+}

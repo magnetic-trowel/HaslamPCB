@@ -1,0 +1,79 @@
+{
+ "slug": "clip-on-line-fault-indicator",
+ "title": "Self-powered fault indicator that clips onto an 11 kV line",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-06",
+ "length_band": "medium",
+ "summary": "Battery-free line-mounted fault indicator that harvests from the conductor, catches one-cycle faults and reports by LoRa for four hours after the line dies.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Fault_indicator",
+   "what": "operating principle, inrush false trips, dead-line confirmation by electric field, one-cycle detection, limits on compensated networks"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rogowski_coil",
+   "what": "air-cored coil does not saturate but needs an integrator"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32wle5jc.pdf",
+   "what": "sub-GHz radio MCU, output power and supply current table, 1.8-3.6 V"
+  },
+  {
+   "url": "https://selinc.com/products/CRD/specs",
+   "what": "search result only: commercial overhead indicators, fault rating and inrush restraint figures"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "surge-esd",
+  "rf-subghz",
+  "high-impedance",
+  "emi-sensitive",
+  "harsh-environment"
+ ],
+ "distinct_because": "The energy source is starved at 10 A and overdriven at 8 kA, and then vanishes just when the board must do its work.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "current-fed AC from CT; storage up to about 5 V; 3.3 V",
+ "max_current_A": 40,
+ "named_parts": [
+  "STM32WLE5 (preferred)"
+ ],
+ "good_design_must": [
+  "Shunt or short the CT secondary at low voltage drop, rated for the full scaled fault current for 1 s",
+  "Never leave the secondary open-circuit in any state including unpowered",
+  "Sense fault current so that the trip is within 10 % at 100-1000 A settings and still certain at 8 kA with an offset first peak, not fooled by core saturation or the harvesting clamp",
+  "Size storage for about 8 J (the customer's 7 J leaves out sleep current) plus end-of-life capacitance and ESR loss and converter efficiency",
+  "Protect and guard the electric-field sensing node",
+  "Keep trip sensing alive at microwatts so a 20 ms event is captured",
+  "Low-leakage storage charge and cold-start path",
+  "Antenna matching and placement that accounts for the conductor and core"
+ ],
+ "traps": [
+  "Zener-only clamp dissipating tens of joules in a fault",
+  "Trusting the clamped, saturating harvesting winding as the fault sensor without showing it still trips correctly",
+  "Declaring line loss from low current alone",
+  "Sizing supercapacitor from its new, room-temperature value"
+ ],
+ "left_open": [
+  "turns count",
+  "clamp topology",
+  "Rogowski or other fault sensor",
+  "storage technology",
+  "antenna type",
+  "threshold setting method"
+ ],
+ "arithmetic": [
+  "2 cm2 core, 0.1 mm total gap, 150 mm path, ur 5000: one-turn inductance 1.9 uH, 0.61 mohm at 50 Hz; matched power at 10 A = 100 x 0.61e-3 / 2 = 30 mW ideal, 10 mW realistic",
+  "500 turns example: 8 kA gives 16 A rms, 200 A gives 0.4 A; 5 V clamp would take about 80 J in 1 s",
+  "20 kA peak / 500 = 40 A peak",
+  "8 kA rms x 2.55 = 20.4 kA first asymmetrical peak",
+  "packet about 0.4 s x 50 mA x 3.3 V = 66 mJ worst; 21 packets = 1.4 J",
+  "LED 30 mA x 3 V x 20 ms = 1.8 mJ x 2880 flashes = 5.2 J; total 6.6 J plus sleep",
+  "7 J in 2 h = 1 mW net from 10 mW",
+  "at 5 A the ideal harvest falls to a quarter, about 2.5 mW, still far above the 0.1 mW of sleep and trip sensing if cold-start and converter thresholds allow; otherwise storage must carry it",
+  "sleep and voltage sensing: 30 uA x 3.3 V x 4 h = 1.4 J, so the customer's 7 J is slightly low; about 8 J usable before converter loss and ageing"
+ ]
+}

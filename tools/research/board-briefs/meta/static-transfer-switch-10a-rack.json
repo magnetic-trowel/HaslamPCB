@@ -1,0 +1,79 @@
+{
+ "slug": "static-transfer-switch-10a-rack",
+ "title": "Static transfer switch, 230 V 10 A, for single-corded network gear",
+ "domain": "mains-offline",
+ "summary": "Two-source 230 V 10 A thyristor transfer switch with current-zero proof and fast sag detection for a network rack.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Transfer_switch",
+   "what": "Opened. Static versus mechanical transfer, integrated units quoted under 20 ms"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/btw69-1200.pdf",
+   "what": "Opened. 1200 V 50 A SCR: threshold voltage 1.0 V max, holding current up to 150 mA, I2t 1680 A2s"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/bta40.pdf",
+   "what": "Opened. 40 A triac: 0.85 V threshold and 10 mohm, 800 V limit, about 1 W per amp"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "mains-isolation",
+  "gate-drive",
+  "high-voltage",
+  "thermal",
+  "creepage"
+ ],
+ "distinct_because": "Two unsynchronised live mains sources share one output, so transfer must be sequenced on proven current zero rather than on time.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "2 x 230 VAC in, about 716 V peak between lines; isolated low-voltage control",
+ "max_current_A": 10,
+ "named_parts": [],
+ "good_design_must": [
+  "Off-state devices rated for the sum of both peaks with margin (1200 V class) plus surge clamping",
+  "Current or device-voltage sensing on each path that proves conduction has ended, interlocked in hardware against firing both",
+  "Shorted-device detection that blocks transfer, raises the alarm and separates the sources promptly (order of 100 ms) by something other than the failed device",
+  "Continuous or repeated gate drive so a 0.1 A load, below holding current, still conducts every half cycle",
+  "Isolated gate drive and sensing for each source, with spacings between A, B, output and low voltage suited to their true voltages",
+  "Detector that tracks the expected waveform rather than waiting for a peak or zero crossing",
+  "Control supply fed from either source without becoming a path between them",
+  "Insulated thermal path to the base for about 10 W, and fusing coordinated with thyristor I2t",
+  "Total interruption under 20 ms in the worst case, with the timing budget shown"
+ ],
+ "traps": [
+  "Using 600 or 800 V triacs because each source is only 230 V",
+  "Assuming the path is off a fixed time after gates are removed",
+  "Snubbers or sensing dividers that backfeed the dead source or fool the off-proof",
+  "Diode-OR control supply that ties the two mains sources together",
+  "Relying on the gates to separate the sources when one thyristor has failed shorted"
+ ],
+ "length_band": "terse",
+ "idea_id": "mains-offline-19",
+ "left_open": [
+  "SCR pairs or triacs",
+  "control must stay powered from either source (not stated)",
+  "current-zero sensing method",
+  "how the sources are separated after a device shorts (relay, fuse, crowbar)",
+  "on-board fusing",
+  "controller type",
+  "control supply topology",
+  "behaviour under output short circuit",
+  "off-state voltage from two unrelated phases is not spelled out",
+  "what to do when both sources are bad",
+  "detection time and notch filtering",
+  "how to prove the outgoing path is off",
+  "split of the 20 ms between detection, turn-off and firing"
+ ],
+ "arithmetic": [
+  "230 V +10 % = 253 V rms, 358 V peak; opposite peaks 716 V",
+  "4 ms detection + up to 10 ms to the next current zero at 50 Hz + 1 ms proof and firing = 15 ms, 5 ms inside the 20 ms ride-through",
+  "Typical: source collapse ends rectifier current at once, so detection plus firing is about 4-5 ms, a quarter cycle at 50 Hz",
+  "SCR pair at 10 A rms: average current 9.0 A x about 1 V + 100 x about 0.01 ohm = 10 W; only one path conducts",
+  "100 A peak for 5 ms half-sine is about 25 A2s, far below 1680 A2s"
+ ],
+ "notes": "Common neutral is a stated installation condition; a separately derived source would need neutral switching. JLCPCB stock seen: BTW69-1200RG 833. The sound-au page in the idea refused access and was not used. Through-hole power parts."
+}

@@ -1,0 +1,73 @@
+{
+ "slug": "camper-barrel-laptop-19v5-supply",
+ "title": "12 V camper supply for laptops with a barrel plug",
+ "domain": "easy-power-system",
+ "idea_id": "easy-power-system-11",
+ "length_band": "medium",
+ "summary": "Closed-box 19.5 V, 90 W laptop supply from a camper battery that caps its input at 8 A and fully disconnects its output.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5122.pdf",
+   "what": "Opened: synchronous boost controller for 12 V systems, 3 V minimum input (4.5 V start-up), bypass operation when input reaches output; feasibility"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Coaxial_power_connector",
+   "what": "Opened: 4.5 x 3.0 mm 19.5 V plugs on HP and Dell laptops; 7.4 x 5.5 mm on Dell, HP, Asus and Sony"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Automobile_auxiliary_power_outlet",
+   "what": "Opened: 12 V sockets usually fused at 10 to 20 A"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "Opened: load dump typically clamped to 40 V in 12 V vehicles"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "high-current",
+  "thermal",
+  "automotive-transient",
+  "emi-source"
+ ],
+ "distinct_because": "A step-up supply that must limit its input current gracefully and block the direct path from battery to output.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "11-15 V in; 19.5 V out",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Average input current limited to about 8 A by reducing output, with stable behaviour at the limit",
+  "Series output switch or a topology that blocks input to output when off, with fast short-circuit protection",
+  "Synchronous conversion with switches, inductor and sense losses consistent with about 94 %",
+  "Undervoltage cut-out with a delay of tens of seconds and wide hysteresis",
+  "Independent output overvoltage protection below 22 V",
+  "Input survives alternator transients; a good design states its limit, typically 40 V",
+  "Heat spread through copper to the case, plus thermal foldback or shutdown",
+  "Input and output filtering for cable-borne noise in FM and DAB bands"
+ ],
+ "traps": [
+  "Plain boost that leaves battery voltage on the plug and feeds a short through its inductor and rectifier",
+  "Cycle-by-cycle peak limit used as the 8 A limit, so the real cap moves with voltage and ripple",
+  "Hiccup at low battery that makes the laptop flicker between sources",
+  "Low-battery threshold without hysteresis, chattering as the battery rebounds"
+ ],
+ "left_open": [
+  "converter topology and number of phases",
+  "limit and timing circuit or small MCU",
+  "output disconnect method",
+  "reconnect voltage",
+  "output voltage at which it gives up",
+  "internal fuse"
+ ],
+ "arithmetic": [
+  "19.5 V x 4.6 A = 89.7 W; / 0.94 = 95.4 W in, 5.7 W heat",
+  "95.4 W is 7.6 A at 12.5 V (5 % below the 8 A cap), 7.95 A at 12 V and 8.7 A at 11 V",
+  "8 A x 11 V x 0.94 = 82.7 W, or 4.2 A at 19.5 V",
+  "1.5 m lead, 2.5 mm2: 3 m x 7 mohm/m x 8 A = 0.17 V",
+  "Case 110 x 65 x 30 mm has 0.0248 m2; 5.7 W at 10 W/m2K gives about 23 K rise, 58 C in a 35 C van if not covered",
+  "10 mA for a week = 1.7 Ah"
+ ]
+}

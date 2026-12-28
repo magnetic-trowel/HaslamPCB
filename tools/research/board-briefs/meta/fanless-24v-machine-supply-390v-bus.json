@@ -1,0 +1,68 @@
+{
+ "slug": "fanless-24v-machine-supply-390v-bus",
+ "title": "Silent 24 V, 20 A supply stage for a dusty woodworking machine",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-02",
+ "length_band": "medium",
+ "audience": "industrial",
+ "summary": "Fanless isolated 390 V to 24 V resonant stage, 20 A continuous and 30 A for 3 s, holding regulation at a 330 V bus.",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/tidudf3",
+   "what": "Opened: 480 W nominal, 720 W for 3 s, 24 V LLC designed for 300-410 V, tank gain range, 80 kHz, SR currents, temperatures, under 400 mW no load, 155 x 125 mm for whole AC/DC"
+  },
+  {
+   "url": "https://www.ti.com/tool/PMP20795",
+   "what": "Opened: 24 V, 12 A LLC, 200 kHz, over 96 % peak, under 15 mm, under 200 mW standby"
+  }
+ ],
+ "challenges": [
+  "power-isolated",
+  "high-current",
+  "high-voltage",
+  "mains-isolation",
+  "thermal",
+  "creepage"
+ ],
+ "distinct_because": "Tank gain must cover sagging bus and 150 % load simultaneously while all heat leaves through one earthed wall behind the board.",
+ "size_class": "L",
+ "est_parts": 135,
+ "est_layers": 4,
+ "voltages": "330-410 V DC bus; 24 V out; primary bias rail",
+ "max_current_A": 30,
+ "named_parts": [],
+ "good_design_must": [
+  "Tank gain checked at 330 V and 720 W with margin above the capacitive boundary",
+  "Capacitive-mode/zero-current-switching avoidance or equivalent protection",
+  "Primary-secondary clearance and creepage for reinforced insulation on a 400 V mains-derived bus, kept under the transformer and optocoupler",
+  "Safety-rated capacitor if any bridges the barrier; insulated thermal interface to the earthed wall",
+  "SR sensing Kelvin-connected at the FETs, paralleled or low-resistance devices, package inductance allowed for",
+  "Copper and terminals rated for 30 A; output capacitors rated for ripple current and 65 °C air",
+  "Complete magnetics specification: core, turns, magnetising and leakage inductance, winding insulation",
+  "Overload timer with retry, short-circuit protection, soft start into 10 mF, output parts and overvoltage protection that tolerate braking current lifting the rail to 28 V"
+ ],
+ "traps": [
+  "Checking gain at 330 V with 20 A only",
+  "SR driver sense return routed through load-current copper, causing early or late turn-off",
+  "Mounting HV FET tabs to the earthed wall with thin or unrated insulation",
+  "Relying on air convection in the sealed box"
+ ],
+ "left_open": [
+  "controller",
+  "switching frequency",
+  "one or paralleled SR devices",
+  "housekeeping supply",
+  "heat path and board side for power parts",
+  "integrated or separate resonant inductor"
+ ],
+ "arithmetic": [
+  "24 V x 20 A = 480 W; x 30 A = 720 W",
+  "480/0.96 = 500 W in: 20 W loss",
+  "Bus current: 1.28 A at 390 V and 20 A; 720/0.95/330 = 2.3 A in the dip",
+  "Extra gain needed 390/330 = 1.18 over nominal; TI design reaches 300 V at 28 V out, so feasible",
+  "SR each leg at 20 A: 15.7 A rms, 31 A peak; 2 mohm gives 63 mV; 5 nH at 31 A and 100 kHz gives about 0.1 V",
+  "Mean-square load with 3 s at 30 A each 60 s: (900x3+400x57)/60 = 425 A^2, 6 % above continuous",
+  "10 mF to 24 V stores 2.9 J; at 10 A spare current 24 ms"
+ ],
+ "notes": "Transformer and probably the resonant inductor are custom wound and hand fitted. JLCPCB lookup: L6599A and NCP1399 LLC controllers and UCC24612 SR controller in stock; UCC25630x at zero, so no controller is named. Voice changed from scientist to machine builder."
+}

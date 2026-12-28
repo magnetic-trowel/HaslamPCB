@@ -1,0 +1,69 @@
+{
+ "domain": "education-kits",
+ "idea_id": "education-kits-16",
+ "length_band": "medium",
+ "summary": "Unpowered medium-wave crystal set kit whose tuning inductor is a printed spiral, all leaded parts.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2024/12/03/fail-of-the-week-the-smd-crystal-radio-that-wasnt/",
+   "what": "a crystal set with chip inductors received one very local station, barely"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Crystal_radio",
+   "what": "received power levels, loading and grounding"
+  },
+  {
+   "url": "https://hackaday.com/2018/01/19/a-modern-take-on-the-crystal-radio/",
+   "what": "modern crystal set, group-build interest"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "two-layer FR4 up to 670 x 600 mm, so A5 is fine"
+  }
+ ],
+ "challenges": [
+  "antenna-pcb",
+  "rf-hf",
+  "high-impedance",
+  "through-hole",
+  "energy-harvesting",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The printed inductor is the product: Q, self-capacitance and loading decide everything and there is no gain or power to recover losses.",
+ "size_class": "S",
+ "est_parts": 14,
+ "est_layers": 2,
+ "voltages": "none; tens of millivolts of RF from the aerial",
+ "max_current_A": 0.001,
+ "named_parts": [],
+ "good_design_must": [
+  "Coil inductance suits a 5-200 pF capacitor plus strays, with two ranges that overlap and cover 530-1700 kHz",
+  "Coil copper uses the available area with an open centre and has an estimated Q of roughly 35 or more at 550 kHz and 50 or more at 1 MHz",
+  "No ground fill, closed copper ring or large metal part inside or over the winding",
+  "Aerial is coupled by tap or small series capacitance, with at least two coupling choices selectable without soldering",
+  "Detector is tapped down or otherwise matched, and has a DC return because the ceramic earpiece blocks DC",
+  "Tuning-capacitor shaft and frame side sit at RF ground to limit hand effect",
+  "All leaded parts on one side, large pads, clear legend, safety warning printed"
+ ],
+ "traps": [
+  "Connecting the 60-100 pF aerial straight across the tuned circuit, which removes the top of the band",
+  "Assuming one sweep covers the band: (200+25)/(5+25)=7.5:1 is less than the 10.3:1 needed",
+  "Flooding the board with ground copper, a shorted turn under the coil",
+  "No DC path for the detector, so the earpiece charges up and the sound chokes"
+ ],
+ "left_open": [
+  "winding geometry and use of second layer",
+  "tap positions",
+  "range-change method",
+  "detector diode type",
+  "static bleed for the aerial"
+ ],
+ "arithmetic": [
+  "Capacitance ratio (1700/530)^2 = 10.3:1; capacitor plus ~25 pF strays gives 7.5:1, hence two ranges allowed",
+  "Own loop-sum estimate: 200 x 140 mm spiral, 40 turns, 0.4 mm copper/0.6 mm gap, 1 oz: about 300 uH, 27 ohm, Q about 37 at 0.55 MHz, 59 at 1 MHz, 70 at 1.6 MHz including 8 pF of FR4 loss",
+  "Selectivity: loaded Q 20 at 1 MHz, 150 kHz off: sqrt(1+(2*20*0.15)^2)=6.1, about -15.7 dB; needs loading limited to about three times the coil loss at unloaded Q 60"
+ ],
+ "slug": "printed-coil-crystal-radio-kit",
+ "title": "No-battery AM radio kit with the coil printed on the board"
+}

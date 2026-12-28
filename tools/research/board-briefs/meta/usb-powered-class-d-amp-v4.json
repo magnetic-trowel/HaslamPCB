@@ -1,0 +1,88 @@
+{
+ "slug": "usb-powered-class-d-amp-v4",
+ "title": "USB speaker amplifier for music practice rooms (knob on the right)",
+ "domain": "families",
+ "summary": "Stereo USB audio class-D amplifier, 2 x 2 W into 4 ohm from one 5 V USB-C socket, for passive bookshelf speakers.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/PAM8406.pdf",
+   "what": "5 V stereo class-D: 2.55 W per channel into 4 ohm at 1 % THD from 5 V, 87 % efficient at 4 ohm; sets what 5 V can deliver"
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/product-files/3006/MAX98357A-MAX98357B.pdf",
+   "what": "5 V class-D with digital input: 25 uV output noise, about 0.02 % THD+N, 3.2 W into 4 ohm at 10 % THD; shows the noise and distortion targets are reachable from 5 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm2706c.pdf",
+   "what": "USB audio DAC: bus-powered from 4.35-5.25 V, 100/500 mA power declaration, suspend flag, 32/44.1/48 kHz 16 bit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "USB current classes (500 mA, 1.5 A, 3 A at 5 V), inrush limit, and the PD power rules that place 20 V on supplies above 45 W"
+  }
+ ],
+ "challenges": [
+  "class-d",
+  "usb-fs",
+  "audio-digital",
+  "mixed-signal",
+  "emi-source",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Audio, data and 1 A peak bridge currents all share one dirty, current-limited 5 V feed, while hiss must stay under 100 uV.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "4.6-5.5 V in; 5 V bridge, 3.3 V logic/analog",
+ "max_current_A": 1.1,
+ "named_parts": [],
+ "good_design_must": [
+  "USB-C sink presents Rd on both CC pins and reads the advertised current, so power is limited on 500 mA sources",
+  "Capacitance seen by VBUS at attach respects the USB inrush limit (about 10 uF) while bulk capacitance for the bridges is brought up softly",
+  "Audio and logic supplies are filtered or regulated separately from the bridge supply so 1 kHz USB frame noise and load steps do not reach the audio",
+  "Both outputs are bridge-tied, floating, and filtered at the board edge for 2 m unshielded leads",
+  "Bridge decoupling sits at the amplifier supply pins and its return current does not cross the DAC or volume circuit",
+  "USB D+/D- are routed as a short 90 ohm differential pair with ESD protection at the socket",
+  "Amplifier is held muted through power-up, enumeration, suspend and unplug",
+  "USB socket mid rear edge with speaker terminals either side; knob at the right end of the front edge, LED mid front edge; within 90 x 45 mm"
+ ],
+ "traps": [
+  "Tying one speaker wire to ground on a bridge-tied output",
+  "Putting several hundred microfarads straight on VBUS so the computer port trips at plug-in",
+  "Assuming 1 A is always available and resetting the USB audio chip on a loud passage",
+  "Picking a 5 V amplifier on output power alone: a common one (PAM8406) is typically 100 uV A-weighted and 0.15 % THD, so it misses both audio targets",
+  "Running a high-impedance volume wiper past the switching outputs"
+ ],
+ "length_band": "medium",
+ "idea_id": "usb-powered-class-d-amp-v4",
+ "left_open": [
+  "USB audio chip or MCU",
+  "amplifier and digital or analog input",
+  "output filter type",
+  "potentiometer, encoder or digital volume",
+  "how power is limited on a weak port"
+ ],
+ "arithmetic": [
+  "2 W into 4 ohm = 2.83 Vrms, 4.0 V peak, 1.0 A peak per channel; at 4.6 V the PAM8406 figure scales to 2.55 x (4.6/5)^2 = 2.16 W at 1 % THD, so 2 W is just met",
+  "Input: 4 W / 0.85 = 4.7 W plus 0.3 W electronics = 5.0 W; 1.0 A at 5 V, 1.09 A at 4.6 V; inside a 1.5 A source",
+  "500 mA port: 2.5 W - 0.3 W = 2.2 W x 0.85 / 2 = 0.93 W per channel continuous sine, so limiting is required",
+  "Hiss: 100 uV is 89 dB below 2.83 V; 86 dB at 1 m is 92 dB at 0.5 m, so hiss is about 3 dB SPL; 89 dB fits in 16 bit (98 dB)",
+  "Targets reachable at 5 V: MAX98357A class of part gives 25 uV and about 0.02 % THD+N; the PAM8406 (100 uV, 0.15 % typical) does not pass",
+  "Heat: about 1.0 W worst case; box about 200 cm2 at 10 W/m2K = 0.2 W/K, about 5 K rise, 40 C inside",
+  "Rear edge 90 mm: one USB-C 9 mm + two 2-way terminals 11 mm = 31 mm"
+ ],
+ "family": "usb-powered-class-d-amp",
+ "changed": "Control: the volume knob is at the right end of the front edge instead of the left end.",
+ "expected_effect": [
+  "knob and the few parts belonging to it move to the right end of the front edge",
+  "its supply and signal connections are rerouted"
+ ],
+ "should_not_change": [
+  "schematic and parts",
+  "layer count",
+  "USB and speaker terminals on the rear edge",
+  "LED in the middle",
+  "amplifier, filter and USB audio placement, apart from small shifts (the rest of the board is left-right symmetric, so a mirrored v0 layout also counts as unchanged)"
+ ]
+}

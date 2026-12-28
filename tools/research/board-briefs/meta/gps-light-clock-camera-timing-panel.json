@@ -1,0 +1,82 @@
+{
+ "slug": "gps-light-clock-camera-timing-panel",
+ "title": "A clock made of light, for finding out when my camera really took the picture",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-16",
+ "length_band": "medium",
+ "summary": "USB-powered 160 x 120 mm panel of about 200 individually timed LEDs that shows GPS-locked UTC from 1 us steps to seconds, for measuring camera exposure start, length and rolling-shutter delay.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://occultations.org/observing/recommended-equipment/iota-vti/",
+   "what": "Earlier time inserter withdrawn for lack of parts; successor serves analogue NTSC/PAL cameras only and needs an external GPS antenna"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rolling_shutter",
+   "what": "Rows exposed at different times"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+   "what": "Ordinary GNSS module time pulse accuracy 30 ns RMS"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlc5916.pdf",
+   "what": "Constant-current 8-channel LED sink driver class, 3-120 mA: shows the lower current limit of common drivers"
+  }
+ ],
+ "challenges": [
+  "led-matrix",
+  "fast-pulse",
+  "matrix-routing",
+  "rf-gnss",
+  "mechanical-constraint",
+  "mixed-signal"
+ ],
+ "distinct_because": "The LEDs are the timing output itself: optical edges across a 160 mm panel must hold 200 ns to UTC while currents span 100:1 and the pattern load must not pull the disciplined clock.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V, clean oscillator and GNSS rails, antenna bias",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "One hardware timebase drives all rows, with outputs re-registered or delay-matched so total skew plus LED rise stays below 200 ns",
+  "LEDs without slow phosphor: direct-emitting green, amber or red die",
+  "Per-row constant current adjustable about 100:1 (10:1 for rows 1 and 2) without PWM, with output and line capacitance considered at low current",
+  "Oscillator stable enough to coast 60 s within 10 us and measured against the 1 PPS, supplied separately from the LED current",
+  "Off-state ghosting suppressed if rows are driven as a matrix",
+  "Lock, leap-second validity and holdover age gate the whole display, not one indicator",
+  "Seconds code that is safe across a transition (Gray code, duplicate or guard pattern)",
+  "50 ohm antenna feed with bias, current limit and ESD protection, kept away from LED switching lines",
+  "Local energy storage so 1 MHz steps do not reach the USB supply or the oscillator rail",
+  "LED face free of other tall parts and stray indicator light, 90 mm between repeated rows"
+ ],
+ "traps": [
+  "White or phosphor-converted LEDs with afterglow of a microsecond or more",
+  "Daisy-chained serial LED drivers latched by a ripple of clocks, or firmware-timed steps with interrupt jitter",
+  "Common LED drivers bottom out at a few mA and cannot give the 100:1 range alone",
+  "Trusting the first time the receiver outputs before leap seconds are known",
+  "USB battery switching off at low load"
+ ],
+ "left_open": [
+  "logic device",
+  "LED drive scheme (individual or per-row matrix, since only one LED per row is lit)",
+  "LED colour and package",
+  "oscillator type",
+  "receiver module",
+  "seconds code format",
+  "how an invalid state looks",
+  "brightness control interface"
+ ],
+ "arithmetic": [
+  "LEDs: 6 x 20 + 3 x 20 = 180, plus 17 bits for 86,400 s (2^17 = 131,072) and a few status = about 200",
+  "20 LEDs across 160 mm = about 7.5 mm pitch; six rows plus three repeats fit in 120 mm with 90 mm between copies",
+  "Row 1 wrap: 20 x 1 us = 20 us; each row overlaps the next by a factor of two",
+  "200 ns is a fifth of the fastest step; 2 % of 100 us = 2 us for row 3, 20 us for row 4",
+  "Coast: 10 us - 1 us in 60 s = 0.15 ppm, feasible for a TCXO whose offset was learned while locked",
+  "Exposure example: 20 mA class LED at 1 cd from about 1 mm2 is 1e6 cd/m2; at f/2.8 about 9e4 lux on the sensor, 0.09 lux s in 1 us, visible against 0.8 lux s saturation at ISO 100",
+  "Current: 9 rows x 20 mA + about 12 code LEDs x 5 mA = 240 mA + logic 100 mA + GNSS and antenna 40 mA = 380 mA, under 500 mA",
+  "10 Ah x 3.7 V x 0.85 = 31 Wh; 0.5 A x 5 V x 6 h = 15 Wh",
+  "Slow edge at low current: 100 pF x 2 V / 0.2 mA = 1 us, inside the 2 us allowed for row 3; rows 1 and 2 stop at 2 mA, 100 ns"
+ ]
+}

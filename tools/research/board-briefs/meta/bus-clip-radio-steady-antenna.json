@@ -1,0 +1,70 @@
+{
+ "slug": "bus-clip-radio-steady-antenna",
+ "title": "Clip-on 2.4 GHz node that behaves the same on every machine",
+ "domain": "src-stackexchange",
+ "summary": "BLE node clipping onto a powered RS-485 bus, whose printed antenna must perform the same whatever ground and cable the bus adds.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/431557/pcb-ground-connection-for-shared-power-data-bus-system",
+   "what": "Origin, seen only through scout notes (page refused a direct fetch): shared-bus wireless device, noise both ways and antenna ground size worries"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/swra117",
+   "what": "Opened. 2.4 GHz inverted-F dongle: bandwidth about 250 MHz alone, about 100 MHz when plugged into a laptop; attached coax shifts resonance 5-10 MHz"
+  },
+  {
+   "url": "https://www.we-online.com/components/media/o863198v410%20ANR033_Ground_place_effects_on_Module_Antenna.pdf",
+   "what": "Opened. Monopole-type PCB antennas depend on the ground plane as the second radiating element; symmetrical dipoles do not"
+  }
+ ],
+ "challenges": [
+  "rf-2g4",
+  "antenna-pcb",
+  "emi-sensitive",
+  "long-cable",
+  "surge-esd",
+  "rs485-can"
+ ],
+ "distinct_because": "The unknown host ground is the hard part: RF separation of every bus conductor, while DC supply, ground and data stay common.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "9-15 V in; 3.3 V",
+ "max_current_A": 0.04,
+ "named_parts": [
+  "Nordic nRF52 family"
+ ],
+ "good_design_must": [
+  "All four bus conductors, ground included, given RF impedance at 2.4 GHz at the connector, or an antenna that does not use the board ground, or both",
+  "No copper path or strong capacitance bridging that RF barrier",
+  "Antenna at the end away from the connector with a proper keep-out and a tunable match",
+  "Cabled RF test access that can be separated from the antenna",
+  "Input filtering that keeps 200 mV of supply noise out of the radio rail, with a low-noise or well-filtered converter",
+  "Hot-plug, ESD and reverse protection at the clip; RS-485 transceiver high impedance when unpowered or in reset",
+  "Peak input current under 40 mA including start-up into the capacitors"
+ ],
+ "traps": [
+  "Filtering 12 V and data but leaving ground directly connected",
+  "Choke or ferrite with little impedance left at 2.4 GHz",
+  "Pre-certified module placed with its antenna over ground or next to the clip",
+  "Fixed bus termination on every node"
+ ],
+ "arithmetic": [
+  "Wavelength at 2.45 GHz is 122 mm, a quarter is 31 mm; a 50 x 25 mm board is itself a resonant-size ground and 3 m of cable is about 25 wavelengths",
+  "2400-2483.5 MHz needs 84 MHz bandwidth; the TI dongle has 250 MHz free and 100 MHz on a laptop, so a shift of a few tens of MHz spoils a narrow antenna",
+  "Radio about 6 mA at 3.3 V; RS-485 driver into 60 ohm about 30-35 mA at 3.3 V: 40 mA x 3.3 V = 132 mW, or 13 mA from 12 V through an 85 % buck and 17 mA from 9 V, under 40 mA; a linear regulator would sit at about 40 mA, on the limit",
+  "Clipped on backwards, 12 V and ground swap and so do A and B, so the input must block -15 V and the data pins sit up to 15 V below the node's own ground; the transceiver and its clamps must survive that"
+ ],
+ "length_band": "short",
+ "idea_id": "src-stackexchange-24",
+ "left_open": [
+  "RF decoupling method",
+  "antenna type",
+  "bare chip or module",
+  "converter type",
+  "RS-485 termination and biasing (not mentioned)",
+  "layers"
+ ],
+ "notes": "Bus voltage, data rate, cable length and size are chosen here as a plausible case; the source question left them open. nRF52832 and nRF52840 were in stock at JLCPCB."
+}

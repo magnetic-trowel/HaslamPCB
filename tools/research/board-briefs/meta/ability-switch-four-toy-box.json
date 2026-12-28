@@ -1,0 +1,67 @@
+{
+ "slug": "ability-switch-four-toy-box",
+ "title": "One switch, four toys: isolated ability-switch box",
+ "domain": "health-assistive",
+ "idea_id": "health-assistive-09",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Battery box that turns one accessibility switch into four mutually isolated, bidirectional low-resistance contacts with direct, latch and timed modes.",
+ "sources": [
+  {
+   "url": "https://github.com/makersmakingchange/Raindrop-Switch",
+   "what": "README opened: assistive switches work with standard switch-adapted toys, computer interfaces and gaming devices"
+  },
+  {
+   "url": "https://github.com/makersmakingchange/Interact-Switch",
+   "what": "README opened: low-force low-cost open assistive switch"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/AAA_battery",
+   "what": "Opened: alkaline AAA capacity 860-1200 mAh"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "isolation-signal",
+  "inductive-load",
+  "surge-esd",
+  "through-hole"
+ ],
+ "distinct_because": "Four floating bidirectional contacts must be held closed for hours on almost no energy, yet still open when the battery disappears.",
+ "size_class": "M",
+ "est_parts": 48,
+ "est_layers": 2,
+ "voltages": "2 x AAA, 1.8-3.2 V; contacts to 24 V DC either polarity",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Four outputs isolated from each other and from the battery circuit",
+  "Contacts block and conduct in both polarities at 24 V, 1 A continuous and 3 A surge, below 0.3 ohm including jack and copper",
+  "Average holding current about 0.3 mA per output or less with all four closed, so no continuously lit LED relay",
+  "Idle including knob reading near 20 uA or less, with the time knob powered only when read",
+  "A button held for hours adds only microamps",
+  "Outputs open on flat or removed cells, with stored energy sized for all four if bistable relays are used",
+  "Inductive clamp that works for either polarity and does not bridge separate outputs",
+  "ESD protection at the input and robust through-hole jacks"
+ ],
+ "traps": [
+  "LED-driven solid-state relays that empty the cells in weeks in latch mode",
+  "A single MOSFET per output, whose body diode turns on toys of reverse polarity",
+  "Latching relays that leave a toy running after the cells are removed",
+  "Common sleeve connection across the four output jacks"
+ ],
+ "left_open": [
+  "latching relays or isolated MOSFET pairs",
+  "logic or tiny microcontroller",
+  "how release energy is stored",
+  "boost supply or direct cell supply",
+  "low-battery indication",
+  "exact board size"
+ ],
+ "arithmetic": [
+  "10 months = 7300 h; 20 uA idle = 146 mAh",
+  "All four contacts close together even if only two toys are plugged in, and the two toys may run at different times: up to 200 school days x 2 h x 4 contacts = 1600 contact-hours, 800 if they run together. With about 650 mAh usable from an 860 mAh cell and 146 mAh idle, 500 mAh is left: about 0.3 mA per contact worst case, 0.6 mA if together",
+  "At 5 mA LED current even 800 contact-hours = 4000 mAh, several times what the cells hold",
+  "0.3 ohm x 1 A = 0.3 V, 10 % of a 3 V toy; 0.3 W while running"
+ ]
+}

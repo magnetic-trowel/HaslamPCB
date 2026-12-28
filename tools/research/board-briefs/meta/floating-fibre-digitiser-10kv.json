@@ -1,0 +1,65 @@
+{
+ "slug": "floating-fibre-digitiser-10kv",
+ "title": "Floating digitiser for a detector at 10 kV, read out over optical fibre",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-02",
+ "length_band": "long",
+ "summary": "Single-channel 16-bit 10 MS/s digitiser floating at 10 kV, streaming over an SFP fibre link within a 3 W budget.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13226932/fullTextXML",
+   "what": "Open isolated acquisition system for ion mobility: 85.3 dBFS SNR at 1 MHz, up to 87.5 dB, 12.5 MS/s, tested to 13 kV, 3 W isolated supply, SFP+ link, FPGA on the grounded board"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "isolation-signal",
+  "fpga-bga",
+  "mixed-signal",
+  "emi-sensitive"
+ ],
+ "distinct_because": "A 14-bit-class sampler whose noise is threatened by common-mode current from its own isolated feed, with a gigabit optical transmitter and logic in the same 3 W shield box.",
+ "size_class": "L",
+ "est_parts": 200,
+ "est_layers": 6,
+ "voltages": "9-16 V in; low-noise analogue rails, 3.3 V SFP, FPGA core and I/O",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Total input-referred noise and distortion near 35 uV rms, with driver, reference and filter budgeted together",
+  "Sampling clock from a clean oscillator direct to the converter, not through FPGA fabric or its PLL",
+  "Sample timebase within about 5 ppm for 20 ms records, by oscillator accuracy or by locking to the ground side",
+  "Common-mode filtering at the power entry and a defined path so converter current avoids the signal reference",
+  "Switching frequencies chosen or synchronised with spurs in the DC-2.5 MHz band in mind, post-regulated analogue rails",
+  "Itemised power budget under 3 W including converter losses and a 1 W SFP",
+  "SFP cage with correct supply filtering, 100 ohm differential pairs, monitoring",
+  "Watchdog or supervisor recovery, input and supply clamps, no latch-up after reference transients",
+  "SMAs on one short edge, fibre and power on the other; heat path to the box; height under 25 mm"
+ ],
+ "traps": [
+  "Clock taken from an FPGA output: 20 ps jitter limits a 1 MHz sine to 78 dB",
+  "Input screen bonded so the feed's common-mode current crosses the ADC reference",
+  "Ignoring SFP and FPGA start-up current on a 3 W source",
+  "LTC2387 or similar assumed in stock at the assembler"
+ ],
+ "left_open": [
+  "ADC and driver",
+  "FPGA family, with or without hard transceivers",
+  "Line rate and framing",
+  "Trigger over main link or separate receiver",
+  "Rail tree",
+  "Remote gateware update",
+  "Local oscillator, or a timebase recovered from the fibre and cleaned up"
+ ],
+ "arithmetic": [
+  "2 Vpp full scale = 0.707 V rms; 84 dB down = 44.6 uV, 86 dB = 35.4 uV; LSB = 2/65536 = 30.5 uV",
+  "16 b x 10 MS/s = 160 Mb/s; 8b/10b = 200 Mb/s plus framing, idle-filled to at least 500 Mb/s",
+  "Jitter SNR at 1 MHz: 1 ps gives 104 dB, 20 ps gives 78 dB",
+  "1 sample in 20 ms = 100 ns / 20 ms = 5 ppm",
+  "Power estimate: SFP 1.0, FPGA 0.6, ADC 0.15-0.3, driver 0.1, clock 0.1, misc 0.1 = 2.1-2.2 W; at 85 % conversion 2.6 W of 3 W",
+  "JLC search: AD7626 (16 bit, 10 MS/s, 91 dB) 224 in stock, LTC2387-16 none; LFE5U-25F BGA256 728 in stock, but that variant has no hard transceivers, so it would have to run the link from ordinary LVDS I/O near the 500 Mbit/s end; otherwise a transceiver part (LFE5UM class) is needed. This is why the rate was reduced from 12.5 to 10 MS/s",
+  "Supply 3 W at 9 V = 0.33 A"
+ ]
+}

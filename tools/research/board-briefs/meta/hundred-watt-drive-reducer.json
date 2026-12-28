@@ -1,0 +1,75 @@
+{
+ "slug": "hundred-watt-drive-reducer",
+ "title": "100 W in, 1 W out: drive reducer for an LDMOS amplifier",
+ "domain": "rf-transmit",
+ "idea_id": "rf-transmit-20",
+ "length_band": "short",
+ "summary": "In-line 20 dB, 100 W HF pad with output limiter, sequenced receive bypass and over-temperature protection ahead of a 1 W-drive amplifier.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://pa0nhc.nl/A600/problems.htm",
+   "what": "builder's experience: amplifier reliable only at 1 W drive or less, 20 dB 100 W attenuator for a 100 W radio, hard gate clamp"
+  },
+  {
+   "url": "https://qrpblog.com/2019/12/a600-v2-0-amplifier-module-changes-and-improvements/",
+   "what": "slot for a flange-mount 100 W 20 dB attenuator on the heatsink, for 100 W radios"
+  },
+  {
+   "url": "https://www.spectrumcontrol.com/datasheet/TPA100.pdf",
+   "what": "100 W 20 dB chip attenuator: +/-0.5 dB, 1.25:1 to 200 MHz, mounting surface limit 100 C, beryllia"
+  },
+  {
+   "url": "https://www.rf-microwave.com/resources/products_attachments/5a4386c8f1944.pdf",
+   "what": "H100NA20X4: 100 W, 20 dB flange attenuator on aluminium nitride, derating and lead stress-relief mounting"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "thermal",
+  "thermal-isolation",
+  "safety-interlock"
+ ],
+ "distinct_because": "A 20 dB pad with a bypass around it: sequencing, open-contact leakage and a load that keeps heating after the amplifier is released.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "13.8 V in; 100 V peak RF at input (141 V in overshoot), 10 V peak out",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "De-energised relays leave the pad in line and the amplifier unkeyed",
+  "Amplifier key passed only after pad-in position is confirmed or safely timed, within about 10 ms so the amplifier's own 5 ms fits before RF",
+  "Bypass broken at both ends, or otherwise isolated, so leakage at 54 MHz is far below the 20 dB pad",
+  "Limiter with low junction capacitance and bias or stacking that conducts little at 10 V peak but holds 14 V peak with a 28 V open-circuit source",
+  "Temperature sensed at the attenuator flange with a trip below its 100 C surface limit",
+  "Over-temperature sequence: release amplifier key first, allow its relays to drop, then unload the pad, with hysteresis; 100 W must never reach the input while the amplifier is keyed",
+  "Relays rated for 1.4 A rms at 100 W and 2 A rms in overshoot, not hot-switched in normal use",
+  "Attenuator leads with strain relief and clear board cut-out for direct flange contact to the heatsink"
+ ],
+ "traps": [
+  "RF-sensed changeover alone, which passes the first 100 W through the bypass to the amplifier",
+  "Unkeying the amplifier and leaving 100 W in an overheated pad",
+  "Single open relay contact in parallel with 20 dB of loss",
+  "Clamp set so close to 10 V that it makes harmonics when cold or hot",
+  "Assuming the pad is exactly 20 dB: the aluminium nitride part found is specified +/-1 dB",
+  "Limiter left across the through path in bypass: transmitting without the key line then puts 100 V peak on it"
+ ],
+ "left_open": [
+  "limiter circuit",
+  "relay type and count",
+  "how the pad is unloaded when hot",
+  "logic or small controller",
+  "RF sensing, if any",
+  "trip temperature"
+ ],
+ "arithmetic": [
+  "100 W in 50 ohm: 100 V peak, 1.41 A rms; 200 W: 141 V peak, 2 A rms",
+  "1 W = 10.0 V peak; 2 W = 14.1 V peak",
+  "200 W overshoot after 20 dB = 2 W, 14.1 V peak matched, 28 V peak open circuit",
+  "99 W x 50 % duty = 50 W, x 0.7 = 35 C rise, 70 C heatsink at 35 C; continuous 69 C rise, 104 C, beyond the 100 C mounting limit",
+  "1 pF at 54 MHz = 2.95 kohm; 100 V peak drives 34 mA into 25 ohm = 0.85 V in quadrature with 10 V, 0.03 dB; 3 pF gives about 0.27 dB, over half the flatness allowance",
+  "Sequencing: 15 ms less 5 ms for the amplifier leaves 10 ms for the pad relays and their check",
+  "A 19 dB pad at 100 W gives 1.26 W, 11.2 V peak, still under the 14 V limit"
+ ]
+}

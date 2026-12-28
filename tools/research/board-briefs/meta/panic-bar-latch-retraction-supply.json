@@ -1,0 +1,67 @@
+{
+ "slug": "panic-bar-latch-retraction-supply",
+ "title": "Power board for electric latch retraction on a pair of doors",
+ "domain": "src-small-business",
+ "idea_id": "src-small-business-02",
+ "length_band": "medium",
+ "audience": "professional",
+ "summary": "Two-door panic-bar controller that delivers sequenced 15 A battery-fed latch pulls, holds at 5 V, charges a 24 V lead-acid pair and drops the doors in hardware on fire alarm.",
+ "sources": [
+  {
+   "url": "https://www.altronix.com/products/STRIKEIT1",
+   "what": "Opened: 15 A for 300 ms, 5 V hold at 0.74 A total, 100 ms pulse, auxiliary outputs, 650 mA lead-acid charging, temperature range"
+  },
+  {
+   "url": "https://www.altronix.com/library/pdf/installation_instructions/StrikeIt1.pdf",
+   "what": "Opened: 0.25 ohm wiring limit and distance by gauge, sequential mode, fire input modes, output diagnostics, 20 V minimum"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "inductive-load",
+  "battery-charging",
+  "safety-interlock",
+  "power-buck",
+  "surge-esd"
+ ],
+ "distinct_because": "The same output must deliver a 15 A battery pulse, hand over to a 5 V hold without a dip, and discharge quickly on a hardware fire input, all while sensitive loads share the source.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "24 V DC in; 21-27.6 V battery; 12 V, 5 V, logic rail",
+ "max_current_A": 15,
+ "named_parts": [],
+ "good_design_must": [
+  "Battery-to-door path of about 33 milliohm or less including fuse, return and terminals, sized for 15 A pulses",
+  "Charger that boosts or otherwise exceeds 24 V, temperature-compensated float near 27.3 V, limited to 650 mA",
+  "Hold converter that takes over without a dip and is protected from being back-fed by the 24 V pull",
+  "Fire input drops both pull and hold switches in hardware, latches out until a new request, and is fail-safe on open wire",
+  "Defined discharge of output capacitance and coil energy within 50 ms",
+  "Fast short-circuit protection on each door plus battery fuse and reverse-battery protection",
+  "12 V reader rail rides through the pulse; firmware interlock against overlapping pulls",
+  "Low-voltage battery cutoff, and battery check before a pull with trouble contact"
+ ],
+ "traps": [
+  "Trying to source the pulse from the 2 A supply, or from capacitors, which would need about 1 F",
+  "A single flyback diode that keeps the latch held after release",
+  "Hold converter output capacitors or body diodes exposed to 24 V",
+  "Charging a 24 V battery straight from a 24 V supply"
+ ],
+ "left_open": [
+  "charger topology",
+  "high-side or other switch arrangement",
+  "hold regulator approach",
+  "MCU or logic",
+  "power path between supply and battery",
+  "diagnostic method",
+  "how settings are made",
+  "board size"
+ ],
+ "arithmetic": [
+  "24 V x 15 A x 0.3 s = 108 J; capacitor-only with 4 V droop: 15 x 0.3 / 4 = 1.1 F",
+  "15 A x 0.25 ohm = 3.75 V in the wiring; 0.5 V / 15 A = 33 mohm on the board",
+  "Mains load: reader 6 W, hold 2 x 0.37 A x 5 V = 3.7 W, charging 0.65 A x 27.6 V = 18 W, logic 1 W; about 29 W, 33 W at 88 %, inside 48 W",
+  "Backup: (6 + 3.7) / 0.85 + 1 = 12.4 W, 0.52 A at 24 V; 4 h = 2.1 Ah of 7 Ah",
+  "120 pulls per hour x 4.5 A s = 540 A s = 0.15 Ah, replaced by 0.65 A charging"
+ ]
+}

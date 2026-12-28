@@ -1,0 +1,75 @@
+{
+ "slug": "dynamo-charger-steerer-tube",
+ "title": "Phone charger that runs off the front hub and fits in the fork",
+ "domain": "bike-micromob",
+ "idea_id": "bike-micromob-02",
+ "length_band": "terse",
+ "summary": "Hub dynamo to buffered 5 V 1.5 A USB-C charger with speed-tracking input, sized to sit in a fork steerer.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Hub_dynamo",
+   "what": "3 W at 6 V class; one hub drives two 6 V lamps in series above about 19 km/h; about 65% efficient at 15 km/h"
+  },
+  {
+   "url": "https://www.sheldonbrown.com/dynohubs.html",
+   "what": "Low-voltage AC hub output, rectifier loss matters, voltage rises when riding fast"
+  },
+  {
+   "url": "https://nabendynamo.de/wp-content/uploads/2018/05/SON_Brochure_HubDynamos.pdf",
+   "what": "3 W reached at about 15 km/h; the hub gives significantly more than 3 W at high speed with a capable charger"
+  },
+  {
+   "url": "https://www.cyclingabout.com/son-29-s-dynamo-hub-lab-test/",
+   "what": "Lab test, 0-30 km/h: one 6 V 3 W class hub gives about 4 W at 11 km/h and over 6 W by 15 km/h with a good charger; output depends strongly on the charger"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "power-buckboost",
+  "battery-charging",
+  "surge-esd",
+  "mechanical-constraint",
+  "harsh-environment"
+ ],
+ "distinct_because": "The source is an inductive, speed-dependent AC generator at tens of hertz whose best load voltage moves over roughly a 5:1 range and whose unloaded voltage is far above its working voltage.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "3-80 V peak AC in; 3.0-4.2 V cell; 5 V out",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Survive sustained (not transient) open-circuit input of 80 V peak with margin, or limit it by a method whose heat is accounted for",
+  "Track the best input voltage as speed changes rather than clamp near 6 V",
+  "Use a low-loss rectifier so 1 W reaches the cell at 10 km/h",
+  "Provide storage and a tracking loop suited to 50 Hz-class rectified ripple",
+  "Give the cell undervoltage cutoff with restart hysteresis, over-current protection and a cold-charge inhibit based on cell temperature",
+  "Advertise 1.5 A correctly on USB-C CC pins and hold 5 V through input loss",
+  "Fit a board within 20 x 90 mm with component height that clears a 24 mm bore"
+ ],
+ "traps": [
+  "Using a transient suppressor alone for an overvoltage lasting minutes",
+  "Choosing a 28 V-class charger input",
+  "Placing tall capacitors near the board edge where the round bore leaves about 6 mm",
+  "Letting the output hiccup at low cell voltage, the very fault complained about"
+ ],
+ "left_open": [
+  "Tracking method and whether an MCU is used",
+  "Overvoltage strategy: rated parts, disconnect or shorting the hub",
+  "Coil inductance compensation",
+  "Status indication",
+  "Cell protection location",
+  "How the hub is switched between lamp and charger (off this board)"
+ ],
+ "arithmetic": [
+  "Estimated source model fitted to 6 V 0.5 A at 15 km/h, 26 Hz: about 0.1 H, 2.5 ohm, EMF 10.8 V rms, proportional to speed",
+  "Resistive matched limit: 1.9 W at 10, 4.2 W at 20, 6.6 W at 30, 11 W at 50 km/h; held at 6 V: 3.4 W at 20 and 3.9 W at 50 km/h",
+  "Targets: 1 W of 1.9 W is 53%; 4.5 W of 6.6 W is 68%",
+  "Open circuit at 80 km/h: 57.6 V rms, 81 V peak",
+  "Frequency: 13 cycles per turn, 2.1 m tyre, 15 km/h gives 25.8 Hz",
+  "Output 7.5 W; 10.8 Wh cell at 90% lasts about 1.3 h with no riding",
+  "Bore: 20 mm wide on the diameter of 24 mm leaves 6.6 mm at each edge",
+  "Best DC-side load voltage scales with speed: about 5 V rms at 10 km/h, 24 V rms at 50 km/h"
+ ]
+}

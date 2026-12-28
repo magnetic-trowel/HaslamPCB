@@ -1,0 +1,76 @@
+{
+ "slug": "tool-crib-caliper-carriage",
+ "title": "Replacement electronics for shop calipers that kill their batteries",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-06",
+ "length_band": "short",
+ "summary": "Retrofit caliper carriage board that is itself the capacitive encoder, drives a segment LCD and runs a year from one 1.5 V button cell.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/08/13/tearing-down-a-cheap-digital-caliper/",
+   "what": "Opened: teardown, T-pattern strip, cells dying within days to months, off button that only blanks the display"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Calipers",
+   "what": "Opened: 56 emitter plates, 8 phases, T pitch slightly under 8 emitter pitches, 0.01 mm resolution and accuracy figures"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Button_cell",
+   "what": "Opened: 150 mAh alkaline and 200 mAh silver to 0.9 V, 3-15 ohm internal resistance"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/msp430fr4133.pdf",
+   "what": "Opened: example MCU with LCD driver, about 1.25 uA in LPM3 with LCD on, 1.8 V minimum supply; shows feasibility"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "high-impedance",
+  "sensor-placement",
+  "mechanical-constraint",
+  "double-sided",
+  "display-interface"
+ ],
+ "distinct_because": "The board's own underside copper is the position sensor, so sensing geometry, single-sided assembly and a microamp budget from a 1.5 V cell all compete.",
+ "size_class": "M",
+ "est_parts": 42,
+ "est_layers": 4,
+ "voltages": "1.2-1.55 V cell; about 3 V boosted rail",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Etch a multi-phase emitter array and a long receiver plate matched to the 5.08 mm T pitch on the underside",
+  "Keep all parts, through-hole tails and exposed solder off the underside",
+  "Shield the receiver plate and its input from LCD drive and from hand capacitance",
+  "Include boost-converter quiescent current and efficiency in the 8 uA sleep budget",
+  "Buffer converter and MCU pulses so 15 ohm cell resistance does not brown out the rail",
+  "Sample at more than 200 positions/s while awake so half a pitch is never skipped",
+  "Detect loss of position after sleep and flag the zero as invalid",
+  "Choose glass, holder and buttons that sum to under 7 mm"
+ ],
+ "traps": [
+  "Running a 1.8 V MCU straight from the cell",
+  "Through-hole battery holder or LCD pins protruding into the sensing face",
+  "Slow wake polling that silently miscounts pitches",
+  "LCD waveforms synchronous with the capacitive sampling"
+ ],
+ "left_open": [
+  "Microcontroller and boost",
+  "Emitter count, phase drive and demodulation",
+  "LCD glass and its connection",
+  "Wake method",
+  "Layer count",
+  "stock or custom glass, if no stock part has sign, five digits and unit marks in the space"
+ ],
+ "arithmetic": [
+  "Asleep 23.67 h*8 uA + awake 0.33 h*200 uA averages 10.7 uA; 94 mAh/year against 150 mAh nominal, room for the 1.2 V cut-off",
+  "0.01 mm of 5.08 mm is 1/508 cycle, about 9 bits of interpolation",
+  "0.5 m/s over half a pitch (2.54 mm) gives 197 samples/s minimum",
+  "A 0.6 x 6 mm plate at 0.15 mm in air is 0.21 pF; seven in parallel 1.5 pF, so 1/508 cycle is of order 10 fF or less",
+  "Sleep: 1.25 uA at 3 V reflects to roughly 3-4 uA at 1.3 V and 75-80 % efficiency, leaving 4 uA for boost and motion checks",
+  "T pitch, crossbar and stem sizes are the customer's measurements in the text, assumed plausible for this caliper type and not confirmed by an opened source",
+  "If 20 minutes of measuring were split into ten sessions with 5 minute idle tails, awake time would be 70 min and use about 150 mAh/year, so the text says 20 minutes awake",
+  "LR44 is 5.4 mm thick; with a snap-type contact and a 0.8 mm board about 6.5 mm, tight but inside 7 mm"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "tool-pack-usb-c-two-way-dock",
+ "title": "USB-C dock for 18 V tool batteries, both directions",
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-09",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Slide-on dock that charges a 5-cell tool pack from a USB-C supply and delivers up to 65 W back out of the same port.",
+ "sources": [
+  {
+   "url": "https://conversation.sevarg.net/t/dewalt-20v-max-3-0ah-battery-pack-teardown-analysis/167",
+   "what": "Opened: C1-C4 are cell taps, 10k thermistor goes to the positive terminal, over-discharge protection is in the tool and the pack cannot shut off, users wanting laptop-to-pack use"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25730.pdf",
+   "what": "Opened: 1-5 cell bidirectional buck-boost charger with 3-24 V reverse output exists"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25756e.pdf",
+   "what": "Opened: 1-7 cell bidirectional buck-boost controller, alternative class of part"
+  },
+  {
+   "url": "https://hackaday.com/2023/01/01/use-usb-c-chargers-to-top-up-li-ion-packs-with-this-hack/",
+   "what": "Opened: people charge Li-ion packs directly from USB-C PPS supplies"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "battery-charging",
+  "power-buckboost",
+  "high-current",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Bidirectional conversion straddles the pack voltage while the board also supplies the cell protection that this kind of pack lacks.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "15-21 V pack; 5-20 V USB-C; 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [
+  "DeWalt 20V Max pack interface (mating gear)"
+ ],
+ "good_design_must": [
+  "Four-switch buck-boost or equivalent working in both directions through the 20 V crossover",
+  "Dual-role PD control with cable e-marker check before offering over 3 A, and input current held to the negotiated contract",
+  "Fuse rated to interrupt the pack fault current, placed where the pack leads land on the board",
+  "Reverse-connection protection and inrush/bounce control on the pack side",
+  "Per-cell measurement with independent cut-off at both ends, and tap inputs protected against shorts",
+  "Thermistor circuit that works referenced to the positive terminal",
+  "Idle leakage of converter, dividers and taps totalling under 50 uA",
+  "Cold start from USB VBUS when the pack is below cut-off, and a heat path for about 5 W"
+ ],
+ "traps": [
+  "Assuming the pack has its own undervoltage protection",
+  "Always-on cell dividers draining and unbalancing the pack",
+  "Reading the thermistor as if it returned to pack minus",
+  "Drawing 3 A charge from a supply that cannot deliver it near full pack voltage"
+ ],
+ "left_open": [
+  "converter and PD controller parts",
+  "whether an MCU is used",
+  "switching frequency",
+  "cell monitor method",
+  "charge current choice for 2 Ah packs",
+  "how heat leaves the case",
+  "what to do with cells found far below 3.0 V (precharge or refuse)",
+  "solder points and strain relief for the contact leads"
+ ],
+ "arithmetic": [
+  "65 W / 20 V = 3.25 A, above the 3 A limit of an unmarked cable (60 W)",
+  "65 W / 0.93 = 69.9 W; at 15 V that is 4.7 A; loss 4.9 W",
+  "3 A x 21 V / 0.93 = 67.7 W, so a 65 W supply must fold back slightly near full charge",
+  "5 Ah / 3 A = 1.7 h plus taper = about 2 h",
+  "50 uA x 8760 h = 0.44 Ah per year",
+  "30 W x 0.93 / 18 V = 1.55 A charge from a phone brick"
+ ]
+}

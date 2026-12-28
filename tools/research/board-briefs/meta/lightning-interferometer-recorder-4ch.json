@@ -1,0 +1,80 @@
+{
+ "slug": "lightning-interferometer-recorder-4ch",
+ "title": "Four-channel VHF recorder for lightning interferometry",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-06",
+ "length_band": "long",
+ "audience": "lab",
+ "summary": "Battery-powered four-channel 16-bit 180 MS/s recorder with a multi-gigabyte pre-trigger ring, GNSS time and Ethernet offload for VHF lightning interferometry.",
+ "sources": [
+  {
+   "url": "https://www.vaisala.com/sites/default/files/documents/Broadband%20VHF%20Interferometry%20withing%20the%20Kennedy%20Space%20Center_M.A.%20Stanley%20et%20al.pdf",
+   "what": "Opened: three flat-plate VHF antennas (15-87 MHz) plus fast antenna, 180 MHz 16-bit, ~100 m baselines, PC acquisition, 0.3/0.5 s pre/post trigger, over 50,000 locations per flash"
+  },
+  {
+   "url": "https://vitrek.com/gage/whitepapers/gage-whitepaper-ground-breaking-lightning-study-uses-gage-razor-express-high-speed-digitizer/",
+   "what": "Search result only (page blocked): commercial four-channel 16-bit digitizer card used for this job"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads42lb69.pdf",
+   "what": "Opened: dual 16-bit 250 MSPS ADC, about 73-75 dBFS SNR, 820 mW per channel; shows the noise and power targets are reachable"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "ddr",
+  "fpga-bga",
+  "emi-sensitive",
+  "surge-esd",
+  "clock-jitter"
+ ],
+ "distinct_because": "A never-idle multi-gigabyte memory stream shares a board with 20-80 MHz inputs, where correlated self-noise appears as a false source and FM broadcast folds into the band edge.",
+ "size_class": "XL",
+ "est_parts": 480,
+ "est_layers": 8,
+ "voltages": "10.5-15 V in; rails about 5, 3.3, 2.5, 1.8, 1.35/1.5, 1.0 V",
+ "max_current_A": 5,
+ "named_parts": [
+  "AMD FPGA (family preference)"
+ ],
+ "good_design_must": [
+  "Four simultaneously sampled 16-bit channels of at least 180 MS/s from one low-jitter clock (about 0.3 ps rms) not routed through the FPGA",
+  "At least 2.88 GB usable RAM with sustained bandwidth comfortably above 1.6 GB/s and correct DDR topology, termination and reference",
+  "Steep, matched, temperature-stable anti-alias filters meeting 40 dB at 101 MHz and 60 dB from 118 MHz",
+  "Input gain and noise budget giving 1 Vpp full scale and at most 10 nV/rtHz referred to input",
+  "Fast low-capacitance surge protection with series energy limiting on all three VHF inputs, plus trigger and GNSS ports",
+  "Field-change channel scaled from +/-5 V at 1 kohm or more, with response to 100 Hz",
+  "Supply filtering, synchronised or well-placed switching frequencies and partitioning that keep common noise out of all channels (below 1 % correlation)",
+  "GNSS 1PPS captured in the sampling clock domain; GNSS antenna bias current limited",
+  "Fanless conduction path to the case for the FPGA and converters; under 25 W"
+ ],
+ "traps": [
+  "Memory of only 2 GB, which cannot hold a frozen record and capture the next",
+  "Filter designed for 80 MHz pass with no thought to FM and airband images",
+  "Clamps whose capacitance or nonlinearity ruins 80 MHz response",
+  "Taking the ADC clock from an FPGA PLL"
+ ],
+ "left_open": [
+  "converter choice and channel split",
+  "soldered DDR3 or SODIMM",
+  "filter order and whether to stop at 72 MHz",
+  "clock source",
+  "supply architecture",
+  "FPGA size",
+  "GNSS module",
+  "VHF and field-input connector type",
+  "board size"
+ ],
+ "arithmetic": [
+  "4 x 180e6 x 2 B = 1.44 GB/s; one second = 1.44 GB; two records = 2.88 GB",
+  "GbE about 110 MB/s: 1.44 GB in 13 s; total memory traffic 1.44 + 0.11 = 1.55 GB/s, 49 % of a 32-bit DDR3-800 bus (3.2 GB/s)",
+  "Aliases about 180 MHz: 90-108 -> 90-72 MHz; 101 -> 79; 118-137 -> 62-43 MHz",
+  "Jitter 0.3 ps at 80 MHz gives 76.4 dB SNR",
+  "1 Vpp = 0.354 V rms; 10 nV/rtHz over 60 MHz = 77 uV, 73.2 dB; a 75 dBFS converter alone is about 6.7 nV/rtHz at that scale",
+  "50 ps is 15 mm of path; over 40 m that is 0.37 mrad or 0.02 degree",
+  "50 Ah x 12 V = 600 Wh / 25 W = 24 h; 25 W / 10.5 V = 2.4 A",
+  "Power estimate: converters 3.3 W, FPGA 5, memory 2-3, clock and amplifiers 3, Ethernet and GNSS 1, conversion loss 3: about 18 W",
+  "A -95 dBFS line common to two channels against a -73 dBFS noise floor gives 0.7 % correlation; the statistical floor over 1 s and 60 MHz is about 0.01 %, so 1 % is measurable and consistent with the line limit"
+ ],
+ "notes": "High-speed 16-bit converters (ADS42LB69, AD9652, LTC2107, AD9467) showed zero stock at JLCPCB; the brief lets the customer buy them separately. Artix-7 parts are stocked. JLCPCB makes 8 layers; 6 may be tight."
+}
