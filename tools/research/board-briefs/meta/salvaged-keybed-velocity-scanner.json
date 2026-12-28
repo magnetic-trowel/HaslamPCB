@@ -1,0 +1,81 @@
+{
+ "slug": "salvaged-keybed-velocity-scanner",
+ "title": "MIDI board for keybeds pulled out of dead stage pianos",
+ "domain": "audio-digital",
+ "summary": "Universal scanner that turns salvaged two-contact 88-key diode-matrix keybeds into a USB and DIN MIDI keyboard, with any of 40 ribbon lines able to drive or sense.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/oxesoft/keyboardscanner",
+   "what": "Opened README and source. Velocity gap 2-20 ms, 7 kHz scan reached, a settling delay in the scan code"
+  },
+  {
+   "url": "https://github.com/oxesoft/keyboardscanner/tree/master/models",
+   "what": "Opened model files: Kurzweil SP76II (all 152 diodes reversed by hand, 16 x 20), Fatar TP40 on two 20-pin connectors, GEM pRP8 on two 20-pin connectors, M-Audio and Yamaha matrices"
+  },
+  {
+   "url": "https://doepfer.de/DIY/MKE_keyboards.htm",
+   "what": "Opened. Fatar beds use Micromatch connectors with 16 or 20 way ribbons, two diode polarities, first contact BR and second MK"
+  },
+  {
+   "url": "https://groupdiy.com/threads/fatar-88-key-connector-pinout.7012",
+   "what": "Search result only: 88-key Fatar with two 20-pin Micromatch connectors"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "dense-connector-pinout",
+  "surge-esd",
+  "usb-fs",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Every matrix line must be both a fast driver and a receiver under firmware control, over long capacitive ribbons, so row/column direction and diode polarity stop being board variants.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "5 V USB in; 3.3 V logic; matrix at 3.3 V or 5 V",
+ "max_current_A": 0.25,
+ "named_parts": [
+  "Micro-MaTch 20-way (mates with keybed ribbon)",
+  "2x10 2.54 mm box header",
+  "5-pin DIN"
+ ],
+ "good_design_must": [
+  "All 40 lines bidirectional with rows/columns and diode polarity set in firmware",
+  "Each line returns to rest inside its time slot with ribbon plus protection capacitance, while a contact of a few kilohms still gives a valid logic level (for example active discharge between slots plus a moderate pull)",
+  "Full scan of up to 22 driven lines in 100 us, or the two halves driven in parallel, with port-wide or hardware-assisted reads",
+  "Per-line current limiting so contending drivers and a reversed ribbon are harmless",
+  "Low-capacitance or series-resistor protection on matrix lines; real ESD protection on USB and pedal jacks",
+  "Expression input tolerates swapped tip/ring and a mono plug shorting the supply to sleeve",
+  "MIDI OUT with standard current-loop resistors for the chosen supply; USB-C sink CC resistors",
+  "USB, DIN and jacks on one long edge, left and right ribbon connectors at opposite ends of the other"
+ ],
+ "traps": [
+  "Weak internal pull-ups giving microsecond tails and ghost notes",
+  "Fixed row and column direction, or jumpers for diode polarity",
+  "Heavy ESD capacitance on 40 lines",
+  "Expression supply shorted by a mono plug",
+  "Pull resistors made so strong that a worn few-kilohm contact never crosses the logic threshold"
+ ],
+ "length_band": "medium",
+ "idea_id": "audio-digital-16",
+ "left_open": [
+  "processor",
+  "direct GPIO or expanders/shift registers",
+  "matrix voltage",
+  "line protection",
+  "setup file format",
+  "exact scan order"
+ ],
+ "arithmetic": [
+  "88 x 2 = 176 contacts = 8 x 22",
+  "100 us / 2 ms = 5 % timing resolution; 10,000 scans/s",
+  "22 lines in 100 us = 4.5 us per line; 8 lines (both halves together) = 12.5 us",
+  "10 kohm x 300 pF = 3 us time constant, 5 tau = 15 us, too slow for a 4.5 us slot; 1 kohm gives 1.5 us for 5 tau",
+  "Fatar TP40: 8 + 10 lines left and 8 + 12 right = 38 of 40; Kurzweil 16 x 20 = 36; Keystation 22 + 17 = 39",
+  "DIN: 3 bytes x 10 bits / 31250 = 0.96 ms per note, so the 2 ms limit is stated for USB",
+  "Jacks edge: USB 10 + DIN 21 + two jacks 2 x 17 = 65 mm on 160 mm",
+  "Level conflict: at 3.3 V less a 0.6 V diode, a 3 kohm contact into a 1 kohm pull gives only 0.7 V, into 10 kohm 2.1 V; so a strong pull alone fails, and active discharge or a low-threshold receiver is needed"
+ ],
+ "notes": "DIN socket, 6.35 mm jacks and box headers are likely hand soldered. JLCPCB lists a 20-way Micro-MaTch style socket (DS1015-06-20R6SR, C19271719, about 960 in stock). Ribbon length, contact resistance of a few kilohm and size limits are engineering assumptions. The idea's isolation tag was dropped: only MIDI OUT is present, whose opto sits in the receiver."
+}

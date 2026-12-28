@@ -1,0 +1,80 @@
+{
+ "slug": "glass-trackpad-piezo-click",
+ "title": "Glass trackpad that clicks without moving",
+ "domain": "input-devices",
+ "summary": "Laptop trackpad PCB with mutual-capacitance grid, four strain-gauge corners and 200 Vpp piezo click over USB HID.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv2667.pdf",
+   "what": "Opened: example piezo driver, 100 nF at 200 Vpp 300 Hz, 105 V boost, 2 ms start-up, 400 mA average at 47 nF 300 Hz"
+  },
+  {
+   "url": "https://hackaday.com/2026/12/05/thats-not-my-forearm-its-my-trackpad/",
+   "what": "Opened: reader comments on trackpad click feel and rocking pads"
+  },
+  {
+   "url": "https://www.prweb.com/releases/boreas-2nd-gen-piezo-haptic-trackpad-module-delivers-premium-quality-touch-to-mid-tier-laptops-887917693.html",
+   "what": "Search result only: commercial piezo trackpad modules 2.4 mm thick, click force range 20-600 gf"
+  },
+  {
+   "url": "https://pages.boreas.ca/blog/piezo-haptics/piezo-vs-lra-haptic-computer-trackpads-which-technology-should-you-select",
+   "what": "Search result only: piezo trackpad response under 5 ms, module thickness 1.8-3 mm"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "microvolt",
+  "matrix-routing",
+  "mechanical-constraint",
+  "mixed-signal",
+  "sensor-placement"
+ ],
+ "distinct_because": "The PCB is itself the touch sensor, and a 200 V kick, microvolt bridges and sub-picofarad sensing must work in the same milliseconds within 1.2 mm of component height.",
+ "size_class": "M",
+ "est_parts": 100,
+ "est_layers": 4,
+ "voltages": "5 V USB in; 3.3 V; about 105 V boost, 200 Vpp differential",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Top face holds electrodes only; every component on the underside at 1.2 mm or lower, including the boost inductor and flex connector",
+  "Electrode layer shielded from underside switching and high-voltage nodes",
+  "Four bridge channels sampled fast enough for a new force value each 1 ms, ratiometric to bridge excitation",
+  "Piezo drive differential up to 200 Vpp into 80 nF total with clearances for about 105 V per line and a bleed path",
+  "Touch and force sampling timed or blanked around the click, controlled by one processor or a sync line",
+  "Peak draw during a click below 500 mA from USB; bridges, boost and touch scan powered down in suspend with touch wake",
+  "USB full-speed pair and connector on the long rear edge",
+  "Programming access from the underside or through the flex"
+ ],
+ "traps": [
+  "The kick reads as force and retriggers the click",
+  "A normal 2-4 mm tall boost inductor breaks the height limit",
+  "Four 350 ohm bridges left powered draw 38 mA, far above USB suspend current",
+  "Boost and piezo traces routed directly beneath receive electrodes"
+ ],
+ "length_band": "medium",
+ "idea_id": "input-devices-11",
+ "left_open": [
+  "touch controller or MCU-based sensing",
+  "electrode pattern and pitch",
+  "ADC and amplifier",
+  "integrated or discrete piezo driver",
+  "processor",
+  "blanking or synchronising strategy",
+  "layer count",
+  "flex cable pitch and pinout",
+  "exact outline inside 126 x 82 mm"
+ ],
+ "arithmetic": [
+  "Height: 0.7+0.1+0.8+1.2 = 2.8 mm, inside 3 mm",
+  "Bridge: 1 mV/V x 3.3 V = 3.3 mV per kg, 5 g = 16.5 uV",
+  "Bridges: 4 x 3.3/350 = 38 mA",
+  "Piezo peak current: pi x 250 Hz x 200 V x 80 nF = 12.6 mA",
+  "Supply in click, scaled from DRV2667 400 mA (47 nF, 300 Hz, 3.6 V): x80/47 x250/300 x3.6/5 = about 410 mA; plus bridges 38 mA and logic about 30 mA = 478 mA, just under 500 mA; at 200 Hz about 400 mA",
+  "10 clicks/s x 5 ms x 410 mA averages about 20 mA",
+  "Latency: 1 ms sample + about 3 ms filter + 2 ms boost start = 6 ms, under 10 ms",
+  "Grid at 5 mm pitch: 24 x 15 = 39 lines",
+  "JLCPCB stock seen: DRV2667RGPR 83; GT911, IQS550, MTCH6102 and maXTouch 336 parts all 0, so no touch or driver chip is named; an MCU scanning the grid or a consigned controller may be needed"
+ ]
+}

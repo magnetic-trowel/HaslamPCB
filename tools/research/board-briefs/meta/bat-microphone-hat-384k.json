@@ -1,0 +1,76 @@
+{
+ "slug": "bat-microphone-hat-384k",
+ "title": "Raspberry Pi HAT that listens for bats",
+ "domain": "easy-pi-hat-comms-av",
+ "idea_id": "easy-pi-hat-comms-av-07",
+ "length_band": "short",
+ "summary": "Pi HAT that powers, amplifies and digitises one remote analogue ultrasonic microphone at 384 kS/s without regulator tones in the bat band.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://github.com/tphakala/birdnet-go",
+   "what": "Read its README: Pi sound analyser with bat models, 192 kHz or more needed and 384 kHz recommended for one model"
+  },
+  {
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/Knowles%20Acoustics%20PDFs/SPU0410LR5H-QB_RevH_3-27-13.pdf",
+   "what": "Opened: 1.5-3.6 V, 160 uA maximum, -38 dBV/Pa, 63 dB(A) SNR, 400 ohm maximum output impedance"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: 3.3 V GPIO, ID pins reserved for the EEPROM and pull-ups, 5 V can be present with 3.3 V off, EEPROM rules"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tlv320adc5140.pdf",
+   "what": "Opened as a feasibility check: audio converter with sample rates to 768 kHz"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "mixed-signal",
+  "emi-sensitive",
+  "audio-analog",
+  "long-cable"
+ ],
+ "distinct_because": "The wanted signal band coincides with switching-regulator frequencies, so supply and cable tones matter more than broadband noise.",
+ "size_class": "M",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "5 V and 3.3 V from the Pi; quiet analogue rail about 3 V",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Raspberry Pi 4",
+  "SPU0410LR5H-QB (off board)"
+ ],
+ "good_design_must": [
+  "Separate low-noise linear supply for microphone, preamp and converter reference, with real rejection at 100 kHz and above",
+  "Input-referred noise below 10 uV rms over 15-120 kHz with 400 ohm source",
+  "High-pass below 15 kHz and anti-alias filtering suited to the converter type, with the response still usable (a few dB, known) at 120 kHz",
+  "Converter that truly supports 384 kS/s, using I2S pins and a clock scheme that gives no dropped samples",
+  "No switching regulator on the analogue supply unless its products are shown to be out of band and below 2 uV",
+  "ESD protection at the microphone connector with low leakage and capacitance",
+  "HAT outline, holes and ID EEPROM on its reserved pins; safe with 5 V on and 3.3 V off"
+ ],
+ "traps": [
+  "Using a common 192 kHz audio converter",
+  "LDO chosen for low-frequency rejection that does nothing at 100 kHz to 1 MHz",
+  "Pi ground current flowing through the microphone signal return",
+  "Common audio converter filter mode or preamp whose response falls before 120 kHz"
+ ],
+ "left_open": [
+  "codec style converter or SAR with framing logic",
+  "who is clock master",
+  "gain steps and how they are set",
+  "connector family",
+  "filter order",
+  "HAT or HAT+ EEPROM format"
+ ],
+ "arithmetic": [
+  "384000 x 2 bytes = 768 kB/s, 66 GB per day",
+  "Microphone noise: -38 - 63 = -101 dBV = 8.9 uV over about 13.5 kHz, 77 nV/rtHz; x sqrt(105 kHz) = 25 uV, assuming flat noise",
+  "200 mV / 25 uV = 78 dB, inside the 98 dB of 16 bits",
+  "2 uV tone limit equals microphone noise in one 750 Hz spectrogram bin: 77 nV x sqrt(750) = 2.1 uV",
+  "2 m cable at about 150 pF/m with 400 ohm: 1.3 MHz corner",
+  "384 k x 2 slots x 16 bits = 12.3 MHz bit clock; 32-bit slots would be 24.6 MHz",
+  "TLV320ADC5140 linear-phase filter at 384 kS/s is specified flat only to 0.212 x fs = 81 kHz; 120 kHz is 0.3125 x fs, so droop there must be checked or corrected"
+ ]
+}

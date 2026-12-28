@@ -1,0 +1,70 @@
+{
+ "slug": "sixteen-pad-printed-force-drum-surface",
+ "title": "Finger-drum surface with sixteen printed force pads",
+ "domain": "synth-modular",
+ "idea_id": "synth-modular-18",
+ "length_band": "long",
+ "summary": "4 x 4 velocity and pressure pad board using printed contacts under one shared force-sensitive sheet, USB MIDI from an RP2040.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://github.com/NickApparently/TeensyDrum",
+   "what": "DIY pads from interdigitated PCB contacts and conductive film; hits shake neighbours, so each pad pairs a force sensor with a piezo"
+  },
+  {
+   "url": "https://cdn-learn.adafruit.com/assets/assets/000/010/126/original/fsrguide.pdf",
+   "what": "Force sensor behaviour: stand-off above 1 Mohm, roughly 1/R with force, 1-2 ms rise, 15-25 % part spread, over 10 million actuations, 20-100 g break force, 1 mA/cm2 limit"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "sensor-placement",
+  "double-sided",
+  "usb-fs",
+  "mixed-signal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The PCB copper is a sixteen-point force sensor coupled by one shared resistive sheet, so readout topology, contact finish and mechanical support decide whether phantom hits appear.",
+ "size_class": "L",
+ "est_parts": 135,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V digital; quiet analogue rail",
+ "max_current_A": 0.4,
+ "named_parts": [
+  "RP2040"
+ ],
+ "good_design_must": [
+  "Unselected contacts held at the same potential as the sense inputs (virtual ground or equivalent) so the shared sheet carries no sneak current",
+  "Usable range from about 100 kohm to 300 ohm with fine resolution at the light end (more than 12 effective bits, or compressive or dual-gain readout)",
+  "At least 64 kS/s aggregate with amplifier and multiplexer settling to match",
+  "Drive current that stays inside the USB budget and film limit when many pads read 300 ohm",
+  "Component-free, bump-free top face in the pad grid; via openings and mask steps controlled under the film",
+  "Contact finish justified for rubbing wear, with the cost stated and its availability confirmed with the board maker (ENIG is standard at JLCPCB; hard gold or carbon over pads may need a quote)",
+  "ESD path for strikes through the mat gaps that does not reach the converter or processor first",
+  "All parts on the back within 11 mm, with support positions marked and brittle parts kept away from flexing spans"
+ ],
+ "traps": [
+  "Using the RP2040 internal ADC as a full 12-bit converter",
+  "Sense amplifiers that saturate on a hard hit and disturb neighbouring channels",
+  "Assuming virtual grounds also cure mechanical crosstalk",
+  "Large ceramic capacitors under pad centres cracking from repeated blows"
+ ],
+ "left_open": [
+  "matrix or individual readout",
+  "converter and amplifier arrangement",
+  "second sensor or signal-shape rejection",
+  "contact finger pitch and finish",
+  "support positions",
+  "analogue supply filtering",
+  "film drive voltage",
+  "connector positions along the rear edge"
+ ],
+ "arithmetic": [
+  "16 pads x 4 kHz = 64 kS/s, 15.6 us per reading if one converter is shared",
+  "Range 1 Mohm / 300 ohm = 3300:1; linear 12 bit with 300 ohm at full scale gives 4096 x 300/100k = 12 counts at 100 kohm and 41 at 30 kohm",
+  "Latency worst case: 2 ms film rise + 0.25 ms scan + 1 ms USB frame = 3.25 ms, leaving about 0.75 ms of the 4 ms for deciding hit or shake",
+  "Drive: 1 V / 300 ohm = 3.3 mA per pad, 53 mA for all 16; pad area 10 cm2 allows about 10 mA at 1 mA/cm2",
+  "Grid 3 x 40 + 32 = 152 mm, fits a 185 mm board with about 33 mm in total left for the rear strip and margin",
+  "TRS MIDI note 3 bytes x 320 us = 0.96 ms; the 4 ms target is stated for USB only"
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "jamma-tabletop-dock",
+ "title": "Tabletop dock for bare JAMMA arcade boards",
+ "domain": "retro-gaming",
+ "idea_id": "retro-gaming-09",
+ "length_band": "short",
+ "summary": "Single-input dock that powers a bare JAMMA game board with an accurate 5 V, 12 V and -5 V and converts its RGB, sync and amplified speaker output for a TV.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://wiki.neogeodev.org/index.php?title=Power_requirements",
+   "what": "5 V +/-0.2 V, do not adjust above 5.2 V to mask a loaded drop"
+  },
+  {
+   "url": "https://wiki.neogeodev.org/index.php/JAMMA_connector_pinout",
+   "what": "contact assignments: four 5 V contacts, eight grounds, D button on 25/c, 26/d unused or select"
+  },
+  {
+   "url": "https://hackaday.com/2013/11/25/mini-supergun-pcb/",
+   "what": "reader comments: older boards can want 10-20 A of 5 V, all ground pins need connecting"
+  },
+  {
+   "url": "https://www.gamestone.co.uk/gsrcade/gamestones_arcade.php",
+   "what": "speaker contacts are post-amplifier outputs"
+  },
+  {
+   "url": "https://www.retrorgb.com/csync.html",
+   "what": "TTL versus 75 ohm composite sync"
+  }
+ ],
+ "challenges": [
+  "power-buck",
+  "high-current",
+  "ground-partition",
+  "audio-analog",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "High-current point-of-load regulation across worn edge contacts with a fail-safe on the sense path, on the same board as 75 ohm video and a floating bridged-audio receiver.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 4,
+ "voltages": "24 V in; 5 V 8 A, 12 V 1.5 A, -5 V 0.3 A",
+ "max_current_A": 8,
+ "named_parts": [
+  "56-way 3.96 mm JAMMA edge socket",
+  "DB15 controller sockets",
+  "SCART socket"
+ ],
+ "good_design_must": [
+  "5 V converter rated for 8 A continuous with sensing referred to the game side of the contacts",
+  "Defined fallback when a sense contact is open or resistive, plus independent overvoltage shutdown below 5.5 V",
+  "All four 5 V and all eight ground contacts used for their proper function, with any contact given up to sensing justified against its 3 A rating",
+  "RGB channels matched, 75 ohm output impedance, bandwidth ample for 15 kHz RGB, and sync attenuated from 5 V logic",
+  "Differential or transformer-coupled speaker input with neither leg grounded and able to stand the bridged swing",
+  "Return path planning that keeps 8 A from flowing under video and audio references",
+  "ESD protection on controller, video and audio sockets",
+  "Selectable routing on contacts 25, 26, c and d that cannot short a game output"
+ ],
+ "traps": [
+  "Remote sense that drives the output high when its wire opens",
+  "Grounding the speaker negative and shorting a bridged amplifier",
+  "Sending raw 5 V sync or RGB into a TV input",
+  "Sensing at the dock side of the socket and calling it regulated",
+  "Leaving out the SCART blanking and switching voltages, so the TV never selects RGB"
+ ],
+ "left_open": [
+  "converter topology and frequency",
+  "where and how the game-side voltage is sensed",
+  "SCART switching and blanking voltages",
+  "active or passive RGB attenuation",
+  "rail sequencing",
+  "dummy load for the game's amplifier"
+ ],
+ "arithmetic": [
+  "Load: 5 x 8 + 12 x 1.5 + 5 x 0.3 = 59.5 W; at 88% = 68 W = 2.8 A from a 24 V 5 A brick",
+  "8 A / 4 contacts = 2.0 A each; if one is given up to sensing, 2.7 A each, still under 3 A",
+  "Assumed 30 mohm aged contact: 8 A x (30/4 + 30/8) mohm = 90 mV, so an unsensed 5.00 V arrives at 4.91 V before copper and card losses",
+  "4 V RGB to 0.7 V needs a ratio of about 5.7:1"
+ ],
+ "notes": "The 10-20 A figure for the oldest boards is anecdotal and is deliberately outside this dock's rating. The 3 A contact rating is the customer's figure for a typical 3.96 mm contact."
+}

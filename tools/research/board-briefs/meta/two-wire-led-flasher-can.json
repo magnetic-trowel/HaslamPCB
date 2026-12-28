@@ -1,0 +1,74 @@
+{
+ "slug": "two-wire-led-flasher-can",
+ "title": "Two-wire flasher that does not care what lamps it is driving",
+ "domain": "automotive",
+ "idea_id": "automotive-03",
+ "length_band": "short",
+ "summary": "Two-terminal, groundless electronic flasher in a 30 mm can that keeps steady time from one 1 W LED lamp to six 21 W bulbs.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Turn_signal",
+   "what": "opened: 60-120 pulses per minute requirement; how thermal flashers work"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/49/571.108",
+   "what": "opened: US lighting standard text defining the turn signal flasher and its test requirement"
+  },
+  {
+   "url": "https://www.mgaguru.com/mgtech/electric/et104.htm",
+   "what": "from the idea notes, not reopened (server refused): two-wire thermal flasher needs 42 W of bulbs"
+  },
+  {
+   "url": "https://www.lawsonproducts.com/products/automotive-and-truck-flasher-35a-2-prong-16-lamp-60727",
+   "what": "search result only: commercial 2-prong heavy-duty electronic flashers exist"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "automotive-transient",
+  "thermal",
+  "mechanical-constraint",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The switch is in series with its load and has no ground, so it must harvest and store its own supply through lamps that may not glow while also passing 100 A inrush.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "10.5-15 V series feed; unsuppressed dynamo or alternator transients; about 0 V across the unit when on",
+ "max_current_A": 11,
+ "named_parts": [],
+ "good_design_must": [
+  "Power its control and gate drive entirely from the two terminals, with stored energy lasting the whole on phase at worst-case tolerance and -20 °C",
+  "Average off-state current through the lamp far below what lights an LED: tens of uA can already glow faintly in the dark, so aim for a few uA, or recharge while the lamp is lit",
+  "Total series path at or below about 22 mohm hot at 11 A, including tabs and joints",
+  "Tell filament inrush (about 100 A decaying over tens of ms) from a sustained short, and keep the FET within its safe operating area in both",
+  "Start from zero stored energy when the load is first connected and light the lamps within 0.5 s",
+  "Clamp or withstand an unsuppressed alternator load dump seen through a light load",
+  "Survive reversed connection; note that a single FET's body diode then lights the lamps steadily",
+  "Guarantee gate voltage is adequate as the hold-up supply decays, or switch off cleanly before it is not"
+ ],
+ "traps": [
+  "Assuming a ground or the pilot terminal is always available",
+  "Recharging the hold-up capacitor with a current pulse that makes LED lamps blink or glow",
+  "Short protection that trips on six cold bulbs",
+  "FET turned off slowly or half on as its stored supply sags, cooking it inside a sealed can"
+ ],
+ "left_open": [
+  "how energy is harvested (off phase or brief stolen intervals)",
+  "timer, logic or microcontroller",
+  "short-circuit strategy and retry behaviour",
+  "one board or a stacked arrangement within the can, and tab attachment",
+  "pilot terminal circuit",
+  "transient amplitude to design for (customer only says there is no clamping)"
+ ],
+ "arithmetic": [
+  "6 x 21 W = 126 W: 10.5 A at 12 V; about 11 A with bulb power rising at 13.5 V",
+  "1 W / 12 V = 0.083 A minimum load",
+  "10x inrush: about 110 A (engineering estimate)",
+  "0.25 V at 11 A = 23 mohm; 5 mohm of FET is 0.6 W on, about 0.3 W average",
+  "85 per minute = 0.706 s period, 0.35 s on; 20 uA for 0.5 s = 10 uC, so 4.7 uF droops about 2.1 V",
+  "Recharging 10 uC over a 0.35 s off phase adds about 30 uA average, about 0.3 mW in an LED string and possibly visible in the dark; recharging in brief intervals during the on phase avoids it",
+  "Can bore and depth are the customer's figures, not from a source"
+ ]
+}

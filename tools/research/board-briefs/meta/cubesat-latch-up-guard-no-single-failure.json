@@ -1,0 +1,67 @@
+{
+ "domain": "logic-debug",
+ "idea_id": "logic-debug-18",
+ "length_band": "short",
+ "audience": "education",
+ "summary": "Processor-free latch-up breaker for three satellite payload rails that keeps each rail both powered and protected after any single part failure.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Latch-up",
+   "what": "latch-up persists until power is removed; heavy ions and protons trigger it"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2409.17056",
+   "what": "spacecraft latch-up breaker paper: response time as the weakness of conventional cut-offs, comparator with RC off-time, discharge of the load before restoring"
+  }
+ ],
+ "challenges": [
+  "redundancy",
+  "high-current",
+  "thermal",
+  "harsh-environment",
+  "hot-swap"
+ ],
+ "distinct_because": "Protection and availability must both survive one failure, so simple duplication is not enough and the control channels need voting or quad arrangement with no shared reference, sense or gate supply.",
+ "size_class": "L",
+ "est_parts": 200,
+ "est_layers": 4,
+ "voltages": "3.3 V, 5 V and 6.0-8.4 V in and out; internal gate and reference supplies",
+ "max_current_A": 4.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Quad switch with four independent controls, or two-of-three voted switch network, per rail; not two controllers simply in series or parallel",
+  "Sensing arranged so an open or shorted sense resistor neither kills nor unprotects the rail, including current shares changing when one path opens",
+  "No common reference, bias, timer or gate supply whose failure takes out more than one channel or rail",
+  "The guard's own chips have current-limited supplies and recover from their own latch-up",
+  "Channels retry in a way that cannot chase each other, so a rail is not held off by staggered timers",
+  "Output discharge fast enough for 470 uF to fall below 0.2 V in the off time, with no harm if its switch sticks on",
+  "Inrush into 470 uF controlled within FET safe area without retripping",
+  "Bypass capacitors directly across a rail treated as possible shorts; test points show each channel's state"
+ ],
+ "traps": [
+  "Two controllers in series (stuck-off kills the rail) or in parallel (stuck-on loses protection)",
+  "One shared reference or gate boost feeding all duplicated channels",
+  "3.3 V rail lacks enough gate drive, so the drop budget fails",
+  "Hidden failures: redundancy is gone and nobody knows"
+ ],
+ "left_open": [
+  "voted, quad or other topology",
+  "FET polarity and gate supply",
+  "sense method",
+  "discharge method",
+  "how redundancy is tested on the ground",
+  "connector family",
+  "stack connector pin assignment",
+  "radiation tolerance of the guard's own parts (orbit and life given, no dose figure)"
+ ],
+ "arithmetic": [
+  "Quad of 10 mohm FETs is 10 mohm net: 3 A x 10 mohm = 30 mV, 90 mW; about 16 mohm remains for sensing and connectors within 80 mV",
+  "80 mV at 2 A = 40 mohm total; losses at the limit 0.16 + 0.16 + 0.24 = 0.56 W",
+  "470 uF from 8.4 V to 0.2 V takes 3.7 time constants; under 1 s needs less than about 570 ohm",
+  "470 uF charged to 8.4 V in 5 ms = 0.8 A, below the 3.7 A trip even with part load",
+  "Trip margin: 2.5/2 = 1.25 and 3.7/3 = 1.23 above end-of-life load",
+  "Voted sensing fits: three series senses of 2 mohm (two paralleled parts each) drop 18 mV at 3 A, plus 30 mV in the switches, under 80 mV"
+ ],
+ "slug": "cubesat-latch-up-guard-no-single-failure",
+ "title": "Latch-up guard card for three satellite payload rails"
+}

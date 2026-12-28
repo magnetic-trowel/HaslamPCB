@@ -1,0 +1,72 @@
+{
+ "slug": "swer-earth-rod-monitor",
+ "title": "Watchdog for the earth rods on single-wire power lines",
+ "domain": "src-developing-world",
+ "idea_id": "src-developing-world-11",
+ "length_band": "terse",
+ "summary": "Self-powered pole monitor that compares current between two earth rods and watches earth-lead voltage on single-wire earth-return lines.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Single-wire_earth_return",
+   "what": "Opened: 12.7 kV line, 5/10/25 kVA transformers, earth stake role, duplicated earths, 5-10 ohm typical resistance"
+  },
+  {
+   "url": "https://core.ac.uk/download/222967251.pdf",
+   "what": "Search result: SWER earthing dissertation stating the 20 V ground potential rise limit adopted from Australian practice"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "surge-esd",
+  "high-voltage",
+  "rf-subghz",
+  "battery-ultra-low-power",
+  "harsh-environment"
+ ],
+ "distinct_because": "The fault it must report also removes its power source and lifts its local reference to line voltage.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "harvester up to a clamped few volts to tens of volts; 3.3 V rail; probe source up to 12.7 kV behind 10 Mohm",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Microwatt-level sleep budget and a stated average under what harvest delivers",
+  "Harvest input that clamps or shunts safely under 200 A primary for 1 s and never leaves a current transformer open",
+  "Battery able to cover a month without harvest plus a week of lamp flashing, rated for 60 C",
+  "Rod current inputs with burden and gain covering 20 mA to 5 A at 3 % and surge protection",
+  "Probe input clamped for about 1.3 mA rms continuous, with spacing suited to its connector and coordinated lightning protection returned to the earth-lead terminal",
+  "Two broken rods distinguished from a dead line by using voltage as well as current",
+  "Radio with matched internal antenna clear of cores and metal",
+  "Coating, sealed connectors and creepage for wet dusty duty"
+ ],
+ "traps": [
+  "Relying on harvest to power the alarm when lost rods mean zero current",
+  "Sizing the harvester as if 1 A gave tens of milliwatts",
+  "Surge current returned through signal ground",
+  "Assuming probe voltage can never exceed the 500 V reading range"
+ ],
+ "left_open": [
+  "storage chemistry",
+  "harvester topology and turns",
+  "rod CT ratio",
+  "radio chip and protocol",
+  "MCU",
+  "lamp type",
+  "how the lead itself is bonded to the board",
+  "commissioning interface",
+  "current level below which rod sharing is not judged"
+ ],
+ "arithmetic": [
+  "25 kVA / 12.7 kV = 1.97 A full load; 1 A is half load",
+  "Unloaded transformer magnetising current 1-2 % (estimate) = 20-40 mA",
+  "Split 4 cm2 core, 15 cm path, about 50 um total gap: effective permeability about 2600, 8.7 uH per turn squared, 2.7 mohm at 50 Hz; matched power about I^2X/2 = 1.4 mW at 1 A, 0.12 mW at 0.3 A",
+  "4 h at 1 A x 1.4 mW = 20 J per day before conversion loss; load at 100 uW is 8.6 J per day",
+  "Hourly radio burst 0.1 A x 3.3 V x 0.4 s = 0.13 J = 37 uW average",
+  "Month without harvest: 100 uW x 30 d = 259 J; alarm lamp at about 1 mW for a week = 605 J; total about 0.24 Wh",
+  "12.7 kV / 10 Mohm = 1.27 mA rms, 1.8 mA peak; 16 W in the external resistor; 20 V gives 2 uA, 1 V gives 0.1 uA",
+  "2 A through 10 ohm healthy rod = 20 V, two in parallel at 5 ohm = 10 V"
+ ],
+ "notes": "The original idea's harvester starting below 1 A was relaxed: core physics gives only about 0.1 mW at 0.3 A. The external 10 Mohm resistor was added because open earths float the tank to line voltage, which no small board could withstand directly. It must be rated for 16 W continuous at that voltage. Not a safety-certified protective device."
+}

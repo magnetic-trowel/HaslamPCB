@@ -1,0 +1,67 @@
+{
+ "slug": "multi-pattern-mic-capsule-bias",
+ "title": "Pattern bias supply for a two-diaphragm condenser mic",
+ "domain": "easy-power-split-isolated",
+ "summary": "Sub-0.5 mA phantom-fed converter giving +60 V and a knob-set -60 to +60 V to a dual-diaphragm capsule with sub-microvolt noise.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.neumann.com/en-us/products/microphones/u-87-ai",
+   "what": "three-pattern large-diaphragm mic: 28 mV/Pa and 12 dBA cardioid, P48 48 V ±4 V, 0.8 mA"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "6.81 kohm per leg, 10 mA maximum per microphone, typical mic currents"
+  },
+  {
+   "url": "https://www.soundonsound.com/techniques/getting-started-capacitor-mics",
+   "what": "DC-polarised capsules need a high voltage derived from phantom and an extremely high impedance amplifier"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "audio-analog",
+  "low-noise-analog",
+  "high-voltage",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A bipolar, continuously variable 60 V output at nanoamp load where noise and stray pickup, not power, decide the design.",
+ "size_class": "S",
+ "est_parts": 36,
+ "est_layers": 2,
+ "voltages": "32-52 V in; +60 V fixed; -60 to +60 V variable",
+ "max_current_A": 0.0005,
+ "named_parts": [],
+ "good_design_must": [
+  "Total input current at or below 0.5 mA including the pattern pot and any regulation divider",
+  "Both polarities regulated or clamped against the 32-40 V node movement",
+  "Large RC filtering per output with very high value resistors, and a low AC impedance to ground at each diaphragm",
+  "Oscillator and its harmonics well above 20 kHz and physically far from or shielded against the head-amp end",
+  "Pattern control sits ahead of the filter so wiper noise is filtered",
+  "Guarding or slots and a cleanable layout around the gigaohm and nanoamp nodes",
+  "Capacitors rated for at least 100 V with DC bias and microphonics considered",
+  "Input current limiting and a discharge path so hot plug does not kick the head amp"
+ ],
+ "traps": [
+  "Bleeder or feedback divider eats the current budget or loads the filter so the voltage sags",
+  "Class 2 ceramics as output filters turn vibration into signal",
+  "Output voltage tracking phantom droop",
+  "Treating output ripple as the only path and ignoring electric field pickup"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-split-isolated-11",
+ "left_open": [
+  "converter type and frequency",
+  "regulation method",
+  "filter",
+  "pot type and detent",
+  "how the oscillator is shielded"
+ ],
+ "arithmetic": [
+  "Two 6.81 k in parallel = 3.4 k; 3.5 mA x 3.4 k = 11.9 V: 44 V gives 32.1 V, 48 V gives 36.1 V, 52 V gives 40.1 V",
+  "Budget 0.5 mA x 32 V = 16 mW; load 60 V x 5 nA x 2 is under 1 µW, so all of it is overhead",
+  "12 dBA is 82 dB below 94 dB SPL; 28 mV / 12590 = 2.2 µV total; adding 0.5 µV in each of two outputs (0.71 µV) raises 2.2 to 2.3 µV, about 0.4 dB",
+  "5 nA through 100 Mohm = 0.5 V drop, inside the 1 V zero tolerance",
+  "A 0.5 mA / 3 mA split replaces the idea's looser under-1 mA figure; capsule capacitance and leakage are engineering estimates"
+ ]
+}

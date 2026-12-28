@@ -1,0 +1,72 @@
+{
+ "slug": "six-latching-relay-uno-shield",
+ "title": "Six latching relays on an Uno, run from the laptop",
+ "domain": "easy-arduino-io",
+ "summary": "Uno R3 shield with six 5 A latching relays pulsed from USB power and true position readback from a second pole.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.superhouse.tv/product/8-channel-relay-driver-shield/",
+   "what": "read: relay driver shield, 115 mA per channel, 5-24 V coils with external supply"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "read: Uno R3 headers, 5 V logic, USB powering"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "read: 500 mA limit for a configured USB 2.0 device"
+  }
+ ],
+ "challenges": [
+  "inductive-load",
+  "high-current",
+  "dense-connector-pinout",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Relays keep their position by design; the work is pulsing them within a 200 mA share of USB, never by accident, and reading true contact position through a lightly loaded power contact.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno; contacts up to 30 V DC",
+ "max_current_A": 5,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Two-pole latching relays with at least 5 A at 30 V DC contacts and 5 V coils",
+  "Coil pulses staggered or fed from a current-limited reservoir so the 5 V pin never exceeds 200 mA",
+  "Coil drivers held off by hardware through reset, bootloader and power-up, including undefined shift-register outputs",
+  "Flyback path on every coil",
+  "Readback contact given a sensible wetting current, pulsed if needed, with filtering",
+  "Contact copper and terminals sized for 5 A per channel, with clearance to logic",
+  "I2C, serial and four analog pins left free",
+  "Underside clear of the Uno USB shell"
+ ],
+ "traps": [
+  "Shift-register outputs coming up random and firing coils",
+  "Large reservoir capacitor connected straight to the 5 V pin, exceeding the limit at plug-in",
+  "Microamp pull-up on a power contact that oxidises",
+  "Pulsing all six coils together",
+  "Counting on a full 5 V at the coil: a laptop port, its cable and the driver can leave about 4.3 V, close to the operate voltage of many 5 V relays"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-arduino-io-01",
+ "left_open": [
+  "relay part and one- or two-coil type",
+  "staggering versus reservoir",
+  "control interface and pins",
+  "contact arc suppression",
+  "amount of overhang"
+ ],
+ "arithmetic": [
+  "Six ordinary relays: 6 x 70 mA = 420 mA of 500 mA",
+  "5 A-class latching coil estimated 60-150 mA for about 20 ms; one at a time stays under 200 mA with drivers and lights kept small",
+  "The non-latching 5 V version of the DSP2A is listed at 83 ohm, 60 mA, 10 ms operate; a two-coil latching version should be similar",
+  "Six staggered pulses at 40 ms spacing = 240 ms, inside 0.5 s",
+  "Reservoir check: 100 mA x 20 ms / 0.5 V droop = 4 mF per relay, so staggering is the cheaper route",
+  "5 A through about 30 mohm = 0.75 W per relay, 4.5 W with all six at full load",
+  "JLCPCB parts search lists DSP2A-L2-DC5V (two NO contacts, 5 A, 30 V DC, 20.2 x 11 mm) with zero stock, so relays may need sourcing and hand soldering",
+  "electrical values without a source are engineering estimates"
+ ]
+}

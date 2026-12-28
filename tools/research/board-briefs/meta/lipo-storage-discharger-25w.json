@@ -1,0 +1,67 @@
+{
+ "slug": "lipo-storage-discharger-25w",
+ "title": "Storage discharger for a school drone club's LiPo packs",
+ "domain": "easy-power-battery",
+ "summary": "Fanless 25 W constant-power discharger that brings 2S-6S LiPo packs to storage voltage, checks the rested reading and disconnects itself.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://batteryuniversity.com/article/bu-702-how-to-store-batteries",
+   "what": "storage near 40 % charge, 3.82 V per cell at that charge, long rest before trusting the reading"
+  },
+  {
+   "url": "https://oscarliang.com/lipo-battery-guide/",
+   "what": "3.80-3.85 V storage target for LiPo packs left more than about a week"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "precision-adc",
+  "dense-connector-pinout",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "A fixed heat load over a 3:1 pack voltage range, combined with rested per-cell measurement and a load that must vanish when finished.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "7.6-25.2 V pack; low-voltage logic rail",
+ "max_current_A": 3.3,
+ "named_parts": [
+  "XT60",
+  "JST-XH balance connector"
+ ],
+ "good_design_must": [
+  "Regulate load power to about 25 W from 7.6 to 25.2 V, so about 1.0 to 3.3 A",
+  "Total thermal path of about 1.4 K/W or better to ambient, with real mounting and spreading for the dissipating parts",
+  "Thermal foldback plus an independent over-temperature cut-off",
+  "Cell measurement good to about 10 mV at the top of a 6S stack, by differential sensing or calibration",
+  "Load released, rest period, re-measure and resume until the rested value holds",
+  "Load defaults off and a watchdog or hardware undervoltage limit ends the discharge if firmware stops",
+  "Dividers and supply disconnected after finishing, under 20 uA from any cell",
+  "Balance inputs tolerate either plug order and missing main or ground connection"
+ ],
+ "traps": [
+  "Ordinary 1 % dividers give errors far above 10 mV at 22.9 V",
+  "MOSFET run linearly outside its DC safe operating area at 25 V",
+  "Balance dividers left connected drain the lower cells unevenly",
+  "Balance plug connected first powers the board through protection diodes"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-power-battery-20",
+ "left_open": [
+  "linear load, switched resistors or converter into resistors",
+  "heatsink form and board size",
+  "controller and cell monitor",
+  "taper near the target",
+  "fuse and reverse protection",
+  "indicator style"
+ ],
+ "arithmetic": [
+  "25 W / 7.64 V = 3.3 A; 25 W / 25.2 V = 1.0 A",
+  "23 ohm gives 25 W at 24 V but 2.5-3.1 W from 7.64-8.4 V",
+  "35 K rise / 25 W = 1.4 K/W, a finned extrusion of very roughly 150 x 100 x 40 mm",
+  "6S 1300 mAh: 1.3 Ah x 0.55 x 24 V = 17 Wh, 41 min; 6S 5000 mAh: 66 Wh, 2.6 h",
+  "2S 850 mAh at 3.3 A is 3.9C, acceptable for these packs",
+  "20 uA x 720 h = 14 mAh, 1.7 % of 850 mAh"
+ ]
+}

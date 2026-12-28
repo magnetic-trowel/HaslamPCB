@@ -1,0 +1,68 @@
+{
+ "slug": "cd-i-usb-c-dual-rail-supply",
+ "title": "USB-C supply for a CD-i player: +5 V 3 A, -5 V 0.2 A",
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-21",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Firmware-free 9 V USB-C PD sink giving quiet, jointly sequenced +5 V 3 A and -5 V 0.2 A with independent overvoltage protection for an irreplaceable console.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/10/23/running-a-philips-cd-i-off-usb-c/",
+   "what": "Opened: CD-i needs +5 V up to 3 A and -5 V at 0.2 A; 9 V negotiation; original brick contained part of the power switching"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "Opened: PD power rules, 9 V up to 3 A for 27 W, 5 % voltage tolerance"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "power-buck",
+  "power-buckboost",
+  "low-noise-analog",
+  "thermal"
+ ],
+ "distinct_because": "Two very unequal rails must appear, fault and disappear together, with a fault cut-off independent of the converter and residue low enough for analogue video.",
+ "size_class": "M",
+ "est_parts": 55,
+ "est_layers": 4,
+ "voltages": "USB-C 9 V PD (8.5 V at the board after cable sag); +5 V, -5 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Block both converters until 9 V is actually present, with an LED for refusal",
+  "At least 86 % overall efficiency at full load, 8.5 V in",
+  "Soft start into 1000 uF plus 3 A without exceeding the 2.22 A charger limit",
+  "Independent overvoltage sensing and a latched disconnect or crowbar on +5 V",
+  "Cross-coupled enable and fault logic so either rail failing removes the other, plus active discharge",
+  "Clamps that prevent reverse polarity on either rail",
+  "Post-filtering of the inverter and switching that stays continuous or out of the audio band at light load",
+  "Low switch and diode losses given a closed plastic case"
+ ],
+ "traps": [
+  "A PD trigger that falls back to 5 V and lets the converters start",
+  "Overvoltage protection that relies on the same controller or reference as the failed buck",
+  "Pulse-skipping on the lightly loaded -5 V rail falling into the audio range",
+  "Relying on load current to discharge +5 V, too slow at light load"
+ ],
+ "left_open": [
+  "converter topologies",
+  "trigger part",
+  "crowbar or series cut-off",
+  "output filter type",
+  "switching frequencies",
+  "discharge method",
+  "board size"
+ ],
+ "arithmetic": [
+  "5 V x 3 A + 5 V x 0.2 A = 16 W",
+  "16 W / (8.5 V x 2.2 A = 18.7 W) = 85.6 % minimum efficiency",
+  "At 90 %: 17.8 W, 1.98 A at 9 V, 2.09 A at 8.5 V",
+  "20 W charger 9 V x 2.22 A leaves about 2 W margin at 9 V",
+  "1000 uF at 5 V and 0.3 A takes 17 ms to fall, so 10 ms matching needs active discharge or tracking",
+  "1000 uF x 5 V in 10 ms = 0.5 A extra: 18.5 W out near the end of the ramp, about 20.6 W in at 90 %, over a 20 W charger; a 30 ms ramp adds 0.17 A (about 18.7 W in), with -5 V tracking",
+  "Dissipation about 1.8-2.7 W in a closed case",
+  "1000 uF console capacitance is an assumption"
+ ]
+}

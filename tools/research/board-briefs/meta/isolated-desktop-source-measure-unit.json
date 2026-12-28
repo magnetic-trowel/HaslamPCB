@@ -1,0 +1,74 @@
+{
+ "slug": "isolated-desktop-source-measure-unit",
+ "title": "Isolated desktop source-measure unit, ±20 V, 10 nA to 200 mA",
+ "domain": "lab-instruments",
+ "summary": "Floating four-quadrant SMU channel with eight current ranges, analog clamps, guarded 4-wire connections and USB control.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://djerickson.com/diy_smu",
+   "what": "Opened: $4,000 instruments, two needed per transistor, force/clamp structure, shunt node leakage needing about 0.1 nA per switch for a 1 uA range, isolated supplies"
+  },
+  {
+   "url": "https://eevblog.com/forum/projects/diy-smu-project/200",
+   "what": "Opened: leakage of high-current switch limits lowest range; solid-state relays of about 10 pA or below at 2 V; 100 pA performance reached by a builder; thermal concern in shunts"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "picoamp",
+  "high-impedance",
+  "thermal",
+  "isolation-signal"
+ ],
+ "distinct_because": "The 200 mA path and a 1 pA-resolution measurement share one node, with four-quadrant dissipation and analog clamp handover on a floating card.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "24 V in; isolated analog about +/-15 V, output stage about +/-24 to 26 V, 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "triaxial jacks (panel)",
+  "4 mm sockets (panel)"
+ ],
+ "good_design_must": [
+  "Range switching whose off-state leakage at the sense node is picoamps, for example by bootstrapping, low-leakage solid-state relays or reed relays",
+  "Guard driven around the high-force and high-sense nodes, extended to board surface and triax shields",
+  "Make-before-break or otherwise controlled range change with no open-loop interval",
+  "Separate positive and negative analog clamp loops with anti-windup and stable operation to 1 uF",
+  "Output stage and heatsinking for about 9 W continuous sink in either polarity, placed away from shunts and reference",
+  "Isolated power with low interwinding capacitance and common-mode filtering, isolated data",
+  "Input protection surviving +/-30 V without adding picoamp leakage",
+  "Kelvin routing of high-current shunts; hardware interlock acting without firmware"
+ ],
+ "traps": [
+  "Ordinary MOSFET or CMOS switches on the shunt node ruining the 10 nA range",
+  "Protection diodes returned to the rails instead of the guard",
+  "Noisy isolated converter coupling current through the device under test",
+  "Sizing heat only for sourcing"
+ ],
+ "length_band": "medium",
+ "idea_id": "lab-instruments-01",
+ "left_open": [
+  "processor",
+  "ADC/DAC",
+  "range-switch technology",
+  "shunt voltage per range",
+  "amplifier arrangement and rails",
+  "isolation split",
+  "fan or no fan",
+  "which side of the barrier takes the interlock"
+ ],
+ "arithmetic": [
+  "Sinking: 0.2 A x (24 V rail + 20 V) = 8.8 W; 9.2 W at 26 V rails",
+  "20 V / 200 Gohm = 100 pA = 1 % of 10 nA",
+  "10 nA with a 1 V shunt = 100 Mohm; Johnson current noise in 10 Hz = 41 fA rms, so 1 pA resolution is possible",
+  "0.5 % of 10 nA = 50 pA total offset after calibration",
+  "Adapter: 0.2 A x 26 V = 5.2 W plus about 5 W overhead against 48 W available",
+  "0.1 % of 100 nA = 100 pA, looser than the 50 pA already needed on the 10 nA range",
+  "100 ms per reading holds 5 cycles of 50 Hz or 6 of 60 Hz",
+  "Only about 4 W of the 9 W comes from the device under test; the rest is fixed-rail headroom, so tracking rails would cut it"
+ ],
+ "notes": "The +/-60 V rating is functional isolation, not mains safety. Triax jacks, sockets and heatsink are hand assembled. OPA140 class FET op amps are stocked at JLCPCB (checked: 828)."
+}

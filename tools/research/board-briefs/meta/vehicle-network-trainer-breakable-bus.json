@@ -1,0 +1,76 @@
+{
+ "slug": "vehicle-network-trainer-breakable-bus",
+ "title": "A car network on a board that I can break on purpose",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-08",
+ "length_band": "short",
+ "summary": "Five STM32G4 nodes on CAN FD, LIN and 10BASE-T1S with hidden, abuse-proof fault insertion for automotive students.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/CAN_bus",
+   "what": "opened: linear bus, 120 ohm at each end, 5 Mbit/s CAN FD"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/10BASE-T1S",
+   "what": "opened: short-reach single-pair Ethernet of automotive origin"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/sbaa743",
+   "what": "opened: multidrop up to 25 m, 10 cm stubs, at least 8 nodes, 10 Mbit/s shared"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf",
+   "what": "opened: typical CAN FD transceiver, +/-58 V bus fault protection, short-circuit current limited to 115 mA, 10 pF differential capacitance"
+  }
+ ],
+ "challenges": [
+  "ethernet",
+  "surge-esd",
+  "automotive-transient",
+  "matrix-routing",
+  "rs485-can",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Fault insertion is part of the bus itself: it must be electrically invisible at 5 Mbit/s when off and survive every fault combination indefinitely when on.",
+ "size_class": "XL",
+ "est_parts": 350,
+ "est_layers": 4,
+ "voltages": "12 V in; 5 V, 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "STM32G4"
+ ],
+ "good_design_must": [
+  "CAN routed as one linear 120 ohm pair node to node with short taps; fault parts chosen for low capacitance and placed in line or right at the trunk",
+  "CAN transceivers rated for 5 Mbit/s and for shorts to 12 V, and bus ESD parts with low capacitance and a standoff above the 12 V fault supply",
+  "Terminators and fault-path parts rated for continuous 12 V across them, and 12 V fault feed current-limited so any switch combination is safe",
+  "Classic-only scan tool isolated from FD traffic through a gateway node with a second CAN controller",
+  "10BASE-T1S on a separate 100 ohm multidrop pair with PLCA-capable MAC-PHY or PHY, AC coupled, terminated at both ends",
+  "LIN 12 V supply, commander pull-up and transceivers, with shorts tolerated",
+  "Reverse-polarity protection and separately limited OBD 12 V feed",
+  "One programming connection reaching all five MCUs"
+ ],
+ "traps": [
+  "OBD socket wired straight to the FD bus: a classic tool sends error frames and disrupts it",
+  "Terminators sized only for normal bus power burn under simultaneous short-to-battery and short-to-ground",
+  "Fault wiring brought to the cover as long parallel branches, adding permanent stubs",
+  "Relay clicks or LEDs reveal the selected fault"
+ ],
+ "left_open": [
+  "relays versus solid-state switches for faults",
+  "OBD gateway arrangement",
+  "programming scheme",
+  "Ethernet MAC-PHY choice",
+  "coil connector type and 12 V input connector",
+  "which nodes the CAN break and stub sit between",
+  "LIN commander assignment"
+ ],
+ "arithmetic": [
+  "10 m stub round trip at about 5 ns/m = 100 ns, half of a 200 ns bit at 5 Mbit/s: clearly visible; 200 mm of board gives only 2-3 ns",
+  "CANH held at 12 V and CANL at 0 V: 144/120 = 1.2 W in each terminator, 0.2 A total",
+  "Transceiver-limited case: 115 mA through 60 ohm = 0.8 W total",
+  "Supply: five nodes, three PHYs and relays under 1.2 A at 12 V, scan tool 0.5 A, fault current about 0.2 A, below 3 A",
+  "LAN8651 MAC-PHY (344 in stock) and TCAN1044 family (15000+) available at JLCPCB when checked"
+ ]
+}

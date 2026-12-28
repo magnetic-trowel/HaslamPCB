@@ -1,0 +1,82 @@
+{
+ "slug": "ion-trap-electrode-dac-card",
+ "title": "Sixteen-channel ±10 V waveform card for ion-trap electrodes",
+ "domain": "fpga-boards",
+ "idea_id": "fpga-boards-14",
+ "length_band": "terse",
+ "audience": "lab",
+ "summary": "Eurocard with an FPGA-fed set of sixteen simultaneous 16-bit ±10 V outputs at 2.5 MS/s that must be spur-free from 100 kHz to 5 MHz when parked.",
+ "sources": [
+  {
+   "url": "https://github.com/sinara-hw/Fastino/wiki",
+   "what": "Opened: 32 channel 16-bit ±10 V card, 2.55 MS/s, <7 ppm tempco, digital updates cause measurable spurs, 100 kHz-5 MHz band"
+  },
+  {
+   "url": "https://github.com/sinara-hw/Fastino/issues/51",
+   "what": "Opened: measured output noise about 60 nV/rtHz typical, below 80 nV/rtHz to 500 kHz"
+  },
+  {
+   "url": "https://github.com/sinara-hw/Fastino/issues/56",
+   "what": "Opened: spurs depend on grounding, supply filtering and channel; switching harmonics from 450 kHz seen on outputs"
+  },
+  {
+   "url": "https://github.com/sinara-hw/meta/wiki/EEM",
+   "what": "Opened: 30-pin ribbon with eight LVDS pairs and 12 V at 2 A max, 100 x 160 mm cards, about 5 W by natural convection"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/dac8831.pdf",
+   "what": "Opened: representative 16-bit serial DAC, 20 ns minimum clock period, 1 us settling, 0.2 nV-s digital feedthrough"
+  }
+ ],
+ "challenges": [
+  "high-speed-dac",
+  "low-noise-analog",
+  "mixed-signal",
+  "lvds",
+  "ground-partition",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The converters' own update clock and the ±15 V-class supplies fall inside the band where the outputs must be spur-free, on sixteen channels at once.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "12 V in; about ±13 to ±15 V, 5 V, 3.3 V, FPGA core",
+ "max_current_A": 1,
+ "named_parts": [
+  "30-pin Sinara EEM ribbon header (pinout standard)"
+ ],
+ "good_design_must": [
+  "Serial clock and frame timing that deliver 16 bits every 400 ns to all 16 DACs with a common load strobe",
+  "Low-drift reference buffered so that one channel's code change does not disturb others",
+  "Amplifier rails with headroom beyond ±10 V, post-filtered or linearly regulated from switchers whose harmonics are controlled in 100 kHz-5 MHz",
+  "Digital lines to DACs static when updates are paused, with no free-running clock near the outputs",
+  "Outputs near 0 V through power-up and FPGA configuration, and holding their last value when the link is lost",
+  "EEM header pinout correct (eight pairs, 12 V on 28/29, 3.3 V management on 30), 100 ohm terminated LVDS receivers, clock pair on a clock-capable input",
+  "Output stage stable into cable and filter capacitance, with DB-25 grounds distributed among 16 signals",
+  "A stated scheme for card, crate and chamber grounds"
+ ],
+ "traps": [
+  "Bipolar DAC circuits whose zero-code reset puts every electrode at -10 V",
+  "An inverting supply for the negative rail switching at a few hundred kHz with an unshielded inductor by the outputs",
+  "Sharing DAC logic return current with the reference ground",
+  "Routing sixteen data lines beneath the output amplifiers"
+ ],
+ "left_open": [
+  "DAC, FPGA, amplifier and reference parts; full-scale settling time (about 1 us is normal)",
+  "supply topology and switching frequency",
+  "isolated or common ground, common-mode chokes",
+  "DB-25 pin allocation",
+  "clock source",
+  "configuration memory, programming and debug access (not mentioned by the customer)",
+  "whether to fit the identification EEPROM on the EEM I2C pins"
+ ],
+ "arithmetic": [
+  "20 V / 65536 = 305 uV per LSB",
+  "16 x 16 x 2.5 MS/s = 640 Mb/s; over six pairs 107 Mb/s each, below 250 Mb/s",
+  "DAC8831: 16 x 20 ns + 10 + 10 + 30 ns = 370 ns, inside 400 ns at a 50 MHz clock",
+  "100 nV/rtHz x sqrt(1 kHz) = 3.2 uV rms floor; measured comparable card 60 nV/rtHz",
+  "16 amplifiers x about 5 mA x 30 V = 2.4 W, plus 16 x 4 mA load x 15 V = 1 W, plus logic about 1.5 W and converter loss: about 6-7 W, under 12 W",
+  "DB-25: 16 signals + 9 grounds"
+ ],
+ "notes": "DAC8831 has a few hundred pieces across packages at JLCPCB on the check date; AD5542A about none."
+}

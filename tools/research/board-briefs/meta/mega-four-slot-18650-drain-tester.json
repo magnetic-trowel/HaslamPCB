@@ -1,0 +1,69 @@
+{
+ "slug": "mega-four-slot-18650-drain-tester",
+ "title": "Four-slot 18650 capacity checker for an Arduino Mega",
+ "domain": "easy-arduino-analog",
+ "idea_id": "easy-arduino-analog-12",
+ "length_band": "short",
+ "summary": "Arduino Mega shield with four independent 0.5 A constant-current loads that measure lithium cell capacity down to 3.0 V.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.io/project/173599-4-channel-nimhli-ion-battery-tester",
+   "what": "four-cell resistor tester: current varies by cell type, load resistors run hot, inserting cells while on can upset it"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",
+   "what": "Mega 2560 Rev3: 16 analog inputs, AREF, USB supply 4.8 to 5.5 V"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega640-1280-1281-2560-2561-Datasheet-DS40002211A.pdf",
+   "what": "ADC reference choices including external AREF"
+  }
+ ],
+ "challenges": [
+  "thermal",
+  "precision-adc",
+  "mechanical-constraint",
+  "safety-interlock"
+ ],
+ "distinct_because": "All of the cell energy is turned to heat on a shield that also measures millivolts, and a reversed cell conducts straight through an ordinary MOSFET sink.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 2,
+ "voltages": "5 V from the Mega; cells 2.5 to 4.2 V",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Arduino Mega 2560"
+ ],
+ "good_design_must": [
+  "Four closed-loop 0.5 A sinks accurate to about 1%, stable with 20 cm leads",
+  "Block or fuse the body-diode path for a reversed cell, and protect the ADC pins from -4.2 V",
+  "Sense cell voltage separately from the current-carrying leads, at the holder",
+  "Use a precision reference rather than the 5 V rail; scale 4.2 V to suit",
+  "Loads default off with the Mega unpowered, in reset or in its bootloader",
+  "Independent undervoltage cutoff near 2.5 V per slot",
+  "Heatsink and/or fan sized for 8.4 W at about 4 K/W or better, away from the reference and holder leads",
+  "No back-feed of an unpowered Mega through sense inputs; microamp drain on a forgotten cell"
+ ],
+ "traps": [
+  "MOSFET body diode turns a reversed cell into a short through the sense resistor",
+  "5 V USB rail as ADC reference",
+  "Spreading 8.4 W in bare copper",
+  "Sense dividers feeding the unpowered processor"
+ ],
+ "left_open": [
+  "heatsink or fan",
+  "sink circuit and sense value",
+  "reversed-cell protection method",
+  "Mega ADC or external converter",
+  "cell connector type"
+ ],
+ "arithmetic": [
+  "4 x 4.2 V x 0.5 A = 8.4 W peak; about 7.2 W average at 3.6 V",
+  "60 C - 25 C = 35 K; 35 / 8.4 = 4.2 K/W",
+  "3000 mAh / 500 mA = 6 h",
+  "Bare shield about 54 cm2 a side, 108 cm2 total at 10 W/m2K gives 78 K rise, too hot",
+  "10-bit step at 5 V = 4.9 mV; 5 V supply spread 4.5 to 5.5 V (USB port less cable, fuse and switch drop) is +/-10%, or 300 mV at 3.0 V, against a 20 mV target",
+  "2 x 20 cm of 24 AWG = 34 mohm, plus about 20 to 40 mohm of connector contacts, at 0.5 A = 27 to 37 mV, over the 20 mV target; spring contacts are beyond the solder tabs and excluded"
+ ]
+}

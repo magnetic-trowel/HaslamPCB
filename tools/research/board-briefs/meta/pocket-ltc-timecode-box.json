@@ -1,0 +1,67 @@
+{
+ "slug": "pocket-ltc-timecode-box",
+ "title": "Tiny timecode box for cameras",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-09",
+ "length_band": "terse",
+ "audience": "professional",
+ "summary": "Velcro-on LTC timecode generator that jam-syncs by cable, free-runs within a frame per day and drives line or microphone inputs from a small lithium cell.",
+ "sources": [
+  {
+   "url": "https://tentaclesync.com/sync-e",
+   "what": "Commercial reference: 0.2 ppm TCXO, 38 x 51 x 15 mm, 400 mAh, 35-50 h, under one frame drift per 24 h"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Linear_timecode",
+   "what": "80 bits per frame, 960-2400 Hz, audible crosstalk warning"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "battery-charging",
+  "audio-analog",
+  "rf-2g4",
+  "clock-jitter",
+  "thermal-isolation"
+ ],
+ "distinct_because": "Sub-0.2 ppm free-running time must be held beside a warming charger and a pulsed radio on an 8 mA budget, using oscillators specified worse than that.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; 1.8-3.3 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a TCXO as timebase with per-unit calibration, temperature correction or a trimmable type, and say how 0.2 ppm is met",
+  "Count timecode from the TCXO at all times, including radio sleep, with exact 1000/1001 rates",
+  "Put the oscillator away from charger, regulator and radio heat, with its own quiet supply",
+  "AC-couple the output to survive several volts of plug-in power and shape the LTC edges",
+  "Provide a real attenuated mic-level path so noise falls with the signal",
+  "Accept a wide range of LTC input levels on the same jack without the output driver fighting it",
+  "Keep average current below about 7 mA and include cell protection and USB-C sink resistors",
+  "Keep the antenna at a board edge clear of the cell, jack and USB shell"
+ ],
+ "traps": [
+  "Assuming a 0.5 ppm TCXO alone meets the drift",
+  "Running timecode from the 32 kHz crystal in sleep",
+  "DC-coupled output driven by plug-in power",
+  "BLE current bursts modulating the microphone-level output",
+  "Antenna placed over the cell that lies flat behind the board"
+ ],
+ "left_open": [
+  "oscillator and calibration scheme",
+  "MCU and antenna",
+  "charge rate (kept low for heat)",
+  "jack contact assignment and direction switching",
+  "exact line and mic levels",
+  "case height, which was not given",
+  "edge shaping"
+ ],
+ "arithmetic": [
+  "One frame at 30 fps = 33.3 ms in 86400 s = 0.386 ppm; two boxes drifting opposite ways get 0.193 ppm each",
+  "One frame at 25 fps would be 0.463 ppm",
+  "400 mAh / 50 h = 8 mA; with 85 % usable, 6.8 mA: TCXO about 2 mA, sleepy BLE MCU and timer 2-3 mA, audio driver 1 mA, LED and regulator 0.5 mA",
+  "JLCPCB lists many +/-0.5 ppm TCXOs at 1.5-2 mA; a 0.28 ppm search returned none",
+  "LTC at 30 fps: 80 x 30 = 2400 bit/s, fundamental up to 2.4 kHz"
+ ]
+}

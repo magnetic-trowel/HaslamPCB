@@ -1,0 +1,69 @@
+{
+ "slug": "valve-hat-drops-out-when-pi-hangs",
+ "title": "Eight valve outputs that let go when the Pi hangs",
+ "domain": "easy-pi-hat-power-io",
+ "summary": "Raspberry Pi HAT+ with eight protected 24 V, 0.5 A high-side valve outputs, per-channel fault reporting and a hardware heartbeat timeout that drops all outputs within 1 s.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://pip-assets.raspberrypi.com/categories/1215-raspberry-pi-hat/documents/RP-008281-DS-2-hat-plus-specification.pdf",
+   "what": "HAT+ rules: STANDBY state with 5 V on and 3.3 V off, weak pulls of either polarity on GPIO at power-up, ID pins reserved for a 24Cxx EEPROM with 3.9k pull-ups, write protect"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps272c45.pdf",
+   "what": "example 24 V dual high-side switch: 6-36 V, 45 mohm, integrated inductive clamp, adjustable current limit, off-state open-load detection"
+  }
+ ],
+ "challenges": [
+  "industrial-24v",
+  "inductive-load",
+  "safety-interlock",
+  "thermal"
+ ],
+ "distinct_because": "The timeout must work in hardware with the host dead in any pin state or half powered, and eight coils must dump their energy fast at the same instant.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "20-29 V field supply; 5 V and 3.3 V from the Pi",
+ "max_current_A": 4,
+ "named_parts": [
+  "Raspberry Pi 4"
+ ],
+ "good_design_must": [
+  "Heartbeat detector responds to edges, not level, and gates all eight outputs in hardware independent of the Pi and of any I2C expander state",
+  "Outputs off at power-up, with 3.3 V absent and 5 V present, and with weak GPIO pulls of either polarity",
+  "Trip latches until an explicit re-arm sequence; a resumed heartbeat alone does not restore outputs",
+  "Current-limited high-side switches with clamping well above supply so 0.5 A in about 0.5 H decays within 10 ms",
+  "Clamp energy rated per channel for about 60 mJ and for all eight releasing together",
+  "Open-load and short reported per channel, without one fault disabling the other seven",
+  "No current path from 24 V or valve wiring into the Pi 5 V or 3.3 V rails, and none from the Pi into the field supply",
+  "HAT+ outline, 40-way header and ID EEPROM on the reserved pins, with write protect"
+ ],
+ "traps": [
+  "Heartbeat as a level or an RC charge pump that a pin stuck high satisfies",
+  "Freewheel diodes that hold the valve in for tens of milliseconds",
+  "Watchdog powered from the 3.3 V rail so that outputs float on when it disappears",
+  "Open-load test current sneaking through a valve light or lighting the output LED"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-pi-hat-power-io-09",
+ "left_open": [
+  "direct GPIO or serial control of the switches",
+  "heartbeat timer circuit",
+  "whether the field side is galvanically isolated",
+  "clamp method",
+  "terminal family and overhang",
+  "24 V reverse polarity, surge and fuse protection",
+  "ID EEPROM and unused pins"
+ ],
+ "arithmetic": [
+  "8 x 0.5 A = 4 A, 96 W at 24 V, all from the cabinet supply",
+  "Coil 24 V / 0.5 A = 48 ohm; with 0.5 H tau is 10.4 ms",
+  "Decay to 0.1 A: plain diode about 16 ms; with 24 V of reverse voltage 10.4 ms x ln(1.0/0.6) = 5.3 ms, and to zero 10.4 ms x ln 2 = 7.2 ms",
+  "Coil energy 0.5 x 0.5 H x 0.25 A2 = 62 mJ, 0.5 J for all eight",
+  "At 29 V supply the coil draws about 0.6 A, energy about 91 mJ, total 4.8 A",
+  "0.1 ohm switch at 0.5 A loses 25 mW, 0.2 W for eight",
+  "Coil inductance is an engineering estimate, not from a source; the idea's 120 s watchdog claim could not be opened, so it is not used",
+  "Worst case at 29 V with a TPS272C45-type clamp at its 49 V minimum: 20 V reverse, 10.4 ms x ln(1 + 29/20) = 9.3 ms to zero, still inside 10 ms"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "slug": "dough-circuit-battery-block",
+ "title": "Short-proof battery block for conductive-dough circuits",
+ "domain": "education-kits",
+ "summary": "Four-AA supply with three independently limited, short-indicating outputs for primary-school dough circuits, safe under any single component failure.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://squishycircuits.com/",
+   "what": "kit contents (LEDs, buzzer, motor, battery holder), ages 8+, review reporting other battery holders overheated and melted"
+  },
+  {
+   "url": "https://www.sciencefriday.com/educational-resources/squishy-circuits/",
+   "what": "motor listed at about 30 mA, 4xAA pack, dough pieces touching make a short circuit"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "safety-interlock",
+  "harsh-environment",
+  "surge-esd",
+  "inductive-load"
+ ],
+ "distinct_because": "Normal load and fault overlap in current and time, and the limit must survive a single failed component and external back-voltage from another block, on a toy budget.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "4-6.6 V from 4xAA; outputs must stand +/-13 V from outside",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Hardware current limit per output, independent of firmware, in the region of 80-200 mA",
+  "A second, separate limiting element (fuse, PTC or second limiter) upstream so one shorted pass device cannot give more than about 1 A for seconds",
+  "Limiter dissipation in a continuous short reduced by foldback, hiccup or timed cut-off rather than burned continuously",
+  "Short decision uses time as well as current or voltage, passing a motor start",
+  "Outputs block reverse and over-voltage from a second block, including charging of the cells",
+  "Motor inductive kick clamped at each output",
+  "Reverse cell protection with a drop small enough to work at 4 V",
+  "Off-state leakage of around 10 uA or less including the wake circuit",
+  "Creepage, coating or a slot between output terminals and between output end and electronics"
+ ],
+ "traps": [
+  "One shared limiter, so a short on one output dims the others",
+  "A polyfuse alone: runs hot, slow, and lets amps flow first",
+  "Body diode of a high-side MOSFET conducts when two blocks are joined",
+  "Microcontroller implements the limit, so a hung program removes it"
+ ],
+ "length_band": "short",
+ "left_open": [
+  "current limit value and short criterion",
+  "linear, switched or hiccup limiting",
+  "microcontroller or pure logic",
+  "how inactivity is detected",
+  "terminal or lead type",
+  "whether output voltage is regulated",
+  "board size and whether the cell holder mounts on the board",
+  "whether a held short counts as idle for the 20-minute switch-off"
+ ],
+ "arithmetic": [
+  "4 x 1.6 V = 6.4 V fresh alkaline; 4 x 1.0 V = 4 V flat; two blocks in series 12.8 V, stated as 13 V",
+  "Cell resistance about 0.15-0.3 ohm each: 6.4 V / (0.6-1.2 ohm) = 5-10 A into a short",
+  "Three motors: 90 mA; 2500 mAh gives over 25 h",
+  "Linear limit at 100 mA shorted on all three: 0.3 A x 6.4 V = 1.9 W, too warm if continuous in a small box",
+  "10 uA x 8760 h = 88 mAh, 3.5 % of the cells per year",
+  "Dough resistance and motor start current are engineering estimates; the sources give only the 30 mA running figure"
+ ],
+ "idea_id": "education-kits-23"
+}

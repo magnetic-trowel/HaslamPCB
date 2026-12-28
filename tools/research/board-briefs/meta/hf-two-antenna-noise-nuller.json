@@ -1,0 +1,71 @@
+{
+ "slug": "hf-two-antenna-noise-nuller",
+ "title": "Two-antenna noise nuller for shortwave listeners",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-15",
+ "length_band": "short",
+ "summary": "All-analog two-antenna vector noise canceller for 1.8-30 MHz with hand controls, stable 40 dB nulls and 100 W transmit bypass.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.gigaparts.com/open-box-mfj-1026-sn63246.html",
+   "what": "Opened: commercial equivalent; 1.8-30 MHz, amplitude and phase knobs, claimed nulls to 60 dB, 12 V DC, RF-sensed transmit bypass"
+  },
+  {
+   "url": "https://www.qsl.net/v/vk5br/LoopAntennas/LFNoiseCancel.htm",
+   "what": "Opened: amateur LF canceller; phase range, need for noise channel at least as strong as main, adjustment practice"
+  },
+  {
+   "url": "http://kiwisdr.com/info/",
+   "what": "Opened: receiver maker warns that a nearby 50-100 W transmitter damages an unprotected receiver"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "emi-sensitive",
+  "mechanical-constraint",
+  "through-hole"
+ ],
+ "distinct_because": "The product is a hand-set complex-gain match stable to one percent over four octaves, not a filter, mixer or preamplifier.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "11-15 V in; quiet internal analog rail(s)",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Cover the full 360 degrees of phase and at least 30 dB of relative amplitude with coarse and fine controls",
+  "Keep vector drift below about 1.8 % over 30 minutes (thermal stability, temperature-insensitive gain setting)",
+  "Prevent hand and panel wiring capacitance from changing RF phase or amplitude",
+  "Use linear amplifiers and gain elements consistent with +30 dBm output intercept",
+  "Default to a 50 ohm bypass rated for 100 W when unpowered, with PTT and RF-sensed switching and receiver output protected",
+  "Limit RF at the noise input without adding intermodulation on receive",
+  "Filter the 12 V input for both common-mode and differential switching noise"
+ ],
+ "traps": [
+  "Varactor or diode phase control that intermodulates on broadcast signals",
+  "A phase network that leaves gaps in range at band edges",
+  "Relay that needs power to connect the transceiver",
+  "Limiter diodes that rectify strong stations"
+ ],
+ "left_open": [
+  "Phase-shift method",
+  "Band switching",
+  "Fine-control arrangement",
+  "RF-sense threshold and hang time",
+  "Protection type at noise input",
+  "PTT and DC input connector types",
+  "Transmit power the noise input is designed to survive (estimate from a few metres' spacing at 100 W)"
+ ],
+ "arithmetic": [
+  "40 dB = 1 % vector error: 0.087 dB or 0.57 degrees if all the error is in one of them, so both together must be tighter (e.g. 0.06 dB and 0.4 degree); 35 dB = 1.8 %, about 1 degree",
+  "A 270 degree pot spanning 360 degrees needs 0.4 degree of shaft rotation for 0.57 degree, hence fine controls",
+  "100 W in 50 ohm: 70.7 V rms, 1.41 A rms, higher with mismatch",
+  "Two -10 dBm outputs with OIP3 +30 dBm give IM3 at -90 dBm",
+  "At 30 MHz quiet galactic noise figure is near 18 dB, so NF 10 dB is adequate",
+  "400 mA covers two class-A stages at about 100 mA each plus relays",
+  "With the noise antenna 20 dB weaker, its channel has 20 dB net gain and puts its own thermal noise at least 20 dB above the main input's, so the 10 dB noise figure can only hold with that channel turned down"
+ ],
+ "notes": "Exact quadrature is not required for a null because errors only make the controls interact; the idea's quadrature accuracy requirement was dropped. Output coupling between channels is also nullable if stable, so stability is stressed instead."
+}

@@ -1,0 +1,69 @@
+{
+ "slug": "tea-bag-lifting-timer",
+ "title": "Tea timer that lifts the bag out itself",
+ "domain": "easy-gadgets",
+ "summary": "Battery tea timer whose hobby servo lowers and lifts the tea bag, then switches itself off; one lithium cell charged over USB-C.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2016/03/17/tiny-tea-timer-for-your-perfect-cuppa",
+   "what": "tea timer with one and ten minute buttons; a commenter finds the steps too coarse"
+  },
+  {
+   "url": "https://hackaday.com/2012/10/22/automate-your-tea-time/",
+   "what": "egg timer that pulls the tea bag with a CD drive sled motor"
+  },
+  {
+   "url": "http://www.towerpro.com.tw/product/sg90-7/",
+   "what": "9 g servo: 1.8 kg-cm at 4.8 V; maker states 4.8-6 V and about 0.5-2 A operating current"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "power-boost",
+  "motor-drive",
+  "harsh-environment",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "The largest load step comes at the one moment the controller must not reset, and a motor glitch at power-up has a hot-liquid consequence.",
+ "size_class": "S",
+ "est_parts": 42,
+ "est_layers": 2,
+ "voltages": "3.0-4.2 V cell; 5 V USB; about 5 V servo; logic from cell",
+ "max_current_A": 2.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Servo supply delivers 1 A with current headroom from a cell at its low cut-off, with cell and inductor currents near 2 A allowed for",
+  "MCU supply is held up separately from the servo rail so its dip cannot cause a reset",
+  "Servo rail is switched and the signal held at a defined level, so nothing moves at power-up, reset or charging",
+  "Off-state draw under 5 uA in total, including battery divider, boost shutdown path and charger leakage",
+  "Battery checked under load or with margin before a brew starts",
+  "USB-C sink resistors on both CC pins and charge current at or below 500 mA with a correct cell voltage limit",
+  "Power path or defined behaviour so a brew works while charging, or is refused if the cell is too low to lift",
+  "Stall limited by time and current, and connectors placed away from steam and drips"
+ ],
+ "traps": [
+  "Boost converter chosen on output current while its input current limit is too low at 3.3 V",
+  "Plain boost passes cell voltage to the servo when disabled",
+  "Bulk capacitance on the servo rail browns out the cell when the rail is switched on",
+  "Load current confuses charge termination"
+ ],
+ "length_band": "medium",
+ "idea_id": "easy-gadgets-04",
+ "left_open": [
+  "boost and load-switch arrangement",
+  "self-off circuit",
+  "charger and power path",
+  "MCU",
+  "knob type",
+  "light indication",
+  "board shape"
+ ],
+ "arithmetic": [
+  "5 V x 1 A / (3.3 V x 0.88) = 1.7 A from the cell; 1.9 A at 3.0 V, about 2C for 1000 mAh",
+  "Per mug: 5 min x 10 mA = 0.83 mAh plus 2 moves x 1 s x 1.7 A = 0.94 mAh, about 1.8 mAh",
+  "3 mugs x 60 days = 180 mugs = 320 mAh; off 5 uA x 1440 h = 7 mAh; fits 1000 mAh with margin for self-discharge",
+  "Wet bag 30-50 g on a 10 cm arm is 0.3-0.5 kg-cm against 1.8 kg-cm stall",
+  "Linear charging at 500 mA from 5 V into 3.3 V is 0.85 W, noticeable beside the cell"
+ ]
+}

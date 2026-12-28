@@ -1,0 +1,67 @@
+{
+ "slug": "four-floating-potentiostats-one-beaker",
+ "title": "Four floating potentiostats that can share one beaker",
+ "domain": "src-dense-monsters",
+ "summary": "Four mutually isolated three-electrode potentiostat channels, 10 mA to 10 pA with bumpless autoranging, for long ageing runs in shared electrolyte.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0140349",
+   "what": "DStat: 100 ohm to 100 Mohm ranges, 46 uV DAC steps, 24-bit ADC reasoning, about 200 fA measured noise floor"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "high-impedance",
+  "isolation-signal",
+  "power-isolated",
+  "precision-adc",
+  "ground-partition"
+ ],
+ "distinct_because": "Four floating picoamp front ends each need their own isolated converter whose barrier capacitance returns through the very cells being measured.",
+ "size_class": "L",
+ "est_parts": 270,
+ "est_layers": 4,
+ "voltages": "12 V in; four isolated bipolar rails of about +/-10 to 12 V; 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Four separate floating domains with no shared copper, and clear barriers under every isolator and transformer",
+  "Isolated supplies chosen or filtered for low interwinding capacitance and common-mode current, with a return path for it that avoids the working electrode",
+  "Guarded working-electrode node, with low-leakage switches and protection returned to guard rather than to a rail",
+  "Autoranging that keeps the current path closed during transitions (make-before-break or clamped)",
+  "Reference input buffered with bias below 10 pA; control loop stable with 1 m of cable and capacitive electrodes",
+  "Fail-open cell disconnect that defaults open without power",
+  "16-bit or better potential setting and about 24-bit current conversion, with mains rejection at 10 readings/s",
+  "On-board storage and local sequencing so runs survive loss of the host",
+  "Reference and range resistors stable enough to hold 1 mV and 0.5 % of range for weeks over 18-28 C"
+ ],
+ "traps": [
+  "One multi-output isolated converter whose windings couple the channels",
+  "Semiconductor range switches whose off leakage exceeds the lowest range signal",
+  "ESD diodes placed straight on the working-electrode input",
+  "USB ground or connector shield tied to a channel common"
+ ],
+ "length_band": "medium",
+ "idea_id": "src-dense-monsters-08",
+ "left_open": [
+  "isolated converter topology and frequency",
+  "one MCU per channel or one central",
+  "range count and switch technology",
+  "ADC and DAC",
+  "cell connector type",
+  "screening method",
+  "storage"
+ ],
+ "arithmetic": [
+  "The 1 pA rms noise figure is for a resistive dummy cell: with a real electrode of 1 uF, 1 uV of amplifier noise at 5 Hz already gives 2*pi*5*1e-6*1e-6 = 31 pA",
+  "10 mA x 100 ohm = 1 V; 10 pA x 100 Mohm = 1 mV",
+  "100 Mohm Johnson current in 10 Hz: sqrt(1.6e-20 x 10/1e8) = 40 fA rms, well below 1 pA",
+  "3 V span/65536 = 46 uV, meets 50 uV",
+  "10 V amplitude at 500 kHz across 10 pF: 2*pi*5e5*1e-11*10 = 314 uA",
+  "Stepping a channel can move its floating common by up to about 10 V relative to the others: 20 pA then needs about 500 Gohm of total barrier leakage path; digital isolators are typically about 1e12 ohm each, so parallel barrier parts and board residue matter",
+  "Power: per channel +/-11 V x (10 mA load + about 15 mA quiescent) = 0.55 W, plus logic about 0.2 W; four channels at 70 % = 4.3 W, well inside 24 W",
+  "1 h x 10/s x 4 channels = 144,000 records, about 1.7 MB at 12 bytes",
+  "Drift: over the 18-28 C span a 100 ppm/K range resistor moves 0.1 %, inside 0.5 % of range"
+ ]
+}

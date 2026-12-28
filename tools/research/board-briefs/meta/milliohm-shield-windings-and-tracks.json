@@ -1,0 +1,79 @@
+{
+ "slug": "milliohm-shield-windings-and-tracks",
+ "title": "Milliohm meter shield for motor windings and shorted tracks",
+ "domain": "easy-arduino-analog",
+ "summary": "Uno R3 shield measuring 1 milliohm to 10 ohm with four leads and a 100 mA current, with clip thermal voltages cancelled in every reading, tolerant of inductive windings.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Four-terminal_sensing",
+   "what": "Opened: separate current and sensing pairs remove lead and contact resistance"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Seebeck_coefficient",
+   "what": "Opened: copper 6.5, iron 19, nickel -15 uV/K relative to platinum"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+   "what": "Opened: 16-bit converter's 7.8 uV step at its smallest +/-0.256 V range, so 10 uV needs gain ahead of such a part"
+  },
+  {
+   "url": "https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",
+   "what": "Opened: Uno R3: IOREF tied to 5 V, 5 V and 3.3 V header rails"
+  },
+  {
+   "url": "https://github.com/fmeschia/esr-meter",
+   "what": "Opened: pulsed four-wire battery resistance meter, a related but different instrument"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "low-noise-analog",
+  "inductive-load"
+ ],
+ "distinct_because": "Microvolt readings must be made with a current that must be reversed or switched through a half-henry winding, so offset cancelling and inductive settling pull against each other.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "5 V from the Uno",
+ "max_current_A": 0.1,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Sensing pair separate from the current pair all the way to the sockets",
+  "Reading is ratiometric or uses a stable reference so that 0.5% repeatability holds",
+  "Gain ranges or enough converter range for 100 uV to 1 V",
+  "Clip thermal voltage cancelled in every reading by reversing the current (or switching it off) and subtracting, with full settling each time",
+  "Firmware can tell that the current has settled in a winding before it samples",
+  "Clamps absorb the winding's energy on all four sockets without leaking into the reading",
+  "Sense inputs stay within the amplifier's range in every current state used on a single 5 V supply",
+  "Heat from the current source kept from the sense connections",
+  "I2C header, button and the four sockets fit a Uno shield without fouling the USB and power jacks"
+ ],
+ "traps": [
+  "Reversing with a fixed short delay and reading inductance as resistance",
+  "Amplifier input range lost on one polarity if the current is reversed",
+  "Clamping only the current sockets, so a lifted sense or current clip hits the amplifier",
+  "Putting all of the 10 ohm signal and the 10 uV step on one gain"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-arduino-analog-21",
+ "left_open": [
+  "current source, and whether the current is reversed or switched off to cancel thermal voltage",
+  "amplifier and converter",
+  "number of ranges",
+  "clamp scheme and open-lead detection",
+  "display header pin order",
+  "open-circuit test voltage"
+ ],
+ "arithmetic": [
+  "1 mohm x 100 mA = 100 uV; 0.1 mohm = 10 uV; 10 ohm = 1 V",
+  "1 V / 10 uV = 100,000 steps, about 17 bits, hence ranges",
+  "Copper to nickel 21.5 uV/K, copper to iron 12.5 uV/K: one degree exceeds 10 uV",
+  "0.5 H at 0.1 A stores 2.5 mJ",
+  "0.5 H / 10 ohm = 50 ms time constant if voltage driven; reversing 0.2 A with about 2 V spare takes about 50 ms, so five seconds allows many averages",
+  "0.1 A x 5 V = 0.5 W, within a USB port's supply"
+ ]
+}

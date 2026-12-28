@@ -1,0 +1,76 @@
+{
+ "slug": "heated-node-snow-ice-thermometer-strip",
+ "title": "Heated-node thermometer strip for snow and sea ice",
+ "domain": "environment-sci",
+ "summary": "480 mm strip with 24 addressed temperature sensors and switched heaters at 20 mm pitch, joined ten in series to profile snow and ice by heated response.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.sams-enterprise.com/services/autonomous-ice-measurement/",
+   "what": "existing instrument using heating and cooling cycles to tell air, snow, ice and water apart"
+  },
+  {
+   "url": "https://www.sams.ac.uk/t4-media/sams/pdf/SIMBA-Technical-Specification.pdf",
+   "what": "4.8 m chain, 240 sensors at 2 cm, 0.0625 °C, -40 °C rating"
+  },
+  {
+   "url": "https://www.sams.ac.uk/t4-media/sams/pdf/SIMBA-Instruction-Manual.pdf",
+   "what": "heated profile sequence, rises within ±8 °C, about 15 s to read 240 sensors, deployment through an auger hole"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmp1826.pdf",
+   "what": "one candidate sensor: ±0.1 °C typical, short addressing, bus loading and pull-up limits"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "odd-outline",
+  "sensor-placement",
+  "long-cable",
+  "harsh-environment",
+  "castellated-module"
+ ],
+ "distinct_because": "The supply copper is itself the measurement error: conductor cross-section trades heater voltage drop over 4.8 m against heat leaking between nodes 20 mm apart.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 2,
+ "voltages": "9-15 V in; 3.3 V sensors",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Minimal copper cross-section running lengthwise between nodes, with no continuous planes, and a stated estimate of node-to-node conduction",
+  "Heater power held or measured against battery variation and chain drop (local regulation, constant current, or voltage sensing per strip)",
+  "Bus segmented, buffered or repeated per strip so 240 devices and about 8 m do not load one line",
+  "Strip position discovered automatically, for example by a daisy-chained enable or address handout",
+  "A failed lower strip can be isolated, both supply and data, from those above",
+  "Heater timeout in hardware or in a local controller, independent of the logger",
+  "Odd and even heater groups switched separately on each strip",
+  "End joints keep 20 mm pitch between the last and first node and carry the mechanical load away from ceramics; white mask both sides"
+ ],
+ "traps": [
+  "Ground pour the full length of the strip, which shorts the nodes together thermally",
+  "Heaters run straight from the unregulated battery, so power varies 2.8 to 1 between 9 and 15 V",
+  "All 240 sensors on one passive bus",
+  "Regulator or controller placed beside a node, warming it"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "data bus and protocol",
+  "sensor type",
+  "one controller per strip or none",
+  "joint style: lap, castellation or connector",
+  "board thickness",
+  "heater element and regulation"
+ ],
+ "arithmetic": [
+  "24 x 20 mm = 480 mm; 10 strips = 240 nodes, 4.8 m",
+  "24 x 60 mW = 1.44 W per strip, 0.12 A at 12 V, 0.16 A at 9 V; all ten 14.4 W",
+  "(15/9)^2 = 2.8 variation in unregulated heater power",
+  "Fin model, 12 mm x 0.8 mm board, h = 10 W/m2K: two 0.5 mm 1 oz tracks give 11 % at the neighbour and 13 °C rise; two 1 mm give 18 % and 10 °C; two 2 mm give 28 %",
+  "Same tracks over 4.8 m out and back: 9.4 ohm at 0.5 mm, 4.7 ohm at 1 mm, i.e. 1.1 V or 0.57 V at 0.12 A",
+  "In water, h about 500: rise about 1.8 °C",
+  "One daily heat cycle: 1.44 W x 60 s x 10 = 864 J = 0.24 Wh, 88 Wh a year",
+  "15 % is per heated neighbour; with alternate nodes heated an unheated node sees two of them, about twice that. Thermal time constant about 70 s, so 60 s of heat does not quite reach steady state"
+ ],
+ "idea_id": "environment-sci-15"
+}

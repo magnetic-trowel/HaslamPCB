@@ -1,0 +1,79 @@
+{
+ "slug": "ccs-inlet-controller-classic-conversion",
+ "title": "CCS fast-charge controller for our club's converted classics",
+ "domain": "ev-charging",
+ "idea_id": "ev-charging-02",
+ "length_band": "long",
+ "audience": "education",
+ "summary": "Car-side CCS controller: powerline modem on the control pilot, plug lock, two fail-open contactor drivers, six temperature inputs, CAN, and sub-200 uA sleep.",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/uhi22/foccci/main/README.md",
+   "what": "Opened: build log and errata of an open car-side controller: revisions, enable-pin sleep drain, grounded receive inputs, wish for six temperature inputs and supply sensing, controller memory needs"
+  },
+  {
+   "url": "https://openinverter.org/wiki/Foccci",
+   "what": "Opened: pin functions, 18 kHz contactor PWM, 5 V 500 mA sensor supply, wake sources, 500 kbit/s CAN, looms split by connector"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/uhi22/pyPLC/master/doc/hardware.md",
+   "what": "Opened: 1 nF plus 150 ohm pilot coupling, 9 V state then 5 % duty"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/SAE_J1772",
+   "what": "Opened: +/-12 V 1 kHz pilot, 2.74 k and 1.3 k vehicle resistors, proximity resistors"
+  }
+ ],
+ "challenges": [
+  "mixed-signal",
+  "automotive-transient",
+  "inductive-load",
+  "emi-sensitive",
+  "fine-pitch",
+  "safety-interlock"
+ ],
+ "distinct_because": "A 2-30 MHz modem shares one external wire with a +/-12 V 1 kHz signal on a board that PWMs contactor coils and must fail open and sleep on microamps.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "9-16 V battery (24 V jump start, reverse, load dump); 5 V, 3.3 V, modem 1.2 V; pilot +/-12 V",
+ "max_current_A": 4,
+ "named_parts": [
+  "QCA7005",
+  "STM32F103RE"
+ ],
+ "good_design_must": [
+  "Pilot load behind a series diode so only the positive half is loaded, 9 V and 6 V states switchable, default 9 V; ESD protection and sensing do not load the 2-30 MHz path",
+  "Modem coupled to pilot through a small series capacitor and resistor with DC-blocked, correctly biased receive inputs",
+  "Hardware enable for the contactor outputs with pull-downs and an independent watchdog, open on reset, programming or supply loss",
+  "Two independent protected contactor switches with current sensing and freewheel or clamp suited to 20 kHz PWM and fast release",
+  "Buck enable, dividers, transceiver and wake inputs all audited for off-state leakage; total below 200 uA",
+  "Input protection for reverse, 24 V for one minute and load dump, with the TVS standoff above 24 V",
+  "Edge-triggered pilot wake so a plugged but dead charger does not hold the board on",
+  "Modem SPI flash programmable in circuit; QFN exposed pad well grounded and vias clear of exposed corner metal"
+ ],
+ "traps": [
+  "TVS with 16-18 V standoff that burns during a 24 V jump start",
+  "Battery voltage into the buck enable pin causing sleep drain",
+  "Receive inputs DC-grounded through inductors",
+  "Common-cathode or single enable switch whose failure closes both contactors"
+ ],
+ "left_open": [
+  "coupling with or without RF transformer",
+  "supply topology",
+  "high-side or low-side coil drivers",
+  "connector family",
+  "interlock method",
+  "wake circuit",
+  "layer count",
+  "processor pin assignment"
+ ],
+ "arithmetic": [
+  "200 uA x 2900 h (4 months) = 0.58 Ah, negligible against a 40 Ah battery; 5 mA would take 14.5 Ah",
+  "Both coils pulling in 4 A for 100 ms; holding 1.2 A; lock 3 A under 1 s, sequenced by firmware",
+  "Pilot: 12 V source with 1 k; 2.74 k plus diode gives about 9 V, with 1.3 k parallel (882 ohm) about 6 V",
+  "PT1000 is 3.85 ohm/K at 1 mA max; 3 C is about 12 ohm of 1347 ohm at 90 C, 0.9 %, needs 1 % class pull-up or better",
+  "JLC lookup: QCA7005-AL33 67 in stock (thin, consign), STM32F103RET6 8882 in stock",
+  "Connector ways: inlet about 13 (pilot, proximity, earth, 6 sensors plus return, lock 2, feedback), car about 14-16 (supply, ground, coils 2-4, CAN 2, button, lamps 3, wake, sensor board 3): 27-29, so 24 would not do"
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "three-axis-camera-gimbal-controller",
+ "title": "Three-axis brushless gimbal controller for a 1.5 kg camera",
+ "domain": "easy-motor-dc-servo-bldc",
+ "summary": "Handheld gimbal controller driving three 10 ohm brushless motors at up to 1 A from 3S-4S, with a remote IMU read at 1 kHz over a 300 mm lead beside the motor wires.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8313.pdf",
+   "what": "8-60 V triple half bridge, 2.5 A peak, 0.24 ohm typical per FET, 31 C/W junction to ambient, enable, sleep and fault pins"
+  },
+  {
+   "url": "https://docs.simplefoc.com/simplefocmini",
+   "what": "one-motor hobby BLDC boards; the later version added low-side phase current and supply voltage sensing"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "emi-source",
+  "long-cable",
+  "sensor-placement",
+  "power-buck"
+ ],
+ "distinct_because": "Three PWM motor cables run alongside a fast unshielded digital sensor lead through the same arms, and a single bad sample is visible in the product output.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 4,
+ "voltages": "9-17 V in; 5 V and/or 3.3 V",
+ "max_current_A": 3,
+ "named_parts": [
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "Three 3-phase bridges with per-motor current limiting to about 1 A from a full 4S pack",
+  "PWM above the audible range with controlled edge rates",
+  "Sensor link driven for 300 mm beside motor wires: series termination, buffering or differential signalling, ground returns in the 8-core lead, and a way to recover a hung bus",
+  "IMU supply filtered and protected against a short in the lead",
+  "Hardware path that puts every bridge in high impedance on processor reset, watchdog or driver fault, with pulls defining the off state",
+  "Pack voltage measured, input rated for hot-plug overshoot and reversed connection considered",
+  "USB and pack can both be connected without back-feeding the computer",
+  "Drivers' heat of roughly 1.5-2.5 W spread into the board in a closed box"
+ ],
+ "traps": [
+  "Long bare I2C with weak pull-ups next to phase wires",
+  "Fault state that turns on all low sides and brakes the motors instead of releasing them",
+  "Assuming 10 ohm windings limit the current by themselves at 4S",
+  "Shared supply dip from motor current resetting the sensor"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-motor-dc-servo-bldc-10",
+ "left_open": [
+  "motor driver parts",
+  "sensor bus and any buffer at the sensor end",
+  "phase current sensing or voltage-mode limiting",
+  "regulator arrangement",
+  "connector types and placement",
+  "layer count"
+ ],
+ "arithmetic": [
+  "4S full 16.8 V / 10 ohm = 1.7 A stalled, so 1 A needs limiting; 3S at 9 V gives 0.9 A at most, about 0.85 A after bridge drop, so the brief accepts less than 1 A on a low 3S pack",
+  "1 A through 10 ohm is 10 W per motor, 30 W for three; from 12 V about 2.6 A with losses",
+  "At 0.3 A: 0.9 W per motor, 2.7 W total",
+  "Bridge loss at 1 A: 1 A2 x (0.29 + 0.29) ohm = 0.6 W typical hot, up to 0.8 W; 1.7-2.3 W for three plus switching",
+  "31 C/W x 0.8 W = 25 C rise per driver on a good board, acceptable from about 50 C box air",
+  "IMU burst of 14 bytes at 1 kHz is about 112 kbit/s plus addressing: fits 400 kHz I2C or 1 MHz SPI"
+ ]
+}

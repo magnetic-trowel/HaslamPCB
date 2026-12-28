@@ -1,0 +1,66 @@
+{
+ "slug": "child-hat-light-single-aaa",
+ "title": "Clip-on hat light for a child, one AAA cell",
+ "domain": "lighting",
+ "length_band": "terse",
+ "idea_id": "lighting-12",
+ "summary": "Round eight-LED safety light run at constant brightness for 20 hours from one AAA alkaline cell, with one-button soft power and no MCU.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/01/19/led-driver-circuit-for-safety-hat-sucks-single-aaa-cell-dry/",
+   "what": "similar eight-LED hat light: 3 mA each called too bright, about 20 h claimed, off function fails on a weak cell, leakage concern in comments"
+  },
+  {
+   "url": "https://data.energizer.com/pdfs/EN92EU0126.pdf",
+   "what": "AAA alkaline size 44.5 x 10.5 mm, 11.5 g, 150-300 mohm, about 1200 mAh at 25 mA and 1050 mAh at 50 mA to 0.8 V at 21 C"
+  },
+  {
+   "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/20002234D.pdf",
+   "what": "example single-cell boost: starts at 0.65 V typical, 0.8 V max, runs to 0.35 V, under 1 uA shutdown, true disconnect"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "power-boost",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Everything, including a clean end-of-life cut-off and an off command that still works on a weak cell, must run from under 1 V without a controller on a board shaped by its battery.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "0.8-1.6 V cell; about 3 V LED rail",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Boost that starts at 0.9 V loaded and has true output disconnect when off",
+  "Per-LED current matching by individual ballast or a series arrangement, with total between 12 and 16 mA",
+  "Conversion efficiency of about 80 % or better at 16 mA from 1.2 V",
+  "Under-voltage shut-off near 0.8 V that latches off and does not restart on cell recovery",
+  "Button latch valid across 0.8-1.6 V, including off",
+  "Off current including latch and divider leakage at or below 2 uA",
+  "Reverse-cell protection with negligible drop at 1 V",
+  "Cell contacts mechanically strong enough for drops; LEDs unobstructed around the cell"
+ ],
+ "traps": [
+  "Low-battery hysteresis too small for the cell's rebound, giving slow flashing",
+  "Series diode for reverse protection wasting a third of the cell",
+  "Feedback divider or load left connected in the off state",
+  "Off command relying on a transistor that no longer turns on at 0.8 V"
+ ],
+ "left_open": [
+  "LED series or parallel arrangement and regulation method",
+  "what boost, and how the latch and cut-off are made",
+  "cell holder type and which side it is on",
+  "accidental press or auto-off",
+  "LED package and viewing direction"
+ ],
+ "arithmetic": [
+  "8 x 2 mA = 16 mA at about 3.0 V = 48 mW; 80 % efficiency gives 60 mW, about 49 mA at 1.22 V average",
+  "About 1050 mAh at 50 mA / 49 mA = 21 h, meets 20 h with little margin; 8 x 1.5 mA = 12 mA, 45 mW at the cell, about 37 mA, gives roughly 28 h",
+  "At 3 mA each: 90 mW, about 74 mA, roughly 1000 mAh: about 14 h, so the lower current is needed",
+  "2 uA x 8760 h = 18 mAh a year, about 1.5 % of the cell",
+  "Cell 44.5 mm plus contacts fits a 55 mm circle"
+ ]
+}

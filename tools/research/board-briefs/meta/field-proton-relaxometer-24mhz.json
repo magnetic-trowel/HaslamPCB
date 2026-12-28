@@ -1,0 +1,69 @@
+{
+ "slug": "field-proton-relaxometer-24mhz",
+ "title": "24 MHz proton relaxometer electronics for a hand-carried magnet",
+ "domain": "src-hardwarex",
+ "idea_id": "src-hardwarex-17",
+ "length_band": "medium",
+ "summary": "Single-board pulsed 24 MHz transmitter, coil switch, low-noise receiver and I/Q digitiser for time-domain proton relaxation measurements in a portable magnet.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12141947/fullTextXML",
+   "what": "open TD-NMR system: 24 MHz +/-2 %, 1.99 kg NdFeB magnet, 7-turn coil on 5 mm tube, 7 us 90-degree pulse, 5000-pulse trains at 0.7 ms, PXI instruments, hand-selected duplexer capacitors"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "fast-pulse",
+  "high-speed-adc",
+  "mixed-signal"
+ ],
+ "distinct_because": "The same 50 ohm port carries 22 V pulses and microvolt echoes 15 us apart, with about 155 dB between them and a phase-coherent source that may not leak while listening.",
+ "size_class": "L",
+ "est_parts": 220,
+ "est_layers": 4,
+ "voltages": "10-15 V in; PA rail; low-noise 5 V; 3.3 V and 1.8 V logic",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Transmitter delivering about 5 W peak into 50 ohm over 22.5-25.5 MHz with harmonic filtering and gated bias",
+  "Fast transmit/receive switch (PIN, FET or crossed-diode type) tolerant of 22 V peak and tuned broadly enough to need no per-unit selection",
+  "Receiver protected and recovering in 15 us: limiter, blanking and short-time-constant coupling in each stage",
+  "Noise figure of 3 dB or better including switch and protection loss",
+  "Carrier suppressed while listening by means that preserve phase, such as gating after a continuous source or running the source at other than the Larmor frequency",
+  "Pulses, local oscillator and sampling derived from one clock, with four transmit phases",
+  "Local energy storage so the pulse amplitude does not sag through a 5000-pulse train across 10-15 V input",
+  "Below 1 W idle: receiver, converters and power stage shut down between scans",
+  "Enough sample rate and memory for +/-100 kHz I/Q windows, independent of USB throughput"
+ ],
+ "traps": [
+  "Large coupling or supply-bias capacitors in the receiver that take tens of microseconds to recover",
+  "Synthesiser leakage at the Larmor frequency through ground or supplies",
+  "Power stage left biased while listening, adding noise",
+  "Restarting the oscillator per pulse and losing coherence between scans"
+ ],
+ "left_open": [
+  "T/R switching method",
+  "direct, low-IF or direct-sampling receiver",
+  "processor or FPGA and converters",
+  "power stage class and rail",
+  "USB speed and buffering",
+  "standby scheme",
+  "RF, battery and USB connector types",
+  "self-alignment method"
+ ],
+ "arithmetic": [
+  "24.2 MHz / 42.58 = 0.568 T",
+  "90 degrees in 7 us needs B1 = 1/(4 x 42.58e6 x 7e-6) = 0.84 mT rotating, 1.68 mT linear; 7 turns, about 7 mm long, give about 1 mT/A, so 1.7 A peak",
+  "Coil about 0.15 uH, 23 ohm at 24 MHz; Q 30-60 gives 0.6-1.1 W plus mismatch margin, so 5 W is enough",
+  "5 W into 50 ohm = 22.4 V peak",
+  "Ring-down: tau = 2Q/omega = 0.4 us at Q 30; 22 V to 1 uV is 17 tau = 6.8 us, inside 15 us",
+  "Water in 0.1 cm3 at 0.57 T: about 27 uV at the coil, about 150 uV matched to 50 ohm; dry seed at a few percent gives a few uV",
+  "Noise: -174 + 53 (200 kHz) + 3 = -118 dBm; 37 dBm to that is 155 dB",
+  "NdFeB -0.11 %/K x 24 MHz = 26 kHz/K; 23.5-24.5 MHz +/-0.66 MHz over +/-25 K = 22.9-25.2 MHz",
+  "Standby below 1 W: 8 h is 8 Wh; 300 scans x 5 s x about 10 W is 4 Wh, so idle drain dominates",
+  "Worst duty 50 us pulse in 150 us = 33 %: 1.7 W average RF, about 3.5 W from the battery at 50 %",
+  "5000 x 0.7 ms = 3.5 s; shortest spacing 5000 x 0.1 ms = 0.5 s; 64 us windows at 500 kS/s I/Q 16 bit = 640 kB, beyond live USB full speed, so buffering is allowed"
+ ]
+}

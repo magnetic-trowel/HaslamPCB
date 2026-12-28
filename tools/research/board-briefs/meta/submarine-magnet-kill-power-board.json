@@ -1,0 +1,73 @@
+{
+ "slug": "submarine-magnet-kill-power-board",
+ "title": "Thruster kill switch and power board, student submarine",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-17",
+ "length_band": "terse",
+ "summary": "100 A latched, magnet-sensed propulsion kill and power distribution board for an eight-thruster student AUV.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://robonation.gitbook.io/robosub-resources/section-5-rules-and-requirements/5.3-vehicle-requirements",
+   "what": "Kill must disconnect batteries from all propulsion, computer may stay on, safe state on reactivation, no charging in sealed vessels, 60 V limit"
+  },
+  {
+   "url": "https://robonation.gitbook.io/robosub-resources/section-5-rules-and-requirements/5.2-safety-requirements",
+   "what": "Kill switch checked at safety inspection"
+  },
+  {
+   "url": "https://bluerobotics.com/store/thrusters/t100-t200-thrusters/t200-thruster-r2-rp/",
+   "what": "Typical thruster: 7-20 V, 24 A at 16 V full throttle, so 12 A is a limited operating point"
+  }
+ ],
+ "challenges": [
+  "high-current",
+  "safety-interlock",
+  "hot-swap",
+  "sensor-placement",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A single-fault-tolerant 100 A disconnect is commanded by magnetic sensors that sit in the stray field of the very current they interrupt.",
+ "size_class": "M",
+ "est_parts": 118,
+ "est_layers": 4,
+ "voltages": "12-16.8 V battery; 5 V, 3.3 V",
+ "max_current_A": 109,
+ "named_parts": [],
+ "good_design_must": [
+  "Two independent magnetic sensing channels that must agree, each reading magnet-absent as kill, with a broken or unpowered sensor also reading as kill",
+  "Two series switching elements, or equivalent, each able to break 100 A, with a check that neither is shorted",
+  "Hardware latch that starts off, clears on kill and needs a new arm edge while the magnet is present",
+  "Controlled inrush into 8 mF within switch safe operating area",
+  "Active or permanent bleed taking the thruster rail below 5 V in 1 s",
+  "Inductive energy of battery and thruster leads clamped when breaking 100 A",
+  "Sensors placed at the hull wall away from high-current copper, with supply and return fields cancelling",
+  "Computer and 5 V feeds taken ahead of the kill switch with their own protection",
+  "100 A copper, terminals and a heat path to the end cap sized for the 40 A steady load and 10 s bursts"
+ ],
+ "traps": [
+  "A microcontroller or its firmware sitting in the kill path",
+  "One MOSFET bank: failed short leaves propulsion live",
+  "Arm input held high re-enables thrusters as soon as the magnet returns",
+  "Omnipolar switch with a threshold low enough to be held on by bus current",
+  "Arm command arriving over CAN lets a stuck controller output bypass the latch or hold off a kill"
+ ],
+ "left_open": [
+  "switch topology and high or low side",
+  "fuses or electronic protection per output",
+  "sensor type and threshold",
+  "connector types",
+  "controller choice",
+  "how the PWM signals reach the thruster controllers (not on this board)",
+  "CAN bit rate, connector and termination"
+ ],
+ "arithmetic": [
+  "8 x 12 A = 96 A, about 100 A; plus computer 4 A and 5 V x 5 A / 0.9 / 12 V = 2.3 A",
+  "Cruise 40 A x 0.5 h = 20 Ah",
+  "8 x 1000 uF = 8 mF; 0.5 x 8 mF x 16.8^2 = 1.13 J",
+  "Bleed: 1 s / (8 mF x ln(16.8/5)) = 103 ohm, 2.7 W peak",
+  "Field of 100 A straight conductor: 1 mT at 20 mm, 4 mT at 5 mm; 20 x 10 mm N52-class magnet at 20 mm: about 38 mT",
+  "Switch path of 1 mohm: 1.6 W at 40 A, 10 W at 100 A for 10 s"
+ ]
+}

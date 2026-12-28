@@ -1,0 +1,81 @@
+{
+ "slug": "classic-car-tft-instrument-cluster",
+ "title": "Replacement digital cluster for a 1970s car",
+ "domain": "linux-mcu",
+ "summary": "STM32H7 instrument cluster with 32-bit SDRAM and a 1024x600 sunlight-readable panel, taking classic-car senders, surviving cranking and load dump, and quiet enough for an adjacent AM radio.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.st.com/resource/en/application_note/an4861-introduction-to-lcdtft-display-controller-ltdc-on-stm32-mcus-stmicroelectronics.pdf",
+   "what": "Table 13: maximum pixel clock on STM32H743 by SDRAM width; 16 bpp with DMA2D gives 58 MHz on 16 bits and 96 MHz on 32 bits with SDRAM at 110 MHz"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/stm32h743xi.pdf",
+   "what": "FMC SDRAM clock limit at 20 pF of 100 MHz (revision Y) or 110 MHz (revision V), 32-bit data bus"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Load_dump",
+   "what": "load dump up to 120 V, up to 400 ms, and normally clamped only in modern vehicles"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Alternator_(automotive)",
+   "what": "the charge warning lamp carries the exciter current, without which the alternator may not start"
+  }
+ ],
+ "challenges": [
+  "sdram",
+  "display-interface",
+  "emi-source",
+  "automotive-transient",
+  "dense-connector-pinout",
+  "rs485-can"
+ ],
+ "distinct_because": "A 32-bit SDRAM bus and a 51 MHz display bus must stay inaudible to an AM receiver beside them, while the same board takes unclamped automotive transients and ignition-coil inputs.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "6-16 V in, 100 V load dump, reverse battery; 5 V, 3.3 V, panel rails, LED string about 10-20 V",
+ "max_current_A": 2,
+ "named_parts": [
+  "STM32H743XIH6"
+ ],
+ "good_design_must": [
+  "Frame-buffer bandwidth well clear of the 16-bit SDRAM limit, in practice 32-bit SDRAM on the FMC of a package that exposes both it and the LTDC, with the clock within the datasheet limit (110 MHz on revision V silicon, 100 MHz on revision Y)",
+  "Supply that regulates 3.3 V and holds the backlight through a 6 V crank, using a boost, buck-boost or low-dropout path",
+  "Load-dump handling rated for the full 100 V, 400 ms energy, or a disconnect that rides through it, plus reverse-battery protection",
+  "Switching frequencies and their harmonics planned against 530-1700 kHz, with input filtering on every converter and on the loom",
+  "Series damping on fast memory and display lines over continuous reference planes",
+  "Rev input rated for 400 V kicks and speed input that handles both variable-reluctance and Hall senders",
+  "Resistive senders measured ratiometrically and protected against shorts to battery",
+  "Charge lamp circuit that sources about 0.2 A of exciter current with its heat (up to about 3 W at 16 V while the wire sits near ground) handled",
+  "Low-power domain for clock and wake, with odometer writes that finish on stored energy",
+  "LVDS pairs at 100 ohm differential if an LVDS panel is chosen"
+ ],
+ "traps": [
+  "Backlight PWM or a buck at a few hundred kHz lands its harmonics in the AM band",
+  "TVS sized for ISO pulses 1 to 3 but not for unsuppressed load-dump energy",
+  "Charge-lamp wire treated as a logic input, so the alternator never excites",
+  "16-bit SDRAM used to save pins, leaving no drawing margin"
+ ],
+ "length_band": "medium",
+ "left_open": [
+  "RGB or LVDS panel and its connector",
+  "supply topology and switching frequencies",
+  "load-dump scheme",
+  "SDRAM and flash parts",
+  "input circuits",
+  "connector family",
+  "layer count",
+  "USB location and connector"
+ ],
+ "arithmetic": [
+  "Pixel clock: 1344 x 635 x 60 = 51.2 MHz with typical blanking; 16 bpp scan-out = 102 MB/s",
+  "32-bit SDRAM at 100 MHz = 400 MB/s peak against 200 MB/s for 16-bit",
+  "AN4861 limits scaled from 110 to 100 MHz: about 53 MHz (16-bit) and 87 MHz (32-bit) with DMA2D, against 51 MHz needed",
+  "Double buffer 2 x 1.23 MB = 2.5 MB, small for any 32-bit SDRAM",
+  "Input power: 5 W backlight / 0.88 + about 3 W logic and panel = about 9 W; 0.75 A at 12 V, 1.6-1.8 A at 6 V",
+  "Revs: 8 cylinders at 7000 rpm = 467 Hz",
+  "0.5 mA parked = 0.36 Ah a month"
+ ],
+ "idea_id": "linux-mcu-04"
+}

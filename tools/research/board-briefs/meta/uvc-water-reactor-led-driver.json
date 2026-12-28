@@ -1,0 +1,77 @@
+{
+ "slug": "uvc-water-reactor-led-driver",
+ "title": "LED driver and dose monitor for a small UV-C water disinfection reactor",
+ "domain": "lighting",
+ "idea_id": "lighting-05",
+ "length_band": "medium",
+ "audience": "hobbyist",
+ "summary": "12 V battery board that drives two 45 V UV-C LED strings from a measured nanoamp dose signal and interlocks an outlet valve in hardware.",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Ultraviolet_germicidal_irradiation",
+   "what": "Opened: 255-280 nm LEDs, fouling and turbidity cut dose, too little flow overheats the lamp, eye exposure limits, 40 mJ/cm2 validation practice"
+  },
+  {
+   "url": "https://sglux.de/en/product/sg01s-c18/",
+   "what": "Opened: SiC UVC photodiode, 0.06 mm2, TO-18, about 960 nA at 10 mW/cm2 and 275 nm"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/opa381.pdf",
+   "what": "Opened: example transimpedance amplifier, 3 pA typical and 50 pA max bias, 25 uV offset"
+  },
+  {
+   "url": "https://www.mdpi.com/2304-6732/3/1/7",
+   "what": "Opened: UV LED and quartz tube water disinfection, 25 mW at 350 mA and 6.5 V, about 10 mJ/cm2 per decade of E. coli at 285 nm"
+  }
+ ],
+ "challenges": [
+  "picoamp",
+  "photodiode",
+  "power-boost",
+  "safety-interlock",
+  "emi-sensitive",
+  "harsh-environment"
+ ],
+ "distinct_because": "A nanoamp light measurement beside 20 W of boost conversion is itself the safety signal, and must hold a valve shut under single faults without firmware.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "10.5-15 V in, reverse protected; 30-45 V LED strings; 5 V, 3.3 V",
+ "max_current_A": 3.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Two independently regulated constant-current strings, 150-250 mA, with a hard 250 mA limit and output capability above 45 V plus open-string clamp; open and single-shorted-LED detection per string",
+  "Transimpedance stage with picoamp bias, guarded low-leakage input node and range for 200 nA",
+  "Analog threshold comparator that releases the valve within 200 ms without the processor",
+  "Processor watchdog that cannot hold valve permission when firmware hangs",
+  "Dark check before every start to catch a stuck-high amplifier or leakage",
+  "Two switches in series, or an equivalent detectable scheme, for the valve so one shorted transistor is not dangerous, plus a flyback path that still releases quickly",
+  "Lid switch that removes LED drive in hardware",
+  "Reverse-battery protection and idle current under 1 mA, with sensor, flow meter and converters unpowered"
+ ],
+ "traps": [
+  "Closing the loop on LED current instead of received UV",
+  "Moisture leakage at the photodiode node reading as dose and opening the valve",
+  "Interlock that deadlocks because it demands flow before the valve is allowed to open",
+  "Boost ripple rectified in the transimpedance amplifier"
+ ],
+ "left_open": [
+  "processor",
+  "one or two LED converters",
+  "amplifier and filtering",
+  "interlock logic",
+  "valve switch arrangement",
+  "board size",
+  "connector types",
+  "carrier thermistor type and curve"
+ ],
+ "arithmetic": [
+  "12 x 6 V x 0.25 A = 18 W typical; at 7.5 V 22.5 W",
+  "String 6 x 5-7.5 V = 30-45 V, above the 15 V maximum input so boost always works",
+  "22.5 W / 0.88 / 10.5 V = 2.4 A, plus valve 8 W / 10.5 V = 0.76 A: 3.2 A; typical 18/0.88/12 + 0.67 = 2.4 A",
+  "Photodiode 960 nA at 10 mW/cm2 = 96 nA at 1 mW/cm2",
+  "5 V across 1 Gohm = 5 nA, 10 % of a 50 nA signal; 2 % of 50 nA is 1 nA",
+  "18 W x about 3 % = 0.54 W UV; 2 L/min = 33 cm3/s; with 70 % coupling and 3 cm path about 34 mJ/cm2, more with reflective walls: plausible"
+ ],
+ "notes": "Idea corrected: LEDs start in still water before the valve opens, since 'LEDs only when water flows' would deadlock with a dose-gated valve. LEDs are off-board. SiC photodiode is hand-fitted, not a JLCPCB stock item."
+}

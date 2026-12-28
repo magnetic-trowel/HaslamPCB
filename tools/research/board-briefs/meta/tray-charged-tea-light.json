@@ -1,0 +1,81 @@
+{
+ "slug": "tray-charged-tea-light",
+ "title": "Tea light that recharges on a tray and lights when lifted",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-13",
+ "length_band": "short",
+ "summary": "36 mm rechargeable LED candle with a 6.78 MHz receiver coil around a steel lithium coin cell, field-tolerant charging and lift-to-light sensing.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2019/06/28/electronic-candle-charges-inductively/",
+   "what": "Working inductive candle using magnets and reed switches for charge and off"
+  },
+  {
+   "url": "https://www.powerstream.com/p/Lir2450.pdf",
+   "what": "LIR2450 100 mAh nominal, 4.2 V, 3.0 V cutoff, 0-45 C charge, 100 mA maximum charge"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Rezence_(wireless_charging_standard)",
+   "what": "6.78 MHz loosely coupled charging of several devices from one transmitter"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25100.pdf",
+   "what": "Low-current charger limits: 10 mA minimum, 30 V input rating, 6.5 V overvoltage cutoff"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "energy-harvesting",
+  "odd-outline",
+  "thermal",
+  "sensor-placement"
+ ],
+ "distinct_because": "The receiver coil encircles a steel-cased cell and must survive a 16:1 range of available power with no communication to the transmitter.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "rectified coil roughly 5 V, clamped; 3.0-4.2 V cell",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "LIR2450"
+ ],
+ "good_design_must": [
+  "Coil resonance designed with the cell in place and wide enough for component tolerance",
+  "A means of rejecting surplus power (detuning, shorting or clamping) with worst-case dissipation calculated",
+  "Rectifier and capacitor voltage ratings for the strongest field with no load",
+  "CC/CV charge near 12 mA to 4.2 V with termination, and inhibition outside 0-45 C",
+  "No large closed copper loop or pour under or inside the coil",
+  "Presence sensing independent of the charging field, using negligible current",
+  "Cutoff at 3.0 V to under 2 uA total, and recovery from that state by the field alone"
+ ],
+ "traps": [
+  "Tuning the coil without the cell",
+  "Zener clamp that becomes a hand-warmer beside the cell at the strong end",
+  "Tray power cut lighting every candle",
+  "Ground pour acting as a shorted turn",
+  "Rectifier built from slow mains-type diodes at 6.78 MHz",
+  "Driving a white LED directly from the cell, so the 15 mA peaks fade as it nears 3.0 V"
+ ],
+ "left_open": [
+  "PCB or wound coil and turns",
+  "surplus power method",
+  "charger IC or MCU-managed charge",
+  "presence sensor",
+  "LED drive method and flicker generator"
+ ],
+ "arithmetic": [
+  "5 mA x 12 h = 60 mAh, 60 % of 100 mAh nominal; at 12 mA about 5-6 h to refill",
+  "12 mA at about 5 V = 60 mW; plus losses about 100 mW wanted",
+  "Coil mean radius 15.5 mm, area 7.5 cm2: 0.040 V rms per turn per A/m at 6.78 MHz; assume half lost to the cell",
+  "4 turns at 10 A/m: 0.8 V rms; 1 uH, Q 40 gives about 1 ohm; available V2/4R = 0.16 W",
+  "At 40 A/m: 3.2 V rms, 16 times the power, about 2.6 W available if matched, tens of volts when unloaded at resonance",
+  "Same coil at 125 kHz has Q near 2 and needs hundreds of A/m, with over 100 mW lost in the can, hence 6.78 MHz instead of the 100-200 kHz in the idea",
+  "2 uA x 2160 h = 4.3 mAh, a small reserve below 3.0 V under light load",
+  "LIR2450 is not a JLCPCB stock part; tabbed cell soldered by hand after assembly",
+  "Tray field exposure and emissions are the tray's design problem",
+  "Steel can at 40 A/m, taking about 80 A/m at its surface and 0.02-0.04 ohm surface resistance: roughly 0.2-0.4 W, a rise of order 10 K, so charging below 45 C is possible but leaves little for clamp heat",
+  "LED at 5 mA x 3 V = 15 mW, about 4.8 mA from a 3.7 V cell at 85 % efficiency",
+  "40 A/m is above the usual 21 A/m general-public reference level at the tray surface: the tray designer must show compliance by local exposure assessment"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "slug": "lisn-cm-dm-passive-hybrid",
+ "title": "Little box to split LISN noise into common and differential mode",
+ "domain": "probes-adapters",
+ "idea_id": "probes-adapters-11",
+ "length_band": "terse",
+ "summary": "Passive four-BNC transformer hybrid giving simultaneous CM and DM outputs from two mains LISNs, 150 kHz to 110 MHz.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.eevblog.com/forum/projects/diy-dm-cm-seperator-for-emc-lisn-mate/?all",
+   "what": "analysis of common separator circuits with wrong CM or DM impedance, a two-transformer version at 100 and 25 ohm, 6 dB nominal loss, more than 30 dB CM rejection measured to 200 MHz"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/projects/5uh-lisn-for-spectrum-analyzer-emcemi-work/?all",
+   "what": "LISN users asking for mode separation from two simultaneous outputs"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "emi-sensitive",
+  "through-hole",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Stand-alone add-on with both mode outputs live at once and correct loading for each mode, to 40 dB; our DC LISN board builds the LISNs too and asks for only 30 dB.",
+ "size_class": "S",
+ "est_parts": 12,
+ "est_layers": 2,
+ "voltages": "none; signals to 1 V RMS",
+ "max_current_A": 0.02,
+ "named_parts": [],
+ "good_design_must": [
+  "Present 100 ohm to DM and 25 ohm to CM across the two inputs with both outputs terminated",
+  "Transformers with enough magnetising inductance at 150 kHz and low imbalance at 110 MHz",
+  "Mirror-symmetric input paths of equal electrical length",
+  "Controlled 50 ohm lines and low-inductance BNC grounding to the box",
+  "Equal, stated scale factor on both outputs",
+  "Cores not saturated by the 50 Hz residue"
+ ],
+ "traps": [
+  "One centre-tapped transformer with no matching resistors, which loads the LISNs wrongly",
+  "Interwinding capacitance on one side only, turning CM into false DM",
+  "Copying a small RF balun without checking its low-frequency limit"
+ ],
+ "left_open": [
+  "hybrid topology",
+  "bought or hand-wound transformers and core material",
+  "box size and board size",
+  "dealing with the 50 Hz residue",
+  "label and scale marking"
+ ],
+ "arithmetic": [
+  "Two 50 ohm inputs: DM 50 + 50 = 100 ohm, CM 50 || 50 = 25 ohm",
+  "False DM from an amplitude error d is about d/2 relative to CM: 40 dB allows 2 % amplitude or 1.1 degree phase alone, so about 1 % each with both present",
+  "1.1 degree at 30 MHz is about 0.1 ns, 20 mm of board line; 30 dB at 110 MHz allows 3.6 degrees, 0.09 ns",
+  "50 Hz residue: 230 V through 0.1 uF (32 kohm) into 50 ohm = 0.36 V",
+  "Scale, pure mode at V on each input: a lossless hybrid would give +3 dB on its output, so -6 dB nominal leaves 9 dB for matching loss",
+  "1 V RMS in 50 ohm = 20 mW, so resistor power is trivial",
+  "ADT1-6T+ class baluns (30 kHz-125 MHz) were in stock at JLCPCB; its catalogue lists 0.1 dB and 1 degree imbalance, on the edge of the 40 dB target"
+ ]
+}

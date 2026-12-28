@@ -1,0 +1,73 @@
+{
+ "slug": "usb-c-plug-240w-meter",
+ "title": "A 240 W power meter that fits inside a USB-C plug",
+ "domain": "usb-pd-power",
+ "idea_id": "usb-pd-power-23",
+ "length_band": "medium",
+ "summary": "Bidirectional V/A/W/Wh meter with display on a 12 x 32 mm board inside a 240 W USB-C cable plug.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/10/02/teardown-of-an-usb-c-cable-with-integrated-lcd/",
+   "what": "Opened. 240 W cable with IPS LCD on flex, Cortex-M0+ MCU, several regulators and SWD pads inside the plug shell"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "what": "Opened as proof of feasibility: -0.3 to 85 V common mode, 1 uV max offset, 10 nV/C drift, 0.05 % gain error, 78 nV per LSB"
+  },
+  {
+   "url": "https://www.buydisplay.com/i2c-blue-0-91-inch-oled-display-module-128x32-arduino-raspberry-pi",
+   "what": "Opened. 0.91 inch 128 x 32: 22.4 x 5.6 mm active area, 12 mm module height"
+  }
+ ],
+ "challenges": [
+  "usb-pd",
+  "fine-pitch",
+  "high-current",
+  "precision-adc",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The meter's own resistance, heat and supply current are the main errors, in a double-sided board that must fit a plug shell and pass 5 A.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "4 to 50.4 V bus; 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Shunt of about 1 to 3 mohm with Kelvin sensing and low tempco, total path under 10 mohm",
+  "Current monitor tolerant of 50 V plus transients with offset of a microvolt or so",
+  "Switching supply from 4 to over 50 V with low light-load loss and transient margin",
+  "Meter supply current excluded or corrected for both power directions",
+  "CC, VCONN and USB 2.0 passed through without added loading; pair at 90 ohm",
+  "Display, flex connector and tall parts shown to fit 6 mm total height",
+  "5 A plug rated for 48 V operation, with spacing or coating between VBUS and CC and CC fault protection that does not disturb PD",
+  "Programming and calibration access before shell closure"
+ ],
+ "traps": [
+  "Tapping the supply on one side of the shunt and ignoring reversed flow",
+  "Linear regulator at 48 V",
+  "Copper heat gradients across shunt sense joints",
+  "CC protection with too much capacitance",
+  "Capacitors rated 50 V on a 50.4 V bus"
+ ],
+ "left_open": [
+  "shunt value and monitor",
+  "supply topology",
+  "MCU",
+  "display choice",
+  "side allocation",
+  "CC protection scheme",
+  "energy retention after unplugging (unstated)"
+ ],
+ "arithmetic": [
+  "10 mohm x 5 A = 50 mV, 0.25 W",
+  "2 mohm shunt: 10 mV and 50 mW at 5 A, 2 uV per mA; 1 uV offset = 0.5 mA against 2 mA allowed",
+  "Linear drop (48 - 3.3) V x 15 mA = 0.67 W",
+  "Meter load 3.3 V x 15 mA = 50 mW; at 70 % efficiency 71 mW = 14 mA at 5 V, above a sleeping phone",
+  "Heat 0.25 + 0.07 W on the board plus about 0.15 W typical in the plug contacts (up to 0.5 W at 40 mohm per contact, four in parallel each way), over roughly 20 cm2 of shell at 10 W/m2K = 16 to 24 K before conduction into cable and socket, against a 25 K limit",
+  "48 V + 5 % = 50.4 V"
+ ],
+ "notes": "JLCPCB check: INA228AIDGSR 801 in stock, LTC3638EMSE 2372 (4 to 140 V buck), several 24-pin 5 A plugs in stock, one listed for 100 V. The display is bought loose and the cable is soldered by hand. Bare 0.91 inch glass outline is from general knowledge."
+}

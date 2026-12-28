@@ -1,0 +1,80 @@
+{
+ "slug": "cartridge-handheld-fpga-mainboard",
+ "title": "Mainboard for a handheld that plays original Game Boy cartridges",
+ "domain": "retro-gaming",
+ "summary": "Battery-powered FPGA handheld mainboard with SDRAM, RGB panel, quiet audio and a 3.3 V / 5 V cartridge slot that must never overvolt or corrupt a cartridge.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://problemkaputt.de/gbatek.htm",
+   "what": "slot pinout, 1.5 mm pitch, multiplexed bus, mechanical voltage switch, 16.78 MHz clock, rumble and sensor cartridges"
+  },
+  {
+   "url": "https://eli.lipsitz.net/posts/introducing-gamebub/",
+   "what": "comparable open project: block RAM drives FPGA size, core uses about 30% of an Artix-7 100T, over 100 mW static power, 6 layers"
+  },
+  {
+   "url": "https://nand2mario.github.io/posts/2024/gbatang_part_2",
+   "what": "about 155 KB of memory needed on chip; work RAM and saves in SDRAM"
+  },
+  {
+   "url": "https://www.cnx-software.com/2025/08/27/fpga-based-game-bub-handheld-console-supports-original-nintendo-cartridge-wireless-controllers/",
+   "what": "3,000 mAh cell and 32 MB SDRAM in a similar product"
+  }
+ ],
+ "challenges": [
+  "fpga-bga",
+  "sdram",
+  "display-interface",
+  "battery-charging",
+  "level-shifting",
+  "audio-analog"
+ ],
+ "distinct_because": "The live, finger-exposed dual-voltage cartridge bus and save protection share a thin hand-held board with a BGA, SDRAM, panel and hiss-free audio on a 1.65 W budget.",
+ "size_class": "L",
+ "est_parts": 290,
+ "est_layers": 6,
+ "voltages": "5 V USB; 3.0-4.2 V cell; 1.0, 1.8, 3.3, 5 V and about 19 V backlight",
+ "max_current_A": 3,
+ "named_parts": [
+  "AMD Artix-7 50T class FPGA"
+ ],
+ "good_design_must": [
+  "Default the slot to off or 3.3 V in hardware and allow 5 V only after a debounced, latched decision with the slot discharged",
+  "Use translators that follow the slot supply, with bus direction control for the multiplexed lines and defined state when unpowered",
+  "Current-limit the slot supply at a little above 250 mA without dipping system rails",
+  "Detect removal or supply collapse and force cartridge selects and write inactive before the supply falls",
+  "Sequence FPGA rails correctly and switch the whole FPGA domain off for shelf mode",
+  "Route the SDRAM as a short synchronous bus with a clean clock and fit the RGB bus and FPGA fanout in six layers",
+  "Use a power-path charger with thermistor so it plays with a flat battery, and keep charger heat away from FPGA and hands",
+  "Supply the headphone path from a quiet rail with pop suppression, and specify a wear-resistant finish on membrane contacts"
+ ],
+ "traps": [
+  "Wiring the cartridge switch straight to a supply selector so bounce puts 5 V on an Advance cartridge",
+  "Backfeeding the FPGA or a removed cartridge through protection diodes",
+  "Choosing an FPGA package with too few I/O for SDRAM, panel and slot together",
+  "PWM backlight dimming audible in the headphones"
+ ],
+ "length_band": "long",
+ "idea_id": "retro-gaming-22",
+ "left_open": [
+  "rails and sequencing",
+  "translators",
+  "audio chain",
+  "MCU",
+  "FPGA package",
+  "flash",
+  "debug access for FPGA and MCU",
+  "position of the microSD socket and speaker connection"
+ ],
+ "arithmetic": [
+  "3.7 V x 3.0 Ah = 11.1 Wh x 0.9 / 6 h = 1.67 W",
+  "Backlight 19 V x 20 mA = 0.38 W; FPGA about 0.6 W, SDRAM 0.15, panel logic 0.1, audio 0.1, cartridge 0.15, MCU 0.05: about 1.5 W total",
+  "640 x 480 at about 60 Hz with blanking = about 25 MHz pixel clock",
+  "I/O: panel 28, SDRAM 39, slot 30, configuration, audio, SD and MCU about 30 = about 127; a 150 I/O package suffices, a 106 I/O one does not",
+  "XC7A50T has 2.7 Mbit block RAM = 337 KB against 160 KB",
+  "300 mAh in 720 h = 0.42 mA allowed when off",
+  "JLCPCB lookup: XC7A50T-2CSG325I and W9825G6KH in stock; the cartridge slot is customer-supplied",
+  "USB 5 V 3 A covers 1.5 A charge (about 6.5 W) plus 1.7 W of play"
+ ]
+}

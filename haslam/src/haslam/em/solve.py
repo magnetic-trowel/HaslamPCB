@@ -525,6 +525,10 @@ class System:
         self.w = 1.0 if self.inf else 2 * np.pi * f
         R = np.zeros(net.n_br) if self.inf else net.R.copy()
         zl = np.array([q.z(self.w) - q.R if self.inf else q.z(self.w) for _, _, q in net.lump], complex)
+        if (zl == 0).any():             # the preconditioner divides by it: say which part, not "singular factor"
+            bad = [f"{q.name or 'a lumped part'} ({q.a} to {q.b})" for (_, _, q), z in zip(net.lump, zl) if z == 0]
+            raise ValueError(f"no impedance at {f:g} Hz in the copper model: {', '.join(bad)}; a link needs its "
+                             f"resistance and inductance, an ideal short is a Lumped without zf")
         self.zdiag = R.astype(complex) + 1j * self.w * net.Lc
         self.zdiag[net.off["l"]:] = zl
         # scale the branch equations to O(1) (potentials come out times kap): residuals then

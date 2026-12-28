@@ -1,0 +1,89 @@
+{
+ "slug": "small-animal-mainstream-co2-head",
+ "title": "Clip-on carbon dioxide head for cats and rabbits under anaesthesia",
+ "domain": "sensors-specialty",
+ "summary": "U-shaped dual-channel infrared mainstream CO2 head with pulsed source, lead selenide detector, window heaters and RS-485 over a 2 m cable.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.capnography.com/?p=60",
+   "what": "Opened: clinical rise times 50-600 ms; T70 of 80 ms needed at 100 breaths per minute"
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0081/2292/5115/files/Mainstream_Module_FDA___Technical_Specifications.pdf",
+   "what": "Opened: ordinary mainstream sensor has 500 ms rise time, 4260 nm band, under 1 cc neonatal adapter"
+  },
+  {
+   "url": "https://conductscience.com/lab/mainstream-animal-end-tidal-co2-capnograph",
+   "what": "Opened: animal capnograph range, +/-2 mmHg to 40 and 6 % above, 0-150 breaths per minute"
+  },
+  {
+   "url": "https://optodiode.com/wp-content/uploads/2025/09/Spotlight-on-Bio-Life-Sciences.pdf",
+   "what": "Opened: lead selenide detectors for capnography, uncooled packaged parts, matching pulsed emitters"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmp91051.pdf",
+   "what": "Opened: thermopile front end, 0.1 uV rms 0.1-10 Hz, the slower alternative"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Nondispersive_infrared_sensor",
+   "what": "CO2 line at 4.26 um and the reference principle"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "low-noise-analog",
+  "thermal-isolation",
+  "odd-outline",
+  "long-cable",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A synchronous aggressor, temperature-sensitive detector and two heaters sit on a tiny notched board whose optics fix the placement.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "4.3-5.25 V in; detector bias of tens of volts, 3.3 V, emitter supply",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "dual uncooled lead selenide detector (type)",
+  "pulsed thin-film infrared emitter (type)"
+ ],
+ "good_design_must": [
+  "Emitter and detector cans facing across the notch on opposite arms, at matching height",
+  "Source pulse current loop closed locally and kept out of detector bias and amplifier reference",
+  "Quiet filtered bias supply whose switching does not alias into the demodulated band",
+  "Synchronous or dark-subtracted detection with modulation well above the 4.4 Hz output bandwidth and above detector 1/f noise",
+  "Equal thermal environment for the two detector elements and temperature sensing at the detector",
+  "Heaters thermally linked to windows, isolated from detector, with independent hardware over-temperature cut-off",
+  "Operation at 4.3 V input with local energy storage for pulses; ESD and RF protection on the cable with automatic recovery",
+  "Everything inside 42 x 30 mm with slot and 18 mm case, cable strain relief at the closed end"
+ ],
+ "traps": [
+  "Source driver sharing ground return with the detector amplifier",
+  "Assuming 5.0 V at the head",
+  "Using a slow thermopile front end that misses 80 ms",
+  "Heater PWM beating with the pulse rate"
+ ],
+ "length_band": "long",
+ "idea_id": "sensors-specialty-07",
+ "left_open": [
+  "processor",
+  "pulse rate and demodulation",
+  "amplifier scheme",
+  "bias generation",
+  "heater control",
+  "strain relief method",
+  "RS-485 duplex, rate and message format"
+ ],
+ "arithmetic": [
+  "80 ms rise = 0.35/0.08 = 4.4 Hz output bandwidth; 100 points/s is ample",
+  "100 breaths/min = 600 ms period, about 300 ms expiration, plateau visible with 80 ms edges",
+  "Power: 0.5 W source + 0.8 W heaters + 0.3 W electronics = 1.6 W; at 85 % and 4.4 V = 0.43 A, under 0.5 A",
+  "During a 1 W pulse: 2.1 W / 0.85 / 4.4 V = 0.56 A, so pulse energy must be stored locally or heaters staggered",
+  "Drop with 28 AWG: 4 m x 0.21 ohm/m x 0.43 A = 0.36 V",
+  "1 mmHg changing a 1 mV signal by about 0.3 % = 3 uV (estimate)",
+  "Slot 14 mm in 42 mm leaves 14 mm arms, enough for a 9 mm can lying across",
+  "Case about 46 x 34 x 18 mm = 60 cm2; at 10 W/m2K, 0.8 W (source and electronics) gives about 13 K, so 41 C in a 28 C room and the 42 C windows need little heater power; a continuous 1.6 W would give about 27 K, 55 C, so the heaters must be regulated and the average source power kept down"
+ ],
+ "notes": "Voice changed to a veterinary college instructor. Signal size, lead selenide temperature coefficient and emitter power are engineering estimates, not from an opened datasheet (emitter pages refused access). Emitter and detector are hand fitted, not JLCPCB stock. Not a sole patient monitor."
+}

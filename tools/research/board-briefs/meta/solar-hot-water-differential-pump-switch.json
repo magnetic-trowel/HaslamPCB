@@ -1,0 +1,62 @@
+{
+ "slug": "solar-hot-water-differential-pump-switch",
+ "title": "Pump controller for a solar water heater",
+ "domain": "easy-analog-no-mcu",
+ "summary": "All-analog differential temperature switch for a 12 V solar water heating pump, with frost run, tank limit, minimum run time and sensor-fault lockout.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar_controller",
+   "what": "on differential usually 4-15 C, separate off differential to reduce cycling, store temperature limit"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar_water_heating",
+   "what": "differential controller senses collector and tank; circulating pump run for a short period at 2 to 4 C for frost; overheating when no water is used"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "inductive-load",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "Two remote sensors must be compared to a degree over a wide span in pure analog, with frost, limit and fault conditions ranked so a broken wire never looks like a reason to pump.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 2,
+ "voltages": "11-15 V in; regulated low-voltage analog rail",
+ "max_current_A": 8,
+ "named_parts": [],
+ "good_design_must": [
+  "Sensor excitation and comparator thresholds derived from the same regulated reference so battery movement cancels",
+  "Difference error under 1 C across a 20-70 C tank, including sensor curvature, matching and 20 m of lead",
+  "Independent on and off thresholds that do not interact confusingly when trimmed",
+  "Open and short detection on both sensors overrides frost, minimum run and differential demand",
+  "Tank limit overrides the minimum run timer and frost demand",
+  "Pump switch and flyback path rated for about 8 A start and stall until the fuse opens",
+  "Surge clamping and filtering at both sensor inputs, with pump current kept out of the sensor return",
+  "Reverse battery protection and a defined pump-off state at power-up"
+ ],
+ "traps": [
+  "An open NTC reads as freezing and runs the pump for ever",
+  "Thresholds set in volts from an NTC mean a different number of degrees at 20 C and 70 C",
+  "Sharing the sensor return with the pump negative adds millivolts that look like degrees",
+  "Minimum-run timer retriggering or overriding the tank limit"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-analog-no-mcu-09",
+ "left_open": [
+  "sensor type (thermistor or platinum) and linearisation",
+  "high-side or low-side pump switch",
+  "timer circuit",
+  "frost release temperature",
+  "surge parts, fuse rating and enclosure outline"
+ ],
+ "arithmetic": [
+  "8 C on, 3 C off leaves 5 C hysteresis, above the 1 C error allowed",
+  "10k B3950 NTC: about 4.5%/C at 20 C, 3.4%/C at 70 C, so a fixed voltage step shifts by about a third",
+  "20 m of 0.5 mm2 pair: 40 m x 0.034 ohm/m = 1.4 ohm; negligible for an NTC at 70 C (about 1.7k, 58 ohm/C), about 0.35 C for a Pt1000 (3.85 ohm/C)",
+  "Pump switch: 2 A through 20 mohm = 80 mW, no heatsink",
+  "Pump start current of 8 A is an estimate, four times running current; both patents in the idea were unavailable and are not relied on"
+ ]
+}

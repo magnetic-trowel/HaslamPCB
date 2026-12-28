@@ -1,0 +1,73 @@
+{
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-17",
+ "length_band": "terse",
+ "audience": "industrial",
+ "summary": "Raspberry Pi HAT with four USB 2.0 pass-through channels whose 5 V comes from an external supply and is switched, metered and limited per port.",
+ "sources": [
+  {
+   "url": "https://raw.githubusercontent.com/mvp/uhubctl/master/README.md",
+   "what": "Raspberry Pi 4B and 5 USB ports are power-switched as one ganged group"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/power-supplies.adoc",
+   "what": "total USB budget 1.2 A on Pi 4, 1.6 A on Pi 5 (600 mA with a 3 A supply)"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "ID EEPROM on reserved GPIO0/1, 3.3 V GPIO, STANDBY state with 5 V on and 3.3 V off"
+  }
+ ],
+ "challenges": [
+  "usb-hs",
+  "hot-swap",
+  "high-current",
+  "surge-esd",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Unlike a hub, each channel is a pure data pass-through with its own external 5 V, so reverse feed and discharge must be handled around 480 Mb/s pairs on a HAT outline.",
+ "size_class": "M",
+ "est_parts": 65,
+ "est_layers": 4,
+ "voltages": "5.1 V in; 5 V x 4 out; 3.3 V logic from the Pi",
+ "max_current_A": 6,
+ "named_parts": [
+  "Raspberry Pi 4 / 5",
+  "Raspberry Pi HAT format"
+ ],
+ "good_design_must": [
+  "Each data pair 90 ohm differential from upstream to downstream connector with a continuous reference and low-capacitance ESD parts",
+  "Switches block reverse current when off and when on with a higher voltage at the port",
+  "Upstream VBUS pins and the header 5 V never joined to the cabinet 5 V",
+  "Active discharge of each switched port to under 0.5 V within 1 s",
+  "Per-port current limit and fault flag; input bulk and fast limiting so a short does not sag the other ports",
+  "Port state held through Pi reboot and default on at power-up, including when the Pi 3.3 V is absent",
+  "GPIO0/1 used for nothing but an ID EEPROM (expected for a true HAT, though the brief asks only for outline and holes)",
+  "Terminals and copper sized for 6 A with small drop"
+ ],
+ "traps": [
+  "ESD arrays whose clamp pin sits on switched VBUS let data lines feed an off port",
+  "Discharge resistor left on against the self-powered drive's 5 V and not rated for it continuously",
+  "Load switches with a body diode path back to the shared 5 V",
+  "GPIO pins floating in reset turn the drives off",
+  "A thin 4 A path drops the ports below 4.75 V"
+ ],
+ "left_open": [
+  "upstream connector type",
+  "whether data lines are also disconnected",
+  "current monitor and control bus",
+  "state-holding method",
+  "stacked or single USB-A sockets"
+ ],
+ "arithmetic": [
+  "4 x 1 A = 4 A against a 6 A supply; Pi budget 1.2-1.6 A is not enough",
+  "4 A plus one port at the 1.3 A limit instead of 1 A = 4.3 A",
+  "5.1 V to 4.75 V leaves 0.35 V: at 1 A per port and 4 A shared, 80 mohm switch plus shunt and 20 mohm shared gives 0.16 V",
+  "Discharge from 5 V to 0.5 V is 2.3 time constants: 1000 uF in 1 s needs under 430 ohm, 58 mW peak",
+  "20 mA in 1 A is 2%",
+  "Two dual-stacked USB-A sockets about 15 mm wide each fit a 56 or 65 mm edge",
+  "Corrected from the idea: main sneak path is reverse current through VBUS and ESD clamps, not the data pair itself"
+ ],
+ "slug": "pi-hat-four-usb-port-power-cutter",
+ "title": "Pi HAT that power-cycles one USB device at a time"
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "submersible-ballast-release-backup",
+ "title": "Last-resort ballast release for our uncrewed submersible",
+ "domain": "robotics",
+ "summary": "Independent single-fault-tolerant ballast release for an uncrewed submersible, sleeping at 20 uA on a primary battery and firing two electrolytic burnwire links.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://globaloceandesign.com/uploads/3/0/7/4/30747513/god_data-sheet_rel-238_v6.pdf",
+   "what": "Opened. Burnwire link: 10-24 V DC, 6-15 min depending mainly on temperature, seawater only"
+  },
+  {
+   "url": "https://www.marinetechnologynews.com/news/lander-underwater-releases-623706",
+   "what": "Opened. Release types, timers, dual burnwires, allow 10 minutes for corrosion"
+  },
+  {
+   "url": "https://bluerobotics.com/store/sensors-cameras/leak-sensor/sos-leak-sensor/",
+   "what": "Opened. Existing leak board: up to 20 mA at 3.3-5 V, too hungry for a year on its own cell"
+  }
+ ],
+ "challenges": [
+  "battery-ultra-low-power",
+  "redundancy",
+  "safety-interlock",
+  "high-impedance",
+  "harsh-environment"
+ ],
+ "distinct_because": "A microamp sleeper must deliver an amp into seawater after a year, with no single part able to block or cause the release.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "primary lithium pack, about 9-18 V; 5 V switched sensor supply; 3 V logic",
+ "max_current_A": 1.0,
+ "named_parts": [],
+ "good_design_must": [
+  "Two independent trigger and firing paths, each able to release, with series switches or voting so that one shorted part cannot fire and one open part cannot block",
+  "Current limit of about 500 mA per link so a short on one does not starve the other",
+  "Battery chemistry and cell count that hold at least 10 V at 1 A total at 2 degC after a year's storage, with passivation considered",
+  "Average current of 20 uA or less including timekeeping, leak sensing and duty-cycled 5 V power for the depth sensor",
+  "Heartbeat, depth and leak inputs that cannot back-feed or be back-fed by a dead or live main bus and seawater, by isolation or proven high-impedance blocking",
+  "Leak sensing with high impedance and low-level or AC excitation, limited current and filtering against galvanic offsets",
+  "Arming plug that breaks the firing energy physically, and a test mode that loads both paths through a dummy plug",
+  "Board narrow enough for a 70 mm bore with battery and wiring considered"
+ ],
+ "traps": [
+  "Thionyl chloride AA cells that hold plenty of capacity but cannot supply an amp when cold",
+  "One shared microcontroller or oscillator as the only trigger",
+  "A common seawater return tied to main battery negative",
+  "Leaving the depth sensor powered all the time"
+ ],
+ "length_band": "terse",
+ "idea_id": "robotics-24",
+ "left_open": [
+  "battery chemistry, cell count and whether to boost",
+  "isolated heartbeat or other blocking",
+  "redundancy architecture and clocks",
+  "leak excitation",
+  "how limits are set",
+  "connectors, board length and coating",
+  "behaviour on depth sensor failure"
+ ],
+ "arithmetic": [
+  "20 uA x 8760 h = 175 mAh",
+  "Two links x 0.5 A x 15 min = 250 mAh; about 425 mAh with a year's sleep, comfortable for 1.4-1.5 Ah lithium manganese cells in series, some room for a second firing",
+  "1 A from a pack at 12 V = 12 W for up to 15 min",
+  "500 mA per link is a design allowance from the idea's few hundred mA; no opened source gives a current",
+  "Commercial leak sensor 20 mA would empty 1.5 Ah in about 3 days",
+  "Release magnet option in the idea dropped: two links on one weight are simpler and give the redundancy"
+ ]
+}

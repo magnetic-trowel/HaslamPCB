@@ -1,0 +1,70 @@
+{
+ "slug": "drone-arm-strobe-own-cell",
+ "title": "Self-powered anti-collision strobe for drone arms",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-12",
+ "summary": "Battery-powered 25 cd effective LED strobe the size of its 600 mAh cell, with stored-energy flash drive and USB-C charging.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-14.xml?part=107&section=107.29",
+   "what": "Rule text: anti-collision lighting visible for at least 3 statute miles at night and in civil twilight, with a flash rate sufficient to avoid a collision"
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/14/107.29",
+   "what": "Second copy of the same rule wording"
+  }
+ ],
+ "challenges": [
+  "led-high-power",
+  "battery-charging",
+  "power-boost",
+  "fast-pulse",
+  "thermal",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A 1C pouch cell must support multi-watt flashes for hours in the cold, on a board the size of the cell with no heatsink, and flash length trades peak power against total energy.",
+ "size_class": "S",
+ "est_parts": 45,
+ "est_layers": 2,
+ "voltages": "3.0-4.2 V cell; 5 V USB; LED string or reservoir voltage chosen by designer",
+ "max_current_A": 2.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Energy reservoir or limited-rate charging so the cell sees no more than 0.6 A while the LEDs take several watts",
+  "Regulated LED current so output holds from full to empty cell and for both 2 V red and 3 V white LEDs",
+  "Enough flux and beam: about 130 cd peak at 60 degrees off axis for a 50 ms flash",
+  "Independent limit on LED on-time that works with the controller hung",
+  "Li-ion charger for 600 mAh at about 0.3 A with undervoltage and overcurrent protection, and CC resistors on USB-C",
+  "Controller supply held up through each flash",
+  "LED heat spread across the board and away from the cell",
+  "Heavy parts and cell plug secured against vibration"
+ ],
+ "traps": [
+  "Quoting peak candela as effective candela",
+  "Drawing the flash straight from the cell",
+  "Supercapacitor ESR or cold behaviour ignored",
+  "Narrow lenses that raise the axis figure but miss 60 degrees"
+ ],
+ "left_open": [
+  "flash length and peak current",
+  "reservoir type and voltage",
+  "LED count and package, bare or with optics",
+  "controller or discrete timing",
+  "what happens if switched on while charging",
+  "low-cell behaviour",
+  "protection on board or in the cell",
+  "clip and enclosure, weather sealing"
+ ],
+ "arithmetic": [
+  "Blondel-Rey, 50 ms: I_eff = I x 0.05/(0.2+0.05) = I/5, so 25 cd effective needs 125 cd peak",
+  "Lambertian: 125/(cos60 x cos15) = 259 cd on axis, x pi = 813 lm; at 130 lm/W = 6.3 W",
+  "Energy 0.31 J per flash; average 0.31 W; 3 h = 0.94 Wh at the LEDs",
+  "At 80 % conversion 1.18 Wh, 0.39 W; cell 600 mAh x 3.7 V x 0.8 ageing x 0.85 cold = 1.51 Wh, leaving about 0.33 Wh (110 mW) for control and margin",
+  "Direct draw would be 6.3 W/0.85/3.4 V = 2.2 A = 3.6C against a 1C cell",
+  "100 ms flash: 75 cd peak, 3.8 W, 0.38 J: 20 % more energy",
+  "Range check: 25 cd at 4.83 km = 1.07e-6 lx in clear air, about 4.4e-7 lx at 10 mile visibility; dark-adapted threshold commonly taken as 2e-7 lx (engineering assumption, rule gives no candela figure)",
+  "Four units 90 degrees apart, each covering +/-60 degrees, overlap by 30 degrees"
+ ],
+ "length_band": "terse"
+}

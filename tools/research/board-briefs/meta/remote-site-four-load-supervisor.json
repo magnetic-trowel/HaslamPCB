@@ -1,0 +1,76 @@
+{
+ "slug": "remote-site-four-load-supervisor",
+ "title": "Four-output load supervisor for a solar radio hut",
+ "domain": "iot-longrange",
+ "idea_id": "iot-longrange-18",
+ "length_band": "terse",
+ "summary": "10-60 V four-channel load supervisor that power-cycles hung radios, sheds load by battery state and fails with loads on, using 100 mW itself.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.groundcontrol.com/product/rockblock-9704/",
+   "what": "Satellite messaging modem of the kind used as a secondary command path (page fetched, not relied on for numbers)"
+  },
+  {
+   "url": "https://docs.groundcontrol.com/iot/rockblock/electrical/power-supply",
+   "what": "Satellite modem supply limits (one model 9-30 V, 225 mA) and about 10 s supercapacitor charge delay after power-up: loads have awkward start-up behaviour"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+   "what": "Opened: 6-100 V buck with 10.5 uA no-load input current, shows the supply range and light-load budget are reachable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lm74502.pdf",
+   "what": "Opened: reverse-battery controller, 45 uA typical, 60 V operating"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "high-current",
+  "redundancy",
+  "surge-esd",
+  "battery-ultra-low-power",
+  "harsh-environment"
+ ],
+ "distinct_because": "Outputs must hold state through controller failure and default to on, on a 100 mW budget, while soft-starting large capacitive loads from up to 60 V.",
+ "size_class": "L",
+ "est_parts": 150,
+ "est_layers": 4,
+ "voltages": "10-60 V in, surges to 80 V; 3.3 V and gate-drive rails",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Each output has its own current limiting or fast trip so a short does not collapse the bus or trip the others",
+  "Output FETs survive a controlled charge of 2200 uF from 60 V within their safe operating area at 60 C ambient",
+  "Output state held outside the MCU (latch or bistable element) with defined behaviour in reset, and a hardware path that turns loads on if supervisor supply or MCU is lost",
+  "Input reverse-battery protection carrying 12 A with low loss, and 80 V surge rating across every device on the bus",
+  "Always-on current including gate drivers, dividers, RS-232 receiver and buck light-load loss totals under 100 mW at 48 V",
+  "Supply buck works from 10 to 60 V with 80 V surge margin at tens of milliwatts load",
+  "Current sensing spans 0.5 A to 5 A at 5 % (Kelvin sensing, low offset)",
+  "Heartbeat and RS-232 inputs protected; inputs accept both a dry contact and 3 to 30 V",
+  "Loads are switched in the positive side, because their negatives are joined through the mast"
+ ],
+ "traps": [
+  "Hot-swap controllers drawing about 1-2 mA each from 48 V, using several times the 100 mW budget",
+  "MCU GPIO directly holding outputs on, so a reset drops every load",
+  "Current trip mistaking capacitor inrush for a short, latching the router off",
+  "Shedding threshold without hysteresis: battery voltage rebounds when a load is removed",
+  "Low-side switching, which the common negative through mast and coax bypasses"
+ ],
+ "left_open": [
+  "switch topology and gate drive",
+  "fault retry versus latch after a short",
+  "shedding voltages and how they are set per bank voltage",
+  "event logging and clock",
+  "local indication and configuration",
+  "terminal ratings and fusing",
+  "which loads the four outputs serve and their labelling"
+ ],
+ "arithmetic": [
+  "0.5 x 2200 uF x 58^2 = 3.7 J, and the switch dissipates about the same in a resistive or constant-current charge",
+  "Charging 2200 uF to 58 V at 0.5 A takes 255 ms with 29 W peak: needs an SOA-rated FET",
+  "100 mW at 48 V = 2.1 mA; at 12 V = 8.3 mA; 2.4 Wh/day. Four hot-swap controllers at 2 mA would be 384 mW at 48 V; four low-quiescent drivers near 50 uA are 9.6 mW, reverse protection near 50 uA is 2.4 mW, which leaves over 80 mW for buck loss, processor, isolation of state and RS-232",
+  "Conduction: 5 A in 10 mohm FET + 5 mohm shunt = 0.375 W per output; at 12 A total (5+5+2) under 1 W for four, workable without a fan",
+  "5 % of 500 mA = 25 mA; through 5 mohm that is 125 uV, reachable with an ordinary low-offset current amplifier"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "crystal-oven-island-10mhz",
+ "title": "Open 10 MHz crystal oven for the teaching lab",
+ "domain": "timing-sync",
+ "idea_id": "timing-sync-04",
+ "length_band": "short",
+ "summary": "Teaching oven oscillator in which an isolated island of the board holds a bare 10 MHz crystal at its turnover temperature with an all-analogue heater loop.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Crystal_oven",
+   "what": "Common oven temperature, transistor heaters give linear control"
+  },
+  {
+   "url": "https://hackaday.com/2025/02/01/inside-a-vintage-oven-controlled-crystal-oscillator/",
+   "what": "Teardown: thermistor on the crystal case, insulation"
+  },
+  {
+   "url": "https://hackaday.com/2018/06/05/drifting-instrument-presents-opportunity-to-learn-about-crystal-oscillators/",
+   "what": "Frequency moved after the case was closed with the trimmer inaccessible"
+  },
+  {
+   "url": "https://tf.nist.gov/general/pdf/906.pdf",
+   "what": "Opened: oscillator environmental sensitivities; frequency error against oven offset from turnover, for AT and SC cuts"
+  }
+ ],
+ "challenges": [
+  "thermal-isolation",
+  "thermal",
+  "low-noise-analog",
+  "odd-outline",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The board substrate is the oven, so every electrical connection is also the dominant heat leak and gradient source.",
+ "size_class": "S",
+ "est_parts": 39,
+ "est_layers": 2,
+ "voltages": "12 V in; quiet regulated 5 V or similar",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Island joined by a few sturdy narrow bridges with minimal copper crossing",
+  "Heat spread evenly on the island with sensor thermally close to the crystal",
+  "All frequency-setting parts, including tuning diode and load capacitors, on the island",
+  "Warm-up heater current limited to keep total under 6 W",
+  "Independent over-temperature cutoff that does not depend on the loop sensor, plus fail-safe on open or short sensor",
+  "Stable reference for setpoint and trim",
+  "Buffer with enough reverse isolation for open or shorted output",
+  "Setpoint and frequency trims reachable outside the foam cover",
+  "Coarse trim covers the 20 ppm tolerance plus the 9 to 33 ppm the crystal falls between 25 C and its turnover"
+ ],
+ "traps": [
+  "Ground plane continuing across the bridges",
+  "Load capacitors or varactor left at room temperature",
+  "Sensor beside the heater rather than the crystal",
+  "Heater current sharing a return with the oscillator or tuning voltage",
+  "Trim range sized for the room-temperature tolerance only, so a hot crystal cannot be pulled up to 10 MHz"
+ ],
+ "left_open": [
+  "Heater device and arrangement",
+  "Island shape and supports",
+  "Oscillator topology",
+  "Output waveform",
+  "Cutoff method",
+  "How the coarse trim reaches the crystal"
+ ],
+ "arithmetic": [
+  "AT curvature near turnover about 3 x 1e-10 x 50 K = 1.5e-8 per K^2; 0.5 K setpoint error with 0.1 K wobble gives about 1.5e-9 (textbook cubic coefficient, not from an opened source)",
+  "20 pF load at 30 ppm/K off-island over 20 K moves 0.012 pF; at about 12 ppm/pF that is 1.4e-7, beyond target, so it must be in the oven",
+  "Tuning 4 ppm over 5 V = 0.8 ppm/V; 1e-8 is 12.5 mV",
+  "2 W at 80 C island and 15 C room needs 33 K/W or better; foam-covered 20-25 mm island well within reach",
+  "6 W / 12 V = 0.5 A, inside the 1 A adapter",
+  "Island about 5 J/K x 65 K = 325 J: roughly 1-2 min at 5 W, leaving most of 30 min for settling",
+  "AT cubic 1e-10/K^3 about 25 C: at turnover the crystal is 9 ppm low (60 C), 18 ppm (70 C), 33 ppm (80 C); with +/-20 ppm tolerance the trim spans about -11 to +53 ppm, roughly 4 pF of load change if the motional capacitance is about 20 fF"
+ ]
+}

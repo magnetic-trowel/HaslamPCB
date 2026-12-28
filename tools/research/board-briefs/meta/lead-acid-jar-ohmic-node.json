@@ -1,0 +1,76 @@
+{
+ "slug": "lead-acid-jar-ohmic-node",
+ "title": "Self-powered ohmic monitor for one 2 V standby jar",
+ "domain": "battery-systems",
+ "summary": "Per-jar module that trends internal resistance to about 6 microohm, voltage and post temperature on 2 V stationary lead-acid strings, powered by the jar and reporting over an isolated RS-485 bus.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://batteryuniversity.com/article/bu-902-how-to-measure-internal-resistance",
+   "what": "DC load method; 5-10 % batch spread in stationary jars, so trend against own history"
+  },
+  {
+   "url": "https://batteryuniversity.com/article/bu-905-testing-lead-acid-batteries",
+   "what": "resistance identifies failing batteries but does not give capacity"
+  },
+  {
+   "url": "https://www.kijo-battery.com/opzv-series-500-pure-gel-deep-cycle-battery.pdf",
+   "what": "opened: 2 V 500 Ah OPzV, about 0.52 mOhm, 3846 A short circuit, 2.23-2.25 V float, 166 x 206 mm footprint"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina228.pdf",
+   "what": "1 uV maximum offset monitor class shows the microvolt level is reachable with ordinary parts"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "isolation-signal",
+  "power-boost",
+  "creepage",
+  "long-cable",
+  "battery-ultra-low-power"
+ ],
+ "distinct_because": "Microvolt Kelvin measurement under charger ripple of equal size, with the test current, supply and signal all taken from one 1.6 V jar that floats at up to 270 V DC.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "1.6-2.7 V jar; 9-12 V bus side; 290 V DC working across the barrier",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Four-wire connection: test current never flows in the sense leads or in the amplifier reference path",
+  "Test modulation and averaging window chosen to reject 100/120 Hz and harmonics, with input range that does not clip on ripple peaks",
+  "Supply starts at 1.8 V and runs to 1.6 V at the board after lead drop while the load pulses",
+  "Reinforced isolation at 290 V DC working with creepage for a polluted environment, unbroken under parts and at mounting holes",
+  "Hardware time limit on the test load independent of firmware, and a second means of opening a shorted switch (fuse)",
+  "Bus side powered from the cable, about 1/8 unit load or lower so 60 nodes fit, and no jar drain when the cable is dead",
+  "Fusing at the posts for current and sense leads, and survival of reversed leads",
+  "Load heat kept away from and symmetric about the sense input junctions"
+ ],
+ "traps": [
+  "Using load current sensed through the supply leads, so lead and fuse resistance swamps 0.3 mOhm",
+  "A boost converter whose input pulses modulate the jar during the measurement",
+  "Assuming the module only ever sees 2 V, ignoring reversal and an open jar in the string",
+  "Treating the isolator rating as withstand only and not continuous DC working voltage"
+ ],
+ "length_band": "medium",
+ "idea_id": "battery-systems-17",
+ "left_open": [
+  "test waveform, frequency and current",
+  "load circuit",
+  "ADC and synchronous detection method",
+  "MCU and boost converter",
+  "isolator type",
+  "addressing method",
+  "how lead and fuse faults are protected"
+ ],
+ "arithmetic": [
+  "120 jars x 2.25 V = 270 V on float, x 2.4 V = 288 V on boost charge, hence 290 V",
+  "0.3 mOhm x 5 A = 1.5 mV; 2 % = 30 uV = 6 uOhm",
+  "3 A rms ripple x 0.52 mOhm = 1.6 mV rms versus 2.6 mV signal on a 500 Ah jar; at 0.3 mOhm 0.9 mV versus 1.5 mV",
+  "Load heat 5 A x 2.25 V = 11 W on; 50 % duty for 60 s = 340 J worst, about 20 s keeps it near 110 J",
+  "Weekly test 2.5 A average x 60 s = 150 A s / 604800 s = 0.25 mA, leaving 0.75 mA for sleep and hourly readings",
+  "60 modules x 10 mA = 0.6 A; with 0.5 mm2 cable, 80 m loop is 2.8 ohm, worst drop about 1.7 V lumped at the end, so 9-12 V is consistent",
+  "Idea scope cut to 2 V jars only; the 12 V variant would need another supply and range"
+ ]
+}

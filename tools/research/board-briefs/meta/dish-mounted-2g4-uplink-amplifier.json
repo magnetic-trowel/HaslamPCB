@@ -1,0 +1,71 @@
+{
+ "slug": "dish-mounted-2g4-uplink-amplifier",
+ "title": "10 W, 2.4 GHz uplink amplifier that lives at the dish",
+ "domain": "rf-transmit",
+ "idea_id": "rf-transmit-11",
+ "length_band": "short",
+ "summary": "Dish-mounted linear 10 W PEP 2.4 GHz amateur satellite uplink amplifier with on-board 48 V to drain supply, bias, protection and RS-485 telemetry.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.qsl.net/s/sv1ui/QO-100TRX/QO-100_SV1UI.pdf",
+   "what": "Rooftop station over 15 m UTP, about 0.1 ohm/m, 28 V 1.5 A (42 W) amplifier, 100 mW driver output, 28 V switcher"
+  },
+  {
+   "url": "https://amsat-dl.org/en/p4-a-nb-transponder-bandplan-and-operating-guidelines/",
+   "what": "Narrowband uplink 2400.0-2400.5 MHz and SSB/CW segments"
+  },
+  {
+   "url": "https://www.ampleon.com/documents/data-sheet/BLP25M710.pdf",
+   "what": "Example 28 V 10 W LDMOS at 2450 MHz: about 16 dB pulsed gain, showing two stages are needed for 20 dB"
+  }
+ ],
+ "challenges": [
+  "rf-microwave",
+  "thermal",
+  "power-buck",
+  "long-cable",
+  "harsh-environment",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Microwave matching, a concentrated 30 W heat source and a switching drain supply whose ripple modulates the carrier all share one sealed outdoor board.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "36-57 V in; about 28 V drain; 5 V, 3.3 V, gate bias",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Give a complete junction-to-box thermal path (coin, slug cut-out or dense filled vias) and a junction calculation at 65 C wall",
+  "Design output matching for the actual laminate and thickness, with stated impedances and tuning provision",
+  "At least 20 dB total gain with driver and final biased for linear class AB, bias compensated for temperature",
+  "Sequence bias and drain safely for the device type chosen, and default to off",
+  "Filter converter ripple so sidebands meet -60 dBc, including low-frequency drain decoupling for SSB envelope",
+  "Directional detection of reflected power with fast shutdown, independent of firmware",
+  "Harmonic filter at the output and 100 V class input stage with surge clamp and hot-plug control",
+  "RS-485 receiver loss forces transmit off"
+ ],
+ "traps": [
+  "Placing the heat path only through ordinary thermal vias without a calculation",
+  "Assuming one stage at 16 dB meets 20 dB",
+  "Using a 60 V rated converter with live plugging at 57 V",
+  "Choosing obsolete LDMOS from old application notes"
+ ],
+ "left_open": [
+  "LDMOS or GaN",
+  "laminate and layer count",
+  "number of stages",
+  "converter topology and frequency",
+  "detector type and shutdown thresholds",
+  "small controller choice",
+  "RS-485 message format and cable termination at the board"
+ ],
+ "arithmetic": [
+  "40 dBm out - 20 dBm in = 20 dB gain",
+  "28 V x 1.45 A = 40.6 W drain input at full carrier (25 % overall); about 30 W heat",
+  "40.6 W / 0.92 = 44 W plus about 1 W of housekeeping: under 50 W, 1.25 A at 36 V",
+  "15 m at about 1.5 ohm round trip with conductors paralleled: 1.9 V drop at 1.25 A",
+  "25 W in the final x about 4 K/W junction to wall (the BLP25M710 alone is 3.2 K/W junction to case) = 100 K, giving 165 C at a 65 C wall; possible for LDMOS or GaN rated 200-225 C, but only with a very good case-to-wall path; a larger or more efficient device helps",
+  "-60 dBc sidebands mean about 0.2 % amplitude modulation, a few tens of mV on 28 V depending on supply sensitivity"
+ ]
+}

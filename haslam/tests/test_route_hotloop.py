@@ -521,3 +521,28 @@ def test_escape_lanes_aim_at_where_the_zone_can_pour_and_keep_vias_out(tmp_path)
     spokes = Item("corridor", pad["net"], ["F.Cu"], lane, 0.0, None, owner="spokes U1.6")
     assert s.space.need(esc, "GND", "via", "F.Cu") == 0.0 and s.space.need(esc, "GND", "track", "F.Cu") == 0.0
     assert s.space.need(spokes, "GND", "via", "F.Cu") is None
+
+
+def test_the_lifts_ask_for_the_inputs_errors_once(monkeypatch, tmp_path):
+    """A check of the input that fails gives None (unknown); each further lift level then ran it again."""
+    from types import SimpleNamespace
+    from haslam.board import pcbnew_io
+    from haslam.route import constraints, critical_write as W, repair
+    rep = dict(violations=[dict(severity="error", type="clearance", items=[])], unconnected_items=[
+        dict(items=[dict(description="Pad 1 [A] of R1", pos=dict(x=0, y=0)),
+                    dict(description="Pad 2 [A] of R2", pos=dict(x=10, y=0))])])
+    box = Polygon([(4, -1), (6, -1), (6, 1), (4, 1)])
+    entry = dict(cell="C", net="GND", layer="F.Cu", region=box, loop=box, escapes=[dict(pad="U1.1", net="A")])
+    asked, miles = [], []
+    monkeypatch.setattr(repair, "input_errors", lambda *a: asked.append(1))        # None
+    monkeypatch.setattr(repair, "_last_mile", lambda *a, base, **k: miles.append(base))
+    monkeypatch.setattr(constraints, "plan", lambda *a: SimpleNamespace())
+    monkeypatch.setattr(pcbnew_io, "zone_fills", lambda b: dict(zones=[]))
+    monkeypatch.setattr(W, "edit", lambda *a, **k: None)
+    monkeypatch.setattr(W, "append_items", lambda *a, **k: None)
+    monkeypatch.setattr(hotloop, "zones_for", lambda *a, **k: [])
+    monkeypatch.setattr(hotloop, "time_left", lambda d: 40.0)
+    hl = dict(_ko=dict(plan=[entry], board=None))
+    hotloop.escape_round(tmp_path / "in", tmp_path / "out", tmp_path / "w", SimpleNamespace(), {},
+                         {"hotloop_lift": "pours"}, hl, rep, None, log=lambda *a: None)
+    assert miles == [None, None] and len(asked) == 1

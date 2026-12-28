@@ -1,0 +1,66 @@
+{
+ "slug": "shortwave-array-preamps-16-matched",
+ "title": "Sixteen matched receive preamplifiers for a shortwave direction-finding array",
+ "domain": "src-stackexchange",
+ "summary": "Sixteen phase-matched 8-20 MHz filter/preamp channels on one board with a common calibration signal injected at every input.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://electronics.stackexchange.com/questions/738700/calibrating-phase-shift-of-multiple-rf-circuits",
+   "what": "16-antenna array with hand-made preamps, 8-20 MHz, about 5 degrees spread on a VNA, asks how to trim (read through the site's API)"
+  }
+ ],
+ "challenges": [
+  "rf-hf",
+  "low-noise-analog",
+  "matrix-routing",
+  "surge-esd",
+  "thermal",
+  "ground-partition"
+ ],
+ "distinct_because": "Channel-to-channel phase, set by filter part tolerance and thermal gradient, is the specification, and the calibration tree must beat the channels while ignoring varying antenna impedance.",
+ "size_class": "XL",
+ "est_parts": 480,
+ "est_layers": 4,
+ "voltages": "12 V in; amplifier rail; 3.3 V control",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Identical repeated channel layout with equal electrical length from input to output",
+  "Low-order, low-delay filters with tight-tolerance NP0 capacitors and 1-2 % high-Q or air-core type inductors",
+  "Calibration tree with symmetrical branches to about 40 ps and high isolation between its ports when off",
+  "Injected phase made independent of antenna impedance, for example by disconnecting or buffering the antenna during calibration",
+  "Calibration control defaults to normal reception when the line is open",
+  "50 dB isolation between channels, including through shared supply rail and calibration network",
+  "Low-capacitance, linear input protection consistent with +30 dBm output intercept",
+  "Heat spread evenly along the row, or removed off the board",
+  "Any switching supply filtered and shielded so harmonics in 8-20 MHz are below the noise"
+ ],
+ "traps": [
+  "Matching track lengths and ignoring 5 % filter parts",
+  "Sharp filters with large group delay",
+  "Coupling the test tone directly at a mismatched antenna port",
+  "Linear regulator hot spot at one end of the channel row",
+  "Calibration splitter forming a crosstalk path when idle"
+ ],
+ "length_band": "long",
+ "idea_id": "src-stackexchange-03",
+ "left_open": [
+  "filter order and topology",
+  "amplifier device and rail",
+  "antenna disconnect during calibration or another method",
+  "linear or switching supply",
+  "shielding"
+ ],
+ "arithmetic": [
+  "1 degree at 20 MHz = 139 ps; 0.3 degree = 42 ps, about 7 mm of microstrip",
+  "40 ns x 20 MHz x 360 = 288 degrees; 1 % frequency shift = 2.9 degrees",
+  "40 dB coupling = 0.01 rad = 0.57 degree; 50 dB = 0.18 degree",
+  "Simulated third-order high-pass plus third-order low-pass, 0.2 dB ripple, inductor Q 60: 38 dB at 1.7 MHz, 36 dB at 88 MHz, 0.3 dB passband variation",
+  "Same filter, 16 channels, median worst-case spread at 8 and 20 MHz: 2.2 deg with 1 % C and 1 % L, 3.6 deg with 1 %/2 %, 8.7 deg with 2 %/5 %; hence 5 deg as built needs tight parts but no trimming",
+  "Calibration: 0 dBm less 12 dB for a 16-way split leaves 38 dB for couplers and pads to reach -50 dBm",
+  "1.5 A / 16 = 94 mA per channel, 18 W total worst case; +30 dBm intercept typically needs 50-90 mA",
+  "16 connectors along 420 mm = 26 mm pitch",
+  "About 28 parts per channel x 16 = 450, plus calibration tree and supply"
+ ]
+}

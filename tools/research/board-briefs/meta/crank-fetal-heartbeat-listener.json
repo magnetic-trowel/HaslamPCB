@@ -1,0 +1,74 @@
+{
+ "slug": "crank-fetal-heartbeat-listener",
+ "title": "Hand-cranked fetal heartbeat listener for rural clinics",
+ "domain": "src-developing-world",
+ "summary": "Crank-charged handheld 2 MHz continuous-wave Doppler receiver with speaker and heart-rate display.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Doppler_fetal_monitor",
+   "what": "Opened: 2 and 3 MHz probes, professional use, thermal and mechanical safety caution"
+  },
+  {
+   "url": "https://theindexproject.org/post/freeplay-fetal-heart-rate-monitor",
+   "what": "Search result, not opened: one minute of cranking gives about ten minutes on an existing wind-up monitor"
+  },
+  {
+   "url": "https://www.fda.gov/media/71100/download",
+   "what": "Opened: ultrasound guidance; 20 mW/cm2 average at the transducer face is the evaluation level for continuous-wave fetal heart monitors"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "clock-jitter",
+  "audio-analog",
+  "energy-harvesting",
+  "power-buckboost"
+ ],
+ "distinct_because": "The transmitter never stops, so microvolt echoes must be recovered a few hundred hertz from a strong leaked carrier while a varying crank supply and loudspeaker share the board.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "3-15 V crank; supercapacitor store; regulated logic and analog rails",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Use one crystal-derived low-phase-noise source for both transmit and mixer local oscillator",
+  "Give the front end enough range for the leaked carrier before mixing, then remove the DC and wall-motion term before high audio gain",
+  "Limit transmit amplitude in hardware, independent of firmware and store voltage",
+  "Convert 3-15 V to a safely limited capacitor charge, with cell balancing if in series",
+  "Keep converter ripple and burst-mode tones out of 100 Hz-1 kHz, including light load",
+  "Separate loudspeaker return current and supply droop from the receiver",
+  "Disable transmit below a defined energy threshold"
+ ],
+ "traps": [
+  "Pulse-skipping converters whose burst rate falls in the Doppler audio band",
+  "High gain before leakage is mixed out, which saturates",
+  "Mixer clock from a noisy MCU PLL",
+  "Letting speaker bursts sag the front-end rail and close a feedback loop"
+ ],
+ "length_band": "terse",
+ "idea_id": "src-developing-world-20",
+ "left_open": [
+  "single or quadrature mixer (direction is not requested)",
+  "storage voltage and capacitance",
+  "display type",
+  "acoustic feedback control",
+  "speaker amplifier class",
+  "sleep behaviour",
+  "probe connector",
+  "crystal matching and trim for probe spread",
+  "case size"
+ ],
+ "arithmetic": [
+  "Doppler shift 2 x 0.1 m/s x 2 MHz / 1540 m/s = 260 Hz; 0.04-0.4 m/s covers 100 Hz-1 kHz",
+  "Energy: 3 W x 60 s = 180 J, x 0.85 x 0.85 = 130 J available; load about 0.25-0.3 W = 75-90 J for 5 min, leaving margin",
+  "Load: transmit 60-80 mW, receiver 50 mW, MCU and display 30 mW, speaker about 100 mW average",
+  "Storage: 130 J between 5 V and 2.5 V needs about 14 F",
+  "Acoustic: 20 mW/cm2 over about 1.5 cm2 = 30 mW, about 60 mW electrical at 50% conversion",
+  "1.5 A maximum is an estimate for input or store current at low voltage",
+  "60 mW into about 100 ohm = 2.4 V rms, 7 V peak to peak, practical from a low-voltage drive",
+  "Johnson noise of 100 ohm in 1 kHz = 41 nV, far below a few microvolts of echo"
+ ]
+}

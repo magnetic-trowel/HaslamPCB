@@ -1,0 +1,81 @@
+{
+ "slug": "sic-three-phase-gate-board-600v",
+ "title": "Six-channel gate drive board for a 600 V SiC motor inverter",
+ "domain": "src-student-teams",
+ "summary": "Isolated six-channel SiC gate drive board with fast latched short-circuit protection, phase-current and bus-voltage feedback for a 600 V Formula Student inverter.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://formulastudent.de/fileadmin/user_upload/all/2024/rules/FS-Rules_2024_v1.1.pdf",
+   "what": "EV 4.1.1 600 V limit, EV 4.3.6 table 5 spacing and removed IC exception, EV 1.2.1 isolation test at three times system voltage"
+  },
+  {
+   "url": "https://assets.wolfspeed.com/uploads/2024/01/Wolfspeed_C3M0032120K_data_sheet.pdf",
+   "what": "1200 V 32 mohm MOSFET: 118 nC at -4/+15 V, 18 ns rise and 9 ns fall at 800 V"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ucc21732-q1.pdf",
+   "what": "Example driver: 150 V/ns CMTI, 270 ns typical overcurrent delay, soft turn-off, >8 mm creepage"
+  },
+  {
+   "url": "https://www.eurocircuits.com/student-projects/fs-team-tallinn-develops-its-first-in-house-inverter/",
+   "what": "In-house inverter: filtered I/O and differential links because of EMI"
+  },
+  {
+   "url": "https://www.eurocircuits.com/student-projects/lions-racing-team-reinventing-the-heart-of-the-racecar/",
+   "what": "Own inverter is a fraction of the size and weight of the bought unit"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "high-voltage",
+  "power-isolated",
+  "isolation-signal",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "Microsecond short-circuit detection and 1 % current sensing next to six gate domains at 80 V/ns, under inspection spacing rules that ordinary wide-body isolators do not meet without coating.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "10-16 V in; +15/-4 V in floating gate domains; 5 V, 3.3 V; 600 V DC link",
+ "max_current_A": 15,
+ "named_parts": [
+  "C3M0032120K or similar (off-board MOSFET)"
+ ],
+ "good_design_must": [
+  "Give each high-side gate its own isolated bias, with low barrier capacitance; low sides separated enough to avoid shared-source noise",
+  "Use drivers with at least 100 V/ns common-mode immunity and Kelvin source returns",
+  "Keep blanking, filter and driver delay plus turn-off inside 1.5 us worst case",
+  "Soft or two-level turn-off under fault, and a Miller clamp or negative bias against false turn-on",
+  "Interlock the two inputs of each leg in hardware and latch a fault that disables all six",
+  "Keep gates off by passive pull-down with no bias, and default inputs to off with the cable out",
+  "Hold 4 mm coated (or 12.7 mm / 9.5 mm slotted) spacing at every barrier part, including converters, voltage divider and current sensors, and mark both areas",
+  "Do not let inner layers or planes bridge or overlap across the barriers or couple switch nodes into current-sense signals"
+ ],
+ "traps": [
+  "Assuming an 8 mm wide-body isolator meets 12.7 mm uncoated",
+  "Isolated converters rated only for test voltage, not for 600 V continuous working voltage and high dv/dt",
+  "Desaturation blanking copied from an IGBT design, several microseconds long",
+  "Large interwinding capacitance driving common-mode current into the current-sense ground"
+ ],
+ "length_band": "short",
+ "idea_id": "src-student-teams-06",
+ "left_open": [
+  "overcurrent sensing method",
+  "gate driver and isolated bias architecture",
+  "phase current sensor type",
+  "isolated bus voltage measurement",
+  "connector family and pin count",
+  "layer count",
+  "analog output scaling and differential signalling standard"
+ ],
+ "arithmetic": [
+  "118 nC x 19 V x 40 kHz = 0.09 W per MOSFET, 0.18 W per paralleled pair, 1.1 W for six positions; with driver bias and converter loss about 3-4 W, within 6 W",
+  "6 W / 10 V = 0.6 A input",
+  "5 pF barrier x 80 V/ns = 0.4 A common-mode pulse per channel",
+  "600 V / 80 V/ns = 7.5 ns edge, consistent with the datasheet 9-18 ns at 800 V",
+  "Isolation test 3 x 600 V = 1800 V RMS",
+  "max_current_A is peak gate current; the 60 A phase current passes through openings, not board copper"
+ ]
+}

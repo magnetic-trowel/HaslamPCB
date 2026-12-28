@@ -1,0 +1,65 @@
+{
+ "slug": "shell-floating-unity-amplifier-sma",
+ "title": "In-line amplifier that breaks the cable ground loop in milliohm measurements",
+ "domain": "probes-adapters",
+ "summary": "DC to 200 MHz unity-gain 50 ohm amplifier with an input shell that floats at low frequency, for two-port power-plane impedance measurement.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.picotest.com/product/j2113a/",
+   "what": "commercial unit: DC-800 MHz, over 57 dB CMRR, 2 V absolute maximum, 1995 dollars, not recommended below 1 milliohm"
+  },
+  {
+   "url": "https://www.picotest.com/products_J2102B.html",
+   "what": "common-mode transformer alternative and shield-resistance errors below 1 MHz"
+  }
+ ],
+ "challenges": [
+  "ground-partition",
+  "rf-hf",
+  "low-noise-analog",
+  "microvolt",
+  "surge-esd"
+ ],
+ "distinct_because": "The input connector shell is a signal terminal at low frequency and a ground at RF, so the layout of returns decides both rejection and match.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "5 V USB in; split analog supply of about +/-5 V",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Input shell on its own copper, not tied to output ground, enclosure or USB shield",
+  "Controlled RF path from shell to board ground so the input stays 50 ohm above tens of megahertz without wrecking 1 MHz rejection",
+  "Differential stage with matched network or trim reaching 60 dB, both inputs seeing equal impedances",
+  "Output stage driving 50 ohm through a back termination at 1 V into the load, so 2 V internal swing and 20 mA",
+  "Supply conversion filtered to below 0.2 uV input-referred, with split rails",
+  "Low-capacitance or series-limited protection surviving 5 V DC, 0.5 W in the input termination",
+  "USB return path that does not reopen the ground loop"
+ ],
+ "traps": [
+  "Input SMA footprint poured into the common ground plane",
+  "Shell capacitor too large, destroying rejection at 1 MHz",
+  "Clamp diode capacitance spoiling return loss",
+  "Input termination rated below 0.5 W"
+ ],
+ "length_band": "short",
+ "idea_id": "probes-adapters-15",
+ "left_open": [
+  "amplifier topology",
+  "shell-to-ground network",
+  "supply conversion and any isolation",
+  "protection method",
+  "board size and layer count"
+ ],
+ "arithmetic": [
+  "Shunt-through: S21 = 2Z/(2Z+50) at 1 mohm = 4e-5 = -88 dB",
+  "0 dBm = 224 mV rms into 50 ohm, x 4e-5 = 8.9 uV",
+  "5 nV/rtHz in 100 Hz = 50 nV, 45 dB below the 9 uV signal",
+  "A 10-20 mohm braid error rejected by 60 dB leaves 10-20 uohm (1-2 %); at 50 dB up to 63 uohm (6 %)",
+  "5 V into 50 ohm = 0.1 A, 0.5 W; 0.2 uV hash = 2 % of a 1 mohm signal",
+  "1 V into 50 ohm = 20 mA out, 2 V before back termination",
+  "JLCPCB stocks suitable gigahertz-class op amps, e.g. OPA695 (checked)",
+  "Shell voltage up to 0.1 V at 60 dB rejection = 0.1 mV of error at low frequency; mostly DC and mains, outside the swept bins; differential-input range needed is about 1.1 V"
+ ]
+}

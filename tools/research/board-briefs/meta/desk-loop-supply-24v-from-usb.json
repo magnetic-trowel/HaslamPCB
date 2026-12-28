@@ -1,0 +1,71 @@
+{
+ "domain": "easy-power-step",
+ "idea_id": "easy-power-step-24",
+ "summary": "USB-powered 24 V, 50 mA low-noise supply for 4-20 mA transmitters with true off, continuous short protection and back-feed survival.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/category/132/step-up-voltage-regulators",
+   "what": "Opened: only some boost modules offer true shutdown that turns off power to the load"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB_hardware",
+   "what": "Opened: USB voltage limits at port and device, low- and high-power device classes"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/xtr115.pdf",
+   "what": "Opened: two-wire 4-20 mA transmitter chip, 7.5-36 V loop supply, 24 V typical"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps61170.pdf",
+   "what": "Opened: example of a small converter usable as boost or SEPIC"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "industrial-24v",
+  "surge-esd",
+  "low-noise-analog"
+ ],
+ "distinct_because": "A tiny step-up whose value lies in what happens at zero output: true off, a permanent short, and foreign voltage on the terminals.",
+ "size_class": "S",
+ "est_parts": 40,
+ "est_layers": 2,
+ "voltages": "4.5-5.25 V USB in; 24 V out",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Interrupts the input-to-output path when off and when shorted (disconnect switch, capacitively coupled or transformer topology)",
+  "Output limit between 50 and 70 mA that is stable into 0 V, with input held under 500 mA",
+  "Any pass element sized for a continuous short, up to 1.7 W if it sees the full 24 V, or a scheme that folds the converter back",
+  "Output discharge that reaches 0.1 V within a second and tolerates an external supply",
+  "Blocks or withstands +/-30 V at the sockets, powered or not, with no back-feed to USB",
+  "Filtering for under 10 mV p-p including switching spikes",
+  "USB-C sink resistors on both CC pins and limited inrush capacitance",
+  "Controlled recovery with no overshoot above 26 V"
+ ],
+ "traps": [
+  "Plain boost converter with only its enable pin as the off switch",
+  "Current limit in the switch only, which does nothing when the output is below the input",
+  "Linear limiter left with 24 V across it in a permanent short",
+  "Discharge circuit that burns when a live 24 V loop is clipped on"
+ ],
+ "left_open": [
+  "converter topology",
+  "limit method and foldback",
+  "post filter or linear stage",
+  "reverse and back-feed protection",
+  "enclosure and exact size"
+ ],
+ "arithmetic": [
+  "Original 100 mA does not fit an ordinary port: 2.4 W / 0.82 = 2.9 W, 0.59 A at 5 V; reduced to 50 mA",
+  "50 mA: 1.2 W / 0.8 = 1.5 W = 0.33 A at 4.5 V",
+  "Worst at the 70 mA limit just before voltage falls: 1.68 W / 0.8 = 2.1 W = 0.47 A at 4.5 V, under 0.5 A but thin; a limit near 60 mA gives 0.40 A",
+  "Two transmitters: 20 + about 23 mA fault = 43 mA, under 50 mA",
+  "A 100 mA class resettable fuse can be 7.5-15 ohm: 0.4-0.75 V at 50 mA, up to 3 % of 24 V, so 5 % at the sockets leaves room for it and a blocking part; 25.2 V top is under the 26 V overshoot limit",
+  "Linear limiter in a dead short: 24 V x 70 mA = 1.7 W continuous"
+ ],
+ "slug": "desk-loop-supply-24v-from-usb",
+ "title": "24 V loop supply for the desk, from USB",
+ "length_band": "short"
+}

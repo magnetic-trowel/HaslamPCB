@@ -1,0 +1,73 @@
+{
+ "slug": "tide-gauge-satellite-reflections",
+ "title": "Tide gauge that hears satellites bounce off the harbour",
+ "domain": "gap-cellular-uwb-gnss",
+ "idea_id": "gap-cellular-uwb-gnss-03",
+ "length_band": "short",
+ "summary": "Solar GNSS-reflectometry logger that records per-satellite signal strength and uploads daily by LTE-M.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://isprs-archives.copernicus.org/articles/XLVIII-5-W4-2025/183/2026/",
+   "what": "F9P with sideways ANN-MB antenna, 3.115 cm RMSE against a tide gauge; paper PDF gives 3.5 m antenna height, 100 W panel, 100 Ah battery and the height equation"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+   "what": "tracking current about 10 mA, VCC_RF 50 mA operating"
+  },
+  {
+   "url": "https://content.u-blox.com/sites/default/files/u-blox-M10-SPG-5.10_InterfaceDescription_UBX-21035062.pdf",
+   "what": "per-satellite cno is an integer in dBHz"
+  }
+ ],
+ "challenges": [
+  "rf-gnss",
+  "rf-cellular",
+  "emi-sensitive",
+  "battery-charging",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "Signal strength itself is the measurement, so gain stability and in-band noise over an hour matter more than position or sensitivity.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "panel to 25 V; 12.8 V LiFePO4; modem 3.8 V class; 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Quiet, regulated antenna bias with current limit so an antenna short or modem burst does not move it",
+  "50 ohm GNSS input with low-capacitance surge/ESD protection; LTE and GNSS RF paths separated",
+  "GNSS filtering able to withstand the co-located LTE transmitter",
+  "Charger with cold-charge inhibit below 0 C, LiFePO4 voltage limits, and panel input rated well above 25 V",
+  "Reverse-polarity protection on both panel and battery",
+  "Modem supply with bulk capacitance for transmit bursts, fully switched off or in deep sleep between uploads",
+  "Average consumption budget at or below 0.2 W including converter quiescent current",
+  "Non-volatile storage of at least 120 MB, power-fail safe"
+ ],
+ "traps": [
+  "Using a charger or buck whose harmonics or burst mode modulate the noise floor at 1.2-1.6 GHz",
+  "Power-cycling or duty-cycling the GNSS receiver to save energy, breaking the arcs",
+  "Charging LiFePO4 below freezing",
+  "Leaving receiver gain modes automatic with no way to fix or log them"
+ ],
+ "left_open": [
+  "receiver, provided it fits the power budget",
+  "modem",
+  "MCU",
+  "PWM, linear or MPPT charging",
+  "storage type",
+  "service port type",
+  "antenna and SIM connectors",
+  "box size"
+ ],
+ "arithmetic": [
+  "Ripple cycles = 2h/lambda x delta sin(e): h=8 m, 5-20 deg gives 21 cycles; at about 0.3 deg/min the pass lasts 50 min, ripple period 2.3 min, so 1 Hz is ample",
+  "0.2 W x 24 h = 4.8 Wh/day; 14 days = 67 Wh against 12.8 V x 7 Ah = 90 Wh (75 %)",
+  "M10-class receiver about 12.5 mA + 2.2 mA (datasheet, 4 constellations) x 3.3 V = 50 mW plus antenna 25 mA x 3.3 V = 83 mW leaves about 65 mW for MCU, storage, modem average and losses; a dual-band receiver at several hundred mW does not fit",
+  "2 MB at about 100 kbit/s = 160 s; at 1.5 W about 0.07 Wh/day",
+  "40 satellites x 86400 s x 1 byte = 3.5 MB raw, about 2 MB compressed; 60 days = 120 MB",
+  "10 W panel x 0.7 sun-hours x 0.7 = 4.9 Wh in poor winter weather, about break-even",
+  "Cold: at about 75 % of rated capacity the battery gives 67 Wh, just the 14-day need at 0.2 W, so there is no spare in a freezing fortnight"
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "label-press-colour-mark-eye",
+ "title": "Replacement mark reader for an old label press",
+ "domain": "src-small-business",
+ "summary": "Palm-sized pulsed RGB contrast sensor with taught threshold and low-scatter 24 V trigger for a flexo press.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Printing_registration",
+   "what": "Opened: registration marks and automatic register systems"
+  },
+  {
+   "url": "https://files.pepperl-fuchs.com/webcat/navi/productInfo/edb/132616_eng.pdf",
+   "what": "Search result only, the PDF would not open: search summary of this maker's RGB print-mark sensors gives 30-50 us response, 10-16.5 kHz, push-pull output and automatic emitter choice"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "fast-pulse",
+  "industrial-24v",
+  "mechanical-constraint",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Microsecond photodiode recovery next to pulsed LEDs, judged on timing scatter of an edge rather than on light level.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 4,
+ "voltages": "18-30 V in; 5 V, 3.3 V",
+ "max_current_A": 0.4,
+ "named_parts": [],
+ "good_design_must": [
+  "Run on one colour chosen at teaching, or sample three colours fast enough, so scatter stays within 25 us",
+  "Modulate the LEDs and subtract ambient, at a rate that does not beat with light flicker in the tens of kilohertz",
+  "Give the photodiode amplifier fast recovery from glare saturation and enough bandwidth for the pulse",
+  "Supply LED pulses locally so their current stays out of the receiver and the 24 V cable",
+  "Set the threshold relative to taught mark and background, and store it in non-volatile memory",
+  "Protect the push-pull output against shorts to both rails and all pins against miswiring and cable transients",
+  "Put optics at one end and M12 at the other within 60 x 32 mm, with button and lights on the back",
+  "Shield the receiver optically and electrically from the adjacent LEDs"
+ ],
+ "traps": [
+  "Cycling the three colours slowly during running, which adds a frame of timing scatter",
+  "Narrow filtering that hides noise but makes delay depend on contrast",
+  "Letting the LED pulse return current share the photodiode reference",
+  "A non-synchronous average that passes flicker from shop lights"
+ ],
+ "length_band": "short",
+ "idea_id": "src-small-business-07",
+ "left_open": [
+  "sampling scheme",
+  "processor or analogue comparison",
+  "colour choice method",
+  "handling of light-on-dark marks",
+  "temperature range",
+  "photodiode and LED parts"
+ ],
+ "arithmetic": [
+  "2 m/s = 2 um/us; 0.05 mm = 25 us",
+  "A 1 mm spot gives a 500 us edge, so 25 us is 5 % of the mark contrast, or 2.5 % of background for a 50 % mark",
+  "Pale mark with 10 % contrast at 75 us: 15 % of contrast = 1.5 % of background, feasible; holding 25 us would need 0.5 %, so the brief relaxes it",
+  "One colour sampled at 100 kHz adds at most 10 us of scatter",
+  "LED 300 mA at 15 % duty from about 5 V = 0.23 W, about 12 mA at 24 V with losses; inside the 100 mA limit at 18 V",
+  "3 mm mark lasts 1.5 ms at 2 m/s"
+ ]
+}

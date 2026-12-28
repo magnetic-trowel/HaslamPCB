@@ -1,0 +1,79 @@
+{
+ "slug": "four-circuit-strobe-horn-booster",
+ "title": "Notification circuit booster, 24 V, four outputs, 6 A total",
+ "domain": "security-safety",
+ "idea_id": "security-safety-06",
+ "length_band": "long",
+ "summary": "Fire alarm notification extender with four supervised polarity-reversing 2 A outputs, common strobe sync, lead-acid backup and earth-fault detection.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://firealarm.com/wp-content/uploads/2022/10/PS-EXP.pdf",
+   "what": "commercial four-output extender: 6 A total on the smaller unit, 3 A per output, 10k end-of-line, 8-33 V input at 5 mA, ground-fault detection, 0-49 C, strobes need constant voltage rather than coded"
+  },
+  {
+   "url": "https://s3.amazonaws.com/sdepot.com/lit/ALT001/AL802ULADA_DS.pdf",
+   "what": "8 A extender: 2.5 A per output, 8-30 V input at 6.5 mA, mains and battery fail contacts, sync modes, 12 Ah batteries in cabinet"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fire_alarm_notification_appliance",
+   "what": "temporal-three timing, strobe sync reason, flash rate"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fire_alarm_control_panel",
+   "what": "role of notification circuits and extenders"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "high-current",
+  "battery-charging",
+  "surge-esd",
+  "long-cable",
+  "thermal"
+ ],
+ "distinct_because": "The same field terminals are a milliamp supervision circuit for years and a polarity-reversed, synchronised, short-proof amp-level supply in alarm.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 4,
+ "voltages": "24-34 VAC in (up to 48 V peak); 20.4-27.3 V battery bus; 3.3-5 V logic",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Independent current limiting and shut-off per output so a short does not pull down the bus",
+  "Reversing switches interlocked in hardware against shoot-through, defaulting to standby polarity at reset",
+  "Battery-to-terminal drop of 0.4 V or less on a 2 A circuit with 6 A total, including reverse protection and OR-ing",
+  "Hardware path that energises outputs from the trigger when the MCU is dead",
+  "Trigger input isolated, with series relay to open the panel loop without blocking alarm detection",
+  "High-value, symmetrical earth-fault sensing that surge parts do not upset",
+  "Input stage rated above 48 V peak and bulk capacitor ripple current rated for 6-7 A load",
+  "Temperature-compensated float charging with battery load test"
+ ],
+ "traps": [
+  "Ordinary diode OR-ing that uses up the 0.4 V drop budget",
+  "TVS or switch leakage corrupting the 10k supervision reading when hot",
+  "Designing the supply for 8 A or silently assuming 2 A on all four at once",
+  "Firmware-only alarm path",
+  "Y capacitors or a chassis bond defeating earth-fault detection"
+ ],
+ "left_open": [
+  "regulator topology",
+  "battery path",
+  "relay or MOSFET reversing",
+  "supervision and earth-fault method",
+  "MCU family",
+  "layer count"
+ ],
+ "arithmetic": [
+  "34 VAC x 1.414 = 48 V peak",
+  "6 A x 27 V = 162 W plus 0.7 A x 27.3 V = 19 W; 95% regulator and about 6% bridge loss give about 203 W; at 0.6 power factor 339 VA (12 A rms secondary), just inside 350 VA; pausing charge in alarm adds margin",
+  "24 h x 75 mA = 1.8 Ah; 5 min x 6 A = 0.5 Ah; 2.3 Ah x 1.25 = 2.9 Ah, inside 7 Ah",
+  "supervision 4 x 24 V / 10k = 9.6 mA, inside 75 mA",
+  "100 m of 14 AWG = 200 m x 8.3 mohm = 1.66 ohm, 3.3 V at 2 A",
+  "20.4 - 0.4 - 3.3 = 16.7 V at the last appliance, above 16 V",
+  "float 27.3 V is 2.275 V/cell x 12",
+  "regulator about 10 W plus rectifier about 12 W, before output switches",
+  "2 A is a peak figure: if it were an average, 4 A peaks would drop 6.6 V in the cable and leave 13.4 V, below 16 V",
+  "0.4 V budget: shared path 25 mohm x 6 A = 0.15 V, leaving 0.25 V / 2 A = 125 mohm for sensing and both reversing switches of one circuit"
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "slug": "fuse-drop-drain-logger-32",
+ "title": "Overnight logger for 32 fuse voltage drops",
+ "domain": "automotive",
+ "idea_id": "automotive-11",
+ "length_band": "short",
+ "audience": "professional",
+ "summary": "Self-powered 32-channel differential microvolt logger that finds parasitic drains from the voltage drop across in-place blade fuses.",
+ "sources": [
+  {
+   "url": "https://www.picoauto.com/library/training/parasitic-drain",
+   "what": "Opened: shutdown takes 30 min to 2 h, no more than 80 mA expected, pulling fuses wakes networks, measure fuse voltage drop instead; its 0.0001 mV example is a unit slip"
+  },
+  {
+   "url": "https://www.farnell.com/datasheets/237771.pdf",
+   "what": "Opened: Littelfuse 297 MINI nominal cold resistance, 10 A 0.0073 ohm, 30 A 0.0018 ohm"
+  },
+  {
+   "url": "https://dtsheet.com/doc/1505839/datasheet",
+   "what": "Search result only: 297 series voltage drop at rated current, 10 A 108 mV"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/mux36s16.pdf",
+   "what": "Opened: 36 V multiplexer, pA typical and 0.15 nA max off leakage to 85 C, showing the leakage target is reachable"
+  }
+ ],
+ "challenges": [
+  "microvolt",
+  "precision-adc",
+  "dense-connector-pinout",
+  "low-noise-analog",
+  "automotive-transient",
+  "high-impedance"
+ ],
+ "distinct_because": "Sixty-four high-side probes at 0-15 V common mode must be scanned to a few microvolts through 1 kohm leads while also proving each probe is still attached.",
+ "size_class": "L",
+ "est_parts": 260,
+ "est_layers": 4,
+ "voltages": "own Li-ion cell; probes 0-15 V common mode, 24 V jump start, reversal; USB 5 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Pairs of each fuse stay matched and adjacent through connector, protection, filter and multiplexer so thermal EMFs and leakage cancel",
+  "Multiplexer supply range covers 0 V to above 15 V common mode with the logger floating or referenced to battery negative",
+  "Input protection leakage mismatch below about 1 nA per pair at 40 C and working for 24 V, reversal and a full 12-15 V differential",
+  "An overloaded pair does not corrupt neighbours through clamp current or incomplete settling",
+  "Open-probe test is separated in time from measurement and fully settles, or is small and cancelled",
+  "Converter integration rejects 50/60 Hz within roughly 60 ms per channel",
+  "Zero check or chopping removes amplifier and multiplexer offset, including the part that changes with common mode between 0 and 15 V",
+  "USB ground isolated from or otherwise safe against the car ground connection"
+ ],
+ "traps": [
+  "Assuming all fuses sit at 12 V, so switched-off circuits at 0 V fall outside the input range",
+  "Ordinary TVS or clamp diodes whose leakage through 1 kohm creates tens of microvolts",
+  "Switching converter or charger heat producing a temperature gradient across the input connectors",
+  "Reading an open probe as zero current"
+ ],
+ "left_open": [
+  "multiplexer and amplifier arrangement",
+  "isolated or battery-negative referenced front end",
+  "open-probe detection method",
+  "storage medium",
+  "processor",
+  "battery size",
+  "harness connectors"
+ ],
+ "arithmetic": [
+  "10 mA x 7.3 mohm = 73 uV; 10 mA x 1.8 mohm = 18 uV; 3 uV = 0.4 mA on a 10 A fuse and 1.7 mA on a 30 A fuse",
+  "10 A x 7.3 mohm = 73 mV cold, about 108 mV hot at rated current, so about 100 mV full scale",
+  "2 s / 32 = 62 ms per channel, three 50 Hz cycles",
+  "1 V sag to 15 uV = 96 dB common-mode rejection",
+  "1 nA x 1 kohm = 1 uV",
+  "14 h / 2 s = 25200 scans x 32 x 3 bytes = 2.4 MB",
+  "+-3 uV alone at 100 mV would be 30 ppm; with 0.5 % of reading it is 0.5 mV there and 0.37 uV at 73 uV",
+  "Holding 3 uV over 0-15 V common mode needs about 134 dB at DC, or a zero taken at each fuse's own common mode; the 96 dB figure covers only the moment of a sag"
+ ]
+}

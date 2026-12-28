@@ -1,0 +1,92 @@
+{
+ "slug": "light-powered-basic-handheld",
+ "title": "A pocket BASIC computer with no battery that carries on where it stopped",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-10",
+ "length_band": "long",
+ "audience": "education",
+ "summary": "Battery-free handheld BASIC computer powered by indoor light, with FRAM checkpointing, memory LCD and a 30-key pad.",
+ "sources": [
+  {
+   "url": "https://freethegameboy.info/",
+   "what": "Opened: battery-free handheld, power dips restart naive designs, checkpointing in FRAM, harvester used, display choice difficulty"
+  },
+  {
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/Sanyo%20Energy/Amorphous_Br.pdf",
+   "what": "Opened: AM-1816, 96.7 x 56.7 mm, 84 uA at 3.0 V under 200 lux; about 0.63 V open circuit per cell"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/msp430fr5994.pdf",
+   "what": "Opened: 118 uA/MHz active, 0.5 uA standby, 256 kB FRAM, 8 kB RAM"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25570.pdf",
+   "what": "Opened: cold start needs 600 mV and is an inefficient unregulated boost; 488 nA quiescent"
+  },
+  {
+   "url": "https://www.mouser.com/new/sharp-microelectronics/sharpmemorylcd/",
+   "what": "Search result: 2.7 inch memory LCD, 50 uW static, 5 V supply"
+  },
+  {
+   "url": "https://ae.exshinetech.com/datasheets/19/LS027B7DH01A.pdf",
+   "what": "Search result: 50 uW static, under 175 uW dynamic, 400 x 240"
+  }
+ ],
+ "challenges": [
+  "energy-harvesting",
+  "battery-ultra-low-power",
+  "display-interface",
+  "high-impedance",
+  "matrix-routing",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "An interactive computer whose whole energy income is a few hundred microwatts, with a guaranteed state save and a conflict between dark ride-through and fast cold start.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 2,
+ "voltages": "PV 0-7 V; storage about 2-5 V; 3 V logic; 5 V LCD",
+ "max_current_A": 0.05,
+ "named_parts": [
+  "Sharp LS027B7DH01A or similar",
+  "MSP430FR5994"
+ ],
+ "good_design_must": [
+  "Harvester with sub-microamp quiescent current and maximum power point set for the amorphous cells",
+  "PV input limited to the harvester rating in full sun, without leakage indoors",
+  "Small start-up store that boots quickly plus a larger store charged afterwards, or an equivalent answer",
+  "Power-fail threshold with hysteresis and reserve energy for the save proven over capacitor tolerance and ageing",
+  "Wait-for-key draw including 5 V LCD supply at or below 120 uW",
+  "Stored-energy measurement switched off between readings",
+  "Key matrix with interrupt wake and near-zero current for a held key",
+  "Serial header isolated so an unpowered adapter cannot load or be back-fed",
+  "Cells separated so that shading one does not disable the rest"
+ ],
+ "traps": [
+  "One large capacitor on the main rail that takes many minutes to reach start voltage",
+  "Permanent resistive divider or pull-ups that use a large part of the income",
+  "Supervisor threshold without hysteresis, giving endless restart loops",
+  "5 V LCD boost whose quiescent current exceeds the LCD consumption",
+  "PV open-circuit voltage in sun exceeding a 5.5 V harvester input"
+ ],
+ "left_open": [
+  "harvester type",
+  "storage type and size",
+  "one or several stores",
+  "power-fail detection method",
+  "5 V generation",
+  "cell wiring and split",
+  "key matrix shape"
+ ],
+ "arithmetic": [
+  "84 uA x 3.0 V = 252 uW from 54.8 cm2 at 200 lux (4.6 uW/cm2, not tens as the idea said); x2.5 = 630 uW at 500 lux",
+  "75 % harvest: 189 uW and 470 uW net",
+  "118 uA/MHz x 8 MHz x 3 V = 2.8 mW",
+  "500 lux: 470 - about 100 uW overhead = 370 uW, 13 % duty at 8 MHz = about 1 MHz average",
+  "200 lux: 189 uW income against 120 uW idle leaves about 70 uW",
+  "20 s x 120 uW = 2.4 mJ plus save: 8 kB at 8 MHz is a few ms, under 0.1 mJ, reserve 1 mJ covers a redraw in progress",
+  "300 lux: 378 uW gross, 284 uW net fills 8 mJ in 28 s, leaving about 90 s for the inefficient cold start",
+  "8 cells x 0.63 V = 5.0 V indoors; near 7 V in sun",
+  "Panel: screen 43 + cells 57 + keys 3 rows of 10 at 9.5 mm (30) = 130 mm of the 165 mm height; 10 x 9.5 = 95 mm wide in 100",
+  "JLCPCB: FR5994 in LQFP-80 stock 221; LCD not stocked, fitted by hand on its flat cable"
+ ]
+}

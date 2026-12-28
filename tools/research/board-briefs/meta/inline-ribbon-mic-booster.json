@@ -1,0 +1,74 @@
+{
+ "slug": "inline-ribbon-mic-booster",
+ "title": "In-line booster for passive ribbon microphones",
+ "domain": "audio-analog",
+ "idea_id": "audio-analog-02",
+ "length_band": "short",
+ "summary": "Phantom-powered balanced 25 dB booster on a 15 x 50 mm board inside an XLR barrel, protecting a passive ribbon from 48 V.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Phantom_power",
+   "what": "P48 6.81 kohm feeds, 0.1 % matching, 10 mA IEC maximum per microphone"
+  },
+  {
+   "url": "https://tapeop.com/reviews/gear/110/mogaine-ribbon-mic-pre-preamp",
+   "what": "25 dB real-world gain product; another falls from 32 dB unloaded to 15 dB loaded"
+  },
+  {
+   "url": "https://www.thomannmusic.com/tritonaudio_fethead.htm",
+   "what": "commercial in-line JFET booster, 27 dB stated into 3 kohm, four JFETs, blocks phantom"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/jfe2140.pdf",
+   "what": "matched dual JFET, 1.1 nV/rtHz at 2 mA, 0.9 at 5 mA: shows the noise target is reachable"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "audio-analog",
+  "mechanical-constraint",
+  "odd-outline",
+  "emi-sensitive",
+  "microvolt"
+ ],
+ "distinct_because": "Supply current and output signal share the same two 6.81 kohm feeds, so gain into a real load, headroom and phantom noise rejection all trade against each other on a barrel-shaped board.",
+ "size_class": "S",
+ "est_parts": 30,
+ "voltages": "44-52 V through 6.81 kohm per leg; roughly 20-30 V on board",
+ "max_current_A": 0.01,
+ "good_design_must": [
+  "Compute gain with 1.5-3 kohm load in parallel with the 13.6 kohm phantom feeds, not open circuit",
+  "Pin 2 in to pin 2 out non-inverting: a plain common-source stage inverts, so the legs must be crossed once",
+  "Total draw of 6 mA or less, balanced between legs, with bias tolerant of device spread without hand matching",
+  "DC-block or otherwise isolate the ribbon from phantom under every plug order, short or swap",
+  "Discharge paths for any coupling capacitors that do not run through the ribbon",
+  "Input-referred noise of 1.5 nV/rtHz or less, including bias and degeneration resistors",
+  "Mirror-symmetric signal legs with matched resistors where common-mode rejection depends on them",
+  "RF filtering and low-impedance shield at both connectors; XLR contacts landed on both board ends, parts inside the height limit"
+ ],
+ "traps": [
+  "Quoting unloaded gain",
+  "One output leg hot before the other forces a pulse through the input capacitors into the ribbon",
+  "Phantom ripple converted to differential by unequal legs",
+  "Output polarity reversed against the other microphones on the session"
+ ],
+ "left_open": [
+  "topology: common source, cascode, buffered output or op-amp",
+  "JFET or bipolar input",
+  "bias scheme",
+  "output protection parts",
+  "how the XLR cups are attached",
+  "whether to use an input transformer (space says probably not)"
+ ],
+ "arithmetic": [
+  "Two feeds in parallel 3.405 kohm x 6 mA = 20.4 V drop: 23.6 V left at 44 V, 27.6 at 48, 31.6 at 52",
+  "Differential load: 13.62 k || 1.5 k = 1.35 k; || 3 k = 2.46 k; ratio 5.2 dB, inside a +/-3 dB window for an unbuffered drain output",
+  "25 dB = 17.8x; 40 mV x 17.8 = 0.71 V RMS, 1.0 V peak, 0.67 mA peak into 1.5 kohm",
+  "250 ohm source noise 2.03 nV/rtHz; 1.5 nV/rtHz added costs 1.9 dB",
+  "19 mm bore, 15 mm wide board: half height at the edge sqrt(9.5^2-7.5^2) = 5.8 mm against 0.8 + 4 = 4.8 mm",
+  "Unbuffered differential stage: gain = gm x half the differential load; 17.8x into about 1.9 kohm needs gm near 19 mS per leg. One JFE2140 half gives 10 mS at 2 mA, and a single pair is about 1.1 x sqrt2 = 1.56 nV/rtHz, so two devices per leg at 1.5 mA each, or a buffered or bipolar stage, is needed. Reachable, not trivial"
+ ],
+ "est_layers": 2,
+ "named_parts": []
+}

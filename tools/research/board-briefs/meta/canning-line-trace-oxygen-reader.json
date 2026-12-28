@@ -1,0 +1,76 @@
+{
+ "slug": "canning-line-trace-oxygen-reader",
+ "title": "Trace oxygen reader for a small canning line",
+ "domain": "src-small-business",
+ "idea_id": "src-small-business-05",
+ "length_band": "short",
+ "summary": "Round clamp-on optical head that measures ppb dissolved oxygen through a sight glass from the phase of a red-excited, infrared-emitting sensing spot.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0128125&type=manuscript",
+   "what": "opened: nanomolar oxygen phase reader; palladium benzoporphyrin lifetimes 200-400 us, about 600 nm excitation, 25 Mohm photodiode gain, reference LED for electronics phase, 2-4 mm distance through a wall"
+  },
+  {
+   "url": "https://www.presens.de/products/detail/oxygen-sensor-spot-sp-pst6-yau",
+   "what": "opened: commercial trace spot; 1 ppb detection, 1 ppb or 3 % accuracy, read through a transparent wall, 0-50 C"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Oxygen_sensor",
+   "what": "opened: breweries use low-ppb trace sensors at the filling line; oxygen shortens fluorescence lifetime"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Optode",
+   "what": "opened: no oxygen consumption, most sensitive at low concentration"
+  }
+ ],
+ "challenges": [
+  "photodiode",
+  "low-noise-analog",
+  "mixed-signal",
+  "emi-sensitive",
+  "sensor-placement"
+ ],
+ "distinct_because": "The result is a 0.1 degree phase at 500 Hz, so coherent electrical pickup from the board's own LED driver is an offset in oxygen that averaging cannot remove.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V digital; quiet analogue rail",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "LED and photodiode central on the glass-facing side with overlapping fields and a light barrier between them",
+  "LED current loop and its supply separated from the photodiode amplifier, with reference and signal sampled from one clock",
+  "Way to measure electronics phase in operation, such as a reference LED into the same photodiode or a dark/pickup reading",
+  "Amplifier bandwidth and phase stability consistent with under 0.1 degree at about 500 Hz",
+  "Ambient light and mains flicker rejected without saturating the amplifier",
+  "PT1000 input with lead resistance handled for 0.2 C over 1 m",
+  "Photodiode node guarded against leakage and condensation",
+  "60 mm round outline with USB-C reachable outside the clamped face"
+ ],
+ "traps": [
+  "LED drive returning through the photodiode amplifier's reference",
+  "Modulation chosen at a mains harmonic",
+  "High gain amplifier with a corner so near the modulation that its drift with temperature reads as oxygen",
+  "No self-check of electronics delay"
+ ],
+ "left_open": [
+  "LED current",
+  "detector and amplifier",
+  "analogue or digital phase detection",
+  "exact modulation frequency",
+  "self-check method",
+  "processor",
+  "calibration procedure and storage",
+  "data format to the laptop",
+  "which side and edge the USB-C connector uses"
+ ],
+ "arithmetic": [
+  "w x tau at 500 Hz and 300 us = 0.94; phase 43.3 degrees at zero oxygen",
+  "Halving at 300 ppb (estimate): 0.095 degree per ppb at zero, 0.080 at 50 ppb",
+  "5 ppb at 50 ppb = 0.4 degree; 2 ppb = 0.19 degree; 0.1 degree at 500 Hz = 0.56 us",
+  "Total swing 0-1000 ppb about 31 degrees",
+  "5 s reading = 2500 cycles for averaging",
+  "PT1000: 0.2 C = 0.77 ohm; a 1 m two-wire lead in 0.25 mm2 is about 0.14 ohm"
+ ]
+}

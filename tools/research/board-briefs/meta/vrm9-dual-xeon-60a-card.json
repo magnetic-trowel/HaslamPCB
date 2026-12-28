@@ -1,0 +1,83 @@
+{
+ "slug": "vrm9-dual-xeon-60a-card",
+ "title": "Replacement VRM 9.0 module for dual-Xeon servers",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-06",
+ "length_band": "terse",
+ "summary": "12 V to 1.1-1.85 V, 60 A plug-in processor regulator on the VRM 9.0 edge connector, sharing current with an identical twin.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://web.archive.org/web/20240502190436id_/https://www.intel.com/content/dam/www/public/us/en/documents/design-guides/voltage-regulator-module-9.0-dc-dc-converter-guidelines.pdf",
+   "what": "Opened the Internet Archive copy (Intel's own site returned 403): output table, VID table, sharing rule, pinout, outline drawing, fault protection, finger temperature"
+  },
+  {
+   "url": "https://github.com/necroware/s7-vrm",
+   "what": "Community VRM for older boards ; opened: warns a misplugged module puts 12 V on critical rails"
+  },
+  {
+   "url": "https://www.eevblog.com/forum/projects/server-vrm-module/",
+   "what": "Need for server VRM information (search result in the idea notes, not opened)"
+  }
+ ],
+ "challenges": [
+  "power-multiphase",
+  "high-current",
+  "thermal",
+  "mechanical-constraint",
+  "dense-connector-pinout",
+  "redundancy"
+ ],
+ "distinct_because": "All 60 A leaves through interleaved card-edge fingers with a hard temperature limit, on a thin card where a shorted switch must not destroy an irreplaceable processor.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 6,
+ "voltages": "11.04-12.6 V in; 1.1-1.85 V out; 5 V and 3.3 V housekeeping",
+ "max_current_A": 66,
+ "named_parts": [
+  "VRM 9.0 62-contact edge interface (Tyco 1364125-1 class socket)"
+ ],
+ "good_design_must": [
+  "Three or more interleaved phases with current balance, 60 A continuous with margin for sharing error",
+  "Set point and load line so the output at the contacts stays within 1.609-1.70 V at the 1.70 V code over 0-60 A including ripple and transients",
+  "Correct VID decode with 25 mV steps and 11111 = off, using a currently stocked controller or a DAC/translation scheme since original VRM 9 controllers have no stock",
+  "Independent overvoltage protection that trips above VID + 55 mV plus margin and below 2.1 V, able to clear a shorted high-side FET with an input fuse of 30 A or less",
+  "Heavy copper from phases into all 38 output fingers, both sides, with finger zone below 90 C; hard gold, bevel and 1.57 mm board",
+  "Match the 62-contact pinout and its handedness, the 80.92 x 7.62 mm tongue, the 1.07 mm key slot between 11/12 and 51/52, and the component height limit",
+  "Differential remote sense with safe fallback when the sense lines are open",
+  "Sharing over contact 54 that tolerates a disabled or unpowered twin",
+  "1 kohm-class pull-ups to 3.3 V on the VID inputs and a pull-up on enable, as the guideline asks"
+ ],
+ "traps": [
+  "Choosing an obsolete VRM 9 controller",
+  "No load line, or one that places the no-load voltage above VID",
+  "Heating the finger zone by placing the hottest FETs beside the connector",
+  "Relying on the control loop alone for overvoltage when the high-side FET shorts"
+ ],
+ "left_open": [
+  "Phase count and switching frequency",
+  "Controller and how the old VID table is produced",
+  "How the share contact is used",
+  "Copper weight and layer count",
+  "Heat sinking within the height limit",
+  "Overcurrent and restart behaviour",
+  "Use of the reserved contacts (none required)",
+  "How overvoltage energy is dumped and the input disconnected",
+  "The 1.75 V failure limit the guideline sets at the 1.50 V code; the customer states only 2.1 V",
+  "Clip keep-outs at the two top corners (10.8 mm) and the 8.89 mm connector clearance, which are in the guideline but not in the brief",
+  "Load capacitance is described, not specified: guideline range is 0-20,000 uF; the 50 A/us figure is with the system board's own decoupling"
+ ],
+ "arithmetic": [
+  "60 A x about 1.61 V = 97 W; at 80-85 % efficiency the loss is 17-24 W and input current at 11.04 V is 10.3-10.9 A",
+  "Input 10.9 A over 4 contacts = 2.7 A each; 60 A over 19 contact pairs = 3.2 A each, against the 3.6 A in the guideline",
+  "Load-line window (1.70-1.609 V)/60 A = 1.5 mohm in total including tolerance and ripple",
+  "VID: 1.100 + 30 x 0.025 = 1.850 V, 31 active codes",
+  "10 % of 60 A = 6 A sharing window",
+  "Guideline has 6.35 mm on both sides; the 10.8 mm squares are clip keep-outs, and 8.89 mm above the edge is connector clearance",
+  "Guideline does not define the electrical signal on contact 54, so sharing with another maker's old module was dropped and only twins must share",
+  "Guideline ambient is up to 60 C at 400 LFM (2 m/s); 45 C is this customer's inlet air",
+  "Guideline figure 3: tongue 29.03 + 51.89 = 80.92 mm, centred on 96.52 mm; slot centre 29.03 mm from the contact 1/62 end; 30 x 2.54 = 76.2 mm contact span; 62 is leftmost seen from the 32-62 face, so 1 is rightmost from the other",
+  "Regulation window: 0.8 % set-point error at 1.70 V is +/-13.6 mV, so 27 mV of 91 mV; about 64 mV is left for load line, ripple and transients. A nominal load line near 0.7-0.9 mohm fits",
+  "Contacts: 9 + 9 + 1 = 19 output, 10 + 9 = 19 return; finger span is centred on the tongue: 29.03 - 10.5 x 2.54 = 2.36 mm and 51.89 - 19.5 x 2.54 = 2.36 mm at the two ends"
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "slug": "six-band-led-sun-driver",
+ "title": "Constant-light driver for a six-colour LED solar simulator",
+ "domain": "lighting",
+ "summary": "Six optically regulated, ripple-free LED current channels with photodiode feedback, isolated USB and hardware interlocks for a small-area solar simulator.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Solar_simulator",
+   "what": "read: class limits (A 2 %, A+ 1 % temporal instability), spectral-match definition, lamp types"
+  },
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/si_pd_kspd9001e.pdf",
+   "what": "downloaded and skimmed: silicon photodiode behaviour and temperature dependence, op-amp bias current growth with temperature"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "low-noise-analog",
+  "photodiode",
+  "led-high-power",
+  "thermal",
+  "mixed-signal"
+ ],
+ "distinct_because": "The regulated variable is light at 0.2 % per hour, so the photodiode chain and reference must stay stable beside tens of watts of driver heat, with no PWM allowed.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "24 V in; adjustable 5-16 V string supplies if used; 5 V, 3.3 V; isolated USB 5 V",
+ "max_current_A": 3,
+ "named_parts": [],
+ "good_design_must": [
+  "Loop closed on photocurrent for each colour, with transimpedance resistor, reference and set-point DAC inside a budget near 100 ppm/degC total",
+  "Dissipation of the linear stages bounded, by headroom-tracking pre-regulation or a justified heatsink",
+  "Any switcher filtered so light ripple stays under 0.05 % pp to 100 kHz",
+  "Heat sources placed away from the photodiode amplifiers and reference, without a gradient across them",
+  "Lid switch removes LED current without firmware",
+  "Open or shorted photodiode detected in hardware and current clamped",
+  "USB data and power isolated from the 24 V and LED side",
+  "Compensated loop with controlled turn-on: under 5 % overshoot, 0.1 % within 1 s"
+ ],
+ "traps": [
+  "Spending the precision on the LED current-sense resistor, which the optical loop already corrects, instead of the photodiode chain",
+  "Dropping 24 V to a 5 V string linearly: 11 W in one transistor",
+  "Logic lines to the earthed source-meter bringing back the ground loop that the USB isolation removed",
+  "Integrator windup while the lid is open, giving a light burst on closing",
+  "Feedback failure driving the string to full current"
+ ],
+ "length_band": "medium",
+ "idea_id": "lighting-09",
+ "left_open": [
+  "analog or digital loop",
+  "pre-regulator arrangement",
+  "heatsink and fan",
+  "DAC and ADC choice",
+  "connector types",
+  "photodiode bias scheme",
+  "thermistor accuracy (it feeds the software correction for photodiode temperature drift, which is largest in the infrared band)"
+ ],
+ "arithmetic": [
+  "One sun on 25 x 25 mm = 0.625 W; at roughly 20 % optical delivery 3.1 W emitted; at 35 % LED efficiency about 9 W electrical, so 35 W maximum leaves headroom for weak bands",
+  "Linear drop at 24 V, 5 V string, 600 mA: 19 V x 0.6 A = 11.4 W against 3 W in the string",
+  "24 V x 3 A = 72 W against 35 W of LED power: ample with pre-regulation (about 45 W in). Purely linear, supply current equals the sum of string currents, up to 3.6 A if all run at 600 mA, which exceeds the supply",
+  "0.2 % over 5 degC room plus about 15 degC self-heating = 100 ppm/degC total for the regulated chain",
+  "Photocurrent range: 40-400 uA at full output (twice one sun), so 0.4 uA at the 1 % setting of the weakest channel; 1 % drift there is 4 nA",
+  "0.02 % steps need 5000 codes, 13 bits",
+  "Shot noise of 20 uA in 100 kHz = 0.8 nA rms = 0.004 % rms, about 0.026 % pp: half the 0.05 % pp limit, so a wide loop bandwidth copies photodiode noise into the light"
+ ],
+ "notes": "Corrected from the idea: LED sense-resistor drift is not a light error once the loop closes on photocurrent. Lamp head, optics and photodiodes are off board."
+}

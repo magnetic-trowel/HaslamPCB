@@ -1,0 +1,72 @@
+{
+ "slug": "sputter-cathode-pulser-arc-cutoff",
+ "title": "Pulsed switch and arc cut-off for a small sputtering cathode",
+ "domain": "workshop-tools",
+ "summary": "Series high-voltage switch that pulses a -800 V magnetron cathode at 5-40 kHz and interrupts arcs within 2 us, with isolated USB control and hard interlock.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2019/07/23/vacuum-sputtering-with-a-homemade-magnetron/",
+   "what": "home magnetron on an improvised HV supply; comment that insulating material charges and upsets DC sputtering"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/High-power_impulse_magnetron_sputtering",
+   "what": "glow turns to arc past a critical pulse duration; dedicated arc detection and suppression"
+  },
+  {
+   "url": "https://patents.google.com/patent/US6416638",
+   "what": "arc detected by collapse of cathode voltage; microsecond-scale interruption or reversal intervals"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "fast-pulse",
+  "gate-drive",
+  "isolation-signal",
+  "creepage",
+  "emi-source"
+ ],
+ "distinct_because": "A microsecond arc decision is made on circuitry riding on an 800 V switching node, and stored energy upstream and downstream, not just the switch, limits arc damage.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "0 to -800 V DC input; 24 V housekeeping; isolated gate and sensing supplies; USB 5 V",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Use a switch rated about 1200 V or more (1700 V preferable) with a defined clamp for inductor energy at turn-off",
+  "Limit arc current rise with series inductance and divert its stored energy away from the arc when the switch opens",
+  "Run arc detection and turn-off in hardware, with blanking tied to turn-on, total under 2 us",
+  "Use reinforced isolation and creepage for 800 V working between cathode circuit and USB/interlock/24 V, with high common-mode transient immunity",
+  "Wire the interlock directly into the gate-drive disable path",
+  "Bleed all on-board HV capacitance below a safe voltage within 10 s",
+  "Provide resistor-string dividers rated for the voltage and an accurate average over chopped waveforms",
+  "Couple the switch to the box wall through insulation rated for the voltage"
+ ],
+ "traps": [
+  "Bulk capacitance added on the cathode side of the switch, which feeds the arc regardless",
+  "Turn-on charging current mistaken for an arc, or blanking so long that arcs at turn-on are missed",
+  "Turning off into the limiting inductor without a clamp and avalanching the switch",
+  "A gate supply with high barrier capacitance injecting edge current into the detector or USB"
+ ],
+ "length_band": "short",
+ "idea_id": "workshop-tools-23",
+ "left_open": [
+  "IGBT, SiC or series MOSFET switch",
+  "high-side or low-side reference for the control circuit",
+  "voltage, current or combined arc detection",
+  "clamp scheme",
+  "controller and isolation parts",
+  "where the average current is sensed",
+  "how recurring arcs are counted for lock-out",
+  "high-voltage input and coax output connector types",
+  "arc rate that counts as recurring, settable from the PC"
+ ],
+ "arithmetic": [
+  "0.5 x 2 uF x 800^2 = 0.64 J in the supply; 0.5 x 250 pF x 800^2 = 80 uJ in coax plus cathode, inside the 1 mJ limit",
+  "1 mH limiter: 800 V x 2 us / 1 mH adds 1.6 A, 2.6 A peak, 3.4 mJ stored, so its energy must be clamped away from the arc; arc itself takes about 50 V x 1.8 A x 2 us = 0.18 mJ",
+  "Capacitive charging loss 80 uJ x 40 kHz = 3.2 W, and the same again on discharge if the switch or a pull-up does it; the idea's 100 kHz was reduced for this reason",
+  "0.5 A average at 50 % duty = 1 A pulse; 400 W maximum throughput",
+  "SiC 1200 V and 1700 V parts were seen in JLC stock (e.g. 1200 V 350 mohm TO-263-7, 437 pcs)"
+ ]
+}

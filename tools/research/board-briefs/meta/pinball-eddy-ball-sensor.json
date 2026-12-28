@@ -1,0 +1,71 @@
+{
+  "slug": "pinball-eddy-ball-sensor",
+  "title": "Replacement eddy sensor board for 1990s pinball, self-adjusting",
+  "domain": "retro-gaming",
+  "idea_id": "retro-gaming-01",
+  "length_band": "medium",
+  "summary": "Self-calibrating replacement driver for an under-playfield eddy-current ball sensor, using the existing remote coil and closing one crossing of a pinball switch matrix.",
+  "audience": "hobbyist",
+  "sources": [
+    {
+      "url": "https://pinwiki.com/wiki/index.php/Eddy_Sensor_Boards",
+      "what": "Returned by a search, not opened (site refuses automated access): pot adjustment procedure, separate coil and driver board, board generations and R1 differences between games"
+    },
+    {
+      "url": "https://pinballlife.com/twilight-zone-eddy-board-subway-proximity.html",
+      "what": "Opened: a replacement board is sold because the original drifts under vibration and shock; still uses a trim pot"
+    },
+    {
+      "url": "https://www.ti.com/lit/ds/symlink/ldc1612.pdf",
+      "what": "Opened as feasibility proof: 1 kHz to 10 MHz sensor range, 4.08 kSPS on a single channel, 28 bits"
+    }
+  ],
+  "challenges": [
+    "sensor-placement",
+    "emi-sensitive",
+    "inductive-load",
+    "surge-esd",
+    "mechanical-constraint"
+  ],
+  "distinct_because": "A tiny inductance change on an unknown remote coil must be judged against a learned baseline that a parked ball may not corrupt, with a floating output inside a scanned matrix.",
+  "size_class": "S",
+  "est_parts": 36,
+  "est_layers": 2,
+  "voltages": "9-16 V in; 3.3 V; 12 V scanned matrix",
+  "max_current_A": 0.05,
+  "named_parts": [],
+  "good_design_must": [
+    "Floating, diode-directed output such as a transistor optocoupler or small solid-state relay with adequate drive for 20 mA",
+    "Total output drop below 1.5 V including the series diode",
+    "Sensor oscillator works over a 20:1 inductance range and at the coil resistance given",
+    "Sample rate of about 1 kHz or more with several samples inside 5 ms",
+    "Coil input protected and filtered against solenoid spikes without swamping the resonance",
+    "Baseline stored in nonvolatile memory with drift tracking frozen while a ball is present",
+    "12 V input protected against transients and reverse connection",
+    "Different or keyed connectors and output defaulting open in reset; closure at least 50 ms and maintained while a ball is parked"
+  ],
+  "traps": [
+    "Pulling the output to board ground and shorting out the matrix scan",
+    "Recalibrating at power-up with a ball on the coil",
+    "Tracking drift so fast that a parked ball disappears",
+    "Counting solenoid spikes as balls because only one sample is tested",
+    "Adding a Darlington output plus diode that exceeds the voltage drop"
+  ],
+  "left_open": [
+    "resonant converter, oscillator plus counter or other sensing method",
+    "processor",
+    "output device",
+    "regulator",
+    "how neighbouring boards avoid interference",
+    "spike rejection method"
+  ],
+  "arithmetic": [
+    "27 mm ball at about 3 m/s over a 30 mm coil: about 10 ms",
+    "8 columns x 2 ms = 16 ms scan; a closure of at least 50 ms spans 3 scans; a 10 ms ball held to 50-60 ms leaves about 90 ms open between balls 150 ms apart",
+    "At 1 kSPS, 5 ms gives 5 samples; example converter reaches 4.08 kSPS on one channel",
+    "20:1 inductance range is 4.5:1 in resonant frequency with a fixed capacitor",
+    "Series diode 0.7-0.8 V plus a saturated transistor 0.2-0.4 V fits 1.5 V",
+    "50 mA x 16 V = 0.8 W worst if a linear regulator carries it all; real load should be nearer 20 mA"
+  ],
+  "notes": "Matrix timing, row voltage, coil inductance range and ball transit are general-knowledge estimates, not taken from an opened page. LDC1612 stock 1731 and LDC1614 stock 4097 at JLCPCB when checked; choice left open."
+}

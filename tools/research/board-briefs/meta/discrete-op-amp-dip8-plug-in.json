@@ -1,0 +1,75 @@
+{
+ "slug": "discrete-op-amp-dip8-plug-in",
+ "domain": "src-tiny-and-cheap",
+ "idea_id": "src-tiny-and-cheap-17",
+ "title": "Discrete op-amp on a DIP-8 plug",
+ "summary": "Complete discrete bipolar op-amp with class-AB output on an 18 x 13 mm double-sided plug-in for DIP-8 sockets in audio equipment.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ne5532.pdf",
+   "what": "reference figures for an audio op-amp: 5 nV/rtHz at 1 kHz, bias current 200 nA typ 800 nA max, offset 4 mV max, 600 ohm load"
+  },
+  {
+   "url": "https://www.diodes.com/assets/Datasheets/DMMT3904W.pdf",
+   "what": "matched dual transistor specified to 2 mV maximum base-emitter mismatch"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Operational_amplifier",
+   "what": "three-stage internal structure and compensation"
+  }
+ ],
+ "challenges": [
+  "audio-analog",
+  "low-noise-analog",
+  "thermal",
+  "double-sided",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "A whole transistor-level amplifier must hold its input pair isothermal within millimetres of its own output stage, and stay stable in a socket whose decoupling is unknown.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 4,
+ "voltages": "+/-9 to +/-18 V",
+ "max_current_A": 0.04,
+ "named_parts": [
+  "DIP-8 single op-amp pinout"
+ ],
+ "good_design_must": [
+  "Correct single op-amp pinout: 2 inverting, 3 non-inverting, 4 negative supply, 6 output, 7 positive supply",
+  "Input pair and its mirror are matched duals in single packages, placed symmetrically with respect to the output-stage heat",
+  "Output bias devices thermally coupled to the output transistors, with emitter resistors",
+  "Local supply bypassing on the board, with no reliance on the host",
+  "Compensation with adequate phase margin at unity gain and an output isolation element or equivalent for 200 pF",
+  "Output current limit above the 25 mA peak needed, with output devices rated for the short-circuit dissipation",
+  "Transistors rated for at least 36 V plus margin",
+  "Input devices with enough current gain at the chosen tail current for bias below 1 uA, and loop gain at 20 kHz that supports 0.1 % distortion",
+  "Pins of IC-socket diameter on 7.62 mm rows, with a polarity mark visible when fitted"
+ ],
+ "traps": [
+  "Input pair with one half nearer the output stage",
+  "Bias generator placed away from the output devices",
+  "Square 0.64 mm header pins that ruin the socket",
+  "Slew rate set by a low tail current that cannot reach full swing at 20 kHz"
+ ],
+ "length_band": "terse",
+ "left_open": [
+  "topology and compensation",
+  "transistor types and packages",
+  "layer count",
+  "pin style",
+  "input protection",
+  "closed-loop gain at which distortion is judged",
+  "behaviour if plugged in backwards"
+ ],
+ "arithmetic": [
+  "Idle: 7 mA x 36 V = 0.25 W",
+  "Peak output: (18 - 3) / 600 = 25 mA",
+  "Worst class-B dissipation: 2 x 18^2 / (pi^2 x 600) = 0.11 W, total about 0.36 W",
+  "Slew: 2 pi x 20 kHz x 15 V = 1.9 V/us",
+  "Area 18 x 13 mm x 2 sides = 4.7 cm2; at about 15 W/m2K, 0.25 W gives roughly 35 K rise, so about 85 C in a 50 C box",
+  "200 uV / 2 mV per K = 0.1 K allowed across the pair",
+  "100 uA per input device: bias 0.5 uA at hFE 200 (a DMMT3904W guarantees only 40 at 100 uA, so 2.5 uA worst case: a higher-gain matched pair is needed); shot plus base-resistance noise about 3-5 nV/rtHz including modest degeneration",
+  "Short at 18 V and 40 mA = 0.7 W in one output device"
+ ]
+}

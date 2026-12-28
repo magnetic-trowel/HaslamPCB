@@ -1,0 +1,67 @@
+{
+ "summary": "All-analog 24 V, 350 mA power conditioner with switchable terminators for one 31.25 kbit/s fieldbus segment on a bench.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.emerson.com/is/content/emerson/en/corporate/shared-assets/documents/segment-hardware.pdf",
+   "what": "9 V minimum at farthest device, 15-20 mA per device, 400 mA typical conditioner limit, balanced ungrounded pair, terminator role"
+  },
+  {
+   "url": "https://files.pepperl-fuchs.com/webcat/navi/productInfo/doct/tdoct0613d_eng.pdf",
+   "what": "commercial conditioners: 500 mA output, 15-17 / 21-23 / 28-30 V output classes, switchable terminator, short-circuit indication"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Profibus",
+   "what": "MBP: data and power on the same pair for PA"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "industrial-24v",
+  "thermal",
+  "long-cable"
+ ],
+ "distinct_because": "The output must be stiff at DC yet high impedance over the signalling band, which is a stability and heat problem rather than a regulation one.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "21.6-26.4 V in; at least 17 V out",
+ "max_current_A": 0.35,
+ "named_parts": [],
+ "good_design_must": [
+  "Load the terminated pair by less than 5 % over 8-40 kHz (about 1 kohm if resistive, about 150 ohm if purely reactive) at any load from 0 to 350 mA",
+  "Settle without ringing with two, one or no terminators and on load steps of 10-20 mA",
+  "Stay within 4.6 V total drop at 350 mA including reverse protection and current sense",
+  "Limit fault dissipation (foldback, hiccup or thermal design) for an indefinite short and still restart into a 350 mA load",
+  "Reject input ripple in the signalling band",
+  "Provide two independently switchable terminators of the IEC 61158-2 type, about 100 ohm in series with 1 uF",
+  "Leave both segment wires unearthed"
+ ],
+ "traps": [
+  "Constant-current limiting burns over 10 W in a short",
+  "Foldback that cannot restart with instruments drawing constant current",
+  "A large output capacitor shorts out the signal",
+  "Gyrator loses headroom at low input and high load, collapsing its impedance"
+ ],
+ "left_open": [
+  "wound inductor or electronic impedance",
+  "type of current limiting",
+  "board size and heat sinking",
+  "surge protection of the segment terminals",
+  "terminator values, which are set by the standard and not spelled out"
+ ],
+ "arithmetic": [
+  "Loading: 50 ohm (two terminators) in parallel with 1 kohm = 47.6 ohm, a 4.8 % loss; a purely reactive 152 ohm in parallel also gives 5 %, e.g. about 3 mH at 8 kHz",
+  "Drop: 21.6 - 17 = 4.6 V, 1.6 W at 350 mA",
+  "Short at 26.4 V and 400 mA constant = 10.6 W",
+  "16 instruments x 20 mA = 320 mA, under 350 mA",
+  "300 m at 44 ohm/km loop (typical type A cable, from general knowledge) = 13.2 ohm x 0.35 A = 4.6 V, leaving 12.4 V, above 9 V",
+  "Ripple 100 mV to 10 mV = 20 dB rejection in band",
+  "Terminator values and cable resistance are from general engineering knowledge; the pages opened did not state them"
+ ],
+ "slug": "fieldbus-bench-segment-conditioner",
+ "title": "Quiet bench supply for one fieldbus segment",
+ "domain": "industrial-comms",
+ "idea_id": "industrial-comms-21",
+ "length_band": "terse"
+}

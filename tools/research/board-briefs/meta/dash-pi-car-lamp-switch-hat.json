@@ -1,0 +1,68 @@
+{
+ "slug": "dash-pi-car-lamp-switch-hat",
+ "title": "Raspberry Pi HAT that listens to eight wires in a car",
+ "domain": "easy-pi-hat-power-io",
+ "idea_id": "easy-pi-hat-power-io-06",
+ "length_band": "terse",
+ "summary": "Pi HAT with eight 12 V vehicle inputs, each settable for switched-positive, switched-ground or bare contact, that leaks almost nothing when parked and survives unsuppressed load dump.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/pdf/snva681",
+   "what": "Opened: battery 9-16 V normal, unsuppressed 12 V load dump typically 65-87 V, decay up to 400 ms"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/hat/hat-plus-specification.pdf",
+   "what": "Opened: ID EEPROM on reserved pins with 3.9 k pull-ups, STANDBY state with 5 V on and 3.3 V off, 15-16 mm spacers for the Active Cooler"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/raspberrypi/documentation/master/documentation/asciidoc/computers/raspberry-pi/gpio-on-raspberry-pi.adoc",
+   "what": "Opened: GPIO is 3.3 V and not 5 V tolerant; GP2 and GP3 have fixed 1.8 k pull-ups"
+  }
+ ],
+ "challenges": [
+  "automotive-transient",
+  "surge-esd",
+  "level-shifting",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "A field input that must stay invisible to live lamp circuits while its own supply is dead, not just survive a high voltage.",
+ "size_class": "S",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "9-16 V inputs and ignition feed, 87 V transient; 3.3 V logic from the Pi",
+ "max_current_A": 0.02,
+ "named_parts": [
+  "Raspberry Pi 4 / 5 (HAT)"
+ ],
+ "good_design_must": [
+  "Each channel selectable for switched-positive, switched-ground with a lamp, and dry contact to ground, by jumper or switch with clear legend",
+  "Pull-up or bias from the ignition feed blocked so a live door wire cannot backfeed the dead feed",
+  "Rest leakage under 50 uA per wire with ignition feed and Pi off, including protection-device leakage at 16 V",
+  "Input network and any clamp rated for 87 V, 400 ms and negative spikes, including resistor voltage and pulse power",
+  "Ignition feed protected against the same transients, negative spikes included",
+  "GPIO never above 3.3 V and never driven while the Pi 3.3 V rail is off",
+  "ID EEPROM on the reserved ID pins with 3.9 k pull-ups and nothing else there; GP2/GP3 pull-ups allowed for if used",
+  "Thresholds that resolve on and off at both 9 V and 16 V"
+ ],
+ "traps": [
+  "Pull-ups tied straight to the ignition feed, so the door lamp feeds every other load on that feed when parked",
+  "Small TVS chosen to clamp near 30 V directly on the wire, which must then absorb the full unsuppressed load dump",
+  "Assuming the washer contact supplies its own voltage"
+ ],
+ "left_open": [
+  "isolated or not",
+  "comparator, transistor or optocoupler inputs",
+  "jumpers or DIP switches",
+  "indicator LEDs",
+  "which GPIOs",
+  "terminal pitch and board edges",
+  "input filtering time"
+ ],
+ "arithmetic": [
+  "2 mA at 16 V = 8 k minimum loading; 8 x 2 mA = 16 mA with everything active",
+  "10 k across 87 V: 8.7 mA, 0.76 W peak, about 0.3 J upper bound over 400 ms, fine for a pulse-rated resistor",
+  "87 V into a 33 V clamp behind 10 k is only 5.4 mA; behind 0 ohm it would be tens of amps",
+  "8 x 50 uA = 0.4 mA parked worst case, about 0.29 Ah in 30 days"
+ ]
+}

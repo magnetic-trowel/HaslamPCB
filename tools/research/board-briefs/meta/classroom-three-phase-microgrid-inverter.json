@@ -1,0 +1,69 @@
+{
+ "slug": "classroom-three-phase-microgrid-inverter",
+ "title": "Three-phase teaching inverter for a 24 V bench microgrid",
+ "domain": "mcu-devboards",
+ "idea_id": "mcu-devboards-16",
+ "length_band": "long",
+ "summary": "Student-proof 210 VA three-phase inverter from a floating 48 V bus with hardware protection, synchronised contactor and earth-safe scope outputs.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://github.com/owntech-foundation/TWIST",
+   "what": "Read: open teaching converter, 300 W, 8 A per leg, 200 kHz, STM32G474 control board"
+  },
+  {
+   "url": "https://docs.owntech.org/latest/",
+   "what": "Read: example list includes AC client-server and peer-to-peer microgrids, DC droop, grid-forming and grid-following inverters, CAN and RS485"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "isolation-signal",
+  "high-current",
+  "safety-interlock",
+  "mixed-signal",
+  "thermal"
+ ],
+ "distinct_because": "Protection must hold against hostile firmware and unsynchronised paralleling, and measurements must be presented on earthed scope probes from a floating, switching power stage.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 4,
+ "voltages": "44-54 V DC in, under 60 V; 24 V L-L AC; isolated 12 V/5 V/3.3 V",
+ "max_current_A": 12,
+ "named_parts": [
+  "STM32G474"
+ ],
+ "good_design_must": [
+  "Hardware dead time and interlock between gate commands and drivers, defined off state in reset",
+  "Comparator overcurrent on all phases, both polarities, through a latch to driver disable within 5 us, independent of the MCU",
+  "DC bus overvoltage handling for regenerated energy (trip and, if needed, clamp) with bus kept under 60 V",
+  "Contactor enable gated by hardware measurement of the voltage across all its poles; closing before ramp-up works on a dead rail",
+  "Isolation between the floating power stage and the earthed USB/scope side for signals, measurements and supply",
+  "Gate drivers and isolators with high common-mode transient immunity; monitor outputs that do not show switching glitches",
+  "Input reverse-polarity protection and inrush limiting for live plugging",
+  "Loss spread and heatsinking to carry about 13 W without a fan at 30 C, exposed parts under 60 C"
+ ],
+ "traps": [
+  "USB earth and an earthed scope clip bonded straight to DC negative, which defeats the floating supplies and shorts a second board through earth",
+  "Trip routed only through the MCU break input, so a wrong configuration disables it",
+  "Sync check on one phase only, or one that prevents black start",
+  "Checking overcurrent only on DC bus current, which misses phase faults at low modulation"
+ ],
+ "left_open": [
+  "switching frequency and filter",
+  "MOSFET or GaN and package",
+  "where the isolation barrier runs",
+  "current sensing method",
+  "contactor or solid-state switch",
+  "regenerated energy: trip only or dissipate"
+ ],
+ "arithmetic": [
+  "sqrt3 x 24 x 5 = 208 VA; 208/0.94/48 = 4.6 A, under the 6 A supply",
+  "24 V L-L: 33.9 V peak L-L, 13.9 V rms / 19.6 V peak per phase; sine PWM needs 39.2 V DC, within 44 V minimum with 11 % margin",
+  "5 A rms = 7.07 A peak; 12 A trip leaves about 5 A for ripple and transients",
+  "Anti-phase: 2 x 33.9 = 68 V peak L-L, 39 V per phase; with 2 x 60 uH, 0.33 A/us, so the inductor-limited part gives tens of us but the capacitors have only wire impedance",
+  "Loss at 94 %: about 13 W",
+  "12 A over a +/-15 A range at 12 bits: 7.3 mA per LSB, far below 1 %",
+  "STM32G474RET6 showed 2270 in stock at JLCPCB (C521608)"
+ ]
+}

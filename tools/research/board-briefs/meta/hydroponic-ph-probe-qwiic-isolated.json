@@ -1,0 +1,73 @@
+{
+ "slug": "hydroponic-ph-probe-qwiic-isolated",
+ "title": "pH probe board for a hydroponics tank, on Qwiic",
+ "domain": "easy-small-hosts",
+ "idea_id": "easy-small-hosts-16",
+ "length_band": "short",
+ "summary": "Isolated Qwiic board that digitises one glass pH electrode with under 0.02 pH of board error in a damp grow tent.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Glass_electrode",
+   "what": "Opened: glass pH electrodes are 50 to 500 Mohm and need an electrometer input"
+  },
+  {
+   "url": "https://www.sparkfun.com/qwiic",
+   "what": "Opened: 4-pin JST, 3.3 V boards, pinout GND/3.3V/SDA/SCL, second connector encouraged for chaining"
+  },
+  {
+   "url": "https://files.atlas-scientific.com/pH_EZO_Datasheet.pdf",
+   "what": "Opened: pumps, solenoid valves and other probes in the water disturb pH readings; isolation recommended"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/lmp7721.pdf",
+   "what": "Opened: 3 fA typical bias, 20 fA maximum at 25 C, 900 fA at 85 C; feasibility"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "picoamp",
+  "isolation-signal",
+  "power-isolated",
+  "precision-adc"
+ ],
+ "distinct_because": "A 500 megohm source shares a small board with a switching isolated supply, and surface leakage in damp air sets the error.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "3.3 V Qwiic in; isolated 3.3-5 V probe side",
+ "max_current_A": 0.04,
+ "named_parts": [],
+ "good_design_must": [
+  "Input amplifier with bias well under 1 pA over temperature",
+  "Driven guard at input potential around the electrode node, on both sides of the board, with solder mask kept off it",
+  "Low-leakage input protection, with leakage counted in the 2.4 pA budget",
+  "Electrode reference biased so both polarities, about +/-450 mV with electrode offset, fit the ADC",
+  "I2C and power both isolated, with an unbroken gap under the barrier",
+  "50/60 Hz rejected by filtering or ADC rate",
+  "Isolated supply well filtered and at the far end from the BNC",
+  "Two Qwiic sockets with correct pinout and selectable address, total under 40 mA"
+ ],
+ "traps": [
+  "Ordinary ESD diode array on the input leaking nanoamps",
+  "BNC shell connected to the Qwiic ground, defeating the isolation",
+  "Flux residue or solder mask across the input node",
+  "High-impedance input fed straight into the ADC's switched-capacitor input"
+ ],
+ "left_open": [
+  "amplifier, ADC and isolator",
+  "isolated supply type",
+  "guarding method",
+  "how addresses are selected",
+  "coating or cleaning after assembly",
+  "board outline"
+ ],
+ "arithmetic": [
+  "59.16 mV/pH at 25 C: 0.02 pH = 1.18 mV",
+  "1.2 mV / 500 Mohm = 2.4 pA",
+  "7 pH x 60.6 mV at 32 C = 424 mV each way",
+  "500 Mohm x about 120 pF (1 m coax plus input) = 60 ms, fast enough for 1 reading/s",
+  "16-bit ADC at +/-2.048 V: 62.5 uV per count = 0.001 pH",
+  "Isolated load about 3 mA; small push-pull isolated supply plus I2C isolator roughly 15-30 mA at 3.3 V"
+ ]
+}

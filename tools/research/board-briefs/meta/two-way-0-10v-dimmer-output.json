@@ -1,0 +1,69 @@
+{
+ "slug": "two-way-0-10v-dimmer-output",
+ "title": "A 0-10 V dimmer output that doesn't care which kind of panel it gets",
+ "length_band": "medium",
+ "domain": "easy-interface-driver",
+ "idea_id": "easy-interface-driver-05",
+ "summary": "Two-channel isolated 0-10 V dimming output that holds a true DC level while sourcing 10 mA or sinking 20 mA, and fails bright.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/0-10_V_lighting_control",
+   "what": "read: sourcing and sinking conventions, 100 kohm receivers, PWM poorly handled by many flat panels, cut wire gives full brightness"
+  },
+  {
+   "url": "https://resources.made-in-china.com/article/industry-view/gEmQlwXPsJHy/Novel-Isolation-Enables-0-10V-LED-Light-Control",
+   "what": "read: 1 mA nominal, 2 mA maximum per ballast to source or sink; many drivers add up at the controller"
+  },
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/HLG-150H/HLG-150H-SPEC.PDF",
+   "what": "read: a common LED driver sources 100 uA typical from its dimming input"
+  }
+ ],
+ "challenges": [
+  "isolation-signal",
+  "power-isolated",
+  "creepage",
+  "ground-partition",
+  "long-cable"
+ ],
+ "distinct_because": "One output must hold its voltage with current in either direction and then vanish electrically when unpowered, across a reinforced barrier.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "5 V in, 3.3 V logic; two isolated rails around 12-15 V; 0-10 V out",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate isolated supply and signal path per channel, rated reinforced for 300 V working, with matching creepage under and around every barrier part",
+  "Output stage that sources 10 mA and sinks 20 mA with no mode change, reaching 0.3 V while sinking",
+  "Level independent of isolator edge distortion and rail tolerance: PWM re-referenced to a precise voltage on the isolated side, or an isolated DAC",
+  "Filter that gives under 20 mV ripple and settles in 200 ms",
+  "Output stable with 50 m of cable and an unknown microfarad-range capacitance",
+  "Missing control signal (floating or stuck line, or no I2C traffic) drives 10 V by design, not by firmware",
+  "With no board power the output, feedback divider included, leaks well under 100 uA with 10 V applied, since a single driver may source only 100 uA",
+  "Survives a permanent short and a reversed pair fed by ten current-sourcing panels"
+ ],
+ "traps": [
+  "Op-amp output whose internal diodes clamp the pair near zero when the board is dead, giving dim instead of bright",
+  "Emitter-follower or resistor pull-up output that cannot sink 20 mA at low voltage",
+  "Unregulated isolated converter with only functional insulation used as the safety barrier",
+  "PWM isolator defaulting low on loss of input, which turns the lights down"
+ ],
+ "left_open": [
+  "PWM or I2C control",
+  "isolator type",
+  "isolated supply design",
+  "output stage",
+  "loss-of-signal detection",
+  "board outline"
+ ],
+ "arithmetic": [
+  "10 panels x 2 mA = 20 mA sink; 20 mA x 10 V = 0.2 W worst case per channel",
+  "10 listeners at 100 kohm and 10 V draw 1 mA total, so 10 mA has margin",
+  "Isolated load: 2 x 13 V x (10 + 3) mA = 0.34 W; at 60 % efficiency 0.56 W, 113 mA at 5 V, inside 200 mA",
+  "20 mV ripple on 10 V is 0.2 %, 54 dB; a two-pole filter on a few kHz PWM reaches it and settles in under 200 ms",
+  "50 m of 0.5 mm2 pair: 100 m x 0.035 ohm = 3.5 ohm; 20 mA drops 70 mV, so accuracy is judged at the terminals",
+  "Reinforced insulation at 300 V, pollution degree 2, ordinary laminate: about 6 mm creepage"
+ ]
+}

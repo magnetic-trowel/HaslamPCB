@@ -1,0 +1,71 @@
+{
+ "slug": "river-gauge-satellite-fallback",
+ "title": "Flood-warning river gauge with a geostationary satellite fallback",
+ "domain": "gap-cellular-uwb-gnss",
+ "summary": "Unattended solar river-stage station that reports by LTE-M or S-band NB-IoT satellite, with a 4-20 mA level sensor.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.quectel.com/product/bg95-s5",
+   "what": "Module size, B256/B23 S-band and B255 L-band, LTE-M, integrated GNSS"
+  },
+  {
+   "url": "https://www.cnx-software.com/2024/04/25/quectel-bg95-s5-5g-ntn-lte-iot-module-can-seamlessly-connect-across-satellite-and-cellular-networks/",
+   "what": "3.3-4.3 V supply, 23 dBm class 3, two antenna ports, 1.8 V GPIO, consumption TBD"
+  }
+ ],
+ "challenges": [
+  "rf-cellular",
+  "rf-gnss",
+  "battery-charging",
+  "battery-ultra-low-power",
+  "surge-esd",
+  "harsh-environment"
+ ],
+ "distinct_because": "Every fraction of a decibel and every millivolt of droop matters on a geostationary uplink that shares one RF port with ground LTE-M under a small lid.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "6 V-class panel; single battery; 3.3-4.3 V modem; 1.8 V and 3.3 V logic; about 15 V switched sensor loop",
+ "max_current_A": 1,
+ "named_parts": [
+  "Quectel BG95-S5 or equivalent (customer supplied)"
+ ],
+ "good_design_must": [
+  "50 ohm RF paths with matching provision and minimum loss; loss of any antenna switch stated",
+  "S-band path antenna suited to the satellite (circular polarisation, sky-facing) and separate or combined 700-900 MHz LTE-M coverage",
+  "Modem rail stays above 3.3 V through repeated half-amp bursts at -20 °C and end of discharge, including cell resistance",
+  "Charging blocked or made safe below 0 °C",
+  "Sensor loop supply switched, above 12 V at the transmitter after sense resistor and protection drop",
+  "Surge protection on both field cables, with a sensor-side short unable to pull down the modem supply",
+  "Converters quiet or filtered in the GNSS band and away from the antennas",
+  "1.8 V module I/O translated without leakage when the modem is off",
+  "Cold start from a flat battery on panel power alone"
+ ],
+ "traps": [
+  "Using a 3.2 V LiFePO4 cell directly on a 3.3 V minimum modem supply",
+  "Charging a lithium-ion cell below freezing",
+  "Leaving the sensor loop or level shifters powered in sleep",
+  "Treating the satellite antenna as also covering 700-900 MHz"
+ ],
+ "length_band": "medium",
+ "idea_id": "gap-cellular-uwb-gnss-11",
+ "left_open": [
+  "host MCU or module application",
+  "antenna types and switching",
+  "battery chemistry and charger",
+  "loop supply topology",
+  "log memory"
+ ],
+ "arithmetic": [
+  "Free-space loss 38 000 km at 2 GHz: 32.45+66.0+91.6 = 190 dB",
+  "5 mm of 10 m = 0.05 % = 8 µA in the 16 mA span; 1 cm = 0.1 %",
+  "Sensor: 3 s x 20 mA x 15 V / 0.85 = 1.06 J, x96 = 0.03 Wh/day",
+  "Satellite session (estimate): GNSS 15 J + 40 s net at 0.5 A, 3.8 V = 76 J + receive 18 J, about 130 J with losses; 8/day = 0.29 Wh, 96/day = 3.5 Wh",
+  "Dark spell: 11 x 0.33 + 3 x 3.5 = about 14 Wh; /0.6 for cold and ageing = 23-25 Wh",
+  "Sleep 100 µA x 3.7 V x 24 h = 0.009 Wh/day",
+  "Panel 3 W x 0.5 h x 0.7 = 1 Wh/day in winter, above 0.33 Wh/day",
+  "Log: 35 040 readings/year x 16 B = 0.56 MB",
+  "The module showed zero stock at JLCPCB when checked, hence customer supplied; session current is an estimate, vendor consumption was TBD"
+ ]
+}

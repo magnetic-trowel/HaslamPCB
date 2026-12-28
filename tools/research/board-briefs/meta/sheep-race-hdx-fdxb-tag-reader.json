@@ -1,0 +1,85 @@
+{
+ "slug": "sheep-race-hdx-fdxb-tag-reader",
+ "title": "Panel reader for sheep ear tags, HDX and FDX-B",
+ "length_band": "medium",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-05",
+ "audience": "professional",
+ "summary": "Battery-powered 134.2 kHz panel reader that drives a 27 uH loop at about 5 A peak and receives both FDX-B load modulation and HDX FSK replies on the same coil.",
+ "sources": [
+  {
+   "url": "https://www.priority1design.com.au/hdx_animal_identification_protocol.html",
+   "what": "Opened: 50 ms activation, up to 3 ms wait for HDX, 16 cycles at 124 or 134 kHz per bit"
+  },
+  {
+   "url": "https://www.priority1design.com.au/fdx-b_animal_identification_protocol.html",
+   "what": "Opened: FDX-B biphase coding at fc/32"
+  },
+  {
+   "url": "https://patents.google.com/patent/US8581705B2/en",
+   "what": "Opened: interrogator cadence 50 ms on, 3 ms off, extended to 20 ms off or 100 ms on"
+  },
+  {
+   "url": "https://raw.githubusercontent.com/decrazyo/fdxb/HEAD/README.md",
+   "what": "Opened: DIY FDX-B reader whose author says HDX needs a significant hardware redesign"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/scba020",
+   "what": "Opened: integrated low-frequency reader with full-bridge driver meant for short-range use"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/ISO_11784_and_ISO_11785",
+   "what": "Opened: frequencies, bit counts and modulation of the two formats"
+  }
+ ],
+ "challenges": [
+  "nfc-rfid",
+  "low-noise-analog",
+  "gate-drive",
+  "high-voltage",
+  "automotive-transient",
+  "harsh-environment"
+ ],
+ "distinct_because": "One coil carries over 100 V of drive and, within a millisecond, must be quiet enough to hear a sub-millivolt FSK reply, while also resolving tiny modulation on a live carrier.",
+ "size_class": "L",
+ "est_parts": 210,
+ "est_layers": 4,
+ "voltages": "10-15 V in with vehicle transients; over 100 V peak on the loop; 5 V, 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [],
+ "good_design_must": [
+  "Resonant capacitors of low-loss film or C0G type, rated for the ac voltage and about 3.5 A rms",
+  "Actively damp or quench the coil so ringing falls below the receive level inside 1 ms, with a switch rated for the full coil voltage",
+  "Protect and blank the receiver input, with fast recovery from overload",
+  "Tuning provision covering +/- 10 % inductance (about +/- 5 % in frequency), usable without an oscilloscope",
+  "Low-noise supply to the bridge and carrier derived from a crystal, since amplitude and phase noise look like FDX-B data",
+  "Regulator frequencies and harmonics kept away from 120-140 kHz",
+  "Current limit covering a shorted or open loop",
+  "Reverse-polarity and load-dump protection, plus ESD/surge protection on RS-232 and loop",
+  "Bluetooth antenna at a board edge away from the loop leads and metal"
+ ],
+ "traps": [
+  "Relying on natural ring-down, about 1.6 ms at Q of 57 to reach 1 mV",
+  "Ordinary X7R tuning capacitors that heat and drift",
+  "A receive filter centred on 134.2 kHz only, which attenuates the 124 kHz HDX tone",
+  "A supply in light-load skip mode, or switching near 134 kHz or a submultiple, that puts energy in the receive band"
+ ],
+ "left_open": [
+  "bridge and driver type",
+  "damping scheme",
+  "automatic or manual tuning",
+  "shared or separate receive chains",
+  "processor and radio module",
+  "supply architecture"
+ ],
+ "arithmetic": [
+  "2 pi x 134.2 kHz x 27 uH = 22.8 ohm; x 5 A = 114 V peak; resonant capacitor 52 nF",
+  "Loop 0.4 ohm gives Q 57: 0.5 x 25 x 0.4 = 5 W in the loop with field on",
+  "Ring-down time constant 2L/R = 135 us; ln(114 V / 1 mV) = 11.6, so 1.6 ms undamped",
+  "10 % inductance shift = 5 % or 6.7 kHz, against a 2.4 kHz bandwidth at Q 57",
+  "0.6 m / 2 m/s = 0.3 s; 70 ms per HDX cycle gives about 4 attempts",
+  "HDX reply 112 bits x about 0.125 ms = 14 ms",
+  "4 turns x 3.5 A rms on 0.24 m2 gives about 2.9 A/m rms at 0.5 m on axis",
+  "0.8 A x 8 h = 6.4 Ah from 12 Ah; estimated draw 5 W loop + 2 W bridge + 1.5 W electronics = 8.5 W = 0.71 A"
+ ]
+}

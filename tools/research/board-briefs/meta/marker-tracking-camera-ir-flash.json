@@ -1,0 +1,75 @@
+{
+ "slug": "marker-tracking-camera-ir-flash",
+ "title": "Marker-tracking camera with its own infrared flash, one cable each",
+ "domain": "sbc-carriers",
+ "summary": "PoE+ motion-capture camera carrier for a CM5 with an on-board 160 W pulsed infrared ring and network-time synchronised exposure.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/06/10/process-4-billion-pixels-per-second-from-16-diy-cameras-for-the-best-v-tubing-rig-ever/",
+   "what": "sixteen-camera rig with AR0234, compute modules, PoE, PPS trigger and 160 W pulsed ring lights"
+  },
+  {
+   "url": "https://datasheets.raspberrypi.com/cm5/cm5-datasheet.pdf",
+   "what": "5 V rail above 4.75 V, typical 900 mA, Ethernet SYNC_OUT pin for IEEE 1588, two four-lane MIPI ports"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Power_over_Ethernet",
+   "what": "802.3at gives 25.5 W at the device"
+  }
+ ],
+ "challenges": [
+  "poe",
+  "led-high-power",
+  "fast-pulse",
+  "mipi",
+  "emi-sensitive",
+  "thermal"
+ ],
+ "distinct_because": "A 160 W pulse has to be stored, shaped and safely capped centimetres from a MIPI ribbon while the PoE input sees only the average.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "PoE 37-57 V; LED reservoir about 48 V; 5 V, 3.3 V",
+ "max_current_A": 5,
+ "named_parts": [
+  "Raspberry Pi Compute Module 5",
+  "AR0234 camera head (bought in)"
+ ],
+ "good_design_must": [
+  "Reservoir with enough effective capacitance after DC bias and ageing for 32 mJ per flash, recharged at a limited, smooth current",
+  "Regulated LED current source, not a resistor, so brightness does not follow reservoir voltage",
+  "Hardware limit on pulse length (300 us) and repetition (150 per second), and LEDs off when control lines float at boot",
+  "Isolated PoE class 4 supply with total load inside 25.5 W, and barrier respected at the shell",
+  "5 V to the compute module above 4.75 V during load steps",
+  "Trigger derived from the module's Ethernet time output and disciplined so cameras agree within 5 us",
+  "Pulse current path routed as a small enclosed loop away from the camera ribbon and its supply",
+  "LED heat spread through vias and copper, with contact areas to the shell for module, converters and LEDs"
+ ],
+ "traps": [
+  "Letting LED pulses pass through to the PoE input so sixteen ports pulse together",
+  "Counting nominal ceramic capacitance at 48 V",
+  "Timing the flash in Linux user space"
+ ],
+ "length_band": "short",
+ "idea_id": "sbc-carriers-02",
+ "left_open": [
+  "LED count and series/parallel arrangement",
+  "reservoir voltage and capacitor type",
+  "current source topology",
+  "small helper MCU or logic for triggering",
+  "PoE converter",
+  "how the module's software is reloaded",
+  "module on front or back",
+  "layer count"
+ ],
+ "arithmetic": [
+  "160 W x 200 us = 32 mJ; x 120 per second = 3.84 W average in the LEDs",
+  "48 V to 43 V: C = 2 x 0.032 / (48^2 - 43^2) = 141 uF effective",
+  "160 W at about 45 V = 3.6 A",
+  "Load: 12 W module / 0.9 = 13.3 W, LEDs with driver loss about 5.5 W, head and sundries 1.2 W: 20 W; at 88 % PoE conversion 22.7 W, under 25.5 W",
+  "A marker at 10 m/s moves 50 um in 5 us",
+  "AR0234 1920 x 1200 x 120 x 10 bit = 2.8 Gb/s, 0.7 Gb/s per lane on four lanes",
+  "Head mounting (34 mm hole square, M12 lens, 2-pin trigger plug) is an assumed typical small camera board, not taken from one product"
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "slug": "apd-receiver-tracking-bias-plugin",
+ "title": "Plug-in bias supply for our avalanche photodiode receivers",
+ "domain": "dcdc-converters",
+ "idea_id": "dcdc-converters-05",
+ "length_band": "short",
+ "summary": "Small 20-90 V low-ripple boost bias plug-in for linear-mode InGaAs APD receivers, with thermistor tracking and a continuous 1 mA current limit.",
+ "audience": "lab",
+ "sources": [
+  {
+   "url": "https://www.hamamatsu.com/content/dam/hamamatsu-photonics/sites/documents/99_SALES_LIBRARY/ssd/g14858-0020aa_kapd1068e.pdf",
+   "what": "Opened: 0.2 mm InGaAs APD, breakdown 50/65/80 V, 0.1 V/C, 2.0 pF, gain 30, 2 mA absolute maximum reverse current"
+  },
+  {
+   "url": "https://www.lasercomponents.com/fileadmin/user_upload/home/Datasheets/lc-apd/iag-series_ingaas.pdf",
+   "what": "Search result only: 0.075 V/C coefficient, 0.32-4.6 pF; basis for an adjustable slope"
+  }
+ ],
+ "challenges": [
+  "power-boost",
+  "photodiode",
+  "low-noise-analog",
+  "emi-sensitive",
+  "high-voltage",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Linear-mode APD bias where capacitively injected ripple and the inductor's stray field are separate paths into a nanoamp preamp beside it, unlike Geiger-mode quench heads.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.3 V or 5 V in; 20-90 V out",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Regulate the voltage after the output filter so series resistance does not cause sag with photocurrent",
+  "Use a shielded or low-stray-field inductor and place it at the end of the board farthest from the diode/preamp side",
+  "Rate switch, rectifier, capacitors, divider resistors and sense parts for well above 90 V, allowing for ceramic DC-bias loss",
+  "Hold a continuous limit near 1 mA with every part inside its thermal rating, and recover without overshoot",
+  "Make thermistor open and short both leave the bias where it was or lower, never higher",
+  "Reach 90 V from the lower end of a 3.3 V rail, including duty-cycle limits",
+  "Keep high-voltage spacing around the header and trimmer",
+  "Buffer the monitor so a 10 Mohm meter does not shift the output"
+ ],
+ "traps": [
+  "Large RC filter outside the loop, which meets ripple but sags with current",
+  "Current limit that acts only on the switch and lets the output capacitor dump into the diode",
+  "Thermistor polarity or fault handling that raises bias when the lead breaks",
+  "Filtering harder when the coupling is magnetic"
+ ],
+ "left_open": [
+  "Switching frequency and controller",
+  "Limit and post-filter topology",
+  "Header pinout",
+  "Analog tracking scheme"
+ ],
+ "arithmetic": [
+  "Ripple current = 2*pi*300 kHz*2 pF*1 mV = 3.8 nA; at 50 uV 0.19 nA, below a 1 nA preamp floor",
+  "Output power at limit 90 V*1 mA = 90 mW; at 50 % efficiency 180 mW, about 55 mA from 3.3 V",
+  "Tracking: 80 V breakdown at 25 C, 95 % = 76 V, +1 V at 35 C, within 90 V",
+  "Sag 0.1 V for a 400 uA step means under 250 ohm effective source resistance, so a k-ohm filter must be inside the loop",
+  "Diode at 80 V and 1 mA dissipates 80 mW, half its 2 mA current rating"
+ ]
+}

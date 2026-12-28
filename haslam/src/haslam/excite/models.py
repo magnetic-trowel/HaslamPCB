@@ -192,6 +192,17 @@ def inductor_dcr(L, text, side=None, side_basis=""):
                       f"state parts.<ref>.DCR_ohm")
 
 
+def inductance_questions(bd):
+    """The evaluation's questions for the inductors whose value field states no inductance (bd.L_unstated): the part, what
+    its field says, and the value assumed. haslam.intent status lists them first."""
+    v = L_DEFAULT
+    return [dict(subject=ref, name="L", lo=v, hi=v, unit="H", basis=f"{ref}: {why}; assumed", kind="unstated_inductance",
+                 field=f"value field of {ref}", converter="converter" in why,
+                 ask=f"What is the inductance of {ref}? {why[0].upper()}{why[1:]}, so {v * 1e6:g} uH is assumed; state it in the "
+                     f"part's value field.")
+            for ref, why in sorted(bd.L_unstated.items())]
+
+
 def set_inductor_dcr(bd, ref, d):
     """Give the circuit model's inductor `ref` the winding resistance d (inductor_dcr's dict) in place."""
     for e in bd.circuit.elems:
@@ -231,6 +242,7 @@ class Board:
     net_of: dict                  # pad -> net
     part_kind: dict               # ref -> (kind, subtype, role)
     assumptions: list = field(default_factory=list)
+    L_unstated: dict = field(default_factory=dict)  # inductor ref -> why its value field states no inductance
     ic_nodes: dict = field(default_factory=dict)   # ref -> {"g": node, rail: node}
     module_nodes: dict = field(default_factory=dict)  # ref -> {"g": node, rail: node}: a clocked module's inside
     radios: dict = field(default_factory=dict)     # ref -> kind: radios the operating facts name (haslam.excite.observe)
@@ -359,7 +371,7 @@ def build(board, brief=None):
             if pk != kind:
                 bd.assumptions.append(f"{ref} ({kind} in the brief) is named '{part.value} {part.lib_id}': taken as a connector")
             continue                 # no circuit inside the board: the world is outside
-        _part(bd, ref, part, pins, kind, sub, role, rec, in_cell)
+        _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, rec.get("attrs"))
     for ref, part in nl.parts.items():
         if ref not in bd.inductors and "facts.parts.DCR_ohm" in (getattr(part, "fields", None) or {}):
             kind = bd.part_kind.get(ref, ("part that is not fitted",))[0]
@@ -508,7 +520,7 @@ def _two(pins):
     return list(nets.values())
 
 
-def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
+def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
     c = bd.circuit
     tw = _two(pins)
     pkg = V.package(part.lib_id)
@@ -569,7 +581,9 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         R = V.resistance(part.value)
         if R is None:
             R = 1e3
-            bd.assumptions.append(f"{ref}: value '{part.value}' unread; 1 kOhm assumed")
+            two = V.e_ohms(part.value)[1]
+            bd.assumptions.append(f"{ref}: value '{part.value}' unread" + (f" ({two[0]:g} or {two[1]:g} ohm: the text does not say which)"
+                                                                          if two else "") + "; 1 kOhm assumed")
         a, b = tw
         c.z(ref, a.net, b.net, _rl(max(R, 1e-4), 0.5e-9), tok(a), tok(b), "R")
     elif kind == "fuse" and len(tw) == 2:
@@ -593,7 +607,10 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
             # a part number for a value with no "R" code (XAL4020-222MEC) reads as nothing: the stand-in sets the
             # cell's ripple and so its peak current and AC losses, and was assumed without a word
             L = L_DEFAULT
-            bd.assumptions.append(f"{ref}: value '{part.value}' unread; 10 uH assumed")
+            why = (attrs or {}).get("L_unstated")
+            bd.assumptions.append(f"{ref}: value '{part.value}' unread; 10 uH assumed" + (f": {why}; state its inductance" if why else ""))
+            if why:
+                bd.L_unstated[ref] = why
         elif how != "value":
             bd.assumptions.append(f"{ref}: {L * 1e6:.3g} uH from its {how}")
         a, b = tw
@@ -620,6 +637,13 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell):
         m = re.search(r"(?<![\d.])" + V.NUM + r"\s*(R|ohm|Ω)", part.value or "", re.I)
         if m:
             R100 = float(m.group(1))
+        else:
+            e, two = V.e_ohms(part.value)
+            if e:
+                R100 = e
+            elif two:
+                bd.assumptions.append(f"{ref}: impedance '{part.value}' unread ({two[0]:g} or {two[1]:g} ohm: the text does not say "
+                                      f"which); {R100:g} ohm at 100 MHz assumed")
         Lb = R100 / (2 * 3.14159 * 50e6)
         c.z(ref, a.net, b.net, _par(_rl(0.05, Lb), _rl(R100, 0)), tok(a), tok(b), "FB")
     elif kind == "diode" and len(tw) == 2:

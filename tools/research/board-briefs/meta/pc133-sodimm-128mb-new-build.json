@@ -1,0 +1,79 @@
+{
+ "slug": "pc133-sodimm-128mb-new-build",
+ "title": "New 128 MB PC133 SO-DIMM for old laptops and panel PCs",
+ "domain": "gap-memory-compute",
+ "idea_id": "gap-memory-compute-09",
+ "length_band": "short",
+ "summary": "128 MB PC133 144-pin SO-DIMM built from SDRAM still in production, with a protected configuration EEPROM, for unknown legacy hosts.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.kingston.com/datasheets/KVR133X64SC3L_128.pdf",
+   "what": "PC133 CL3 128 MB SO-DIMM: 7.5 ns, 5.4 ns access, 3.3 V +/-0.3 V, 67.56 mm width, 1.00 mm card, 3.80 mm max thickness, 2.1 W, notch dimensions. That version uses eight 128 Mbit chips"
+  },
+  {
+   "url": "https://www.winbond.com/resource-files/w9825g6kh_a04.pdf",
+   "what": "256 Mbit x16 SDRAM: supply currents, pin capacitance, 1.5 ns input setup, 8K refresh"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Intel_440BX",
+   "what": "440BX does not support 256 Mbit SDRAM, a host-compatibility limit of the four-chip module"
+  },
+  {
+   "url": "https://datasheetspdf.com/datasheet/MT4LSDT1664H.html",
+   "what": "Search result only: period 16M x 64 single-rank SO-DIMM; pin 70 is A12 on 128 MB modules"
+  }
+ ],
+ "challenges": [
+  "sdram",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "fine-pitch",
+  "matrix-routing"
+ ],
+ "distinct_because": "The far end of every net is an unknown, unchangeable legacy motherboard, so absolute delay and loading must imitate period modules on a 1.0 mm gold-edge card.",
+ "size_class": "S",
+ "est_parts": 38,
+ "est_layers": 4,
+ "voltages": "3.3 V from socket",
+ "max_current_A": 0.6,
+ "named_parts": [
+  "144-pin SDRAM SO-DIMM edge format"
+ ],
+ "good_design_must": [
+  "Standard 144-pin SDR SO-DIMM pinout on both faces, with row addresses, clocks and chip selects right for the chosen organisation (A12 for 256 Mbit parts, both ranks for eight 128 Mbit parts)",
+  "1.0 mm finished thickness called out, finger finish and bevel stated in the order notes (hard gold if offered at 1.0 mm, otherwise the compromise explained), no soldermask or parts in the socket engagement zone",
+  "Outline, notches and latch holes per the standard; assembled thickness under 3.8 mm and height under 31.75 mm",
+  "Clock lengths and per-pin loading follow the published module design; the unused or lightly loaded clock is terminated or loaded as the standard requires",
+  "Series damping on data lines, with data skew controlled in each byte lane",
+  "Configuration EEPROM content matches the organisation built (rows, columns, ranks, CL3, refresh), with write protection defaulting to on and programming access",
+  "Decoupling at every SDRAM supply group and unbroken return reference under the bus",
+  "Bits swapped only within a byte lane, with the matching data mask",
+  "Organisation chosen with a stated reason: one rank of four 256 Mbit x16 is lighter and simpler, two ranks of 128 Mbit x16 suit more old chipsets but double the data load"
+ ],
+ "traps": [
+  "Ordering the board at 1.6 mm",
+  "Length-matching everything to the longest net so that delay exceeds period modules",
+  "Leaving A12 unconnected with 256 Mbit parts, as on 64 MB modules",
+  "EEPROM left writable or impossible to program after assembly"
+ ],
+ "left_open": [
+  "memory density, chip count and ranks",
+  "memory package, as long as it can be reworked by hand",
+  "contact finish and bevel",
+  "one-sided or two-sided placement",
+  "layer count",
+  "damping values and package",
+  "EEPROM programming method",
+  "clock distribution within the standard"
+ ],
+ "arithmetic": [
+  "JLCPCB lists 1.0 mm FR-4; hard gold and bevelling at 1.0 mm NOT confirmed, so the brief asks for a durable finish only if offered",
+  "One rank: 4 x 16 bits = 64 bits, 4 x 32 MB = 128 MB. Two ranks: 8 x 16 MB = 128 MB, as in the Kingston module",
+  "7.5 ns - 5.4 ns access = 2.1 ns left for flight, skew and host setup",
+  "Burst current 80-85 mA x 4 = 0.32-0.34 A for one rank; the eight-chip Kingston module is rated 2.1 W = 0.64 A at 3.3 V, so the brief says about 0.6 A",
+  "TSOP 1.2 mm + card 1.0 mm + TSOP 1.2 mm = 3.4 mm < 3.8 mm",
+  "Four TSOP-54 upright: 4 x 11.8 = 47 mm across, 22.2 mm long, plus about 4 mm contacts: fits one side only near full 31.75 mm height; two sides is easier. Eight need four on each face",
+  "Idea corrected: four-chip modules are not universal, since 440BX-class hosts reject 256 Mbit chips. Memory chip stock at JLCPCB: about 2000 W9825G6KH-6I"
+ ]
+}

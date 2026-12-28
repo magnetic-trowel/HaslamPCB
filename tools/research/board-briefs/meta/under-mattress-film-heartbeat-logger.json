@@ -1,0 +1,78 @@
+{
+ "slug": "under-mattress-film-heartbeat-logger",
+ "title": "Bedside recorder for a heartbeat film under the mattress",
+ "domain": "wearables",
+ "idea_id": "wearables-14",
+ "length_band": "short",
+ "summary": "USB-powered charge-input logger that captures heartbeat, breathing and movement from an under-mattress piezo film with fast overload recovery and strong hum immunity.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Ballistocardiography",
+   "what": "1-20 Hz signal band"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Piezoelectric_sensor",
+   "what": "leakage sets the low-frequency limit; no static measurement"
+  },
+  {
+   "url": "https://www.sparkfun.com/datasheets/Sensors/Flex/MSI-techman.pdf",
+   "what": "film constants: 33 pC/N, 68 pF/cm2 at 100 um, pyroelectric 30 uC/m2K"
+  },
+  {
+   "url": "https://imeko.org/publications/wc-2015/IMEKO-WC-2015-TC13-278.pdf",
+   "what": "under-body film with charge amplifier, screened film build, body movement signals massive against heartbeat"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "low-noise-analog",
+  "precision-adc",
+  "long-cable",
+  "emi-sensitive",
+  "mixed-signal"
+ ],
+ "distinct_because": "A 0.05 Hz corner and 5 s overload recovery conflict in a large-area charge input that also sees pyroelectric current and mains pickup.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "5 V USB; 3.3 V digital; quiet analogue rail 3-5 V",
+ "max_current_A": 0.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Charge amplifier with very low bias current and leakage guarded at the input and feedback node",
+  "Low corner about 0.05 Hz that still tolerates several nanoamps from film warming (servo, offset headroom or lower gain)",
+  "Deliberate fast reset or recovery after overload, back to readable heartbeats within 5 s",
+  "Range of about +/-20 nC with 0.2 pC noise, about 100 dB or more, without gain gaps",
+  "Mains rejection ahead of the converter plus treatment of the floating charger's common-mode current",
+  "Input protection whose leakage stays in the picoamp range",
+  "Storage writes and USB isolated from the analogue supply",
+  "Battery-backed clock and power-fail-safe file writing",
+  "Locking input connector that carries the film's screen"
+ ],
+ "traps": [
+  "High-value feedback resistor saturated by pyroelectric current",
+  "ESD diodes leaking and shifting the corner",
+  "Clean-looking filter with a 3 s time constant that takes a minute to recover",
+  "Common-mode hum from the unearthed charger converted to signal by the cable screen"
+ ],
+ "left_open": [
+  "single-ended, differential or driven-guard input",
+  "recovery method",
+  "converter",
+  "storage type",
+  "input connector",
+  "case size",
+  "USB connector type"
+ ],
+ "arithmetic": [
+  "240 cm2 x 68 pF = 16.3 nF",
+  "20 nC / 0.2 pC = 100,000:1 = 100 dB (one-sided), about 17-18 bits noise-free, needs a 24-bit class converter",
+  "22 nF feedback: 20 nC = 0.91 V, 0.2 pC = 9 uV; 0.05 Hz needs 145 Mohm",
+  "10 nF feedback: 0.05 Hz needs 318 Mohm",
+  "Pyroelectric: 30 uC/m2K x 0.024 m2 = 0.72 uC/K; 3 K in 600 s = 3.6 nA, 0.52 V across 145 Mohm or 1.15 V across 318 Mohm",
+  "tau 3.2 s: 20 nC decays to 0.1 nC in 17 s, so plain decay cannot meet 5 s",
+  "200 S/s x 4 B x 36,000 s = 28.8 MB per night, 864 MB for 30 nights",
+  "Charge figures at the film are engineering estimates from 33 pC/N, not sourced measurements"
+ ]
+}

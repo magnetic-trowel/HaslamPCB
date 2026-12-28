@@ -1,0 +1,68 @@
+{
+ "slug": "two-axis-galvo-servo-show-projector",
+ "title": "Two-axis mirror servo amplifier for our projector fleet",
+ "domain": "video-display",
+ "summary": "Dual analog position servo and power amplifier for moving-magnet galvos with coil thermal protection and laser-enable interlock.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://neurophysics.ucsd.edu/Manuals/Cambridge/Cambridge%20Technology%20Model%206210%20Galvanometer%20Optical%20Scanner.pdf",
+   "what": "real galvo limits: 4.1 ohm, 98 uH, 300 us settling, 1.6 A RMS, 6 A peak, 110 C coil, 4 C/W coil to case, 11.7 uA per degree, 155 uA nominal common mode at 30 mA source current"
+  },
+  {
+   "url": "https://elm-chan.org/works/vlp/report_e.html",
+   "what": "home-built closed-loop galvos: PD control, voltage saturation from coil inductance, sensor circuit disturbed by the power amplifier, coil burn risk"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "low-noise-analog",
+  "photodiode",
+  "thermal",
+  "safety-interlock",
+  "inductive-load"
+ ],
+ "distinct_because": "A nanoamp-resolution photocurrent servo closes around a multi-amp linear or switching coil drive, with modelled coil heating and a fail-dark interlock.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "+/-24 V in; +/-12 or 15 V analog; 5 V logic",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Regulated sensor light source holding the photocurrent sum constant, with loss of sum detected",
+  "Current-controlled coil drive with enough voltage headroom for fast reversal",
+  "PD-type loop with resonance filtering and per-axis trims",
+  "Low-current analog kept clear of coil return current and supply ripple",
+  "Thermal model from squared coil current per axis, plus a peak limit",
+  "Laser enable low by default, on any fault and with power absent",
+  "Controlled mute during rail sequencing",
+  "Power devices on one edge with insulated mounting and a computed heatsink budget"
+ ],
+ "traps": [
+  "Average rather than squared current in the coil heating estimate",
+  "Laser enable that floats high when unpowered",
+  "Coil current returning through the photocurrent amplifier reference",
+  "Resetting the thermal estimate to cold at each power cycle without thought"
+ ],
+ "length_band": "short",
+ "idea_id": "video-display-11",
+ "left_open": [
+  "single-ended or bridge, linear or switching power stage",
+  "velocity from position, current or both",
+  "thermal model circuit",
+  "connector types",
+  "response of laser enable to one-axis faults",
+  "resonance frequency is not given, so any filter should be tunable",
+  "coil thermal time constant is not given, so it must be adjustable or conservative"
+ ],
+ "arithmetic": [
+  "40 deg / 10000 = 0.004 deg x 12 uA/deg = 48 nA",
+  "common mode read as the per-channel mean: sum about 310 uA, difference at +/-20 deg about +/-240 uA, so it fits",
+  "0.2 deg = 3.5 mrad; 5 A x 2.5 mN m/A into 0.04 g cm2 = 3.1e6 rad/s2, about 67 us at the torque limit, so 400 us is a loop limit; full +/-20 deg travel takes about 1 ms",
+  "linear stage worst case: about 1.4 A mean x 24 V - 10.5 W in coil = 23 W per axis, 46 W total",
+  "coil 1.6^2 x 4.1 = 10.5 W x 4 C/W = 42 C above case",
+  "both axes peaking draw 12 A against a 5 A supply, so bulk storage on the board covers millisecond peaks",
+  "hot coil about 5.5 ohm at 110 C: 1.6^2 x 5.5 = 14 W x 4 C/W = 56 C over a 50 C case = 106 C, just inside the limit"
+ ]
+}

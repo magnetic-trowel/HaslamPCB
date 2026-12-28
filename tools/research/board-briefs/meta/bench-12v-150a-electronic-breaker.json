@@ -1,0 +1,69 @@
+{
+ "slug": "bench-12v-150a-electronic-breaker",
+ "title": "150 A electronic breaker for a graphics card repair bench",
+ "domain": "gap-power-dense",
+ "summary": "Knob-set 40-160 A electronic breaker for a 12.2 V server supply, with sub-microsecond short-circuit response, soft start, emergency stop and I2C telemetry.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25990.pdf",
+   "what": "Opened. 0.79 mohm typ, 1.4 max hot, 50 A rms, 60 A peak, 280 ns fast trip, 20 V absolute maximum (23.5 V for 10 us), -1 V output, stacking and sharing explanation, transient guidance"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tps25985.pdf",
+   "what": "Opened. Companion stackable eFuse: 0.59 mohm, 60 A rms, 80 A peak, 20 V absolute maximum"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "high-current",
+  "thermal",
+  "surge-esd",
+  "safety-interlock",
+  "emi-source"
+ ],
+ "distinct_because": "Paralleled sub-milliohm switches must share 150 A through board copper and then interrupt twice that with under 8 V of voltage headroom.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 4,
+ "voltages": "12.2 V nominal in and out; 3.3 V bus and control rail",
+ "max_current_A": 160,
+ "named_parts": [],
+ "good_design_must": [
+  "Copper from input lug to each switch to output lug is resistance-matched, not just wide, and sized for 150 A at 30 °C ambient",
+  "Input clamp and low-ESR capacitance sized against about 0.4 uH and 300 A or more so the switch stays inside its transient rating; output freewheel path for the load cable",
+  "Trip range 40-160 A set locally by marked steps; latched off, re-arm by button, works without the bus",
+  "Separate slow overload timing and fast short-circuit threshold; 100 A for 100 us passes at the 60 A setting",
+  "Soft start keeps every switch within its safe operating area with 10,000 uF or a shorted output",
+  "Normally closed stop loop acts directly on the enable, fail-safe and filtered/protected",
+  "Kelvin current sensing or summed device monitors to 3 %; quiet reference for the monitor and bus kept off the 150 A drop",
+  "Failed-closed detection by comparing commanded state with output voltage or current; bolted lugs mechanically decoupled from the ICs"
+ ],
+ "traps": [
+  "One tapered pour feeding the row of switches, so the nearest carries most",
+  "A 12 V TVS trusted alone: such parts typically clamp close to 20 V at a few hundred amps",
+  "Logger ground carrying part of the 150 A return",
+  "Assuming an absent or slow fan does not matter"
+ ],
+ "length_band": "long",
+ "idea_id": "gap-power-dense-24",
+ "left_open": [
+  "integrated eFuses or controller plus MOSFETs",
+  "number of parallel switches",
+  "negative lug on or off the board",
+  "spike absorption method",
+  "knob implementation",
+  "heatsinking and copper weight"
+ ],
+ "arithmetic": [
+  "Three 600 W cards = 1800 W / 12.2 V = 148 A; 2 kW supply gives about 164 A",
+  "Four switches: 37.5 A each, 37.5^2 x 0.79 mohm = 1.1 W typical, x 1.4 mohm = 2.0 W hot maximum; x 19.9 K/W (8-layer JEDEC) = 39 K rise",
+  "600 W card = 49 A; double = 98 A for 0.1 ms versus a 60 A setting",
+  "Short current slope 12.2 V / 0.8 uH (both cables) = 15 A/us, so under 1 us response adds only about 15 A",
+  "Energy at 300 A in 0.4 uH = 18 mJ; to limit the rise to 5 V with capacitance alone needs L I^2 / dV^2 = 1440 uF of very low ESR",
+  "Headroom 20 - 12.2 = 7.8 V",
+  "Charging 10,000 uF stores 0.74 J and burns the same in the switches; at 50 ms, inrush is 2.4 A and average loss 15 W, shared",
+  "Three cards spiking together = about 296 A for 0.1 ms, 1.85 times the 160 A setting, so the short-circuit threshold must sit at about twice the setting or higher"
+ ],
+ "notes": "Idea said the trip is set per card at 150 A; one card needs about 50 A, so the brief makes 150 A the three-card case and gives a 40-160 A range. Cable inductance, twice-rated spikes and TVS clamping are general knowledge. JLCPCB listed 2990 TPS25990ARQPR; TPS25985 variants had 0 and 40, so no chip is named. The data sheet describes stacking one TPS25990 with TPS25985s; check before stacking several TPS25990. Power terminals may be hand fitted."
+}

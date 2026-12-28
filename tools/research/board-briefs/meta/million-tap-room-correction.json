@@ -1,0 +1,73 @@
+{
+ "slug": "million-tap-room-correction",
+ "title": "Two-channel room correction box, filters up to a million taps",
+ "domain": "gap-memory-compute",
+ "summary": "FPGA stereo convolver with external RAM, S/PDIF and USB inputs and a 115 dB DAC output stage.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.w3.org/TR/2015/WD-webaudio-20151208/convolution.html",
+   "what": "why direct convolution is impractical for long responses, FFT block processing"
+  },
+  {
+   "url": "https://www.cs.columbia.edu/~sedwards/classes/2026/4840-spring/designs/Real-Time-Room-EQ.pdf",
+   "what": "student FPGA room equaliser: 48 kHz, 24-bit, only 128 taps held on chip"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/pcm1794a.pdf",
+   "what": "example audio DAC: 127-129 dB dynamic range, low-jitter clock advised; shows 115 dB is attainable at system level"
+  }
+ ],
+ "challenges": [
+  "sdram",
+  "fpga-bga",
+  "audio-digital",
+  "audio-analog",
+  "clock-jitter",
+  "mixed-signal"
+ ],
+ "distinct_because": "The compute engine draws supply current at the audio block rate, in band, beside a 115 dB converter, and filter length forces fast external RAM.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 6,
+ "voltages": "12 V in; about 1.0-1.1 V core, 1.35-3.3 V IO/RAM, 3.3/5 V digital, quiet analogue rails",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "RAM sized for both coefficient spectra and input-history spectra (about 32 MB for frequency-domain 32-bit data) with margin, and bandwidth shown sufficient at 96 kHz",
+  "Low-delay path uses short partitions at the head of the filter, longer ones after",
+  "DAC master clock from a local low-jitter source, with asynchronous rate conversion, buffered reclocking or an equivalent scheme for S/PDIF; the same path (or stored resampled sets) covers inputs whose rate differs from the filter set's",
+  "DAC, reference, clock and output-stage rails with rejection effective from 40 Hz to 1 kHz, not only at switching frequency",
+  "Hardware mute on outputs held through power-up, power-down and until the processing is configured and running",
+  "Non-volatile storage of at least 32 MB for four 8 MB sets plus configuration, with integrity check",
+  "Coax S/PDIF input terminated in 75 ohm with AC coupling",
+  "Fanless thermal path for the processing device and regulators within 12 W"
+ ],
+ "traps": [
+  "One 32 MB SDR SDRAM on a 16-bit bus: no capacity spare and too little bandwidth with moderate blocks",
+  "Using the S/PDIF recovered clock directly at the DAC",
+  "Filtering only high-frequency noise and leaving block-rate ripple on the reference",
+  "No mute while the FPGA is unconfigured"
+ ],
+ "length_band": "short",
+ "idea_id": "gap-memory-compute-16",
+ "left_open": [
+  "FPGA or processor, and RAM type",
+  "partitioning",
+  "clock scheme",
+  "DAC and output stage",
+  "filter storage type",
+  "whether USB needs its own controller",
+  "how input rates that differ from the filter set's rate are handled (rate conversion or resampled sets)",
+  "how the panel controls connect to the board"
+ ],
+ "arithmetic": [
+  "1048576/44100 = 23.8 s; 10.9 s at 96 kHz",
+  "2 ch x 1048576 x 4 B = 8.4 MB; zero-padded spectra 16.8 MB; same again for history = 33.6 MB",
+  "Uniform 4096-sample partitions, 96 kHz: 23.4 blocks/s x 256 partitions x 4097 bins x 2 ch x 16 B = 786 MB/s reads; 16384-sample blocks need about 200 MB/s; 16-bit SDR at 166 MHz peaks at 333 MB/s",
+  "Block rate: 48000/1024 = 47 Hz, 48000/64 = 750 Hz",
+  "115 dB below 4 V rms = 7.1 uV rms; jitter equivalent at 20 kHz full scale about 14 ps rms",
+  "96 kHz x 24 bit x 2 = 4.6 Mbit/s, within full-speed USB isochronous",
+  "JLC stock seen: PCM1794A, LFE5U-25F, XC7A35T, W9825G6KH; named here only as evidence that suitable parts exist"
+ ]
+}

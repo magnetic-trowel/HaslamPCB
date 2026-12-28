@@ -1,0 +1,63 @@
+{
+ "slug": "two-cell-charger-any-usb-c-port",
+ "title": "Charging my robot's two-cell pack from whatever USB-C port is around",
+ "domain": "easy-power-battery",
+ "idea_id": "easy-power-battery-12",
+ "length_band": "short",
+ "summary": "5 V USB-C charger with balancing for a two-cell 18650 pack that picks 500 mA or 1.5 A from the port's advertisement and backs off when the voltage sags.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/bq25887.pdf",
+   "what": "Opened: 3.9-6.2 V in, 2 A boost charger for 2S, 0.5-3.3 A input limit, 3.9-5.5 V input regulation, 400 mA balancing, default mode without host, 12 h default timer, 32 C/W, efficiency curve"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/USB-C",
+   "what": "Opened: 1.5 A and 3 A at 5 V advertised over the configuration channel, separate from Power Delivery"
+  }
+ ],
+ "challenges": [
+  "battery-charging",
+  "power-boost",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The input is an unknown 5 V port whose advertised limit and real droop both have to govern a charger that boosts to a higher pack voltage.",
+ "size_class": "S",
+ "est_parts": 30,
+ "est_layers": 2,
+ "voltages": "5 V USB-C in (about 4-5.5 V at the board); 6-8.4 V pack",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Each CC pin has its own sink termination, and the level is decoded into basic or 1.5 A and above",
+  "Input limit stays below 500 mA or 1.5 A after tolerance, and defaults to 500 mA if the reading fails",
+  "Input voltage regulation as a second, independent loop for weak ports and thin cables",
+  "Boost charging to 8.4 V with cell balancing through the middle wire",
+  "Charge timer long enough for, or slowed during, input-limited charging",
+  "Thermistor input that pauses charging when too cold or too hot; precharge for low cells",
+  "Low battery drain with no USB present",
+  "Works without firmware"
+ ],
+ "traps": [
+  "Input limit fixed at 1.5 A or 3 A, whatever the port says",
+  "Safety timer that expires on a 500 mA port",
+  "Limiting only the charge current at the pack, so the input exceeds the port when the pack is nearly full",
+  "One shared CC resistor, so some C-to-C cables deliver nothing"
+ ],
+ "left_open": [
+  "charger part",
+  "how the CC level is read",
+  "pack connector",
+  "light pattern",
+  "input protection"
+ ],
+ "arithmetic": [
+  "Fast: input limit set near 1.4 A so tolerance stays under 1.5 A; 1.4 A x 4.75 V = 6.7 W; x 0.92 = 6.1 W; / 7.6 V = 0.8 A",
+  "3.0 Ah / 0.8 A = 3.75 h plus taper, about four hours",
+  "Slow: 0.5 A x 5 V x 0.9 / 7.6 V = 0.30 A; 3.0 / 0.30 = 10 h plus",
+  "Loss at the fast speed 6.7 x 0.08 = 0.53 W; 50 x 30 mm has 30 cm2 on both faces, at about 13 W/m2K that is 14 K average rise, so no heat problem",
+  "0.8 A / 3 Ah = 0.27 C, gentle for any 18650",
+  "BQ25887 as a feasibility check: runs without a host, a pin selects 500 mA or a higher limit and a resistor caps it, 12 h timer counts at half speed while input-limited (24 h), balancing on by default from 80 mV difference",
+  "Its battery drain without USB is 12 uA typical, 20 uA maximum: 20 uA x 720 h = 14 mAh a month, 0.5 % of the pack"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "slug": "m12-barrel-io-link-distance-sensor",
+ "title": "Linear inductive distance sensor in an M12 barrel, IO-Link",
+ "domain": "industrial-comms",
+ "summary": "A 9 x 45 mm double-sided strip that reads a resonant coil for 0-4 mm gap and speaks IO-Link or acts as a 200 mA PNP switch from inside a potted M12 steel barrel.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tiol111.pdf",
+   "what": "IO-Link device transceiver: 7-36 V, 1.5 V residual at 200 mA, LDO up to 20 mA, 68 C/W, 1.2 kV/500 ohm surge"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/IO-Link",
+   "what": "M12 pinout, 200 mA supply at pins 1 and 3, pin 4 standard I/O fallback and wake-up"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ldc1101.pdf",
+   "what": "Example inductance converter: 0.5-10 MHz, 24-bit L, 1.9 mA active, 3 x 3 mm"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snaa212/snaa212.pdf",
+   "what": "Temperature effects on inductive sensors: copper 3900 ppm/C resistance, 17 ppm/C expansion"
+  },
+  {
+   "url": "https://www.ti.com/lit/an/snoa957b/snoa957b.pdf",
+   "what": "Target size, material and distance behaviour of inductive sensors"
+  }
+ ],
+ "challenges": [
+  "mechanical-constraint",
+  "industrial-24v",
+  "thermal",
+  "emi-sensitive",
+  "double-sided",
+  "surge-esd"
+ ],
+ "distinct_because": "Self-heating of the 24 V output stage, a few centimetres from a coil whose temperature drift equals the wanted accuracy, inside a 9 mm wide potted strip.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 4,
+ "voltages": "18-30 V in; 3.3 V (or lower) logic and sensor",
+ "max_current_A": 0.2,
+ "named_parts": [],
+ "good_design_must": [
+  "Fit 9 x 45 mm with tall parts near the centreline so they clear a 10.2 mm bore",
+  "Put the output stage and regulator away from the coil and its resonant capacitor, with a heat path towards the connector end",
+  "Use a low-drift (C0G class) resonant capacitor close to the converter",
+  "Measure temperature near the coil for compensation",
+  "Give the inductance converter an accurate stable time reference",
+  "Provide reverse polarity, surge, short-circuit and inductive turn-off protection on L+, C/Q and L-",
+  "Support IO-Link wake-up and fall back to PNP switching after power-up",
+  "Leave programming pads reachable before potting"
+ ],
+ "traps": [
+  "Linear regulator at 30 V feeding tens of mA from the same package as the 200 mA output",
+  "Resonant tank traces running beside the output or cable leads",
+  "Running the converter from an MCU RC oscillator, whose drift swamps the inductance change",
+  "Ignoring the round bore: uniform part height across the strip"
+ ],
+ "length_band": "terse",
+ "idea_id": "industrial-comms-19",
+ "left_open": [
+  "inductance converter or discrete oscillator",
+  "MCU",
+  "LDO or buck for the logic supply",
+  "temperature compensation scheme",
+  "layer count (never mentioned)",
+  "how the switching distance is set for plain-switch use (IO-Link parameter, teach)"
+ ],
+ "arithmetic": [
+  "200 mA x 1.5 V = 0.30 W output stage; (24-3.3) V x 10 mA = 0.21 W regulator; total 0.51 W",
+  "Bore chord at 9 mm width: sqrt(5.1^2 - 4.5^2) = 2.4 mm from the centre plane, less half the board thickness",
+  "One-loop image estimate, air coil of 3 mm mean radius, target at 4 mm: about 3 % inductance shift, about 2 %/mm slope; cut to a third for tube and steel gives about 700 ppm for 0.1 mm",
+  "17 ppm/C x 70 C = 1190 ppm raw coil expansion effect, so compensation is needed for +/-0.1 mm",
+  "10 um at the same slope is about 70 ppm, far above the resolution of a 24-bit converter",
+  "5 ms allows about 5000 coil cycles at 1 MHz"
+ ]
+}

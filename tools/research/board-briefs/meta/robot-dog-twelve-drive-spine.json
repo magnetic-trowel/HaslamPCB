@@ -1,0 +1,80 @@
+{
+ "slug": "robot-dog-twelve-drive-spine",
+ "title": "One spine board with twelve motor drives for a robot dog",
+ "domain": "src-dense-monsters",
+ "idea_id": "src-dense-monsters-20",
+ "length_band": "short",
+ "summary": "Single long board carrying twelve 24 V field-oriented motor drives, encoder ports, IMU and Pi 5 supply for a 9 kg quadruped, with per-joint fault containment.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2026/05/08/an-improved-robot-dog-for-senior-design/",
+   "what": "student quadruped under 20 lb, rewound drone motors, no absolute encoders, homing by current rise"
+  },
+  {
+   "url": "https://hackaday.com/2023/06/21/dingoquadruped-is-a-cheap-canine-like-robot/",
+   "what": "demand for low-cost teaching quadrupeds"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8316c.pdf",
+   "what": "integrated bridge limits: 8 A peak, 35 V operating, 40 V absolute; so 10 A peak needs a bigger stage"
+  },
+  {
+   "url": "https://www.infineon.com/row/public/documents/24/49/infineon-as5047p-datasheet-en.pdf",
+   "what": "encoder: 14 bit, SPI with 100 ns clock period, 3.3 or 5 V"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "matrix-routing",
+  "emi-source",
+  "thermal",
+  "odd-outline"
+ ],
+ "distinct_because": "Twelve complete drives share one plane and one bus, so low-current sensing, fault containment and landing energy must all be solved across a 280 mm board.",
+ "size_class": "XL",
+ "est_parts": 750,
+ "est_layers": 6,
+ "voltages": "18-25.2 V bus; gate supply about 10-12 V; 5 V at 5 A; 3.3 V",
+ "max_current_A": 40,
+ "named_parts": [
+  "AS5047P encoder boards (existing)",
+  "Raspberry Pi 5"
+ ],
+ "good_design_must": [
+  "Power stages rated for 10 A peak and 4 A continuous with bus overshoot margin (not an 8 A peak integrated bridge)",
+  "Phase current sensing with offset and noise well below 0.3 A, sampled in quiet windows and with Kelvin connections",
+  "Per-joint short-circuit protection that disconnects or fuses one drive without dropping the bus",
+  "Bus clamp or brake able to take about 40 J with the pack absent, or a proven equivalent",
+  "5 V 5 A supply held up through bus dips",
+  "Encoder links with matched drive, filtering and protection for 400 mm beside motor leads",
+  "Hardware stop that disables all gates independent of firmware",
+  "Heat path from every bridge to the belly plate with electrical insulation",
+  "Bulk capacitance spread along the board and bus copper for 40 A"
+ ],
+ "traps": [
+  "Choosing an 8 A integrated bridge for a 10 A requirement",
+  "Relying on bus capacitors to absorb landing energy",
+  "Shared current-sense return through the power plane",
+  "Limp state after loss of the link implemented as an abrupt open circuit (the stop button may cut torque at once)",
+  "Pack hot-plug inrush into the bus capacitance of twelve drives left unlimited"
+ ],
+ "left_open": [
+  "power stage type",
+  "number and type of processors",
+  "link to the Pi",
+  "bus clamp method",
+  "layer count and copper weight",
+  "connector families"
+ ],
+ "arithmetic": [
+  "Scout estimate of 40 A continuous / 80 A peak cut: 9 kg x 9.81 x 0.5 m = 44 J, about 220 W mechanical over 0.2 s; copper loss 12 x 1.5 x 10^2 x 0.25 ohm = 450 W; about 700 W = 30 A at 22 V, so 40 A for 0.5 s is ample",
+  "15 A x 22 V = 330 W continuous",
+  "40 J in 0.15 s = 270 W, about 11 A",
+  "2000 uF from 25 to 30 V absorbs only 0.28 J, so capacitors cannot hold a landing",
+  "4 A rms with 10 mohm total per phase: 3 x 16 x 0.01 = 0.5 W per drive plus switching, about 12-15 W for twelve",
+  "Command and state for 12 joints: about 300 bytes x 1 kHz = 2.4 Mbit/s plus framing",
+  "60 parts x 12 plus shared circuits = about 750"
+ ]
+}

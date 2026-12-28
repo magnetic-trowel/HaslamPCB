@@ -1,0 +1,74 @@
+{
+ "slug": "inertial-tamper-rotor-disc",
+ "title": "Rotor disc electronics for a spinning tamper mesh",
+ "domain": "security-safety",
+ "idea_id": "security-safety-14",
+ "length_band": "short",
+ "summary": "140 mm rotating disc, powered by light, that monitors tamper mesh loops and its own rotation and sends an authenticated infrared heartbeat.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://jaseg.de/blog/ihsm-worlds-first-diy-hsm/",
+   "what": "principle, and that an integrated reproducible version is missing"
+  },
+  {
+   "url": "https://jaseg.de/blog/ashen-yanartas/",
+   "what": "funded open hardware continuation"
+  },
+  {
+   "url": "https://git.jaseg.de/jaseg/ihsm/raw/branch/main/paper/ihsm_paper.tex",
+   "what": "author's paper source: 100 g at 100 mm and 1000 rpm, light-powered rotor, 33 uF buffer, 115 kBd infrared UART, 10 ms heartbeat, lamp flicker resetting the monitor, lamp infrared upsetting the data link, latency check against replay"
+  }
+ ],
+ "challenges": [
+  "odd-outline",
+  "mechanical-constraint",
+  "energy-harvesting",
+  "photodiode",
+  "safety-interlock",
+  "mixed-signal"
+ ],
+ "distinct_because": "A disc at 78 g must balance as assembled, live on a few milliwatts of light and receive data through the glare of that same light.",
+ "size_class": "M",
+ "est_parts": 75,
+ "est_layers": 4,
+ "voltages": "photovoltaic cells about 3-5 V; roughly 1.8-3 V logic",
+ "max_current_A": 0.05,
+ "named_parts": [],
+ "good_design_must": [
+  "Place cells on the 35-55 mm band of the lower face, mirrored about the axis, sized for 7.5 mW/cm2 with margin",
+  "Use a high-g accelerometer (over 100 g range) or show the hub-edge position stays in range; H3LIS331DL and ADXL375 were in stock at JLCPCB",
+  "Tell stopping and over-speed apart from offset error, using a baseline at nominal speed",
+  "Low-leakage storage for 100 ms dark plus the 6.7 ms shadow each turn",
+  "Data receiver that rejects strong steady 850 nm light: optical filtering or siting plus DC cancellation or AC coupling",
+  "Hardware path that forces silence on brownout or hang (independent watchdog, heartbeat only from the checked main loop)",
+  "Detect loop-to-loop contact, not only opens",
+  "Heavy parts near the hub, mirrored, computed imbalance 3 g mm or less, with trim pads or holes near the rim, and low, light parts only at the rim",
+  "Mesh copper reserved over the whole disc, with electronics readable only from inside where possible"
+ ],
+ "traps": [
+  "Choosing a 16 g accelerometer: even the hub edge sees 17 g and the rim 78 g, which the brief leaves the designer to work out",
+  "Transimpedance stage saturating on hundreds of microamps of glare",
+  "Copper changes 0.39 %/K, so a fixed 10 % threshold trips after about 25 K of warming",
+  "Averaging out the once-per-turn shadow in the energy budget and forgetting the dip"
+ ],
+ "left_open": [
+  "processor and cipher",
+  "accelerometer and position",
+  "cell type and area",
+  "storage capacitor type",
+  "receiver circuit",
+  "balance trimming method"
+ ],
+ "arithmetic": [
+  "1000 rpm = 104.7 rad/s, squared 10966; at 15 mm 164 m/s2 = 16.8 g; at 70 mm 768 m/s2 = 78 g",
+  "10 % slower gives 19 % less acceleration, 10 % faster gives 21 % more",
+  "16 bytes per 10 ms at 115.2 kBd: 0.69 ms each way, 7 % duty each; 10-20 mA LED pulses at half mark density average about 0.35-0.7 mA",
+  "Load estimate: transmit 0.5, processor 0.4, accelerometer 0.3, receiver 0.2 = about 1.4 mA at 3 V = 4.2 mW",
+  "Light: 7.5 mW/cm2 x 8/9 (40 degree shadow) x 25 % cell efficiency = 1.7 mW/cm2, so 4-5 cm2 after conversion loss; the band has 56 cm2",
+  "Shadow 40/360 x 60 ms = 6.7 ms; 100 ms at 1.4 mA with 0.7 V allowed droop = 200 uF",
+  "Glare: 10 mW/cm2 on a 7.5 mm2 photodiode at 0.6 A/W = 450 uA unshielded",
+  "Fabrication: a 0.1 mm bore-to-outline error on a 45 g disc is 4.5 g mm, so 3 g mm can only be asked of the layout; the trim must cover the rest",
+  "Balance: 1.6 mm FR-4 disc is about 45 g; 3 g mm is 65 um offset, about 7 mm/s, near G6.3; a 0.2 g part at 50 mm is 10 g mm by itself"
+ ]
+}

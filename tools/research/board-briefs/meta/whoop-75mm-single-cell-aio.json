@@ -1,0 +1,77 @@
+{
+ "slug": "whoop-75mm-single-cell-aio",
+ "title": "All-in-one flight board for a 75 mm single-cell racing whoop",
+ "domain": "drones-aero",
+ "idea_id": "drones-aero-07",
+ "length_band": "medium",
+ "summary": "Single-cell 25.5 mm whoop AIO: Betaflight controller, four 6 A sensorless motor drives, ELRS receiver and 5 V 1 A boost within 33 x 33 mm and 4.5 g.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://betaflight.com/docs/development/manufacturer/manufacturer-design-guidelines",
+   "what": "ICM-42688-P as reference gyro over SPI, dedicated LDO, supply noise goal under 50 uV p-p"
+  },
+  {
+   "url": "https://oscarliang.com/capacitors-mini-quad/",
+   "what": "capacitor 220-330 uF for 2-inch class, noise and spikes on FPV supplies"
+  },
+  {
+   "url": "https://www.myfpvstore.com/iy2z",
+   "what": "search result: 1S AIO at 3.2 g without battery connector, 12 A continuous and 18 A peak ESCs"
+  },
+  {
+   "url": "https://betafpv.com/products/f4-1s-12a-flight-controller-v2-0",
+   "what": "search result: comparable 1S 12 A AIO, about 26 mm hole pattern"
+  }
+ ],
+ "challenges": [
+  "motor-drive",
+  "high-current",
+  "odd-outline",
+  "double-sided",
+  "rf-2g4",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Four motor bridges, their gate drive and a tens-of-microvolts gyro rail all live from one cell that collapses to 2.8 V, inside a 33 mm, 4.5 g outline.",
+ "size_class": "L",
+ "est_parts": 170,
+ "est_layers": 6,
+ "voltages": "2.8-4.35 V in; 5 V 1 A; 3.3 V digital; clean gyro rail",
+ "max_current_A": 26,
+ "named_parts": [
+  "ICM-42688-P",
+  "STM32 family"
+ ],
+ "good_design_must": [
+  "MOSFETs specified for on-resistance at the gate voltage really available with a 2.8 V cell, or a boosted gate supply",
+  "Gyro LDO with headroom at minimum cell voltage, so fed from a boosted rail or run at a lower voltage",
+  "5 V converter able to draw about 2 A from the cell at 2.8 V",
+  "Logic and receiver rails that stay up through the sag",
+  "Gyro near the centre, away from bridges, inductors and board flex lines",
+  "Four bridges each with local ceramic bypass and a low-impedance battery path on several layers",
+  "Receiver matching network and antenna keep-out clear of copper and motor connectors",
+  "ESC programming access or bootloader passthrough for all four drives",
+  "Current sense for total current sized for about 26 A with small loss"
+ ],
+ "traps": [
+  "3.3 V LDO directly from the cell drops out in a punch-out",
+  "Gate drive collapses with the cell and FETs overheat",
+  "Gyro placed over a phase or power copper",
+  "USB or tall parts fouling the 3 mm battery side"
+ ],
+ "left_open": [
+  "MOSFETs and gate drivers",
+  "ESC processors and firmware choice",
+  "rail architecture",
+  "antenna type",
+  "side allocation",
+  "layer count"
+ ],
+ "arithmetic": [
+  "4 x 6 A = 24 A motors; 5 V x 1 A / (2.8 V x 0.88) = 2.0 A more, 26 A peak at the battery pads",
+  "6 A average for 3 min = 300 mAh, 67 % of a 450 mAh cell; 26 A peak is 58C for up to two seconds",
+  "6 A through two 5 mOhm FETs = 0.36 W per motor, 1.4 W for four at peak",
+  "33 x 33 x 0.8 mm FR-4 at about 1.9 g/cm3 = 1.65 g before copper extra and parts; 4.5 g is reachable",
+  "ICM-42688-P accepts 1.71-3.6 V; 2287 genuine-listed in stock at JLCPCB; SX1281 (typical receiver radio) 10834 in stock"
+ ]
+}

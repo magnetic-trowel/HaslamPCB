@@ -1,0 +1,72 @@
+{
+ "slug": "stage-telephone-bell-line",
+ "title": "Exchange-in-a-box for a 1950s stage telephone",
+ "domain": "music-stage-art",
+ "summary": "12 V powered telephone line simulator that rings a vintage phone on cue, trips on answer, plays clips and sends the actor's voice to the sound desk.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Ringing_(telephony)",
+   "what": "60-105 V RMS at 20 Hz in series with -48 V DC; stage use of ringing generators; closed systems need not meet network standards"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ringer_equivalence_number",
+   "what": "one REN is about 7 kohm at 20 Hz"
+  },
+  {
+   "url": "https://silvertel.com/images/datasheets/Ag1171-datasheet-Low-cost-ringing-SLIC-with-single-supply.pdf",
+   "what": "ringing SLIC module: 60 V RMS into one phone, about 40 V RMS into three, ring-trip debounce advice"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "power-boost",
+  "audio-analog",
+  "mixed-signal",
+  "long-cable",
+  "surge-esd"
+ ],
+ "distinct_because": "One pair carries 130 V peak ringing, loop current and speech about a thousand times smaller, with off-hook detection during ringing, built from ordinary parts at a hobby budget.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 2,
+ "voltages": "12 V in; about 48 V loop, up to roughly 130-150 V for ringing; 5 V, 3.3 V",
+ "max_current_A": 2,
+ "named_parts": [],
+ "good_design_must": [
+  "Deliver at least 60 V RMS near-sine 20-25 Hz into 3.5 kohm after cable drop",
+  "Detect DC loop current through the ringing waveform within 200 ms with filtering that rejects bumps",
+  "Limit fault current and stored energy available at the line terminals",
+  "Protect the speech path from ringing voltage and line transients",
+  "Keep converter ripple and its low-frequency skip products out of the 300-3400 Hz band",
+  "Provide a balanced, galvanically isolated output to the sound desk",
+  "Protect cue inputs that arrive on long cables",
+  "Feed at least about 20 mA of loop current off-hook, since a 1950s handset has a carbon microphone"
+ ],
+ "traps": [
+  "Ringing without any DC on the line, leaving no way to detect answer",
+  "Audio codec or amplifier exposed to ringing voltage when the hook lifts mid-cycle",
+  "Boost converter burst mode audible in the earpiece",
+  "Choosing a SLIC that is out of stock"
+ ],
+ "length_band": "terse",
+ "idea_id": "music-stage-art-12",
+ "left_open": [
+  "discrete line circuit, SLIC or module",
+  "ringing generation method",
+  "loop voltage and current",
+  "controller and audio converter",
+  "line, cue and audio connector types",
+  "how clips are mapped to cues",
+  "how far played clips are kept out of the feed to the sound desk"
+ ],
+ "arithmetic": [
+  "Two bell sets: 7 kohm / 2 = 3.5 kohm; 60 V / 3.5 kohm = 17 mA RMS, 1.0 VA",
+  "Peak on the pair: 60 x 1.414 + 48 = 133 V",
+  "Ring period at 20 Hz = 50 ms, so 200 ms gives four cycles for detection",
+  "Loop cable: 60 m round trip at about 0.1 ohm/m = 6 ohm, negligible against 3.5 kohm",
+  "Adapter 24 W against a few watts of load",
+  "JLCPCB lookup: Si32185 and Ag1171 zero stock, Si3217x 7-12 pieces",
+  "Speech on the pair is of the order of 100 mV against 133 V peak ringing: about 1:1000"
+ ]
+}

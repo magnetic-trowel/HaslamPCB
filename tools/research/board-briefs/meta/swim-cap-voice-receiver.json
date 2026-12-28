@@ -1,0 +1,70 @@
+{
+ "slug": "swim-cap-voice-receiver",
+ "domain": "wireless-short",
+ "idea_id": "wireless-short-19",
+ "length_band": "medium",
+ "summary": "Potted all-analog three-axis 125 kHz magnetic FM voice receiver driving a bone-conduction transducer from a small lithium cell.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://patents.google.com/patent/US11038600",
+   "what": "Opened, for the need only: 2.4 GHz does not penetrate water, magnetic induction works, antennas along lane lines"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Skin_effect",
+   "what": "Retrieved: standard skin-depth formula used for the water loss estimate"
+  }
+ ],
+ "challenges": [
+  "low-noise-analog",
+  "microvolt",
+  "audio-analog",
+  "battery-charging",
+  "harsh-environment",
+  "emi-sensitive"
+ ],
+ "distinct_because": "Orientation-independent reception of an FM magnetic signal must be solved in analog circuitry a few centimetres from its own power amplifier, then survive potting.",
+ "size_class": "M",
+ "est_parts": 110,
+ "est_layers": 4,
+ "voltages": "5 V charge contacts; 3.0-4.2 V cell; about 2.8-3 V analog rail",
+ "max_current_A": 0.36,
+ "named_parts": [],
+ "good_design_must": [
+  "Three orthogonal pickups combined without sign dependence: per-axis demodulation with power weighting, quadrature processing or smooth selection",
+  "Pickup bandwidth at least 16 kHz at 125 kHz (Q near 8 or below, or equalised)",
+  "Limiter or gain control covering at least 26 dB field range plus rotation",
+  "Carrier squelch within 250 ms, with no turn-on thump",
+  "Amplifier and any converter with no energy at or near 125 kHz, harmonics included; linear audio amplifier is the safe choice",
+  "Hard output limit at about 500 mW independent of input and single faults",
+  "Charge contacts blocked from the cell when undocked, with cell protection",
+  "Shelf drain in the tens of microamps or lower, and a sealed on/off method such as magnetic sensing"
+ ],
+ "traps": [
+  "Summing the three coils, which only moves the null",
+  "High-Q pickup that clips the FM sidebands and drifts in potting",
+  "Class-D stage whose switching products fall at the carrier",
+  "Contacts live at cell voltage, corroding in chlorinated water"
+ ],
+ "left_open": [
+  "pickup parts",
+  "axis combining method",
+  "demodulator type",
+  "amplifier class",
+  "charger",
+  "on/off method",
+  "post-potting trim method"
+ ],
+ "arithmetic": [
+  "Carson: 2 x (5 + 3) = 16 kHz; 125/16 gives Q about 7.8",
+  "Loop 2.5 m wide at 0.1 A: centre 2 x 2e-7 x 0.1/1.25 = 32 nT; 0.2 m from the wire 109 nT; 2 m below centre 9 nT, about 4 nT with water loss",
+  "Skin depth at 125 kHz: 2.6 m at 0.3 S/m, 1.5 m at 0.9 S/m (assumed pool conductivities)",
+  "100 to 5 nT is 26 dB",
+  "Estimated coil output at Q 8, about 20 mVpp/uT (assumed): 5 nT gives about 38 uV rms; coil noise in 16 kHz about 3-4 uV rms, about 20 dB carrier to noise",
+  "50 mW in 8 ohm = 79 mA rms; a linear bridge draws the rectified average, 56 mA (speech) to 71 mA (sine); 25 % duty 14-18 mA + about 6 mA receiver and bias = 20-24 mA; 8 h = 160-190 mAh of 250. At 100 mW it would be about 210-250 mAh, no margin",
+  "500 mW in 8 ohm: 2.83 V peak, 354 mA peak, possible with a bridge output from a 3.5 V cell",
+  "Two months at 50 uA = 72 mAh"
+ ],
+ "notes": "Idea's button-cell option rejected (peak current). Three-axis LF coils show no JLCPCB stock; use three single coils or consign. Loop regulatory limits are out of scope.",
+ "title": "Voice receiver for a swimmer's cap, magnetic link, all analog"
+}

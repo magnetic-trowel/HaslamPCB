@@ -1,0 +1,72 @@
+{
+ "slug": "vintage-computer-five-volt-crowbar",
+ "title": "Last-ditch overvoltage guard for a 5 V vintage computer",
+ "domain": "easy-power-system",
+ "summary": "In-line 5 V, 8 A crowbar with its own fuse that shorts the rail when an old linear supply fails high.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Crowbar_(circuit)",
+   "what": "crowbar against clamp: low holding voltage carries fault current with little heat; latches"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/sn7400.pdf",
+   "what": "TTL absolute maximum supply voltage 7 V"
+  },
+  {
+   "url": "https://www.st.com/resource/en/datasheet/tyn1225.pdf",
+   "what": "example 25 A SCR: 300 A surge for 10 ms, I2t 450 A2s, 1.6 V max at 50 A"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Fuse_(electrical)",
+   "what": "a standard fuse may need twice rated current to open in one second; I2t let-through"
+  }
+ ],
+ "challenges": [
+  "safety-interlock",
+  "high-current",
+  "retro-5v-bus",
+  "through-hole",
+  "thermal"
+ ],
+ "distinct_because": "The shorting device must survive two different faults: a reservoir dump that opens the fuse, and a current-limited fault that never does.",
+ "size_class": "S",
+ "est_parts": 20,
+ "est_layers": 2,
+ "voltages": "5 V rail in and out; up to about 10-12 V raw on failure",
+ "max_current_A": 25,
+ "named_parts": [],
+ "good_design_must": [
+  "Fuse sits on the supply side of the shorting device, so opening it isolates the computer",
+  "Trip point set by a real reference with total tolerance inside 6.0-6.4 V from 10 to 50 C",
+  "Short delay that rejects microsecond spikes yet fires before 7 V at a slew of tens of V/ms",
+  "Shorting device surge and I2t ratings exceed the fuse's total clearing I2t plus the reservoir discharge",
+  "Strong, fast gate drive available from the collapsing rail, with a defined off state during power-up",
+  "Heat path good for about 10 W for ten minutes",
+  "Blown-fuse lamp fed from the supply side of the fuse, so it lights with the 5 V output dead and limits the current it passes into the computer"
+ ],
+ "traps": [
+  "Assuming the fuse always opens in milliseconds; at 25 A a 10 A fuse can take around a second, and at 8 A never",
+  "Zener-only trigger with a soft, drifting threshold",
+  "Fuse and terminals dropping more than 150 mV at 8 A",
+  "Indicator powered from the shorted rail"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-system-15",
+ "left_open": [
+  "trigger circuit",
+  "shorting device",
+  "fuse style and rating",
+  "heatsinking",
+  "indicator circuit",
+  "test method and board size"
+ ],
+ "arithmetic": [
+  "Clamp alternative: 8 A x 6 V = 48 W",
+  "Reservoir 0.5 x 47 mF x 10^2 = 2.35 J; with 50 mohm loop and 1.5 V device drop, about 170 A peak, tau 2.35 ms, I2t about 34 A2s: inside a 450 A2s SCR and not certain to open a 10 A fuse alone",
+  "25 A into a 10 A fuse is 2.5x rating: order 0.1-1 s; SCR loss about 1.4 V x 25 A = 35 W for that time",
+  "Held short at 8 A x about 1.2 V = 10 W continuous",
+  "150 mV / 8 A = 19 mohm total; loss 1.2 W; a 10 A fuse is roughly 8-10 mohm (estimate)",
+  "Estimated slew when the pass device shorts into about 2 mF of decoupling through 0.1 ohm: 25 V/ms, so 6.4 to 7 V takes about 24 us; microsecond spike rejection fits. Decoupling and resistance are assumptions"
+ ]
+}

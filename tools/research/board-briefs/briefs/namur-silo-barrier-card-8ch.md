@@ -1,0 +1,15 @@
+# Eight-channel intrinsically safe input card for NAMUR switches in grain silos
+
+Around sixty two-wire NAMUR proximity switches watch the bucket elevators, conveyor tails and slide gates at our grain co-operative, all inside dusty spaces where a spark could be fatal. The PLC sits in a clean control room. Between the two I need a card that powers eight switches, isolates them, tells the PLC what each one is doing, and notices when a wire is cut or shorted. This one is a prototype, but it will go to a test house afterwards, so draw it to the current IEC 60079-11 for level "ia", dust group IIIC, as associated apparatus mounted in the safe area.
+
+**Field side.** The interface is the usual IEC 60947-5-6 one: nominally 8.2 V open circuit behind about 1 kΩ. A switch drawing under 1.2 mA is one state, over 2.1 mA is the other. Below roughly 0.2 mA the wire is broken; above roughly 7 mA it is shorted. Cables run up to 150 m beside motor cables. Even with faults inside the card, no channel may offer the field more than 10.5 V, 13 mA or 35 mW. If you let channels share a return, those limits have to be justified for the combination, so decide early whether they are separate circuits.
+
+**PLC side.** 24 V DC, 18 to 30 V, from a cabinet supply that also feeds contactors. Eight state outputs, sourcing 24 V, up to 100 mA each and short-circuit proof, plus one common fault output. No relays: the elevator speed switches would wear them out. Pulses reach 50 Hz and the card should follow within 5 ms, without chattering on a slow gate. Each channel needs a selector for which state counts as "on", and a faulted channel must drop its output whichever way that is set. Per channel I want a yellow light for state and a red one for line fault, so the electrician can find the bad cable without a laptop.
+
+For the safety assessment, assume that somebody one day puts 250 V AC mains on any PLC-side or supply terminal. The field side must stay within its limits while that happens. Voltage and current are held down by parts that must do their job after two others have failed, and the empty distances between the two halves are protective parts in their own right. An assessor will measure them on every layer. Bare field terminals must be at least 50 mm from all others, or divided from them by a proper partition.
+
+The other trap: damp grain dust conducts. About 55 kΩ of dirt across a pair of field terminals passes 0.15 mA, which is most of the way to making a cut wire look like a healthy switch.
+
+The card stands in a DIN-rail tray, up to 160 x 100 mm, with field terminals along one long edge and everything else along the other. Pluggable screw terminals, please, coded so field and PLC plugs cannot be swapped. It lives between -20 and 60 °C, and the card's own consumption, not counting output loads, should stay under 3 W.
+
+I would rather have no firmware at all. If you do use some, nothing about energy limiting may depend on it. The isolation method, how the thresholds are made, and how supplies are split among the channels are yours. Certification, the enclosure and the cable glands are ours to deal with.

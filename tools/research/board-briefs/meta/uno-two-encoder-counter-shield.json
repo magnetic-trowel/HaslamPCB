@@ -1,0 +1,75 @@
+{
+ "slug": "uno-two-encoder-counter-shield",
+ "title": "Two-encoder counter shield for an Arduino Uno",
+ "domain": "easy-arduino-io",
+ "idea_id": "easy-arduino-io-20",
+ "length_band": "terse",
+ "summary": "Uno R3 shield with hardware 32-bit quadrature counting for two encoders, accepting 5 V balanced or 24 V push-pull signals on the same terminals.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://www.pjrc.com/teensy/td_libs_Encoder.html",
+   "what": "only pins 2 and 3 interrupt on an Uno; trouble when interrupts are held off"
+  },
+  {
+   "url": "https://lsicsi.com/wp-content/uploads/2021/06/LS7366R.pdf",
+   "what": "32-bit quadrature counter, 3-5.5 V, 9.6 MHz quadrature clock at 5 V: proof that suitable parts exist"
+  },
+  {
+   "url": "https://www.ti.com/lit/gpn/am26lv32",
+   "what": "typical RS-422 receiver: +/-200 mV sensitivity, absolute maximum input 8 V, differential 12 V, so 24 V destroys it"
+  },
+  {
+   "url": "https://docs.arduino.cc/hardware/uno-rev3/",
+   "what": "Uno R3: ATmega328P, 14 digital I/O, 16 MHz"
+  }
+ ],
+ "challenges": [
+  "long-cable",
+  "industrial-24v",
+  "level-shifting",
+  "surge-esd",
+  "rs485-can"
+ ],
+ "distinct_because": "One set of terminals has to take terminated 5 V differential pairs and unterminated 24 V single-ended signals, survive the wrong setting, and count through a host reset.",
+ "size_class": "M",
+ "est_parts": 60,
+ "est_layers": 2,
+ "voltages": "24 V panel supply; 5 V encoder supply; Uno 5 V logic",
+ "max_current_A": 0.5,
+ "named_parts": [
+  "Arduino Uno R3"
+ ],
+ "good_design_must": [
+  "Hardware counters fast enough for 125 kHz per channel with x4 decoding, with a wide noise margin in filter settings",
+  "Every signal input survives continuous 24 V in either selector position, including the termination resistor",
+  "Termination present for balanced signals and absent for push-pull",
+  "Open cable detected at standstill for both signal types",
+  "Counter select and clock lines held inactive while the Uno pins float in reset and while the bootloader runs",
+  "Counter power-loss status readable and distinguishable from a sketch reset",
+  "5 V for encoders made from 24 V with short-circuit limiting, not taken from the Uno",
+  "The type jumper cannot put 24 V on a 5 V encoder's supply wire",
+  "No back-powering of the Uno or counters when only one supply is present"
+ ],
+ "traps": [
+  "A 120 ohm terminator across 24 V dissipates 4.8 W",
+  "24 V into an RS-422 receiver rated for 8 V absolute",
+  "A fail-safe receiver hides the broken cable by giving a steady level",
+  "Floating chip select while pin 13, also the SPI clock, toggles at start-up corrupts the counter"
+ ],
+ "left_open": [
+  "counter device",
+  "type selection by jumper, switch or automatic",
+  "how open cables are detected",
+  "isolation or not",
+  "surge protection",
+  "library pin use"
+ ],
+ "arithmetic": [
+  "500,000 counts/s / 4 = 125 kHz per channel; 16 MHz / 500 kcount/s = 32 CPU cycles per count, hopeless in software",
+  "24^2 / 120 = 4.8 W in a terminator",
+  "2 x 100 mA at 5 V = 1 W; from 24 V linearly 3.8 W of heat, so a switching supply is sensible",
+  "20 m of 0.25 mm2: 40 m x 0.069 ohm/m = 2.8 ohm, 0.28 V drop at 100 mA, about 4.7 V at a 5 V encoder",
+  "20 m x 100 pF/m = 2 nF; 2 nF x 24^2 x 125 kHz = 0.14 W per channel in the encoder's driver"
+ ]
+}

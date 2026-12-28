@@ -1,0 +1,77 @@
+{
+ "slug": "three-axis-48v-router-stepper-board",
+ "title": "48 V drive for my plywood router, all three axes",
+ "domain": "easy-motor-steppers",
+ "summary": "Three-axis 48 V, 4 A peak stepper drive with step/direction input, per-axis settings and faults, and absorption of braking energy.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://learn.watterott.com/silentstepstick/faq/",
+   "what": "read: plug-in stepper drivers need heat sinks and fans above about 1 A RMS; motor supply handling"
+  },
+  {
+   "url": "https://forum.pololu.com/t/back-emf-from-motor-upsetting-supply/15863",
+   "what": "read: de-energising several steppers lifted a shared 24 V rail to about 32 V"
+  },
+  {
+   "url": "https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF",
+   "what": "read: 48 V model 7.3 A, over-voltage at 55.2-64.8 V, shuts down and latches off"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8711.pdf",
+   "what": "read: external-MOSFET stepper controller with step/direction, 8-52 V operating, 60 V absolute maximum, settings programmed over SPI"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/drv8462.pdf",
+   "what": "read: integrated 65 V stepper driver, 5 A full scale / 3.5 A RMS bottom-pad package, 100 mohm high plus low side at 25 C, step/direction with pin-set current and microstepping"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "high-current",
+  "thermal",
+  "motor-drive",
+  "emi-source"
+ ],
+ "distinct_because": "Three 4 A stepper drives share one bus whose supply latches off only about 7 V above nominal, so braking energy and heat dominate.",
+ "size_class": "M",
+ "est_parts": 80,
+ "est_layers": 2,
+ "voltages": "48 V in; gate-drive and logic rails; 3.3/5 V control inputs",
+ "max_current_A": 7.3,
+ "named_parts": [],
+ "good_design_must": [
+  "Bus capacitance plus an active clamp hold 48 V below about 55 V for 2 J, with a clamp resistor rated for the pulse",
+  "Driver and MOSFET voltage ratings leave margin over the clamp level",
+  "Transistor (external or integrated) and any sense-resistor loss calculated at 2.83 A RMS per phase and spread into copper, with fan or plate path",
+  "Kelvin connections to any external sense resistors, and local bypassing for each bridge",
+  "Latched fault shuts down all axes, with per-axis cause indication and manual reset",
+  "Enable inputs default to off when disconnected; step inputs accept 3.3 and 5 V",
+  "Current and microstep settings per axis work stand-alone, including any small MCU needed to configure drivers"
+ ],
+ "traps": [
+  "Trusting the power supply to absorb braking energy",
+  "Choosing a driver with SPI-only settings and providing nothing to load them",
+  "Clamp threshold overlapping the normal supply adjustment range",
+  "Fault shutdown that frees the motors but leaves the clamp unpowered"
+ ],
+ "length_band": "terse",
+ "idea_id": "easy-motor-steppers-20",
+ "left_open": [
+  "integrated drivers or controllers with external MOSFETs",
+  "setting by switches, potentiometers or small MCU",
+  "clamp design",
+  "board size and connector type",
+  "input isolation",
+  "layer count if two will not cool it"
+ ],
+ "arithmetic": [
+  "4 A peak = 2.83 A RMS per phase, squared 8 A2",
+  "Per axis: 2 phases x 2 FETs x 8 x 45 mohm hot = 1.4 W; sense 2 x 8 x 50 mohm = 0.8 W; switching and gate drive about 1-2 W; roughly 3.5-4.5 W, 11-14 W for three",
+  "Rotor 480 g cm2 at 1200 rpm: 0.38 J; allowing for screws and three axes, 2 J is a conservative estimate",
+  "1000 uF from 48 to 54 V absorbs 0.5 x 1e-3 x (2916 - 2304) = 0.31 J; 2 J alone would need about 6500 uF, so a clamp or much more capacitance is needed",
+  "350 W / 48 V = 7.3 A supply limit",
+  "200 kHz at 16 microsteps (3200/rev) = 3750 rpm, ample",
+  "Integrated alternative: 2 phases x 8 A2 x about 150 mohm hot = 2.4 W, plus 1-2 W switching: 3.4-4.4 W per axis, 10-13 W for three"
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "slug": "castellated-a7-linux-module",
+ "title": "Solder-down Cortex-A7 Linux module for two-layer carriers",
+ "domain": "linux-mcu",
+ "idea_id": "linux-mcu-18",
+ "length_band": "long",
+ "summary": "Solder-down i.MX 6ULL module with DDR3L, eMMC, PHY and power, pinned out so that the carrier can be two layers.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://jaycarlson.net/embedded-linux/",
+   "what": "i.MX 6ULx rails and sequence, 0.8 mm BGA, DDR3L point-to-point routing, ODT on data lines, serial adapter back-powering that upset start-up on one reviewed processor"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "Castellated hole at least 0.5 mm, at least 0.5 mm hole to hole, board 0.6 mm or thicker"
+  }
+ ],
+ "challenges": [
+  "castellated-module",
+  "ddr",
+  "fpga-bga",
+  "usb-hs",
+  "ethernet",
+  "thermal"
+ ],
+ "distinct_because": "The pin order, returns and heat path of a half-hole edge are the product, while a DDR system must be decoupled and assembled from one side only.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 6,
+ "voltages": "5 V in; 3.3 V, 1.35 V, PHY and SoC internal rails",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "NXP i.MX 6ULL (14 x 14 mm, 0.8 mm)"
+ ],
+ "good_design_must": [
+  "No parts on the underside",
+  "Ground positions adjacent to pixel clock, USB pairs and Ethernet pairs",
+  "Functions grouped along edges so a two-layer carrier routes without crossings",
+  "Rails sequenced as the SoC data sheet requires (always-on supply first, 3.3 V before the core input) and a supervisor-controlled reset with brown-out handling",
+  "Single-side decoupling placed around SoC and DRAM with low-inductance plane connection",
+  "DDR3L address/command impedance and length control, with termination decided deliberately",
+  "Carrier 3.3 V output sequenced and I/O backfeed limited",
+  "USB device-mode boot and boot-mode selection reachable from the carrier",
+  "Half-hole geometry within the board maker's limits and copper balanced for reflow"
+ ],
+ "traps": [
+  "Planning decoupling under the BGA",
+  "Pins saved by omitting grounds",
+  "1.0 mm pitch with holes over 0.5 mm, below the manufacturing gap",
+  "Heat pad with no matching carrier copper stated",
+  "Uncorrected package pin-mux conflicts between eMMC, SD and display"
+ ],
+ "left_open": [
+  "power architecture",
+  "position count and pitch",
+  "pin order",
+  "underside pads",
+  "shared functions",
+  "PHY and memories",
+  "clock backup supply pin",
+  "backlight PWM allocation"
+ ],
+ "arithmetic": [
+  "About 95 signal and power functions plus about 20 grounds = about 115 positions; 40 mm side at 1.0 mm gives about 37 per side, 148 in all; at 1.27 mm about 116",
+  "1.0 mm pitch less 0.5 mm hole = 0.5 mm, exactly the published minimum",
+  "Package area 196 + about 112 (DRAM) + about 150 (eMMC) = 458 mm2 of 1600 mm2 before PHY, converters, inductors and edge keep-out",
+  "3 W peak + 3.3 V x 0.5 A = 4.65 W; at about 90 % on the carrier share about 4.85 W, 0.97 A at 5 V, about 1.1 A at 4.5 V",
+  "SoC stock at JLCPCB 4325 and 4 Gbit x16 DDR3L about 3000 when checked",
+  "SoC has about 106 usable I/O; display 22, eMMC 11, SD 7, UARTs 10, I2C 4, SPI 4, CAN 2, I2S 5, Ethernet 12, JTAG 6, GPIO 8, USB control 4 = about 95: fits, but tight"
+ ]
+}

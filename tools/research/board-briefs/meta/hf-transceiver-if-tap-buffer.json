@@ -1,0 +1,66 @@
+{
+ "slug": "hf-transceiver-if-tap-buffer",
+ "title": "IF tap buffer to hide inside an older HF transceiver",
+ "domain": "sdr-receivers",
+ "idea_id": "sdr-receivers-19",
+ "length_band": "terse",
+ "summary": "Tiny high-impedance, high-reverse-isolation buffer that taps a transceiver's first IF and drives an external SDR over 50 ohm coax.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.rtl-sdr.com/tag/panadapter/",
+   "what": "users connecting an SDR to a receiver IF through a bare 10 pF capacitor (451 kHz case), and an internal IF tap amplifier board for a modern rig"
+  },
+  {
+   "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+   "what": "minimum board and castellation dimensions"
+  }
+ ],
+ "challenges": [
+  "high-impedance",
+  "rf-hf",
+  "low-noise-analog",
+  "emi-sensitive",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "The figure of merit is what the board does not do to its source: picofarads of load and 70 dB of reverse isolation on 300 mm2, with the output ground separated from the chassis.",
+ "size_class": "S",
+ "est_parts": 32,
+ "est_layers": 2,
+ "voltages": "8-13.8 V in; one filtered internal rail",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Input device and coupling giving 2 pF or less in total, counting pad and wire-land capacitance, with a high-value bias path",
+  "Damping so a follower's capacitive load does not reflect negative resistance into a tuned IF node",
+  "At least two unilateral stages or a cascode between coax and tap to reach 70 dB at 75 MHz, with the supply filtered between stages",
+  "Output source impedance about 50 ohm with enough standing current for +13 dBm OIP3",
+  "RF-coupled or transformer-coupled output that breaks the low-frequency ground path yet works from 450 kHz to 75 MHz",
+  "Input limiting that adds negligible capacitance",
+  "Input and output pads at opposite ends",
+  "Low-dropout regulation or filtering that still works at 8 V"
+ ],
+ "traps": [
+  "An ESD diode or wide input land that alone exceeds 2 pF",
+  "A source follower directly driving a capacitive load, which can make the IF oscillate",
+  "Reverse leakage through the shared supply rail instead of through the transistors",
+  "Tying coax shield straight to chassis ground, making the USB hum loop"
+ ],
+ "left_open": [
+  "device types and stage count",
+  "transformer or capacitive ground break",
+  "whether a shield can is used within 6 mm",
+  "supply regulation",
+  "coax type"
+ ],
+ "arithmetic": [
+  "70 dB back into 1 kohm at 75 MHz: total stray coax-to-tap capacitance must stay below about 0.7 fF if driven directly (1/(2*pi*75e6*3.16e6 ohm)), so input and output need real separation or a screen, not only two stages",
+  "2 pF at 73 MHz is 1.09 kohm; at 75 MHz 1.06 kohm, so 10 kohm parallel means input Q of about 9",
+  "30 mV RMS into 50 ohm = -17.4 dBm per tone; 60 dB down needs OIP3 = -17.4 + 30 = +12.6 dBm",
+  "13.8 V x 30 mA = 0.41 W on 300 mm2 at 60 C ambient: acceptable, but check junction rise",
+  "5 nV/rtHz in 2.4 kHz = 0.25 uV RMS",
+  "450 kHz to 75 MHz is a 167:1 range; a 30 kHz-125 MHz 1:1 transformer (ADT1-6T class, 7.9 x 5.6 mm) exists but takes 15 % of the area",
+  "MMBFJ310 shows 17715 in stock at JLCPCB; about 5 pF, so it needs series capacitance or bootstrapping",
+  "Unity into 50 ohm from a 50 ohm output needs a gain of 2 inside: two 60 mV RMS tones peak at 170 mV, 1.7 mA into 100 ohm, within the 30 mA supply"
+ ]
+}

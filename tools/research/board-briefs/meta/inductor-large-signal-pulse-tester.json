@@ -1,0 +1,68 @@
+{
+ "slug": "inductor-large-signal-pulse-tester",
+ "title": "Pulse tester for power inductors: saturation and real core loss",
+ "domain": "gap-power-dense",
+ "idea_id": "gap-power-dense-14",
+ "length_band": "long",
+ "summary": "Bench pulser that drives power inductors with up to 200 V, 60 A, 500 kHz bursts and captures matched voltage and current for saturation and core-loss measurement.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.psma.com/sites/default/files/uploads/node/8200/IS24_3%20Triple%20Pulse%20Core%20Loss%20Testing.pdf",
+   "what": "Triple pulse procedure: bias pulse, stabilising pulses, target cycle; 100-500 us; device drops give asymmetric voltage (97/-104 V) and 11 % loss change when compensated; probe phase and offset errors; half and full bridge circuits"
+  }
+ ],
+ "challenges": [
+  "gate-drive",
+  "high-current",
+  "high-speed-adc",
+  "fast-pulse",
+  "mixed-signal",
+  "safety-interlock"
+ ],
+ "distinct_because": "Sub-nanosecond matching of voltage and current channels beside a 200 V bridge that must survive its load turning into a short.",
+ "size_class": "L",
+ "est_parts": 280,
+ "est_layers": 6,
+ "voltages": "24 V in; 10-200 V bank; gate-drive, 5 V, 3.3 V and FPGA rails",
+ "max_current_A": 150,
+ "named_parts": [],
+ "good_design_must": [
+  "Bank of roughly 480 uF or more at 200 V with low-inductance ceramic/film close to the bridge",
+  "Hardware over-current path from sensor to gate-off within about 300 ns, independent of firmware, tolerant of a shorted DUT at 200 V",
+  "Freewheel or recirculation path for 60 A at every shutdown state, including lid open",
+  "Simultaneous sampling of V and I at about 50 MS/s or more with matched filters and 200 ps residual skew after calibration",
+  "Low-inductance (or compensated) current sensing with bandwidth of tens of MHz",
+  "Kelvin sense inputs, differential, surviving the full bank voltage and fast common-mode",
+  "Fail-safe discharge under 50 V in 2 s on lid open, passive bleed, bank-driven lamp",
+  "USB isolation, with memory for the whole burst",
+  "Volt-second trim with 2 ns or finer edge placement"
+ ],
+ "traps": [
+  "Ordinary leaded shunt: 1 nH with 1 mohm is a 1 us time constant",
+  "Driver blanking time longer than the time a saturated core takes to reach destructive current",
+  "Different anti-alias filters or amplifier delays in the two channels",
+  "Lid switch acting only through firmware",
+  "Bleed resistor so weak that the bank stays live for minutes"
+ ],
+ "left_open": [
+  "Bridge arrangement (a split-bank half bridge would need a 400 V bank to put 200 V on the part)",
+  "Switch technology",
+  "Current sensor",
+  "Sample rate, resolution and memory",
+  "Charger topology",
+  "Discharge circuit",
+  "FPGA or not"
+ ],
+ "arithmetic": [
+  "0.5*1 mH*60^2 = 1.8 J; 0.5*C*(200^2-180^2)=1.8 J gives C = 474 uF; stored 9.5 J at 200 V",
+  "1 mH, 200 V sagging to about 180 V: 60 A in about 315 us, inside 400 us",
+  "1 ns at 500 kHz = 0.18 deg = 3.14 mrad; times Q 100 = 31 % loss error; 200 ps at Q 50 = 3.1 %",
+  "0.5 uH at 50 V = 100 A/us; 300 ns adds 30 A",
+  "1 us half cycle at 500 kHz holds 50 samples at 50 MS/s",
+  "Loop closure: at Q 50 loss = 2*pi*0.5*L*(dI/2)^2/Q = 0.0157*L*dI^2; an edge error of 5 ns in a 1 us half cycle (10 ns steps) with DC level = dI leaves 0.005*L*dI^2 open, 32 % of the loss; 1 ns (2 ns steps) leaves 6 %",
+  "Record 400 us x 125 MS/s x 2 ch x 2 B = 200 kB, 0.2 s at 1 MB/s USB",
+  "Charger 30 W refills 9.5 J in 0.32 s; 24 V x 3 A = 72 W available",
+  "9.5 J bled 200 to 50 V in 2 s: RC = 1.44 s, R = 3 kohm at 480 uF, 13 W initial peak"
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "summary": "Discrete-logic controller for the red/green tractive-system light, with two isolated 60 V detectors, contactor plausibility latch and LED drivers.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://formulastudent.de/fileadmin/user_upload/all/2024/rules/FS-Rules_2024_v1.1.pdf",
+   "what": "EV 4.10 light behaviour, independence and latching; table 5 spacings; T 11.9 cable faults"
+  },
+  {
+   "url": "https://johnthatfield.github.io/projects/tsal/",
+   "what": "600 mA LEDs, 11-14.6 V supply, LEDs only on the hoop, switching drivers"
+  },
+  {
+   "url": "https://www.eurocircuits.com/student-projects/hydriven-hydrogen-racing-under-control/",
+   "what": "team redesigning its light after stricter enforcement"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "isolation-signal",
+  "safety-interlock",
+  "creepage",
+  "led-high-power"
+ ],
+ "distinct_because": "Two independent isolated threshold detectors on a 588 V bus feed fail-dark discrete logic, where a broken wire mimics the safe state.",
+ "size_class": "M",
+ "est_parts": 115,
+ "est_layers": 4,
+ "voltages": "up to 588 V DC sensed; 11-14.6 V supply; isolated sense supplies",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Use separate dividers, references, isolators and logic for the red and green detectors",
+  "Meet 12.7 / 9.5 / 4.0 mm TS-LV spacing including under isolators, transformers and optocouplers, with areas marked",
+  "Protect the sense inputs against busbar fault current and rate divider chains for 588 V",
+  "Delay the plausibility check through contactor travel, precharge and discharge, then latch until power cycle",
+  "Power up the latch in a defined state",
+  "Make loss of the green detector's isolated supply or signal turn green off",
+  "Drive 600 mA into 4.5-6.5 V over 3 m with open and short tolerance",
+  "Use no MCU, CPLD or other programmable logic"
+ ],
+ "traps": [
+  "An 8 mm wide-body isolator does not meet 12.7 mm bare-surface spacing",
+  "Green detector whose dead HV side reads as 'no voltage'",
+  "Latch trips on every normal precharge or while the bus discharges",
+  "Shared reference or isolated supply breaks independence"
+ ],
+ "left_open": [
+  "how the high-voltage side is powered",
+  "slot, coating or bare spacing",
+  "isolator type",
+  "LED driver topology",
+  "timing method",
+  "board size and connectors"
+ ],
+ "arithmetic": [
+  "588 V = 140 cells x 4.2 V; half nominal (about 252 V) exceeds 60 V, so 60 V is the limit that applies",
+  "55-60 V window is 57.5 V +/-4.3 %, under 1 % of the 588 V full scale",
+  "Green 6.5 V x 0.6 A = 3.9 W; red 4.5 V x 0.6 A x 50 % = 1.35 W average, 2.7 W peak",
+  "Both lights at 85 % efficiency and 11 V: 6.6 W / 0.85 / 11 = 0.71 A peak, plus 0.1 A dashboard lamp",
+  "11 V minimum supply leaves 4.5 V above the 6.5 V green string for a step-down driver"
+ ],
+ "slug": "hardwired-hv-status-light-controller",
+ "title": "Hard-wired red/green high-voltage light controller for an electric race car",
+ "domain": "src-student-teams",
+ "idea_id": "src-student-teams-02",
+ "length_band": "short"
+}

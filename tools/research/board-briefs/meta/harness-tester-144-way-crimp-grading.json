@@ -1,0 +1,71 @@
+{
+ "slug": "harness-tester-144-way-crimp-grading",
+ "title": "Cable tester for 144-wire harnesses that also spots bad crimps",
+ "domain": "backplanes-interconnect",
+ "summary": "288-point low-voltage harness tester that learns a good cable, finds opens, shorts and swaps, and detects 20 mohm of added joint resistance on low-resistance wires through a solid-state switch matrix.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://forum.arduino.cc/t/purpose-built-cable-tester/1037218",
+   "what": "request for a learn-and-compare tester for cables with up to 150 pins per end; same-connector shorts raised as a complication"
+  },
+  {
+   "url": "https://forum.arduino.cc/t/wiring-testing-tool/182523",
+   "what": "thread on testing many-wire cables with shift registers"
+  },
+  {
+   "url": "https://cableeye.com/cable-testers/testers.html",
+   "what": "commercial testers from 128 points up; resistance thresholds, diodes and embedded resistors; hipot is a separate series"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "dense-connector-pinout",
+  "precision-adc",
+  "surge-esd",
+  "microvolt"
+ ],
+ "distinct_because": "Every one of 288 points must be driven, sunk and sensed independently, with a 200 uV measurement made through switches a hundred times more resistive than the fault.",
+ "size_class": "XL",
+ "est_parts": 380,
+ "est_layers": 6,
+ "voltages": "12 V in; 5 V or lower test compliance; 3.3 V logic",
+ "max_current_A": 1,
+ "named_parts": [],
+ "good_design_must": [
+  "Separate current-carrying and voltage-sensing paths for resistance, joined no earlier than the adapter connector, so switch resistance cancels",
+  "Any point can be source, sink or sense, including two points on the same end",
+  "Hardware limits on drive current so any short pattern is harmless, with all switches off at power-up and reset",
+  "Fault limit follows the learned wire: 20 mohm below 0.5 ohm, about 5 % above, with copper temperature drift allowed for",
+  "Offset and thermal EMF removed, for example by current reversal or a zero reading",
+  "Low-leakage, low-capacitance ESD protection on all 288 points, with leakage summed on the shared bus compatible with a 50 kohm threshold",
+  "Test current within the continuous rating of the chosen switches",
+  "Adapter connectors rated for thousands of matings, with ordered pinout and spare contacts for return and adapter identification",
+  "Scan and settling budget shown to fit in 5 s"
+ ],
+ "traps": [
+  "Two-wire measurement through the multiplexers",
+  "Push-pull drivers that contend through a shorted harness",
+  "ADC reads diode or parallel paths as joint resistance because the other points are left undefined",
+  "Reset state turns on several switches at once"
+ ],
+ "left_open": [
+  "switch topology and switches per point",
+  "test current",
+  "adapter connector and pinout",
+  "ADC and current source",
+  "MCU",
+  "board size and layers"
+ ],
+ "arithmetic": [
+  "20 mohm x 10 mA = 200 uV; 5 mohm = 50 uV; at 100 mA the 20 mohm drop is 2 mV but exceeds the 30 mA class rating of many low-ohm analog switches",
+  "2 ohm wire x 10 mA = 20 mV full scale; 50 uV in 20 mV is 1 in 400, easy for a delta-sigma ADC after gain",
+  "10 m of 24 AWG (about 84 mohm/m) = 0.84 ohm; 2 ohm covers finer wire",
+  "Time: 288 points x 5 ms isolation scan = 1.4 s, plus 144 wires x 2 polarities x 8 ms = 2.3 s; 3.7 s total",
+  "288 force plus 288 sense switches = 576; 72 octal switches, or fewer with 16:1 or 32:1 multiplexers",
+  "50 kohm at 5 V is 100 uA, well above bus leakage of 288 x some nA",
+  "Copper drifts 0.39 %/K: 10 K moves a 0.5 ohm wire 20 mohm and a 2 ohm wire 79 mohm, so a fixed 20 mohm limit is only meaningful on low-resistance wires; 5 % of 2 ohm = 100 mohm"
+ ],
+ "length_band": "medium",
+ "idea_id": "backplanes-interconnect-01"
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "washing-machine-motor-lathe-drive",
+ "title": "Speed drive for a reused washing machine motor, 1.5 kW",
+ "domain": "mains-offline",
+ "summary": "Mains-rectified chopper drive for salvaged universal motors with tacho speed loop, independent overspeed trip and interlocked reversing.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Universal_motor",
+   "what": "opened: no theoretical top speed, series-field behaviour, reversal by swapping field against armature, efficiency"
+  },
+  {
+   "url": "https://www.onsemi.com/download/data-sheet/pdf/tda1085c-d.pdf",
+   "what": "opened: washing-machine speed controller; tacho voltage proportional to speed, 8-pole tacho gives 30 V p-p at 6000 rpm, open-tacho sensing, 15000 rpm maximum"
+  },
+  {
+   "url": "https://sound-au.com/articles/motors.htm",
+   "what": "opened: series-wound motors run equally well on AC or DC"
+  }
+ ],
+ "challenges": [
+  "mains-isolation",
+  "high-voltage",
+  "motor-drive",
+  "safety-interlock",
+  "gate-drive",
+  "emi-source"
+ ],
+ "distinct_because": "The feedback sensor's failure mode is runaway, so sensing, overspeed and disconnection need independent paths beside a hard-switched arcing load.",
+ "size_class": "M",
+ "est_parts": 120,
+ "est_layers": 2,
+ "voltages": "230 V AC; about 325 V bus (358 V at high line); isolated panel supply, gate and logic rails",
+ "max_current_A": 11,
+ "named_parts": [],
+ "good_design_must": [
+  "Freewheel diode across the motor rated for the full current and fast enough for the chosen frequency",
+  "Reinforced creepage/clearance and rated isolators between mains-referenced circuitry and the panel",
+  "Tacho treated as mains-referenced or separately isolated, with input clamping for 60 V p-p and more, and filtering or blanking that still passes 800 Hz",
+  "Tacho continuity checked with a bias so that broken wire, short and stall are recognised",
+  "Overspeed trip in separate hardware, set between 12,000 and 15,000 rpm, that opens a relay or contactor able to stop the motor with the main switch shorted: rated to break DC at bus voltage and motor current, or placed on the AC side with the bus charge accounted for",
+  "Emergency stop acts on that disconnect directly and it does not re-close by itself",
+  "Reversing contacts are interlocked and switched only at zero speed and current",
+  "Inrush limiting, fuse, surge suppressor, EMI filter and bleeder for the bus"
+ ],
+ "traps": [
+  "Using pulse absence alone as tacho-loss detection, so a stalled start and a broken wire look alike and the drive pushes to full duty",
+  "Making the overspeed trip depend on the same comparator or MCU timer as the loop",
+  "Relying on the switch to stop the motor when it has failed short",
+  "Running the panel pot directly from the mains-referenced controller",
+  "Disconnecting with a relay rated only for 250 V AC, which can hold an arc when opened on 325 V DC into an inductive motor"
+ ],
+ "length_band": "medium",
+ "idea_id": "mains-offline-13",
+ "left_open": [
+  "processor",
+  "IGBT or MOSFET, and the chopper arrangement",
+  "isolation boundary placement",
+  "bus capacitance and inrush method",
+  "reversing by relay or bridge",
+  "current sensing",
+  "exact overspeed trip point",
+  "board and box size"
+ ],
+ "arithmetic": [
+  "1500 W / 230 V = 6.5 A at unity power factor; at 0.6 with a capacitor-input rectifier 10.9 A rms, below 16 A",
+  "Average bus current 1500/300 = 5 A; 60 V ripple over 7 ms needs about 580 uF",
+  "Tacho 30 V p-p at 6000 rpm: 300 rpm gives 1.5 V, 12000 rpm gives 60 V; 4 cycles/rev gives 20 Hz, 400 Hz and 800 Hz",
+  "At 300 rpm one tacho cycle is 50 ms, so 200 ms detection allows four missed cycles",
+  "580 uF to below 50 V from 358 V in 10 s: tau = 10/ln(7.2) = 5.1 s, R = 8.7 kohm, about 15 W continuous at 358 V, so a switched discharge or an indicator is sensible",
+  "Estimated losses at 18 kHz: switch 20 W, diode 8 W, bridge 9 W, so chassis heat sinking is needed",
+  "Bus energy with AC side open: 0.5 x 580 uF x 358^2 = 37 J"
+ ]
+}

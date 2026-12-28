@@ -1,0 +1,64 @@
+{
+ "slug": "supply-dropout-box-brownout-hunter",
+ "title": "Dropout box: interrupt a product's supply a thousand times",
+ "domain": "easy-power-system",
+ "summary": "Bench box that interrupts a 5-30 V, 5 A supply for a precise 100 us to 2 s, by open cut or by pull-down, singly or repeatedly, under knob or USB control.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.pololu.com/product/2813",
+   "what": "MOSFET power switch notes: interrupting large currents gives positive spikes at the input and negative at the output from lead inductance; TVS, diode and capacitor measures"
+  }
+ ],
+ "challenges": [
+  "fast-pulse",
+  "high-current",
+  "inductive-load",
+  "surge-esd",
+  "thermal"
+ ],
+ "distinct_because": "The output must be both released and actively discharged at a timed instant, so the pull-down device handles repeated half-joule pulses and must never overlap the series switch.",
+ "size_class": "M",
+ "est_parts": 70,
+ "est_layers": 2,
+ "voltages": "5-30 V in; 3.3 V logic",
+ "max_current_A": 20,
+ "named_parts": [],
+ "good_design_must": [
+  "High-side series switch that blocks both the supply and back-feed, with the ground path unbroken",
+  "Series resistance under 20 mohm in total and gate drive that works at 5 V input",
+  "Pull-down limited to roughly 6-25 A (constant current at the low end, a plain resistor at the high end) with its MOSFET or resistor checked against pulse energy and safe operating area, not only average watts",
+  "Hardware interlock and dead time so the series switch and pull-down cannot conduct together",
+  "Clamps for lead inductance on the input side and negative swing on the output side",
+  "Own supply fed before the switch with hold-up, tolerant of 30 V plus spikes and of reversal",
+  "Switch survives charging 1000 uF at 30 V on every return",
+  "Dropout length from a hardware timer; trigger derived from the real output or gate edge",
+  "Gate defaults off and pull-down defaults released during reset; repetition limited by energy or temperature"
+ ],
+ "traps": [
+  "Low-side switching is bypassed through the USB debugger ground",
+  "Pull-down MOSFET chosen by on-resistance fails its linear-mode pulse limit",
+  "Expecting 100 us short dips to reach zero with 1000 uF attached",
+  "Slow gate drive makes the 100 us figure meaningless"
+ ],
+ "length_band": "short",
+ "idea_id": "easy-power-system-24",
+ "left_open": [
+  "microcontroller and display",
+  "pull-down as resistor, current sink or both",
+  "rate limiting policy",
+  "handling of recharge inrush",
+  "USB isolation",
+  "enclosure and board size"
+ ],
+ "arithmetic": [
+  "0.5 x 1000 uF x 30 V^2 = 0.45 J; x 10/s = 4.5 W",
+  "1000 uF x 29 V / 5 ms = 5.8 A minimum constant pull-down; 10 A gives 2.9 ms",
+  "A plain resistor needs 5 ms / (1000 uF x ln 30) = 1.47 ohm or less, so at least 20 A at the start",
+  "Recharging 1000 uF to 30 V can put up to another 0.45 J in the series switch if it limits the inrush: 9 W total at 10/s for short, 4.5 W of it in the switch",
+  "10 A at 30 V is 300 W peak at the start of the pulse",
+  "100 mV at 5 A = 20 mohm, 0.5 W",
+  "Two 1 m leads about 1-2 uH: 0.5 x 2 uH x 25 A^2 = 25 uJ per cut, small, but 5 A in 0.5 us gives about 20 V of spike",
+  "5 us on 100 us is 5%; 1% applies above 500 us"
+ ]
+}

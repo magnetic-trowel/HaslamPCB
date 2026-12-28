@@ -1,0 +1,68 @@
+{
+ "slug": "qwiic-hub-switched-branches",
+ "title": "Qwiic hub that can cut off a misbehaving sensor",
+ "domain": "easy-small-hosts",
+ "size_class": "M",
+ "length_band": "short",
+ "idea_id": "easy-small-hosts-02",
+ "est_layers": 2,
+ "summary": "One-in five-out Qwiic hub with per-branch bus isolation, switched and limited 3.3 V, and automatic release of a hung branch.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://www.sparkfun.com/qwiic",
+   "what": "Qwiic is 3.3 V, 4-pin; very conservative maximum of 226 mA per cable"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+   "what": "I2C switch with reset input to recover from a stuck downstream bus; power-on reset deselects all channels"
+  },
+  {
+   "url": "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout?view=all",
+   "what": "addresses 0x70-0x77, 1.8-5 V levels, downstream channels need their own pull-ups"
+  }
+ ],
+ "challenges": [
+  "hot-swap",
+  "level-shifting",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "The fault to survive is a hung bus on the selected branch, which also cuts the host off from the hub, combined with true power-off despite pull-ups.",
+ "est_parts": 55,
+ "voltages": "5 V USB-C in; 3.3 V branches; 3.3 V host bus",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "Qwiic (4-pin 1 mm JST SH style) connectors",
+  "USB-C power input"
+ ],
+ "good_design_must": [
+  "Branch pull-ups fed from the switched branch supply, and the bus switch opened before or with power-off",
+  "Branch supply discharged to under 0.3 V when off",
+  "Autonomous stuck-low timeout between about 150 ms and 500 ms that disconnects the selected branch without the host",
+  "Per-branch current limit just above 200 mA with fault readback, one shorted branch not dipping the shared 3.3 V",
+  "3.3 V converter good for at least 1 A plus limit margin, sized for heat",
+  "No back-feed between host 3.3 V and hub 3.3 V, including through bus pull-ups when one side is off",
+  "USB-C CC pull-downs fitted",
+  "Selectable address and a power-on state that is defined"
+ ],
+ "traps": [
+  "Relying on a mux command to drop the hung branch when that branch is blocking the command",
+  "Pull-ups on an always-on rail feeding the unpowered sensor",
+  "A linear regulator from 5 V at 1 A burning 1.7 W",
+  "Tying host 3.3 V to the hub 3.3 V"
+ ],
+ "left_open": [
+  "mux and logic versus microcontroller",
+  "limiter type and trip behaviour",
+  "converter",
+  "address method",
+  "board outline",
+  "what identifies the host as absent"
+ ],
+ "arithmetic": [
+  "5 x 200 mA = 1.0 A at 3.3 V = 3.3 W; at 90 % about 3.7 W or 0.73 A from 5 V, within a normal 1 A or larger charger",
+  "Linear alternative: 1.7 V x 1 A = 1.7 W",
+  "1 A is over four times the 226 mA conservative cable figure",
+  "150 ms legitimate clock hold is an engineering estimate for slow sensors; 500 ms gives over 3x margin"
+ ]
+}

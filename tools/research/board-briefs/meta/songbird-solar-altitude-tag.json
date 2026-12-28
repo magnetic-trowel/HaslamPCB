@@ -1,0 +1,85 @@
+{
+ "slug": "songbird-solar-altitude-tag",
+ "title": "One-gram solar radio tag that reports a songbird's altitude",
+ "domain": "gap-tiny-dense",
+ "idea_id": "gap-tiny-dense-01",
+ "length_band": "short",
+ "summary": "1 g solar-charged 434 MHz bird tag that beeps ID and air pressure through the night and restarts itself after running flat.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://community.motus.org/t/radiojay-open-source-tag-development-motus-gps/940",
+   "what": "the need: 1 g altimeter tags for existing stations, cost, cost complaint about $200 tags"
+  },
+  {
+   "url": "https://radiojay.org/tags/radiojay-a2/",
+   "what": "measured energy per packet and per pressure reading, 0.16 g LTO cell of 6 J, 4 mW solar cell, weight"
+  },
+  {
+   "url": "https://radiojay.org/tags/radiojay-a1/",
+   "what": "start-up lock-up near 1.7 V in which the drain exceeds the harvest"
+  },
+  {
+   "url": "https://radiojay.org/whitepapers/ultra-lightweight-gps-tags/",
+   "what": "weight breakdown and battery pulse-current limits"
+  },
+  {
+   "url": "https://radiojay.org/whitepapers/extending-motus-protocol/",
+   "what": "434.0 MHz, 25 kbit/s, 25 kHz deviation, packet lengths"
+  },
+  {
+   "url": "https://arxiv.org/pdf/2206.06171.pdf",
+   "what": "0.4 mm boards, reservoir capacitor practice and antenna notes in a fielded tag family"
+  }
+ ],
+ "challenges": [
+  "rf-subghz",
+  "energy-harvesting",
+  "battery-ultra-low-power",
+  "mechanical-constraint",
+  "harsh-environment",
+  "sensor-placement"
+ ],
+ "distinct_because": "Grams are the budget: the board is structure, counterpoise and solar-cell carrier at once, and the power path must recover from dead flat on microwatts.",
+ "size_class": "S",
+ "est_parts": 35,
+ "est_layers": 2,
+ "voltages": "1.8-2.8 V LTO cell; solar cell voltage per cell chosen",
+ "max_current_A": 0.03,
+ "named_parts": [],
+ "good_design_must": [
+  "Weighed parts list showing the total at or below 1.0 g with copper and solder counted",
+  "Load held fully off by a low-leakage undervoltage switch with hysteresis until enough energy is stored",
+  "Overcharge limit suited to the 2.8 V LTO cell",
+  "Local capacitance or cell capability shown to hold the rail up through a 20-30 mA, 5 ms burst when cold",
+  "Antenna matching network with spare positions and a way to measure it",
+  "Crystal or TCXO good enough for 25 kHz deviation FSK over -20 to 45 C",
+  "Sleep current of a few microamps including harvester quiescent and sensor",
+  "Pressure port clear of coating, shaded from light and away from the solar cell's heating"
+ ],
+ "traps": [
+  "Counting only the average current and letting the cold cell sag in the burst",
+  "Harvester that needs a cold-start power the dawn light cannot give",
+  "Copper under the antenna feed or solar cell metal detuning the wire",
+  "Thick connectors or shield cans that consume the weight budget"
+ ],
+ "left_open": [
+  "radio SoC",
+  "harvester IC or direct charging",
+  "single- or double-sided assembly",
+  "reservoir capacitor",
+  "dimming the beep rate when the cell is low",
+  "programming pad arrangement",
+  "solar cell attachment"
+ ],
+ "arithmetic": [
+  "11-byte packet at +10 dBm 248 uJ + pressure 80 uJ + wake 10 uJ = 338 uJ per 10 s = 34 uW; sleep 0.6 J/day = 7 uW; total 41 uW",
+  "14 h x 41 uW = 2.1 J, inside the 3 J of a half-full 6 J cell",
+  "24 h need 3.5 J = 0.25 h at a perfect 4 mW; about 1.3 h full sun at the measured 6 J per 2-2.5 h rate",
+  "Bare 0.4 mm FR-4 at 1.9 g/cm3, 13 x 20 mm = 0.20 g; two sides of 35 um copper at half coverage 0.08 g; parts and solder about 0.24 g; sum 0.52 g",
+  "1.0 g is 3.3 % of a 30 g bird",
+  "About 16 bytes with preamble and sync at 25 kbit/s = 5.1 ms; 248 uJ / 5.1 ms = 49 mW, about 1200 times the average",
+  "1 m near sea level = 0.12 hPa, about 0.08 hPa at 4000 m",
+  "Radio at +10 dBm draws about 20-27 mA from 1.8-2.5 V against a cell rated about 16 mA, so the burst needs local storage: 10 mA short for 5 ms = 50 uC, 0.25 V on 200 uF"
+ ]
+}

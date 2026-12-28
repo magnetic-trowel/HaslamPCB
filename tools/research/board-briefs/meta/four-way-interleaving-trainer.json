@@ -1,0 +1,78 @@
+{
+ "slug": "four-way-interleaving-trainer",
+ "domain": "gap-converters-dsp",
+ "idea_id": "gap-converters-dsp-20",
+ "length_band": "long",
+ "summary": "Teaching digitizer with four discrete 10-bit 65 MS/s ADCs interleaved to 260 MS/s, with calibrated per-channel gain, offset and picosecond delay errors.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://arxiv.org/pdf/2603.24338",
+   "what": "Opened: offset gives fixed tones at multiples of the sub-ADC rate, gain replicates the spectrum, skew replicates a differentiated spectrum"
+  },
+  {
+   "url": "https://www.ee.ucla.edu/%7Ebrweb/papers/Conferences/BRCICC12.pdf",
+   "what": "Opened: sources of timing mismatch in the clock and sampling path and why it is the hardest to correct"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/adc10065.pdf",
+   "what": "Opened: 10-bit 65 MS/s, 68.4 mW, 400 MHz full-power bandwidth, 2 ps rms aperture jitter, aperture delay 1 ns typical"
+  }
+ ],
+ "challenges": [
+  "high-speed-adc",
+  "clock-jitter",
+  "mixed-signal",
+  "fpga-bga",
+  "matrix-routing",
+  "low-noise-analog"
+ ],
+ "distinct_because": "Four separate converters must be matched in time, bandwidth and gain well enough that errors injected on purpose dominate; existing teaching ADC boards compare architectures rather than interleave.",
+ "size_class": "L",
+ "est_parts": 240,
+ "est_layers": 6,
+ "voltages": "5 V USB-C in; about 3.3, 3.0 analog, 2.5, 1.1 V core",
+ "max_current_A": 1.0,
+ "named_parts": [
+  "ADC10065 (or similar)",
+  "Lattice ECP5"
+ ],
+ "good_design_must": [
+  "Low-jitter clock source and phase generation that does not pass through FPGA fabric or PLL, total added jitter near 1 ps rms",
+  "Per-channel delay trim with 1 ps or finer steps and enough range for ADC aperture spread, routing error and +/-100 ps of teaching range",
+  "Matched input branches (same parts, tight-tolerance RC, same geometry) so bandwidth differs little between channels",
+  "Driver and per-branch isolation that settle each sampling kick inside a 3.85 ns slot",
+  "ADC outputs damped or registered nearby, with return currents kept from the input network and clock",
+  "Record of 65,536 x 10 bits fits FPGA block RAM or an external memory",
+  "Input survives 24 dBm continuously, including termination dissipation",
+  "Trim settings held in non-volatile memory with low-drift trim DACs and reference"
+ ],
+ "traps": [
+  "Clock phases taken from the FPGA PLL, whose jitter sets the SNR at 100 MHz",
+  "Delay range only +/-100 ps, consumed by the unspecified aperture-delay spread",
+  "Treating RC bandwidth mismatch as trimmable delay",
+  "Test-tone oscillator left running and leaking into the input when deselected"
+ ],
+ "left_open": [
+  "four-phase clock method and trim element",
+  "where gain and offset are injected",
+  "splitter topology",
+  "full speed or high speed USB",
+  "supplies and layer count",
+  "full-scale value"
+ ],
+ "arithmetic": [
+  "4 x 65 = 260 MS/s, slot 3.846 ns",
+  "65,536 x 10 bit = 655 kbit; ECP5-25F has 1008 kbit block RAM",
+  "5 uploads/s x 131 kB (16-bit words) = 655 kB/s, near the top of practical full-speed USB, easy at high speed",
+  "One channel late by 10 ps at 100 MHz: 6.28 mrad, three images each 6.28e-3/4 = -56 dBc; 100 ps gives -36 dBc; the idea's -50 dBc for 10 ps at 50 MHz is total rms error, not a single spur",
+  "-60 dBc images at 100 MHz for random skew: 2 x 1e-3/(2 pi 1e8) = 3.2 ps rms",
+  "Jitter 2 ps (ADC) and 1 ps (clock) = 2.24 ps rms: 57.0 dB at 100 MHz; with 58.5 dB converter SNR about 54.7 dB, so 52 dB leaves 2.7 dB",
+  "Power estimate: ADCs 0.27 W, FPGA 0.8 W, clocks 0.6 W, driver 0.3 W, USB and trims 0.4 W, about 2.4 W before losses, under 5 W",
+  "10 Vpp into 50 ohm = 0.25 W, 24 dBm",
+  "Offset trim: 0.1 % step leaves 0.029 % FS rms, an fs/4 tone near -65 dBc with no margin; 0.05 % step gives about -71 dBc. ADC10065 own gain and offset error up to +/-1.9 % FS",
+  "Converter alone at 100 MHz: 58.5 dB with 2 ps (58.0 dB) = 55.2 dB, 3.0e-6 of the 6.3e-6 noise power allowed at 52 dB, about half"
+ ],
+ "notes": "ADC10065CIMTX showed 249 at JLCPCB on 2026-12-25 (64 needed for 16 boards); LFE5U-25F-7BG256I 728.",
+ "title": "Interleaved sampling trainer with adjustable mismatch"
+}

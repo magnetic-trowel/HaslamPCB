@@ -1,0 +1,83 @@
+{
+ "slug": "flip-dot-bus-panel-back-driver",
+ "title": "Driver board for the back of a salvaged 28 x 16 flip-dot panel",
+ "domain": "motor-stepper-dc",
+ "idea_id": "motor-stepper-dc-03",
+ "length_band": "short",
+ "audience": "hobbyist",
+ "summary": "Panel-back matrix driver for a bare 28 x 16 flip-dot panel: 28 bidirectional columns, 16 set and 16 reset rows, 24 V, RS-485 chain, hardware pulse limit.",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2023/03/03/a-close-look-at-how-flip-dot-displays-really-work/",
+   "what": "Opened: about 500 us at 24 V or 1 ms at 12 V, 60-70 ms flip time; the experimenter comments that about 400 mA is needed; coil bias magnet"
+  },
+  {
+   "url": "https://github.com/RobsyRocket/Lawo-28x16-Flip-Dot-Matrix-with-LED",
+   "what": "Opened, with schematic plot: 28 columns, 16 SET and 16 RESET lines, two diodes per dot, single onboard column driver"
+  },
+  {
+   "url": "https://leonkie.github.io/flip_dot_display",
+   "what": "Opened: another 28x16 driver build, 24 V pulses, shoot-through and floating driver input problems"
+  },
+  {
+   "url": "https://wiki.taktpraha.cz/projects/wfdd",
+   "what": "Opened: how original row and column drivers are split between boards"
+  },
+  {
+   "url": "https://flipdots.com/en/products-services/flip-dot-boards-xy5/",
+   "what": "Opened: new commercial panels run 24 V, RS-485 and 15 frames per second"
+  }
+ ],
+ "challenges": [
+  "matrix-routing",
+  "inductive-load",
+  "rs485-can",
+  "dense-connector-pinout",
+  "mechanical-constraint",
+  "fast-pulse"
+ ],
+ "distinct_because": "Sixty high-current matrix lines with bidirectional columns, a hardware limit on coil on-time, and pulsed load shared with data on a daisy chain.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 2,
+ "voltages": "20-28 V in; 5 V and/or 3.3 V logic",
+ "max_current_A": 6,
+ "named_parts": [],
+ "good_design_must": [
+  "28 columns that each source and sink the summed current of all dots fired together, with interlock or dead time",
+  "16 set and 16 reset row drivers of the correct opposite polarity",
+  "Undriven lines truly off, with flyback paths that do not steer current through unselected coils",
+  "Independent hardware timer or equivalent that removes coil power within 2 ms with the MCU stuck or in reset",
+  "Defined off state on all driver inputs at power-up and during programming",
+  "Local pulse reservoir plus limited charging current so chained panels do not sag",
+  "Enough dots in parallel for 15 frames/s with every dot changing in any mix of set and reset: about 8, since 4 can take 70 ms",
+  "RS-485 pass-through with switchable termination, and 24 V pass-through copper and connectors good for 6 A",
+  "Idle supply current under 10 mA including the 24 V converter"
+ ],
+ "traps": [
+  "Unipolar column drivers that cannot reverse the coil current",
+  "A watchdog reset as the only protection, leaving outputs latched in external registers",
+  "Column drivers sized for one coil when up to 16 share a column",
+  "Clamp diodes that create a sneak path and half-flip neighbours",
+  "Reversing a column with both of its switches briefly on, a dead short across 24 V"
+ ],
+ "left_open": [
+  "number of dots fired together",
+  "half-bridge ICs or discrete MOSFETs",
+  "hardware pulse limit method",
+  "reservoir size",
+  "MCU",
+  "layer count",
+  "programming access",
+  "RS-485 connector type",
+  "header spacing and pin order, which the customer will match"
+ ],
+ "arithmetic": [
+  "28 x 16 = 448 dots; 448 x 0.5 ms = 224 ms one at a time",
+  "15 fps = 66.7 ms per frame; 8 at a time needs 2-3 slots per column: 28 x 3 x 0.5 = 42 ms plus gaps; 4 at a time needs up to 5 slots, 70 ms, which misses the frame time in the worst case",
+  "8 x 0.4 A = 3.2 A pulse through one column",
+  "Upper bound energy 24 V x 0.4 A x 0.5 ms = 4.8 mJ per dot, 2.15 J per frame, 32 W at 15 fps = 1.35 A per panel; four panels 5.4 A, under 6 A",
+  "448 bits = 56 bytes; x 15 x 4 = 3360 B/s = 34 kbaud plus framing, under 115200",
+  "60 lines = 28 + 16 + 16"
+ ]
+}

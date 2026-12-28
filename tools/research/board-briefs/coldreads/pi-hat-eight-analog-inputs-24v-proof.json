@@ -1,0 +1,20 @@
+{
+ "slug": "pi-hat-eight-analog-inputs-24v-proof",
+ "sound": 4,
+ "clear": 4,
+ "open": 4,
+ "interest": 3,
+ "difficulty": 2,
+ "rank": 4,
+ "blocking_questions": [],
+ "fixed": [
+  "simplified: 4-20 mA mode and its switches dropped, which removes the shunt, the 2.3 W fault and the 5 V burden conflict",
+  "accuracy 0.2 % instead of 0.1 %, one reading a second instead of ten, one 0 V terminal per two channels so a single row fits between the holes",
+  "meta: drift, back-feed and terminal sums redone, EEPROM facts checked in the HAT+ specification"
+ ],
+ "left": [
+  "0.2 % at the worst corner uses most of the budget with 25 ppm/C resistors; typical parts do much better",
+  "easy once the divider ratio is chosen with the 24 V fault in mind"
+ ],
+ "keep": true
+}

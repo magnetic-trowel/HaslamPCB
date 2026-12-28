@@ -1,0 +1,74 @@
+{
+ "slug": "vienna-rectifier-5kw-split-bus",
+ "title": "5 kW three-phase rectifier with a clean input current",
+ "domain": "gap-power-dense",
+ "summary": "5 kW unidirectional three-level PFC rectifier from 400 V three-phase to a 700 V split bus with unequal half loads.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://www.ti.com/tool/TIDA-010257",
+   "what": "10 kW Vienna reference: 40 kHz, >98 % peak efficiency, <1.5 % THD"
+  },
+  {
+   "url": "https://www.ti.com/lit/pdf/tiducj0",
+   "what": "TIDM-1000: 400 V in, 700 V out, 2.4 kW, 50 kHz, measured THD 3.5 % at 1865 W and 7 % at 960 W"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Vienna_rectifier",
+   "what": "three-wire unidirectional topology, neutral-point control"
+  }
+ ],
+ "challenges": [
+  "power-pfc",
+  "high-voltage",
+  "mains-isolation",
+  "gate-drive",
+  "creepage",
+  "thermal"
+ ],
+ "distinct_because": "A three-level rectifier must actively balance a floating midpoint while one half carries an extra 500 W load.",
+ "size_class": "L",
+ "est_parts": 230,
+ "est_layers": 4,
+ "voltages": "360-440 V AC three-phase in; 700 V DC split; 24 V control",
+ "max_current_A": 12,
+ "named_parts": [],
+ "good_design_must": [
+  "Hold balance with 500 W on the lower half and the drive idle, by a balancing converter or equivalent, not by rectifier modulation alone",
+  "Use bidirectional switches rated about 600-650 V to the midpoint and rectifier diodes rated for the full bus (1200 V class if two-level position)",
+  "Give each switch isolated drive with high common-mode immunity and undervoltage lockout",
+  "Sense both bus halves and all phase currents, with hardware overvoltage and overcurrent shutdown",
+  "Keep reinforced isolation between power side and 24 V, RS-485, enable, fault and relay contacts",
+  "Precharge through a resistor rated for the energy of the board and drive capacitance, bypassed by a relay or thyristor afterwards",
+  "Provide input surge protection, fuses or a stated upstream fuse, and bleed resistors on both halves",
+  "Size bus capacitors for 100 Hz ripple on two phases at 2 kW and take the semiconductor share of about 130 W total loss (chokes may be off the board) to one heatsink with insulated devices"
+ ],
+ "traps": [
+  "Treating the midpoint as a quiet ground for sensing",
+  "Assuming equal half voltages with a 500 W load on one side",
+  "Precharge resistor sized only for the on-board capacitors",
+  "450 V capacitors with no fast overvoltage trip at load dump",
+  "Balancing only while the rectifier switches: with it disabled the bus still sits near 600 V and the pump pulls the lower half down, pushing the upper half past 400 V"
+ ],
+ "left_open": [
+  "switching frequency",
+  "switch and diode technology",
+  "controller",
+  "current sensing method",
+  "choke mounting",
+  "bus capacitance",
+  "cooling layout"
+ ],
+ "arithmetic": [
+  "5000/(1.732*400)=7.2 A; at 97.5 % efficiency and 360 V: 5128/(1.732*360)=8.2 A rms, 11.6 A peak",
+  "Loss at 97.5 %: 128 W",
+  "440 V line-line peak 622 V < 700 V bus; phase peak 359 V / 350 V = 1.03, below 1.155 with zero-sequence injection",
+  "500 W at 350 V = 1.43 A midpoint current; sweep of allowed zero-sequence gives 2.7 A available at 440 V and 4.3 A at 400 V at full power, proportional to input power, so the rectifier alone needs about 2.7 kW total at 440 V (1.7 kW at 400 V)",
+  "Two-phase running at 2 kW: about 5.1 A at 400 V; 100 Hz bus ripple about 2000/(314*C*700), 18 V pp at 500 uF",
+  "Drive capacitance 470 uF charged to 622 V: 91 J; 115 J at 700 V",
+  "Uncontrolled precharge at 622 V with 500 uF per half on the board plus 100 uF on the lower half: upper half 622*600/1100 = 339 V, below 400 V; about 125 uF per half is the smallest that stays below 400 V"
+ ],
+ "notes": "The brief states the pump load and the idle drive but not the consequence: the rectifier alone cannot balance in that case, so a competent design adds a balancer of about 1.5 A or equivalent.",
+ "length_band": "short",
+ "idea_id": "gap-power-dense-01"
+}

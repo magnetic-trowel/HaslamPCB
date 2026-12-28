@@ -1,0 +1,74 @@
+{
+ "slug": "six-up-coin-cell-sensor-test-nest",
+ "title": "Test bed for six coin-cell sensors at a time",
+ "domain": "backplanes-interconnect",
+ "summary": "Six-position pogo fixture board that programs, functionally tests and measures microamp sleep current on battery sensors.",
+ "audience": "industrial",
+ "sources": [
+  {
+   "url": "https://hackaday.com/2025/01/28/testing-at-scale/",
+   "what": "Opened: seller's panel test jig, about 15 times faster testing, LED sensing, about a month lead time"
+  },
+  {
+   "url": "https://hackaday.com/2020/09/20/a-budget-testing-rig-for-low-volume-production/",
+   "what": "Opened: low-volume rig on a bed of nails that programs, loads and logs serials"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
+   "what": "Opened: powered-off protected analog switch; off leakage tens of pA typical, 100 nA limit over temperature"
+  },
+  {
+   "url": "https://www.ti.com/lit/ds/symlink/ina190.pdf",
+   "what": "Opened: current-sense amplifier with 15 uV max offset and 0.5 nA typical, 3 nA max bias"
+  }
+ ],
+ "challenges": [
+  "precision-adc",
+  "mechanical-constraint",
+  "level-shifting",
+  "matrix-routing",
+  "surge-esd",
+  "dense-connector-pinout"
+ ],
+ "distinct_because": "Microamp verification on units that drew 100 mA moments before, with every debug wire a leakage path and pin positions fixed by the product.",
+ "size_class": "L",
+ "est_parts": 190,
+ "est_layers": 4,
+ "voltages": "5 V in; 3.0 V per unit, 3.3 V",
+ "max_current_A": 1.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Give each nest its own current-limited, switched 3.0 V supply so a short stays in that nest",
+  "Use two or more current ranges, with changeover that never drops the unit's supply enough to reset it",
+  "Truly disconnect SWD, reset, serial, button and rail-sense lines during the sleep test, with total leakage well below 0.2 uA per unit",
+  "Keep signals into an unpowered unit off or high impedance so it is not back-powered",
+  "Place 60 pin sockets and six downward-LED sensors exactly on the 40 x 55 mm nest grid",
+  "Cut or hold off all pin power with the lid open, independent of the laptop",
+  "Protect every pin against ESD with parts whose leakage does not spoil the 3 uA reading",
+  "Take DUT power from the 5 V input, not USB, and block back-feed between them"
+ ],
+ "traps": [
+  "One shunt for both 100 mA and 3 uA: 1 ohm gives only 3 uV asleep, while 1 kohm drops 100 V on paper when active",
+  "Ordinary ESD diodes, pull-ups or rail divider left connected during the sleep reading",
+  "Measuring before the unit's decoupling and dielectric absorption have settled",
+  "A sagging common 5 V rail when a shorted nest is switched on"
+ ],
+ "length_band": "short",
+ "idea_id": "backplanes-interconnect-08",
+ "left_open": [
+  "current-range method",
+  "MCU and SWD arrangement (parallel or sequential)",
+  "colour sensor type",
+  "pin receptacle part",
+  "board outline",
+  "retest and start control"
+ ],
+ "arithmetic": [
+  "6 x 100 mA = 0.6 A at 3 V, inside a 5 V 3 A supply even with one nest in current limit",
+  "3 uA in 1 kohm = 3 mV, so 0.2 uA = 200 uV against a 15 uV amplifier offset; bias error 3 nA",
+  "256 kB sequentially at about 30 kB/s is 8.5 s per unit, 51 s for six, leaving 39 s for other tests; parallel loading leaves more",
+  "1.8 V to 2 % is 36 mV, easy for a 12-bit ADC (about 0.8 mV steps)",
+  "60 DUT contacts; two rows of five at 2.54 mm are 10.2 mm long, so nests clear at 40 x 55 mm pitch",
+  "CR2032 of about 220 mAh: 3 uA lasts 8.4 years and 8 uA 3.1 years on sleep current alone, so a bad unit loses years, not months"
+ ]
+}

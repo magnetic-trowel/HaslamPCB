@@ -1,0 +1,79 @@
+{
+ "slug": "eurorack-protected-bus-board-12-slot",
+ "title": "Twelve-slot Eurorack bus board that isolates a bad module",
+ "domain": "synth-modular",
+ "summary": "Twelve-slot Eurorack distribution board with per-slot protection, switching and current measurement on +12, -12 and +5 V.",
+ "audience": "education",
+ "sources": [
+  {
+   "url": "https://doepfer.de/a100_man/a100t_e.htm",
+   "what": "supply rated +12 V 2 A, -12 V 1.2 A, +5 V 4 A; 16-pin bus headers and polarity marking"
+  },
+  {
+   "url": "https://noiseengineering.us/blogs/loquelic-literitas-the-blog/getting-started-power",
+   "what": "rail budgeting, headroom, overloaded supplies shutting off"
+  },
+  {
+   "url": "https://synthengineer.pages.dev/blog/eurorack-power-grounding",
+   "what": "noise from shared returns, module resets, 100-470 uF bulk capacitors at module entry"
+  }
+ ],
+ "challenges": [
+  "backplane",
+  "hot-swap",
+  "high-current",
+  "ground-partition",
+  "low-noise-analog",
+  "mechanical-constraint"
+ ],
+ "distinct_because": "Thirty-six protected channels, a third on a negative rail with almost no supply reserve, share one long ground that must stay within a couple of millivolts for pitch accuracy.",
+ "size_class": "XL",
+ "est_parts": 400,
+ "est_layers": 4,
+ "voltages": "+12 V, -12 V, +5 V in; 3.3 V logic",
+ "max_current_A": 4,
+ "named_parts": [],
+ "good_design_must": [
+  "Negative-rail switch, fast current limit and sense designed for -12 V, not a positive eFuse misapplied",
+  "Fast short-circuit cut-off in hardware on every channel, slower response for inrush, with controlled ramp",
+  "Hardware link so a trip on one rail turns off all three rails of the slot and latches",
+  "Protection against current pushed back into a slot output when the cable swaps +12 and -12 (10-pin) or joins +12 to +5 (16-pin), so the shared +5 V rail is never lifted",
+  "Low-impedance ground from supply entry to every header, with supply entry placed to shorten the worst path",
+  "Bulk capacitance per rail that holds up the other slots during a fault",
+  "Current sense on 36 channels with offset good for 10 mA, level-shifted for the negative rail",
+  "USB ground handled so the computer does not add ground current or noise to the audio ground"
+ ],
+ "traps": [
+  "Current limit and trip delay set so that charging 470 uF looks like a short",
+  "Processor reset or crash turning slots off through undefined control levels",
+  "Controller, multiplexed lights or converter noise returning through the audio ground",
+  "Slot current limit relied on alone, letting the 1.2 A negative supply collapse first",
+  "+5 V slot switch that blocks in one direction only, so a reversed 16-pin cable feeds +12 V into every module's +5 V"
+ ],
+ "length_band": "short",
+ "idea_id": "synth-modular-05",
+ "left_open": [
+  "negative-rail switch topology",
+  "trip timing and ramp rate",
+  "integrated or discrete protection per rail",
+  "processor and measurement multiplexing",
+  "USB isolation",
+  "indicator style",
+  "power-up order and spacing",
+  "supply connector type",
+  "mounting hole positions"
+ ],
+ "arithmetic": [
+  "12 slots x 3 rails = 36 channels, 12 negative",
+  "10 mV at 1 V/octave = 12 cents; 2 mV = 2.4 cents",
+  "2 mV / 0.6 A = 3.3 milliohm slot to slot; 1 oz copper 0.5 milliohm/square, 420 x 90 mm is 4.7 squares = 2.3 milliohm for one full layer end to end, lower with centre feed or two layers",
+  "100 mV / 0.6 A = 167 milliohm for connector, switch and sense element",
+  "470 uF to 12 V in 20 ms = 0.28 A, below the 0.8 A trip; 12 slots x 20-50 ms spacing gives under 1 s start",
+  "A slot at 0.8 A plus 0.7 A of normal load exceeds 1.2 A on -12 V, so limiting alone is not enough",
+  "With 1000 uF on the rail, a 10 A short for 50 us removes 0.5 mC = 0.5 V, which sets the scale of the cut-off time",
+  "10 mA of 0.8 A full scale = 1.25 %, needs 7 bits plus margin; 12-bit conversion suffices",
+  "Reversed 16-pin cable joins pin n to 17-n: bus +12 (9,10) and +5 (11,12) both land on module ground pins (8-5), joining them; bus -12 lands on the gate pins; bus ground lands on module +12, +5 and CV",
+  "36 channels at 8-10 parts each plus 12 headers, buttons, lights, processor, measurement and input parts = about 400 parts"
+ ],
+ "notes": "Positive-rail eFuses with adequate rating are in JLC stock; no negative hot-swap part was found there, so the brief states behaviour only."
+}

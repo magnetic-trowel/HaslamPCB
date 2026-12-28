@@ -1,0 +1,80 @@
+{
+ "slug": "cave-survey-compass-laser",
+ "title": "Main board for a hand-held cave survey instrument",
+ "domain": "src-niche-hobbies",
+ "idea_id": "src-niche-hobbies-02",
+ "length_band": "short",
+ "summary": "Palm-size battery board hosting a serial laser distance module, magnetometer, accelerometer and Bluetooth LE for cave surveying.",
+ "audience": "professional",
+ "sources": [
+  {
+   "url": "https://paperless.bheeb.ch/",
+   "what": "Retrofit compass/clinometer/Bluetooth instrument: functions, 1000-shot memory"
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cave_survey",
+   "what": "Grade 5 accuracy: angles within 1 degree, distances to the nearest centimetre"
+  },
+  {
+   "url": "https://groups.google.com/group/caveatron-discuss/attach/9312276ab37c/Large%20laser%20module%20user%20manual.pdf?part=0.1",
+   "what": "M8-series laser module manual: 25 x 49 x 13 mm, +/-3 mm, 2.5-3.3 V at 300 mA or more, open-drain serial, 0-40 C"
+  },
+  {
+   "url": "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5983MADatasheetRevA.pdf",
+   "what": "Example magnetometer: 0.4 mG rms noise, 1 degree typical heading accuracy, SET/RESET"
+  },
+  {
+   "url": "https://www.shetlandattackpony.co.uk/",
+   "what": "Current comparable product: 0.5 degree compass, OLED, Bluetooth"
+  }
+ ],
+ "challenges": [
+  "sensor-placement",
+  "rf-2g4",
+  "battery-charging",
+  "mechanical-constraint",
+  "emi-sensitive",
+  "harsh-environment"
+ ],
+ "distinct_because": "The accuracy limit is the magnetic field of the board's own load currents and battery loop, which calibration cannot remove.",
+ "size_class": "M",
+ "est_parts": 85,
+ "est_layers": 4,
+ "voltages": "3.0-4.2 V cell; 5 V USB; about 3 V laser rail, 3 V logic and sensors",
+ "max_current_A": 0.6,
+ "named_parts": [],
+ "good_design_must": [
+  "Magnetometer well away from laser, battery connector, charger, inductors, USB shell and buzzer or motor, with a stated estimate of the field from each current path",
+  "Supply and return of the laser, battery and display run as closely paired paths so loop fields cancel",
+  "Laser rail regulated to no more than 3.3 V from the full cell range, good for 300 mA, switched off between shots",
+  "Pull-ups on the module's open-drain serial lines, to a rail that does not back-feed it when off",
+  "Low-noise magnetometer (about 0.05 uT rms or better) and accelerometer rigidly placed, away from screws and flexing areas",
+  "Shot log in non-volatile memory with at least 1000 records",
+  "Antenna at a board end clear of the hand, battery and laser module",
+  "Charging blocked below 0 C, charge current suited to the cell, load share or shut-off in storage under 20 uA"
+ ],
+ "traps": [
+  "Magnetic buzzer or vibration motor near the compass",
+  "Running the laser straight from the cell at 4.2 V",
+  "Battery connector on the opposite side from the regulator, which makes one large loop around the sensor",
+  "Ordinary steel-shell or nickel-plated parts beside the magnetometer"
+ ],
+ "left_open": [
+  "magnetometer and accelerometer",
+  "controller",
+  "regulator type",
+  "when to sample the compass relative to laser and radio activity",
+  "buzzer or haptic type",
+  "board shape within the envelope"
+ ],
+ "arithmetic": [
+  "B = 2e-7 x 0.3 A / 0.02 m = 3 uT; atan(3/20) = 8.5 degrees",
+  "0.1 uT in 20 uT = 0.29 degrees, about a third of the 1 degree limit",
+  "0.4 mG = 0.04 uT rms = 0.11 degrees single-sample at 20 uT, less with averaging",
+  "Laser: 800 shots x 5 s x 0.3 A worst case = 333 mAh; electronics 20 h x 20 mA = 400 mAh; total 733 of 1200 mAh, leaving margin for cold",
+  "Storage: 20 uA x 1 year = 175 mAh",
+  "1000 shots x 32 bytes = 32 kB",
+  "The 49 x 25 mm module leaves about 61 x 48 mm of the envelope for the rest",
+  "Bearing is undefined on a vertical shot and its error grows as 1/cos(inclination), about 2.9x at 70 degrees, so the brief relaxes it near vertical"
+ ]
+}

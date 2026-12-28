@@ -1,0 +1,74 @@
+{
+ "slug": "co2-laser-tube-current-guard",
+ "title": "Tube guard for our club's 40 W CO2 laser cutter",
+ "domain": "workshop-tools",
+ "summary": "Low-side CO2 laser tube milliammeter with a firmware-independent interlock for current, flow, temperature and lid.",
+ "audience": "hobbyist",
+ "sources": [
+  {
+   "url": "https://k40.se/k40-laser-electronics/install-ma-meter/",
+   "what": "meter goes between tube negative and supply L-, 0-30 mA range, warnings about loose connections arcing and lethal terminals"
+  },
+  {
+   "url": "https://k40.se/k40-laser-electronics/power-supply/",
+   "what": "L- and P+ pin functions: P+ to GND loop takes flow, lid or other protection contacts"
+  },
+  {
+   "url": "https://k40.se/k40-laser-electronics/",
+   "what": "added loads should use a separate supply; grounding faults; milliammeter advice"
+  },
+  {
+   "url": "https://k40.se/k40-laser-buying-installing-upgrading/first-start-and-test-of-the-machine/",
+   "what": "6-8 mA test current; some machines have flow sensors, others none"
+  }
+ ],
+ "challenges": [
+  "high-voltage",
+  "surge-esd",
+  "safety-interlock",
+  "isolation-signal",
+  "creepage",
+  "emi-sensitive"
+ ],
+ "distinct_because": "The measuring element sits in a return that becomes a multi-kilovolt node if it opens, and four trips must work without firmware.",
+ "size_class": "M",
+ "est_parts": 95,
+ "est_layers": 2,
+ "voltages": "5 V in; 3.3 V; isolated supply for the measuring side",
+ "max_current_A": 0.5,
+ "named_parts": [],
+ "good_design_must": [
+  "Redundant current path across the terminals: parallel shunt elements and a rugged clamp to the L- side that fails short, all on the board side of a secure screw connection",
+  "Tube-side circuit isolated from logic, USB and display with generous creepage and slots where needed",
+  "Isolated output contact in the protection loop, open when unpowered",
+  "Hardware comparators or timers for all four trips, in series with or overriding the MCU",
+  "Flow detector that trips on missing pulses whether the line is stuck high or low",
+  "Thermistor open and short both read as a fault",
+  "Input filtering and clamping that survive strike transients yet keep 0.5 mA accuracy",
+  "Latched trip with manual reset"
+ ],
+ "traps": [
+  "Single shunt or plug-in connector in the return: opening it puts kilovolts on the board",
+  "Clamp leakage or conduction at full scale corrupting the reading",
+  "Interlock routed through the MCU",
+  "Common ground between tube return, USB adapter and earthed case"
+ ],
+ "length_band": "terse",
+ "idea_id": "workshop-tools-22",
+ "left_open": [
+  "MCU and display type",
+  "isolation method",
+  "shunt and clamp scheme",
+  "relay or solid-state loop contact",
+  "board size and enclosure",
+  "exact trip ranges"
+ ],
+ "arithmetic": [
+  "30 mA in 10 ohm = 0.3 V, 9 mW; 0.5 mA = 5 mV, easily resolved with a 12-bit or better ADC",
+  "0.5 mA of 30 mA = 1.7% of full scale",
+  "20 kV x 20 mA = 400 W electrical upper bound at strike level; an open return can sustain an arc",
+  "Display, MCU, relay and isolated supply about 200-300 mA at 5 V, inside any USB adapter",
+  "20 kV supply figure is an engineering estimate for this tube class, not from a cited page",
+  "Protection loop level (5 V logic pull-up, a few mA) is general knowledge of this supply class; the cited page confirms only the P+ to GND contact use"
+ ]
+}
