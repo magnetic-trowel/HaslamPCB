@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LGS63042EP",
+ "manufacturer": "Legend-Si",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LGS63042EP: 3 to 60 V, LED driver for boost, buck and buck-boost, 1.7 A, 350 mohm switch, external Schottky, 1.2 MHz, 200 mV sense above the LED string, PWM dimming, ESOP8.",
+ "family": "LGS6304X",
+ "variants": [
+  {
+   "mpn": "LGS63042EP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ba24eb2811d26d8ed2aa8aee79262ac5.pdf",
+   "revision": "Rev.A V0.4",
+   "retrieved": "2026-12-24",
+   "sha256": "13f24f98441db88dfe9b8d1a1afdda1cf1ada0836814c66947e15843009869b7",
+   "note": "copy of the maker's sheet kept by LCSC under C5280696"
+  }
+ ],
+ "package": {
+  "name": "ESOP8, exposed pad (ground)",
+  "loc": "pins from p. 3; body (greatest height) and lands from the drawing on p. 19; the exposed pad is the opening of the solder mask",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.71,
+    3.4
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "GND",
+   "3": "SW",
+   "4": "SW",
+   "5": "VIN",
+   "6": "CSN",
+   "7": "OVP",
+   "8": "EN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 173.0,
+   "cond": "the sheet does not say for which of the two packages",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.6,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 180.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 10.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_mohm": {
+   "min": 330.0,
+   "typ": 350.0,
+   "max": 410.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.195,
+   "typ": 0.2,
+   "max": 0.205,
+   "cond": "LED current sense, VIN(OUT) to CSN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 1050.0,
+   "typ": 1200.0,
+   "max": 1350.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 120.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.7,
+   "max": 2.1,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "en_rising_V": {
+   "min": 0.31,
+   "typ": 0.5,
+   "max": 0.54,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 0.25,
+   "typ": 0.35,
+   "max": 0.38,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.2 V/R_sense, R_sense from VIN(OUT) to CSN",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: 1 ohm: 200 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

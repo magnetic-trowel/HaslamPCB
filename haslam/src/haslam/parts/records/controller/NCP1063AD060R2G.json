@@ -1,0 +1,407 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1063AD060R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1063AD060R2G: offline switcher with a 700 V, 11.4 ohm MOSFET and a 0.78 A peak limit, 60 kHz with frequency foldback and jitter, supplied from the drain, feedback at an error amplifier or an optocoupler, SOIC-16.",
+ "family": "NCP1060, NCP1063",
+ "variants": [
+  {
+   "mpn": "NCP1060AD060R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1060AD100R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1063AD060R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1060-d.pdf",
+   "revision": "Rev. 13",
+   "retrieved": "2026-12-25",
+   "sha256": "3e09f44150283af700419cb4d5cea1a50a2e248495855cdba492ac941186a4c9"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.64,
+    -4.445,
+    1.12,
+    0.58
+   ],
+   [
+    2,
+    -2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    3,
+    -2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    4,
+    -2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    5,
+    -2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    6,
+    -2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    7,
+    -2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    8,
+    -2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    9,
+    2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    10,
+    2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    11,
+    2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    12,
+    2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    13,
+    2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    14,
+    2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    15,
+    2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    16,
+    2.64,
+    -4.445,
+    1.12,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "GND",
+   "4": "GND",
+   "5": "VCC",
+   "6": "LIM/OPP",
+   "7": "FB",
+   "8": "COMP",
+   "9": "NC",
+   "10": "NC",
+   "11": "NC",
+   "12": "NC",
+   "13": "DRAIN",
+   "14": "DRAIN",
+   "15": "DRAIN",
+   "16": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "p. 33 mounting footprint, case 751B, numbers in the drawing"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 54.0,
+   "typ": 60.0,
+   "max": 66.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "COMP 2.5 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.702,
+   "typ": 0.78,
+   "max": 0.858,
+   "cond": "at the start of the cycle, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 230.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature range, maximum ratings",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 104.0,
+   "cond": "200 mm2 of 35 um copper",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vcc_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 8.4,
+   "typ": 9.0,
+   "max": 9.5,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vcc_source_on_V": {
+   "min": 7.0,
+   "typ": 7.5,
+   "max": 7.8,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.7,
+   "typ": 7.0,
+   "max": 7.2,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 5.0,
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "VCC 0.2 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "max": 21.0,
+   "cond": "VCC 0 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 70.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 62.0,
+   "typ": 66.0,
+   "max": 72.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 2000.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "clock_light_load_min_kHz": {
+   "min": 21.0,
+   "typ": 25.0,
+   "max": 29.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 35.0,
+   "typ": 48.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 17.0,
+   "typ": 18.0,
+   "max": 18.8,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "typ": 163.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.5,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.99,
+   "cond": "60 kHz",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 11400.0,
+   "max": 14000.0,
+   "cond": "50 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 160.0,
+   "cond": "VCC 14 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 67.0,
+   "typ": 87.0,
+   "max": 110.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V*(1 + R1/R2) without isolation, R1 from the output to FB, R2 from FB to ground; with an optocoupler at COMP the output is set outside",
+   "src": "ds",
+   "loc": "p. 2 pin FB, p. 9 voltage feedback input",
+   "method": "text",
+   "check": "computed: 26.4 kohm, 10 kohm: 12.0 V"
+  },
+  "clock_setting": {
+   "expr": "f_SW = 60 kHz fixed",
+   "src": "ds",
+   "loc": "p. 9",
+   "method": "text",
+   "check": "Folds back to 25 kHz at light load.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain (breakdown 700 V); it needs 21 V there to start (drain_supply_min_V)."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the supply current while switching (supply_mA)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

@@ -1,0 +1,382 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ACPL-333J-500E",
+ "manufacturer": "Broadcom",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "ACPL-333J-500E: isolated single gate driver with a light-emitting diode as input, desaturation detection, fault feedback and Miller clamp, 11.6 V lockout, 5 kV rms, 2.0 A minimum, SOIC-16W.",
+ "family": "Broadcom (Avago) ACPL-331J, ACPL-333J, optocoupled gate driver with desaturation detection",
+ "variants": [
+  {
+   "mpn": "ACPL-333J-500E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a4bb3f5ca1e96b0b43b10c25485dcb1f.pdf?productCode=C691931",
+   "revision": "AV02-1087EN",
+   "retrieved": "2026-12-25",
+   "sha256": "70d72b6efe29d1ab8183b16a29d2c3c76859a5f6c20efda8ed9a96ae085c80d7",
+   "note": "copy of the maker's sheet kept by LCSC under C691931"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16W",
+  "body_mm": [
+   10.312,
+   7.493,
+   3.632
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.735,
+    -4.445,
+    2.16,
+    0.64
+   ],
+   [
+    "2",
+    -4.735,
+    -3.175,
+    2.16,
+    0.64
+   ],
+   [
+    "3",
+    -4.735,
+    -1.905,
+    2.16,
+    0.64
+   ],
+   [
+    "4",
+    -4.735,
+    -0.635,
+    2.16,
+    0.64
+   ],
+   [
+    "5",
+    -4.735,
+    0.635,
+    2.16,
+    0.64
+   ],
+   [
+    "6",
+    -4.735,
+    1.905,
+    2.16,
+    0.64
+   ],
+   [
+    "7",
+    -4.735,
+    3.175,
+    2.16,
+    0.64
+   ],
+   [
+    "8",
+    -4.735,
+    4.445,
+    2.16,
+    0.64
+   ],
+   [
+    "9",
+    4.735,
+    4.445,
+    2.16,
+    0.64
+   ],
+   [
+    "10",
+    4.735,
+    3.175,
+    2.16,
+    0.64
+   ],
+   [
+    "11",
+    4.735,
+    1.905,
+    2.16,
+    0.64
+   ],
+   [
+    "12",
+    4.735,
+    0.635,
+    2.16,
+    0.64
+   ],
+   [
+    "13",
+    4.735,
+    -0.635,
+    2.16,
+    0.64
+   ],
+   [
+    "14",
+    4.735,
+    -1.905,
+    2.16,
+    0.64
+   ],
+   [
+    "15",
+    4.735,
+    -3.175,
+    2.16,
+    0.64
+   ],
+   [
+    "16",
+    4.735,
+    -4.445,
+    2.16,
+    0.64
+   ]
+  ],
+  "pins": {
+   "1": "VS",
+   "2": "VCC1",
+   "3": "FAULT*",
+   "4": "VS",
+   "5": "CATHODE",
+   "6": "ANODE",
+   "7": "ANODE",
+   "8": "CATHODE",
+   "9": "VEE",
+   "10": "VCLAMP",
+   "11": "VOUT",
+   "12": "VEE",
+   "13": "VCC2",
+   "14": "DESAT",
+   "15": "VLED",
+   "16": "VE"
+  },
+  "src": "ds",
+  "loc": "p. 3 outline, height 3.505 +0.127 mm; land pattern overall 11.63 mm, pads 0.64 x 2.16 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 15.0,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.5,
+   "typ": 11.6,
+   "max": 12.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.2,
+   "typ": 10.3,
+   "max": 11.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.5,
+   "typ": 1.5,
+   "cond": "peak, 4 V of drop at the high and 2.5 V at the low level; 2.0 A or more at 15 V of drop",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.5,
+   "typ": 1.5,
+   "cond": "peak, 4 V of drop at the high and 2.5 V at the low level; 2.0 A or more at 15 V of drop",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.67,
+   "max": 8.0,
+   "cond": "4 V of drop over the peak current there; at 650 uA the high level is 2.0 V typ under the supply",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "method": "computed"
+  },
+  "rout_low_ohm": {
+   "typ": 1.7,
+   "max": 5.0,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 100.0,
+   "typ": 180.0,
+   "max": 250.0,
+   "cond": "10 mA, to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 100.0,
+   "typ": 180.0,
+   "max": 250.0,
+   "cond": "10 mA, to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 50.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 50.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the switching times, behind 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 30.0,
+   "cond": "output supply of the switching times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 5000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "output IC junction temperature, absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 33.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "input_current_mA": {
+   "min": 8.0,
+   "max": 12.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 2.0,
+   "max": 6.0,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.2,
+   "typ": 1.6,
+   "max": 1.95,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 15.0,
+   "typ": 25.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "desat_threshold_V": {
+   "min": 6.0,
+   "typ": 6.5,
+   "max": 7.5,
+   "cond": "DESAT to VE",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clamp_threshold_V": {
+   "typ": 2.0,
+   "cond": "Miller clamp pin to VEE",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clamp_current_A": {
+   "min": 0.35,
+   "typ": 1.1,
+   "cond": "Miller clamp, 2.5 V of drop",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 30.0,
+   "cond": "output IC to pins 9 and 10",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.3,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The gate resistor of the switching times is in series with the output, so the delays hold for the gate, not for the pin alone.",
+  "The input diode has two anode pins (6, 7) and two cathode pins (5, 8); VEE is on pins 9 and 12."
+ ],
+ "gaps": [
+  {
+   "key": "input_supply_V",
+   "reason": "The drive input is a diode. VCC1 supplies the fault output only; its operating range is not in the table (absolute maximum 7 V)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives 30 K/W from the output IC to the VEE pins and reckons with 50 K/W from there to ambient, to be halved or doubled by the board and the air flow: no value of the part."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

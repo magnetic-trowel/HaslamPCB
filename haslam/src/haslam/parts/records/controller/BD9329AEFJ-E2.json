@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9329AEFJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9329AEFJ-E2: 4.2 to 18 V input, 3 A synchronous buck, 150/130 mohm N-channel switches, 380 kHz, current-mode control with external compensation, adjustable soft start, HTSOP-J8.",
+ "family": "BD9329",
+ "variants": [
+  {
+   "mpn": "BD9329AEFJ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/6bdf/0900766b8161bbc0.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-25",
+   "sha256": "d90c250a877b82578155ec43c7b3811f854c74de5c5ed1bad0c8cc1698834d6d",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "HTSOP-J8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.0
+  ],
+  "loc": "p. 18: nominal body, greatest height; no land pattern. Pins from p. 2",
+  "pins": {
+   "1": "BST",
+   "2": "VIN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "EN",
+   "8": "SS",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 29.27,
+   "cond": "four-layer board 50 x 30 x 1.6 mm",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.75,
+   "cond": "same board; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.2,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.886,
+   "typ": 0.9,
+   "max": 0.914,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "printed in ohm, 0.8 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 130.0,
+   "cond": "printed in ohm, 0.8 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VIN 18 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.0,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 3.5,
+   "typ": 3.75,
+   "max": 4.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_uA": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 22.0,
+   "cond": "CSS 0.1 uF",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "typ": 380.0,
+   "max": 460.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 3000.0,
+   "cond": "VFB 1.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 27.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 7.8,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 11"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 380 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "300 to 460 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.9 V*(1 + R1/R2), the circuit on p. 1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 27 kohm, R2 10 kohm: 3.33 V"
+  },
+  "soft_start": {
+   "expr": "t_SS = 2.2*C_SS/I_SS, I_SS 10 uA, C_SS from SS to ground",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: 0.1 uF: 22 ms, the example of the sheet"
+  }
+ },
+ "notes": [
+  "The output voltage range is 0.9 V to 0.7 times VIN (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as absolute maximum."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

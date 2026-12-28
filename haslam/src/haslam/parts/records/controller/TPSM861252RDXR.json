@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM861252RDXR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM861252RDXR: 3-17 V input, 1 A step-down module with integrated inductor, adjustable output, 1.4 MHz, pulse skipping at light load, adaptive on-time control without compensation parts, 4x3.3 mm QFN-7, QFN-FCMOD-7 (RDX0007A).",
+ "family": "TPSM86125x",
+ "variants": [
+  {
+   "mpn": "TPSM861252RDXR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPSM861257RDXR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM861253RDXR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm861253.pdf",
+   "revision": "SLUSFD2B - SEPTEMBER 2023 - REVISED MARCH 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "6ce353a7e59e23fd2ae40263e351fb74ca760ac868f96784f4fff73ec5b42dee"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 19.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 60.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 7.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "cond": "VIN 5 V and above",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 24.0,
+   "cond": "VIN 5 V and above",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1400.0,
+   "cond": "output 3.3 V; rises to 2 MHz with outputs above 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 110.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 10.0,
+   "cond": "family devices table",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 2.3,
+   "max": 3.1,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low-side switch)"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 1.4 MHz; 2 MHz with an output above 3.6 V and a duty cycle under 0.62",
+   "src": "ds",
+   "loc": "p. 13 frequency table",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 196 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 2",
+   "check": "V_OUT 3.3 V with R_FBB 30 kohm: R_FBT = 135 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "large solder mask defined lands with notched edges; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "QFN-FCMOD-7 (RDX0007A)",
+  "body_mm": [
+   4,
+   3.3,
+   2.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "VOUT",
+   "4": "PGND",
+   "5": "PG",
+   "6": "EN",
+   "7": "FB"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

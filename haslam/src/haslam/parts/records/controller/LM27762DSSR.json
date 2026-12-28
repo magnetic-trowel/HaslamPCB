@@ -1,0 +1,336 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM27762DSSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM27762DSSR: 2.7-5.5 V input charge-pump inverter with a positive and a negative low-noise linear regulator, 250 mA each, outputs of 1.5 to 5 V and -1.5 to -5 V by dividers, 2 MHz, WSON-12 (DSS0012B).",
+ "family": "LM27762",
+ "variants": [
+  {
+   "mpn": "LM27762DSSR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm27762.pdf",
+   "revision": "SNVSAF7C - AUGUST 2016 - REVISED OCTOBER 2025",
+   "retrieved": "2026-12-23",
+   "sha256": "465db259d11b3b2fe202661b21e1e664065ff8873056a984aa9f967a9fbdc6e0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 5.8,
+   "cond": "VIN to GND, or GND to the negative output",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.5,
+   "max": 5.0,
+   "cond": "positive output",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_negative_magnitude_V": {
+   "min": 1.5,
+   "max": 5.0,
+   "cond": "negative output: -5 to -1.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.25,
+   "cond": "operating output current",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 390.0,
+   "cond": "open circuit, no load, both outputs on, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 5.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1700.0,
+   "typ": 2000.0,
+   "max": 2300.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_resistance_ohm": {
+   "typ": 2.5,
+   "cond": "charge pump output, VIN 5.5 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "dropout_mV": {
+   "typ": 45.0,
+   "cond": "positive regulator, 100 mA, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "dropout_negative_mV": {
+   "typ": 30.0,
+   "cond": "negative regulator, 100 mA, VOUT -5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.182,
+   "typ": 1.2,
+   "max": 1.218,
+   "cond": "FB+, positive output",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_negative_magnitude_V": {
+   "min": 1.202,
+   "typ": 1.22,
+   "max": 1.238,
+   "cond": "FB-: -1.22 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "it restarts at 130",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 25.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2 MHz typ (1.7 to 2.3 MHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 180 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "positive V_OUT = 1.2 V*(R1 + R2)/R2; negative V_OUT = -1.22 V*(R3 + R4)/R4; R2 and R4 at least 50 kohm",
+   "src": "ds",
+   "loc": "p. 13 eq. 1, p. 14 eq. 3",
+   "check": "R1 150 kohm, R2 100 kohm: 3 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "a charge pump without a stated current limit"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DSS0012B)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "FB+",
+   "3": "VIN",
+   "4": "GND",
+   "5": "CP",
+   "6": "OUT-",
+   "7": "FB-",
+   "8": "EN-",
+   "9": "C1-",
+   "10": "C1+",
+   "11": "OUT+",
+   "12": "EN+",
+   "13": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "2",
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "3",
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "4",
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "5",
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "6",
+    -0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "7",
+    0.95,
+    1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "8",
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "9",
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "10",
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "11",
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "12",
+    0.95,
+    -1.25,
+    0.5,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1,
+    2.65
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DSS0012B land pattern"
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63036YFGR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63036YFGR: 1.8-5.5 V input buck-boost converter with one inductor and four integrated 200 mohm switches, output 1.2 to 5.5 V, 1 A average input current limit, 2 MHz (2.2 to 2.6 MHz synchronised), power save mode by a pin, 0.5 V reference, DSBGA-8 (YFG0008).",
+ "family": "TPS63036",
+ "variants": [
+  {
+   "mpn": "TPS63036YFGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63036.pdf",
+   "revision": "SLVSB76B - AUGUST 2012 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "617f7c5373ad7bd59b995a1f311cca6135b1c39b8dac10b528183494b27d14cd"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "above 2 V to start",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, L1, L2, VOUT, PS/SYNC, EN, FB",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "L1, L2",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating virtual junction",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "PS/SYNC high, no more than 5 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "2200 to 2600 with an external clock",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 1.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "average input"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 35.0,
+   "cond": "into VIN, no load, VIN 3.6 V, VOUT 3.3 V; into VOUT 4 typ, 6 max",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.9,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.6,
+   "typ": 1.8,
+   "max": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 84.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 43.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 43.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2 MHz typ; the PS/SYNC pin takes 2.2 to 2.6 MHz",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz: period 500 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 4",
+   "check": "V_OUT 3.3 V with R2 100 kohm: R1 = 560 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet draws the package outline only, no land pattern"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-8 (YFG0008)",
+  "body_mm": [
+   1.844,
+   1.106,
+   0.625
+  ],
+  "pins": {
+   "A1": "VIN",
+   "A2": "EN",
+   "B1": "L1",
+   "B2": "PS/SYNC",
+   "C1": "L2",
+   "C2": "GND",
+   "D1": "VOUT",
+   "D2": "FB"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

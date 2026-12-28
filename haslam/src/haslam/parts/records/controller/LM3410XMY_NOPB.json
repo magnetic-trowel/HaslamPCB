@@ -1,0 +1,319 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3410XMY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3410XMY/NOPB: 2.7-5.5 V input LED-driver boost and SEPIC with an integrated 24 V, 0.17 ohm switch to ground, 2.8 A, peak current mode, 190 mV sense, 1600 kHz fixed, PWM dimming, HVSSOP-8 with pad (DGN0008A).",
+ "family": "LM3410",
+ "variants": [
+  {
+   "mpn": "LM3410XMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410XSD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410XMY/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3410YMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410YSD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410YMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410XMYX/NOPB",
+   "note": "large reel"
+  },
+  {
+   "mpn": "LM3410XMYE/NOPB",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3410.pdf",
+   "revision": "SNVS541H - OCTOBER 2007 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0311b7eeee2c8ced3c485db95017ba17b8eea5528ae32f43768229e96fe80e50"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-8 with pad (DGN0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    2,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "PGND",
+   "3": "VIN",
+   "4": "DIM",
+   "5": "FB",
+   "6": "AGND",
+   "7": "SW",
+   "8": "NC",
+   "9": "PGND and AGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 51 DGN0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1600.0,
+   "max": 2000.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.178,
+   "typ": 0.19,
+   "max": 0.202,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "typ": 2.8,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 7000.0,
+   "max": 11000.0,
+   "cond": "switching, FB 0.25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 53.7,
+   "cond": "DGN package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 26.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 3.0,
+   "max": 24.0,
+   "cond": "switch output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.65,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 1.9,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.08,
+   "cond": "DIM 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "typ": 92.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_min_pct": {
+   "typ": 5.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 170.0,
+   "max": 330.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 61.4,
+   "cond": "DGN package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.8,
+   "cond": "DGN package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "I_LED = V_FB/R_SET, V_FB 190 mV, R_SET from FB to GND",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "method": "text",
+   "check": "computed: 0.27 ohm: 0.70 A"
+  },
+  "clock_setting": {
+   "expr": "f_SW = 1.6 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a least duty cycle."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

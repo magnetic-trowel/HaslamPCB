@@ -1,0 +1,324 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS60110PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS60110PWPR: 2.7-5.4 V input, 5 V output, 300 mA regulated charge pump, two push-pull stages with two flying capacitors, 300 kHz or an external clock, pulse skipping by a pin, HTSSOP-20, HTSSOP-20 with pad (PWP, R-PDSO-G20).",
+ "family": "TPS60110",
+ "variants": [
+  {
+   "mpn": "TPS60110PWPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps60110.pdf",
+   "revision": "SLVS215C - JUNE 1999 - REVISED AUGUST 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "f7e42aa999eb63ef9892168e9f05b8a741843082b198c796ced8f3215cfcb742"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "IN, OUT and the logic pins",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "output_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "VIN 3 to 5 V, up to 300 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "VIN above 3 V; 150 mA from 2.7 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.0,
+   "cond": "pad soldered with thermal vias",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "SKIP high, VIN 3.6 V, no load",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 1.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 200.0,
+   "typ": 300.0,
+   "max": 400.0,
+   "cond": "internal, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_external_kHz": {
+   "min": 400.0,
+   "typ": 600.0,
+   "max": 800.0,
+   "cond": "at CLK with SYNC at IN; the pump runs at half of it",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 300 kHz; or half the external clock at CLK",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "300 kHz, V_IN 5 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 3333 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed output, 5 V",
+   "src": "ds",
+   "loc": "p. 4 output voltage",
+   "check": "5 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the current into a shorted output, 150 mA typ"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "no recommended junction maximum"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP, R-PDSO-G20)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SYNC",
+   "3": "ENABLE",
+   "4": "FB",
+   "5": "OUT",
+   "6": "C1+",
+   "7": "IN",
+   "8": "C1-",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "C2-",
+   "14": "IN",
+   "15": "C2+",
+   "16": "OUT",
+   "17": "SKIP",
+   "18": "COM",
+   "19": "CLK",
+   "20": "GND",
+   "21": "PGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 27 land pattern data",
+  "lands_mm": [
+   [
+    "1",
+    -2.8,
+    -2.925,
+    1.6,
+    0.3
+   ],
+   [
+    "2",
+    -2.8,
+    -2.275,
+    1.6,
+    0.3
+   ],
+   [
+    "3",
+    -2.8,
+    -1.625,
+    1.6,
+    0.3
+   ],
+   [
+    "4",
+    -2.8,
+    -0.975,
+    1.6,
+    0.3
+   ],
+   [
+    "5",
+    -2.8,
+    -0.325,
+    1.6,
+    0.3
+   ],
+   [
+    "6",
+    -2.8,
+    0.325,
+    1.6,
+    0.3
+   ],
+   [
+    "7",
+    -2.8,
+    0.975,
+    1.6,
+    0.3
+   ],
+   [
+    "8",
+    -2.8,
+    1.625,
+    1.6,
+    0.3
+   ],
+   [
+    "9",
+    -2.8,
+    2.275,
+    1.6,
+    0.3
+   ],
+   [
+    "10",
+    -2.8,
+    2.925,
+    1.6,
+    0.3
+   ],
+   [
+    "11",
+    2.8,
+    2.925,
+    1.6,
+    0.3
+   ],
+   [
+    "12",
+    2.8,
+    2.275,
+    1.6,
+    0.3
+   ],
+   [
+    "13",
+    2.8,
+    1.625,
+    1.6,
+    0.3
+   ],
+   [
+    "14",
+    2.8,
+    0.975,
+    1.6,
+    0.3
+   ],
+   [
+    "15",
+    2.8,
+    0.325,
+    1.6,
+    0.3
+   ],
+   [
+    "16",
+    2.8,
+    -0.325,
+    1.6,
+    0.3
+   ],
+   [
+    "17",
+    2.8,
+    -0.975,
+    1.6,
+    0.3
+   ],
+   [
+    "18",
+    2.8,
+    -1.625,
+    1.6,
+    0.3
+   ],
+   [
+    "19",
+    2.8,
+    -2.275,
+    1.6,
+    0.3
+   ],
+   [
+    "20",
+    2.8,
+    -2.925,
+    1.6,
+    0.3
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ]
+ }
+}

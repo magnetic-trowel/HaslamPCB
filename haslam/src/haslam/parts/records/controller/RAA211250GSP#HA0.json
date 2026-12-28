@@ -1,0 +1,408 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA211250GSP#HA0",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA211250GSP#HA0: 4.5 to 30 V input, 5 A synchronous buck, 115/40 mohm switches, 400 kHz or 200 to 800 kHz by a resistor, peak current-mode control, HTSSOP-16.",
+ "family": "RAA211250",
+ "variants": [
+  {
+   "mpn": "RAA211250GSP#HA0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa211250-datasheet",
+   "revision": "Rev.1.02",
+   "retrieved": "2026-12-24",
+   "sha256": "700a2d259edb35f8fb49267898b4aeb82efc32a4d5fc9d19f5924f5a5da2e465",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16, exposed pad (AGND)",
+  "loc": "pins from p. 4; body (greatest height) and lands from the drawing on p. 22",
+  "body_mm": [
+   5.0,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.825,
+    -2.275,
+    1.45,
+    0.35
+   ],
+   [
+    2,
+    -2.825,
+    -1.625,
+    1.45,
+    0.35
+   ],
+   [
+    3,
+    -2.825,
+    -0.975,
+    1.45,
+    0.35
+   ],
+   [
+    4,
+    -2.825,
+    -0.325,
+    1.45,
+    0.35
+   ],
+   [
+    5,
+    -2.825,
+    0.325,
+    1.45,
+    0.35
+   ],
+   [
+    6,
+    -2.825,
+    0.975,
+    1.45,
+    0.35
+   ],
+   [
+    7,
+    -2.825,
+    1.625,
+    1.45,
+    0.35
+   ],
+   [
+    8,
+    -2.825,
+    2.275,
+    1.45,
+    0.35
+   ],
+   [
+    9,
+    2.825,
+    2.275,
+    1.45,
+    0.35
+   ],
+   [
+    10,
+    2.825,
+    1.625,
+    1.45,
+    0.35
+   ],
+   [
+    11,
+    2.825,
+    0.975,
+    1.45,
+    0.35
+   ],
+   [
+    12,
+    2.825,
+    0.325,
+    1.45,
+    0.35
+   ],
+   [
+    13,
+    2.825,
+    -0.325,
+    1.45,
+    0.35
+   ],
+   [
+    14,
+    2.825,
+    -0.975,
+    1.45,
+    0.35
+   ],
+   [
+    15,
+    2.825,
+    -1.625,
+    1.45,
+    0.35
+   ],
+   [
+    16,
+    2.825,
+    -2.275,
+    1.45,
+    0.35
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "PGND",
+   "3": "PGND",
+   "4": "VIN",
+   "5": "EN",
+   "6": "VCC",
+   "7": "FS",
+   "8": "PG",
+   "9": "AGND",
+   "10": "FB",
+   "11": "SS",
+   "12": "EBIAS",
+   "13": "BST",
+   "14": "SW",
+   "15": "SW",
+   "16": "SW",
+   "EP": "AGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 30.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_ja_evaluation_board_K_W": {
+   "typ": 20.1,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: 90 % of VIN",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "max": 200.0,
+   "cond": "not switching, EBIAS 3.3 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.25,
+   "max": 4.5,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.325,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 1.125,
+   "typ": 1.3,
+   "max": 1.375,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 115.0,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "inside",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_uA": {
+   "min": 3.75,
+   "typ": 5.3,
+   "max": 6.5,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 400.0,
+   "max": 440.0,
+   "cond": "FS at VCC",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 96.0,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "max": 220.0,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_limit_A": {
+   "min": 7.0,
+   "typ": 8.5,
+   "max": 9.5,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 8",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 5.0,
+   "typ": 6.0,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "Ta 25 C, VIN 24 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 800.0,
+   "cond": "resistor at FS; 400 kHz with FS at VCC",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "SW, lowest 15 ns, highest without a time",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 2.0,
+   "cond": "SW, lowest 15 ns, highest without a time, above the input",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by R_FS from FS to AGND: 590 kohm 200 kHz, 374 kohm 300 kHz, 261 kohm 400 kHz, 205 kohm 500 kHz, 165 kohm 600 kHz, 140 kohm 700 kHz, 121 kohm 800 kHz",
+   "src": "ds",
+   "loc": "p. 14 Table 1",
+   "check": "400 kHz with FS at VCC; the sheet gives a table and a curve, no formula.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "R_FB1 = R_FB2*(V_OUT - 0.8 V)/0.8 V, R_FB1 from the output to FB, R_FB2 (20 kohm) from FB to GND",
+   "src": "ds",
+   "loc": "p. 16 eq. 4",
+   "check": "computed: 3.3 V, 20 kohm: 62.5 kohm; the sheet uses 61.9 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

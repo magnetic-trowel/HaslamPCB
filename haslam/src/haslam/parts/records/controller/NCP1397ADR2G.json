@@ -1,0 +1,323 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1397ADR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1397ADR2G: resonant half-bridge controller with a 600 V high-side driver, 50 to 500 kHz by resistors, adjustable dead time, latched over-current protection, SOIC-16 less pin 13.",
+ "family": "NCP1397A, NCP1397B",
+ "variants": [
+  {
+   "mpn": "NCP1397ADR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/58e7a2b47a53413d89b9a8af8f79efad.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-24",
+   "sha256": "4588de6e95cc641a42d57f3c6a3591af5da059bc138f41cd249d002781c59869",
+   "note": "copy of the maker's sheet kept by LCSC under C50420"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16, less pin 13",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 27",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.64,
+    -4.445,
+    1.12,
+    0.58
+   ],
+   [
+    2,
+    -2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    3,
+    -2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    4,
+    -2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    5,
+    -2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    6,
+    -2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    7,
+    -2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    8,
+    -2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    9,
+    2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    10,
+    2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    11,
+    2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    12,
+    2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    14,
+    2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    15,
+    2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    16,
+    2.64,
+    -4.445,
+    1.12,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "CSS(dis)",
+   "2": "Fmax",
+   "3": "Ctimer",
+   "4": "Rt",
+   "5": "BO",
+   "6": "FB",
+   "7": "DT",
+   "8": "Skip/Disable",
+   "9": "Fault",
+   "10": "GND",
+   "11": "Mlower",
+   "12": "VCC",
+   "14": "HB",
+   "15": "Mupper",
+   "16": "Vboot"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "bridge_abs_max_V": {
+   "min": -1.0,
+   "max": 600.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.7,
+   "typ": 10.5,
+   "max": 11.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 8.7,
+   "typ": 9.5,
+   "max": 10.3,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "startup_uA": {
+   "max": 300.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "cond": "300 kHz, no load at the drivers",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_min_kHz": {
+   "min": 58.2,
+   "typ": 60.0,
+   "max": 61.8,
+   "cond": "34 kohm at Rt",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_max_kHz": {
+   "min": 440.0,
+   "typ": 500.0,
+   "max": 560.0,
+   "cond": "1.9 kohm at Fmax",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "min": 48.0,
+   "typ": 50.0,
+   "max": 52.0,
+   "cond": "duty of each output",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "dead_time_ns": {
+   "min": 250.0,
+   "typ": 290.0,
+   "max": 340.0,
+   "cond": "10 kohm at DT",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "fault_threshold_V": {
+   "min": 1.47,
+   "typ": 1.55,
+   "max": 1.63,
+   "cond": "OCP comparator",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "brown_out_V": {
+   "min": 0.99,
+   "typ": 1.04,
+   "max": 1.09,
+   "cond": "TJ 25 C, VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 500.0,
+   "cond": "two resistors, one for each end of the swing",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "F_min from the curves against the resistor at Rt, F_max from the curves against the resistor at Fmax",
+   "src": "ds",
+   "loc": "p. 14 and 15 Figures 29 to 31",
+   "check": "No formula in the sheet; the table gives 34 kohm: 60 kHz and 1.9 kohm: 500 kHz.",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 20 V."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Variable by design: the feedback moves it between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: a voltage at the pin Fault, compared with fault_threshold_V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The header of the table names 150 C as the maximum; no operating range is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

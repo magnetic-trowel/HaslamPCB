@@ -1,0 +1,484 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP45560IMNTWG-L",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP45560IMNTWG-L: 0.5 to 13.5 V, 17 A, 4.3 mOhm N-channel load switch with supply pin, power good, adjustable slew rate and output bleed, enabled by a low level, DFN-12 (3 x 3 mm, case 506CD).",
+ "family": "onsemi NCP455xx ecoSWITCH, load switch",
+ "variants": [
+  {
+   "mpn": "NCP45560IMNTWG-H",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP45560IMNTWG-L",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp45560-d.pdf",
+   "revision": "May, 2026 - Rev. 10",
+   "retrieved": "2026-12-24",
+   "sha256": "ee97a3291faa4276202f7f529b9c6814fd0e7e1535dcbd10fc7ea259173df3e7"
+  }
+ ],
+ "package": {
+  "name": "DFN-12 (3 x 3 mm, case 506CD)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.41,
+    -1.315,
+    0.48,
+    0.45
+   ],
+   [
+    "2",
+    -1.41,
+    -0.75,
+    0.48,
+    0.32
+   ],
+   [
+    "3",
+    -1.41,
+    -0.25,
+    0.48,
+    0.32
+   ],
+   [
+    "4",
+    -1.41,
+    0.25,
+    0.48,
+    0.32
+   ],
+   [
+    "5",
+    -1.41,
+    0.75,
+    0.48,
+    0.32
+   ],
+   [
+    "6",
+    -1.41,
+    1.25,
+    0.48,
+    0.32
+   ],
+   [
+    "7",
+    1.41,
+    1.25,
+    0.48,
+    0.32
+   ],
+   [
+    "8",
+    1.41,
+    0.75,
+    0.48,
+    0.32
+   ],
+   [
+    "9",
+    1.41,
+    0.25,
+    0.48,
+    0.32
+   ],
+   [
+    "10",
+    1.41,
+    -0.25,
+    0.48,
+    0.32
+   ],
+   [
+    "11",
+    1.41,
+    -0.75,
+    0.48,
+    0.32
+   ],
+   [
+    "12",
+    1.41,
+    -1.25,
+    0.48,
+    0.32
+   ],
+   [
+    "13",
+    0,
+    0,
+    2.1,
+    2.86
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "VCC",
+   "4": "GND",
+   "5": "SR",
+   "6": "PG",
+   "7": "BLEED",
+   "8": "VOUT",
+   "9": "VOUT",
+   "10": "VOUT",
+   "11": "VOUT",
+   "12": "VOUT",
+   "13": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 16 soldering footprint: 3.30 over the rows, lands 0.48 x 0.32, land 1 0.45 wide, pitch 0.50, pad 2.10 x 2.86 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.5,
+   "max": 13.5,
+   "cond": "operating ranges",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN, VOUT; VCC -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 17.0,
+   "cond": "25 C, minimum pad with 1 oz copper; 18.3 A with 1 in2 of pad",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 4.3,
+   "max": 5.3,
+   "cond": "VCC 3.3 V, VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 280.0,
+   "max": 400.0,
+   "cond": "into VCC at 3 V, VIN 12 V, on; 530 typ at VCC 5.5 V and VIN 1.8 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.65,
+   "max": 2.0,
+   "cond": "into VCC at 3 V, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "min": 86.0,
+   "typ": 115.0,
+   "max": 144.0,
+   "cond": "BLEED pin tied to the output, VCC 3 V, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.7,
+   "cond": "minimum pad, 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VCC, supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 40.0,
+   "cond": "up to 500 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 4.1,
+   "max": 5.0,
+   "cond": "VCC 3.3 V, VIN 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_12V_mohm": {
+   "typ": 4.9,
+   "max": 6.8,
+   "cond": "VCC 3.3 V, VIN 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 13.5 V to the output, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "bleed_leakage_uA": {
+   "typ": 60.0,
+   "max": 70.0,
+   "cond": "into BLEED, VCC 3 V, VIN 12 V, on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_threshold_V": {
+   "min": 0.1,
+   "typ": 0.285,
+   "max": 0.5,
+   "cond": "VIN - VOUT that turns the switch off, VCC 3 V, VIN 13.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0137,
+   "cond": "VCC 3.3 V, VIN 12 V, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 280.0,
+   "cond": "delay, VCC 3.3 V, VIN 12 V, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 0.25,
+   "typ": 0.35,
+   "max": 0.45,
+   "cond": "VIN, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "slew_constant_uA": {
+   "min": 26.0,
+   "typ": 35.0,
+   "max": 42.0,
+   "cond": "KSR, VCC 3 V, parts shipped after the process change",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.7,
+   "cond": "VIN pad",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.4965,
+     4.095
+    ],
+    [
+     1.059,
+     4.096
+    ],
+    [
+     1.997,
+     4.115
+    ],
+    [
+     2.999,
+     4.16
+    ],
+    [
+     3.873,
+     4.211
+    ],
+    [
+     6.372,
+     4.399
+    ],
+    [
+     9.561,
+     4.666
+    ],
+    [
+     10.12,
+     4.726
+    ],
+    [
+     10.75,
+     4.801
+    ],
+    [
+     11.37,
+     4.885
+    ],
+    [
+     11.81,
+     4.954
+    ],
+    [
+     12.31,
+     5.04
+    ],
+    [
+     12.56,
+     5.091
+    ],
+    [
+     13.0,
+     5.201
+    ],
+    [
+     13.5,
+     5.335
+    ]
+   ],
+   "cond": "typical, VCC 3 V and 5.5 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "NCP45560IMNTWG-H"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -44.99,
+     3.518
+    ],
+    [
+     -38.13,
+     3.573
+    ],
+    [
+     -9.987,
+     3.849
+    ],
+    [
+     16.24,
+     4.143
+    ],
+    [
+     50.0,
+     4.583
+    ],
+    [
+     65.01,
+     4.794
+    ],
+    [
+     81.89,
+     4.997
+    ],
+    [
+     125.0,
+     5.57
+    ]
+   ],
+   "cond": "typical, VCC 3.3 V, VIN 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "NCP45560IMNTWG-H"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "slew rate = KSR/CSR, V/s with KSR in A and CSR in F from SR to ground; never faster than slew_rate_V_us",
+   "src": "ds",
+   "loc": "p. 11 slew rate control, equation 1",
+   "method": "text",
+   "check": "CSR 10 nF: 35 uA/10 nF = 3.5 kV/s, 12 V in 3.4 ms"
+  }
+ },
+ "notes": [
+  "Pin 1 must be joined to the pad (VIN).",
+  "The slew rate constant has two values, one before and one after the process change FPCN26053XD.",
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The switch turns off when VIN - VOUT exceeds short_threshold_V; the sheet gives no current."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The switching table has the slew rate instead: slew_rate_V_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

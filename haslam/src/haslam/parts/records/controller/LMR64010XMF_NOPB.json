@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR64010XMF/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR64010XMF: 2.7-14 V input step-up converter with an integrated 1 A, 0.5 ohm switch and an external diode, output up to 40 V, fixed 1.6 MHz, current mode with internal compensation, 1.23 V reference, SOT-23-5 (DBV0005A).",
+ "family": "LMR64010",
+ "variants": [
+  {
+   "mpn": "LMR64010XMF/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr64010.pdf",
+   "revision": "SNVS736B - SEPTEMBER 2011 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "151b0bbe3837baa233ff6d25f7c659b0d5d005b4ea5edd5a73e915f47b16c898"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 14.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 14.5,
+   "cond": "input supply",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -0.4,
+   "max": 40.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.0,
+   "cond": "board not stated beside the value",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 1.205,
+   "typ": 1.23,
+   "max": 1.255,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1150.0,
+   "typ": 1600.0,
+   "max": 1850.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 87.0,
+   "typ": 93.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500.0,
+   "max": 650.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "switch"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "not switching, SHDN at 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.024,
+   "max": 1.0,
+   "cond": "SHDN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.6 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1600 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 365 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "check": "V_OUT 12 V with R2 13.3 kohm: R1 = 116.5 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the front page gives only the upper end, 40 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 21 DBV0005A land pattern"
+ }
+}

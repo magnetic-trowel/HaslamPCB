@@ -1,0 +1,245 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8088IRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8088IRZ: 2.75 to 5.5 V input, dual 0.8 A synchronous buck, 180/180 mohm switches, 2.25 MHz, synchronizable, current-mode control with internal compensation, light-load skip mode with 30 uA quiescent current, 100 % duty, output discharge, power good, DFN-10 3 x 3 mm.",
+ "family": "ISL8088",
+ "variants": [
+  {
+   "mpn": "ISL8088IRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8088-datasheet",
+   "revision": "Rev 2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "2a9ee6cc897cfe24e58a0dace0f4c754d955b553d0e30a9eb7259bd103c55c5b",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-10 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.9
+  ],
+  "loc": "p. 18: nominal body, greatest height; the land pattern gives no distance of the rows. Pins from p. 3",
+  "pins": {
+   "1": "FB1",
+   "2": "EN1",
+   "3": "VIN",
+   "4": "LX1",
+   "5": "NC",
+   "6": "SYNC",
+   "7": "LX2",
+   "8": "PG",
+   "9": "EN2",
+   "10": "FB2",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "7 V for 20 ms",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 2.75,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.8,
+   "cond": "each channel",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_total_A": {
+   "max": 1.6,
+   "cond": "all outputs together: 0.8 + 0.8",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "computed"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.75,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.4,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "both channels, not switching, SYNC at VIN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 6.5,
+   "max": 12.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.59,
+   "typ": 0.6,
+   "max": 0.61,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 2.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 0.95,
+   "typ": 1.2,
+   "max": 1.6,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "max": 350.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 180.0,
+   "max": 350.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2250.0,
+   "max": 2700.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "forced PWM",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_discharge_ohm": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 6.5,
+   "cond": "LX1, LX2",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.25 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "1.8 to 2.7 MHz; a clock at SYNC, 2.7 to 4 MHz, replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), figures chosen for the check; the sheet names the resistors R2 and R3",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "computed: R1 200 kohm, R2 100 kohm: 1.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 18); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP3335ADMADJR2G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP3335ADMADJR2G: 500 mA bipolar low-dropout regulator with noise-reduction pin, shutdown and reverse-bias protection, adjustable output, 2.6-12 V input, VSSOP-8 (Micro8, case 846A-02).",
+ "family": "NCP3335A",
+ "variants": [
+  {
+   "mpn": "NCP3335ADM330R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP3335ADMADJR2G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP3335AMN330R2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp3335a-d.pdf",
+   "revision": "January, 2026 - Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "efc8c3f839e6f27324690db747b377a0ab56b78ba36a9c8305902b5ffa99fd06"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.6,
+   "max": 12.0,
+   "cond": "supply range; VOUT plus the dropout",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "minimum of the peak output current",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.04,
+   "cond": "0.1 mA, VIN up to 12 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.0,
+   "cond": "0.1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.07,
+   "max": 1.0,
+   "cond": "SD at 0 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 0.7,
+   "max": 0.86,
+   "cond": "peak output current, Figure 16",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "current_short_A": {
+   "max": 0.9,
+   "cond": "output at 0 V, set to 3.3 V or less",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 26.0,
+   "cond": "10 nF at NR, 500 mA, 10 Hz to 100 kHz; 38 without it",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "SD, on",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "SD, off",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 264.0,
+   "cond": "Micro8, 174 with 1 in2 of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "any type of capacitor",
+   "src": "ds",
+   "loc": "p. 18 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 5000.0,
+   "cond": "no minimum",
+   "src": "ds",
+   "loc": "p. 18 output capacitor"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "max": 10.0,
+   "cond": "range that the divider can set",
+   "src": "ds",
+   "loc": "p. 18 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.239,
+   "typ": 1.25,
+   "max": 1.261,
+   "cond": "ADJ, 0.1 to 500 mA, 25 C; 1.5 % from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 340.0,
+   "cond": "output 3 % low; 260 typical on p. 1",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "max": 190.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     10.0
+    ],
+    [
+     0.05,
+     110.0
+    ],
+    [
+     0.3,
+     230.0
+    ],
+    [
+     0.5,
+     340.0
+    ]
+   ],
+   "cond": "0.0001: output 3 % low; 0.05: output 3 % low; 0.3: output 3 % low; 0.5: output 3 % low; 260 typical on p. 1",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.05,
+     800.0
+    ],
+    [
+     0.3,
+     4600.0
+    ],
+    [
+     0.5,
+     9000.0
+    ]
+   ],
+   "cond": "0.05: ; 0.3: ; 0.5: above 0 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     190.0
+    ],
+    [
+     0.05,
+     2500.0
+    ],
+    [
+     0.3,
+     7500.0
+    ],
+    [
+     0.5,
+     14000.0
+    ]
+   ],
+   "cond": "0.0001: ; 0.05: ; 0.3: ; 0.5: above 0 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     77.5
+    ],
+    [
+     150.0,
+     77.5
+    ],
+    [
+     220.5,
+     71.67
+    ],
+    [
+     300.0,
+     67.0
+    ],
+    [
+     464.8,
+     62.64
+    ],
+    [
+     720.1,
+     58.27
+    ],
+    [
+     1000.0,
+     55.0
+    ],
+    [
+     1340.0,
+     52.33
+    ],
+    [
+     1732.0,
+     50.0
+    ],
+    [
+     2591.0,
+     46.33
+    ],
+    [
+     3000.0,
+     45.0
+    ],
+    [
+     3345.0,
+     44.22
+    ],
+    [
+     4811.0,
+     41.63
+    ],
+    [
+     6204.0,
+     39.81
+    ],
+    [
+     8000.0,
+     38.0
+    ],
+    [
+     20000.0,
+     37.0
+    ],
+    [
+     28800.0,
+     35.95
+    ],
+    [
+     40000.0,
+     35.0
+    ],
+    [
+     46730.0,
+     33.06
+    ],
+    [
+     54590.0,
+     31.11
+    ],
+    [
+     70000.0,
+     28.0
+    ],
+    [
+     78030.0,
+     25.26
+    ],
+    [
+     85640.0,
+     22.91
+    ],
+    [
+     100000.0,
+     19.0
+    ]
+   ],
+   "cond": "VOUT 2.5 V, 500 mA, 10 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 17 Figure 23",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "NCP3335ADM330R2G"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 1.25*(1 + R1/R2) + I_ADJ*R2, R1 from OUT to ADJ, R2 from ADJ to ground, 10 to 100 uA through the divider",
+   "loc": "p. 18 eq. 1",
+   "check": "R1 36 kohm, R2 27 kohm: 2.92 V (computed; the sheet prints 2.91 V)"
+  }
+ },
+ "package": {
+  "name": "VSSOP-8 (Micro8, case 846A-02)",
+  "pins": {
+   "1": "OUT",
+   "2": "OUT",
+   "3": "ADJ",
+   "4": "GND",
+   "5": "NR",
+   "6": "SD",
+   "7": "IN",
+   "8": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 22 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -2.225,
+    -0.975,
+    0.8,
+    0.48
+   ],
+   [
+    "2",
+    -2.225,
+    -0.325,
+    0.8,
+    0.48
+   ],
+   [
+    "3",
+    -2.225,
+    0.325,
+    0.8,
+    0.48
+   ],
+   [
+    "4",
+    -2.225,
+    0.975,
+    0.8,
+    0.48
+   ],
+   [
+    "5",
+    2.225,
+    0.975,
+    0.8,
+    0.48
+   ],
+   [
+    "6",
+    2.225,
+    0.325,
+    0.8,
+    0.48
+   ],
+   [
+    "7",
+    2.225,
+    -0.325,
+    0.8,
+    0.48
+   ],
+   [
+    "8",
+    2.225,
+    -0.975,
+    0.8,
+    0.48
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "psrr_dB",
+   "reason": "the tables have no row; Figure 23 (p. 17) shows it for a 2.5 V output"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the table gives maxima only; the figures show it against temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LNK306DN-TL",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LNK306DN-TL: offline switcher for buck and buck-boost with a 700 V, 7 ohm MOSFET and a 482 mA peak limit, 66 kHz, on/off control at a 1.65 V feedback pin, supplied from the drain, SO-8.",
+ "family": "LinkSwitch-TN",
+ "variants": [
+  {
+   "mpn": "LNK306DN-TL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.power.com/sites/default/files/documents/linkswitch-tn_family_datasheet.pdf",
+   "revision": "Rev. P 12/21",
+   "retrieved": "2026-12-24",
+   "sha256": "55e064f43a1c7ee569ce3e722ebfdcef8b4260ab71841d78d262ae7bc1e126e1",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SO-8, 7 pins",
+  "loc": "pins from p. 3; body (greatest height) and lands from the drawing on p. 17",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.45,
+    -1.905,
+    2.0,
+    0.6
+   ],
+   [
+    2,
+    -2.45,
+    -0.635,
+    2.0,
+    0.6
+   ],
+   [
+    4,
+    -2.45,
+    1.905,
+    2.0,
+    0.6
+   ],
+   [
+    5,
+    2.45,
+    1.905,
+    2.0,
+    0.6
+   ],
+   [
+    6,
+    2.45,
+    0.635,
+    2.0,
+    0.6
+   ],
+   [
+    7,
+    2.45,
+    -0.635,
+    2.0,
+    0.6
+   ],
+   [
+    8,
+    2.45,
+    -1.905,
+    2.0,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "BP",
+   "2": "FB",
+   "4": "D",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "S"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 9 thermal characteristics"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 100.0,
+   "cond": "soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 9 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 30.0,
+   "cond": "SOURCE pin close to the plastic",
+   "src": "ds",
+   "loc": "p. 9 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction, normally limited by the internal circuit",
+   "src": "ds",
+   "loc": "p. 9 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 9 absolute maximum ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 1.4,
+   "cond": "peak, drain above 400 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_kHz": {
+   "min": 62.0,
+   "typ": 66.0,
+   "max": 70.0,
+   "cond": "average, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_jitter_kHz": {
+   "typ": 4.0,
+   "cond": "peak to peak",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "duty_max_pct": {
+   "min": 66.0,
+   "typ": 69.0,
+   "max": 72.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "reference_V": {
+   "min": 1.54,
+   "typ": 1.65,
+   "max": 1.76,
+   "cond": "FB pin at the turn-off threshold",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "fb_threshold_uA": {
+   "min": 30.0,
+   "typ": 49.0,
+   "max": 68.0,
+   "cond": "turn-off, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "quiescent_uA": {
+   "typ": 160.0,
+   "max": 220.0,
+   "cond": "drain supply, not switching, FB at 2 V or more",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "supply_mA": {
+   "typ": 0.25,
+   "max": 0.31,
+   "cond": "drain supply, switching, FB open",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.8,
+   "cond": "BP pin rising, text, 4.85 V falling",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "bypass_V": {
+   "min": 5.55,
+   "typ": 5.8,
+   "max": 6.1,
+   "cond": "BP pin",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "bypass_hysteresis_V": {
+   "min": 0.8,
+   "typ": 0.95,
+   "max": 1.2,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "current_limit_A": {
+   "min": 0.45,
+   "typ": 0.482,
+   "max": 0.515,
+   "cond": "di/dt 95 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 675.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "blanking_ns": {
+   "min": 170.0,
+   "typ": 215.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 75.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "switch_mohm": {
+   "typ": 7000.0,
+   "max": 8100.0,
+   "cond": "45 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "drain_supply_min_V": {
+   "min": 50.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "auto_restart_on_ms": {
+   "typ": 50.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 11"
+  },
+  "buck_output_current_ccm_mA": {
+   "typ": 360.0,
+   "cond": "typical, buck converter in continuous mode, 85 to 265 VAC",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 66 kHz fixed",
+   "src": "ds",
+   "loc": "p. 9 switching frequency",
+   "check": "The control skips cycles; jitter 4 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.65 V*(1 + R1/R3), R1 from the feedback capacitor C3 to FB, R3 from FB to SOURCE; to first order the voltage at C3 is the output voltage",
+   "src": "ds",
+   "loc": "p. 4 Figure 5",
+   "check": "computed from the 12 V circuit of the sheet: 13.0 kohm, 2.05 kohm: 12.11 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain; the table gives only the lowest drain voltage (drain_supply_min_V) and the breakdown voltage."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The part takes its supply from the drain; see sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings; the table holds for -40 to 125 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

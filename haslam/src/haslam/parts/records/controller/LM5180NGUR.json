@@ -1,0 +1,316 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5180NGUR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5180NGUR: 4.5-65 V input primary-side regulated (no optocoupler) flyback converter with an integrated 0.4 ohm, 100 V, 1.5 A switch, variable frequency 12 to 350 kHz with boundary conduction at heavy load, internal compensation, WSON-8 (NGU0008B).",
+ "family": "LM5180",
+ "variants": [
+  {
+   "mpn": "LM5180NGUR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5180.pdf",
+   "revision": "SNVSB06D - JULY 2018 - REVISED MAY 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "aca628e2292567e4fc7d87762e4090fc66ea27afd0510cefaee38b1cc4652482"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 100.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "switch_rating_V": {
+   "max": 95.0,
+   "cond": "SW voltage, recommended",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "cond": "EN/UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 260.0,
+   "max": 350.0,
+   "cond": "active, EN/UVLO 2.5 V, RSET 1.8 V; 25 typ, 40 max with 6 V at SS/BIAS",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_standby_V": {
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.45,
+   "typ": 1.5,
+   "max": 1.53,
+   "cond": "EN/UVLO rising, 0.05 V hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 4.2,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "EN/UVLO 1.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.191,
+   "typ": 1.21,
+   "max": 1.224,
+   "cond": "RSET pin, 12.1 kohm to ground",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 12.0,
+   "max": 350.0,
+   "cond": "lowest and highest switching frequency; both are typical values",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_current_uA": {
+   "typ": 5.0,
+   "cond": "into an external capacitor",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 6.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.23,
+   "typ": 1.5,
+   "max": 1.73,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (switch)"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "6 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: the frequency follows the load, 12 kHz at the lightest load to 350 kHz; boundary conduction at heavy load, discontinuous at a fixed 350 kHz in the middle, foldback at light load",
+   "src": "ds",
+   "loc": "p. 6 and p. 11",
+   "check": "350 kHz: period 2.86 us (computed)",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R_FB = (V_OUT + V_D)*N_PS*R_SET/1.21 V, R_SET 12.1 kohm (R_FB from SW to FB, N_PS turns ratio, V_D drop of the secondary diode)",
+   "src": "ds",
+   "loc": "p. 12 eq. 8",
+   "check": "5 V, V_D 0.3 V, N_PS 3: 159 kohm (computed); the 5 V design on p. 21 uses 158 kohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMBL6",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the transformer ratio and R_FB set it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (NGU0008B)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "FB",
+   "3": "VIN",
+   "4": "EN/UVLO",
+   "5": "SS/BIAS",
+   "6": "TC",
+   "7": "RSET",
+   "8": "GND",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.98,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 49 NGU0008B land pattern"
+ }
+}

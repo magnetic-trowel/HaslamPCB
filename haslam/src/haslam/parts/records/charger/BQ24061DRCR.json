@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ24061DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ24061DRCR: 1 A linear charger for one lithium cell, 4.2 V, 18 V input rating, charge current by a resistor, safety timer, thermal regulation, enable pin, 6.5 V overvoltage threshold, VSON-10 (DRC0010J).",
+ "family": "bq24060, bq24061 and bq24064",
+ "variants": [
+  {
+   "mpn": "BQ24060DRCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ24061DRCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "BQ24064DRCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq24060.pdf",
+   "revision": "SLUS689A - JUNE 2006 - REVISED OCTOBER 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "2bd6f6cb5a73b1b82a99e6dd2caa543bc0e6b6daeed3151bd0e983e402970983"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.35,
+   "max": 16.5,
+   "cond": "IN, recommended operating conditions with battery detection working; from 3.5 V without it",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "IN; up to 26 V for 87 hours at most",
+   "src": "ds",
+   "loc": "p. 2 text",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "min": 1.5,
+   "max": 3.0,
+   "cond": "IN or OUT rising, power-down threshold",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vreg_V": {
+   "typ": 4.2,
+   "cond": "accuracy 0.5 % at 25 C, 1 % over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 1.0,
+   "cond": "output current range",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "dropout_V": {
+   "max": 0.75,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "rprog_kohm": {
+   "min": 0.7,
+   "max": 10.0,
+   "cond": "ISET",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 2.95,
+   "max": 3.15,
+   "cond": "battery rising, precharge to fast charge",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.135,
+   "cond": "below the regulated voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 6000.0,
+   "cond": "into IN, charger on, battery 4.5 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "standby_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "into IN, charger off, IN at 6 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "after termination, or charger off",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_reg_C": {
+   "min": 101.0,
+   "typ": 112.0,
+   "max": 125.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.87,
+   "cond": "JEDEC high-K board, 2 x 3 vias",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.21,
+   "cond": "printed as theta_JC",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "vin_ovp_V": {
+   "min": 6.2,
+   "typ": 6.5,
+   "max": 7.0,
+   "cond": "IN rising",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "prog_gain_V": {
+   "min": 771.75,
+   "typ": 837.5,
+   "max": 905.2499999999999,
+   "cond": "charge current times RISET, K(SET) times V(SET), 100 to 1000 mA",
+   "src": "ds",
+   "loc": "p. 4 current regulation",
+   "method": "computed"
+  },
+  "iprecharge_ratio": {
+   "typ": 0.1,
+   "cond": "250 mV over 2.5 V at ISET",
+   "src": "ds",
+   "loc": "p. 4 precharge set voltage",
+   "method": "computed"
+  },
+  "iterm_ratio": {
+   "typ": 0.1,
+   "cond": "250 mV over 2.5 V at ISET",
+   "src": "ds",
+   "loc": "p. 5 charge termination set voltage",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_OUT = K(SET)*V(SET)/R_ISET = 335*2.5 V/R_ISET",
+   "src": "ds",
+   "loc": "p. 4 output current range",
+   "check": "R_ISET 1 kohm: 838 mA (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "rds_on_mohm",
+   "reason": "the sheet has only the largest dropout, see dropout_V"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "TMR",
+   "3": "STAT1",
+   "4": "STAT2",
+   "5": "VSS",
+   "6": "ISET",
+   "7": "PG",
+   "8": "CE",
+   "9": "BAT",
+   "10": "OUT",
+   "11": "VSS (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DRC0010J land pattern"
+ }
+}

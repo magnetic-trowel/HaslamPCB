@@ -1,0 +1,424 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "Si8233BD-D-IS",
+ "manufacturer": "Skyworks Solutions",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "Si8233BD-D-IS: isolated high-side and low-side driver, two inputs with overlap protection and dead time, 8 V lockout version, 5 kV rms, 2 A source and 4 A sink, SOIC-16W.",
+ "family": "Skyworks (Silicon Labs) Si823x, isolated gate driver",
+ "variants": [
+  {
+   "mpn": "Si8233AB-D-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8233BB-D-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8233BD-D-IS",
+   "note": "this record"
+  },
+  {
+   "mpn": "Si8234BB-D-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8234BD-D-IS",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8235AB-D-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8235BB-D-IS1",
+   "note": "own record"
+  },
+  {
+   "mpn": "Si8235BD-D-IS",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b80b83072475c6c3d6d5ec3661a53527.pdf?productCode=C430242",
+   "revision": "Rev. 2.14",
+   "retrieved": "2026-12-25",
+   "sha256": "aaea8fd9d66be6b22293d7bfa0d9b861d6fffa48f707219e8c94469d5918daf5",
+   "note": "copy of the maker's sheet kept by LCSC under C430242"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16W",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.65
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.7,
+    -4.445,
+    1.9,
+    0.6
+   ],
+   [
+    "2",
+    -4.7,
+    -3.175,
+    1.9,
+    0.6
+   ],
+   [
+    "3",
+    -4.7,
+    -1.905,
+    1.9,
+    0.6
+   ],
+   [
+    "4",
+    -4.7,
+    -0.635,
+    1.9,
+    0.6
+   ],
+   [
+    "5",
+    -4.7,
+    0.635,
+    1.9,
+    0.6
+   ],
+   [
+    "6",
+    -4.7,
+    1.905,
+    1.9,
+    0.6
+   ],
+   [
+    "7",
+    -4.7,
+    3.175,
+    1.9,
+    0.6
+   ],
+   [
+    "8",
+    -4.7,
+    4.445,
+    1.9,
+    0.6
+   ],
+   [
+    "9",
+    4.7,
+    4.445,
+    1.9,
+    0.6
+   ],
+   [
+    "10",
+    4.7,
+    3.175,
+    1.9,
+    0.6
+   ],
+   [
+    "11",
+    4.7,
+    1.905,
+    1.9,
+    0.6
+   ],
+   [
+    "12",
+    4.7,
+    0.635,
+    1.9,
+    0.6
+   ],
+   [
+    "13",
+    4.7,
+    -0.635,
+    1.9,
+    0.6
+   ],
+   [
+    "14",
+    4.7,
+    -1.905,
+    1.9,
+    0.6
+   ],
+   [
+    "15",
+    4.7,
+    -3.175,
+    1.9,
+    0.6
+   ],
+   [
+    "16",
+    4.7,
+    -4.445,
+    1.9,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VIA",
+   "2": "VIB",
+   "3": "VDDI",
+   "4": "GNDI",
+   "5": "DISABLE",
+   "6": "DT",
+   "7": "NC",
+   "8": "VDDI",
+   "9": "GNDB",
+   "10": "VOB",
+   "11": "VDDB",
+   "12": "NC",
+   "13": "NC",
+   "14": "GNDA",
+   "15": "VOA",
+   "16": "VDDA"
+  },
+  "src": "ds",
+  "loc": "p. 42 outline, p. 49 land pattern: rows 9.40 mm apart, pads 0.60 x 1.90 mm; height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "pin descriptions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 6.5,
+   "max": 24.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.5,
+   "typ": 8.6,
+   "max": 9.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 8.1,
+   "max": 8.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 2.0,
+   "cond": "pulsed short-circuit current",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "pulsed short-circuit current",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 30.0,
+   "max": 45.0,
+   "cond": "200 pF, to the output rising",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 30.0,
+   "max": 45.0,
+   "cond": "200 pF, to the output falling",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "max": 12.0,
+   "cond": "200 pF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "max": 12.0,
+   "cond": "200 pF; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 0.2,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "output supply of the tables",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 3000.0,
+   "cond": "each output supply",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "range of the electrical characteristics; the power equation of the sheet takes 150 C as the maximum",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "wide SOIC-16",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VDDI, input side",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 3.6,
+   "typ": 4.0,
+   "max": 4.45,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 3.3,
+   "typ": 3.7,
+   "max": 4.15,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 20.0,
+   "typ": 45.0,
+   "cond": "common-mode transient immunity, 1500 V",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.6,
+   "max": 6.0,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 33 ratings"
+  },
+  "supply_abs_max_V": {
+   "min": -0.6,
+   "max": 30.0,
+   "cond": "output supply",
+   "src": "ds",
+   "loc": "p. 33 ratings"
+  },
+  "input_quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "VDDI side",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.0,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "isolation_working_V": {
+   "typ": 891.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 31 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 55.0,
+   "typ": 70.0,
+   "max": 75.0,
+   "cond": "6 kohm on DT",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "dead_time_100k_ns": {
+   "min": 730.0,
+   "typ": 900.0,
+   "max": 1170.0,
+   "cond": "100 kohm on DT",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  }
+ },
+ "notes": [
+  "Each channel is isolated from the other and from the input, so either can be the high side.",
+  "With DT open or tied to VDDI the dead time is 0.4 ns typ: only the overlap protection is left."
+ ],
+ "gaps": [
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives the pulse-width distortion of one channel and no matching of the two."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,425 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25145RGYR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25145RGYR: 6-42 V input synchronous step-down controller for external N-channel transistors, 100 kHz to 1 MHz by a resistor, 0.8 V reference, voltage mode control with input feed-forward, valley current limit on the low-side on-resistance or a shunt, synchronization in and out, power good, VQFN-20 (RGY0020B).",
+ "family": "LM25145",
+ "variants": [
+  {
+   "mpn": "LM25145RGYR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25145.pdf",
+   "revision": "SNVSAT9 - JUNE 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "e485439876b4dfc56ea30e3a0d8eb7ee84e6ffe64a17b98a0bd11e0c9a242975"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 28.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2100.0,
+   "cond": "EN/UVLO 1.5 V, SS/TRK 0 V, not switching",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 13.5,
+   "max": 16.0,
+   "cond": "EN/UVLO at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vcc_V": {
+   "min": 7.3,
+   "typ": 7.5,
+   "max": 7.7,
+   "cond": "VIN 9 to 42 V, up to 20 mA",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.8,
+   "typ": 4.93,
+   "max": 5.2,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_pin_V": {
+   "min": 1.164,
+   "typ": 1.2,
+   "max": 1.236,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "FB at COMP",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 8.5,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "SS/TRK",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 380.0,
+   "typ": 400.0,
+   "max": 420.0,
+   "cond": "RT 25 kohm; 100 typ at 100 kohm, 780 typ at 12.5 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "HO, BST - SW 7 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 140.0,
+   "max": 200.0,
+   "cond": "HO, BST - SW 7 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "ILIM source with a shunt",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "limit_set_current_rds_uA": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "ILIM source with the on-resistance as sense element, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "TJ rising, 20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1000,
+   "cond": "set by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 20 frequency adjust",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 10^4/F_SW kohm (F_SW in kHz) from RT to AGND",
+   "src": "ds",
+   "loc": "p. 20 eq. 3",
+   "set_by": "resistor",
+   "check": "400 kHz: 25 kohm (computed); the table of the sheet has 24.9 kohm"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "V_OUT 5 V with R_FB2 10 kohm: R_FB1 = 52.5 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "The low-side valley current gives the limit: I*R_DS(on) = R_ILIM*200 uA, or I*R_S = R_ILIM*100 uA with a shunt, R_ILIM from ILIM to the sense element",
+   "src": "ds",
+   "loc": "p. 9 overcurrent protection, p. 23",
+   "check": "shunt 5 mohm, R_ILIM 750 ohm: 15 A valley (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 21 eq. 4",
+   "check": "10 nF: 0.8 ms (computed)",
+   "method": "text"
+  },
+  "uvlo_divider": {
+   "expr": "R_UV1 = (V_IN(on) - V_IN(off))/10 uA from the input to EN/UVLO, R_UV2 = R_UV1*1.2 V/(V_IN(on) - 1.2 V) from EN/UVLO to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 1 and 2, with the current of p. 8",
+   "check": "on at 8 V, off at 7 V: 100 and 17.6 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RGY0020B)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "RT",
+   "3": "SS/TRK",
+   "4": "COMP",
+   "5": "FB",
+   "6": "AGND",
+   "7": "SYNCOUT",
+   "8": "SYNCIN",
+   "9": "NC",
+   "10": "PGOOD",
+   "11": "ILIM",
+   "12": "PGND",
+   "13": "LO",
+   "14": "VCC",
+   "15": "AGND (exposed pad)",
+   "16": "NC",
+   "17": "BST",
+   "18": "HO",
+   "19": "SW",
+   "20": "VIN",
+   "21": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    -1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    -1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    -0.75,
+    2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.65,
+    1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    1.65,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.65,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.65,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.65,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.65,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.65,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.65,
+    -1.75,
+    0.6,
+    0.25
+   ],
+   [
+    "20",
+    0.75,
+    -2.15,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    1.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 56 RGY0020B land pattern"
+ }
+}

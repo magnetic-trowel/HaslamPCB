@@ -1,0 +1,330 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM22679TJ-5.0/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM22679TJ-5.0: 4.5-42 V input, 5 A non-synchronous (external Schottky) step-down converter with an integrated 0.1 ohm high-side switch, 500 kHz fixed-frequency voltage mode with input feed-forward and internal compensation, 5 V fixed output, adjustable current limit and soft start, TO-263-7 thin (NDR0007A).",
+ "family": "LM22679 (fixed 5 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM22679TJ-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM22679TJ-5.0/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm22679.pdf",
+   "revision": "SNVS581M - FEBRUARY 2013 - REVISED OCTOBER 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "66282837beed1f70d9cff5bc2e0d2254d364705a6aa879b932064526422174df"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM891",
+   "revision": "SNVM891 \"LM22679-5.0 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "4c05248176e20e03ffc3d48ac55ce7e61802378a7d150d363eea6b568b97e895",
+   "note": "LM22679-5.0_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 43.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "junction temperature, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 3400.0,
+   "max": 6000.0,
+   "cond": "VFB 5 V, max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.0,
+   "typ": 7.1,
+   "max": 8.4,
+   "cond": "IADJ open, 25 C; 5.75 to 8.75 A over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ss_current_uA": {
+   "min": 30.0,
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_us": {
+   "typ": 500.0,
+   "cond": "SS open; about 26000 s/F x C_SS with 0.1 to 1 uF",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "iadj_reference_V": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "limits over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 22.0,
+   "cond": "TO-263-7 thin on 1 in2 of copper; 20 to 30 by the copper area",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "25 C; 0.2 ohm max over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "FB, VIN 8 to 42 V, 25 C; 4.9 to 5.1 V over temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0,
+   "cond": "SW above VIN, DC; printed as VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "cond": "SW to GND, DC; -10 V for pulses up to 50 ns; the upper limit is VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_reference_V": {
+   "typ": 1.285,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM22679-5.0_TRANS.LIB: VBG BG GND DC=1.285",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 7.1,
+   "cond": "switch current, IADJ open",
+   "src": "model",
+   "loc": "LM22679-5.0_TRANS.LIB: VCL 17 Gnd DC=7.1",
+   "method": "model"
+  },
+  "model_pwm_delay_ns": {
+   "typ": 30.0,
+   "cond": "PWM comparator",
+   "src": "model",
+   "loc": "LM22679-5.0_TRANS.LIB: XPWMCOMP Ramp 6 RESET COMPWDEL PARAMS: TD=30n",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 500 kHz typ (400 to 600 kHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 5 V: on time (V_OUT/V_IN)/f = 833 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable version: V_OUT = 1.285 V*(1 + RFBT/RFBB) (RFBT from V_OUT to FB, RFBB from FB to ground, about 1 kohm). Fixed version: FB goes to V_OUT",
+   "src": "ds",
+   "loc": "p. 14 output voltage divider selection",
+   "check": "V_OUT 3.3 V with RFBB 1 kohm: RFBT = 1.568 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "IADJ open: 7.1 A typ. A resistor from IADJ to ground (0.8 V on the pin) lowers it by the curve of Fig. 7-3, +35/-25 %; no formula in the sheet",
+   "src": "ds",
+   "loc": "p. 12 current limit adjustment",
+   "method": "graph",
+   "check": "open pin: 7.1 A as in the table on p. 5"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM891",
+   "kind": "spice",
+   "note": "LM22679-5.0 PSpice transient model, LM22679-5.0_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM283",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM137",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider of 7.38 and 2.55 kohm is inside (p. 14)"
+  },
+  {
+   "key": "shutdown_uA",
+   "reason": "no enable pin"
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "not in the electrical table"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "TO-263-7 thin (NDR0007A)",
+  "body_mm": [
+   10.16,
+   9.85,
+   2.25
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "VIN",
+   "3": "BOOT",
+   "4": "GND",
+   "5": "IADJ",
+   "6": "FB",
+   "7": "SS",
+   "8": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -5.58,
+    -3.81,
+    2.41,
+    0.91
+   ],
+   [
+    "2",
+    -5.58,
+    -2.54,
+    2.41,
+    0.91
+   ],
+   [
+    "3",
+    -5.58,
+    -1.27,
+    2.41,
+    0.91
+   ],
+   [
+    "4",
+    -5.58,
+    0.0,
+    2.41,
+    0.91
+   ],
+   [
+    "5",
+    -5.58,
+    1.27,
+    2.41,
+    0.91
+   ],
+   [
+    "6",
+    -5.58,
+    2.54,
+    2.41,
+    0.91
+   ],
+   [
+    "7",
+    -5.58,
+    3.81,
+    2.41,
+    0.91
+   ],
+   [
+    "8",
+    3.61,
+    0,
+    6.35,
+    5.59
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 NDR0007A land pattern"
+ }
+}

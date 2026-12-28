@@ -1,0 +1,255 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1521BSNT1G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1521BSNT1G: 2.7 to 5.5 V input, 600 mA synchronous buck, 400/400 mohm switches, 1.5 MHz, light-load mode, TSOP-5.",
+ "family": "NCP1521",
+ "variants": [
+  {
+   "mpn": "NCP1521BSNT1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1521b-d.pdf",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-24",
+   "sha256": "7892fc6cd3388dca433cfefa4b5eee2ea46b490080794ba1f52f3bf012ff5dce",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOP-5 (SOT-23-5)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 13",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "all pins",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 300.0,
+   "cond": "recommended soldering footprint",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "max": 45.0,
+   "cond": "light-load mode, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 1.5,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 2.2,
+   "typ": 2.4,
+   "max": 2.55,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 3.3,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 1.2,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1300.0,
+   "typ": 1500.0,
+   "max": 1800.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "max": 100.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_us": {
+   "typ": 320.0,
+   "max": 500.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 400.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 400.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 1.2 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; no pin above 7.0 V; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND, from the drawing",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "computed: R1 100 kohm, R2 100 kohm: 1.2 V"
+  }
+ },
+ "notes": [
+  "The first page is marked as discontinued."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

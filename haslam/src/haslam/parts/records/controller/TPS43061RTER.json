@@ -1,0 +1,361 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS43061RTER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS43061RTER: 4.5-38 V input, up to 58 V output synchronous step-up (boost) controller for two external N-channel MOSFETs, 5.5 V gate drive, peak current mode, 50 kHz to 1 MHz set by a resistor, synchronizable from 300 kHz, 1.22 V reference, external compensation, WQFN-16 with pad (RTE).",
+ "family": "TPS43060 (7.5 V gate drive) and TPS43061 (5.5 V gate drive)",
+ "variants": [
+  {
+   "mpn": "TPS43060RTER",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS43061RTER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps43060.pdf",
+   "revision": "SLVSBP4D - DECEMBER 2012 - REVISED SEPTEMBER 2014",
+   "retrieved": "2026-12-24",
+   "sha256": "c51c42d1ce879c93c53f63861fb63d500e32d020b6bec17f1730a931aaaad625"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 38.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN, EN, ISNS+ and ISNS-",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 60.0,
+   "cond": "SW, DC; -2 V for 10 ns",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 58.0,
+   "cond": "recommended; not below the input",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 17.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 22.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 800.0,
+   "cond": "not switching, RT 115 kohm, FB 2 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "EN 0.4 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.12,
+   "typ": 1.21,
+   "max": 1.29,
+   "cond": "EN ramping up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_falling_V": {
+   "min": 1.0,
+   "typ": 1.14,
+   "max": 1.28,
+   "cond": "EN ramping down",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.195,
+   "typ": 1.22,
+   "max": 1.244,
+   "cond": "TJ -40 to 150 C; 1.21 to 1.23 at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 1100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_output_Mohm": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 2.0,
+   "cond": "crossover frequency",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 64.0,
+   "typ": 73.0,
+   "max": 82.0,
+   "cond": "at 0 % duty; 50/61/72 at maximum duty",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_reverse_mV": {
+   "typ": 3.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 1000.0,
+   "cond": "resistor timing",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 1000.0,
+   "cond": "clock at RT/CLK",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "RT 115 kohm; 750 typ at 75 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "LDRV, 500 kHz",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 250.0,
+   "cond": "LDRV, 500 kHz",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "dead_time_ns": {
+   "typ": 65.0,
+   "cond": "each edge, VIN 12 V; 75 at 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_current_uA": {
+   "typ": 5.0,
+   "cond": "SS 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ovp_pct": {
+   "min": 104.0,
+   "typ": 107.0,
+   "max": 110.0,
+   "cond": "of the reference, FB rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "pgood_low_pct": {
+   "min": 86.0,
+   "typ": 90.0,
+   "max": 93.0,
+   "cond": "of the reference, FB falling",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "gate_drive_V": {
+   "typ": 5.5,
+   "cond": "VCC, VIN 12 to 38 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 2.5,
+   "cond": "LDRV, VIN 12 to 40 V; 3 at 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.6,
+   "cond": "LDRV, VIN 12 to 40 V; 2 at 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 5.0,
+   "cond": "HDRV, VIN 12 to 40 V; 5.5 at 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 3.0,
+   "cond": "HDRV, VIN 12 to 40 V; 3.7 at 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T (kohm) = 57500/f_SW (kHz)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "750 kHz: 76.7 kohm, as printed on p. 22",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.22 V*(1 + R_SH/R_SL) (R_SH from V_OUT to FB, R_SL from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 4, p. 26 eq. 33",
+   "check": "15 V with R_SL 11 kohm: R_SH = 124.2 kohm, as printed"
+  },
+  "current_limit_setting": {
+   "expr": "R_SENSE = V_CS(max)/(I_ave(max) + dI_L/2)",
+   "src": "ds",
+   "loc": "p. 16 eq. 10, p. 24 eq. 21",
+   "check": "68 mV, 1.2 x 5.73 A: 9.89 mohm, as printed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet names the package RTE but has no outline or land drawing"
+  }
+ ],
+ "package": {
+  "name": "WQFN-16 with pad (RTE)",
+  "pins": {
+   "1": "RT/CLK",
+   "2": "SS",
+   "3": "COMP",
+   "4": "FB",
+   "5": "ISNS-",
+   "6": "ISNS+",
+   "7": "VIN",
+   "8": "LDRV",
+   "9": "PGND",
+   "10": "VCC",
+   "11": "BOOT",
+   "12": "SW",
+   "13": "HDRV",
+   "14": "PGOOD",
+   "15": "EN",
+   "16": "AGND",
+   "17": "AGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

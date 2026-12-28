@@ -1,0 +1,313 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22860DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22860DBVR: 0 to 5.5 V, 0.2 A, 0.92 ohm load switch with bias supply and nanoampere leakage, SOT-23-6 (DBV0006A).",
+ "family": "Texas Instruments TPS22860, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22860DBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22860.pdf",
+   "revision": "SLVSD04 - APRIL 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "27481aca0527163b3eb18bf4bca0c6e42dc52143edd9bd622fe0e21b226a5141"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "NC",
+   "4": "VIN",
+   "5": "VBIAS",
+   "6": "ON"
+  },
+  "src": "ds",
+  "loc": "p. 16 DBV0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.0,
+   "max": 5.5,
+   "cond": "recommended, up to VBIAS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 6.5,
+   "cond": "VBIAS and ON; VIN and VOUT from -0.5 V to VBIAS + 0.5 V",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "absolute maximum continuous current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 920.0,
+   "max": 1150.0,
+   "cond": "VIN and VBIAS 3.3 V, 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "VIN, ON and VBIAS 3.3 V, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 0.1,
+   "cond": "VBIAS, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 235.2,
+   "cond": "DBV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 1.65,
+   "max": 5.5,
+   "cond": "VBIAS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 0.4,
+   "cond": "below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 3.3,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 1310.0,
+   "cond": "VIN and VBIAS 3.3 V, 100 mA, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_2V_mohm": {
+   "typ": 1200.0,
+   "max": 1500.0,
+   "cond": "VIN 2 V, VBIAS 3.3 V, 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 950.0,
+   "max": 1200.0,
+   "cond": "VIN 1.8 V, VBIAS 3.3 V, 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.002,
+   "max": 0.05,
+   "cond": "VIN 3.0 V, VOUT 1 V, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "VBIAS 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.8,
+   "cond": "VBIAS 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 0.002,
+   "typ": 0.0045,
+   "max": 0.013,
+   "cond": "VBIAS 3.3 V, 50 ohm, 35 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_off_us": {
+   "min": 0.003,
+   "typ": 0.009,
+   "max": 0.015,
+   "cond": "VBIAS 3.3 V, 50 ohm, 35 pF, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 164.8,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.0,
+     940.0
+    ],
+    [
+     0.6,
+     1070.0
+    ],
+    [
+     1.0,
+     985.0
+    ],
+    [
+     1.5,
+     930.0
+    ],
+    [
+     2.0,
+     940.0
+    ],
+    [
+     2.6,
+     1060.0
+    ],
+    [
+     3.0,
+     960.0
+    ],
+    [
+     3.3,
+     915.0
+    ]
+   ],
+   "cond": "typical, VBIAS 3.3 V, 25 C; x = voltage of the switch, printed as VOUT",
+   "method": "digitized",
+   "loc": "p. 5 Figure 2, 25 C curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The switch passes current either way between VIN and VOUT; Figures 4 and 5 draw the leakage at both pins."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The rise is not controlled: the table has the turn-on time of 4.5 ns only."
+  },
+  {
+   "key": "theta_jb_K_W",
+   "reason": "The table prints \"82,.5\" for the DBV package."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The figures are against the output voltage with curves at -40, 25 and 85 C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

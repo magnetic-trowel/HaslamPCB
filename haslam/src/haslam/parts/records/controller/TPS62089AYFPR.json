@@ -1,0 +1,273 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62089AYFPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62089AYFPR: 2.4-5.5 V input, 2 A synchronous step-down converter with integrated 26/26 mohm switches, DCS-Control, 4 MHz, adjustable output, forced PWM, output discharge, power good, DSBGA-6 (YFP0006-C01).",
+ "family": "TPS62088",
+ "variants": [
+  {
+   "mpn": "TPS62088YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62088YWCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6208812YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6208818YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6208833YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62088AYFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62089AYFPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62088.pdf",
+   "revision": "SLVSD94F - NOVEMBER 2017 - REVISED NOVEMBER 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "3b72e388e6d40936a410fa7b04939e8aec18070b9fcc402735caa3dc58103224"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, FB, EN, PG",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 0.5,
+   "cond": "EN low, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.1,
+   "typ": 2.2,
+   "max": 2.3,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 26.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 26.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 4000.0,
+   "cond": "1 A, output 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 141.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 47.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 47.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.3,
+   "max": 3.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "cond": "no load, forced PWM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 4.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 4 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 PWM switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "4000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 90 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable part: V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground, at most 100 kohm); fixed parts have FB on V_OUT",
+   "src": "ds",
+   "loc": "p. 11 eq. 3",
+   "check": "R1 200 kohm, R2 100 kohm: 1.8 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "notes": [
+  "The body is the middle of the printed range of the outline drawing."
+ ],
+ "package": {
+  "name": "DSBGA-6 (YFP0006-C01)",
+  "body_mm": [
+   1.2,
+   0.8,
+   0.5
+  ],
+  "pins": {
+   "A1": "EN",
+   "A2": "VIN",
+   "B1": "PG",
+   "B2": "SW",
+   "C1": "FB",
+   "C2": "GND"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.2,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.2,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.2,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.2,
+    0.4,
+    0.23,
+    0.23
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 YFP0006-C01 land pattern"
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN3111ESX",
+ "manufacturer": "onsemi",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "FAN3111ESX: single 1.4 A low-side gate driver, 4.5 to 18 V, input thresholds that follow a reference pin of 2 to 5 V, SOT-23-5, no undervoltage lockout, SOT-23-5.",
+ "family": "onsemi (Fairchild) FAN3111C, FAN3111E, single low-side driver",
+ "variants": [
+  {
+   "mpn": "FAN3111CSX",
+   "note": "own record"
+  },
+  {
+   "mpn": "FAN3111ESX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan3111c-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "f2c81c954cf2ba981d040977c84da8aa1e3d2bc11d956e4ecc307c49dd48fdc2"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "GND",
+   "3": "IN+",
+   "4": "XREF",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 17 case 527AH outline and land pattern: rows 2.6 mm apart, pads 0.6 x 1.1 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin definitions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.4,
+   "cond": "peak, 47 nF, not tested in production",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.4,
+   "cond": "peak, 47 nF, not tested in production",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "input edge of 1 V/ns, to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "input edge of 1 V/ns, to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 9.0,
+   "max": 18.0,
+   "cond": "470 pF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 8.0,
+   "max": 17.0,
+   "cond": "470 pF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 0.47,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD of the table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "inputs open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 161.0,
+   "cond": "four-layer board of JESD 51-7",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 102.0,
+   "cond": "to the top of the package held at one temperature",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "logic_supply_V": {
+   "min": 2.0,
+   "max": 5.0,
+   "cond": "XREF, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "notes": [
+  "At half the supply the driver gives 0.9 A and takes 1.1 A.",
+  "Input thresholds are shares of XREF: low from 25 % (30 % typ), high up to 60 % (50 % typ)."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

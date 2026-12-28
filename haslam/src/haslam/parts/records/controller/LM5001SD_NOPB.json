@@ -1,0 +1,322 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5001SD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5001SD/NOPB: 3.1-75 V input flyback, forward, boost and SEPIC regulator with an integrated 75 V switch to ground, 1.0 A peak limit, current mode, clock by a resistor to 1.5 MHz, high-voltage start-up regulator, WSON-8 (NGT0008A).",
+ "family": "LM5001",
+ "variants": [
+  {
+   "mpn": "LM5001MA/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5001SD/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5001SDX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5001.pdf",
+   "revision": "SNVS484H - JANUARY 2007 - REVISED JULY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "8b57478f63836e71c996cbb458eec6d40224dfbb35c4310a2e503934f0593d56"
+  }
+ ],
+ "package": {
+  "name": "WSON-8 (NGT0008A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    1.9,
+    1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    -0.4,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    -1.2,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "EN",
+   "3": "SW",
+   "4": "VIN",
+   "5": "VCC",
+   "6": "GND",
+   "7": "RT",
+   "8": "FB",
+   "9": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 27 NGT0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.1,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 295.0,
+   "cond": "RT 48.7 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.241,
+   "typ": 1.26,
+   "max": 1.279,
+   "cond": "FB joined to COMP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "VIN 10 V, RT 48.7 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "cond": "COMP above its offset",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3100.0,
+   "max": 4500.0,
+   "cond": "FB 1.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "NGT package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "steady state",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vcc_V": {
+   "min": 6.55,
+   "typ": 6.85,
+   "max": 7.15,
+   "cond": "VIN 10 V, RT 48.7 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 95.0,
+   "max": 130.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.26,
+   "max": 1.32,
+   "cond": "standby threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 490.0,
+   "max": 800.0,
+   "cond": "0.5 A, with the sense resistance",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_gate_charge_nC": {
+   "typ": 4.5,
+   "cond": "VCC 6.9 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_15k8_kHz": {
+   "min": 660.0,
+   "typ": 780.0,
+   "max": 900.0,
+   "cond": "RT 15.8 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "typ": 85.0,
+   "max": 90.0,
+   "cond": "VIN 10 V, RT 48.7 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "VIN 10 V, RT 48.7 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 10 V, RT 48.7 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 10 V, RT 48.7 kohm, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 4.5,
+   "cond": "NGT package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 13.1e9*(1/f_SW - 83 ns), R_T in ohm from RT to GND",
+   "src": "ds",
+   "loc": "p. 9 eq. 1",
+   "method": "text",
+   "check": "computed: 48.7 kohm: 263 kHz, the table names 260 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.26 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 28.5 kohm, 10 kohm: 5 V"
+  }
+ },
+ "notes": [
+  "The exposed pad has a resistive connection to GND inside and is to be joined to the ground plane."
+ ],
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The tables have two points; the pin table on p. 3 recommends 50 kHz to 1.5 MHz."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

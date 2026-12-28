@@ -1,0 +1,214 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XC9121D091MR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XC9121D091MR-G: 1.8 to 6 V supply, boost controller for an external N-channel MOSFET or NPN transistor, 1.5 to 30 V output, 100 kHz, PWM/PFM automatic, voltage-mode control with internal compensation, 93 % duty cycle, starts at 0.9 V, SOT-25.",
+ "family": "XC9120 (PWM), XC9121 (PWM/PFM), XC9122 (selectable)",
+ "variants": [
+  {
+   "mpn": "XC9121D091MR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/442b6268bd858cda7b3fe3832cacdd09.pdf?productCode=C2441862",
+   "revision": "ETR0409-004",
+   "retrieved": "2026-12-25",
+   "sha256": "c92dd7b82361370c7f31554b5baf12fe8b36e941f78e1db52bdf248cc5c5d9ac",
+   "note": "copy of the maker's sheet kept by LCSC under C2441862"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT-25)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.2
+  ],
+  "loc": "p. 14: nominal body, 1.1 mm +/- 0.1 high; pins from p. 2",
+  "pins": {
+   "1": "FB",
+   "2": "VDD",
+   "3": "CE",
+   "4": "GND",
+   "5": "EXT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "reference_V": {
+   "min": 0.882,
+   "typ": 0.9,
+   "max": 0.918,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "supply VDD",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 1.5,
+   "max": 30.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_vin_V": {
+   "max": 0.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "hold_vin_V": {
+   "max": 0.7,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "VDD 3 V, FB 0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "max": 30.0,
+   "cond": "VDD 3 V, FB 1.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 89.0,
+   "typ": 93.0,
+   "max": 96.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 0.65,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pullup_ohm": {
+   "typ": 24.0,
+   "max": 36.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 16.0,
+   "max": 24.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "inductor_uH": {
+   "typ": 47.0,
+   "cond": "Ta 25 C, VDD 3.0 V",
+   "src": "ds",
+   "loc": "p. 7"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 100 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "85 to 115 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.9 V*(1 + R1/R2), table: 15 V; RFB1 from the output to FB, RFB2 from FB to ground",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 470 kohm, R2 30 kohm: 15.0 V"
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The switch is external."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The D type has no current limiter (p. 3)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only the power dissipation of the package, 250 mW."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

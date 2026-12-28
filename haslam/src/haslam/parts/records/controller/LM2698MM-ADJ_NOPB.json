@@ -1,0 +1,292 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2698MM-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2698MM-ADJ: 2.2-12 V input step-up converter with integrated 18 V 200 mohm switch, 1.9 A switch current limit, 600 kHz or 1.25 MHz by a pin, 1.26 V reference, external compensation, VSSOP-8 (DGK0008A).",
+ "family": "LM2698",
+ "variants": [
+  {
+   "mpn": "LM2698MM-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2698.pdf",
+   "revision": "SNVS153F - MAY 2001 - REVISED SEPTEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "c554f42194c6d5038293e8636f3cc09436753c43fbc0e7a8d965834c99cd4b7c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 12.0,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "VIN, FSLCT",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 17.5,
+   "cond": "recommended switch voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 1.23,
+   "typ": 1.26,
+   "max": 1.29,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.35,
+   "typ": 1.9,
+   "max": 2.4,
+   "cond": "VIN 2.7 V, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 2000.0,
+   "cond": "FB at 0 V, not switching, limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 40.0,
+   "typ": 135.0,
+   "max": 290.0,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 78.0,
+   "typ": 85.0,
+   "cond": "FSLCT at ground, limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 480.0,
+   "typ": 600.0,
+   "max": 720.0,
+   "cond": "FSLCT at ground, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_high_kHz": {
+   "min": 1000.0,
+   "typ": 1250.0,
+   "max": 1500.0,
+   "cond": "FSLCT at VIN, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "VIN 2.7 V, 1 A, limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 1.95,
+   "typ": 2.05,
+   "max": 2.2,
+   "cond": "on threshold, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.85,
+   "typ": 1.95,
+   "max": 2.1,
+   "cond": "off threshold, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 142.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 49.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 69.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 67.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 600,
+   "max": 1250,
+   "cond": "typical values of the two settings of FSLCT",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FSLCT at ground: 600 kHz; FSLCT at V_IN: 1.25 MHz",
+   "src": "ds",
+   "loc": "p. 3 pin functions, p. 5",
+   "set_by": "pin",
+   "check": "600 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 972 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.26 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage, p. 14 typical circuit",
+   "check": "R_FB1 1 Mohm, R_FB2 140 kohm: 10.26 V (computed), 10 V in the circuit of p. 14",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "printed as a duty cycle instead: 15 % typ at 600 kHz, 30 % typ at 1.25 MHz"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VC",
+   "2": "FB",
+   "3": "SHDN",
+   "4": "GND",
+   "5": "VSW",
+   "6": "VIN",
+   "7": "FSLCT",
+   "8": "NC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DGK0008A land pattern"
+ }
+}

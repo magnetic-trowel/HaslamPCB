@@ -1,0 +1,344 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR21531STRPBF",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "IR21531STRPBF: 600 V half-bridge gate driver with its own oscillator, clock by a resistor and a capacitor, 0.6 us dead time, 15.6 V zener clamp on VCC, SOIC-8.",
+ "family": "International Rectifier IR21531",
+ "control": "oscillator",
+ "variants": [
+  {
+   "mpn": "IR21531STRPBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5daa61778414d1186405e7eb2d1b901e.pdf?productCode=C2985",
+   "revision": "revP",
+   "retrieved": "2026-12-25",
+   "sha256": "33ffe0a7ca01b7a22f09c1d3a016411e42ae865ff7e44954fb51e017641ec30f",
+   "note": "copy of the maker's sheet kept by LCSC under C2985"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.89,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.34,
+    -1.905,
+    1.78,
+    0.72
+   ],
+   [
+    2,
+    -2.34,
+    -0.635,
+    1.78,
+    0.72
+   ],
+   [
+    3,
+    -2.34,
+    0.635,
+    1.78,
+    0.72
+   ],
+   [
+    4,
+    -2.34,
+    1.905,
+    1.78,
+    0.72
+   ],
+   [
+    5,
+    2.34,
+    1.905,
+    1.78,
+    0.72
+   ],
+   [
+    6,
+    2.34,
+    0.635,
+    1.78,
+    0.72
+   ],
+   [
+    7,
+    2.34,
+    -0.635,
+    1.78,
+    0.72
+   ],
+   [
+    8,
+    2.34,
+    -1.905,
+    1.78,
+    0.72
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "RT",
+   "3": "CT",
+   "4": "COM",
+   "5": "LO",
+   "6": "VS",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "pins from p. 5, body and recommended footprint p. 7, numbers in the drawing"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "high side and low side output",
+   "src": "ds",
+   "loc": "p. 5 lead definitions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "cond": "highest: the zener clamp of VCC",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 8.1,
+   "typ": 9.0,
+   "max": 9.9,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.2,
+   "typ": 8.0,
+   "max": 8.8,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 45.0,
+   "max": 100.0,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1,
+   "cond": "load of the rise and fall times, 1000 pF",
+   "src": "ds",
+   "loc": "p. 4 head of the table",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 4 head of the table",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 950.0,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 200.0,
+   "cond": "8-lead SOIC",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "hs_max_V": {
+   "min": -3.0,
+   "max": 600.0,
+   "cond": "VS, steady state, recommended",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 625.0,
+   "cond": "VB",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": -50.0,
+   "max": 50.0,
+   "cond": "allowable offset voltage slew rate",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 75.0,
+   "max": 150.0,
+   "cond": "VCC below the lockout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 14.4,
+   "typ": 15.6,
+   "max": 16.8,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 50.0,
+   "cond": "VB and VS 600 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_supply_V": {
+   "typ": 4.0,
+   "max": 5.0,
+   "cond": "lowest VBS for proper function",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 19.4,
+   "typ": 20.0,
+   "max": 20.6,
+   "cond": "RT 36.9 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_7k43_kHz": {
+   "min": 94.0,
+   "typ": 100.0,
+   "max": 106.0,
+   "cond": "RT 7.43 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_delay_ns": {
+   "typ": 660.0,
+   "cond": "CT pulled low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 350.0,
+   "typ": 600.0,
+   "max": 850.0,
+   "cond": "VCC and VBS 12 V, 1 nF load, CT 1 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By R_T from RT to CT and C_T from CT to COM, as a 555 timer; the sheet gives a chart and two table points, no formula",
+   "src": "ds",
+   "loc": "p. 3 and p. 4",
+   "method": "text",
+   "check": "36.9 kohm, 1 nF: 20 kHz; 7.43 kohm, 1 nF: 100 kHz",
+   "set_by": "resistor"
+  }
+ },
+ "notes": [
+  "The sheet recommends the IRS21531D for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "supply_V.max",
+   "reason": "Only the lowest supply is given; the zener clamp of VCC (vcc_zener_V) bounds it."
+  },
+  {
+   "key": "source_current_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sink_current_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The output voltages are given at no load only."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The output voltages are given at no load only."
+  },
+  {
+   "key": "propagation_delay_on_ns",
+   "reason": "The outputs follow the oscillator inside; there is no logic input."
+  },
+  {
+   "key": "propagation_delay_off_ns",
+   "reason": "The outputs follow the oscillator inside; there is no logic input."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

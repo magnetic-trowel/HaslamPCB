@@ -1,0 +1,457 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS259460ARPWR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS259460ARPWR: 2.7 to 23 V, 5.5 A, 28 mOhm eFuse that carries current in both directions when on, with adjustable current limit, blanking time, slew rate and voltage lockouts and a current monitor; tries again after a fault, power good output with adjustable threshold, VQFN-HR-10 (RPW0010A).",
+ "family": "Texas Instruments TPS25946, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS259460ARPWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS259460LRPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259461ARPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS259461LRPWR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25946.pdf",
+   "revision": "SLVSGA8B - MAY 2021 - REVISED APRIL 2022",
+   "retrieved": "2026-12-24",
+   "sha256": "8a0de8318b4fb1fcbdeb1369cb19c785e71352683463e4fca7052231e4b23f56"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-10 (RPW0010A)",
+  "body_mm": [
+   2,
+   2,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "1",
+    -0.725,
+    -0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "4",
+    -0.9,
+    0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -0.725,
+    0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "7",
+    0.9,
+    0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    0.725,
+    0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "10",
+    0.9,
+    -0.7,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    0.725,
+    -0.875,
+    0.25,
+    0.65
+   ],
+   [
+    "2",
+    -0.9,
+    -0.225,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.9,
+    0.225,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -0.25,
+    0,
+    0.3,
+    2.4
+   ],
+   [
+    "6",
+    0.25,
+    0,
+    0.3,
+    2.4
+   ],
+   [
+    "8",
+    0.9,
+    0.225,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    0.9,
+    -0.225,
+    0.6,
+    0.25
+   ]
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "OVLO",
+   "3": "PG",
+   "4": "PGTH",
+   "5": "IN",
+   "6": "OUT",
+   "7": "DVDT",
+   "8": "GND",
+   "9": "ILM",
+   "10": "ITIMER"
+  },
+  "src": "ds",
+  "loc": "p. 46 RPW0010A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "two transistors back to back, one path",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 23.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "max": 5.5,
+   "cond": "recommended continuous switch current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 28.3,
+   "cond": "VIN 12 V, 3 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 428.0,
+   "max": 610.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 4.4,
+   "max": 28.7,
+   "cond": "EN/UVLO below its lower threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 5.4,
+   "typ": 6.068,
+   "max": 6.6,
+   "cond": "RILM 549 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 350.0,
+   "cond": "VIN 12 V, dVdt open, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.7,
+   "cond": "4-layer board with 8 vias under the part; 74.5 on the JEDEC board without vias",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 12.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 45.0,
+   "cond": "2.7 to 23 V, 3 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 73.0,
+   "max": 130.0,
+   "cond": "EN/UVLO between its two thresholds",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.5,
+   "max": 6.068,
+   "cond": "typical limits of the table, RILM 6650 to 549 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "trip_current_A": {
+   "typ": 22.2,
+   "cond": "fixed fast trip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 340.0,
+   "cond": "overload after the blanking time to regulation; 0.5 us into a short",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "monitor_gain_uA_A": {
+   "min": 165.0,
+   "typ": 182.0,
+   "max": 200.0,
+   "cond": "ILM, 1 to 5.5 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.183,
+   "typ": 1.2,
+   "max": 1.223,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.076,
+   "typ": 1.09,
+   "max": 1.116,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ovlo_rising_V": {
+   "min": 1.183,
+   "typ": 1.2,
+   "max": 1.223,
+   "cond": "OVLO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ovlo_falling_V": {
+   "min": 1.076,
+   "typ": 1.09,
+   "max": 1.116,
+   "cond": "OVLO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "overvoltage_response_us": {
+   "typ": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.44,
+   "typ": 2.53,
+   "max": 2.64,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.42,
+   "max": 2.55,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 450.0,
+   "cond": "VIN 12 V, dVdt open, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 25.32,
+   "cond": "delay, VIN 12 V, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0281,
+   "cond": "VIN 12 V, dVdt open",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 154.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     4.0,
+     28.45
+    ],
+    [
+     12.0,
+     28.25
+    ],
+    [
+     23.0,
+     27.95
+    ]
+   ],
+   "cond": "typical, 3 A",
+   "method": "digitized",
+   "loc": "p. 10 Figure 7-2, 3 A curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  },
+  "current_limit_vs_resistor": {
+   "x": "rilim_kohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     1.65,
+     2.028
+    ],
+    [
+     3.32,
+     1.007
+    ],
+    [
+     6.65,
+     0.5
+    ]
+   ],
+   "cond": "typical; the table goes on with 750 ohm: 4.452 A and 549 ohm: 6.068 A",
+   "method": "table",
+   "loc": "p. 7 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "RILM = 3334/ILIM, ohm with ILIM in A",
+   "src": "ds",
+   "loc": "p. 21 equation 5",
+   "method": "text",
+   "check": "549 ohm gives 6.07 A, as in the table"
+  },
+  "rise_time_setting": {
+   "expr": "CdVdt = 2000/SR, pF with SR in V/ms",
+   "src": "ds",
+   "loc": "p. 21 equation 4",
+   "method": "text",
+   "check": "1800 pF gives 1.11 V/ms; the table has 1.09 at 12 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "en_high_V",
+   "reason": "EN/UVLO is a comparator input: en_rising_V and en_falling_V."
+  },
+  {
+   "key": "en_low_V",
+   "reason": "EN/UVLO is a comparator input: en_rising_V and en_falling_V."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The two transistors block both directions when off (p. 24); the table gives no leakage."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet has no figure of the resistance against temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

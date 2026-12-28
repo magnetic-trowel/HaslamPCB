@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC33260PG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MC33260PG: power factor controller for a boost with an external MOSFET in discontinuous or critical conduction, voltage mode with fixed on time, constant output or follower boost, feedback by a current, sync input, PDIP-8 (case 626).",
+ "family": "MC33260",
+ "variants": [
+  {
+   "mpn": "MC33260DG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC33260PG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc33260-d.pdf",
+   "revision": "Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "2ef9490368b252c2dc2b74df9351982f2573c43763db4c4b2daffd0b86078ccf"
+  }
+ ],
+ "package": {
+  "name": "PDIP-8 (case 626)",
+  "body_mm": [
+   9.59,
+   6.6,
+   5.33
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "VCONTROL",
+   "3": "CT",
+   "4": "ISENSE",
+   "5": "SYNC",
+   "6": "GND",
+   "7": "DRIVE",
+   "8": "VCC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 1, body p. 21 (middle of the limits, largest height)"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 4000.0,
+   "max": 8000.0,
+   "cond": "200 uA at FB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 0.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "gate_pullup_ohm": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 25.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ramp_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "feedback_current_uA": {
+   "min": 192.0,
+   "typ": 200.0,
+   "max": 208.0,
+   "cond": "regulation, at the FB pin",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 400.0,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "min": 100.0,
+   "typ": 160.0,
+   "max": 240.0,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_current_uA": {
+   "min": 192.0,
+   "typ": 205.0,
+   "max": 218.0,
+   "cond": "out of the current sense pin",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 1500.0,
+   "typ": 2100.0,
+   "max": 2700.0,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.7,
+   "typ": 11.0,
+   "max": 12.3,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.4,
+   "typ": 8.5,
+   "max": 9.6,
+   "cond": "VCC 13 V, typical at TJ 25 C, limits from -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 100.0,
+   "max": 250.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 9",
+   "method": "text",
+   "check": "The on time is at most C_pin3*R_o^2/(K_osc*V_o^2).",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = R_o*200 uA + V_FB, R_o from the output to FB, V_FB about 2.5 V",
+   "src": "ds",
+   "loc": "p. 10 regulation section",
+   "method": "text",
+   "check": "computed: 2 Mohm: 402 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk = (R_OCP*205 uA + 60 mV)/R_cs, R_OCP from the sense resistor to the current sense pin",
+   "src": "ds",
+   "loc": "p. 11 overcurrent protection",
+   "method": "text",
+   "check": "computed: 5 kohm, 0.5 ohm: 2.2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "p. 8 names 8.5 to 16 V as the range after the start; no row in the table."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Critical conduction: the clock follows the line voltage and the load."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The part regulates on a current (feedback_current_uA)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: sense_current_uA over the resistor at the current sense pin and the sense resistor set the limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The table holds from -40 to 105 C; only the rating of 150 C is named. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM33625RDNR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM33625RDNR: 3-36 V input, 2.5 A step-down module with integrated inductor, output of 1 to 15 V, 200 kHz to 2.2 MHz by a resistor, pulse skipping at light load, 1 V reference, spread spectrum, 4.5x3.5 mm QFN-11, QFN-FCMOD-11 (RDN0011A).",
+ "family": "TPSM33615/TPSM33625",
+ "variants": [
+  {
+   "mpn": "TPSM33615RDNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM33615FRDNR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM33625RDNR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPSM33625FRDNR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm33625.pdf",
+   "revision": "SNVSCB1E - DECEMBER 2022 - REVISED SEPTEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "136afad6e58a180d674d68c13f1870416d23526510d2297def53e78ef461502e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions, once started",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 15.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 22.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 8.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1.2,
+   "cond": "into VIN, not switching, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.2,
+   "typ": 3.35,
+   "max": 3.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "typ": 1.0,
+   "cond": "25 C; 1 % over the input range",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 186.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.2,
+   "typ": 4.9,
+   "max": 5.5,
+   "cond": "high side, duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.38,
+   "typ": 2.9,
+   "max": 3.42,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2200.0,
+   "max": 2300.0,
+   "cond": "RT at ground",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 2200,
+   "cond": "by the resistor at RT; 200 to 2500 kHz by a clock at MODE/SYNC",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT(kohm) = 18286/f_SW(kHz)^1.021; RT at ground 2.2 MHz",
+   "src": "ds",
+   "loc": "p. 20 eq. 9",
+   "set_by": "resistor",
+   "check": "1000 kHz: 15.8 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 2",
+   "check": "V_OUT 5 V with R_FBB 10 kohm: R_FBT = 40 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.23 V - 1), R_ENT from the input to EN, R_ENB from EN to ground; V_OFF = V_ON*(1 - 0.353/1.23)",
+   "src": "ds",
+   "loc": "p. 18 eq. 7 and 8, with the thresholds of p. 8",
+   "check": "on at 6 V with R_ENB 100 kohm: 387.8 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "large solder mask defined lands with notched edges; not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "QFN-FCMOD-11 (RDN0011A)",
+  "body_mm": [
+   4.5,
+   3.5,
+   2.1
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "EN",
+   "3": "VIN",
+   "4": "VOUT",
+   "5": "SW",
+   "6": "SW",
+   "7": "BOOT",
+   "8": "VCC",
+   "9": "FB",
+   "10": "GND",
+   "11": "RT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

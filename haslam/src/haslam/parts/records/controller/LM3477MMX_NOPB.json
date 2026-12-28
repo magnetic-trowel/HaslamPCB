@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3477MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3477MMX: 2.97-35 V input step-down controller for one external high-side N-channel transistor and a diode, 500 kHz, 1.27 V reference, peak current mode control with a sense resistor, short-circuit threshold 350 mV, hysteretic mode at light load, VSSOP-8 (DGK0008A).",
+ "family": "LM3477 and LM3477A",
+ "variants": [
+  {
+   "mpn": "LM3477MMX/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3477AMMX/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3477.pdf",
+   "revision": "SNVS141K - OCTOBER 2000 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "e8ebe7c28eb867582d96584426ed44962d542639969be985871847a11987d00d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.97,
+   "max": 35.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 1.252,
+   "typ": 1.27,
+   "max": 1.29,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.87,
+   "max": 2.97,
+   "cond": "threshold, direction not stated",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 435.0,
+   "typ": 500.0,
+   "max": 575.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 7.0,
+   "cond": "0.2 A, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 4.0,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "gate_drive_V": {
+   "typ": 7.2,
+   "cond": "boot voltage, VIN 7.2 V and above; it follows a lower VIN",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "typ": 93.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 230.0,
+   "typ": 330.0,
+   "max": 495.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 8.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 365.0,
+   "typ": 750.0,
+   "max": 1265.0,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 5.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 200.0,
+   "cond": "MM package",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "current_sense_threshold_mV": {
+   "min": 125.0,
+   "typ": 155.0,
+   "max": 190.0,
+   "cond": "0 % duty cycle, limits over TJ -40 to 125 C; 74 typ at 100 %",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "short_circuit_threshold_mV": {
+   "min": 270.0,
+   "typ": 350.0,
+   "max": 420.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 500 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.27 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 programming the output voltage",
+   "check": "V_OUT 2.5 V with R_FB2 20 kohm: R_FB1 = 19.37 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak current at V_CL(D)/R_SN; the threshold falls from the value at 0 % duty cycle to that at 100 %",
+   "src": "ds",
+   "loc": "p. 16 and p. 4",
+   "check": "LM3477, 20 mohm, short on time: 7.75 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "ISEN",
+   "2": "COMP/SD",
+   "3": "FB",
+   "4": "GND",
+   "5": "SW",
+   "6": "DR",
+   "7": "CB",
+   "8": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 DGK0008A land pattern"
+ }
+}

@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN5331SX",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN5331SX: 2.7 to 5.5 V input, boost up to 20 V, 1 A switch, external Schottky, 1.6 MHz, SOT-23-5.",
+ "family": "FAN5331",
+ "variants": [
+  {
+   "mpn": "FAN5331SX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan5331-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-24",
+   "sha256": "03ab3b67304823f08199c3681ba9685a2ca5dbaf66e8e13b2dc7d0a6b001abf1",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 10",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    2,
+    -1.3,
+    -0.0,
+    1.1,
+    0.6
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    5,
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 23.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vout_V": {
+   "max": 20.0,
+   "cond": "lowest: VIN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 1.0,
+   "cond": "VIN 3.2 V",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "switch_mohm": {
+   "typ": 700.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 2.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.205,
+   "typ": 1.23,
+   "max": 1.255,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 1150.0,
+   "typ": 1600.0,
+   "max": 1850.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 87.0,
+   "typ": 93.0,
+   "cond": "Ta 25 C, VIN 3.6 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_current_A": {
+   "min": 0.035,
+   "cond": "load current capability at 2.7 V input, 15 V output (minimum); not the rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.6 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: 150 kohm, 13.4 kohm: 15.0 V, the test circuit"
+  }
+ },
+ "notes": [
+  "The first page is marked as last shipments."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of 150 C is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

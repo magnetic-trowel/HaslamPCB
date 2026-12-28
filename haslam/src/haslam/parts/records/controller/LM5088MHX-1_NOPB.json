@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5088MHX-1/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5088MHX-1: 4.5-75 V input step-down controller for one external high-side N-channel transistor and a diode, 50 kHz to 1 MHz by a resistor, 1.205 V reference, emulated peak current mode control with a sense resistor, frequency dithering, HTSSOP-16 with pad (PWP0016A).",
+ "family": "LM5088",
+ "variants": [
+  {
+   "mpn": "LM5088MHX-1/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5088MHX-2/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5088.pdf",
+   "revision": "SNVS600J - DECEMBER 2008 - REVISED JUNE 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "471a76480f35dc1d29ef888090c1b7eadcb6f4082fa0f8c97e843672d029d699"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 76.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 3800.0,
+   "max": 5500.0,
+   "cond": "operating, FB 1.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 26.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.2,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 11.0,
+   "max": 13.0,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.187,
+   "typ": 1.205,
+   "max": 1.223,
+   "cond": "FB at COMP",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "RT 31.6 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_11k3_kHz": {
+   "min": 430.0,
+   "typ": 500.0,
+   "max": 565.0,
+   "cond": "RT 11.3 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 112.0,
+   "typ": 120.0,
+   "max": 136.0,
+   "cond": "CS to CSG, RAMP at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "cond": "HG, VIN 60 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 1000,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 3 RT pin and p. 10",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = (1/f_SW - 280 ns)/152 pF from RT to GND",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "set_by": "resistor",
+   "check": "200 kHz: 31.1 kohm (computed; the test table has 31.6 kohm)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.205 V*(1 + R_FB2/R_FB1), R_FB2 from V_OUT to FB, R_FB1 from FB to ground; from the application circuit, the sheet prints no equation",
+   "src": "ds",
+   "loc": "p. 11 figure 7-1, p. 13 error amplifier",
+   "check": "R_FB2 31.5 kohm, R_FB1 10 kohm: 5.0 V (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak current at V_CS(TH)/R_S, 120 mV typ between CS and CSG, less the emulated ramp",
+   "src": "ds",
+   "loc": "p. 7 current limit",
+   "check": "10 mohm: 12 A before the ramp (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.205 V/11 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 26 eq. 19",
+   "check": "10 nF: 1.1 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "SS",
+   "4": "RAMP",
+   "5": "RT/SYNC",
+   "6": "GND",
+   "7": "COMP",
+   "8": "FB",
+   "9": "OUT",
+   "10": "DITH",
+   "11": "CSG",
+   "12": "CS",
+   "13": "SW",
+   "14": "HG",
+   "15": "BOOT",
+   "16": "VCC",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 PWP0016A land pattern"
+ }
+}

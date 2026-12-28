@@ -1,0 +1,550 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV8163ASN330T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV8163ASN330T1G: 250 mA automotive low-noise low-dropout regulator with enable and output discharge, 3.3 V fixed output, 2.2-5.5 V input, 92 dB ripple rejection at 1 kHz, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCV8163",
+ "variants": [
+  {
+   "mpn": "NCV8163ASN180T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV8163ASN280T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV8163ASN300T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV8163ASN330T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCV8163ASN500T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/bd02902e5a1b204a61128dbaed8993d2.pdf?productCode=C604041",
+   "revision": "September, 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "48e78865f20c4538e7e399488ed90b360674f9828267204932a4068bf5e9fe82",
+   "note": "copy of the maker's sheet kept by LCSC under C604041"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.25,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 264.0,
+   "max": 495.0,
+   "cond": "TSOP-5, 1 to 250 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.008/0.015 %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.25,
+   "typ": 0.7,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.69,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 6.5,
+   "cond": "rms, 10 Hz to 100 kHz, 250 mA; 8.0 at 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 218.0,
+   "cond": "TSOP-5, JESD51-7 board",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "0 to 250 mA, VIN from VOUT + 1 V to 5.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 92.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 105.0,
+   "max": 175.0,
+   "cond": "TSOP-5, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.25,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     91.0
+    ],
+    [
+     1000.0,
+     92.0
+    ],
+    [
+     10000.0,
+     85.0
+    ],
+    [
+     100000.0,
+     60.0
+    ]
+   ],
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCV8163ASN180T1G"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.000966,
+     22.0
+    ],
+    [
+     0.006204,
+     13.97
+    ],
+    [
+     0.01018,
+     9.84
+    ],
+    [
+     0.01585,
+     6.078
+    ],
+    [
+     0.01996,
+     4.499
+    ],
+    [
+     0.02361,
+     3.916
+    ],
+    [
+     0.0381,
+     3.331
+    ],
+    [
+     0.06085,
+     2.938
+    ],
+    [
+     0.1223,
+     2.393
+    ],
+    [
+     0.25,
+     2.103
+    ]
+   ],
+   "cond": "COUT 1 uF; no minimum is required",
+   "src": "ds",
+   "loc": "p. 7 Fig. 26 maximum COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCV8163ASN180T1G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001262,
+     31.1
+    ],
+    [
+     0.0001482,
+     63.95
+    ],
+    [
+     0.0001765,
+     67.02
+    ],
+    [
+     0.0001845,
+     68.52
+    ],
+    [
+     0.0001893,
+     70.0
+    ],
+    [
+     0.0001918,
+     71.45
+    ],
+    [
+     0.0001927,
+     72.85
+    ],
+    [
+     0.0001928,
+     74.21
+    ],
+    [
+     0.0001959,
+     95.93
+    ],
+    [
+     0.000261,
+     101.6
+    ],
+    [
+     0.0002641,
+     102.5
+    ],
+    [
+     0.0002861,
+     114.0
+    ],
+    [
+     0.0003271,
+     114.8
+    ],
+    [
+     0.0003305,
+     115.3
+    ],
+    [
+     0.0003337,
+     118.1
+    ],
+    [
+     0.0004019,
+     119.1
+    ],
+    [
+     0.0004239,
+     122.0
+    ],
+    [
+     0.0004675,
+     122.5
+    ],
+    [
+     0.0004716,
+     124.5
+    ],
+    [
+     0.0005367,
+     125.3
+    ],
+    [
+     0.0005398,
+     125.5
+    ],
+    [
+     0.0005399,
+     126.9
+    ],
+    [
+     0.0005433,
+     127.2
+    ],
+    [
+     0.0006063,
+     127.3
+    ],
+    [
+     0.0006094,
+     129.9
+    ],
+    [
+     0.0006776,
+     130.2
+    ],
+    [
+     0.0006778,
+     132.1
+    ],
+    [
+     0.0006812,
+     132.2
+    ],
+    [
+     0.0007442,
+     132.6
+    ],
+    [
+     0.0007677,
+     134.6
+    ],
+    [
+     0.0008144,
+     135.2
+    ],
+    [
+     0.0008154,
+     135.4
+    ],
+    [
+     0.0008156,
+     136.7
+    ],
+    [
+     0.000882,
+     137.4
+    ],
+    [
+     0.0009056,
+     139.1
+    ],
+    [
+     0.0009522,
+     139.6
+    ],
+    [
+     0.0009533,
+     139.7
+    ],
+    [
+     0.0009535,
+     140.9
+    ],
+    [
+     0.0009569,
+     141.1
+    ],
+    [
+     0.003907,
+     189.9
+    ],
+    [
+     0.005333,
+     211.8
+    ],
+    [
+     0.006609,
+     227.6
+    ],
+    [
+     0.007856,
+     239.1
+    ],
+    [
+     0.01103,
+     263.6
+    ],
+    [
+     0.01537,
+     306.4
+    ],
+    [
+     0.01683,
+     317.1
+    ],
+    [
+     0.01945,
+     331.9
+    ],
+    [
+     0.02849,
+     376.5
+    ],
+    [
+     0.03787,
+     416.6
+    ],
+    [
+     0.04849,
+     457.1
+    ],
+    [
+     0.07974,
+     559.8
+    ],
+    [
+     0.138,
+     721.8
+    ],
+    [
+     0.2503,
+     996.6
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Fig. 12 ground current vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  }
+ },
+ "notes": [
+  "The typical load regulation of the TSOP-5 row, 0.008 %/mA, is 2 % at full load, as much as the whole tolerance."
+ ],
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 15 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.5,
+   1.0
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the dropout figures are of the XDFN4 package, whose dropout is lower; the table gives one load current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

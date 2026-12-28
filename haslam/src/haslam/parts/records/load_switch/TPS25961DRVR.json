@@ -1,0 +1,394 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS25961DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS25961DRVR: 2.7 to 19 V, 2 A, 106 mOhm eFuse with adjustable current limit and voltage lockouts; three retries after a thermal shutdown, then off, WSON-6 (DRV0006A).",
+ "family": "Texas Instruments TPS25961, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS25961DRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps25961.pdf",
+   "revision": "SLVSGT8 - DECEMBER 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "bc97224bc1ab87f7f8072e40fc4372285f6602e4052a3f5d5962942b43a04a3f"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "OVLO",
+   "3": "ILIM",
+   "4": "GND",
+   "5": "EN/UVLO",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 35 DRV0006A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 19.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 21.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "recommended continuous switch current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 106.0,
+   "max": 177.0,
+   "cond": "VIN 4.5 to 19 V, 1 A, RILIM 34.48 kohm; the resistance rises when a lower limit is set",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 130.0,
+   "max": 165.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 1.5,
+   "cond": "EN/UVLO below its lower threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.189,
+   "typ": 1.45,
+   "max": 1.711,
+   "cond": "RILIM 34.48 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1830.0,
+   "cond": "VIN 12 V, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 74.1,
+   "cond": "DRV, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 12.0,
+   "cond": "input of the electrical table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_low_vin_mohm": {
+   "typ": 132.0,
+   "max": 240.0,
+   "cond": "VIN 2.7 to 4.5 V, 1 A, RILIM 34.48 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 144.0,
+   "max": 230.0,
+   "cond": "EN/UVLO between its two thresholds",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.116,
+   "max": 2.36,
+   "cond": "typical limits of the table, ILIM open to RILIM 25 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_current_A": {
+   "typ": 8.25,
+   "cond": "fast trip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 30.0,
+   "cond": "1.5 times the limit, until within 5 %; 5 us into a short",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.24,
+   "max": 1.27,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.132,
+   "max": 1.16,
+   "cond": "EN/UVLO",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ovlo_rising_V": {
+   "min": 1.2,
+   "typ": 1.24,
+   "max": 1.27,
+   "cond": "OVLO pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ovlo_falling_V": {
+   "min": 1.1,
+   "typ": 1.13,
+   "max": 1.161,
+   "cond": "OVLO pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 5.55,
+   "typ": 5.98,
+   "max": 6.5,
+   "cond": "fixed threshold on IN with OVLO grounded, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "overvoltage_response_us": {
+   "typ": 1.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.46,
+   "typ": 2.54,
+   "max": 2.61,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 2.31,
+   "typ": 2.42,
+   "max": 2.54,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 4200.0,
+   "cond": "VIN 12 V, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 14.22,
+   "cond": "delay, VIN 12 V, 100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.00517,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "retry_ms": {
+   "typ": 110.0,
+   "cond": "after a thermal shutdown",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 80.4,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 39.0,
+   "cond": "DRV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 16.8,
+   "cond": "DRV, case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     82.0
+    ],
+    [
+     25.0,
+     106.0
+    ],
+    [
+     85.0,
+     136.0
+    ],
+    [
+     125.0,
+     160.0
+    ]
+   ],
+   "cond": "typical, VIN 12 V, RILIM below 58.8 kohm; x = ambient temperature",
+   "method": "digitized",
+   "loc": "p. 12 Figure 6-27, 12 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "RILIM = 50000/ILIM, ohm with ILIM in A, from 0.2 A",
+   "src": "ds",
+   "loc": "p. 17 equation 5",
+   "method": "text",
+   "check": "34.48 kohm gives 1.45 A, as in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "en_high_V",
+   "reason": "EN/UVLO is a comparator input: en_rising_V and en_falling_V."
+  },
+  {
+   "key": "en_low_V",
+   "reason": "EN/UVLO is a comparator input: en_rising_V and en_falling_V."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "This version has no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The sheet names no reverse blocking; the output may be at most 0.3 V above the input (p. 4)."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table has two ranges: 132 mOhm typ from 2.7 to 4.5 V and 106 from 4.5 to 19 V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

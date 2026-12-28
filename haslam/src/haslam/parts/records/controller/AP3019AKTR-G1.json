@@ -1,0 +1,198 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3019AKTR-G1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3019AKTR-G1: 2.5 to 16 V input, boost LED driver up to 30 V, 550 mA NPN switch, internal Schottky diode, 1.2 MHz, 200 mV feedback, dimming at CTRL, SOT-23-6.",
+ "family": "AP3019A",
+ "variants": [
+  {
+   "mpn": "AP3019AKTR-G1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c808bafa48088b1fa80579c098415bc5.pdf",
+   "revision": "Rev. 3 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "88ab510ef72b2102272213ebea30735411b6bcdfca45ed1d28f06210f986865c",
+   "note": "copy of the maker's sheet kept by LCSC under C44956"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 10",
+  "body_mm": [
+   2.96,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "CTRL",
+   "5": "VOUT",
+   "6": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 16.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 38.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature; junction limit of the ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "min": 1500.0,
+   "typ": 2500.0,
+   "max": 3200.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "min": 2.0,
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_ovp_V": {
+   "typ": 30.0,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.188,
+   "typ": 0.2,
+   "max": 0.212,
+   "cond": "LED current feedback",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1200.0,
+   "max": 1500.0,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 93.0,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "typ": 0.55,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "switch_vcesat_V": {
+   "typ": 0.36,
+   "cond": "250 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "rectifier_vf_V": {
+   "typ": 0.7,
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_us": {
+   "typ": 300.0,
+   "cond": "Ta 25 C, VIN 3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 200 mV/R1, R1 from the cathode of the LED string to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: 10 ohm: 20 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

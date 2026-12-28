@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XCL101C501BR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XCL101C501BR-G: 0.9 to 5.5 V input, 5 V synchronous boost module with its inductor, 0.35 A peak current, pulse-frequency control without a clock, 6.7 uA quiescent current, input-to-output bypass when off, 2.5 x 2.0 x 1.0 mm.",
+ "family": "XCL101 (XCL100: with undervoltage lockout)",
+ "variants": [
+  {
+   "mpn": "XCL101C501BR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/526ca95cfb61c181a0090c8d7bfa3bcb.pdf?productCode=C6036023",
+   "revision": "ETR28004-006a",
+   "retrieved": "2026-12-25",
+   "sha256": "a85cbef6d3d091e5c4fb1313958ad0d79e4a7b306c5fa8c376eb5e023cb28e8b",
+   "note": "copy of the maker's sheet kept by LCSC under C6036023"
+  }
+ ],
+ "package": {
+  "name": "CL-2025 module 2.5 x 2.0 mm",
+  "body_mm": [
+   2.5,
+   2.0,
+   1.0
+  ],
+  "loc": "p. 1: 2.5 x 2.0 mm, height 1.0 mm (nominal); pins from p. 5; the dissipation pad goes to VSS where it is connected (p. 5); the package drawing is on the web site of the maker",
+  "pins": {
+   "1": "LX",
+   "2": "VOUT",
+   "3": "VBAT",
+   "4": "CE",
+   "5": "NC",
+   "6": "VSS",
+   "7": "L1",
+   "8": "L2",
+   "EP": "VSS"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 7 recommended operating conditions"
+  },
+  "startup_vin_V": {
+   "max": 0.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "hold_vin_V": {
+   "typ": 0.7,
+   "cond": "1 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "max": 5.1,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "quiescent_uA": {
+   "typ": 6.7,
+   "max": 10.7,
+   "cond": "not switching, into VOUT",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "pfm_current_A": {
+   "min": 0.295,
+   "typ": 0.35,
+   "max": 0.405,
+   "cond": "peak inductor current of a pulse",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_max_us": {
+   "min": 3.1,
+   "typ": 4.6,
+   "max": 6.0,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "switch_high_side_mohm": {
+   "typ": 530.0,
+   "max": 720.0,
+   "cond": "200 mA, printed in ohm",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_high_V": {
+   "min": 0.75,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VBAT and VCE 1.5 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "inductor_uH": {
+   "typ": 4.7,
+   "cond": "inside the module",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VOUT; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "pulse-frequency control: a pulse ends at the peak current of 350 mA or after the longest on time; the frequency follows the load",
+   "src": "ds",
+   "loc": "p. 7, p. 1",
+   "check": "No clock.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V, fixed; other codes: 1.8 to 5.0 V in steps of 0.1 V",
+   "src": "ds",
+   "loc": "p. 4, p. 10",
+   "check": "The characters after XCL101C name the output voltage."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 4).",
+  "With CE low the C type connects the input to the output and takes 3.5 uA typical (p. 7).",
+  "The board joins L1 to LX and L2 to VBAT (p. 1).",
+  "The switch pin is also limited to 7.0 V."
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Pulse-frequency control without a clock."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "No limit is printed besides the peak current of a pulse (pfm_current_A)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the longest on time only (on_time_max_us)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the power dissipation on a board of 40 x 40 mm, 1000 mW, not a thermal resistance."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

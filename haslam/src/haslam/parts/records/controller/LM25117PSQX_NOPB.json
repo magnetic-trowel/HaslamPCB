@@ -1,0 +1,462 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25117PSQX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25117PSQX: 4.5-42 V input synchronous step-down controller for external N-channel transistors, 50 to 750 kHz by a resistor, 0.8 V reference, emulated peak current mode, current monitor output, hiccup current limit, optional diode emulation, WQFN-24 (RTW0024A).",
+ "family": "LM25117",
+ "variants": [
+  {
+   "mpn": "LM25117PMHX/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM25117PSQX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25117.pdf",
+   "revision": "SNVS714F - APRIL 2011 - REVISED AUGUST 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "b11bff2c5d1409184963b502d7d426048d13329749dbd2c8380f83b63a19b699"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -3.0,
+   "max": 45.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 4800.0,
+   "max": 6200.0,
+   "cond": "SS at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 16.0,
+   "max": 40.0,
+   "cond": "UVLO at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.85,
+   "typ": 7.6,
+   "max": 8.2,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.75,
+   "typ": 4.0,
+   "max": 4.15,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.22,
+   "typ": 1.25,
+   "max": 1.29,
+   "cond": "UVLO rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "SS at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 3.0,
+   "cond": "unity gain bandwidth",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "RT 25 kohm; 480 typ (430 to 530) at 10 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "HO, VIN 42 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 106.0,
+   "typ": 120.0,
+   "max": 135.0,
+   "cond": "CSG to CS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_source_A": {
+   "typ": 2.2,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_sink_A": {
+   "typ": 3.3,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_source_A": {
+   "typ": 2.5,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_sink_A": {
+   "typ": 3.3,
+   "cond": "LO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "WQFN",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 6.0,
+   "cond": "WQFN",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 750,
+   "cond": "programmable range",
+   "src": "ds",
+   "loc": "p. 1 features",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 5.2e9/f_SW - 948 ohm (f_SW in Hz) from RT to AGND",
+   "src": "ds",
+   "loc": "p. 15 eq. 3",
+   "set_by": "resistor",
+   "check": "200 kHz: 25.1 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 30",
+   "check": "V_OUT 3.3 V with R_FB1 1.05 kohm: R_FB2 = 3.281 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak current: I = 120 mV/R_S between CS and CSG (cycle by cycle), less half the ripple for the output current",
+   "src": "ds",
+   "loc": "p. 8 current limit threshold",
+   "check": "10 mohm: 12 A peak (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 8",
+   "check": "10 nF: 0.8 ms (computed)",
+   "method": "text"
+  },
+  "uvlo_divider": {
+   "expr": "R_UV2 = V_HYS/20 uA from the input to UVLO, R_UV1 = 1.25 V*R_UV2/(V_START - 1.25 V) from UVLO to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 1 and 2",
+   "check": "on at 14 V with 2 V of hysteresis: 100 and 9.8 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "0.8 V and up; no upper figure in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-24 (RTW0024A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "DEMB",
+   "2": "RES",
+   "3": "SS",
+   "4": "RT",
+   "5": "AGND",
+   "6": "NC",
+   "7": "VCCDIS",
+   "8": "FB",
+   "9": "COMP",
+   "10": "CM",
+   "11": "RAMP",
+   "12": "CS",
+   "13": "CSG",
+   "14": "PGND",
+   "15": "LO",
+   "16": "VCC",
+   "17": "NC",
+   "18": "SW",
+   "19": "HO",
+   "20": "HB",
+   "21": "NC",
+   "22": "VIN",
+   "23": "NC",
+   "24": "UVLO",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.6,
+    2.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 44 RTW0024A land pattern"
+ }
+}

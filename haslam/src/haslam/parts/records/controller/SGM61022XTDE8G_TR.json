@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM61022XTDE8G/TR",
+ "manufacturer": "SG Micro (SGMICRO)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SGM61022XTDE8G/TR: 2.3 to 5.5 V input, 2 A synchronous buck, 120/75 mohm switches, adaptive constant on-time control with internal compensation, 25 uA quiescent current (8.5 uA in deep sleep), power good, TDFN-8 2 x 2 mm.",
+ "family": "SGM61012 (1.2 A), SGM61022 (2 A)",
+ "variants": [
+  {
+   "mpn": "SGM61022XTDE8G/TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.sg-micro.com/rect/assets/93b1361b-f304-4a86-ab95-6af126849675/SGM61012_SGM61022.pdf",
+   "revision": "MAY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "b108769dd387f8506cef180a5b10e7d2f1bf574dd8869e58d5aa38dcc67abf67",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TDFN-8 2 x 2 mm, exposed pad",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    2,
+    -0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    3,
+    -0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    4,
+    -0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    5,
+    0.95,
+    0.75,
+    0.5,
+    0.25
+   ],
+   [
+    6,
+    0.95,
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    7,
+    0.95,
+    -0.25,
+    0.5,
+    0.25
+   ],
+   [
+    8,
+    0.95,
+    -0.75,
+    0.5,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    0.9,
+    1.6
+   ]
+  ],
+  "loc": "p. 17: nominal body, greatest height; \"Recommended Land Pattern\": pads 0.50 x 0.25, rows 1.90 apart, 0.50 pitch, pad 1.60 x 0.90. Pins from p. 3",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "MODE",
+   "4": "FB",
+   "5": "SENSE",
+   "6": "PG",
+   "7": "SW",
+   "8": "VIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 91.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.3,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "max": 4.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "IOUT 0, not switching, 8.5 uA typical with MODE high",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 3.5,
+   "cond": "EN low, 1 uA at most up to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 1.8,
+   "max": 1.9,
+   "cond": "VIN 3.6 V, MODE low, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.13,
+   "cond": "VIN 3.6 V, MODE low, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V, MODE low, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "VIN 3.6 V, MODE low, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, MODE low, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.438,
+   "typ": 0.45,
+   "max": 0.462,
+   "cond": "VIN 3.6 V, MODE low, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "lx_discharge_ohm": {
+   "typ": 950.0,
+   "cond": "output, EN low",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 75.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 2.3,
+   "typ": 3.6,
+   "max": 5.1,
+   "cond": "upper switch, rising current",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "continuous conduction",
+   "src": "ds",
+   "loc": "p. 12"
+  },
+  "iout_max_A": {
+   "typ": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_ON = 500 ns*V_OUT/V_IN, about 2 MHz in continuous conduction",
+   "src": "ds",
+   "loc": "p. 13, p. 12",
+   "check": "An on-time control; no tolerance is printed.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.45 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 100 kohm, R2 60.4 kohm: 1.195 V (100 kohm, 60.4 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

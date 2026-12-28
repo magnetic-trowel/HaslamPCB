@@ -1,0 +1,232 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9106FVM-TR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9106FVM-TR: 4.0 to 5.5 V input, 0.8 A synchronous buck, 350/250 mohm switches, 1 MHz, current-mode control with external compensation, light-load mode, latching short-circuit protection, MSOP8.",
+ "family": "BD9106FVM, BD9107FVM, BD9109FVM (MSOP8), BD9110NV, BD9120HFN",
+ "variants": [
+  {
+   "mpn": "BD9106FVM-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9106fvm-e.pdf",
+   "revision": "Rev.004",
+   "retrieved": "2026-12-24",
+   "sha256": "49ad882f7e69c4126da2ce409a82a7ad94ffaf2a1ad96af4c780ab2536543956",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "MSOP8",
+  "body_mm": [
+   3.0,
+   2.9,
+   0.9
+  ],
+  "loc": "pins from p. 2; body from the drawing on p. 43: 2.9 +/- 0.1 by 2.8 +/- 0.1 mm, greatest height 0.9",
+  "pins": {
+   "1": "ADJ",
+   "2": "ITH",
+   "3": "EN",
+   "4": "GND",
+   "5": "PGND",
+   "6": "SW",
+   "7": "PVCC",
+   "8": "VCC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 2.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "max": 600.0,
+   "cond": "P-channel, printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "max": 500.0,
+   "cond": "printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.78,
+   "typ": 0.8,
+   "max": 0.82,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 3.2,
+   "typ": 3.4,
+   "max": 3.6,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 1.5,
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "Ta 25 C, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "theta_ja_K_W": {
+   "typ": 212.8,
+   "cond": "1-layer board of 70 x 70 mm, 322.6 for the part alone",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 35",
+   "check": "computed: R1 20 kohm, R2 10 kohm: 2.4 V"
+  }
+ },
+ "notes": [
+  "An overload latches the part off after 0.5 to 2 ms, typically 1 ms (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3444MA/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3444MA/NOPB: offline LED-driver buck controller for an external MOSFET, constant off time by a resistor and a capacitor, low-side peak current sense, no triac dimming, SOIC-8 (D0008A).",
+ "family": "LM3444",
+ "variants": [
+  {
+   "mpn": "LM3444MM/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3444MA/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3444MAX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3444.pdf",
+   "revision": "SNVS682D - NOVEMBER 2010 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4b3f6429cd567c860529d67ff63b6db64bb0e530900045260e2ed2ede58ff223"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "FILTER",
+   "3": "GND",
+   "4": "ISNS",
+   "5": "GATE",
+   "6": "VCC",
+   "7": "NC",
+   "8": "COFF"
+  },
+  "src": "ds",
+  "loc": "p. 36 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 13.0,
+   "cond": "recommended operating conditions, VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.72,
+   "typ": 0.75,
+   "max": 0.78,
+   "cond": "FILTER, open circuit, the peak at ISNS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1580.0,
+   "max": 2250.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 111.3,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 14.0,
+   "cond": "VCC, GATE",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 7.4,
+   "max": 7.7,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.0,
+   "typ": 6.4,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 1.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "off_time_threshold_V": {
+   "min": 1.225,
+   "typ": 1.276,
+   "max": 1.327,
+   "cond": "COFF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1174.0,
+   "typ": 1269.0,
+   "max": 1364.0,
+   "cond": "ISNS",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 125.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 33.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.77,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.88,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 15.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VCC 12 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_OFF = C11*1.276 V*R4/V_LED, f_SW = (1 - V_LED/(eta*V_BUCK))/t_OFF, R4 from the LED voltage charges C11 at COFF",
+   "src": "ds",
+   "loc": "p. 14 eq. 7, p. 15 eq. 11",
+   "method": "text",
+   "check": "computed: 270 pF, 180 kohm, 24 V: t_OFF 2.6 us",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 750 mV/R3 - di/2, R3 from ISNS to GND, di the ripple of the inductor current",
+   "src": "ds",
+   "loc": "p. 18 eq. 24 and 25",
+   "method": "text",
+   "check": "computed: 1.5 ohm, 0.2 A: 0.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Constant off time: the clock follows the input and LED voltages."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables; p. 15 names 30 kHz to over 1 MHz."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "No row in the tables; p. 15 names 200 ns as the least on time to design for."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the shunt at ISNS sets it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

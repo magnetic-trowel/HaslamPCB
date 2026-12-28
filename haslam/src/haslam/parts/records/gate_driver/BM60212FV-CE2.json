@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BM60212FV-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "BM60212FV-CE2: 4.5 A source / 3.9 A sink high-side and low-side driver, 1200 V, separate turn-on and turn-off pins, Miller clamps, 9.5 V lockout, enable, SSOP-20W.",
+ "family": "ROHM BM60212FV-C, 1200 V half-bridge driver with a transformer on chip",
+ "variants": [
+  {
+   "mpn": "BM60212FV-CE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/gate_driver/bm60212fv-c-e.pdf",
+   "revision": "18.Jan.2018 Rev.001",
+   "retrieved": "2026-12-25",
+   "sha256": "368e1d50f5158ef69cdbbc794e06044386d7f734ca5ddf66b19bbec226ea4ab8"
+  }
+ ],
+ "package": {
+  "name": "SSOP-20W",
+  "body_mm": [
+   6.5,
+   6.1,
+   2.01
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "GND2",
+   "3": "NC",
+   "4": "MCA",
+   "5": "OUTAL",
+   "6": "OUTAH",
+   "7": "VCCA",
+   "8": "NC",
+   "9": "GND2",
+   "10": "NC",
+   "11": "GND1",
+   "12": "ENA",
+   "13": "INA",
+   "14": "INB",
+   "15": "VREG",
+   "16": "VCCB",
+   "17": "OUTBH",
+   "18": "OUTBL",
+   "19": "MCB",
+   "20": "GND1"
+  },
+  "src": "ds",
+  "loc": "p. 1 greatest height and p. 22 outline of SSOP-B20W (B0745), pitch 0.65 mm; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 3 pin descriptions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "typ": 15.0,
+   "max": 24.0,
+   "cond": "VCCB, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.0,
+   "typ": 9.5,
+   "max": 10.0,
+   "cond": "VCCB",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "VCCB",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 3.0,
+   "typ": 4.5,
+   "cond": "guaranteed by design",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 3.0,
+   "typ": 3.9,
+   "cond": "guaranteed by design",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 0.4,
+   "typ": 0.9,
+   "max": 2.0,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.2,
+   "typ": 0.6,
+   "max": 1.3,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 35.0,
+   "typ": 55.0,
+   "max": 75.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 35.0,
+   "typ": 55.0,
+   "max": 75.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 50.0,
+   "cond": "10 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 50.0,
+   "cond": "10 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 540.0,
+   "typ": 850.0,
+   "max": 1350.0,
+   "cond": "VCCB, low output off",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.6,
+   "cond": "four-layer board of JESD 51; 151.5 K/W on one layer",
+   "src": "ds",
+   "loc": "p. 9 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCCB to GND1",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "boot_supply_V": {
+   "min": 10.0,
+   "typ": 15.0,
+   "max": 24.0,
+   "cond": "VCCA to GND2, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "hs_max_V": {
+   "max": 1200.0,
+   "cond": "GND2, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 1230.0,
+   "cond": "VCCA to GND1",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 9.0,
+   "typ": 9.5,
+   "max": 10.0,
+   "cond": "VCCA to GND2",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 8.5,
+   "max": 9.0,
+   "cond": "VCCA to GND2",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "min": 490.0,
+   "typ": 730.0,
+   "max": 1150.0,
+   "cond": "VCCA, high output off",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "max": 25.0,
+   "cond": "high side against low side, turn-on and turn-off",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "max": 60.0,
+   "cond": "shortest input pulse that passes",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 100.0,
+   "cond": "common-mode transient immunity, guaranteed by design",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "clamp_threshold_V": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "Miller clamp pins to the ground of their side",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  }
+ },
+ "notes": [
+  "The low side shares its ground with the inputs: only the high side floats, and the sheet gives no isolation rating.",
+  "A bootstrap diode for 1200 V is needed outside, or a floating supply.",
+  "VREG is the supply of the input side, made on chip; it needs its capacitor."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a greatest junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The driver has an interlock (both inputs high: both outputs low) and no dead time."
+  },
+  {
+   "key": "boot_leakage_uA",
+   "reason": "The sheet gives no leakage of the high side."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "The switching times are given for the whole range of 10 to 24 V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92690PWPR/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92690PWPR/NOPB: 4.5-75 V input LED-driver controller for an external MOSFET, boost, SEPIC, flyback and Cuk, peak current mode, low-side LED sense, clock by a resistor, PWM and analog dimming, HTSSOP-16 with pad (PWP0016A).",
+ "family": "TPS92690",
+ "variants": [
+  {
+   "mpn": "TPS92690PWPR/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92690PWP/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92690.pdf",
+   "revision": "SLVSBK3A - DECEMBER 2012 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "d53a2143b358a45e7984a87a6de340fc421f15a5258020f5f384a4d504252bbf"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-16 with pad (PWP0016A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "pins": {
+   "1": "nDIM",
+   "2": "OVP",
+   "3": "RT",
+   "4": "SYNC",
+   "5": "SS/SD",
+   "6": "COMP",
+   "7": "AGND",
+   "8": "ILIM",
+   "9": "VREF",
+   "10": "IADJ",
+   "11": "CSP",
+   "12": "PGND",
+   "13": "GATE",
+   "14": "IS",
+   "15": "VCC",
+   "16": "VIN",
+   "17": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 42 PWP0016A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "typ": 12.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 312.0,
+   "typ": 350.0,
+   "max": 389.0,
+   "cond": "RRT 121 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "leading edge blanking",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.1,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 23.8,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.9,
+   "cond": "PWP package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 6.35,
+   "typ": 6.9,
+   "max": 7.45,
+   "cond": "VCC regulator, no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 45.0,
+   "max": 65.0,
+   "cond": "SS/SD 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.1,
+   "max": 4.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.61,
+   "typ": 4.01,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.083,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 2.4,
+   "typ": 2.45,
+   "max": 2.5,
+   "cond": "VREF pin, no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 33.0,
+   "cond": "IADJ 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 94.4,
+   "cond": "internal oscillator",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 60.0,
+   "max": 100.0,
+   "cond": "ILIM to output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 372.0,
+   "typ": 418.0,
+   "max": 464.0,
+   "cond": "RRT 100 kohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "typ": 1.23,
+   "max": 1.282,
+   "cond": "OVP pin rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "typ": 1.23,
+   "max": 1.285,
+   "cond": "nDIM pin rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 2.4,
+   "max": 6.0,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 5.0,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.47,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 1.1,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 14 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1/(2.29e-11*R_T + 80e-9), R_T in ohm from RT to GND",
+   "src": "ds",
+   "loc": "p. 11 eq. 4",
+   "method": "text",
+   "check": "computed: 100 kohm: 422 kHz, table row 418 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_IADJ/(10*R_CS), R_CS from the LED cathode to GND",
+   "src": "ds",
+   "loc": "p. 12 eq. 5 and 6",
+   "method": "text",
+   "check": "computed: 2.45 V, 0.49 ohm: 0.5 A"
+  },
+  "current_limit_setting": {
+   "expr": "I_CL = V_ILIM/R_LIM, V_ILIM by a divider from VREF, R_LIM in the source of the MOSFET (or its on resistance)",
+   "src": "ds",
+   "loc": "p. 12 eq. 7",
+   "method": "text",
+   "check": "computed: 0.25 V, 0.05 ohm: 5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The threshold is a tenth of the voltage on IADJ; the 2.45 V reference is on the pin VREF (reference_output_V)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the voltage on ILIM across the user shunt or the MOSFET sets the limit; see equations.current_limit_setting."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables; p. 11 recommends 1 MHz or lower."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

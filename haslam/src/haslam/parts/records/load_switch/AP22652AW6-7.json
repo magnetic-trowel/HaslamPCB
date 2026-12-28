@@ -1,0 +1,430 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22652AW6-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22652AW6-7: 3 to 5.5 V, 2.1 A, 65 mOhm power switch with adjustable current limit, latching off at overload, enabled by a low level, SOT-23-6 (SOT26).",
+ "family": "Diodes AP2265x, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP22652W6-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22652FDZ-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22652AW6-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP22652AFDZ-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22653W6-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22653FDZ-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22653AW6-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22653AFDZ-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/10e2e6ceed598ecacb4436af22ec496d.pdf?productCode=C1511768",
+   "revision": "DS41186 Rev. 4 - 2",
+   "retrieved": "2026-12-24",
+   "sha256": "b4b0d9edc2556bf461ebc2028889fa7a78c889761d707accfb809faab0ab37d1",
+   "note": "copy of the maker's sheet kept by LCSC under C1511768"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (SOT26)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.25,
+    -0.95,
+    0.9,
+    0.7
+   ],
+   [
+    "2",
+    -1.25,
+    0.0,
+    0.9,
+    0.7
+   ],
+   [
+    "3",
+    -1.25,
+    0.95,
+    0.9,
+    0.7
+   ],
+   [
+    "4",
+    1.25,
+    0.95,
+    0.9,
+    0.7
+   ],
+   [
+    "5",
+    1.25,
+    0.0,
+    0.9,
+    0.7
+   ],
+   [
+    "6",
+    1.25,
+    -0.95,
+    0.9,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "FAULT",
+   "5": "ILIM",
+   "6": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 15 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN, OUT, FAULT, ILIM, EN",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.1,
+   "cond": "recommended, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 65.0,
+   "max": 90.0,
+   "cond": "VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 140.0,
+   "max": 160.0,
+   "cond": "VIN 5.5 V, output open, RLIM 20 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 5.5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.196,
+   "typ": 1.286,
+   "max": 1.376,
+   "cond": "RLIM 20 kohm, VIN 5 V, VOUT 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 500.0,
+   "max": 1500.0,
+   "cond": "VIN 5.5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 600.0,
+   "cond": "VIN 5 V, disabled, 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "at IN, VOUT 5.5 V, VIN 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "SOT26, JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 135.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_10k_A": {
+   "min": 2.478,
+   "typ": 2.665,
+   "max": 2.852,
+   "cond": "RLIM 10 kohm, VIN 5 V, VOUT 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_210k_A": {
+   "min": 0.095,
+   "typ": 0.125,
+   "max": 0.155,
+   "cond": "RLIM 210 kohm, VIN 5 V, VOUT 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 0.35,
+   "cond": "output at ground, RLIM 20 kohm, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 5.0,
+   "cond": "short circuit",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rise_time_3V_us": {
+   "typ": 300.0,
+   "max": 1000.0,
+   "cond": "VIN 3.0 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "max": 4000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_off_us": {
+   "max": 1000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 65.0,
+   "cond": "VOUT - VIN of the reverse voltage comparator",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reverse_limit_A": {
+   "typ": 0.32,
+   "cond": "VOUT - VIN 150 mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.65,
+   "max": 2.95,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 65.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 2.0,
+   "typ": 6.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 35.0,
+   "cond": "SOT26; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     39.0
+    ],
+    [
+     -25.0,
+     41.0
+    ],
+    [
+     0.0,
+     45.0
+    ],
+    [
+     25.0,
+     48.0
+    ],
+    [
+     50.0,
+     51.5
+    ],
+    [
+     85.0,
+     56.0
+    ]
+   ],
+   "cond": "typical, VIN 5 V",
+   "method": "digitized",
+   "loc": "p. 8 Figure 12",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "AP22652AFDZ-7"
+  },
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.0,
+     62.5
+    ],
+    [
+     3.3,
+     59.0
+    ],
+    [
+     5.0,
+     48.0
+    ],
+    [
+     5.5,
+     47.0
+    ]
+   ],
+   "cond": "typical, 25 C",
+   "method": "digitized",
+   "loc": "p. 8 Figure 12, the four curves at 25 C",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "AP22652AFDZ-7"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "ILIM (mA) = 30321/RLIM^1.055 typ, 28955/RLIM^1.075 min, 31033/RLIM^1.031 max, RLIM 10 to 210 in kohm",
+   "src": "ds",
+   "loc": "p. 10 current-limit threshold programming",
+   "method": "text",
+   "check": "20 kohm gives 1286 mA typ, as in the table"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "rds_on_mohm",
+    "rds_on_vs_temperature",
+    "rds_on_vs_vin"
+   ],
+   "says": "The table gives 65 mOhm typ and 90 max at 5 V and 25 C, Figure 12 about 48 mOhm at that point.",
+   "used": "the table in rds_on_mohm, the figure in the curves"
+  }
+ ],
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it."
+ ]
+}

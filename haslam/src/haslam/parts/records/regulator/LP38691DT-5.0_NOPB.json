@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP38691DT-5.0/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP38691DT-5.0: 500 mA CMOS low-dropout regulator, 5 V fixed output, 2.7-10 V input, 55 uA quiescent current, TO-252-3 (NDP0003B).",
+ "family": "LP3869x",
+ "variants": [
+  {
+   "mpn": "LP38691DT-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38691DT-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38691DT-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38691DT-5.0/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP38693MP-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693MP-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693MP-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693MP-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-2.5/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP38693SD-5.0/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp38693.pdf",
+   "revision": "SNVS321O - JANUARY 2005 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "e1ddbff534ca01593da979db22560f95226a8dd67b7df8f4de53172e3b705350"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 10.0,
+   "cond": "recommended operating conditions; at least VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "every pin",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.8,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "0.1 mA to 0.5 A, VIN from VOUT + 1 V to 10 V, over the operating temperature; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±4% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "VIN from VOUT + 0.5 V to 10 V, 25 mA, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 90.0,
+   "max": 250.0,
+   "cond": "1 mA to 0.5 A, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.8/5 %/A; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 100.0,
+   "cond": "0.1 mA to 0.5 A, VIN up to 10 V, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.85,
+   "cond": "foldback limit with less than 4 V from input to output; 350 above 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic, for stability; 10 in the tables",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 5.0,
+   "max": 500.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 16 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.5,
+   "cond": "TO-252, JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.5,
+   "cond": "TO-252, tab",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 52.6,
+   "cond": "TO-252, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 250.0,
+   "max": 450.0,
+   "cond": "output 100 mV low, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     45.0
+    ],
+    [
+     0.5,
+     250.0
+    ]
+   ],
+   "cond": "output 100 mV low, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     100.0
+    ],
+    [
+     0.5,
+     450.0
+    ]
+   ],
+   "cond": "output 100 mV low, maximum over temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table"
+  }
+ },
+ "package": {
+  "name": "TO-252-3 (NDP0003B)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 35 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.38,
+    -2.285,
+    2.15,
+    1.3
+   ],
+   [
+    "3",
+    -4.38,
+    2.285,
+    2.15,
+    1.3
+   ],
+   [
+    "TAB",
+    2.285,
+    0,
+    5.7,
+    5.5
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

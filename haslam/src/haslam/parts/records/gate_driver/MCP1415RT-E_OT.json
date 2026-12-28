@@ -1,0 +1,211 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1415RT-E/OT",
+ "manufacturer": "Microchip Technology",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "MCP1415RT-E/OT: single 1.5 A inverting low-side gate driver, 4.5 to 18 V, no undervoltage lockout, SOT-23-5.",
+ "family": "Microchip MCP1415, MCP1416, single low-side driver",
+ "variants": [
+  {
+   "mpn": "MCP1415T-E/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1416T-E/OT",
+   "note": "own record"
+  },
+  {
+   "mpn": "MCP1415RT-E/OT",
+   "note": "this record"
+  },
+  {
+   "mpn": "MCP1416RT-E/OT",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a0e06915e94d46a5b33916680eb8b83c.pdf?productCode=C83775",
+   "revision": "DS22092C",
+   "retrieved": "2026-12-24",
+   "sha256": "7f5c4d237e92e3cefd61e0f219f0ca83b8de9bcee70c30e1e78dfd92ba887217",
+   "note": "copy of the maker's sheet kept by LCSC under C83775"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.55,
+   1.45
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "GND",
+   "3": "IN",
+   "4": "OUT*",
+   "5": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 14 5-lead SOT-23 (OT) C04-091B: middles of the printed limits (2.70 to 3.10, 1.30 to 1.80 mm), height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 1 package types",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "operating range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.5,
+   "cond": "peak, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.5,
+   "cond": "peak, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 6.0,
+   "max": 7.5,
+   "cond": "10 mA, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 4.0,
+   "max": 5.5,
+   "cond": "10 mA, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 48.0,
+   "max": 55.0,
+   "cond": "VDD 18 V, 1000 pF, input falling, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 41.0,
+   "max": 50.0,
+   "cond": "VDD 18 V, 1000 pF, input rising, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "VDD 18 V, 1000 pF, 10 to 90 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "VDD 18 V, 1000 pF, 90 to 10 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 18.0,
+   "cond": "VDD of the switching times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 150.0,
+   "cond": "inputs at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 256.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_on_uA": {
+   "typ": 650.0,
+   "max": 1100.0,
+   "cond": "inputs at 3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "notes": [
+  "No undervoltage lockout: below 4.5 V the output follows the input with less and less drive, and the transistor may be left half on.",
+  "The parts with R in the number have supply, ground and output on other pins."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a maximum junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

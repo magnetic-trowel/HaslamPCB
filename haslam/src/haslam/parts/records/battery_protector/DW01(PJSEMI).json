@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DW01(PJSEMI)",
+ "manufacturer": "PJSEMI",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "DW01(PJSEMI): single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.3 V, overdischarge 2.4 V, charges a cell at 0 V, SOT-23-6.",
+ "family": "PJSEMI DW01, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "DW01(PJSEMI)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/00b79dd32674301abc7b805eecca8cc7.pdf?productCode=C686633",
+   "revision": "Revision:1.0 May-2019",
+   "retrieved": "2026-12-25",
+   "sha256": "d433a0804ab02df99cec1193290b4a68ec087cb2d11626b546c7a5df451198be",
+   "note": "copy of the maker's sheet kept by LCSC under C686633"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.26
+  ],
+  "pins": {
+   "1": "OD",
+   "2": "CS",
+   "3": "OC",
+   "4": "TD",
+   "5": "VCC",
+   "6": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 10 package outline, nominal length and width, largest height"
+ },
+ "params": {
+  "supply_V": {
+   "min": 2.0,
+   "typ": 3.6,
+   "max": 5.0,
+   "cond": "operating voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vbat_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "VCC to GND",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "overcharge_V": {
+   "min": 4.25,
+   "typ": 4.3,
+   "max": 4.35,
+   "cond": "cell voltage rising, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overcharge_release_V": {
+   "min": 4.05,
+   "typ": 4.1,
+   "max": 4.15,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overcharge_delay_ms": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overdischarge_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overdischarge_release_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "cell voltage rising, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overdischarge_delay_ms": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "VCC 3.6 V to 2.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "VCC 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_delay_us": {
+   "typ": 50.0,
+   "max": 400.0,
+   "cond": "VCC 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "charge_overcurrent_delay_ms": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "VCC 3.6 V, CS -1.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1.8,
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "VCC 3.9 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "powerdown_uA": {
+   "typ": 0.1,
+   "max": 0.6,
+   "cond": "VCC 2.0 V, power-down current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_below_supply_max_V": {
+   "max": 14.0,
+   "cond": "VCC less CS; CS at most 0.3 V above VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "self_recovery_uA": {
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "VCC 2.0 V, overdischarge self-restoring current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.12,
+   "typ": 0.15,
+   "max": 0.18,
+   "cond": "CS to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_V": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "CS to GND, VCC 3.6 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "charge_overcurrent_V": {
+   "min": -1.2,
+   "typ": -0.7,
+   "max": -0.2,
+   "cond": "CS to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "charger_detect_V": {
+   "min": -1.2,
+   "typ": -0.7,
+   "max": -0.2,
+   "cond": "CS to GND, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "charge_0V_start_V": {
+   "min": 1.2,
+   "cond": "charger voltage that starts to charge a cell at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "powerdown_uA",
+    "self_recovery_uA"
+   ],
+   "says": "The table gives a power-down current (0.1 uA) and an overdischarge self-restoring current (2.0 uA), both at 2.0 V; p. 3 lists the DW01 with the self-recovery function, p. 5 says it powers down to 0.1 uA.",
+   "used": "Both are kept; a part that recovers by itself draws the larger."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "short_circuit_V",
+    "overdischarge_delay_ms"
+   ],
+   "says": "The text on p. 5 gives a second overcurrent level of 1.35 V and an overdischarge delay of 10 ms; the table on p. 4 gives 1.00 V and 50 ms.",
+   "used": "The table."
+  }
+ ],
+ "notes": [
+  "Other makers sell a DW01A with other thresholds, delays and currents: a board that names only DW01A leaves the maker open."
+ ]
+}

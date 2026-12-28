@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2833XMY/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2833XMY: 3-5.5 V input, 3.0 A non-synchronous step-down converter with an integrated 56 mohm P-channel switch, 1.5 MHz, internally compensated current mode, 0.6 V reference, internal soft start, HVSSOP-10 with pad (DGQ0010A).",
+ "family": "LM2833",
+ "variants": [
+  {
+   "mpn": "LM2833XMY/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2833ZMY/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2833.pdf",
+   "revision": "SNVS505E - MAY 2008 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "bf1870ef3f8a9cb6b69aaa61fc37966aa1c26923fcc909d2e7b880fa3775cd21"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 4.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 30.0,
+   "cond": "front page, \"as low as\"",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.85,
+   "typ": 2.35,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.3,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.584,
+   "typ": 0.6,
+   "max": 0.616,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "switch_high_side_mohm": {
+   "typ": 56.0,
+   "cond": "P-channel, 25 C typ, over temperature max",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.7,
+   "max": 2.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.4,
+   "typ": 4.4,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "3 x 3 in board, 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.0,
+   "cond": "junction to case, soldered to that board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "clock_kHz": {
+   "min": 1100.0,
+   "typ": 1500.0,
+   "max": 1950.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "supply_switching_mA": {
+   "typ": 3.2,
+   "max": 5.0,
+   "cond": "FB at 0.55 V, switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version, 1.5 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 240 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 15",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives the supply current while switching only, see supply_switching_mA"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HVSSOP-10 with pad (DGQ0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "VINC",
+   "2": "EN",
+   "3": "SGND",
+   "4": "NC",
+   "5": "FB",
+   "6": "PGND",
+   "7": "SW",
+   "8": "SW",
+   "9": "VIND",
+   "10": "VIND",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.2,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DGQ0010A land pattern"
+ }
+}

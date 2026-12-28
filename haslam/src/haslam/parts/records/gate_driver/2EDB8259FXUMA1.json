@@ -1,0 +1,431 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "2EDB8259FXUMA1",
+ "manufacturer": "Infineon Technologies",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "2EDB8259FXUMA1: isolated dual 5 A source / 9 A sink gate driver with adjustable dead time and overlap protection, 8 V lockout, basic isolation of 3 kV rms, 4 mm creepage, SOIC-16.",
+ "family": "Infineon EiceDRIVER 2EDB8259F, 2EDBx259Y, isolated dual gate driver",
+ "variants": [
+  {
+   "mpn": "2EDB8259FXUMA1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-2edb8259f-datasheet-en.pdf",
+   "revision": "Rev. 1.4",
+   "retrieved": "2026-12-24",
+   "sha256": "5e0c62ee93a7735f6a90e514e304746e0ef35e008d01d808fc142336be7d8a03"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "body_mm": [
+   10.0,
+   4.0,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.85,
+    -4.445,
+    1.31,
+    0.65
+   ],
+   [
+    "2",
+    -2.85,
+    -3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "3",
+    -2.85,
+    -1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "4",
+    -2.85,
+    -0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "5",
+    -2.85,
+    0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "6",
+    -2.85,
+    1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "7",
+    -2.85,
+    3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "8",
+    -2.85,
+    4.445,
+    1.31,
+    0.65
+   ],
+   [
+    "9",
+    2.85,
+    4.445,
+    1.31,
+    0.65
+   ],
+   [
+    "10",
+    2.85,
+    3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "11",
+    2.85,
+    1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "12",
+    2.85,
+    0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "13",
+    2.85,
+    -0.635,
+    1.31,
+    0.65
+   ],
+   [
+    "14",
+    2.85,
+    -1.905,
+    1.31,
+    0.65
+   ],
+   [
+    "15",
+    2.85,
+    -3.175,
+    1.31,
+    0.65
+   ],
+   [
+    "16",
+    2.85,
+    -4.445,
+    1.31,
+    0.65
+   ]
+  ],
+  "pins": {
+   "1": "INA",
+   "2": "INB",
+   "3": "VDDI",
+   "4": "GNDI",
+   "5": "DISABLE",
+   "6": "DTC",
+   "7": "NC",
+   "8": "VDDI",
+   "9": "GNDB",
+   "10": "OUTB",
+   "11": "VDDB",
+   "12": "NC",
+   "13": "NC",
+   "14": "GNDA",
+   "15": "OUTA",
+   "16": "VDDA"
+  },
+  "src": "ds",
+  "loc": "p. 27 outline and p. 28 land pattern of DSO16-150mil: rows 5.70 mm apart, pads 0.65 x 1.31 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 3 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 8.5,
+   "max": 20.0,
+   "cond": "VDDA, VDDB",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 8.0,
+   "max": 8.5,
+   "cond": "VDDA, VDDB",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.6,
+   "typ": 7.0,
+   "cond": "VDDA, VDDB",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 5.0,
+   "cond": "peak, 22 nF, by design",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 9.0,
+   "cond": "peak, 22 nF, by design",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 0.7,
+   "typ": 1.08,
+   "max": 1.8,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.3,
+   "typ": 0.51,
+   "max": 0.85,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 33.0,
+   "typ": 38.0,
+   "max": 47.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 30.0,
+   "typ": 36.0,
+   "max": 46.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 7.5,
+   "max": 14.0,
+   "cond": "1.8 nF, by design",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 6.0,
+   "max": 11.0,
+   "cond": "1.8 nF, by design",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.8,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDDA and VDDB of the tables",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 620.0,
+   "max": 860.0,
+   "cond": "for each output side, output low, 12 V",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range; use above 125 C may shorten the life",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.0,
+   "cond": "four-layer board of JESD 51-7, ambient 25 C",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "input_supply_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "input_quiescent_uA": {
+   "typ": 1670.0,
+   "max": 2120.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "typ": 2.85,
+   "max": 2.95,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 2.55,
+   "typ": 2.7,
+   "cond": "VDDI",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_high_V": {
+   "typ": 2.0,
+   "max": 2.36,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.9,
+   "typ": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VDDA, VDDB",
+   "src": "ds",
+   "loc": "p. 9 ratings"
+  },
+  "quiescent_on_uA": {
+   "typ": 760.0,
+   "max": 1000.0,
+   "cond": "for each output side, output high, 12 V",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "dead_time_10k_ns": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "10 kohm from STP/DTC to the input ground",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "dead_time_100k_ns": {
+   "min": 800.0,
+   "typ": 950.0,
+   "max": 1100.0,
+   "cond": "100 kohm from STP/DTC to the input ground, by design",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "min": -4.0,
+   "max": 4.0,
+   "cond": "between the channels, turn-on; -5.5 to 3 ns at turn-off",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "min": 10.0,
+   "typ": 17.0,
+   "max": 25.0,
+   "cond": "shortest input pulse that passes",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 150.0,
+   "cond": "common-mode transient immunity of the feature list",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 27.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 thermal characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "isolation_surge_kV": {
+   "typ": 6.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 4.0,
+   "cond": "clearance and creepage of the package, input to output",
+   "src": "ds",
+   "loc": "p. 16 electrical characteristics"
+  }
+ },
+ "notes": [
+  "STP/DTC open or high: the outputs may overlap. Tied to the input ground: they may not. A resistor from 1 to 100 kohm sets the dead time, 10 ns for each kohm.",
+  "The sheet gives 38 ns of delay without a load; the edges are for 1.8 nF."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

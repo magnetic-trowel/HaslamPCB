@@ -1,0 +1,428 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65150RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65150RGER: 1.8-6 V input bias supply for LCD panels: boost converter up to 15 V with a 2 A switch, 1.2 MHz, positive charge pump regulator up to 30 V with gate voltage shaping, negative charge pump regulator, common voltage buffer, adjustable sequence, VQFN-24 (RGE0024B).",
+ "family": "TPS65150",
+ "variants": [
+  {
+   "mpn": "TPS65150RGER",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS65150PWPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65150.pdf",
+   "revision": "SLVS576B - SEPTEMBER 2005 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "d08840e5a0365ef89c31a7fd08caf523396da95661af8ac70be751ede5ea8037"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 20.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 15.0,
+   "cond": "boost converter; the output has to be above the input",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 14.0,
+   "max": 25.0,
+   "cond": "into VIN, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_sup_uA": {
+   "typ": 1900.0,
+   "max": 3000.0,
+   "cond": "into SUP, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.7,
+   "max": 1.9,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.136,
+   "typ": 1.146,
+   "max": 1.154,
+   "cond": "FB of the boost converter",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "output 10 V, 0.5 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.5,
+   "max": 3.4,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (low side)"
+  },
+  "reference_out_V": {
+   "min": 1.205,
+   "typ": 1.213,
+   "max": 1.219,
+   "cond": "REF",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fbp_reference_V": {
+   "min": 1.187,
+   "typ": 1.214,
+   "max": 1.238,
+   "cond": "FBP, positive charge pump",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fbn_reference_mV": {
+   "min": -36.0,
+   "typ": 0.0,
+   "max": 36.0,
+   "cond": "FBN, negative charge pump",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1020.0,
+   "typ": 1200.0,
+   "max": 1380.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "10 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.2 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 300 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.146 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 3",
+   "check": "V_OUT 10 V with R2 100 kohm: R1 = 772.6 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "GD",
+   "3": "FDLY",
+   "4": "FB",
+   "5": "DLY1",
+   "6": "DLY2",
+   "7": "VIN",
+   "8": "SW",
+   "9": "SW",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "SUP",
+   "13": "VCOM",
+   "14": "IN",
+   "15": "FBP",
+   "16": "CTRL",
+   "17": "ADJ",
+   "18": "VGH",
+   "19": "CPI",
+   "20": "DRVP",
+   "21": "DRVN",
+   "22": "GND",
+   "23": "REF",
+   "24": "FBN",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.45,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 RGE0024B land pattern"
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7370-18SA-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7370-18SA-7: 300 mA low-dropout regulator, 1.8 V fixed output, 3.2-18 V input, 1.5 uA quiescent current, SOT-23.",
+ "family": "AP7370",
+ "variants": [
+  {
+   "mpn": "AP7370-18SA-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP7370-33SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-50SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-33Y-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-50Y-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-33W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7370-50W5-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ed32a31d9281b239effb55abad46c49c.pdf?productCode=C5329418",
+   "revision": "DS41820 Rev. 2 -3",
+   "retrieved": "2026-12-25",
+   "sha256": "212ff738d2411cf67736e6ae942932efb273604d9bc337800190207543b85500",
+   "note": "copy of the maker's sheet kept by LCSC under C5329418"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.2,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.9,
+   "cond": "10 mA, up to 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 1.5,
+   "max": 2.5,
+   "cond": "no load, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 205.0,
+   "cond": "SOT23",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 37.0,
+   "cond": "SOT23; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "vout_V": {
+   "min": 1.764,
+   "typ": 1.8,
+   "max": 1.836,
+   "cond": "TA -40 to 85 C, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 98%,102% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation, VIN = VOUT + 3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 60.4,
+   "cond": "1 to 150 mA, VIN = VOUT + 3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.5/ %; times 10*V/.149"
+  },
+  "current_limit_A": {
+   "min": 0.2,
+   "cond": "output 2 % low, VIN = VOUT + 3 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "The sheet is marked not recommended for new design, use AP7375.",
+  "The current limit falls with the input voltage: about 390 mA at 5.3 V, 200 mA at 10 V and 80 mA at 18 V for the 3.3 V version (p. 5 figure)."
+ ],
+ "package": {
+  "name": "SOT-23",
+  "pins": {
+   "1": "GND",
+   "2": "VOUT",
+   "3": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 15 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    "2",
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    "3",
+    1.0,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "valid only from 2.8 V up because of the least input voltage (p. 3 note 6)"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the figure is of the 3.3 V version"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; it is characterised with 1 uF"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it is compatible with low-ESR ceramic capacitors (p. 1)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "valid only from 2.8 V up because of the least input voltage (p. 3 note 6)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figures are of the 3.3 and 5 V versions"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the figure is of the 3.3 V version"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

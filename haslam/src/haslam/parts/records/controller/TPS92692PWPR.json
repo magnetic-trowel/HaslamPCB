@@ -1,0 +1,460 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92692PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92692PWPR: 6.5-65 V input LED-driver controller for an external MOSFET, boost, SEPIC, buck-boost and flyback, peak current mode, rail-to-rail LED sense with current monitor, clock by a resistor with spread spectrum, internal PWM generator, driver for a P-channel dimming MOSFET, HTSSOP-20 with pad (PWP0020W).",
+ "family": "TPS92692",
+ "variants": [
+  {
+   "mpn": "TPS92692PWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92692PWPT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92692.pdf",
+   "revision": "SLVSDD9 - MARCH 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "b30af0922984f2b6a8fd8ebc2c2f8c0f4b9087b5098bf5a5727b98b973efad42"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020W)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VREF",
+   "3": "FLT",
+   "4": "SS",
+   "5": "DM",
+   "6": "RT",
+   "7": "COMP",
+   "8": "IMON",
+   "9": "IADJ",
+   "10": "DIM/PWM",
+   "11": "RAMP",
+   "12": "PDRV",
+   "13": "CSN",
+   "14": "CSP",
+   "15": "OV",
+   "16": "SLOPE",
+   "17": "GND",
+   "18": "IS",
+   "19": "GATE",
+   "20": "VCC",
+   "21": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 56 PWP0020W land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.5,
+   "typ": 14.0,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 341.0,
+   "typ": 390.0,
+   "max": 439.0,
+   "cond": "RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2500.0,
+   "cond": "PWM 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.8,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_crank_V": {
+   "min": 4.5,
+   "cond": "battery crank voltage",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 80.0,
+   "max": 800.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.1,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.3,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_mA": {
+   "typ": 5.1,
+   "max": 6.6,
+   "cond": "switching, 1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 7.0,
+   "typ": 7.5,
+   "max": 8.0,
+   "cond": "VCC regulator, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.5,
+   "max": 4.9,
+   "cond": "VCC, VIN 8 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 4.1,
+   "cond": "VCC, VIN 8 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.77,
+   "typ": 4.96,
+   "max": 5.15,
+   "cond": "VREF pin, no load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_40k_kHz": {
+   "min": 175.0,
+   "typ": 200.0,
+   "max": 225.0,
+   "cond": "RT 40 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 5.4,
+   "max": 11.2,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 4.3,
+   "max": 10.5,
+   "cond": "10 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 230.6,
+   "typ": 250.0,
+   "max": 270.0,
+   "cond": "IS, PWM 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 88.0,
+   "typ": 118.0,
+   "max": 158.0,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 78.0,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "led_sense_threshold_mV": {
+   "min": 163.4,
+   "typ": 170.7,
+   "max": 177.6,
+   "cond": "CSP - CSN, IADJ 3 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 121.0,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 12.8,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 1.195,
+   "typ": 1.228,
+   "max": 1.262,
+   "cond": "OV pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 14 V, RT 20 kohm, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 1.432e10/f_SW**1.047, R_T in ohm from RT to GND, f_SW in Hz",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "method": "text",
+   "check": "computed: 390 kHz: 20.0 kohm, the table row",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_IADJ/(14*R_CS), or 170.7 mV/R_CS with IADJ above 2.5 V, R_CS from CSP to CSN",
+   "src": "ds",
+   "loc": "p. 30 eq. 28 and 29",
+   "method": "text",
+   "check": "computed: 0.1 ohm, IADJ high: 1.71 A"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.25 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.5 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The threshold is the voltage at IADJ over 14; the clamped value is in led_sense_threshold_mV."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.25 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range of -40 to 125 C and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

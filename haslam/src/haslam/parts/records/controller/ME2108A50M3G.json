@@ -1,0 +1,169 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ME2108A50M3G",
+ "manufacturer": "MicrOne",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ME2108A50M3G: 0.9 to 6.5 V input, 5.0 V boost with a built-in switch, external Schottky, pulse-frequency control up to 180 kHz, 9 uA supply current, SOT-23-3.",
+ "family": "ME2108 (A: built-in switch, B: external switch, C, D, F: with enable)",
+ "variants": [
+  {
+   "mpn": "ME2108A50M3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/13cff824b55aa651c66350262da137ee.pdf?productCode=C14839",
+   "revision": "V10.0",
+   "retrieved": "2026-12-25",
+   "sha256": "5c1b20c217194801f6142bad7771e9efa5320ae1a817ffe1463767fa2eb7002d",
+   "note": "copy of the maker's sheet kept by LCSC under C14839"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.2
+  ],
+  "loc": "p. 12: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "VSS",
+   "2": "LX",
+   "3": "VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "switch_current_abs_max_A": {
+   "max": 0.6,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_vin_V": {
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "hold_vin_V": {
+   "typ": 0.45,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 50.0,
+   "cond": "oscillating, no external part",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "cond": "VOUT 0.5 V above nominal",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_current_A": {
+   "typ": 0.36,
+   "cond": "VLX 0.4 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "max": 0.5,
+   "cond": "TA 25 C, VIN 0.6 times VOUT, 10 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 180.0,
+   "cond": "VOUT 0.95 times nominal",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 84.0,
+   "cond": "TA 25 C, VIN 0.6 times VOUT, 10 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_V": {
+   "min": 0.9,
+   "max": 6.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 180 kHz, the highest frequency of the pulse-frequency control fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "The frequency falls with the load.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V, fixed, 2.5 % either way; other codes: 2.0 to 7.0 V in steps of 0.1 V",
+   "src": "ds",
+   "loc": "p. 1, p. 5",
+   "check": "The digits after ME2108A name the output voltage."
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from the type, the output voltage and the suffix of the package (p. 2)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "No limit is printed; LX sinks 360 mA at 0.4 V (switch_current_A) and is rated for 600 mA."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

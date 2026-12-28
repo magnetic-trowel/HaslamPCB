@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9S300MUF-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9S300MUF-CE2: 2.7 to 5.5 V input, 3 A synchronous buck, 35/35 mohm switches, 2.2 MHz, synchronizable, current-mode control with external compensation, light-load mode, power good, automotive, VQFN16FV3030.",
+ "family": "BD9S300MUF-C",
+ "variants": [
+  {
+   "mpn": "BD9S300MUF-CE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9s300muf-c-e.pdf",
+   "revision": "Rev.001",
+   "retrieved": "2026-12-24",
+   "sha256": "9808c21b521b664d7236fcd633bd0711b47e1ba05c0d6928b32ade6d883c1d87",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN16FV3030, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "body from p. 1 (greatest height), pins from p. 2",
+  "pins": {
+   "1": "PVIN",
+   "2": "PVIN",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "AGND",
+   "6": "FB",
+   "7": "ITH",
+   "8": "MODE/SYNC",
+   "9": "SS",
+   "10": "SW",
+   "11": "SW",
+   "12": "SW",
+   "13": "BOOT",
+   "14": "PGD",
+   "15": "EN",
+   "16": "AVIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "PVIN, AVIN",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 57.5,
+   "cond": "4-layer board (2s2p), 189 on one layer",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: PVIN times 0.8",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "max": 95.0,
+   "cond": "the longest the least on time can be",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sync_range_kHz": {
+   "min": 1800.0,
+   "max": 2400.0,
+   "cond": "Ta -40 to 125 C, AVIN and PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "min": 400.0,
+   "typ": 650.0,
+   "max": 900.0,
+   "cond": "no load, not switching, Ta 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 2.3,
+   "typ": 2.45,
+   "max": 2.6,
+   "cond": "AVIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 2.4,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "AVIN rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.1,
+   "max": 0.125,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta -40 to 125 C, AVIN and PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta -40 to 125 C, AVIN and PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta -40 to 125 C, AVIN and PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_sink_uA": {
+   "min": 12.0,
+   "typ": 19.0,
+   "max": 25.0,
+   "cond": "VFB 0.9 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_source_uA": {
+   "min": 12.0,
+   "typ": 19.0,
+   "max": 25.0,
+   "cond": "VFB 0.7 V, printed negative",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "AVIN 5 V, SS open",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 1.26,
+   "typ": 1.8,
+   "max": 2.34,
+   "cond": "printed negative",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2200.0,
+   "max": 2400.0,
+   "cond": "Ta -40 to 125 C, AVIN and PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "min": 10.0,
+   "typ": 35.0,
+   "max": 60.0,
+   "cond": "PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "min": 10.0,
+   "typ": 35.0,
+   "max": 60.0,
+   "cond": "PVIN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 5.0,
+   "max": 6.6,
+   "cond": "upper switch, design value, not tested",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "output_ovp_V": {
+   "min": 0.856,
+   "typ": 0.88,
+   "max": 0.904,
+   "cond": "at FB",
+   "src": "ds",
+   "loc": "p. 6"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "2.0 to 2.4 MHz; an external clock at MODE/SYNC replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 3.2 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The ratings bound BOOT and the voltage between SW and BOOT, but not SW itself."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

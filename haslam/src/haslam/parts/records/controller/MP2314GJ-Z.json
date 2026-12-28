@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2314GJ-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP2314GJ-Z: 4.5 to 24 V input, 2 A synchronous buck, 120/50 mohm switches, 500 kHz, synchronizable, current-mode control with internal compensation, light-load mode, TSOT-23-8.",
+ "family": "MP2314",
+ "variants": [
+  {
+   "mpn": "MP2314GJ-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/110218c88edaf6e189fc256424f31d16.pdf?productCode=C55592",
+   "revision": "Rev. 1.02",
+   "retrieved": "2026-12-25",
+   "sha256": "8bcc188b734bb1294338f8e98802c0c72a613c75b7f848b554d58f29ea8d45bb",
+   "note": "copy of the maker's sheet kept by LCSC under C55592"
+  }
+ ],
+ "package": {
+  "name": "TSOT-23-8",
+  "loc": "pins from p. 2",
+  "pins": {
+   "1": "AAM",
+   "2": "IN",
+   "3": "SW",
+   "4": "GND",
+   "5": "BST",
+   "6": "EN/SYNC",
+   "7": "VCC",
+   "8": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.0,
+   "cond": "4-layer board (JESD51-7); face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN times the duty cycle",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "min": 130.0,
+   "typ": 180.0,
+   "max": 240.0,
+   "cond": "VEN 2 V, VFB 1 V, AAM 0.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 50.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "typ": 4.0,
+   "cond": "40 % duty",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 500.0,
+   "max": 620.0,
+   "cond": "VFB 0.75 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 95.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "sync_range_kHz": {
+   "min": 200.0,
+   "max": 2000.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.779,
+   "typ": 0.791,
+   "max": 0.803,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.6,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.55,
+   "typ": 0.65,
+   "max": 0.75,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vcc_V": {
+   "min": 4.65,
+   "typ": 4.9,
+   "max": 5.15,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.5,
+   "max": 2.2,
+   "cond": "10 to 90 %",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 30.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "420 to 620 kHz; an external clock at EN/SYNC replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.791 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 31.6 kohm, R2 10 kohm: 3.291 V"
+  }
+ },
+ "notes": [
+  "Every page is marked: not recommended for new designs, refer to MP2392."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

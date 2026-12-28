@@ -1,0 +1,220 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ21080YBGR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ21080YBGR: 800 mA linear charger for one lithium cell with power path, 3.5-4.65 V set over I2C, 25 V input rating, 4 uA battery quiescent current, ship mode, DSBGA-8 (YBG).",
+ "family": "BQ21080",
+ "variants": [
+  {
+   "mpn": "BQ21080YBGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq21080.pdf",
+   "revision": "SLUSF49 - JANUARY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "49db220e589ff943a23a7078e2baaf91c061e8d2261f261a5f1bd940fb088ad1"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "input voltage operating range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "max": 3.0,
+   "cond": "IN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "charge_enable_vin_V": {
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "IN rising, voltage to start charging",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vreg_V": {
+   "min": 3.5,
+   "max": 4.65,
+   "cond": "register range in 10 mV steps; accuracy 0.5 %",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "icharge_max_A": {
+   "min": 0.005,
+   "max": 0.8,
+   "cond": "charge current regulation range",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "iprecharge_ratio": {
+   "typ": 0.2,
+   "cond": "of the charge current",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.9,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "battery rising, VLOWVSEL at 3.0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.075,
+   "typ": 0.1,
+   "max": 0.13,
+   "cond": "below the regulated voltage, VRCH = 0; 200 mV typ with 1",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 55.0,
+   "max": 110.0,
+   "cond": "battery switch, 500 mA",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 270.0,
+   "max": 350.0,
+   "cond": "input switch, 1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 2000.0,
+   "cond": "VIN 5 V, charge enabled at 0 mA, SYS at 4.5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 4.0,
+   "max": 7.5,
+   "cond": "no input, VBAT 3.6 V, push button function on, TJ 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "battery_ship_nA": {
+   "typ": 30.0,
+   "cond": "ship mode, VBAT 3.6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 100.0,
+   "cond": "THERM_REG = 00",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "falls back at 135 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 30.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "rds_on_mohm": {
+   "typ": 325,
+   "max": 460,
+   "cond": "input switch 270 typ, 350 max plus battery switch 55 typ, 110 max",
+   "src": "ds",
+   "loc": "p. 7 on-resistance",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHG set in a register (I2C), 5 to 800 mA",
+   "src": "ds",
+   "loc": "p. 7 charge current regulation range",
+   "check": "register at 630 mA: 567 to 693 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register, not by a resistor"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register; the table prints only the accuracy"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet holds no package drawing"
+  }
+ ],
+ "notes": [
+  "Body length and width from the front page; the height is the 0.5 mm of the YBG0008-C01 drawing of the BQ25180 in the same package."
+ ],
+ "package": {
+  "name": "DSBGA-8 (YBG)",
+  "body_mm": [
+   1.6,
+   1.1,
+   0.5
+  ],
+  "pins": {
+   "A1": "INT",
+   "A2": "IN",
+   "B1": "SCL",
+   "B2": "SYS",
+   "C1": "SDA",
+   "C2": "BAT",
+   "D1": "TS/MR",
+   "D2": "GND"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

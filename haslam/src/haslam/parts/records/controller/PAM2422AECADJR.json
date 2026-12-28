@@ -1,0 +1,219 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PAM2422AECADJR",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PAM2422AECADJR: 2.7 to 5.5 V input, boost with a 4.5 A, 100 mohm switch, external Schottky, 520 kHz, external compensation, SOP-8(EP).",
+ "family": "PAM2422",
+ "variants": [
+  {
+   "mpn": "PAM2422AECADJR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/834cda59a554e6624eb78608ab3add47.pdf",
+   "revision": "Rev. 1 - 1",
+   "retrieved": "2026-12-24",
+   "sha256": "a1cb3234ac92d092299dc0014701e7948fe2505b55aa423f47a92fc9023969b9",
+   "note": "copy of the maker's sheet kept by LCSC under C781891"
+  }
+ ],
+ "package": {
+  "name": "SOP-8(EP), exposed pad (ground)",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 9",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "IN",
+   "3": "EN",
+   "4": "COMP",
+   "5": "AGND",
+   "6": "FB",
+   "7": "SS",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 180.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 75.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 250.0,
+   "max": 350.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "typ": 520.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.237,
+   "typ": 1.262,
+   "max": 1.287,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 4.5,
+   "cond": "VIN 3.2 V, 70 % duty",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "switch_mohm": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 15.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 4.5,
+   "max": 7.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 520 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "The sheet gives no limits.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.262 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 5.048 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

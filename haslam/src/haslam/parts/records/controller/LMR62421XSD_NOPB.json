@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR62421XSD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR62421XSD: 2.7-5.5 V input, output up to 24 V, 2.1 A (minimum limit) low-side switch for step-up and SEPIC converters, fixed 1.6 MHz, current mode with internal compensation, 1.255 V reference, WSON-6 (NGG0006A).",
+ "family": "LMR62421",
+ "variants": [
+  {
+   "mpn": "LMR62421XMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR62421XSD/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr62421.pdf",
+   "revision": "SNVS734B - OCTOBER 2011 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "61d607159274f6a15a54ea7a05d04210eb0370854dd638d1416e224e7ca4a7a0"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 26.5,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1600.0,
+   "max": 2000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 88.0,
+   "typ": 96.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_min_pct": {
+   "typ": 5.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "quiescent_uA": {
+   "typ": 7000.0,
+   "max": 11000.0,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.08,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.65,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 1.9,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.255,
+   "max": 1.285,
+   "cond": "WSON, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 190.0,
+   "max": 350.0,
+   "cond": "WSON",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.0,
+   "cond": "no air flow; board not stated beside the value",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 18.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.6 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1600 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 170 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.255 V*(1 + R2/R1) (R2 from V_OUT to FB, R1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 setting the output voltage",
+   "check": "V_OUT 12 V with R1 10 kohm: R2 = 85.62 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet prints a minimum duty cycle instead (duty_min_pct)"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the front page gives only the upper end, 24 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (NGG0006A)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "EN",
+   "4": "FB",
+   "5": "AGND",
+   "6": "SW",
+   "7": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "2",
+    -1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "3",
+    -1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "4",
+    1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "5",
+    1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "6",
+    1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.6,
+    2.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 NGG0006A land pattern"
+ }
+}

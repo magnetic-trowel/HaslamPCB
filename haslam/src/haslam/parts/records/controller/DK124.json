@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DK124",
+ "manufacturer": "Shenzhen Dongke Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "DK124: offline flyback switcher with a 700 V bipolar power stage, 1.3 A peak limit, 65 kHz with jitter, own supply without auxiliary winding, optocoupler feedback, 24 W, DIP-8.",
+ "family": "DK124",
+ "variants": [
+  {
+   "mpn": "DK124",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d00f3cfccfc04a10996cb11dac286544.pdf?productCode=C78752",
+   "revision": "no revision printed, file of 2012-12-29",
+   "retrieved": "2026-12-25",
+   "sha256": "685d94645ea5e49a7e7a517e5cd00fae5dd5681184e6377851cc8a4414065f25",
+   "note": "copy of the maker's sheet kept by LCSC under C78752"
+  }
+ ],
+ "package": {
+  "name": "DIP-8",
+  "body_mm": [
+   9.2,
+   6.4,
+   4.31
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "FB",
+   "4": "VCC",
+   "5": "OC",
+   "6": "OC",
+   "7": "OC",
+   "8": "OC"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 7, table in the drawing"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.65,
+   "typ": 4.95,
+   "max": 5.25,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 61.0,
+   "typ": 65.0,
+   "max": 69.0,
+   "cond": "FB 1.5 to 2.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "typ": 1.3,
+   "max": 1.5,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 500.0,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 8.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 780.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "switch_breakdown_V": {
+   "min": 700.0,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.75,
+   "typ": 5.05,
+   "max": 5.35,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.3,
+   "typ": 3.6,
+   "max": 3.9,
+   "cond": "VCC, restart",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 6.25,
+   "typ": 6.55,
+   "max": 6.85,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "max": 50.0,
+   "cond": "VCC 5 V, FB 1.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_low_kHz": {
+   "min": 20.0,
+   "typ": 22.0,
+   "max": 24.0,
+   "cond": "FB 2.5 to 2.8 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "max": 70.0,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 120.0,
+   "typ": 130.0,
+   "max": 140.0,
+   "cond": "85 to 265 V AC",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed with jitter, 22 kHz at light load fixed",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "No setting pin.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the current while switching is given (supply_mA)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating temperature of -20 to 140 C without saying where."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

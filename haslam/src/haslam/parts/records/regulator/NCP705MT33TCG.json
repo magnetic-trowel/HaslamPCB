@@ -1,0 +1,849 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP705MT33TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP705MT33TCG: 500 mA low-noise low-dropout regulator with enable and output discharge, 3.3 V fixed output, 13 uA quiescent current, WDFN-6 2x2 (case 511BR).",
+ "family": "NCP705",
+ "variants": [
+  {
+   "mpn": "NCP705MT33TCG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP705MT18TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP705MTADJTCG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp705-d.pdf",
+   "revision": "July, 2024 - Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "e2bdfade258dfbe239f98578449ef84dda832d2195364a8cd9da6b426805b27b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.75,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 10 mA; 550 uV/V up to 4.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 12.0,
+   "cond": "0 to 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.51,
+   "typ": 0.75,
+   "max": 0.95,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "max": 25.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.12,
+   "cond": "EN at 0.4 V or less, 25 C; 2 uA at most from -40 to 85 C with VIN 2.0 to 4.5 V and EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "voltage increasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "voltage decreasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 12.0,
+   "cond": "rms, 100 Hz to 100 kHz, 2.5 V output, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "turn_on_us": {
+   "typ": 150.0,
+   "cond": "1 uF, from EN to 98 % of the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the limits; absolute maximum 150",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 116.5,
+   "cond": "645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 900.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 17 output capacitor"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "0 to 500 mA, VIN from VOUT + 0.5 V to 5.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2%,+2% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 230.0,
+   "max": 350.0,
+   "cond": "2.8 V output, 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 71.0,
+   "cond": "2.8 V output, VIN 3.8 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0009531,
+     19.98
+    ],
+    [
+     0.002286,
+     13.46
+    ],
+    [
+     0.003228,
+     11.18
+    ],
+    [
+     0.005907,
+     7.763
+    ],
+    [
+     0.008602,
+     5.565
+    ],
+    [
+     0.01071,
+     4.402
+    ],
+    [
+     0.01503,
+     3.001
+    ],
+    [
+     0.01797,
+     2.574
+    ],
+    [
+     0.03088,
+     1.88
+    ],
+    [
+     0.0401,
+     1.644
+    ],
+    [
+     0.0888,
+     1.174
+    ],
+    [
+     0.1238,
+     1.013
+    ],
+    [
+     0.5,
+     0.8615
+    ]
+   ],
+   "cond": "1 uF; stable below the curve",
+   "src": "ds",
+   "loc": "p. 12 Figure 41. output capacitor ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range",
+   "same_as": "NCP705MT18TCG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0002712,
+     37.81
+    ],
+    [
+     0.04127,
+     38.6
+    ],
+    [
+     0.1085,
+     40.84
+    ],
+    [
+     0.1197,
+     41.58
+    ],
+    [
+     0.1384,
+     43.84
+    ],
+    [
+     0.1495,
+     46.11
+    ],
+    [
+     0.157,
+     48.42
+    ],
+    [
+     0.1794,
+     57.05
+    ],
+    [
+     0.2317,
+     75.99
+    ],
+    [
+     0.269,
+     87.49
+    ],
+    [
+     0.3025,
+     100.5
+    ],
+    [
+     0.4984,
+     168.7
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 15. dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     13.0
+    ],
+    [
+     0.5,
+     260.0
+    ]
+   ],
+   "cond": "0: no load; 0.5: 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     13.24
+    ],
+    [
+     1.853e-06,
+     16.94
+    ],
+    [
+     3.668e-05,
+     17.02
+    ],
+    [
+     8.063e-05,
+     25.14
+    ],
+    [
+     0.0001532,
+     25.45
+    ],
+    [
+     0.0001696,
+     25.77
+    ],
+    [
+     0.0001698,
+     25.86
+    ],
+    [
+     0.0001701,
+     35.91
+    ],
+    [
+     0.0002046,
+     36.36
+    ],
+    [
+     0.0003125,
+     36.73
+    ],
+    [
+     0.0003182,
+     50.08
+    ],
+    [
+     0.0004456,
+     51.12
+    ],
+    [
+     0.0004459,
+     65.18
+    ],
+    [
+     0.0005883,
+     66.11
+    ],
+    [
+     0.000594,
+     80.28
+    ],
+    [
+     0.0007214,
+     81.1
+    ],
+    [
+     0.0007685,
+     93.7
+    ],
+    [
+     0.0008638,
+     94.31
+    ],
+    [
+     0.0009116,
+     105.8
+    ],
+    [
+     0.0009507,
+     108.7
+    ],
+    [
+     0.001064,
+     119.4
+    ],
+    [
+     0.001117,
+     122.9
+    ],
+    [
+     0.001185,
+     125.7
+    ],
+    [
+     0.001321,
+     128.2
+    ],
+    [
+     0.002519,
+     129.1
+    ],
+    [
+     0.004449,
+     132.6
+    ],
+    [
+     0.007901,
+     140.3
+    ],
+    [
+     0.01025,
+     143.9
+    ],
+    [
+     0.01218,
+     148.1
+    ],
+    [
+     0.01481,
+     150.7
+    ],
+    [
+     0.01608,
+     153.5
+    ],
+    [
+     0.03233,
+     168.5
+    ],
+    [
+     0.05607,
+     186.3
+    ],
+    [
+     0.06808,
+     193.6
+    ],
+    [
+     0.08386,
+     202.0
+    ],
+    [
+     0.112,
+     213.8
+    ],
+    [
+     0.1357,
+     221.5
+    ],
+    [
+     0.1679,
+     229.4
+    ],
+    [
+     0.2384,
+     241.2
+    ],
+    [
+     0.3516,
+     252.3
+    ],
+    [
+     0.4965,
+     260.7
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 3.8 V",
+   "src": "ds",
+   "loc": "p. 7 Figure 11. ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     73.0
+    ],
+    [
+     1000.0,
+     71.0
+    ],
+    [
+     10000.0,
+     56.0
+    ]
+   ],
+   "cond": "2.8 V output, VIN 3.8 V, 500 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP705MT18TCG"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     55.0
+    ],
+    [
+     12.31,
+     57.4
+    ],
+    [
+     15.16,
+     59.8
+    ],
+    [
+     22.19,
+     64.2
+    ],
+    [
+     29.28,
+     67.4
+    ],
+    [
+     40.0,
+     71.0
+    ],
+    [
+     52.59,
+     76.11
+    ],
+    [
+     66.29,
+     80.43
+    ],
+    [
+     83.56,
+     84.75
+    ],
+    [
+     105.3,
+     89.07
+    ],
+    [
+     130.0,
+     93.0
+    ],
+    [
+     162.8,
+     88.3
+    ],
+    [
+     200.0,
+     84.0
+    ],
+    [
+     291.2,
+     81.2
+    ],
+    [
+     401.7,
+     78.8
+    ],
+    [
+     525.3,
+     76.8
+    ],
+    [
+     851.3,
+     73.2
+    ],
+    [
+     1320.0,
+     69.6
+    ],
+    [
+     1823.0,
+     66.8
+    ],
+    [
+     2404.0,
+     64.4
+    ],
+    [
+     3168.0,
+     62.0
+    ],
+    [
+     4791.0,
+     58.4
+    ],
+    [
+     6922.0,
+     55.2
+    ],
+    [
+     10000.0,
+     52.0
+    ],
+    [
+     11790.0,
+     50.89
+    ],
+    [
+     15510.0,
+     49.05
+    ],
+    [
+     19310.0,
+     47.57
+    ],
+    [
+     29940.0,
+     44.62
+    ],
+    [
+     41600.0,
+     42.4
+    ],
+    [
+     57800.0,
+     40.19
+    ],
+    [
+     80310.0,
+     37.98
+    ],
+    [
+     100000.0,
+     36.5
+    ],
+    [
+     120100.0,
+     34.92
+    ],
+    [
+     165500.0,
+     32.15
+    ],
+    [
+     228000.0,
+     29.38
+    ],
+    [
+     286600.0,
+     27.4
+    ],
+    [
+     340900.0,
+     25.83
+    ],
+    [
+     404400.0,
+     24.26
+    ],
+    [
+     522300.0,
+     21.91
+    ],
+    [
+     646400.0,
+     19.96
+    ],
+    [
+     800000.0,
+     18.0
+    ],
+    [
+     871200.0,
+     19.58
+    ],
+    [
+     969100.0,
+     21.56
+    ],
+    [
+     1078000.0,
+     23.53
+    ],
+    [
+     1225000.0,
+     25.91
+    ],
+    [
+     1363000.0,
+     27.88
+    ],
+    [
+     1549000.0,
+     30.26
+    ],
+    [
+     1760000.0,
+     32.63
+    ],
+    [
+     2000000.0,
+     35.0
+    ],
+    [
+     2759000.0,
+     31.8
+    ],
+    [
+     3657000.0,
+     29.0
+    ],
+    [
+     4472000.0,
+     27.0
+    ],
+    [
+     5469000.0,
+     25.0
+    ],
+    [
+     6424000.0,
+     23.4
+    ],
+    [
+     7545000.0,
+     21.8
+    ],
+    [
+     8863000.0,
+     20.2
+    ],
+    [
+     10000000.0,
+     19.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 4.3 V, 500 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 11 Figure 37",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "WDFN-6 2x2 (case 511BR)",
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 20 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.925,
+    -0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "2",
+    -0.925,
+    0.0,
+    0.45,
+    0.4
+   ],
+   [
+    "3",
+    -0.925,
+    0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "4",
+    0.925,
+    0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "5",
+    0.925,
+    0.0,
+    0.45,
+    0.4
+   ],
+   [
+    "6",
+    0.925,
+    -0.65,
+    0.45,
+    0.4
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.12,
+    1.72
+   ]
+  ],
+  "body_mm": [
+   2.0,
+   2.0,
+   0.75
+  ]
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_vs_current",
+    "dropout_mV"
+   ],
+   "says": "The table on p. 4 gives 230 mV typical at 500 mA for a 2.8 V output, Figure 15 on p. 8 shows about 169 mV for 3.3 V at 25 C.",
+   "used": "both, each with its condition"
+  }
+ ],
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 13, figure 13.24. The figure curve is used between them.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 73, figure 88.11; 1000: table 71, figure 71.88; 10000: table 56, figure 52. The figure curve is used between them."
+ ]
+}

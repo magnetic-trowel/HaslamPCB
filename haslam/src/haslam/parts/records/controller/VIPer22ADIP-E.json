@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "VIPer22ADIP-E",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "VIPer22ADIP-E: offline switcher with a 730 V, 15 ohm MOSFET and a 0.7 A peak limit, 60 kHz, 9 to 38 V supply, DIP-8.",
+ "family": "VIPer22A",
+ "variants": [
+  {
+   "mpn": "VIPer22ADIP-E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c37b78f9c4134effa2bddcefbb1b9c2d.pdf",
+   "revision": "Rev 2",
+   "retrieved": "2026-12-24",
+   "sha256": "9d66a04887088780eec9d0cd9e297601a7e92bb5cdf8ba531dbadb0ba765f734",
+   "note": "copy of the maker's sheet kept by LCSC under C5318"
+  }
+ ],
+ "package": {
+  "name": "DIP-8",
+  "loc": "pins from the connection diagram; body (greatest height) from the drawing on p. 17",
+  "body_mm": [
+   9.27,
+   6.35,
+   5.33
+  ],
+  "pins": {
+   "1": "SOURCE",
+   "2": "SOURCE",
+   "3": "FB",
+   "4": "VDD",
+   "5": "DRAIN",
+   "6": "DRAIN",
+   "7": "DRAIN",
+   "8": "DRAIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 38.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "vin_abs_max_V": {
+   "min": 0.0,
+   "max": 50.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 730.0,
+   "cond": "drain, start-up source off (VDD has reached the start threshold and stays above the stop threshold), TJ 25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_startup_abs_max_V": {
+   "min": -0.3,
+   "max": 400.0,
+   "cond": "drain, start-up source on, TJ 25 to 125 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "max": 45.0,
+   "cond": "DIP-8, 200 mm2 of copper",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "max": 15.0,
+   "cond": "DIP-8; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "switch_mohm": {
+   "typ": 15000.0,
+   "max": 17000.0,
+   "cond": "0.4 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 5000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_mA": {
+   "typ": 4.5,
+   "cond": "switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 13.0,
+   "typ": 14.5,
+   "max": 16.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vdd_ovp_V": {
+   "min": 38.0,
+   "typ": 42.0,
+   "max": 46.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 54.0,
+   "typ": 60.0,
+   "max": 66.0,
+   "cond": "TJ 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 0.56,
+   "typ": 0.7,
+   "max": 0.84,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "blanking_ns": {
+   "typ": 500.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 700.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "min": 140.0,
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "TJ 25 C, VDD 18 V",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 60 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The ratings call the junction temperature internally limited."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

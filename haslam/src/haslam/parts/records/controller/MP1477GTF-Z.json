@@ -1,0 +1,298 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP1477GTF-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP1477GTF-Z: 4.2 to 17 V input, 3 A synchronous buck, 58/27 mohm switches, 800 kHz, constant on-time control with internal compensation, light-load power-save mode, SOT563.",
+ "family": "MP1477",
+ "variants": [
+  {
+   "mpn": "MP1477GTF-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/d49c/A700000013716407.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "3634b403e6e585cb356d0d1cead0e45412b00e9f80a00aa5a1b8f731a022188d",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SOT563",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -0.7,
+    -0.0,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -0.7,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    0.7,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    0.7,
+    -0.0,
+    0.6,
+    0.25
+   ],
+   [
+    6,
+    0.7,
+    -0.5,
+    0.6,
+    0.25
+   ]
+  ],
+  "loc": "p. 19: nominal body, greatest height; \"Recommended Land Pattern\": pads 0.60 x 0.25, rows 1.40 apart, 0.50 pitch. Pins from p. 2",
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "BST",
+   "5": "EN",
+   "6": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "4-layer board (JESD51-7), 55 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "4-layer board (JESD51-7), 21 on the evaluation board; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.2,
+   "max": 17.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 10.0,
+   "cond": "highest: VIN times the largest duty cycle, or 10 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "min": 170.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "VEN 2 V, VFB 0.85 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 58.0,
+   "cond": "VBST-SW 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 27.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 10.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_valley_A": {
+   "min": 2.7,
+   "typ": 4.0,
+   "max": 5.8,
+   "cond": "VOUT 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 600.0,
+   "typ": 800.0,
+   "max": 1000.0,
+   "cond": "VFB 0.75 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 45.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 180.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.789,
+   "typ": 0.805,
+   "max": 0.821,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.26,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.18,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.33,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 1.6,
+   "typ": 2.5,
+   "max": 3.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.6 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -6.5,
+   "max": 19.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 800 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "600 to 1000 kHz; an on-time control.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.805 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: R1 40.2 kohm, R2 13 kohm: 3.294 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "Only the valley limit in the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM84824MOLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM84824MOLR: 4.5-17 V input, 8 A step-down power module with inductor and switches inside, output 0.6 to 10 V by a divider, 200 kHz to 1.6 MHz by a resistor, synchronizable, load-transient response set by a resistor, soft start and tracking, power good, 7.5 mm x 7.5 mm x 5.3 mm, QFM-24 (MOL0024A).",
+ "family": "TPSM84824",
+ "variants": [
+  {
+   "mpn": "TPSM84824MOLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm84824.pdf",
+   "revision": "SLVSE26B - NOVEMBER 2017 - REVISED APRIL 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "c9538eea170205701cad97f332743c9f0df185a5d851e6fd793c379fbe333eb7"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 19.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 8.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 22.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 13.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 11.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.595,
+   "typ": 0.6,
+   "max": 0.605,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 11.0,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "overcurrent threshold at the output"
+  },
+  "soft_start_uA": {
+   "typ": 5.0,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "max": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 450.0,
+   "max": 500.0,
+   "cond": "R_T 110 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 1600.0,
+   "cond": "by a resistor at RT/CLK or a clock",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "front page, operating junction temperature range; the recommended conditions give only the ambient range, -40 to 105 C, and 150 C is also the absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT (kohm) = 58650*f^-1.028 with f in kHz, from RT/CLK to AGND",
+   "src": "ds",
+   "loc": "p. 12 eq. 2",
+   "set_by": "resistor",
+   "check": "450 kHz: 109.8 kohm (computed), 110 kohm in the table"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "V_OUT 1.2 V with R2 10 kohm: R1 = 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet prints only the shutdown current"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "QFM-24 (MOL0024A)",
+  "body_mm": [
+   7.5,
+   7.5,
+   5.4
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "FB",
+   "3": "AGND",
+   "4": "DNC",
+   "5": "TT",
+   "6": "SS/TR",
+   "7": "PGOOD",
+   "8": "VOUT",
+   "9": "AGND",
+   "10": "EN",
+   "11": "VIN",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "PGND",
+   "16": "SW",
+   "17": "SW",
+   "18": "PGND",
+   "19": "PGND",
+   "20": "PGND",
+   "21": "PGND",
+   "22": "VIN",
+   "23": "AGND",
+   "24": "RT/CLK"
+  },
+  "src": "ds",
+  "loc": "p. 32 MOL0024A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -3.3,
+    -3.05,
+    1.2,
+    1.7
+   ],
+   [
+    "2",
+    -3.3,
+    -1.625,
+    1.2,
+    0.35
+   ],
+   [
+    "3",
+    -3.3,
+    -0.975,
+    1.2,
+    0.35
+   ],
+   [
+    "4",
+    -3.3,
+    -0.325,
+    1.2,
+    0.35
+   ],
+   [
+    "5",
+    -3.3,
+    0.325,
+    1.2,
+    0.35
+   ],
+   [
+    "6",
+    -3.3,
+    0.975,
+    1.2,
+    0.35
+   ],
+   [
+    "7",
+    -3.3,
+    1.625,
+    1.2,
+    0.35
+   ],
+   [
+    "8",
+    -3.3,
+    3.05,
+    1.2,
+    1.7
+   ],
+   [
+    "9",
+    -2.075,
+    3.3,
+    0.35,
+    1.2
+   ],
+   [
+    "10",
+    -1.425,
+    3.3,
+    0.35,
+    1.2
+   ],
+   [
+    "11",
+    -0.15,
+    2.15,
+    1.3,
+    3.5
+   ],
+   [
+    "12",
+    1.6,
+    2.15,
+    1.3,
+    3.5
+   ],
+   [
+    "13",
+    3.3,
+    3.05,
+    1.2,
+    1.7
+   ],
+   [
+    "14",
+    3.3,
+    1.625,
+    1.2,
+    0.35
+   ],
+   [
+    "15",
+    3.3,
+    0.975,
+    1.2,
+    0.35
+   ],
+   [
+    "16",
+    3.3,
+    0.325,
+    1.2,
+    0.35
+   ],
+   [
+    "17",
+    3.3,
+    -0.325,
+    1.2,
+    0.35
+   ],
+   [
+    "18",
+    3.3,
+    -0.975,
+    1.2,
+    0.35
+   ],
+   [
+    "19",
+    3.3,
+    -1.625,
+    1.2,
+    0.35
+   ],
+   [
+    "20",
+    3.3,
+    -3.05,
+    1.2,
+    1.7
+   ],
+   [
+    "21",
+    1.6,
+    -2.15,
+    1.3,
+    3.5
+   ],
+   [
+    "22",
+    -0.15,
+    -2.15,
+    1.3,
+    3.5
+   ],
+   [
+    "23",
+    -1.425,
+    -3.3,
+    0.35,
+    1.2
+   ],
+   [
+    "24",
+    -2.075,
+    -3.3,
+    0.35,
+    1.2
+   ]
+  ],
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.05
+ },
+ "notes": [
+  "package.lands_mm: the drawing prints a copper keep-out of 1.8 x 5.3 mm between lands 1 to 8 and lands 11 and 22"
+ ]
+}

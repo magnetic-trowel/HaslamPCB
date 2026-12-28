@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EG2132",
+ "manufacturer": "EG Micro",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "EG2132: 1 A source / 1.5 A sink half-bridge driver, two inputs with interlock and dead time, 300 V, for an external bootstrap diode, SOIC-8 (SOP8).",
+ "family": "EG Micro EG2132, 300 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "EG2132",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8060c7d023892a8fc3459302b1bf938e.pdf?productCode=C480660",
+   "revision": "EG2132 芯片数据手册 V1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "d0052b9c93bf5352d6766d6ba36aeb42463c8f656d14d8e039dabf0bc4785306",
+   "note": "copy of the maker's sheet kept by LCSC under C480660"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (SOP8)",
+  "body_mm": [
+   5.0,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "HIN",
+   "3": "LIN",
+   "4": "GND",
+   "5": "LO",
+   "6": "VS",
+   "7": "HO",
+   "8": "VB"
+  },
+  "src": "ds",
+  "loc": "p. 12 SOP8 outline, nominal length and width, height 1.55 plus 0.20 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 5 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 9.0,
+   "max": 20.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "typ": 7.1,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 6.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.7,
+   "typ": 1.0,
+   "cond": "output at 0 V, pulse up to 10 us",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 1.0,
+   "typ": 1.5,
+   "cond": "output at 12 V, pulse up to 10 us",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 410.0,
+   "max": 610.0,
+   "cond": "low side, to the output rising",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 140.0,
+   "max": 260.0,
+   "cond": "low side, to the output falling",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 180.0,
+   "max": 300.0,
+   "cond": "10 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 100.0,
+   "cond": "10 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the switching times (CL=10nF)",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "VCC of the switching times",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "VCC 15 V, inputs open",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "hs_max_V": {
+   "max": 300.0,
+   "cond": "the ratings limit the boot pin to this value and the bridge pin to the boot pin; no operating range is printed",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "typ": 6.2,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "typ": 6.0,
+   "cond": "boot to bridge",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "typ": 400.0,
+   "max": 600.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 150.0,
+   "max": 270.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 250.0,
+   "cond": "internal, fixed, no load",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "dvdt_immunity_V_ns",
+   "reason": "The sheet gives no slew rate of the bridge pin."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The sheet gives no output resistance and no output drop at a stated current."
+  },
+  {
+   "key": "boot_quiescent_uA",
+   "reason": "The sheet gives no quiescent current of the boot supply."
+  },
+  {
+   "key": "boot_leakage_uA",
+   "reason": "The sheet gives no leakage of the boot pin."
+  },
+  {
+   "key": "boot_supply_V",
+   "reason": "The sheet prints the absolute limit of 25 V between the boot and bridge pins only."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "fall_time_ns"
+   ],
+   "says": "The table on page 8 prints a fall time of 70 ns typ and 150 ns max, the text on page 10 100 ns. At 10 nF and 15 V an output of 1.5 A needs 80 ns from 90 to 10 %, so 70 ns contradicts the peak current of the same table.",
+   "used": "100 ns, the text"
+  }
+ ]
+}

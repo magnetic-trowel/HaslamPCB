@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP303LSN30T1G",
+ "manufacturer": "onsemi",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "NCP303LSN30T1G: Voltage detector with 0.5 uA supply current, 3.0 V, open drain, active low, time-out set by a capacitor, TSOP-5 (CASE 483).",
+ "family": "NCP302, NCP303, NCV303",
+ "variants": [
+  {
+   "mpn": "NCV303LSN20T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV303LSN27T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV303LSN30T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV303LSN45T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP302LSN27T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP302LSN30T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP302LSN45T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP303LSN20T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP303LSN27T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP303LSN30T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP303LSN45T1G",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp302-d.pdf",
+   "revision": "Rev. 28",
+   "retrieved": "2026-12-25",
+   "sha256": "9ded13578ecb169887e65d160ffface5133718afc1b08da6ed08ceb6bdb7123a"
+  }
+ ],
+ "package": {
+  "name": "TSOP-5 (CASE 483)",
+  "body_mm": [
+   3,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0,
+    1,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "RESET",
+   "2": "VIN",
+   "3": "GND",
+   "4": "NC",
+   "5": "CT"
+  },
+  "src": "ds",
+  "loc": "p. 25 CASE 483"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.91,
+   "max": 3.09,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 3.0,
+   "cond": "the limits of the threshold from its typical 3.00 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 detector threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "min": 90.0,
+   "typ": 150.0,
+   "max": 210.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "valid_output_V": {
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "minimum operating voltage, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.5,
+   "cond": "1.0 mA, supply 1.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 10.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "max": 1.3e-06,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.3e-06,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "types of 1.2 V and more",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "the sheet names no board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "timeout_resistance_kohm": {
+   "min": 500.0,
+   "typ": 1000.0,
+   "max": 2000.0,
+   "cond": "inside the CD pin, to the supply",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_25C_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "timeout_setting": {
+   "expr": "tD_s = RD_ohm*CD_F",
+   "src": "ds",
+   "loc": "p. 21 text",
+   "method": "text",
+   "check": "typical, RD 1 MOhm inside the chip (0.5 to 2 MOhm); the output releases when the CD pin passes 0.675 of the supply"
+  }
+ },
+ "notes": [
+  "The sheet calls the capacitor pin CD.",
+  "Order list pp. 22-24: the NCV303 types stand as current; the NCP types are under DISCONTINUED, not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "reset_timeout_ms",
+   "reason": "A capacitor at the CD pin sets it (equations.timeout_setting); the tables give no value and Figures 30 to 32 draw it over the capacitor."
+  },
+  {
+   "key": "trip_delay_us",
+   "reason": "The sheet gives the delay of the falling supply as curves over the capacitor (Figures 30 to 32), no table value."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet says nothing about short dips."
+  },
+  {
+   "key": "open_drain_leakage_uA",
+   "reason": "The sheet prints no leakage current of the open-drain output."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

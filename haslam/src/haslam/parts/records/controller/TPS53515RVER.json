@@ -1,0 +1,475 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53515RVER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53515RVER: 1.5-18 V power input, 12 A synchronous step-down converter with integrated 13.8/5.9 mohm switches, 4.5-25 V control supply, D-CAP3 adaptive on-time, eight steps from 250 kHz to 1 MHz by a divider, 0.6 V reference, current limit by a resistor, power good, 1 ms soft start, VQFN-CLIP-28 (RVE0028A).",
+ "family": "TPS53515",
+ "variants": [
+  {
+   "mpn": "TPS53515RVER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53515.pdf",
+   "revision": "SLUSBN5C - AUGUST 2013 - REVISED FEBRUARY 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "402af57ce8ff7ea0cb409f4f37827fa625e145d5fe4a55f22008b7ab7017fe9d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.5,
+   "max": 18.0,
+   "cond": "VIN, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vdd_V": {
+   "min": 4.5,
+   "max": 25.0,
+   "cond": "VDD, supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 12.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended table gives only an ambient range, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 0.597,
+   "typ": 0.6,
+   "max": 0.603,
+   "cond": "25 C; -0.7 to 0.5 % for TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1350.0,
+   "max": 1850.0,
+   "cond": "into VDD, enabled, not switching, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "standby_uA": {
+   "typ": 850.0,
+   "max": 1150.0,
+   "cond": "into VDD, conversion off, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "divider ratio 0.297 at RF, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 175.0,
+   "typ": 240.0,
+   "max": 310.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 13.8,
+   "max": 15.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 5.9,
+   "max": 7.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 10.1,
+   "typ": 12.0,
+   "max": 13.9,
+   "cond": "TRIP resistor 52.3 kohm; 7.2, 9.1, 11.0 with 38 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "valley (low side)"
+  },
+  "uvlo_rising_V": {
+   "min": 4.15,
+   "typ": 4.25,
+   "max": 4.35,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 37.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 18.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 18.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 250,
+   "max": 1000,
+   "cond": "the lowest and the highest of the eight steps",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Divider ratio at RF, R_L/(R_L + R_H), R_H from VREG and R_L to ground: below 0.041 250 kHz, 0.096 300, 0.16 400, 0.229 500, 0.297 600, 0.375 750, 0.461 850, above 0.557 1000 kHz",
+   "src": "ds",
+   "loc": "p. 7 switching frequency, p. 17 table 6-1",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "R_H 249 kohm, R_L 105 kohm: 0.297, 600 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 26 eq. 12",
+   "check": "V_OUT 1.2 V with R2 10 kohm: R1 = 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VQFN-CLIP-28 (RVE0028A)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "RF",
+   "2": "PGOOD",
+   "3": "EN",
+   "4": "VBST",
+   "5": "NC",
+   "6": "SW",
+   "7": "SW",
+   "8": "SW",
+   "9": "SW",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "VIN",
+   "18": "NC",
+   "19": "VDD",
+   "20": "VREG",
+   "21": "MODE",
+   "22": "GND",
+   "23": "FB",
+   "24": "VO",
+   "25": "TRIP",
+   "26": "DNC",
+   "27": "GND1",
+   "28": "GND2",
+   "29": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.65,
+    -1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.65,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.65,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.65,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.65,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -1.65,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "7",
+    -1.65,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "8",
+    -1.65,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "9",
+    -1.65,
+    1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "10",
+    -0.8,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    -0.4,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "12",
+    0.0,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "13",
+    0.40000000000000013,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "14",
+    0.8,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "15",
+    1.65,
+    1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "16",
+    1.65,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "17",
+    1.65,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "18",
+    1.65,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "19",
+    1.65,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "20",
+    1.65,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "21",
+    1.65,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "22",
+    1.65,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "23",
+    1.65,
+    -1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "24",
+    0.8,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "25",
+    0.4,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "26",
+    0.0,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "27",
+    -0.40000000000000013,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "28",
+    -0.8,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "29",
+    0,
+    0,
+    2.1,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 RVE0028A land pattern"
+ }
+}

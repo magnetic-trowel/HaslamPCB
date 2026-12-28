@@ -1,0 +1,628 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7343-18W5-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7343-18W5-7: 300 mA CMOS low-dropout regulator with enable, 1.8 V fixed output, 1.7-5.25 V input, 35 uA quiescent current, SOT-25 (SOT-23-5).",
+ "family": "AP7343",
+ "variants": [
+  {
+   "mpn": "AP7343-12W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7343-18W5-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP7343-28W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7343-33W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7343D-18W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7343D-28W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7343D-33W5-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/73db6839ab8ff55aaccdb660c315e85f.pdf?productCode=C460383",
+   "revision": "DS37952 Rev. 10 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "34e6b63381da732c6625108eb5552e22659cd56eb8123ff90c61ef465937b846",
+   "note": "copy of the maker's sheet kept by LCSC under C460383"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.25,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 179.0,
+   "cond": "SOT25",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 52.0,
+   "cond": "SOT25; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.36,
+   "max": 1.8,
+   "cond": "VIN from VOUT + 1 V to 5.25 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 50.17,
+   "max": 100.3,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /15/30 mV; times 1/.299"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 60.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.055,
+   "cond": "output shorted to ground; the limit folds back to this",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "min": 10.0,
+   "max": 10000.0,
+   "cond": "borders of the hatched region, 1 to 300 mA, -40 to 85 C, read by eye from the figure",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "max": 5.25,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.78,
+   "typ": 1.8,
+   "max": 1.82,
+   "cond": "25 C, VIN VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±20mV of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 410.0,
+   "cond": "SOT25, output 2 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "30 mA, 0.2 Vpp",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     1.828e-05,
+     5.51
+    ],
+    [
+     0.00114,
+     6.093
+    ],
+    [
+     0.004441,
+     7.451
+    ],
+    [
+     0.005638,
+     8.038
+    ],
+    [
+     0.006942,
+     8.825
+    ],
+    [
+     0.00839,
+     9.891
+    ],
+    [
+     0.01002,
+     11.32
+    ],
+    [
+     0.01204,
+     13.33
+    ],
+    [
+     0.01678,
+     18.53
+    ],
+    [
+     0.03001,
+     33.81
+    ],
+    [
+     0.09355,
+     104.9
+    ],
+    [
+     0.3,
+     330.8
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     99.95,
+     89.83
+    ],
+    [
+     103.9,
+     86.95
+    ],
+    [
+     105.9,
+     86.53
+    ],
+    [
+     114.0,
+     90.33
+    ],
+    [
+     115.9,
+     91.8
+    ],
+    [
+     119.8,
+     100.6
+    ],
+    [
+     121.2,
+     101.6
+    ],
+    [
+     122.5,
+     99.51
+    ],
+    [
+     125.1,
+     90.92
+    ],
+    [
+     126.5,
+     87.87
+    ],
+    [
+     135.7,
+     86.94
+    ],
+    [
+     138.8,
+     87.29
+    ],
+    [
+     145.1,
+     90.33
+    ],
+    [
+     152.3,
+     88.92
+    ],
+    [
+     159.4,
+     92.13
+    ],
+    [
+     165.7,
+     88.48
+    ],
+    [
+     170.1,
+     88.16
+    ],
+    [
+     173.7,
+     88.77
+    ],
+    [
+     181.9,
+     92.08
+    ],
+    [
+     196.0,
+     87.3
+    ],
+    [
+     209.0,
+     85.7
+    ],
+    [
+     241.3,
+     87.01
+    ],
+    [
+     265.3,
+     89.47
+    ],
+    [
+     290.7,
+     84.7
+    ],
+    [
+     303.4,
+     84.15
+    ],
+    [
+     314.4,
+     82.1
+    ],
+    [
+     319.6,
+     82.72
+    ],
+    [
+     329.0,
+     85.45
+    ],
+    [
+     335.0,
+     85.87
+    ],
+    [
+     363.2,
+     84.39
+    ],
+    [
+     388.8,
+     81.76
+    ],
+    [
+     436.5,
+     81.64
+    ],
+    [
+     459.0,
+     79.7
+    ],
+    [
+     481.5,
+     80.97
+    ],
+    [
+     512.5,
+     78.61
+    ],
+    [
+     549.5,
+     80.08
+    ],
+    [
+     575.3,
+     79.15
+    ],
+    [
+     605.1,
+     79.54
+    ],
+    [
+     638.6,
+     78.55
+    ],
+    [
+     798.6,
+     78.05
+    ],
+    [
+     839.0,
+     77.07
+    ],
+    [
+     1443.0,
+     74.51
+    ],
+    [
+     1550.0,
+     73.45
+    ],
+    [
+     2653.0,
+     71.07
+    ],
+    [
+     6016.0,
+     69.26
+    ],
+    [
+     9197.0,
+     68.72
+    ],
+    [
+     16490.0,
+     62.37
+    ],
+    [
+     22790.0,
+     58.82
+    ],
+    [
+     29090.0,
+     56.59
+    ],
+    [
+     36980.0,
+     54.78
+    ],
+    [
+     49330.0,
+     53.19
+    ],
+    [
+     81930.0,
+     50.84
+    ],
+    [
+     96540.0,
+     48.9
+    ],
+    [
+     119700.0,
+     44.64
+    ],
+    [
+     155100.0,
+     38.05
+    ],
+    [
+     185500.0,
+     32.84
+    ],
+    [
+     217500.0,
+     27.78
+    ],
+    [
+     237200.0,
+     24.99
+    ],
+    [
+     256000.0,
+     23.06
+    ],
+    [
+     273500.0,
+     22.29
+    ],
+    [
+     291000.0,
+     22.49
+    ],
+    [
+     310000.0,
+     23.44
+    ],
+    [
+     339800.0,
+     25.61
+    ],
+    [
+     400000.0,
+     30.63
+    ],
+    [
+     453800.0,
+     35.47
+    ],
+    [
+     502000.0,
+     40.38
+    ],
+    [
+     541300.0,
+     45.23
+    ],
+    [
+     594400.0,
+     53.54
+    ],
+    [
+     605800.0,
+     54.74
+    ],
+    [
+     616700.0,
+     54.79
+    ],
+    [
+     635500.0,
+     53.71
+    ],
+    [
+     673000.0,
+     50.03
+    ],
+    [
+     706200.0,
+     47.7
+    ],
+    [
+     768800.0,
+     45.07
+    ],
+    [
+     864900.0,
+     43.01
+    ],
+    [
+     1001000.0,
+     41.68
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 7 Ripple rejection vs. frequency",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  }
+ },
+ "notes": [
+  "No output discharge; the AP7343D has it."
+ ],
+ "package": {
+  "name": "SOT-25 (SOT-23-5)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 17 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.6,
+   1.4
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives only the fold-back short current"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; it is characterised with 1 uF"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current without load only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

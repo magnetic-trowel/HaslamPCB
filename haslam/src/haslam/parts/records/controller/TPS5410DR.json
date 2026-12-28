@@ -1,0 +1,260 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS5410DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS5410DR: 5.5-36 V input, 1 A step-down converter with an integrated 100 mohm high-side switch, external diode, 500 kHz, 1.221 V reference, voltage mode control with internal compensation and input feed-forward, SOIC-8 (D0008A).",
+ "family": "TPS5410",
+ "variants": [
+  {
+   "mpn": "TPS5410DR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps5410.pdf",
+   "revision": "SLVS675E - AUGUST 2006 - REVISED JANUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "f91254a56ff205e2c95a12a62886b792b181c0905cf88a36a0fc230b38c5f868"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.5,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 55.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 15.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 56.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 4400.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 50.0,
+   "cond": "ENA at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.3,
+   "max": 5.5,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 1.196,
+   "typ": 1.221,
+   "max": 1.245,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.55,
+   "max": 1.9,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 230.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 162.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "minimum on pulse width",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 500 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "R2 = R1*1.221 V/(V_OUT - 1.221 V), R1 (10 kohm) from the output to VSENSE, R2 from VSENSE to ground",
+   "src": "ds",
+   "loc": "p. 16 output voltage setpoint",
+   "check": "V_OUT 5 V, R1 10 kohm: 3.23 kohm (computed; the sheet picks 3.24 kohm)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "no range in the tables of the sheet; the text ties it to duty cycle and minimum on-time"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "NC",
+   "3": "NC",
+   "4": "VSENSE",
+   "5": "ENA",
+   "6": "GND",
+   "7": "VIN",
+   "8": "PH"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 D0008A land pattern"
+ }
+}

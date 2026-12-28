@@ -1,0 +1,370 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61288RQQR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61288RQQR: 2-18 V input synchronous step-up converter with integrated 6.5/8.5 mohm switches, 15 A peak current limit, output 4.5 to 18 V, quasi-constant 500 kHz, pulse frequency modulation at light load, 0.6 V reference, external compensation, VQFN-HR-11 (RQQ0011A).",
+ "family": "TPS61288 (HotRod) and TPS61288L (HotRod Lite)",
+ "variants": [
+  {
+   "mpn": "TPS61288RQQR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61288.pdf",
+   "revision": "SLVSFP3C - AUGUST 2020 - REVISED MARCH 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "3d9ec18fbba349164b8d355144ff7085f5dd49f7cf971e7a7e88cebd17237cec"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN, VOUT, SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.4,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 1.8,
+   "typ": 1.9,
+   "max": 2.0,
+   "cond": "VIN falling, VOUT above 3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "typ": 4.8,
+   "cond": "5 mA, VIN 9 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 110.0,
+   "max": 165.0,
+   "cond": "into VOUT, not switching, TJ -40 to 85 C; into VIN 3 typ, 10 max",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 2.1,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "PWM operation",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 8.5,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 6.5,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 12.0,
+   "typ": 15.0,
+   "max": 17.1,
+   "cond": "VIN 7.2 V, VOUT 16 V, 2.2 uH, TJ -20 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "max": 1.2,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 13.5,
+   "cond": "peak inductor current over COMP voltage",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 3.0,
+   "cond": "VIN 7.2 V, VOUT 16 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 440.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "VIN 7.2 V, VOUT 16 V, and VIN 3.6 V, VOUT 13 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "max": 110.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "inductor_uH": {
+   "min": 0.8,
+   "max": 5.6,
+   "cond": "effective inductance, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 71.4,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.7,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.8,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 33.6,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 500 kHz typ from an off time that follows the input and output voltage",
+   "src": "ds",
+   "loc": "p. 6 switching frequency, p. 10",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 1167 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 1",
+   "check": "V_OUT 16 V with R2 20 kohm: R1 = 513.3 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-11 (RQQ0011A)",
+  "body_mm": [
+   3,
+   2.5,
+   1
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "COMP",
+   "3": "PGND",
+   "4": "SW",
+   "5": "VOUT",
+   "6": "EN",
+   "7": "VIN",
+   "8": "BST",
+   "9": "SW",
+   "10": "AGND",
+   "11": "VCC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4125,
+    -0.875,
+    0.575,
+    0.25
+   ],
+   [
+    "1",
+    -1.2375,
+    -1.1,
+    0.225,
+    0.7
+   ],
+   [
+    "2",
+    -1.425,
+    -0.375,
+    0.55,
+    0.25
+   ],
+   [
+    "3",
+    -1.075,
+    0.2,
+    1.25,
+    0.4
+   ],
+   [
+    "3",
+    -0.65,
+    0.725,
+    0.4,
+    1.45
+   ],
+   [
+    "4",
+    0,
+    0.25,
+    0.4,
+    1
+   ],
+   [
+    "5",
+    1.075,
+    0.2,
+    1.25,
+    0.4
+   ],
+   [
+    "5",
+    0.65,
+    0.725,
+    0.4,
+    1.45
+   ],
+   [
+    "6",
+    1.425,
+    -0.375,
+    0.55,
+    0.25
+   ],
+   [
+    "7",
+    1.4125,
+    -0.875,
+    0.575,
+    0.25
+   ],
+   [
+    "7",
+    1.2375,
+    -1.1,
+    0.225,
+    0.7
+   ],
+   [
+    "8",
+    0.75,
+    -1.175,
+    0.25,
+    0.55
+   ],
+   [
+    "9",
+    0.25,
+    -1.175,
+    0.25,
+    0.55
+   ],
+   [
+    "10",
+    -0.25,
+    -1.175,
+    0.25,
+    0.55
+   ],
+   [
+    "11",
+    -0.75,
+    -1.175,
+    0.25,
+    0.55
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 RQQ0011A land pattern"
+ }
+}

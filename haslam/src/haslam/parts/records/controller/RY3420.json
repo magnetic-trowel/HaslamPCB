@@ -1,0 +1,252 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RY3420",
+ "manufacturer": "Rychip Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RY3420: 2.5 to 5.5 V input, 2 A synchronous buck, 100/80 mohm switches, 1.2 MHz, 40 uA quiescent current, internal compensation, SOT-23-5.",
+ "family": "RY3420, RY3420B (2.4 MHz)",
+ "variants": [
+  {
+   "mpn": "RY3420",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/65270aac3100a121236d8fe2969a76d0.pdf?productCode=C370754",
+   "revision": "5.5V 2A 1.2MHz Synchronous Step-Down Regulator",
+   "retrieved": "2026-12-25",
+   "sha256": "e2817c95aff7799d47d3df8fdb5522fccfb8d8745dc25f12a1f4151600b6ae5e",
+   "note": "copy of the maker's sheet kept by LCSC under C370754"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.3,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "loc": "p. 9: body at mid tolerance, greatest height; \"Recommended Pad Layout\": pads 1.20 x 0.60, rows 2.60 apart, 0.95 pitch. Pins from p. 2",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "SW",
+   "4": "IN",
+   "5": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 130.0,
+   "cond": "junction to case; face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "uvlo_V": {
+   "typ": 2.3,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "no load, FB 105 %",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "no load, FB 90 %",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.588,
+   "typ": 0.6,
+   "max": 0.612,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "cond": "printed in ohm, 0.1 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "cond": "printed in ohm, 0.1 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "en_rising_V": {
+   "min": 1.05,
+   "typ": 1.15,
+   "max": 1.25,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "max": 1.2,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "Typical only; the RY3420B works at 2.4 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 45 kohm, R2 10 kohm: 3.3 V"
+  }
+ },
+ "notes": [
+  "The sheet prints no revision or date; the revision field holds its title."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

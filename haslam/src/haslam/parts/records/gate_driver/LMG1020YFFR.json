@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMG1020YFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "LMG1020YFFR: single 7 A source / 5 A sink low-side driver with split outputs for enhancement-mode GaN transistors, 5 V supply, pulses down to 1 ns, inverting and non-inverting input, 0.8 x 1.2 mm chip package, DSBGA-6 (YFF0006).",
+ "family": "Texas Instruments LMG1020, single low-side driver for GaN transistors",
+ "variants": [
+  {
+   "mpn": "LMG1020YFFR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmg1020.pdf",
+   "revision": "SNOSD45B - FEBRUARY 2018 - REVISED OCTOBER 2018",
+   "retrieved": "2026-12-24",
+   "sha256": "4a25e40c21b910a8008e3e8b77a97fd16b42cc743cfbc0cacec37b2c5585c13d"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-6 (YFF0006)",
+  "body_mm": [
+   1.255,
+   0.855,
+   0.625
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.2,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.2,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.2,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.2,
+    0.4,
+    0.23,
+    0.23
+   ]
+  ],
+  "pins": {
+   "A1": "VDD",
+   "A2": "OUTH",
+   "B1": "GND",
+   "B2": "OUTL",
+   "C1": "IN+",
+   "C2": "IN-"
+  },
+  "src": "ds",
+  "loc": "p. 22 YFF0006 outline, middles of the printed limits, maximum height; p. 23 land pattern, pads 0.23 mm wide"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 3 pin functions",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.4,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.06,
+   "typ": 4.19,
+   "max": 4.33,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 4.105,
+   "cond": "rising threshold of 4.19 V typ less the hysteresis of 85 mV typ",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "source_current_A": {
+   "typ": 7.0,
+   "cond": "output at 0 V, by design",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 5.0,
+   "cond": "output at 5 V, by design",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 0.5,
+   "cond": "drop from the supply at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.36,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 1.5,
+   "typ": 2.5,
+   "max": 4.1,
+   "cond": "100 pF, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 1.8,
+   "typ": 2.6,
+   "max": 4.3,
+   "cond": "100 pF, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 0.375,
+   "cond": "100 pF, no resistor, 20 to 80 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 0.35,
+   "cond": "100 pF, no resistor, 80 to 20 %, by design",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 0.1,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 5.0,
+   "cond": "VDD of the table",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 75.0,
+   "cond": "both inputs at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 133.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 5.75,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.085,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_threshold_rising_V": {
+   "min": 1.7,
+   "max": 2.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_threshold_falling_V": {
+   "min": 1.1,
+   "max": 1.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "typ": 1.0,
+   "cond": "100 pF, no resistor, by design",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 1.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 38.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "notes": [
+  "The supply may not pass 5.4 V in use and 5.75 V at all, as fits a GaN gate."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

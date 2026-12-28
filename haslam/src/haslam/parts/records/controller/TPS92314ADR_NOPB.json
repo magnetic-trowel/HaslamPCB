@@ -1,0 +1,310 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92314ADR/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92314ADR/NOPB: offline LED-driver controller for an external MOSFET, flyback or buck in critical conduction, constant on time with power factor correction, primary-side current regulation with a 0.14 V reference, 2 V over-current threshold, SOIC-8 (D0008A).",
+ "family": "TPS92314, TPS92314A",
+ "variants": [
+  {
+   "mpn": "TPS92314DR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS92314ADR/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92314AD/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92314.pdf",
+   "revision": "SNVS856B - JUNE 2012 - REVISED MAY 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "1a5778e13aa4f2d1d4cea93b56508be5677b2db02dbf739e80324f2384de048c"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "AGND",
+   "3": "ZCD",
+   "4": "COMP",
+   "5": "DLY",
+   "6": "PGND",
+   "7": "ISNS",
+   "8": "GATE"
+  },
+  "src": "ds",
+  "loc": "p. 27 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 13.0,
+   "max": 35.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "typ": 0.14,
+   "cond": "internal reference of the current regulation",
+   "src": "ds",
+   "loc": "p. 15 eq. 12, text",
+   "method": "computed"
+  },
+  "on_time_min_ns": {
+   "min": 311.0,
+   "typ": 500.0,
+   "max": 900.0,
+   "cond": "with a ZCD signal",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 800.0,
+   "typ": 1200.0,
+   "max": 1800.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 162.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 21.7,
+   "typ": 25.4,
+   "max": 29.5,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.1,
+   "typ": 12.9,
+   "max": 16.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 12.5,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 22.2,
+   "max": 25.8,
+   "cond": "VCC 3 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 32.7,
+   "typ": 35.5,
+   "max": 38.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.3,
+   "max": 3.0,
+   "cond": "65 kHz switching",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 94.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 16.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 27.0,
+   "typ": 43.9,
+   "max": 61.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 1000.0,
+   "typ": 1500.0,
+   "max": 1930.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "off_time_max_us": {
+   "min": 67.0,
+   "typ": 117.0,
+   "max": 151.0,
+   "cond": "ZCD to ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 256.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1900.0,
+   "typ": 2000.0,
+   "max": 2100.0,
+   "cond": "VCC 18 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "The sheet recommends 60 to 80 kHz as the lowest clock (p. 15).",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "I_LED = n*0.14 V/R_ISNS, n the turns ratio primary to secondary, R_ISNS from the source of the MOSFET to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 12",
+   "method": "text",
+   "check": "computed: 3.8, 1.52 ohm: 0.35 A, the example of the sheet"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Critical conduction: the clock follows the line voltage and the load."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the shunt at ISNS sets it."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

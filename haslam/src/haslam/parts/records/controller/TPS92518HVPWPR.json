@@ -1,0 +1,432 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92518HVPWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92518HVPWPR: 6.5-65 V input dual LED-driver buck controller for external MOSFETs, high-side peak current sense set over SPI, off time in proportion to the LED voltage set over SPI, PWM inputs, HTSSOP-24 with pad (PWP0024B).",
+ "family": "TPS92518, TPS92518HV",
+ "variants": [
+  {
+   "mpn": "TPS92518PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS92518HVPWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92518HVPWPT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92518.pdf",
+   "revision": "SLUSCR7 - MAY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "2513660d94a6218630583770942b73d2d9de022c484e632f393b6125de2b6cda"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-24 with pad (PWP0024B)",
+  "body_mm": [
+   7.8,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    -2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "22",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "23",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "24",
+    2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "25",
+    0,
+    0,
+    3.4,
+    7.8
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "CSP1",
+   "3": "CSN1",
+   "4": "GATE1",
+   "5": "SW1",
+   "6": "BOOT1",
+   "7": "VCC1",
+   "8": "GND",
+   "9": "VLED1",
+   "10": "PWM1",
+   "11": "SSN",
+   "12": "SCK",
+   "13": "MISO",
+   "14": "MOSI",
+   "15": "PWM2",
+   "16": "VLED2",
+   "17": "GND",
+   "18": "VCC2",
+   "19": "BOOT2",
+   "20": "SW2",
+   "21": "GATE2",
+   "22": "CSN2",
+   "23": "CSP2",
+   "24": "EN/UV",
+   "25": "ground (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 50 PWP0024B land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.5,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.245,
+   "typ": 0.255,
+   "max": 0.265,
+   "cond": "highest peak sense voltage, CSP - CSN, DAC 255",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 165.0,
+   "typ": 200.0,
+   "max": 235.0,
+   "cond": "leading edge blanking, the shortest pulse",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 4000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.5,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 17.9,
+   "cond": "PWP package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.8,
+   "cond": "PWP package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 6.9,
+   "typ": 7.5,
+   "max": 8.25,
+   "cond": "VIN 40 V, limits from TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.65,
+   "typ": 5.9,
+   "max": 6.1,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 58.0,
+   "max": 110.0,
+   "cond": "VIN 40 V, limits from TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 7.3,
+   "cond": "VIN 40 V, limits from TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 2.8,
+   "cond": "VIN 40 V, limits from TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "off_time_us": {
+   "min": 3.2,
+   "typ": 4.1,
+   "max": 4.8,
+   "cond": "VLED 30 V, DAC 255",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "off_time_max_us": {
+   "typ": 65.0,
+   "cond": "DAC 255",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.18,
+   "typ": 1.24,
+   "max": 1.3,
+   "cond": "EN/UV rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "VIN 40 V, limits from TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "VIN 40 V, limits from TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 67.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "t_OFF = LEDx_TOFF_DAC/(2.136e6*V_LED), f_SW = (1 - V_LED/V_IN)/t_OFF, the DAC value from 1 to 255 over SPI",
+   "src": "ds",
+   "loc": "p. 14 eq. 6",
+   "method": "text",
+   "check": "computed: 255 and 30 V: 3.98 us, the table has 4.1 us",
+   "set_by": "register"
+  },
+  "output_setting": {
+   "expr": "I_LED = LEDx_PKTH_DAC*1 mV/R_CS - di/2, R_CS from CSP to CSN, di the ripple of the inductor current",
+   "src": "ds",
+   "loc": "p. 5 peak current threshold",
+   "method": "text",
+   "check": "computed: 200, 0.1 ohm, 0.4 A ripple: 1.8 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the off time and the voltages."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the sense resistor and the DAC value set the peak current."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

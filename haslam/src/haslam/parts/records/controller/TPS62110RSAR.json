@@ -1,0 +1,358 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62110RSAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62110RSAR: 3.1-17 V input, 1.5 A synchronous step-down converter with integrated 165/145 mohm switches, 1 MHz fixed frequency, synchronizable from 0.8 to 1.4 MHz, adjustable output, low-battery comparator, power good, VQFN-16 (RSA0016B).",
+ "family": "TPS62110",
+ "variants": [
+  {
+   "mpn": "TPS62110RSAR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62111RSAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62112RSAR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62110.pdf",
+   "revision": "SLVS585E - JULY 2005 - REVISED JUNE 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "be8bc762a2c382b839f6a66f86ce089942d1a64bfd46e8daac34c068891e7208"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.1,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN, VINA",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "typ": 1.5,
+   "cond": "input at least 6 V; 1.2 A from 4.3 V, 0.5 A from 3.5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 16.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "cond": "no load, SYNC low, 7.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 5.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.1,
+   "cond": "input falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 165.0,
+   "max": 250.0,
+   "cond": "input at least 5.4 V, 350 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 145.0,
+   "max": 200.0,
+   "cond": "input at least 5.4 V, 350 mA",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "typ": 2.4,
+   "max": 2.6,
+   "cond": "7.2 V in, 3.3 V out",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (P-channel switch)"
+  },
+  "clock_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 800.0,
+   "max": 1400.0,
+   "cond": "clock at SYNC",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 100.0,
+   "cond": "main switch",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "reference_V": {
+   "typ": 1.153,
+   "cond": "2 %",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vout_V": {
+   "min": 1.153,
+   "max": 16.0,
+   "cond": "adjustable",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1 MHz typ (900 to 1100 kHz); a clock at SYNC overrides it from 800 to 1400 kHz",
+   "src": "ds",
+   "loc": "p. 7 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 275 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Adjustable part: V_OUT = 1.153 V*(R1 + R2)/R2 (R1 from V_OUT to FB); fixed parts have no divider outside",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "R1 187 kohm, R2 100 kohm: 3.31 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RSA0016B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "EN",
+   "5": "SYNC",
+   "6": "LBO",
+   "7": "LBI",
+   "8": "VINA",
+   "9": "AGND",
+   "10": "FB",
+   "11": "GND",
+   "12": "GND",
+   "13": "PG",
+   "14": "SW",
+   "15": "SW",
+   "16": "PGND",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "2",
+    -1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "3",
+    -1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "4",
+    -1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "5",
+    -0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "6",
+    -0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "7",
+    0.325,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "8",
+    0.975,
+    1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "9",
+    1.9,
+    0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "10",
+    1.9,
+    0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "11",
+    1.9,
+    -0.325,
+    0.6,
+    0.31
+   ],
+   [
+    "12",
+    1.9,
+    -0.975,
+    0.6,
+    0.31
+   ],
+   [
+    "13",
+    0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "14",
+    0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "15",
+    -0.325,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "16",
+    -0.975,
+    -1.9,
+    0.31,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.7,
+    2.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 33 RSA0016B land pattern"
+ }
+}

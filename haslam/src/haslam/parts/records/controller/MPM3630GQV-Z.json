@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPM3630GQV-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MPM3630GQV-Z: 4.5 to 18 V input, 3 A synchronous buck module with the inductor inside, 50/22 mohm switches, 1.4 MHz, synchronizable, light-load power-save mode, power good, QFN-20 3 x 5 x 1.6 mm.",
+ "family": "MPM3630",
+ "variants": [
+  {
+   "mpn": "MPM3630GQV-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/4943/A700000013718200.pdf",
+   "revision": "Rev. 1.02",
+   "retrieved": "2026-12-25",
+   "sha256": "b2c4282423ab022d76aaadbcbf0257115bac0f3eac5e4e90db0ce4e95f6444af",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-20 3 x 5 mm, module",
+  "body_mm": [
+   5.0,
+   3.0,
+   1.65
+  ],
+  "loc": "p. 20: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern with a keep-out area under the part",
+  "pins": {
+   "1": "FB",
+   "2": "VCC",
+   "3": "AGND",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "OUT",
+   "8": "OUT",
+   "9": "OUT",
+   "10": "NC",
+   "11": "BST",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "NC",
+   "16": "IN",
+   "17": "EN/SYNC",
+   "18": "PG",
+   "19": "NC",
+   "20": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "highest: VIN times the largest duty cycle, recommended up to 5.5 V (p. 14)",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 5.5,
+   "max": 8.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 320.0,
+   "max": 420.0,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 22.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "inductor_dcr_mohm": {
+   "typ": 40.0,
+   "cond": "inductor, dc",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 5.0,
+   "typ": 6.5,
+   "cond": "30 % duty, by characterization",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1100.0,
+   "typ": 1400.0,
+   "max": 1600.0,
+   "cond": "VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.6,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.25,
+   "max": 1.4,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sync_range_kHz": {
+   "min": 1000.0,
+   "max": 2000.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.74,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_V": {
+   "typ": 5.0,
+   "cond": "VIN 12 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 2.2,
+   "cond": "VOUT from 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 22.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "1.1 to 1.6 MHz; an external clock at EN/SYNC replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), table 1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 51 kohm, R2 11.3 kohm: 3.308 V"
+  }
+ },
+ "notes": [
+  "The inductor and the capacitors at VCC and BST are inside the module; the pins NC must be left open (p. 9)."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

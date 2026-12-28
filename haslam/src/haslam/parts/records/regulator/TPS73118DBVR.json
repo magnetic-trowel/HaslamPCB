@@ -1,0 +1,344 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS73118DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS73118DBVR: 150 mA NMOS low-dropout regulator with enable and reverse current protection, 1.8 V fixed output, 1.7-5.5 V input, 30 mV dropout, stable without capacitors, SOT-23-5 (DBV0005A).",
+ "family": "TPS731",
+ "variants": [
+  {
+   "mpn": "TPS73101DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73115DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73118DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS73125DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73130DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73133DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73150DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps731.pdf",
+   "revision": "SBVS034P - SEPTEMBER 2003 - REVISED APRIL 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "b1e63111fa3c1bb1de65ce4872f484dc96f4a2d280ae225d8484313404db19fb"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "also at least VOUT + the dropout",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.02,
+   "max": 1.0,
+   "cond": "EN at most 0.5 V, new silicon",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.15,
+   "typ": 0.36,
+   "max": 0.5,
+   "cond": "output at 90 %; folds back as the output falls",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.2,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 185.2,
+   "cond": "DBV, new silicon",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 82.9,
+   "cond": "DBV, new silicon, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "en_high_V": {
+   "min": 1.7,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 630.0,
+   "cond": "ground current at 10 mA, which the sheet calls the quiescent current, new silicon",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.782,
+   "typ": 1.8,
+   "max": 1.818,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 10 to 150 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.18,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 9.0,
+   "cond": "10 to 150 mA; 0.002 %/mA from 1 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.0005/ %/mA; times 1e4*V"
+  },
+  "psrr_dB": {
+   "typ": 58.0,
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 30.0,
+   "max": 100.0,
+   "cond": "input 0.1 V below the nominal output",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     58.0
+    ],
+    [
+     10000.0,
+     37.0
+    ]
+   ],
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS73101DBVR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     400.0
+    ],
+    [
+     0.15,
+     550.0
+    ]
+   ],
+   "cond": "0.01: 10 mA, new silicon; 0.15: TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS73101DBVR"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     630.0
+    ],
+    [
+     0.15,
+     750.0
+    ]
+   ],
+   "cond": "0.01: 10 mA, new silicon; 0.15: TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS73101DBVR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.15,
+     18.0
+    ]
+   ],
+   "cond": "VOUT 2.5 V, 25 C, new silicon",
+   "src": "ds",
+   "loc": "p. 6 Figure 5-6 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 mV; a straight line",
+   "same_as": "TPS73101DBVR"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NR",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "none is needed: the output is stable without a capacitor (p. 3)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; the output is stable without a capacitor (p. 3)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_vs_current",
+    "dropout_mV"
+   ],
+   "says": "At 150 mA the table on p. 5 gives 30 mV typical for both chips, Figure 5-6 on p. 6 shows 18 mV for the new one.",
+   "used": "dropout_mV holds the table; the curve holds the figure"
+  }
+ ],
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-silicon values where the sheet tells them apart."
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6730CFUZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6730CFUZ: power factor controller for a continuous-conduction boost with an external MOSFET, average current mode, 124 kHz, no skip mode, 1.5 A gate driver, input brown-out, over-power and output over-voltage protection, MSOP-10 (M10.118).",
+ "family": "ISL6730",
+ "variants": [
+  {
+   "mpn": "ISL6730AFUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL6730BFUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL6730CFUZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6730DFUZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL6730CFUZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6730a-isl6730b-isl6730c-isl6730d-datasheet",
+   "revision": "FN8258 Rev 1.00",
+   "retrieved": "2026-12-25",
+   "sha256": "da9914f3e553224b4b792181bf316c7a5a4e4f7afeb7442a5607786b69db9ab4"
+  }
+ ],
+ "package": {
+  "name": "MSOP-10 (M10.118)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.4,
+    0.29
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.4,
+    0.29
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.4,
+    0.29
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.4,
+    0.29
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.4,
+    0.29
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.4,
+    0.29
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.4,
+    0.29
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "ISEN",
+   "3": "ICOMP",
+   "4": "VIN",
+   "5": "BO",
+   "6": "COMP",
+   "7": "FB",
+   "8": "VREG",
+   "9": "VCC",
+   "10": "GATE"
+  },
+  "src": "ds",
+  "loc": "p. 19 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 15.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 114.0,
+   "typ": 125.0,
+   "max": 136.0,
+   "cond": "VIN pin 2.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.48,
+   "typ": 2.5,
+   "max": 2.52,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 3000.0,
+   "typ": 3700.0,
+   "max": 4200.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 136.9,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "startup_uA": {
+   "min": 73.0,
+   "typ": 106.0,
+   "max": 139.0,
+   "cond": "VCC below the start threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 179.0,
+   "typ": 237.0,
+   "max": 295.0,
+   "cond": "FB at ground",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 94.8,
+   "typ": 96.5,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 50.0,
+   "typ": 77.0,
+   "max": 104.0,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 1.5,
+   "cond": "largest",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 1.5,
+   "cond": "largest",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 34.0,
+   "max": 62.0,
+   "cond": "2.2 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 34.0,
+   "max": 57.0,
+   "cond": "2.2 nF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_clamp_V": {
+   "min": 10.5,
+   "typ": 12.0,
+   "max": 13.5,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 0.478,
+   "typ": 0.494,
+   "max": 0.51,
+   "cond": "BO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.387,
+   "typ": 0.401,
+   "max": 0.415,
+   "cond": "BO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 39.4,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.7,
+   "typ": 7.5,
+   "max": 8.3,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 2.5,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ovp_pct": {
+   "min": 102.9,
+   "typ": 104.1,
+   "max": 105.3,
+   "cond": "of the reference",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_current_limit_uA": {
+   "min": 159.0,
+   "typ": 177.0,
+   "max": 197.0,
+   "cond": "ISEN",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VCC 15 V, limits from TA -40 to 125 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_low_line_kHz": {
+   "min": 98.0,
+   "typ": 107.0,
+   "max": 116.0,
+   "cond": "VIN pin 0.6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 7 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1550 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk = 177 uA*R_SEN/R_CS, R_SEN from the sense resistor to ISEN",
+   "src": "ds",
+   "loc": "p. 14",
+   "method": "text",
+   "check": "computed: 3 kohm, 0.068 ohm: 7.8 A"
+  },
+  "clock_setting": {
+   "expr": "f_SW = 124 kHz fixed, moved by the voltage at VIN",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "The clock falls when VIN is low: the row at 0.6 V.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: sense_current_limit_uA over the resistor at ISEN and the sense resistor set the limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

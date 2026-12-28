@@ -1,0 +1,199 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2575T-5G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2575T-5G: up to 40 V input, 1.0 A non-synchronous (external Schottky) buck, bipolar switch, 52 kHz, fixed 5.0 V output, voltage-mode control with internal compensation, TO-220-5.",
+ "family": "LM2575",
+ "variants": [
+  {
+   "mpn": "LM2575T-5G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/lm2575-d.pdf",
+   "revision": "Rev. 14",
+   "retrieved": "2026-12-24",
+   "sha256": "bef80a9d673f9ca7e2b2d8043ca56bec35def0219e9b6e9c27ec62a07f440129",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TO-220-5",
+  "loc": "pins from p. 1; body (greatest height) from the drawing on p. 27",
+  "body_mm": [
+   15.05,
+   10.22,
+   4.57
+  ],
+  "pins": {
+   "1": "Vin",
+   "2": "Output",
+   "3": "GND",
+   "4": "Feedback",
+   "5": "ON/OFF"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "output to ground, steady state",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 65.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_V": {
+   "max": 40.0,
+   "cond": "the limits of the output voltage hold from 8.0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VIN 12 V, load 0.2 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 9000.0,
+   "cond": "switch off, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "min": 15.0,
+   "typ": 80.0,
+   "max": 200.0,
+   "cond": "ON/OFF at 5.0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 47.0,
+   "typ": 52.0,
+   "max": 58.0,
+   "cond": "typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "typ": 1.235,
+   "cond": "block diagram, no limits given",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "duty_max_pct": {
+   "min": 94.0,
+   "typ": 98.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_off_high_V": {
+   "min": 2.2,
+   "cond": "regulator off, TJ 25 C, typical threshold 1.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_off_low_V": {
+   "max": 1.0,
+   "cond": "regulator on, TJ 25 C, typical threshold 1.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_vce_sat_V": {
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "1.0 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.7,
+   "typ": 2.3,
+   "max": 3.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 52 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "Falls when the output is overloaded.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V fixed, Feedback to the output",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "The order code sets the voltage (p. 24)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole package: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

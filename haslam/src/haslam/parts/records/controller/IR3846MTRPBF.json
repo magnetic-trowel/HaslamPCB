@@ -1,0 +1,340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR3846MTRPBF",
+ "manufacturer": "Infineon (formerly International Rectifier)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "IR3846MTRPBF: 1.5 to 21 V input, 35 A synchronous buck, 3.1/1.27 mohm switches, 300 kHz to 1.5 MHz set by a resistor, synchronizable, voltage-mode control with input feed-forward and external compensation, remote sense amplifier, three current limits, tracking, power good, PQFN 5 x 7 mm.",
+ "family": "IR3846",
+ "variants": [
+  {
+   "mpn": "IR3846MTRPBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/67d4ff6b6db1f54918f49ba90586b87e.pdf?productCode=C454932",
+   "revision": "Rev 3.5",
+   "retrieved": "2026-12-25",
+   "sha256": "352bc5204cf368b3710ef330f905d3b68ee9d18497667764e641ab120d45726a",
+   "note": "copy of the maker's sheet kept by LCSC under C454932"
+  }
+ ],
+ "package": {
+  "name": "PQFN-26 5 x 7 mm",
+  "body_mm": [
+   7.0,
+   5.0,
+   1.0
+  ],
+  "loc": "p. 53: nominal body, greatest height; pins from p. 2, pins 1, 24, 25 and 26 are large pads",
+  "pins": {
+   "1": "PVin",
+   "2": "NC",
+   "3": "NC",
+   "4": "Boot",
+   "5": "Enable",
+   "6": "Rt/Sync",
+   "7": "OCset",
+   "8": "Vsns",
+   "9": "FB",
+   "10": "COMP",
+   "11": "RSo",
+   "12": "PGND",
+   "13": "LGND",
+   "14": "S_Ctrl",
+   "15": "RS-",
+   "16": "RS+",
+   "17": "Vref",
+   "18": "Vp",
+   "19": "PGD",
+   "20": "Vin",
+   "21": "VCC/LDO_out",
+   "22": "NC",
+   "23": "NC",
+   "24": "SW",
+   "25": "PGND",
+   "26": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 14.3,
+   "cond": "4-layer or better test board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 30.0,
+   "cond": "printed as junction to case (top)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 2.71,
+   "cond": "junction to the board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 1.5,
+   "max": 21.0,
+   "cond": "at PVin",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "bias_vin_V": {
+   "min": 5.0,
+   "max": 21.0,
+   "cond": "at Vin, the supply of the internal regulator",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vcc_supply_V": {
+   "min": 4.5,
+   "max": 7.5,
+   "cond": "external",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "cond": "highest: 0.86 times PVin",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 35.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 1500.0,
+   "cond": "PVin 1.5 to 21 V, VCC 4.5 to 7.5 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 3.1,
+   "max": 4.0,
+   "cond": "6.8 V drive, 35 A, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 1.27,
+   "max": 1.64,
+   "cond": "VCC 6.8 V, 35 A, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "PVin 1.5 to 21 V, VCC 4.5 to 7.5 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 300.0,
+   "max": 425.0,
+   "cond": "Enable low, Vin 21 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.0,
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_rising_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.36,
+   "cond": "PVin 1.5 to 21 V, VCC 4.5 to 7.5 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "en_falling_V": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.06,
+   "cond": "PVin 1.5 to 21 V, VCC 4.5 to 7.5 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "clock_kHz": {
+   "min": 540.0,
+   "typ": 600.0,
+   "max": 660.0,
+   "cond": "Rt 39.2 kohm",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ramp_V": {
+   "typ": 1.8,
+   "cond": "peak to peak at PVin 12 V, design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "on_time_min_ns": {
+   "max": 50.0,
+   "cond": "shortest pulse, design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "off_time_min_ns": {
+   "typ": 200.0,
+   "max": 230.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "duty_max_pct": {
+   "min": 86.0,
+   "cond": "300 kHz, 12 V",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "sync_range_kHz": {
+   "min": 270.0,
+   "max": 1650.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 7"
+  },
+  "ea_gbw_MHz": {
+   "min": 20.0,
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ea_gain_dB": {
+   "min": 100.0,
+   "typ": 110.0,
+   "max": 120.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "ss_rate_V_ms": {
+   "min": 0.3,
+   "typ": 0.4,
+   "max": 0.5,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_V": {
+   "min": 6.3,
+   "typ": 6.8,
+   "max": 7.1,
+   "cond": "PVin 1.5 to 21 V, VCC 4.5 to 7.5 V, TJ 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "current_limit_A": {
+   "min": 41.0,
+   "typ": 44.4,
+   "max": 48.0,
+   "cond": "OCset at VCC, Tj 25 C, sensed in the lower switch",
+   "src": "ds",
+   "loc": "p. 10",
+   "type": "valley"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -4.0,
+   "max": 25.0,
+   "cond": "SW, 100 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by a resistor from Rt to LGND, table: 80.6 kohm 300 kHz, 60.4 kohm 400 kHz, 48.7 kohm 500 kHz, 39.2 kohm 600 kHz, 29.4 kohm 800 kHz, 23.2 kohm 1000 kHz, 19.1 kohm 1200 kHz, 15 kohm 1500 kHz",
+   "src": "ds",
+   "loc": "p. 21 table 1",
+   "check": "39.2 kohm: 540 to 660 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R5/R6), R5 from the output to FB, R6 from FB to ground",
+   "src": "ds",
+   "loc": "p. 32 eq. 12",
+   "check": "At most 0.86 times PVin."
+  }
+ },
+ "notes": [
+  "Current limit with OCset open: 32/35/38 A; at PGND: 24/26.88/30 A (p. 10)."
+ ],
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the standby current and the current while switching at 600 kHz (40 mA) are printed."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

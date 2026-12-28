@@ -1,0 +1,309 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22990NDMLR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22990NDMLR: 0.6 to 5.5 V, 10 A, 3.9 mOhm load switch with bias supply, adjustable rise and power good, WSON-10 (DML0010A).",
+ "family": "Texas Instruments TPS22990, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22990DMLR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS22990NDMLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22990.pdf",
+   "revision": "SLVSDK1C - MAY 2016 - REVISED SEPTEMBER 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "26d2b095d77c60c02652f6c4f03fa7086ed86ac4c798ece1c4c887bc9ec4255f"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DML0010A)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "CT",
+   "2": "NC",
+   "3": "VIN",
+   "4": "VBIAS",
+   "5": "ON",
+   "6": "GND",
+   "7": "PG",
+   "8": "VOUT",
+   "9": "VOUT",
+   "10": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 31 DML0010A outline drawing"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "recommended, up to VBIAS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VBIAS, VOUT, ON, PG",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 10.0,
+   "cond": "absolute maximum continuous current at TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 3.9,
+   "max": 4.8,
+   "cond": "VIN and VBIAS 5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 63.0,
+   "max": 76.0,
+   "cond": "VIN and VBIAS 5 V, no load, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 5.5,
+   "max": 7.0,
+   "cond": "VBIAS 5 V, off, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 31.0,
+   "cond": "VIN and VBIAS 5 V, CT open, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 51.4,
+   "cond": "DML, JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "VBIAS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 12.0,
+   "cond": "below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 6.0,
+   "cond": "VIN and VBIAS 5 V, 200 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.004,
+   "max": 4.0,
+   "cond": "VIN 5 V, off, output at ground, -40 to 85 C; 10 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "up to 105 C; 1.05 up to 85 C with VBIAS up to 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 34.0,
+   "cond": "VIN and VBIAS 5 V, CT open, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 5.4,
+   "cond": "VIN and VBIAS 5 V, CT open, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 65.0,
+   "cond": "DML",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.0,
+   "cond": "DML",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.7,
+   "cond": "DML, case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.6,
+     3.9
+    ],
+    [
+     1.05,
+     3.9
+    ],
+    [
+     1.8,
+     3.9
+    ],
+    [
+     2.5,
+     3.9
+    ],
+    [
+     3.3,
+     3.9
+    ],
+    [
+     5.0,
+     3.9
+    ]
+   ],
+   "cond": "typical, VBIAS 5 V, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 6 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS22990DMLR"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     3.28
+    ],
+    [
+     0.0,
+     3.69
+    ],
+    [
+     25.0,
+     3.86
+    ],
+    [
+     60.0,
+     4.17
+    ],
+    [
+     85.0,
+     4.4
+    ],
+    [
+     105.0,
+     4.58
+    ]
+   ],
+   "cond": "typical, VIN and VBIAS 5 V, 200 mA",
+   "method": "digitized",
+   "loc": "p. 9 Figure 6, 5 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "TPS22990DMLR"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "tR = (0.011*VIN + 0.002)*CT + 4.7*VIN + 7.8, us with V and pF, VBIAS 5 V",
+   "src": "ds",
+   "loc": "p. 17 equation 1",
+   "method": "text",
+   "check": "CT open at 5 V gives 31.3 us; the table has 31"
+  }
+ },
+ "notes": [
+  "The exposed pad in the middle is VIN, not ground (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "No reverse blocking: the body diode of the switch conducts from the output to the input."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "This version has no output discharge."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the land pattern on p. 32 joins lands 8 to 10 in one notched shape, which rectangles do not describe"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

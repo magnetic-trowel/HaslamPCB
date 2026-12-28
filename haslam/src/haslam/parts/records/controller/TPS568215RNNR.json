@@ -1,0 +1,398 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS568215RNNR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS568215RNNR: 4.5-17 V input, 8 A synchronous step-down converter with integrated 19/9.4 mohm switches, D-CAP3 adaptive on-time, 400, 800 or 1200 kHz and two current limits by resistors, 0.6 V reference, forced or discontinuous conduction, power good, soft start, VQFN-HR-18 (RNN0018A).",
+ "family": "TPS568215",
+ "variants": [
+  {
+   "mpn": "TPS568215RNNR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps568215.pdf",
+   "revision": "SLVSDI8C - OCTOBER 2016 - REVISED AUGUST 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "420b8d2d40ad3736c48daaff897e73f03e5ba417ab38ac9e8d1c97f404b661d9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 8.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 23.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 10.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 10.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 700.0,
+   "cond": "EN 5 V, 25 C, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 7.0,
+   "cond": "EN at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 19.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 9.4,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 4.9,
+   "typ": 6.0,
+   "max": 7.1,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 8.0,
+   "typ": 9.4,
+   "max": 10.8,
+   "cond": "high setting of the MODE pin",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "current_limit_low_setting_A": {
+   "min": 6.0,
+   "typ": 7.1,
+   "max": 8.15,
+   "cond": "low setting of the MODE pin, valley current",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 4.3,
+   "max": 4.5,
+   "cond": "VREG5 rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 54.0,
+   "cond": "VIN 17 V, VOUT 0.6 V, 1200 kHz",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.045,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 400,
+   "max": 1200,
+   "cond": "the lowest and the highest of the three settings",
+   "src": "ds",
+   "loc": "p. 15 table of the MODE pin",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Two resistors at MODE, R_MH from VREG5 and R_ML to ground, pick 400, 800 or 1200 kHz, the current limit and forced or discontinuous conduction: with 51 kohm to ground 200 or 180 kohm gives 1200 kHz forced, 91 or 82 kohm 800 kHz, 150 or 120 kohm 400 kHz discontinuous",
+   "src": "ds",
+   "loc": "p. 15 table of the MODE pin",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "R_MH 120 kohm, R_ML 20 kohm: 800 kHz, forced conduction, high limit"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER) (R_UPPER from V_OUT to FB, R_LOWER from FB to ground)",
+   "src": "ds",
+   "loc": "p. 20 eq. 6",
+   "check": "V_OUT 1.2 V with R_LOWER 10 kohm: R_UPPER = 10 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/6 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "10 nF: 1 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = (V_START*1.104/1.225 - V_STOP)/(1.91 uA*(1 - 1.104/1.225) + 2.287 uA), R2 = R1*1.104 V/(V_STOP - 1.104 V + R1*4.197 uA), R1 from the input to EN, R2 from EN to ground",
+   "src": "ds",
+   "loc": "p. 16 eq. 4 and 5",
+   "check": "on at 8 V, off at 7 V: 84.74 and 15 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the table of the tests prints on-times; the MODE pin table gives 400, 800 and 1200 kHz as nominal values"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-18 (RNN0018A)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "VIN",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "PGND",
+   "6": "SW",
+   "7": "SW",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "VIN",
+   "12": "AGND",
+   "13": "FB",
+   "14": "SS",
+   "15": "EN",
+   "16": "PGOOD",
+   "17": "VREG5",
+   "18": "MODE"
+  },
+  "src": "ds",
+  "loc": "p. 33 RNN0018A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.65,
+    -0.925,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.375,
+    -0.35,
+    1.15,
+    0.4
+   ],
+   [
+    "3",
+    -1.375,
+    0.3,
+    1.15,
+    0.25
+   ],
+   [
+    "4",
+    -1.375,
+    0.85,
+    1.15,
+    0.25
+   ],
+   [
+    "5",
+    -1.375,
+    1.4,
+    1.15,
+    0.25
+   ],
+   [
+    "6",
+    -0.3,
+    0.65,
+    0.3,
+    2.6
+   ],
+   [
+    "7",
+    0.3,
+    0.65,
+    0.3,
+    2.6
+   ],
+   [
+    "8",
+    1.375,
+    1.4,
+    1.15,
+    0.25
+   ],
+   [
+    "9",
+    1.375,
+    0.85,
+    1.15,
+    0.25
+   ],
+   [
+    "10",
+    1.375,
+    0.3,
+    1.15,
+    0.25
+   ],
+   [
+    "11",
+    1.375,
+    -0.35,
+    1.15,
+    0.4
+   ],
+   [
+    "12",
+    1.65,
+    -0.925,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    1.25,
+    -1.65,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    0.75,
+    -1.65,
+    0.25,
+    0.6
+   ],
+   [
+    "15",
+    0.25,
+    -1.65,
+    0.25,
+    0.6
+   ],
+   [
+    "16",
+    -0.25,
+    -1.65,
+    0.25,
+    0.6
+   ],
+   [
+    "17",
+    -0.75,
+    -1.65,
+    0.25,
+    0.6
+   ],
+   [
+    "18",
+    -1.25,
+    -1.65,
+    0.25,
+    0.6
+   ]
+  ],
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.05
+ },
+ "notes": [
+  "package.lands_mm: the drawing is titled solder mask defined, and its details prefer the other form, copper of this size in an opening at most 0.05 mm larger all round"
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DP2701A",
+ "manufacturer": "Shenzhen Developer Microelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "DP2701A: flyback switcher with primary-side voltage and current regulation, valley switching, integrated 800 V, 0.35 A bipolar transistor, external emitter shunt, cable drop compensation, 5 W, SOP-7.",
+ "family": "DP2701X",
+ "variants": [
+  {
+   "mpn": "DP2701A",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b563b2819fc6d2a93d3932e6ab9dc9ef.pdf?productCode=C2967748",
+   "revision": "REV1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "08bfcc80e6a98340c34b06696620795c953eb9d67476709e4547af231ea97303",
+   "note": "copy of the maker's sheet kept by LCSC under C2967748"
+  }
+ ],
+ "package": {
+  "name": "SOP-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "FB",
+   "3": "NC",
+   "4": "CS",
+   "5": "C",
+   "6": "C",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 9"
+ },
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 21.0,
+   "cond": "VDD, recommended operation conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.232,
+   "typ": 1.249,
+   "max": 1.268,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 90.0,
+   "cond": "SOP-7",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 800.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 165.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "clock_range_kHz": {
+   "min": 35.0,
+   "max": 70.0,
+   "cond": "at full load, recommended operation conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "min": 0.1,
+   "typ": 1.1,
+   "max": 3.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 120.0,
+   "typ": 180.0,
+   "max": 250.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.4,
+   "typ": 3.8,
+   "max": 4.2,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 22.0,
+   "typ": 23.8,
+   "max": 26.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_clamp_V": {
+   "min": 26.0,
+   "typ": 27.8,
+   "max": 30.0,
+   "cond": "7 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 1.48,
+   "typ": 1.56,
+   "max": 1.64,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 25.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 450.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 490.0,
+   "typ": 500.0,
+   "max": 510.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_low_mV": {
+   "min": 184.0,
+   "typ": 200.0,
+   "max": 216.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "VDD 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.3,
+   "cond": "collector to emitter, 0.5 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.35,
+   "cond": "collector, DC",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: frequency and amplitude modulation, the clock follows the load",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "text",
+   "check": "35 to 70 kHz are recommended at full load.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT + V_F = 1.249 V*(R1 + R2)/R2*N_S/N_AUX, R1 and R2 the divider from the auxiliary winding to FB and ground",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "computed from the plateau of figure 2: V_FB = (V_O + V_F)*N_AUX/N_S*(share of the divider); 30 kohm, 3 kohm, 0.4 turns ratio: 5.5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the currents while switching and in standby are given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

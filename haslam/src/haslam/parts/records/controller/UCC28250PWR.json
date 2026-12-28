@@ -1,0 +1,422 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28250PWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28250PWR: half-bridge, full-bridge, push-pull or interleaved forward controller with two primary outputs and two outputs for synchronous rectifiers, all of 0.2 A, voltage or current mode, start into a charged output, clock by a resistor, TSSOP-20 (PW0020A).",
+ "family": "UCC28250",
+ "variants": [
+  {
+   "mpn": "UCC28250PWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28250PW",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28250.pdf",
+   "revision": "SLUSA29D - APRIL 2010 - REVISED AUGUST 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "2b74bbce5dcc73f13c7e46f270af3e3ca6c6ac01429bddb0bd042029e8367198"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-20 (PW0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ]
+  ],
+  "pins": {
+   "1": "VSENSE",
+   "2": "RT",
+   "3": "RAMP/CS",
+   "4": "ILIM",
+   "5": "EN",
+   "6": "OVP/OTP",
+   "7": "VREF",
+   "8": "REF/EA+",
+   "9": "FB/EA-",
+   "10": "COMP",
+   "11": "GND",
+   "12": "VDD",
+   "13": "SRB",
+   "14": "SRA",
+   "15": "OUTB",
+   "16": "OUTA",
+   "17": "HICC",
+   "18": "PS",
+   "19": "SP",
+   "20": "SS"
+  },
+  "src": "ds",
+  "loc": "p. 54 PW0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.7,
+   "typ": 12.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 185.0,
+   "typ": 200.0,
+   "max": 215.0,
+   "cond": "20 kohm at SP",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.3,
+   "cond": "PW package, with hot spot",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_even_K_W": {
+   "typ": 39.3,
+   "cond": "PW package, without hot spot",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 31.5,
+   "cond": "PW package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "startup_uA": {
+   "typ": 150.0,
+   "max": 275.0,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "min": 2.0,
+   "typ": 2.7,
+   "max": 3.4,
+   "cond": "100 pF on the four outputs",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 250.0,
+   "typ": 425.0,
+   "max": 600.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.0,
+   "typ": 4.3,
+   "max": 4.6,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.8,
+   "typ": 4.1,
+   "max": 4.4,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.15,
+   "typ": 0.2,
+   "max": 0.25,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 25.0,
+   "typ": 27.0,
+   "max": 29.0,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 3.22,
+   "typ": 3.3,
+   "max": 3.38,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 495.0,
+   "typ": 502.0,
+   "max": 509.0,
+   "cond": "ILIM",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "min": 15.0,
+   "typ": 25.0,
+   "max": 36.0,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 40.0,
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "VDD 12 V, 75 kohm at RT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 8.0,
+   "cond": "100 pF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 8.0,
+   "cond": "100 pF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "min": 12.0,
+   "typ": 20.0,
+   "max": 35.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 4.0,
+   "typ": 12.0,
+   "max": 30.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1/(2*f_SW) - t_D)/33.2 pF, t_D the dead time set at SP",
+   "src": "ds",
+   "loc": "p. 15 eq. 3",
+   "method": "text",
+   "check": "computed: 75 kohm, 40 ns: 198 kHz, the table names 200 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "Both inputs of the error amplifier are on pins: V_OUT = V_REF/EA+*(1 + R1/R2), R1 from the output to FB/EA-, R2 from there to GND",
+   "src": "ds",
+   "loc": "p. 3 pins REF/EA+ and FB/EA-",
+   "method": "text",
+   "check": "computed: 1.65 V, 10 kohm, 10 kohm: 3.3 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The recommended conditions give R_T from 12.5 to 200 kohm."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Both inputs of the error amplifier are on pins; the reference is on the pin VREF (reference_output_V)."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the current while switching (supply_mA) and with EN low (standby_uA)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

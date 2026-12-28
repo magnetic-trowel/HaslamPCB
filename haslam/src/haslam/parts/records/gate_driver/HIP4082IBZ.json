@@ -1,0 +1,294 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HIP4082IBZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "HIP4082IBZ: 1.4 A source / 1.3 A sink full-bridge driver, four inputs, a dead time set by a resistor, 80 V, for external bootstrap diodes, SOIC-16.",
+ "family": "Renesas (Intersil) HIP4082, 80 V full-bridge driver",
+ "variants": [
+  {
+   "mpn": "HIP4082IBZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/hip4082-datasheet",
+   "revision": "FN3676 Rev 5.00",
+   "retrieved": "2026-12-25",
+   "sha256": "bf9aa91140677ec8885c79a436ab15859145846a00946b207fa8c5db38fd4601"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "BHB",
+   "2": "BHI",
+   "3": "BLI",
+   "4": "ALI",
+   "5": "DEL",
+   "6": "VSS",
+   "7": "AHI",
+   "8": "DIS",
+   "9": "AHB",
+   "10": "AHO",
+   "11": "AHS",
+   "12": "VDD",
+   "13": "ALO",
+   "14": "BLO",
+   "15": "BHS",
+   "16": "BHO"
+  },
+  "src": "ds",
+  "loc": "p. 14 M16.15 outline, middles of the printed limits, maximum height"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 4,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pinout",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 8.5,
+   "max": 15.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 6.8,
+   "typ": 7.6,
+   "max": 8.25,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.5,
+   "typ": 7.1,
+   "max": 7.8,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 1.1,
+   "typ": 1.4,
+   "max": 2.5,
+   "cond": "peak, output at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 1.0,
+   "typ": 1.3,
+   "max": 2.3,
+   "cond": "peak, output at 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 14.0,
+   "max": 24.0,
+   "cond": "drop at 50 mA over the current, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 13.0,
+   "max": 22.0,
+   "cond": "drop at 50 mA over the current, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 40.0,
+   "max": 85.0,
+   "cond": "low side, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "low side, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 9.0,
+   "max": 20.0,
+   "cond": "1 nF, 25 C; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 9.0,
+   "max": 20.0,
+   "cond": "1 nF, 25 C; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD and boot to source pin of the tables",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 1200.0,
+   "typ": 2300.0,
+   "max": 3500.0,
+   "cond": "inputs at 0 V, 100 kohm on DEL, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 115.0,
+   "cond": "SOIC",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "hs_max_V": {
+   "max": 80.0,
+   "cond": "AHS and BHS, absolute maximum from 25 to 150 C; 70 V from -55 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_supply_V": {
+   "min": 7.5,
+   "cond": "boot to source pin, operating conditions; at most VDD",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "min": 65.0,
+   "typ": 145.0,
+   "max": 240.0,
+   "cond": "high side on, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_quiescent_off_uA": {
+   "min": 500.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "high side off, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "max": 1.0,
+   "cond": "source pin at 80 V, boot at 96 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 20.0,
+   "cond": "phase slew rate of the ratings",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 2.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 1.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 5.0,
+   "typ": 6.0,
+   "max": 7.0,
+   "cond": "boot to source pin, 25 C; the sheet does not say which edge",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_high_on_ns": {
+   "typ": 75.0,
+   "max": 110.0,
+   "cond": "high side, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 55.0,
+   "max": 80.0,
+   "cond": "high side, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 270.0,
+   "typ": 500.0,
+   "max": 750.0,
+   "cond": "10 kohm on DEL, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dead_time_100k_ns": {
+   "min": 2500.0,
+   "typ": 4500.0,
+   "max": 8000.0,
+   "cond": "100 kohm on DEL, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "notes": [
+  "rout_high_ohm and rout_low_ohm are the output drop over the test current; the drop holds a threshold, so at other currents they do not scale.",
+  "The low input of a half-bridge overrides its high input."
+ ],
+ "gaps": [
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

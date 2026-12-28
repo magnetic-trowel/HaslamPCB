@@ -1,0 +1,619 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP160AMX330TBG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP160AMX330TBG: 250 mA low-noise low-dropout regulator with enable, 3.3 V fixed output, 1.9-5.5 V input, 98 dB ripple rejection at 1 kHz, XDFN-4 (1.0 x 1.0 mm, case 711AJ).",
+ "family": "NCP160",
+ "variants": [
+  {
+   "mpn": "NCP160AMX180TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP160AMX250TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP160AMX280TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP160BMX280TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP160AMX285TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP160AMX300TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP160AMX330TBG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP160AMX500TBG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp160-d.pdf",
+   "revision": "July, 2024 - Rev. 21",
+   "retrieved": "2026-12-25",
+   "sha256": "cc6de6962b1076701c58350daa4b8f643ec324ebc0bab3a611351eb28ae50334"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.9,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "VIN = VOUT + 1 V, 0 to 250 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.25,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 33.0,
+   "cond": "1 to 250 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.001/ %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.25,
+   "typ": 0.7,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.69,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 23.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN at 0.4 V or less, VIN 4.8 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 10.0,
+   "cond": "rms, 10 Hz to 100 kHz, 250 mA; 14 at 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 198.1,
+   "cond": "XDFN4, JESD51-7 board",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 2000.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 98.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 80.0,
+   "max": 145.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.25,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     91.0
+    ],
+    [
+     1000.0,
+     98.0
+    ],
+    [
+     10000.0,
+     82.0
+    ],
+    [
+     100000.0,
+     48.0
+    ]
+   ],
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP160AMX180TBG"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0009658,
+     22.0
+    ],
+    [
+     0.006229,
+     13.96
+    ],
+    [
+     0.0102,
+     9.836
+    ],
+    [
+     0.01352,
+     7.378
+    ],
+    [
+     0.01587,
+     6.075
+    ],
+    [
+     0.02002,
+     4.496
+    ],
+    [
+     0.02363,
+     3.918
+    ],
+    [
+     0.03812,
+     3.329
+    ],
+    [
+     0.0609,
+     2.935
+    ],
+    [
+     0.12,
+     2.399
+    ],
+    [
+     0.25,
+     2.1
+    ]
+   ],
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 11 Figure 37 stability vs. ESR",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP160AMX180TBG"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     8.063e-05,
+     25.83
+    ],
+    [
+     8.077e-05,
+     26.47
+    ],
+    [
+     8.956e-05,
+     26.73
+    ],
+    [
+     0.000152,
+     27.01
+    ],
+    [
+     0.0002187,
+     32.91
+    ],
+    [
+     0.0002188,
+     38.12
+    ],
+    [
+     0.0002198,
+     38.68
+    ],
+    [
+     0.0002225,
+     39.26
+    ],
+    [
+     0.0002276,
+     39.84
+    ],
+    [
+     0.0002488,
+     40.78
+    ],
+    [
+     0.0002901,
+     41.16
+    ],
+    [
+     0.0003121,
+     44.93
+    ],
+    [
+     0.0003532,
+     45.83
+    ],
+    [
+     0.0003566,
+     46.27
+    ],
+    [
+     0.0003598,
+     47.86
+    ],
+    [
+     0.0004251,
+     48.64
+    ],
+    [
+     0.0004282,
+     48.85
+    ],
+    [
+     0.0004502,
+     53.43
+    ],
+    [
+     0.0004913,
+     55.06
+    ],
+    [
+     0.0004947,
+     55.68
+    ],
+    [
+     0.0004979,
+     57.71
+    ],
+    [
+     0.0005632,
+     58.09
+    ],
+    [
+     0.0005662,
+     58.28
+    ],
+    [
+     0.0005664,
+     61.27
+    ],
+    [
+     0.0005673,
+     61.35
+    ],
+    [
+     0.0006329,
+     62.43
+    ],
+    [
+     0.0007043,
+     67.14
+    ],
+    [
+     0.0007044,
+     69.58
+    ],
+    [
+     0.0007078,
+     70.05
+    ],
+    [
+     0.0007324,
+     70.98
+    ],
+    [
+     0.000771,
+     71.25
+    ],
+    [
+     0.0008424,
+     74.83
+    ],
+    [
+     0.0008425,
+     76.3
+    ],
+    [
+     0.0008434,
+     76.7
+    ],
+    [
+     0.0008507,
+     77.68
+    ],
+    [
+     0.0008705,
+     78.56
+    ],
+    [
+     0.000909,
+     78.93
+    ],
+    [
+     0.0009326,
+     82.98
+    ],
+    [
+     0.0009715,
+     81.83
+    ],
+    [
+     0.0009793,
+     80.83
+    ],
+    [
+     0.0009804,
+     80.11
+    ],
+    [
+     0.001367,
+     87.41
+    ],
+    [
+     0.003917,
+     123.1
+    ],
+    [
+     0.006022,
+     150.9
+    ],
+    [
+     0.009133,
+     187.7
+    ],
+    [
+     0.011,
+     205.8
+    ],
+    [
+     0.01349,
+     222.0
+    ],
+    [
+     0.01962,
+     252.9
+    ],
+    [
+     0.03615,
+     321.5
+    ],
+    [
+     0.04106,
+     334.4
+    ],
+    [
+     0.05522,
+     382.8
+    ],
+    [
+     0.06607,
+     410.6
+    ],
+    [
+     0.07401,
+     434.8
+    ],
+    [
+     0.08557,
+     460.9
+    ],
+    [
+     0.09208,
+     482.4
+    ],
+    [
+     0.1111,
+     524.5
+    ],
+    [
+     0.116,
+     539.8
+    ],
+    [
+     0.1211,
+     545.7
+    ],
+    [
+     0.126,
+     561.6
+    ],
+    [
+     0.1361,
+     584.6
+    ],
+    [
+     0.1516,
+     613.0
+    ],
+    [
+     0.176,
+     669.6
+    ],
+    [
+     0.2503,
+     814.8
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 15 ground current vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0004547,
+     48.75
+    ],
+    [
+     0.0287,
+     49.56
+    ],
+    [
+     0.1416,
+     50.08
+    ],
+    [
+     0.1479,
+     50.45
+    ],
+    [
+     0.1542,
+     51.53
+    ],
+    [
+     0.1604,
+     53.29
+    ],
+    [
+     0.2503,
+     83.76
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 18 dropout voltage vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  }
+ },
+ "notes": [
+  "With active output discharge (version A)."
+ ],
+ "package": {
+  "name": "XDFN-4 (1.0 x 1.0 mm, case 711AJ)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 21",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.43
+  ]
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

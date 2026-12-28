@@ -1,0 +1,386 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51125ARGER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51125ARGER: 5.5-28 V input dual synchronous step-down controller for external N-channel transistors, two outputs of 2 to 5.5 V plus always-on 5 V and 3.3 V, 100 mA linear regulators, four clocks by a pin, adaptive on-time control, charge pump clock output, VQFN-24 (RGE0024B).",
+ "family": "TPS51125A",
+ "variants": [
+  {
+   "mpn": "TPS51125ARGER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51125a.pdf",
+   "revision": "SLUS976F - SEPTEMBER 2009 - REVISED SEPTEMBER 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "5778180f95295476d09737eb66b93bf0ba76d35fc016596580eef49747336f7c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 5.5,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vout_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.95,
+   "typ": 1.98,
+   "max": 2.01,
+   "cond": "VFB regulation voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 550.0,
+   "max": 1000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 300.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "DRVH",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.5,
+   "max": 4.0,
+   "cond": "DRVH",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 4.0,
+   "max": 8.0,
+   "cond": "DRVL",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.5,
+   "max": 4.0,
+   "cond": "DRVL",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "trip_source_uA": {
+   "min": 9.4,
+   "typ": 10.0,
+   "max": 10.6,
+   "cond": "ENTRIP pins, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200,
+   "max": 460,
+   "cond": "four pairs by the TONSEL pin",
+   "src": "ds",
+   "loc": "p. 6 TONSEL setting voltage",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "TONSEL sets the pair for channel 1/channel 2: below 1.5 V 200/250 kHz, 2 V 245/305 kHz, 2.7 to 3.6 V 300/375 kHz, 5 V 365/460 kHz",
+   "src": "ds",
+   "loc": "p. 6 TONSEL setting voltage",
+   "set_by": "pin",
+   "check": "TONSEL at GND: 200 and 250 kHz"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - 2.0)/2.0*R2 for the lowest ripple, R1 from the output to VFB, R2 (10 to 20 kohm) to GND; the ripple at VFB raises it by half its height",
+   "src": "ds",
+   "loc": "p. 27 output voltage setting",
+   "check": "5 V with R2 = 20 kohm: R1 = 30 kohm (computed, no ripple)"
+  },
+  "current_limit_setting": {
+   "expr": "V_TRIP(mV) = R_TRIP(kohm)*10 uA/9 - 24 mV; the valley current is V_TRIP over the low-side on-resistance",
+   "src": "ds",
+   "loc": "p. 26 current protection",
+   "check": "160 kohm: 154 mV (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the table gives the four pairs by the TONSEL voltage only, see equations.clock_setting"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the sheet has a dissipation table only: 1.85 W at 25 C, 18.5 mW/K"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "ENTRIP1",
+   "2": "VFB1",
+   "3": "VREF",
+   "4": "TONSEL",
+   "5": "VFB2",
+   "6": "ENTRIP2",
+   "7": "VO2",
+   "8": "VREG3",
+   "9": "VBST2",
+   "10": "DRVH2",
+   "11": "LL2",
+   "12": "DRVL2",
+   "13": "EN0",
+   "14": "SKIPSEL",
+   "15": "GND",
+   "16": "VIN",
+   "17": "VREG5",
+   "18": "VCLK",
+   "19": "DRVL1",
+   "20": "LL1",
+   "21": "DRVH1",
+   "22": "VBST1",
+   "23": "PGOOD",
+   "24": "VO1",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.45,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 RGE0024B land pattern"
+ }
+}

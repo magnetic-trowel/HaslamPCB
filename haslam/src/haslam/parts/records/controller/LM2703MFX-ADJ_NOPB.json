@@ -1,0 +1,204 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2703MFX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2703MFX-ADJ: 2.2-7 V input step-up converter with an integrated 0.7 ohm switch, 350 mA peak current, output up to 21 V, on and off control with a 400 ns off-time, 1.237 V reference, 40 uA idle current, SOT-23-5 (DBV0005A).",
+ "family": "LM2703",
+ "variants": [
+  {
+   "mpn": "LM2703MFX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2703.pdf",
+   "revision": "SNVS172F - FEBRUARY 2002 - REVISED MAY 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "1790238c68b347c520080baa92758d11109162f4e5cb779956afa1b41e48ac86"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 7.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "max": 7.5,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "max": 22.5,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "idle, FB 1.3 V; 235 typ while switching",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 1.189,
+   "typ": 1.237,
+   "max": 1.269,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.26,
+   "typ": 0.35,
+   "max": 0.4,
+   "cond": "minimum over temperature, 275 at 25 C",
+   "src": "ds",
+   "loc": "p. 3 Specifications",
+   "type": "switch"
+  },
+  "switch_low_side_mohm": {
+   "typ": 700.0,
+   "max": 1600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_off_time_ns": {
+   "typ": 400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.8,
+   "cond": "on and off threshold",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: the switch turns off at the peak current and stays off for 400 ns",
+   "src": "ds",
+   "loc": "switch off time and current limit",
+   "set_by": "none",
+   "check": "f stays below 1/(t_on + 400 ns); no frequency is printed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.237 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 2 eq. 1",
+   "check": "V_OUT 20 V with R2 33 kohm: R1 = 500.5 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "the switch turns off at the current limit and stays off for 400 ns; there is no clock"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the sheet gives only an upper end on the front page"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 18 DBV0005A land pattern"
+ }
+}

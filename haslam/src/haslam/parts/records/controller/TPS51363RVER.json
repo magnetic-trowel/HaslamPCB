@@ -1,0 +1,431 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51363RVER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51363RVER: 3-22 V input, 10 A synchronous step-down converter, 400 or 800 kHz by a pin, adaptive on-time control without compensation parts, output 0.6 to 2 V by a divider from a 2 V reference or four fixed voltages, differential sensing, external 5 V supply, VQFN-CLIP-28 (RVE0028A).",
+ "family": "TPS51363",
+ "variants": [
+  {
+   "mpn": "TPS51363RVER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51363.pdf",
+   "revision": "SLUSBB5A - FEBRUARY 2013 - REVISED JUNE 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "c0f53c83269517d18fb8d64ada4b41110f0dafac1eb4fadc8798cd8b2d9272ed"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 22.0,
+   "cond": "VIN; V5 needs 4.6 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -10.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 560.0,
+   "cond": "into V5",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "typ": 2.0,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 320.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 10.5,
+   "typ": 12.0,
+   "max": 13.5,
+   "cond": "TRIP at 5 V; 7 to 9 A with TRIP at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low-side switch)"
+  },
+  "uvlo_rising_V": {
+   "min": 4.3,
+   "typ": 4.4,
+   "max": 4.6,
+   "cond": "V5",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 400.0,
+   "cond": "MODE at GND; 800 with MODE floating",
+   "src": "ds",
+   "loc": "p. 16 Specifications"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 2.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 400,
+   "max": 800,
+   "cond": "two values by the MODE pin",
+   "src": "ds",
+   "loc": "p. 16 table 3",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "MODE at GND: 400 kHz, MODE floating: 800 kHz",
+   "src": "ds",
+   "loc": "p. 16 table 3",
+   "set_by": "pin",
+   "check": "floating: 800 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_REFIN = 2 V*R2/(R1 + R2), R1 from VREF to REFIN, R2 to GND, R1 + R2 above 67 kohm; REFIN and REFIN2 at GND 1.05 V, REFIN open 1.2 V, REFIN2 open 1.5 V, both open 1.35 V",
+   "src": "ds",
+   "loc": "p. 14 table 2 and figure 28",
+   "check": "R1 100 kohm, R2 100 kohm: 1.0 V (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SLEW*V_OUT/10 uA, C_SLEW from SLEW to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 4",
+   "check": "10 nF, V_OUT 1.2 V: 1.2 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VQFN-CLIP-28 (RVE0028A)",
+  "body_mm": [
+   4.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "NU",
+   "3": "MODE",
+   "4": "NC",
+   "5": "BST",
+   "6": "SW",
+   "7": "SW",
+   "8": "SW",
+   "9": "SW",
+   "10": "PGND",
+   "11": "PGND",
+   "12": "PGND",
+   "13": "PGND",
+   "14": "PGND",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "VIN",
+   "18": "V5",
+   "19": "GND",
+   "20": "TRIP",
+   "21": "SLEW",
+   "22": "VSNS",
+   "23": "GSNS",
+   "24": "REFIN2",
+   "25": "REFIN",
+   "26": "VREF",
+   "27": "NU",
+   "28": "EN",
+   "29": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.65,
+    -1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.65,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.65,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.65,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.65,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -1.65,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "7",
+    -1.65,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "8",
+    -1.65,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "9",
+    -1.65,
+    1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "10",
+    -0.8,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    -0.4,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "12",
+    0.0,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "13",
+    0.40000000000000013,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "14",
+    0.8,
+    2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "15",
+    1.65,
+    1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "16",
+    1.65,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "17",
+    1.65,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "18",
+    1.65,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "19",
+    1.65,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "20",
+    1.65,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    "21",
+    1.65,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    "22",
+    1.65,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    "23",
+    1.65,
+    -1.6,
+    0.6,
+    0.2
+   ],
+   [
+    "24",
+    0.8,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "25",
+    0.4,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "26",
+    0.0,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "27",
+    -0.40000000000000013,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "28",
+    -0.8,
+    -2.15,
+    0.2,
+    0.6
+   ],
+   [
+    "29",
+    0,
+    0,
+    2.1,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 RVE0028A land pattern"
+ }
+}

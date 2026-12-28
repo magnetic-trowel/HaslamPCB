@@ -1,0 +1,316 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25798RQMR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25798RQMR: 3.6-24 V input, 5 A buck-boost charger for one to four lithium cells with the four switches inside, 750 kHz or 1.5 MHz, power path, selector for two inputs, solar maximum power point tracking, 2.8-22 V output back to the input, set over I2C, VQFN-HR-29 (RQM0029A).",
+ "family": "BQ25798",
+ "variants": [
+  {
+   "mpn": "BQ25798RQMR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+   "revision": "SLUSDV2C - MAY 2020 - REVISED JUNE 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "163e45683f62f208545920e1470054b352b4a4b0cdc201e1f19fcb1007f1e222"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.6,
+   "max": 24.0,
+   "cond": "VBUS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -2.0,
+   "max": 30.0,
+   "cond": "VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "icharge_max_A": {
+   "min": 0.05,
+   "max": 5.0,
+   "cond": "register range in 10 mA steps",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "vreg_V": {
+   "min": 3.0,
+   "max": 18.8,
+   "cond": "register range in 10 mV steps",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.04,
+   "max": 2.0,
+   "cond": "register range in 40 mA steps",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "iterm_A": {
+   "min": 0.04,
+   "max": 1.0,
+   "cond": "register range in 40 mA steps",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "vprecharge_pct": {
+   "min": 71.0,
+   "typ": 72.5,
+   "max": 74.0,
+   "cond": "of the regulated voltage, VBAT_LOWV = 11",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "recharge_drop_V": {
+   "typ": 0.2,
+   "cond": "VRECHG 0011, charge voltage 8.4 V; 400 mV with 0111 at 16.8 V",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.25,
+   "typ": 3.4,
+   "max": 3.55,
+   "cond": "VBUS",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "cond": "into VBUS at 15 V, converter switching, charge disabled, no load",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 17.0,
+   "max": 24.0,
+   "cond": "VBAT 8 V, no VBUS, battery switch on, converter ADC off",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.5,
+   "max": 0.7,
+   "cond": "VBAT 8 V, shut down mode, into BATP, TJ below 85 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 11.0,
+   "cond": "SYS to BAT",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 8.0,
+   "cond": "VBUS to PMID sensing resistance",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "switch_buck_high_mohm": {
+   "typ": 24.0,
+   "cond": "PMID to SW1",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "switch_buck_low_mohm": {
+   "typ": 35.0,
+   "cond": "SW1 to GND",
+   "src": "ds",
+   "loc": "p. 15 Specifications"
+  },
+  "switch_boost_low_mohm": {
+   "typ": 28.0,
+   "cond": "SW2 to GND",
+   "src": "ds",
+   "loc": "p. 15 Specifications"
+  },
+  "switch_boost_high_mohm": {
+   "typ": 17.0,
+   "cond": "SW2 to SYS",
+   "src": "ds",
+   "loc": "p. 15 Specifications"
+  },
+  "input_ocp_A": {
+   "min": 7.0,
+   "typ": 8.0,
+   "max": 9.0,
+   "cond": "VBUS over-current",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1500.0,
+   "cond": "750 kHz by the resistor at PROG or the register",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 120.0,
+   "cond": "one of four settings down to 60 C",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "TSHUT = 00; 30 C hysteresis",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 750,
+   "max": 1500,
+   "cond": "the two settings",
+   "src": "ds",
+   "loc": "p. 14 PWM switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "750 kHz or 1.5 MHz by the resistor at PROG at power-up, then by a register bit",
+   "src": "ds",
+   "loc": "p. 14 PWM switching frequency, p. 25 table of PROG resistors",
+   "set_by": "resistor",
+   "check": "PROG 3.0 kohm: 1.5 MHz, one cell"
+  },
+  "charge_current": {
+   "expr": "I_CHG = 10 mA*n from an I2C register, 0.05 to 5 A",
+   "src": "ds",
+   "loc": "p. 11 charge current regulation range and step",
+   "check": "n = 100: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register, not by a resistor"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set in a register as a current, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register as a current, see iterm_A"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "printed as a part of the regulated voltage, see vprecharge_pct"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet names over-current protection of the four switches without figures; input_ocp_A is the limit at VBUS"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the lands of the RQM0029A (p. 149) have several shapes and are not transcribed here"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-29 (RQM0029A)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "STAT",
+   "2": "VBUS",
+   "3": "VBUS",
+   "4": "BTST1",
+   "5": "REGN",
+   "6": "D+",
+   "7": "D-",
+   "8": "VAC2",
+   "9": "VAC1",
+   "10": "ACDRV2",
+   "11": "ACDRV1",
+   "12": "QON",
+   "13": "CE",
+   "14": "SCL",
+   "15": "SDA",
+   "16": "TS",
+   "17": "ILIM_HIZ",
+   "18": "BATP",
+   "19": "BTST2",
+   "20": "PROG",
+   "21": "INT",
+   "22": "BAT",
+   "23": "BAT",
+   "24": "SDRV",
+   "25": "SYS",
+   "26": "SW2",
+   "27": "GND",
+   "28": "SW1",
+   "29": "PMID"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

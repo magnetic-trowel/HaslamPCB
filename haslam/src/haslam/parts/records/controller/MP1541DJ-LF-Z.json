@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP1541DJ-LF-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP1541DJ-LF-Z: 2.5 to 6 V input, boost up to 22 V, 0.65 ohm switch with 1.9 A current limit, external Schottky, 1.3 MHz, current-mode control with internal compensation, internal soft start, TSOT23-5.",
+ "family": "MP1541",
+ "variants": [
+  {
+   "mpn": "MP1541DJ-LF-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/5530/0900766b814b81fa.pdf",
+   "revision": "Rev. 1.32",
+   "retrieved": "2026-12-25",
+   "sha256": "39f345b355ad89cb52f00f3cbfb95f69ec01272d110ff49c142f73f6b80974fd",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-5",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.95,
+    1.2,
+    0.6
+   ],
+   [
+    2,
+    -1.3,
+    0.0,
+    1.2,
+    0.6
+   ],
+   [
+    3,
+    -1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    4,
+    1.3,
+    0.95,
+    1.2,
+    0.6
+   ],
+   [
+    5,
+    1.3,
+    -0.95,
+    1.2,
+    0.6
+   ]
+  ],
+  "loc": "p. 9: nominal body, greatest height; \"Recommended Land Pattern\": pads 1.20 x 0.60, rows 2.60 apart, 0.95 pitch. Pins from pp. 2 and 5",
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "IN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 220.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 110.0,
+   "cond": "4-layer board (JESD51-7); face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 3.0,
+   "max": 22.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.25,
+   "max": 2.45,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.092,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 635.0,
+   "max": 850.0,
+   "cond": "VFB 1.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1300.0,
+   "max": 1600.0,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "typ": 85.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.0,
+   "typ": 1.3,
+   "max": 1.6,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.21,
+   "typ": 1.25,
+   "max": 1.29,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_mohm": {
+   "typ": 650.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "typ": 1.9,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VSW 15 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 0.12,
+   "cond": "from the text: the current limit rises in four steps",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.3 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "1.0 to 1.6 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), the sheet asks for R2 11.8 kohm; 101.5 kohm by its formula for 12 V",
+   "src": "ds",
+   "loc": "p. 6",
+   "check": "computed: R1 101.5 kohm, R2 11.8 kohm: 12.0 V (101.5 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  },
+  "compensation": {
+   "expr": "f_P2 = 1/(2*pi*7.9e-9 F*R_EQ), f_Z1 = 20 kHz, R_EQ = R3 + R1*R2/(R1 + R2), R3 47 to 100 kohm in series with FB",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "The crossover is to stay at least a decade below the right-half-plane zero and at most at 75 kHz."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

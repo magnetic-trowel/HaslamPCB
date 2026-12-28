@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28631D",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28631D: offline flyback controller with primary-side regulation for an external MOSFET, peak current mode, CCM and DCM, 0.2-120 kHz, 700 V start-up source, frequency dither, SOIC-8 without lead 7 (D0007A).",
+ "family": "UCC28630, UCC28631, UCC28632, UCC28633, UCC28634",
+ "variants": [
+  {
+   "mpn": "UCC28630D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28631D",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28632D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28633D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28634D",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28631DR",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28630.pdf",
+   "revision": "SLUSBW3D - MARCH 2014 - REVISED DECEMBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ed73cdcfa09610b84edc632c2f993d8c4d9910ac2b892ef2061b8d8d50559254"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 without lead 7 (D0007A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VSENSE",
+   "2": "SD",
+   "3": "CS",
+   "4": "GND",
+   "5": "DRV",
+   "6": "VDD",
+   "8": "HV"
+  },
+  "src": "ds",
+  "loc": "p. 84 D0007A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 7.425,
+   "typ": 7.5,
+   "max": 7.575,
+   "cond": "VSENSE in the off time",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 550.0,
+   "typ": 600.0,
+   "max": 650.0,
+   "cond": "VDD 12 V, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 6000.0,
+   "typ": 9000.0,
+   "max": 13000.0,
+   "cond": "running",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 128.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "hv_abs_max_V": {
+   "max": 700.0,
+   "cond": "HV pin",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 57.3,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 13.0,
+   "typ": 14.75,
+   "max": 16.5,
+   "cond": "VDD 12 V, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.3,
+   "typ": 8.0,
+   "max": 8.5,
+   "cond": "VDD 12 V, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 6.5,
+   "cond": "VDD 12 V, over the junction temperature range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 90.0,
+   "max": 110.0,
+   "cond": "sleep",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 110.0,
+   "typ": 120.0,
+   "max": 130.0,
+   "cond": "VSENSE 0.45 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "clock_min_kHz": {
+   "min": 0.18,
+   "typ": 0.2,
+   "max": 0.22,
+   "cond": "lowest",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "typ": 800.0,
+   "cond": "highest",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_sense_min_mV": {
+   "typ": 172.0,
+   "cond": "lowest",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 22.0,
+   "max": 35.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 1.2,
+   "max": 2.5,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 16.5,
+   "typ": 17.5,
+   "max": 18.3,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the clock follows the load between 0.2 and 120 kHz",
+   "src": "ds",
+   "loc": "p. 8",
+   "method": "text",
+   "check": "clock_max_kHz and clock_min_kHz",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "R_A = 3.9 kohm*(N_B/N_P)*49.25, R_B = R_A/((V_OUT*(1 - L_LK%) + V_RECT)*(N_B/N_S)/7.5 V - 1), R_A from the bias winding to VSENSE, R_B from there to GND",
+   "src": "ds",
+   "loc": "p. 29 eq. 11, p. 30 eq. 12",
+   "method": "text",
+   "check": "computed: N_B/N_P 0.2: R_A 38.4 kohm; 19.5 V, 0.5 V, no leakage, N_B/N_S 0.75: R_B 38.4 kohm"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.8 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.6 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load between clock_min_kHz and clock_max_kHz."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start and stop thresholds and the 20 V rating."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.8 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The ratings give -40 to 125 C as the absolute maximum (tj_abs_max_C)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

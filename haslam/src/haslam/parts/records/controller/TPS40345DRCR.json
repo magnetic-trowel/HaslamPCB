@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40345DRCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40345DRCR: 3-20 V input synchronous step-down controller for external N-channel transistors, 600 kHz, 0.6 V reference, voltage mode control with input feed-forward, current limit on the low-side on-resistance set by a resistor, power good, VSON-10 (DRC0010J).",
+ "family": "TPS40345",
+ "variants": [
+  {
+   "mpn": "TPS40345DRCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40345.pdf",
+   "revision": "SLUSD62 - DECEMBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "0555d235dbbbd48398f7dee2de6c92ed802ff3b6204ec201f7a0910d12813848"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -20.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 56.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.592,
+   "typ": 0.6,
+   "max": 0.608,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 3500.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "EN/SS below 0.2 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 8.0,
+   "typ": 10.0,
+   "max": 12.0,
+   "cond": "EN/SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 540.0,
+   "typ": 600.0,
+   "max": 660.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "max": 70.0,
+   "cond": "minimum controllable pulse width",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.5,
+   "typ": 10.0,
+   "max": 10.5,
+   "cond": "LDRV/OC, read at start",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "short_circuit_threshold_high_side_mV": {
+   "min": 360.0,
+   "typ": 450.0,
+   "max": 580.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 600 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "600 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 458 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 18",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 20 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_OCSET = ((I_OUT(max) - I_PP/2)*R_DS(on) - V_OCLOS)/(2*I_OCSET) from LDRV/OC to ground; I_OCSET 10 uA",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "(I_OUT(max) - I_PP/2)*R_DS(on) 60 mV, V_OCLOS 0: 3.0 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "10 nF: 0.6 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSON-10 (DRC0010J)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "EN/SS",
+   "3": "PGOOD",
+   "4": "COMP",
+   "5": "FB",
+   "6": "BOOT",
+   "7": "HDRV",
+   "8": "SW",
+   "9": "LDRV/OC",
+   "10": "BP",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DRC0010J land pattern"
+ }
+}

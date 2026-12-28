@@ -1,0 +1,163 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ME2188A33M3G",
+ "manufacturer": "MicrOne",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ME2188A33M3G: 0.9 to 5 V input, 3.3 V synchronous boost, 1 A current limit, pulse-frequency control at 320 kHz, 7.5 uA quiescent current, SOT-23-3.",
+ "family": "ME2188 (A: no enable pin, C: enable pin)",
+ "variants": [
+  {
+   "mpn": "ME2188A33M3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d7949c973c59e857d93f05ab8b1557b0.pdf?productCode=C427466",
+   "revision": "V06",
+   "retrieved": "2026-12-25",
+   "sha256": "197aa5944f4962341534435532ef134130e879f474c73a78d70aacee11a0dc01",
+   "note": "copy of the maker's sheet kept by LCSC under C427466"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3",
+  "body_mm": [
+   2.9,
+   1.65,
+   1.2
+  ],
+  "loc": "p. 9: body at mid tolerance, greatest height; pins from p. 3",
+  "pins": {
+   "1": "GND",
+   "2": "LX",
+   "3": "VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "CE and VOUT, there is no VIN pin",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "switch_current_abs_max_A": {
+   "max": 1.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_vin_V": {
+   "typ": 0.9,
+   "max": 1.1,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "hold_vin_V": {
+   "typ": 0.5,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_V": {
+   "min": 0.9,
+   "max": 5.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "quiescent_uA": {
+   "typ": 7.5,
+   "max": 10.0,
+   "cond": "VOUT 0.5 V above nominal",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 0.1,
+   "cond": "VCE 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "TA 25 C, VIN 2 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "typ": 320.0,
+   "cond": "TA 25 C, VIN 2 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_typ_pct": {
+   "typ": 74.0,
+   "cond": "of the oscillator",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 320 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "Typical only; a pulse-frequency control.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V, fixed, 2 % either way; other codes: 2.2 to 5.0 V",
+   "src": "ds",
+   "loc": "p. 2, p. 4",
+   "check": "The digits after ME2188A name the output voltage."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 125 C and no junction limit."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

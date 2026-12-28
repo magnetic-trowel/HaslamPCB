@@ -1,0 +1,493 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25119PSQX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25119PSQX: 4.5-42 V input dual synchronous step-down controller for external N-channel transistors, two outputs or two interleaved phases, 50 to 750 kHz by a resistor, 0.8 V reference, emulated peak current mode control, WQFN-32 (RTV0032A).",
+ "family": "LM25119",
+ "variants": [
+  {
+   "mpn": "LM25119PSQX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25119.pdf",
+   "revision": "SNVS680I - AUGUST 2010 - REVISED APRIL 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "5cac9aa347574083e357f233db8911db8f7226b71fbf16cbf8f866e4d97d2e59"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN to AGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 8.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 6000.0,
+   "max": 7300.0,
+   "cond": "both channels on, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 15.0,
+   "max": 33.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.0,
+   "max": 4.2,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "RT 25 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_10k_kHz": {
+   "min": 430.0,
+   "typ": 480.0,
+   "max": 530.0,
+   "cond": "RT 10 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 750.0,
+   "cond": "programmable range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "current_sense_threshold_mV": {
+   "min": 106.0,
+   "typ": 120.0,
+   "max": 134.0,
+   "cond": "CS to CSG",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "HO, RAMP capacitor 50 pF",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "min": 220.0,
+   "typ": 320.0,
+   "max": 430.0,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 5.2e9/f_SW - 948 ohm (f_SW in Hz) from RT to AGND",
+   "src": "ds",
+   "loc": "p. 14 eq. 1",
+   "set_by": "resistor",
+   "check": "200 kHz: 25.1 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 26 eq. 33",
+   "check": "V_OUT 3.3 V with R_FB1 2.21 kohm: R_FB2 = 6.906 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak current: I = 120 mV/R_S between CS and CSG (cycle by cycle), less half the ripple for the output current",
+   "src": "ds",
+   "loc": "p. 7 current limit threshold",
+   "check": "10 mohm: 12 A peak (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/10 uA, C_SS from the soft-start pin to ground; each channel has its own pin",
+   "src": "ds",
+   "loc": "p. 26 eq. 31",
+   "check": "10 nF: 0.8 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-32 (RTV0032A)",
+  "body_mm": [
+   5,
+   5,
+   0.8
+  ],
+  "pins": {
+   "1": "VCC1",
+   "2": "LO1",
+   "3": "PGND1",
+   "4": "CSG1",
+   "5": "CS1",
+   "6": "RAMP1",
+   "7": "SS1",
+   "8": "VCCDIS",
+   "9": "FB1",
+   "10": "COMP1",
+   "11": "EN2",
+   "12": "AGND",
+   "13": "RT",
+   "14": "RES",
+   "15": "COMP2",
+   "16": "FB2",
+   "17": "DEMB",
+   "18": "SS2",
+   "19": "RAMP2",
+   "20": "CS2",
+   "21": "CSG2",
+   "22": "PGND2",
+   "23": "LO2",
+   "24": "VCC2",
+   "25": "SW2",
+   "26": "HO2",
+   "27": "HB2",
+   "28": "UVLO",
+   "29": "VIN",
+   "30": "HB1",
+   "31": "HO1",
+   "32": "SW1",
+   "33": "AGND and PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.4,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -2.4,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -2.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -2.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -2.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -2.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    -2.4,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    -2.4,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    -1.75,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "10",
+    -1.25,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "11",
+    -0.75,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "12",
+    -0.25,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "13",
+    0.25,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.75,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    1.25,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    1.75,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    2.4,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "18",
+    2.4,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "19",
+    2.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "20",
+    2.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "21",
+    2.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "22",
+    2.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "23",
+    2.4,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "24",
+    2.4,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "25",
+    1.75,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "26",
+    1.25,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "27",
+    0.75,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "28",
+    0.25,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "29",
+    -0.25,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "30",
+    -0.75,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "31",
+    -1.25,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "32",
+    -1.75,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "33",
+    0,
+    0,
+    3.1,
+    3.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 43 RTV0032A land pattern"
+ },
+ "notes": [
+  "The exposed pad has no connection inside the part; the sheet tells the board to join it to AGND and PGND."
+ ]
+}

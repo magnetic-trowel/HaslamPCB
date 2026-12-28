@@ -1,0 +1,785 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP706MX300TAG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP706MX300TAG: 1 A low-dropout regulator of 1 % accuracy with enable and output sense, 3 V fixed output, 2.4-5.5 V input, XDFN-8 1.6x1.2 (case 711AS).",
+ "family": "NCP706",
+ "variants": [
+  {
+   "mpn": "NCP706MX300TAG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp706-d.pdf",
+   "revision": "May, 2016 - Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "ee6f1d5f78e01845a4ad5fc3779448f2216b40272febd997f452b84796d50b87"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 5.5,
+   "cond": "at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.97,
+   "typ": 3.0,
+   "max": 3.03,
+   "cond": "0 to 1 A, VIN 3.3 to 4.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.667,
+   "cond": "VIN 3.3 to 4.5 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2/ mV; times 1/1.2"
+  },
+  "load_regulation_mV_A": {
+   "typ": 2.0,
+   "cond": "0 to 1 A, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 170.0,
+   "max": 230.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at 0 V, VIN 2.0 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "voltage increasing",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "voltage decreasing",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "turn_on_us": {
+   "typ": 150.0,
+   "cond": "4.7 uF, from EN to 98 % of the output",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 300.0,
+   "cond": "rms, 100 Hz to 100 kHz, 0.5 A, VIN 4.0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the limits; absolute maximum 150",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "XDFN8",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "the 3.0 V version; ceramic",
+   "src": "ds",
+   "loc": "p. 15 output capacitor"
+  },
+  "dropout_mV": {
+   "typ": 155.0,
+   "max": 230.0,
+   "cond": "output 90 mV low",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 58.0,
+   "cond": "0.5 A, VIN 3.5 V, 4.7 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.04991,
+     7.262
+    ],
+    [
+     0.08402,
+     12.25
+    ],
+    [
+     0.2001,
+     28.69
+    ],
+    [
+     0.6374,
+     93.55
+    ],
+    [
+     0.8125,
+     120.2
+    ],
+    [
+     1.0,
+     150.5
+    ]
+   ],
+   "cond": "VOUT 3.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Figure 20. dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     170.0
+    ],
+    [
+     1.0,
+     200.0
+    ]
+   ],
+   "cond": "0: no load; 1: 1 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.000195,
+     166.3
+    ],
+    [
+     0.0437,
+     181.5
+    ],
+    [
+     0.05614,
+     183.8
+    ],
+    [
+     0.06865,
+     184.6
+    ],
+    [
+     0.5438,
+     195.2
+    ],
+    [
+     0.7125,
+     202.9
+    ],
+    [
+     0.9999,
+     208.6
+    ]
+   ],
+   "cond": "VOUT 3.0 V, VIN 4.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 9 Figure 14. ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     65.0
+    ],
+    [
+     1000.0,
+     58.0
+    ],
+    [
+     10000.0,
+     52.0
+    ]
+   ],
+   "cond": "0.5 A, VIN 3.5 V, 4.7 uF",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "table"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     99.85,
+     68.58
+    ],
+    [
+     108.9,
+     67.1
+    ],
+    [
+     126.8,
+     66.05
+    ],
+    [
+     137.2,
+     66.1
+    ],
+    [
+     145.5,
+     65.18
+    ],
+    [
+     153.4,
+     65.54
+    ],
+    [
+     164.3,
+     65.17
+    ],
+    [
+     175.2,
+     64.07
+    ],
+    [
+     183.6,
+     64.36
+    ],
+    [
+     223.3,
+     63.12
+    ],
+    [
+     230.5,
+     63.39
+    ],
+    [
+     237.0,
+     62.64
+    ],
+    [
+     245.9,
+     63.55
+    ],
+    [
+     265.8,
+     62.32
+    ],
+    [
+     274.0,
+     62.89
+    ],
+    [
+     282.9,
+     62.11
+    ],
+    [
+     296.4,
+     61.85
+    ],
+    [
+     307.2,
+     62.48
+    ],
+    [
+     315.9,
+     61.75
+    ],
+    [
+     325.7,
+     61.85
+    ],
+    [
+     343.2,
+     61.07
+    ],
+    [
+     355.1,
+     61.72
+    ],
+    [
+     372.8,
+     61.09
+    ],
+    [
+     387.2,
+     62.16
+    ],
+    [
+     399.6,
+     60.77
+    ],
+    [
+     412.6,
+     61.13
+    ],
+    [
+     486.7,
+     60.24
+    ],
+    [
+     512.2,
+     60.45
+    ],
+    [
+     530.6,
+     59.86
+    ],
+    [
+     545.7,
+     60.43
+    ],
+    [
+     564.3,
+     59.58
+    ],
+    [
+     608.8,
+     59.88
+    ],
+    [
+     644.7,
+     59.07
+    ],
+    [
+     668.8,
+     59.9
+    ],
+    [
+     726.5,
+     59.06
+    ],
+    [
+     749.9,
+     59.86
+    ],
+    [
+     771.2,
+     58.86
+    ],
+    [
+     797.5,
+     59.4
+    ],
+    [
+     884.7,
+     58.51
+    ],
+    [
+     916.8,
+     58.76
+    ],
+    [
+     942.7,
+     58.23
+    ],
+    [
+     979.0,
+     58.72
+    ],
+    [
+     1260.0,
+     57.72
+    ],
+    [
+     1296.0,
+     58.01
+    ],
+    [
+     1337.0,
+     57.4
+    ],
+    [
+     1444.0,
+     57.72
+    ],
+    [
+     1499.0,
+     57.15
+    ],
+    [
+     1618.0,
+     57.64
+    ],
+    [
+     1679.0,
+     57.06
+    ],
+    [
+     1770.0,
+     57.45
+    ],
+    [
+     1831.0,
+     57.06
+    ],
+    [
+     2176.0,
+     56.81
+    ],
+    [
+     2229.0,
+     56.41
+    ],
+    [
+     2364.0,
+     57.17
+    ],
+    [
+     2458.0,
+     56.55
+    ],
+    [
+     2889.0,
+     56.29
+    ],
+    [
+     2983.0,
+     56.81
+    ],
+    [
+     3075.0,
+     56.34
+    ],
+    [
+     3532.0,
+     56.23
+    ],
+    [
+     3646.0,
+     55.84
+    ],
+    [
+     4595.0,
+     56.18
+    ],
+    [
+     5933.0,
+     55.22
+    ],
+    [
+     6124.0,
+     55.49
+    ],
+    [
+     8901.0,
+     54.42
+    ],
+    [
+     10290.0,
+     53.38
+    ],
+    [
+     11220.0,
+     53.29
+    ],
+    [
+     11580.0,
+     52.79
+    ],
+    [
+     15330.0,
+     51.33
+    ],
+    [
+     15900.0,
+     50.74
+    ],
+    [
+     19300.0,
+     49.42
+    ],
+    [
+     25550.0,
+     46.79
+    ],
+    [
+     35710.0,
+     43.58
+    ],
+    [
+     53030.0,
+     39.22
+    ],
+    [
+     67250.0,
+     36.2
+    ],
+    [
+     83710.0,
+     33.19
+    ],
+    [
+     99510.0,
+     30.71
+    ],
+    [
+     122100.0,
+     27.67
+    ],
+    [
+     136900.0,
+     25.94
+    ],
+    [
+     171900.0,
+     22.44
+    ],
+    [
+     203600.0,
+     19.82
+    ],
+    [
+     230000.0,
+     17.91
+    ],
+    [
+     261900.0,
+     15.89
+    ],
+    [
+     295900.0,
+     14.05
+    ],
+    [
+     322600.0,
+     12.81
+    ],
+    [
+     344500.0,
+     11.96
+    ],
+    [
+     379300.0,
+     10.89
+    ],
+    [
+     408000.0,
+     10.32
+    ],
+    [
+     424400.0,
+     10.13
+    ],
+    [
+     446500.0,
+     9.983
+    ],
+    [
+     472300.0,
+     9.983
+    ],
+    [
+     500700.0,
+     10.17
+    ],
+    [
+     522800.0,
+     10.43
+    ],
+    [
+     547900.0,
+     10.84
+    ],
+    [
+     590600.0,
+     11.66
+    ],
+    [
+     612100.0,
+     11.78
+    ],
+    [
+     631000.0,
+     12.06
+    ],
+    [
+     724900.0,
+     13.99
+    ],
+    [
+     815800.0,
+     15.71
+    ],
+    [
+     999800.0,
+     18.7
+    ]
+   ],
+   "cond": "VOUT 3.0 V, VIN 3.5 V, 500 mA, 1 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 12 Figure 27. PSRR vs. frequency and output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  }
+ },
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 65, figure 68.55; 1000: table 58, figure 58.64; 10000: table 52, figure 53.59. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "XDFN-8 1.6x1.2 (case 711AS)",
+  "pins": {
+   "1": "OUT",
+   "2": "OUT",
+   "3": "NC",
+   "4": "SNS",
+   "5": "GND",
+   "6": "EN",
+   "7": "IN",
+   "8": "IN",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.525,
+    -0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "2",
+    -0.525,
+    -0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "3",
+    -0.525,
+    0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "4",
+    -0.525,
+    0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "5",
+    0.525,
+    0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "6",
+    0.525,
+    0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "7",
+    0.525,
+    -0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "8",
+    0.525,
+    -0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "9",
+    0,
+    0,
+    0.44,
+    1.44
+   ]
+  ],
+  "body_mm": [
+   1.6,
+   1.2,
+   0.375
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet gives no number; it warns of tantalum capacitors with a large series resistance (p. 15)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

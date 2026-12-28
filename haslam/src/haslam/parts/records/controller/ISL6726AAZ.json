@@ -1,0 +1,409 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL6726AAZ",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL6726AAZ: active-clamp forward and asymmetric half-bridge current-mode PWM controller with gate drivers for the main and an n- or p-channel clamp MOSFET, average current limit, clock by a resistor and a capacitor to 2 MHz, QSOP-20 (M20.15).",
+ "family": "ISL6726",
+ "variants": [
+  {
+   "mpn": "ISL6726AAZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL6726AAZ-T",
+   "note": "reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl6726-datasheet",
+   "revision": "FN7654 Rev 0.00",
+   "retrieved": "2026-12-25",
+   "sha256": "a7e8a0bf5d081e2f4462efa86c3ccf78b9cf79ea36a2000811a2fc94c1a85210"
+  }
+ ],
+ "package": {
+  "name": "QSOP-20 (M20.15)",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.795,
+    -2.857,
+    1.52,
+    0.38
+   ],
+   [
+    "2",
+    -2.795,
+    -2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "3",
+    -2.795,
+    -1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "4",
+    -2.795,
+    -0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "5",
+    -2.795,
+    -0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "6",
+    -2.795,
+    0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "7",
+    -2.795,
+    0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "8",
+    -2.795,
+    1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "9",
+    -2.795,
+    2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "10",
+    -2.795,
+    2.857,
+    1.52,
+    0.38
+   ],
+   [
+    "11",
+    2.795,
+    2.857,
+    1.52,
+    0.38
+   ],
+   [
+    "12",
+    2.795,
+    2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "13",
+    2.795,
+    1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "14",
+    2.795,
+    0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "15",
+    2.795,
+    0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "16",
+    2.795,
+    -0.3175,
+    1.52,
+    0.38
+   ],
+   [
+    "17",
+    2.795,
+    -0.9525,
+    1.52,
+    0.38
+   ],
+   [
+    "18",
+    2.795,
+    -1.587,
+    1.52,
+    0.38
+   ],
+   [
+    "19",
+    2.795,
+    -2.223,
+    1.52,
+    0.38
+   ],
+   [
+    "20",
+    2.795,
+    -2.857,
+    1.52,
+    0.38
+   ]
+  ],
+  "pins": {
+   "1": "SYNC",
+   "2": "DCLIM",
+   "3": "UV",
+   "4": "ENABLE",
+   "5": "RTC",
+   "6": "CT",
+   "7": "ISET",
+   "8": "VERR",
+   "9": "FB",
+   "10": "CS",
+   "11": "IOUT",
+   "12": "SLOPE",
+   "13": "OUTAC",
+   "14": "VDD",
+   "15": "OUTM",
+   "16": "GND",
+   "17": "VREF",
+   "18": "DELAY",
+   "19": "MODE",
+   "20": "SS"
+  },
+  "src": "ds",
+  "loc": "p. 21 typical recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 9.0,
+   "max": 16.0,
+   "cond": "supply voltage range, typical",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 326.0,
+   "typ": 338.0,
+   "max": 349.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 10000.0,
+   "max": 11000.0,
+   "cond": "outputs open, VDD 12 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 86.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 38.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "startup_uA": {
+   "min": 50.0,
+   "typ": 125.0,
+   "max": 400.0,
+   "cond": "VDD below the start threshold",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.4,
+   "typ": 7.65,
+   "max": 8.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.0,
+   "typ": 6.23,
+   "max": 7.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.0,
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "VREF pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 75.0,
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 76.0,
+   "typ": 80.0,
+   "max": 84.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_threshold_V": {
+   "min": 0.97,
+   "typ": 1.0,
+   "max": 1.03,
+   "cond": "UV pin",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 45.0,
+   "typ": 55.0,
+   "max": 65.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 15.0,
+   "max": 30.0,
+   "cond": "OUTM, 1 nF, VDD 8 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "OUTM, 1 nF, VDD 8 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_clamp_rise_ns": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "OUTAC, 1 nF, VDD 8 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "gate_clamp_fall_ns": {
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "OUTAC, 1 nF, VDD 8 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "VDD 8 to 20 V, RTC 10 kohm, CT 470 pF, TA -40 to 105 C, typical at TA 25 C",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1/(t_C + t_D), t_C = 0.5*R_TC*C_T, t_D = 0.125*R_TC*C_T, R_TC from RTC to GND, C_T from CT to GND",
+   "src": "ds",
+   "loc": "p. 12 eq. 2 to 4",
+   "method": "text",
+   "check": "computed: 10 kohm, 470 pF: 340 kHz, the table gives 338 kHz",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The amplifier at FB is the one of the average current limit. No voltage error amplifier inside: the error signal comes from outside at VERR."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "No voltage error amplifier inside: the error signal comes from outside at VERR."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The text names 2 MHz as the highest clock and no lower end."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the voltage at ISET, to 1 V, against the signal at CS sets the limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

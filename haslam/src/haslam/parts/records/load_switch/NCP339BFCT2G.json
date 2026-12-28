@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP339BFCT2G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP339BFCT2G: 1.2 to 5.5 V, 3 A, 19 mOhm P-channel load switch with reverse blocking and output discharge, WLCSP-6 (1.0 x 1.5 mm, case 567FH).",
+ "family": "onsemi NCP339, load switch",
+ "variants": [
+  {
+   "mpn": "NCP339BFCT2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp339-d.pdf",
+   "revision": "June, 2024 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "ca393c498d6e29db584d7b2cae1dc43c4183568d6d803a2a0dffb80279bb8c20"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-6 (1.0 x 1.5 mm, case 567FH)",
+  "body_mm": [
+   1.5,
+   1,
+   0.664
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.25,
+    -0.5,
+    0.25,
+    0.25
+   ],
+   [
+    "A2",
+    0.25,
+    -0.5,
+    0.25,
+    0.25
+   ],
+   [
+    "B1",
+    -0.25,
+    0.0,
+    0.25,
+    0.25
+   ],
+   [
+    "B2",
+    0.25,
+    0.0,
+    0.25,
+    0.25
+   ],
+   [
+    "C1",
+    -0.25,
+    0.5,
+    0.25,
+    0.25
+   ],
+   [
+    "C2",
+    0.25,
+    0.5,
+    0.25,
+    0.25
+   ]
+  ],
+  "pins": {
+   "A1": "OUT",
+   "A2": "IN",
+   "B1": "OUT",
+   "B2": "IN",
+   "C1": "GND",
+   "C2": "EN"
+  },
+  "src": "ds",
+  "loc": "p. 10 mounting footprint, round lands of 0.25 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN; -7 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 19.0,
+   "cond": "VIN 4.5 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "VIN 4.2 V, enabled, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.35,
+   "max": 0.6,
+   "cond": "VIN 4.2 V, disabled, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 400.0,
+   "typ": 1500.0,
+   "max": 2300.0,
+   "cond": "VIN 4.2 V, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 70.0,
+   "max": 90.0,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.016,
+   "max": 0.2,
+   "cond": "VOUT 4.2 V, VIN at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "WLCSP, two-layer board, 1 oz (p. 9)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 4.5,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 30.0,
+   "cond": "VIN 4.5 V, 200 mA, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 37.0,
+   "cond": "VIN 1.8 V, 200 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 40.0,
+   "cond": "VOUT - VIN of the reverse comparator",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 900.0,
+   "typ": 2500.0,
+   "max": 4800.0,
+   "cond": "enable and rise time, VIN 4.2 V, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.5,
+     48.0
+    ],
+    [
+     1.8,
+     37.0
+    ],
+    [
+     2.5,
+     27.0
+    ],
+    [
+     3.3,
+     22.0
+    ],
+    [
+     4.5,
+     19.0
+    ],
+    [
+     5.5,
+     18.0
+    ]
+   ],
+   "cond": "typical, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The table gives 25 C and 125 C only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

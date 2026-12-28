@@ -1,0 +1,368 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADP7118ARDZ-R7",
+ "manufacturer": "Analog Devices",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "ADP7118ARDZ-R7: 200 mA low-noise CMOS low-dropout regulator with enable, adjustable output, 2.7-20 V input, 11 uVrms noise, SO-8 (SOIC with exposed pad, RD-8-1).",
+ "family": "ADP7118",
+ "variants": [
+  {
+   "mpn": "ADP7118AUJZ-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118AUJZ-1.8-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118AUJZ-2.5-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118AUJZ-3.3-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118AUJZ-5.0-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118ARDZ-R7",
+   "note": "this record"
+  },
+  {
+   "mpn": "ADP7118ARDZ-3.3-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118ARDZ-5.0-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118ACPZN-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118ACPZN-3.3-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP7118ACPZN-5.0-R7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ec4c36cf20c1e6b8fe0219e60cfb7288.pdf?productCode=C194022",
+   "revision": "Rev. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "eec99b0f57a04ef6e2e820115e7a8f5c5dcdc4576ddcafd5d258d2cbdec7e05b",
+   "note": "copy of the maker's sheet kept by LCSC under C194022"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 20.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 24.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "maximum output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.25,
+   "typ": 0.36,
+   "max": 0.46,
+   "cond": "output 10 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 140.0,
+   "cond": "no load; typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 1.8,
+   "max": 10.0,
+   "cond": "EN low; typ VIN 6 V 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "max": 2.69,
+   "cond": "input rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.15,
+   "typ": 1.22,
+   "max": 1.3,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 1.06,
+   "typ": 1.12,
+   "max": 1.18,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 11.0,
+   "cond": "rms, 10 Hz to 100 kHz, every output option",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.5,
+   "cond": "over all operating conditions, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 300.0,
+   "cond": "input and output capacitor",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature; the tables hold to 125 C",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 52.7,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 41.5,
+   "cond": "4-layer board; junction to case",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "cond": "the reference; the upper end is the input less the dropout",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "reference_V": {
+   "typ": 1.2,
+   "cond": "output with ADJ at VOUT; its accuracy is 1.8 % over temperature (p. 3)",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 200.0,
+   "max": 420.0,
+   "cond": "typ 25 C, max TJ -40 to 125 C; for outputs above 2.7 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 88.0,
+   "cond": "VIN 7 V, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 10000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     80.0
+    ],
+    [
+     0.2,
+     180.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP7118ACPZN-R7"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     190.0
+    ],
+    [
+     0.2,
+     320.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP7118ACPZN-3.3-R7"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     30.0
+    ],
+    [
+     0.2,
+     200.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C; for outputs above 2.7 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP7118ACPZN-R7"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     60.0
+    ],
+    [
+     0.2,
+     420.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C; for outputs above 2.7 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP7118ACPZN-3.3-R7"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10000.0,
+     88.0
+    ],
+    [
+     100000.0,
+     68.0
+    ],
+    [
+     1000000.0,
+     50.0
+    ]
+   ],
+   "cond": "VIN 7 V, VOUT 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP7118ACPZN-R7"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 1.2 V*(1 + R1/R2) + I_SENSE*R1, R1 from VOUT to ADJ, R2 from ADJ to ground",
+   "loc": "p. 13 Figure 43",
+   "check": "R1 10 kohm, R2 10 kohm: 2.4 V, plus 0.0001 V from 10 nA (computed)"
+  }
+ },
+ "notes": [
+  "The copy is the Chinese edition of the sheet, a translation of revision 0; its tables and figures carry the numbers of the original."
+ ],
+ "package": {
+  "name": "SO-8 (SOIC with exposed pad, RD-8-1)",
+  "pins": {
+   "1": "VOUT",
+   "2": "VOUT",
+   "3": "ADJ",
+   "4": "GND",
+   "5": "EN",
+   "6": "SS",
+   "7": "VIN",
+   "8": "VIN",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 22",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ]
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.015 %/V max (p. 3): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.002 %/mA typ, 0.004 max (p. 3): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

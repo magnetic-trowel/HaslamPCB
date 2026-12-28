@@ -1,0 +1,411 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP4640H033T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP4640H033T1G: 50 mA low-dropout regulator with enable for up to 36 V input, 3.3 V fixed output, 9 uA quiescent current, SOT-89-5 (case 528AB).",
+ "family": "NCP4640",
+ "variants": [
+  {
+   "mpn": "NCP4640H033T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP4640H120T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp4640-d.pdf",
+   "revision": "February, 2011 - Rev. 1",
+   "retrieved": "2026-12-25",
+   "sha256": "f49ad24aea2afa944221421cfe962655f6fee920c72edcb10e6b6483c1edae68"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 50.0,
+   "cond": "60 V for 200 ms",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.05,
+   "cond": "VIN 3 V above the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "1 mA, VIN 3 V above the output, 25 C; 100 ppm/K typical",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.65,
+   "max": 6.6,
+   "cond": "VIN from 1.5 V above the output to 36 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.20 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 20.0,
+   "cond": "no load, VIN 3 V above the output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "CE at 0 V, VIN 36 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.05,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "CE",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "CE",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "released at 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 111.0,
+   "cond": "SOT-89-5",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "noise_uV": {
+   "typ": 80.0,
+   "cond": "rms, 2.0 V output, 30 mA, 10 Hz to 100 kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 256.4,
+   "max": 641.0,
+   "cond": "1 to 40 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/25 mV; times 1000/39"
+  },
+  "psrr_dB": {
+   "typ": 30.0,
+   "cond": "2.0 V output, VIN 5.0 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     67.0
+    ],
+    [
+     12.77,
+     64.78
+    ],
+    [
+     16.29,
+     62.56
+    ],
+    [
+     24.48,
+     58.85
+    ],
+    [
+     33.84,
+     55.95
+    ],
+    [
+     44.81,
+     53.5
+    ],
+    [
+     57.02,
+     51.4
+    ],
+    [
+     72.54,
+     49.3
+    ],
+    [
+     108.5,
+     45.8
+    ],
+    [
+     150.2,
+     42.98
+    ],
+    [
+     199.7,
+     40.52
+    ],
+    [
+     254.9,
+     38.41
+    ],
+    [
+     312.3,
+     36.67
+    ],
+    [
+     448.1,
+     33.67
+    ],
+    [
+     617.8,
+     31.0
+    ],
+    [
+     786.0,
+     29.0
+    ],
+    [
+     1000.0,
+     27.0
+    ],
+    [
+     1226.0,
+     25.33
+    ],
+    [
+     1442.0,
+     24.0
+    ],
+    [
+     1697.0,
+     22.67
+    ],
+    [
+     1997.0,
+     21.33
+    ],
+    [
+     2549.0,
+     19.33
+    ],
+    [
+     3123.0,
+     17.72
+    ],
+    [
+     3817.0,
+     16.3
+    ],
+    [
+     4665.0,
+     14.88
+    ],
+    [
+     5477.0,
+     13.75
+    ],
+    [
+     6178.0,
+     12.9
+    ],
+    [
+     7551.0,
+     11.48
+    ],
+    [
+     9229.0,
+     10.07
+    ],
+    [
+     10000.0,
+     9.5
+    ],
+    [
+     10420.0,
+     9.324
+    ],
+    [
+     12260.0,
+     8.618
+    ],
+    [
+     13860.0,
+     8.088
+    ],
+    [
+     16990.0,
+     7.206
+    ],
+    [
+     20000.0,
+     6.5
+    ],
+    [
+     40000.0,
+     6.5
+    ],
+    [
+     48820.0,
+     7.261
+    ],
+    [
+     59580.0,
+     8.022
+    ],
+    [
+     75660.0,
+     8.935
+    ],
+    [
+     100000.0,
+     10.0
+    ],
+    [
+     122600.0,
+     11.67
+    ],
+    [
+     150200.0,
+     13.33
+    ],
+    [
+     176800.0,
+     14.67
+    ],
+    [
+     208000.0,
+     16.0
+    ],
+    [
+     244800.0,
+     17.33
+    ],
+    [
+     300000.0,
+     19.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 6.3 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 7 Figure 20",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-89-5 (case 528AB)",
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "CE",
+   "4": "GND",
+   "5": "VIN",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "below 3.7 V the sheet gives a formula, 4 V minimum input less the output, 0.7 V here (p. 4, note 3)"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet says that it is stable without an output capacitor and recommends 100 nF to 10 uF (p. 15)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet gives no limits (p. 15)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figures are for the 8 and 12 V versions"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figures show the supply current against temperature and input voltage"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the middle land of the drawing is not a rectangle"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "psrr_vs_frequency"
+   ],
+   "says": "Figures 20 and 21 (p. 7 and 8) carry the same title, 3.3 V version with 6.3 V input, and different curves; Figure 21 probably belongs to a higher voltage.",
+   "used": "Figure 20"
+  }
+ ]
+}

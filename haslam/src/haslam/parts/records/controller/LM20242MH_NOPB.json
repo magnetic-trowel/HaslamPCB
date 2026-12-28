@@ -1,0 +1,389 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM20242MH/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM20242MH: 4.5-36 V input, 2 A synchronous step-down converter with integrated 130/110 mohm switches, up to 1 MHz by a resistor, peak current mode, 0.8 V reference, soft start or tracking, power good, adjustable input lockout, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM20242",
+ "variants": [
+  {
+   "mpn": "LM20242MH/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm20242.pdf",
+   "revision": "SNVS534E - OCTOBER 2007 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "860788d839eb1f90ee5b87d01301fad4709f15090eab8a1927569fa9ba5b29f9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 38.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 38.0,
+   "cond": "SW; -1.5 V below 20 ns",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "no air flow",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.6,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 150.0,
+   "max": 180.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.65,
+   "typ": 3.9,
+   "max": 4.2,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "VIN 4.5 to 36 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 3.0,
+   "typ": 5.0,
+   "max": 7.0,
+   "cond": "SS/TRK",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 130.0,
+   "max": 225.0,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 190.0,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 675.0,
+   "typ": 750.0,
+   "max": 825.0,
+   "cond": "RT 49.9 kohm; 225 to 325 with 249 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.1,
+   "typ": 3.7,
+   "max": 4.65,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100,
+   "max": 1000,
+   "cond": "by the resistor at RT, \"from 100 kHz to 1 MHz\"",
+   "src": "ds",
+   "loc": "p. 10 operation description",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 82000/f - 56 (kohm, kHz)",
+   "src": "ds",
+   "loc": "p. 16 eq. 8",
+   "set_by": "resistor",
+   "check": "750 kHz: 53.3 kohm (computed); the table has 49.9 kohm for 750 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 7",
+   "check": "V_OUT 3.3 V with R_FB2 10.2 kohm: R_FB1 = 31.87 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 12",
+   "check": "10 nF: 1.6 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet; table 1 goes from 0.8 to 3.3 V"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "SS/TRK",
+   "2": "FB",
+   "3": "PGOOD",
+   "4": "COMP",
+   "5": "VIN",
+   "6": "VIN",
+   "7": "SW",
+   "8": "SW",
+   "9": "GND",
+   "10": "GND",
+   "11": "GND",
+   "12": "AGND",
+   "13": "SW",
+   "14": "SW",
+   "15": "VIN",
+   "16": "VIN",
+   "17": "BOOT",
+   "18": "VCC",
+   "19": "EN",
+   "20": "RT",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 PWP0020A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: the table has 750 kHz at 49.9 kohm (p. 4), equation 8 gives 53.3 kohm for it (p. 16); they disagree by 7 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

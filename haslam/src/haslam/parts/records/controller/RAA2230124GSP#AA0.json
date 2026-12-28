@@ -1,0 +1,308 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA2230124GSP#AA0",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA2230124GSP#AA0: offline buck switcher with a 700 V, 14.5 ohm MOSFET and a 335 mA peak limit, constant off time at full load and pulse frequency modulation at light load, output from 3.3 V, supplied from the drain, SOIC-8 (M8.15).",
+ "family": "RAA223012",
+ "variants": [
+  {
+   "mpn": "RAA2230124GP3#JA0",
+   "note": "own record"
+  },
+  {
+   "mpn": "RAA2230124GSP#AA0",
+   "note": "this record"
+  },
+  {
+   "mpn": "RAA2230124GSP#MA0",
+   "note": "reel of 250"
+  },
+  {
+   "mpn": "RAA2230124GSP#HA0",
+   "note": "reel of 2500"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa223012-datasheet",
+   "revision": "Rev.3.02",
+   "retrieved": "2026-12-25",
+   "sha256": "84c0b97ba33c32fe8e2a6ab0824abce3f6001e6465b346cb933ff8781a20e3d9"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (M8.15)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.6,
+    -1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "2",
+    -2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "3",
+    -2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "4",
+    -2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "5",
+    2.6,
+    1.905,
+    2.2,
+    0.6
+   ],
+   [
+    "6",
+    2.6,
+    0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "7",
+    2.6,
+    -0.635,
+    2.2,
+    0.6
+   ],
+   [
+    "8",
+    2.6,
+    -1.905,
+    2.2,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "FB",
+   "3": "GND",
+   "4": "SOURCE",
+   "5": "NC",
+   "6": "NC",
+   "7": "DRAIN",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 21 typical recommended land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.63,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.26,
+   "typ": 0.335,
+   "max": 0.4,
+   "cond": "di/dt 0.5 A/us, VCC 5.8 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 70.0,
+   "max": 103.0,
+   "cond": "not switching, FB above 2.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 86.0,
+   "cond": "single layer, 1 oz copper, 218 mm2",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VCC pin",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "drain to source",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "drain_supply_max_V": {
+   "max": 375.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 14500.0,
+   "max": 17000.0,
+   "cond": "200 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 5.5,
+   "typ": 5.9,
+   "max": 6.3,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.15,
+   "typ": 3.4,
+   "max": 3.55,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "short_circuit_threshold_A": {
+   "typ": 0.71,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_min_A": {
+   "typ": 0.15,
+   "cond": "light load",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 192.0,
+   "max": 230.0,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "fb_undervoltage_V": {
+   "min": 1.6,
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "VCC 5.7 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.75,
+   "typ": 3.0,
+   "max": 3.3,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_us": {
+   "min": 15.0,
+   "typ": 19.0,
+   "max": 24.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 12.0,
+   "typ": 15.0,
+   "max": 18.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VDRAIN 100 V, VCC 5.6 V, TJ -40 to 125 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 57.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = (1 - V_OUT/V_IN)/t_OFF in continuous conduction, t_OFF = 19 us at full load, longer at light load",
+   "src": "ds",
+   "loc": "p. 15 constant off time",
+   "method": "text",
+   "check": "computed: 5 V from 325 V, 19 us: 52 kHz",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R_FB1/R_FB2) - 0.4 V, R_FB1 from the rectified output to FB, R_FB2 from FB to the source, 0.4 V for the mismatch of the diodes",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "method": "text",
+   "check": "computed: 40 kohm, 10 kohm: 12.1 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain; the table gives VCC start and stop voltages and no range."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Constant off time and pulse frequency modulation; the clock is only named in the text."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the rating is given. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

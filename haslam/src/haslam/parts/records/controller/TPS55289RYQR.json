@@ -1,0 +1,446 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS55289RYQR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS55289RYQR: 3-30 V input buck-boost converter with four integrated switches, output 0.8 to 22 V in 10 mV steps over I2C, 8 A average inductor current limit, 200 kHz to 2.2 MHz, output current limit and cable drop compensation, VQFN-HR-21 (RYQ0021A).",
+ "family": "TPS55289",
+ "variants": [
+  {
+   "mpn": "TPS55289RYQR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps55289.pdf",
+   "revision": "SLVSGA9A - MARCH 2022 - REVISED AUGUST 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "c9b6f0f61e091ff2f8335f3eca4b8cd921c79a4bdccce89c78a171eaa3a90587"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 30.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "SW1; SW2 25 V",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 22.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "shutdown_uA": {
+   "typ": 0.8,
+   "max": 3.0,
+   "cond": "VIN 3 to 14 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.117,
+   "typ": 1.129,
+   "max": 1.141,
+   "cond": "external divider, REF=0780H after start; 45 mV to 1.2 V by a register",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "RFSW 100 kohm; 2200 typ at 8.4 kohm",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "typical values at the two resistors of the table",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.65,
+   "max": 2.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 760.0,
+   "max": 860.0,
+   "cond": "into VIN, not switching, VOUT 0.8 V; the same into VOUT above VIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.23,
+   "max": 1.26,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 5.0,
+   "typ": 5.2,
+   "max": 5.4,
+   "cond": "50 mA, VIN 8 V, VOUT 20 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "discharge_mA": {
+   "min": 40.0,
+   "typ": 100.0,
+   "max": 170.0,
+   "cond": "VOUT 20 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_sense_mV": {
+   "min": 48.0,
+   "typ": 50.0,
+   "max": 52.0,
+   "cond": "ISP to ISN, IOUT_LIMIT 11100100b",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 190.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 14.0,
+   "cond": "step-down side; 11 on the step-up side",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 22.0,
+   "cond": "step-down side; 11 on the step-up side",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 90.0,
+   "max": 130.0,
+   "cond": "step-down mode",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.7,
+   "typ": 8.0,
+   "cond": "VIN 8 V, VOUT 20 V, 400 kHz",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "average inductor"
+  },
+  "current_limit_peak_A": {
+   "typ": 13.0,
+   "cond": "step-up high side",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 43.4,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.3,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.4,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.2,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 1000/(0.05*R_FSW + 35) (MHz, ohm), R_FSW from FSW to ground",
+   "src": "ds",
+   "set_by": "resistor",
+   "check": "100 kohm: 199 kHz (computed), 200 kHz typ in the table on p. 7",
+   "loc": "p. 18 eq. 3"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_REF*(1 + R_UP/R_BT) with the external divider, or V_REF over one of four ratios in register 04h; V_REF from the 11-bit DAC, 45 mV to 1.2 V",
+   "src": "ds",
+   "loc": "p. 19 eq. 5 and section 7.3.12",
+   "check": "VOUT_FS=03h, REF=0780h: 20 V typ, table on p. 7"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-21 (RYQ0021A)",
+  "body_mm": [
+   5,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "MODE",
+   "3": "SCL",
+   "4": "SDA",
+   "5": "DITH/SYNC",
+   "6": "FSW",
+   "7": "VIN",
+   "8": "SW1",
+   "9": "PGND",
+   "10": "SW2",
+   "11": "VOUT",
+   "12": "ISP",
+   "13": "ISN",
+   "14": "FB/INT",
+   "15": "COMP",
+   "16": "CDC",
+   "17": "AGND",
+   "18": "VCC",
+   "19": "BOOT2",
+   "20": "BOOT1",
+   "21": "EXTVCC"
+  },
+  "src": "ds",
+  "loc": "p. 45 RYQ0021A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -2.04,
+    1.375,
+    0.25,
+    0.65
+   ],
+   [
+    "6",
+    -1.54,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    -1.04,
+    0.0,
+    0.25,
+    3.4
+   ],
+   [
+    "8",
+    -0.54,
+    0.0,
+    0.25,
+    3.4
+   ],
+   [
+    "9",
+    0.0,
+    0.0,
+    0.25,
+    3.4
+   ],
+   [
+    "10",
+    0.54,
+    0.0,
+    0.25,
+    3.4
+   ],
+   [
+    "11",
+    1.04,
+    0.0,
+    0.25,
+    3.4
+   ],
+   [
+    "12",
+    1.54,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    2.04,
+    1.375,
+    0.25,
+    0.65
+   ],
+   [
+    "14",
+    2.4,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    2.4,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    2.4,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    2.4,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    2.04,
+    -1.375,
+    0.25,
+    0.65
+   ],
+   [
+    "19",
+    1.54,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    -1.54,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    -2.04,
+    -1.375,
+    0.25,
+    0.65
+   ],
+   [
+    "9",
+    0,
+    0,
+    0.33,
+    2.35
+   ]
+  ]
+ },
+ "notes": [
+  "The sheet prints a formula for the undervoltage-lockout divider (p. 16 eq. 1 and 2); it is not stored in this record"
+ ]
+}

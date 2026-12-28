@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS56C230RJER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS56C230RJER: 4.5-18 V input, 12 A synchronous step-down converter with integrated 17/5.9 mohm switches, D-CAP3 adaptive on time at 500 kHz, pulse skipping or forced continuous conduction by the MODE pin, 0.6 V reference, no external compensation, power good, VQFN-20 (RJE0020B).",
+ "family": "TPS56C230",
+ "variants": [
+  {
+   "mpn": "TPS56C230RJER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps56c230.pdf",
+   "revision": "SLUSDE4A - AUGUST 2019 - REVISED AUGUST 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "87126b6277befa9ed9d004dc1992966b43496aeea30d1244d5437edc76dc0366"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 20.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 12.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_ja_board_K_W": {
+   "typ": 28.2,
+   "cond": "maker's 4-layer board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 16.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "cond": "no load, not switching, EN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "EN 0 V, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "VIN above 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C; 594 to 606 at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_negative_A": {
+   "typ": 4.0,
+   "cond": "magnitude, negative over current threshold",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 500.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "note": "typical only; set by the adaptive on time"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "max": 180.0,
+   "cond": "TJ 25 C, VFB 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 17.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 5.9,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.2,
+   "cond": "SS open",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_current_uA": {
+   "typ": 5.0,
+   "cond": "out of SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 13.0,
+   "typ": 15.0,
+   "max": 17.5,
+   "cond": "TJ -40 to 125 C; 14 to 16 at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "typ": 1.3,
+   "max": 1.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.2,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "wake up",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.6,
+   "typ": 3.7,
+   "cond": "shut down",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 500 kHz typ from an on time that follows V_OUT/V_IN",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 550 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER) (R_UPPER from V_OUT to FB, R_LOWER from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 4",
+   "check": "V_OUT 1.2 V with R_LOWER 10 kohm: R_UPPER = 10 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLUM698",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the vendor model is encrypted, so no value could be read from it"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "irregular lands, drawn on p. 25 (RJE0020B); not transcribed"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RJE0020B)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "VIN",
+   "6": "SW",
+   "7": "PGND",
+   "8": "PGND",
+   "9": "PGOOD",
+   "10": "NC",
+   "11": "SS",
+   "12": "EN",
+   "13": "AGND",
+   "14": "FB",
+   "15": "MODE",
+   "16": "NC",
+   "17": "VCC",
+   "18": "PGND",
+   "19": "SW",
+   "20": "SW"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

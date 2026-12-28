@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92200D1DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92200D1DDCR: 4-30 V input synchronous LED-driver buck with integrated 150/90 mohm switches, 1.5 A, 1 MHz, 99 mV feedback, PWM and analog-voltage dimming, SOT-23-THIN-6 (DDC0006A).",
+ "family": "TPS92200D1, TPS92200D2",
+ "variants": [
+  {
+   "mpn": "TPS92200D1DDCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92200D2DDCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92200.pdf",
+   "revision": "SLVSER4B - MAY 2020 - REVISED JANUARY 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "a54f1aa2014d30695d2a2d749c49f0cb1320b014e00544d8305a114262aece18"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "DIM",
+   "3": "GND",
+   "4": "VIN",
+   "5": "SW",
+   "6": "BOOT"
+  },
+  "src": "ds",
+  "loc": "p. 41 DDC0006A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 30.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.096,
+   "typ": 0.099,
+   "max": 0.102,
+   "cond": "DIM 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.9,
+   "typ": 3.3,
+   "max": 4.0,
+   "cond": "high-side switch",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "typ": 75.0,
+   "max": 100.0,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "DIM 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 123.4,
+   "cond": "DDC package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 60.5,
+   "cond": "DDC package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.5,
+   "typ": 3.7,
+   "max": 3.9,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.3,
+   "typ": 3.5,
+   "max": 3.7,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "VIN 12 V, DIM 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 0.65,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fb_ovp_mV": {
+   "typ": 140.0,
+   "cond": "DIM 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "VIN 5 V or more",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "cond": "VIN 5 V or more",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_valley_A": {
+   "min": 2.4,
+   "typ": 3.0,
+   "max": 3.6,
+   "cond": "low-side switch, sourcing",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_negative_A": {
+   "min": 1.4,
+   "typ": 1.8,
+   "max": 2.4,
+   "cond": "low-side switch, sinking",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "typ": 99.0,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 65.0,
+   "max": 90.0,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 6.6,
+   "cond": "VIN 4 to 30 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "0.8 to 1.2 MHz; slower near 100 % duty, on time up to 6.6 us.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 99 mV/R_SENSE, R_SENSE from the cathode of the LED string to GND",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "method": "text",
+   "check": "computed: 0.066 ohm: 1.5 A, the circuit of p. 17"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

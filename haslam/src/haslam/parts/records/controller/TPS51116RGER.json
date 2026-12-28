@@ -1,0 +1,394 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51116RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51116RGER: 3-28 V conversion input DDR memory supply: synchronous step-down controller for external N-channel transistors (2.5 V, 1.8 V or adjustable), 3 A sink and source termination regulator and buffered reference, 400 kHz, D-CAP or current mode, VQFN-24 (RGE0024B).",
+ "family": "TPS51116",
+ "variants": [
+  {
+   "mpn": "TPS51116RGER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51116.pdf",
+   "revision": "SLUS609J - MAY 2004 - REVISED JANUARY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "2bcc993ec5d308e18fc234d6e3d084d5d67a341242fa5c6a8537a69dd39dae23"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 28.0,
+   "cond": "conversion input; the chip runs from 5 V at V5IN",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.75,
+   "max": 3.0,
+   "cond": "VDDQ, adjustable mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.738,
+   "typ": 0.75,
+   "max": 0.762,
+   "cond": "VDDQSET, adjustable mode, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "max": 2000.0,
+   "cond": "V5IN, no load, S3 and S5 high",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "S3 and S5 low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 400.0,
+   "cond": "pseudo-constant, continuous conduction",
+   "src": "ds",
+   "loc": "p. 20 text",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 50.0,
+   "typ": 60.0,
+   "max": 70.0,
+   "cond": "sense resistor scheme, PGND to CS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "CS sink, on-resistance scheme",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.3,
+   "cond": "V5IN",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 41.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 400 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 20 PWM frequency and adaptive on-time control",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "400 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 688 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "VDDQSET at ground: 2.5 V; at V5IN: 1.8 V; with a divider from VDDQ: V = 0.75 V*(1 + R1/R2), 0.75 to 3 V. VTT and VTTREF are half of VDDQSNS",
+   "src": "ds",
+   "loc": "p. 20 table 1, p. 6 VDDQSET regulation voltage",
+   "check": "R1 10 kohm, R2 10 kohm: 1.5 V (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Sense resistor: valley current 60 mV/R_SENSE; on-resistance scheme: valley current R_TRIP*10 uA/R_DS(on), R_TRIP from CS to V5IN",
+   "src": "ds",
+   "loc": "p. 8 current limit threshold, p. 20",
+   "check": "60 mV, 5 mohm: 12 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "no junction temperature rating found in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "notes": [
+  "The junction-to-top value of the RGE version is printed as \"07\" and is not recorded."
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "VTTGND",
+   "2": "VTTSNS",
+   "3": "GND",
+   "4": "MODE",
+   "5": "VTTREF",
+   "6": "COMP",
+   "7": "NC",
+   "8": "VDDQSNS",
+   "9": "VDDQSET",
+   "10": "S3",
+   "11": "S5",
+   "12": "NC",
+   "13": "PGOOD",
+   "14": "V5FILT",
+   "15": "V5IN",
+   "16": "CS",
+   "17": "CS_GND",
+   "18": "PGND",
+   "19": "DRVL",
+   "20": "LL",
+   "21": "DRVH",
+   "22": "VBST",
+   "23": "VLDOIN",
+   "24": "VTT",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.45,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 49 RGE0024B land pattern"
+ }
+}

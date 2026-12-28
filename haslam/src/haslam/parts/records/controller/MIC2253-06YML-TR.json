@@ -1,0 +1,236 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC2253-06YML-TR",
+ "manufacturer": "Microchip (formerly Micrel)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MIC2253-06YML-TR: 2.5 to 10 V input, boost up to 30 V, bipolar switch with 0.35 V saturation at 3.5 A and 4.75 A current limit, external Schottky, 1 MHz, external compensation, adjustable soft start and overvoltage limit, MLF-12 3 x 3 mm.",
+ "family": "MIC2253",
+ "variants": [
+  {
+   "mpn": "MIC2253-06YML-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8b9a63b9fd814f069c93190039bba586.pdf?productCode=C128575",
+   "revision": "M9999-042011-C",
+   "retrieved": "2026-12-25",
+   "sha256": "98126d2e828f0ad764fbbc7cc906539420b4365af8cc03b19af617bf8d093a6b",
+   "note": "copy of the maker's sheet kept by LCSC under C128575"
+  }
+ ],
+ "package": {
+  "name": "DFN-12 (MLF) 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.9
+  ],
+  "loc": "p. 13: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "NC",
+   "2": "SS",
+   "3": "FB",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "SW",
+   "8": "SW",
+   "9": "OVP",
+   "10": "VIN",
+   "11": "EN",
+   "12": "COMP",
+   "EP": "HS Pad"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 34.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 10.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_V": {
+   "min": 1.8,
+   "typ": 2.1,
+   "max": 2.4,
+   "cond": "lockout threshold (direction not stated)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "output_ovp_V": {
+   "min": 5.25,
+   "typ": 5.6,
+   "max": 6.3,
+   "cond": "pin OVP joined to the output",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 15000.0,
+   "max": 23000.0,
+   "cond": "VFB above 1.245 V, not switching",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.208,
+   "typ": 1.245,
+   "max": 1.283,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_min_pct": {
+   "typ": 10.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.5,
+   "typ": 4.75,
+   "max": 8.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.35,
+   "max": 0.5,
+   "cond": "3.5 A",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 10.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_uA": {
+   "typ": 30.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "TA 25 C, VIN and VEN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.245 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: R1 30.1 kohm, R2 10 kohm: 4.992 V (30.1 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "notes": [
+  "Overvoltage limit above 6 V (p. 8): V_OVP = 1.245 V*67k*(R1 + R2)/(15k*R2), at most 30 V."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives a least duty cycle of 10 % (duty_min_pct)."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The sheet calls it an exposed heat-sink pad and names no net."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

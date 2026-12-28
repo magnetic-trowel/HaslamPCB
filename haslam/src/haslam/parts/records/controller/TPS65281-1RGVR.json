@@ -1,0 +1,393 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65281-1RGVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65281-1RGVR: 4.5-18 V input, 3 A synchronous step-down converter with a 2.5-6 V power distribution switch for a USB port, 300 kHz to 1.4 MHz by a resistor, 0.8 V reference, switch current limit by a resistor, the switch limits the current and recovers, QFN-16 4x4, VQFN-16 (RGV0016A).",
+ "family": "TPS65281",
+ "variants": [
+  {
+   "mpn": "TPS65281RGVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS65281-1RGVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65281.pdf",
+   "revision": "SLVSBH7B - JULY 2012 - REVISED DECEMBER 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "28c7c38ea4380a77f53aeb6b8bbf9b029b354bcb41064b038b3979e513c04bf9"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 14.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 800.0,
+   "cond": "not switching, EN_SW low",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 7.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 4.3,
+   "max": 4.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.85,
+   "typ": 4.1,
+   "max": 4.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 510.0,
+   "cond": "R_OSC 51 kohm; 600 with ROSC open or at V7V, 270 at ground",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 1400.0,
+   "cond": "by the resistor at ROSC",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 4.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 500.0,
+   "cond": "error amplifier",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 4.0,
+   "cond": "converter",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak"
+  },
+  "usb_switch_vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "SW_IN",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "usb_switch_limit_A": {
+   "min": 1.18,
+   "typ": 1.26,
+   "max": 1.34,
+   "cond": "R_LIM 20 kohm; 1.2 typ with RLIM open or at SW_IN",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW(kHz) = 10*R_OSC(kohm); ROSC open or at V7V 600 kHz, at ground 270 kHz in the table and 300 in the text",
+   "src": "ds",
+   "loc": "p. 20 eq. 5",
+   "set_by": "resistor",
+   "check": "51 kohm: 510 kHz"
+  },
+  "output_setting": {
+   "expr": "R2 = R1*0.8/(V_OUT - 0.8), R1 (40.2 kohm) from the output to FB, R2 to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 4",
+   "check": "5 V: 7.66 kohm (computed), the application circuit has 7.68"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/4.7 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 20 eq. 6",
+   "check": "10 nF: 1.7 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the sheet gives no output voltage range"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RGV0016A)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "SS",
+   "2": "COMP",
+   "3": "ROSC",
+   "4": "RLIM",
+   "5": "EN_SW",
+   "6": "nFAULT",
+   "7": "AGND",
+   "8": "SW_OUT",
+   "9": "SW_IN",
+   "10": "FB",
+   "11": "LX",
+   "12": "BST",
+   "13": "PGND",
+   "14": "VIN",
+   "15": "V7V",
+   "16": "EN",
+   "17": "ground plane (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.825,
+    -0.975,
+    0.75,
+    0.305
+   ],
+   [
+    "2",
+    -1.825,
+    -0.325,
+    0.75,
+    0.305
+   ],
+   [
+    "3",
+    -1.825,
+    0.325,
+    0.75,
+    0.305
+   ],
+   [
+    "4",
+    -1.825,
+    0.975,
+    0.75,
+    0.305
+   ],
+   [
+    "5",
+    -0.975,
+    1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "6",
+    -0.325,
+    1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "7",
+    0.325,
+    1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "8",
+    0.975,
+    1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "9",
+    1.825,
+    0.975,
+    0.75,
+    0.305
+   ],
+   [
+    "10",
+    1.825,
+    0.325,
+    0.75,
+    0.305
+   ],
+   [
+    "11",
+    1.825,
+    -0.325,
+    0.75,
+    0.305
+   ],
+   [
+    "12",
+    1.825,
+    -0.975,
+    0.75,
+    0.305
+   ],
+   [
+    "13",
+    0.975,
+    -1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "14",
+    0.325,
+    -1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "15",
+    -0.325,
+    -1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "16",
+    -0.975,
+    -1.825,
+    0.305,
+    0.75
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.16,
+    2.16
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 34 RGV0016A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: with ROSC at ground the table has 270 kHz (p. 8), the text 300 kHz; they disagree",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ],
+ "notes": [
+  "The exposed pad has no connection inside the part; the sheet tells the board to join it to ground plane."
+ ]
+}

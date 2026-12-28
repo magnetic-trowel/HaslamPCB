@@ -1,0 +1,366 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54622RHLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54622RHLR: 4.5-17 V input (power stage from 1.6 V), 6 A synchronous step-down converter with integrated 26/19 mohm switches, 200 kHz to 1.6 MHz by a resistor or a clock, peak current mode with external compensation, 0.6 V reference, soft start and tracking, power good, VQFN-14 (RHL0014A).",
+ "family": "TPS54622",
+ "variants": [
+  {
+   "mpn": "TPS54622RHLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54622.pdf",
+   "revision": "SLVSA70F - MARCH 2011 - REVISED OCTOBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "ca33ca93ec3849011f07573bf5b6c91dbb92f5f33e53977b5849e97d279bbcfd"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 17.0,
+   "cond": "VIN, recommended operating conditions; the power input PVIN from 1.6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN, PVIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 11.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 11.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 800.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 5.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.0,
+   "max": 4.5,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "typ": 1.21,
+   "max": 1.26,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "0 to 6 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 26.0,
+   "max": 40.0,
+   "cond": "BOOT-PH 6 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 19.0,
+   "max": 30.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 8.0,
+   "typ": 11.0,
+   "max": 14.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 6.5,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "low-side switch, sourcing",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 480.0,
+   "max": 560.0,
+   "cond": "100 kohm from RT/CLK to ground",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 1600.0,
+   "cond": "resistor or clock at RT/CLK",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 94.0,
+   "max": 145.0,
+   "cond": "2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 2.3,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "min": 160.0,
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT = 48000*f^-0.997 - 2 (kohm, kHz), 240 to 29 kohm from RT/CLK to ground; a clock at RT/CLK overrides it",
+   "src": "ds",
+   "loc": "p. 20 eq. 13",
+   "set_by": "resistor",
+   "check": "480 kHz: 99.9 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 45 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/2.3 uA, C_SS from the soft-start pin to ground; the sheet counts from 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 15 eq. 4",
+   "check": "10 nF: 2.61 ms (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R1 = (V_START*1.17/1.21 - V_STOP)/(1.15 uA*(1 - 1.17/1.21) + 3.4 uA), R2 = R1*1.17 V/(V_STOP - 1.17 V + R1*4.55 uA), R1 from the input to EN, R2 from EN to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 2 and 3",
+   "check": "on at 8 V, off at 7 V: 213.9 and 36.8 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-14 (RHL0014A)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "RT/CLK",
+   "2": "GND",
+   "3": "GND",
+   "4": "PVIN",
+   "5": "PVIN",
+   "6": "VIN",
+   "7": "VSENSE",
+   "8": "COMP",
+   "9": "SS/TR",
+   "10": "EN",
+   "11": "PH",
+   "12": "PH",
+   "13": "BOOT",
+   "14": "PWRGD",
+   "15": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.65,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.65,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.65,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -1.65,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    -0.75,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.65,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.65,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.65,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.65,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    1.65,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "14",
+    0.75,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    0,
+    0,
+    2.05,
+    2.05
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 RHL0014A land pattern"
+ }
+}

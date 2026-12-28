@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61033DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61033DRLR: 1.8-5.5 V input, 2.2-5.5 V output synchronous step-up converter with integrated 46/25 mohm switches, 5.5 A valley current limit, 2.4 MHz, 5 V fixed or adjustable by a divider, output cut off in shutdown and short-circuit protection, power good, SOT583, SOT-5X3-8 (DRL0008A).",
+ "family": "TPS61033 (5.5 A) and TPS610333 (1.85 A)",
+ "variants": [
+  {
+   "mpn": "TPS61033DRLR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS610333DRLR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61033.pdf",
+   "revision": "SLVSGI6D - OCTOBER 2022 - REVISED SEPTEMBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "ad649d9686d7262bb812fd429800c73427c01807eafb9bb0ab55210ee4eaac42"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, EN, FB, SW, VOUT",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 117.5,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 40.0,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.0,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.8,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.9,
+   "cond": "standard board, by the words of the table; the board is not described",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 5.3,
+   "max": 9.0,
+   "cond": "into VOUT, not switching; the VIN pin draws 13 to 25 uA more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_vin_uA": {
+   "min": 13.0,
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "into VIN, not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.2,
+   "cond": "VIN 3.6 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.7,
+   "max": 1.79,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.6,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "PWM mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_fixed_V": {
+   "min": 4.93,
+   "typ": 5.0,
+   "max": 5.07,
+   "cond": "FB at VIN",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 0.86,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 46.0,
+   "cond": "output 5.0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 25.0,
+   "cond": "output 5.0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 2000.0,
+   "typ": 2400.0,
+   "max": 2800.0,
+   "cond": "VIN 3.6 V, output 5.0 V, PWM mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 20.0,
+   "typ": 48.0,
+   "max": 65.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.7,
+   "typ": 5.5,
+   "max": 6.1,
+   "cond": "VIN 3.6 V, output 5.0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low-side switch current at turn-on)"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed, 2.4 MHz typ (2.0 to 2.8 MHz), quasi-constant; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2400 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 114 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground); FB at VIN: fixed 5.0 V",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "check": "V_OUT 5 V with R2 100 kohm: R1 = 733.333 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-5X3-8 (DRL0008A)",
+  "body_mm": [
+   2.1,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "MODE",
+   "4": "PG",
+   "5": "FB",
+   "6": "GND",
+   "7": "SW",
+   "8": "VOUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    -0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.75,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "7",
+    0.74,
+    -0.25,
+    0.67,
+    0.3
+   ],
+   [
+    "8",
+    0.74,
+    -0.75,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DRL0008A land pattern"
+ }
+}

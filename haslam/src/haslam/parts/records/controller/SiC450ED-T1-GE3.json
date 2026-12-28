@@ -1,0 +1,308 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SiC450ED-T1-GE3",
+ "manufacturer": "Vishay",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SiC450ED-T1-GE3: 4.5 to 20 V input, 40 A synchronous buck with a PMBus interface, 300 kHz to 1.5 MHz, constant on-time control with internal compensation, output 0.3 to 12 V set by a resistor or the bus, differential sensing, telemetry, PowerPAK MLP34-57.",
+ "family": "SiC450 (40 A), SiC451 (25 A), SiC453 (15 A)",
+ "variants": [
+  {
+   "mpn": "SiC450ED-T1-GE3",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/5b1566c637cdbe61ad14166415ab3b9b.pdf",
+   "revision": "Rev. C",
+   "retrieved": "2026-12-24",
+   "sha256": "ec860a3be716401100b9661f49a32dafe0f27f829ec0cd4e4af5fb13e0aa0a5f",
+   "note": "copy of the maker's sheet kept by LCSC under C5334327"
+  }
+ ],
+ "package": {
+  "name": "PowerPAK MLP34-57, 5 x 7 mm",
+  "loc": "pins from p. 2; the sheet has no dimensioned drawing and gives 5.0 x 7.0 x 0.75 mm in a table (p. 48)",
+  "pins": {
+   "1": "PVIN",
+   "2": "PVIN",
+   "3": "PVIN",
+   "4": "PH",
+   "5": "GH",
+   "6": "BOOT",
+   "7": "AGND",
+   "8": "NC",
+   "9": "NC",
+   "10": "NC",
+   "11": "VSEN-",
+   "12": "VSEN+",
+   "13": "PGOOD",
+   "14": "ADDR",
+   "15": "VSET",
+   "16": "AGND",
+   "17": "RT/SYNC",
+   "18": "SALRT",
+   "19": "SDA",
+   "20": "SCL",
+   "21": "EN",
+   "22": "VDD",
+   "23": "VIN",
+   "24": "PVCC",
+   "25": "GL",
+   "26": "SW",
+   "27": "SW",
+   "28": "SW",
+   "29": "SW",
+   "30": "SW",
+   "31": "SW",
+   "32": "PGND",
+   "33": "PGND",
+   "34": "PVIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 24.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 5.0,
+   "cond": "junction to the board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 20.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.3,
+   "max": 12.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vcc_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "PVCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.4,
+   "typ": 3.6,
+   "max": 3.8,
+   "cond": "PVCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "PVCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "typ": 10.0,
+   "cond": "VIN_ON, default setting",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "typ": 9.0,
+   "cond": "VIN_OFF, default setting",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 6000.0,
+   "cond": "TJ 25 C, not switching, no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 2500.0,
+   "max": 6000.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "TJ -40 to 125 C, PVIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 250.0,
+   "cond": "TJ -40 to 125 C, PVIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 540.0,
+   "typ": 600.0,
+   "max": 660.0,
+   "cond": "default",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 1500.0,
+   "cond": "continuous conduction",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 5.0,
+   "cond": "default, 0 to 127 ms by the bus",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_valley_A": {
+   "typ": 56.0,
+   "cond": "default, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 125.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "TJ -40 to 125 C, PVIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "TJ -40 to 125 C, PVIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "TJ -40 to 125 C, PVIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 1500.0,
+   "cond": "TJ -40 to 125 C, PVIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 40.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -8.0,
+   "max": 33.0,
+   "cond": "SW and PH, 100 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by a resistor from RT/SYNC to ground: 0.845 kohm 300 kHz, 1.78 kohm 500 kHz, 2.87 kohm 600 kHz, 4.75 kohm 750 kHz, 8.87 kohm 1000 kHz, 10 kohm 1250 kHz, 11 kohm 1500 kHz; or the command FREQUENCY_SWITCH in steps of 50 kHz",
+   "src": "ds",
+   "loc": "p. 10 table, p. 22",
+   "check": "A table; the part must have the resistor (p. 10).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT by a resistor from VSET to AGND: 0.845 kohm 0.60 V, 2.32 kohm 1.00 V, 3.48 kohm 1.20 V, 5.49 kohm 1.80 V, 7.87 kohm 3.30 V, 8.87 kohm 5.00 V, 11.0 kohm 12.00 V; or V_OUT = VOUT_COMMAND*2^-9 by the bus",
+   "src": "ds",
+   "loc": "p. 10 table, p. 20",
+   "check": "p. 20: 307*2^-9 = 0.6 V."
+  }
+ },
+ "notes": [
+  "The input thresholds of the default setting, 10 V on and 9 V off, keep the part off on a 5 V input until the bus changes them (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is a digital set point (2 mV steps, 1 % accuracy, p. 4), not a reference with a divider."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Only the valley limit in the lower switch is printed (current_limit_valley_A)."
+  },
+  {
+   "key": "switch_high_side_mohm",
+   "reason": "The sheet prints no on-resistance."
+  },
+  {
+   "key": "switch_low_side_mohm",
+   "reason": "The sheet prints no on-resistance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

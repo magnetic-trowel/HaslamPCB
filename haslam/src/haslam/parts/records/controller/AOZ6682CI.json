@@ -1,0 +1,283 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ6682CI",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AOZ6682CI: 4.5 to 18 V input, 2 A synchronous buck, 125/55 mohm switches, 750 kHz, light-load mode, current-mode control with internal compensation, TSOT23-6L.",
+ "family": "AOZ6682CI",
+ "variants": [
+  {
+   "mpn": "AOZ6682CI",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AOZ6682CI.pdf",
+   "revision": "Rev. 1.2",
+   "retrieved": "2026-12-24",
+   "sha256": "ac0e4b87d774190116b4fc7880b1d3ce60ef204712d60597732bb41c4600cf6a",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-6L",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 12",
+  "body_mm": [
+   2.9,
+   1.6,
+   0.95
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    0.8,
+    0.63
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    0.8,
+    0.63
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    0.8,
+    0.63
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    0.8,
+    0.63
+   ],
+   [
+    5,
+    1.2,
+    -0.0,
+    0.8,
+    0.63
+   ],
+   [
+    6,
+    1.2,
+    -0.95,
+    0.8,
+    0.63
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "LX",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "BST"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 90.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 6.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_falling_V": {
+   "min": 3.2,
+   "typ": 3.7,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 200.0,
+   "max": 290.0,
+   "cond": "FB 1.2 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 2.8,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "typ": 750.0,
+   "cond": "above 0.5 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 80.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_min_pct": {
+   "max": 8.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 125.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "cond": "Ta 25 C, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 22.0,
+   "cond": "LX, 20 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 750 kHz fixed, lower at light load",
+   "src": "ds",
+   "loc": "p. 4 frequency",
+   "check": "The sheet gives no limits.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8",
+   "check": "computed: R1 31.6 kohm, R2 10 kohm: 3.328 V"
+  }
+ },
+ "notes": [
+  "The sheet does not say whether the current limit holds the peak or the valley of the inductor current."
+ ],
+ "gaps": [
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

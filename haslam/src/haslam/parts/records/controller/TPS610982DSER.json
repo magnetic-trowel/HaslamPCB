@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS610982DSER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS610982DSER: 0.7-4.5 V input synchronous step-up converter with 3.3 V main output and a 2.8 V linear regulator as second output, 500 mA switch current limit, hysteretic current control, low-power mode with 300 nA, WSON-6 (DSE0006A).",
+ "family": "TPS61098 (4.3 V, LDO), TPS610981 and TPS610982 (3.3 V, LDO), TPS610985 (3.0 V, load switch), TPS610986 (3.3 V, load switch) and TPS610987 (4.3 V, LDO)",
+ "variants": [
+  {
+   "mpn": "TPS610981DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS610982DSER",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS610985DSER",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61098.pdf",
+   "revision": "SLVS873F - JUNE 2015 - REVISED SEPTEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "3910f48e8c86d5cc891759b0a9becc26b428ccb125f1dcb371eb1ccc27f40e31"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.7,
+   "max": 4.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 4.7,
+   "cond": "VIN, SW, VMAIN, VSUB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 4.7,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "current_limit_A": {
+   "min": 0.35,
+   "typ": 0.5,
+   "max": 0.65,
+   "cond": "VIN 0.7 V to VMAIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "inductor_ripple_mA": {
+   "typ": 100.0,
+   "cond": "inductor current ripple",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "second_output_limit_mA": {
+   "min": 200.0,
+   "cond": "VSUB, TJ -20 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "mode_high_V": {
+   "min": 1.2,
+   "cond": "MODE",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "mode_low_V": {
+   "max": 0.4,
+   "cond": "MODE",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "25 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 207.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 118.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 136.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 8.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 136.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "output_V": {
+   "min": 3.201,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "VMAIN, active mode, PWM, open loop",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 350.0,
+   "max": 650.0,
+   "cond": "active mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500.0,
+   "max": 700.0,
+   "cond": "rectifier, active mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 23.0,
+   "cond": "into VMAIN, active mode, not switching; into VIN 2 typ, 4 max",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: hysteretic control with 100 mA of inductor ripple",
+   "src": "ds",
+   "loc": "p. 5 inductor current ripple",
+   "check": "the ripple and the voltages across the inductor set the frequency; none is printed",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "Fixed outputs by version, dividers inside",
+   "src": "ds",
+   "loc": "p. 3 device comparison table, p. 6",
+   "check": "VMAIN within 3 % in PWM operation"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "no clock: hysteretic control, no frequency printed"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output: the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DSE0006A)",
+  "body_mm": [
+   1.5,
+   1.5,
+   0.8
+  ],
+  "pins": {
+   "1": "VMAIN",
+   "2": "SW",
+   "3": "VIN",
+   "4": "MODE",
+   "5": "VSUB",
+   "6": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.55,
+    -0.5,
+    0.8,
+    0.25
+   ],
+   [
+    "2",
+    -0.6,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    "3",
+    -0.6,
+    0.5,
+    0.7,
+    0.25
+   ],
+   [
+    "4",
+    0.6,
+    0.5,
+    0.7,
+    0.25
+   ],
+   [
+    "5",
+    0.6,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    "6",
+    0.6,
+    -0.5,
+    0.7,
+    0.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 DSE0006A land pattern"
+ }
+}

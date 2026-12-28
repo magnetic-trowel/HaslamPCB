@@ -1,0 +1,211 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9306AFVM-TR",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9306AFVM-TR: 4.2 to 18 V input, non-synchronous boost controller for an external N-channel MOSFET, 100 to 800 kHz set by a resistor and a capacitor, voltage-mode control with external compensation, soft start and timer latch built in, MSOP8.",
+ "family": "BD9306AFVM",
+ "variants": [
+  {
+   "mpn": "BD9306AFVM-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9306afvm-e.pdf",
+   "revision": "Rev.001",
+   "retrieved": "2026-12-24",
+   "sha256": "9496e586b83704aee54d6e379451149958da9543ef6bacec50c1e2f0c41426b7",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "MSOP-8",
+  "body_mm": [
+   2.9,
+   2.8,
+   0.9
+  ],
+  "loc": "p. 19 (body), p. 1 (greatest height); pins from p. 2",
+  "pins": {
+   "1": "RT",
+   "2": "CT",
+   "3": "ENB",
+   "4": "GD",
+   "5": "VCC",
+   "6": "GND",
+   "7": "COMP",
+   "8": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.2,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 800.0,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 165.0,
+   "typ": 220.0,
+   "max": 275.0,
+   "cond": "CT 200 pF, RT 20 kohm, VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.23,
+   "typ": 1.25,
+   "max": 1.27,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "min": 35.0,
+   "typ": 50.0,
+   "max": 65.0,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "min": 35.0,
+   "typ": 50.0,
+   "max": 65.0,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pullup_ohm": {
+   "typ": 5.0,
+   "cond": "one value for the drive block",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 5.0,
+   "cond": "one value for the drive block",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 83.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 10.0,
+   "cond": "Ta 25 C, VCC 12 V, CT 200 pF, RT 20 kohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "ENB off",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "typ": 1500.0,
+   "max": 2500.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "from the chart f_osc over R_RT for C_CT of 100, 200, 470 and 1000 pF (R_RT 5 to 50 kohm)",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "200 pF, 20 kohm: 220 kHz (p. 4).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 118 kohm, R2 10 kohm: 16.0 V (118 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "One threshold of 3.5 to 4.2 V, direction not stated (p. 4)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range and 150 C as absolute maximum."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives only the power dissipation, 0.58 W on a 4-layer board, 4.7 mW/C less above 25 C (p. 4)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sheet names no over-current circuit; a timer latch acts when COMP stays above 1.7 V for 2200 clock cycles (p. 4)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The controller has no switch pin."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

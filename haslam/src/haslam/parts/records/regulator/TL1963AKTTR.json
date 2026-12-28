@@ -1,0 +1,360 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL1963AKTTR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TL1963AKTTR: 1.5 A low-noise low-dropout regulator with enable and reverse current protection, adjustable output, 2.4-20 V input, 340 mV dropout at 1.5 A, TO-263-5 (KTT).",
+ "family": "TL1963A",
+ "variants": [
+  {
+   "mpn": "TL1963ADCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL1963AKTTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TL1963A-18DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL1963A-33DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL1963A-33KTTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl1963a.pdf",
+   "revision": "SLVS719H - JUNE 2008 - REVISED JUNE 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "19dca0b4b7da80350fc43f9c340c1f35bc9cd5c6c02f9b538abdc4c6eccfc305"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 20.0,
+   "cond": "recommended operating conditions, new chip; VOUT plus dropout to 20 V for the legacy chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.2,
+   "cond": "new chip; -20 to 20 V for the legacy chip",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "cond": "output 10 % low, TJ -40 to 125 C, new chip; 2 A typ at 25 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "max": 1200.0,
+   "cond": "no load, TJ -40 to 125 C, new chip; 1 mA typ, 1.5 mA max for the legacy chip",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "max": 1.5,
+   "cond": "SHDN at 0 V, VIN 6 V, 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 23.0,
+   "cond": "rms, 10 Hz to 100 kHz, 1.5 A, output at the reference, new chip",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "new chip; at least 10 mohm",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "en_high_V": {
+   "typ": 0.9,
+   "max": 2.0,
+   "cond": "SHDN, off to on",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.25,
+   "typ": 0.75,
+   "cond": "SHDN, on to off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.9,
+   "cond": "KTT",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "KTT, exposed pad",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 37.6,
+   "cond": "KTT, case top",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "reference_V": {
+   "min": 1.192,
+   "typ": 1.21,
+   "max": 1.228,
+   "cond": "ADJ, 1 mA to 1.5 A, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.21,
+   "max": 20.0,
+   "cond": "output range; the upper end is less the dropout",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 1.668,
+   "cond": "1 mA to 1.5 A at 25 C, new chip: 2.5 mV over 1.499 A",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2.5/ mV; times 1/1.499"
+  },
+  "dropout_mV": {
+   "typ": 340.0,
+   "max": 450.0,
+   "cond": "25 C; 0.55 V max over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 53.0,
+   "typ": 60.0,
+   "cond": "0.75 A, VIN 1.5 V above the output, new chip",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     60.0
+    ],
+    [
+     0.1,
+     170.0
+    ],
+    [
+     0.5,
+     270.0
+    ],
+    [
+     1.5,
+     450.0
+    ]
+   ],
+   "cond": "0.001: 25 C; 0.1: 25 C; 0.5: 25 C; 1.5: 25 C; 0.55 V max over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "table",
+   "same_as": "TL1963A-18DCQR"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     1.5
+    ],
+    [
+     0.1,
+     25.0
+    ],
+    [
+     0.5,
+     120.0
+    ],
+    [
+     1.5,
+     340.0
+    ]
+   ],
+   "cond": "0.001: 25 C; 0.1: 25 C; 0.5: 25 C; 1.5: 25 C; 0.55 V max over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "table",
+   "same_as": "TL1963A-18DCQR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     5.0
+    ],
+    [
+     0.5,
+     117.0
+    ],
+    [
+     1.0,
+     230.0
+    ],
+    [
+     1.5,
+     347.0
+    ]
+   ],
+   "cond": "25 C, new chip",
+   "src": "ds",
+   "loc": "p. 13 Figure 5-2 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 5 mV",
+   "same_as": "TL1963A-18DCQR"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 1.21 V*(1 + R2/R1) + I_ADJ*R2, R2 from OUT to ADJ, R1 from ADJ to ground, R1 below 4.17 kohm",
+   "loc": "p. 32 equation 9",
+   "check": "R1 4.0 kohm, R2 4.22 kohm: 1.21*2.055 + 3 uA*4.22 kohm = 2.50 V (computed), as in the example there"
+  }
+ },
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-silicon values where the sheet tells them apart.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.001: table 1.5, figure 5.224; 0.1: table 25, figure 27.4; 0.5: table 120, figure 117; 1.5: table 340, figure 347. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "TO-263-5 (KTT)",
+  "pins": {
+   "1": "SHDN",
+   "2": "IN",
+   "3": "GND",
+   "4": "OUT",
+   "5": "ADJ",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 56 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -5.3,
+    -3.4,
+    3.4,
+    1
+   ],
+   [
+    "2",
+    -5.3,
+    -1.7,
+    3.4,
+    1
+   ],
+   [
+    "3",
+    -5.3,
+    0.0,
+    3.4,
+    1
+   ],
+   [
+    "4",
+    -5.3,
+    1.7,
+    3.4,
+    1
+   ],
+   [
+    "5",
+    -5.3,
+    3.4,
+    3.4,
+    1
+   ],
+   [
+    "TAB",
+    5.3,
+    0,
+    8.6,
+    10.7
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "1.0 mV typ over the whole input range (p. 7)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM265R1V5SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM265R1V5SILR: 3-65 V input, 100 mA step-down power module with inductor and switches inside, 5 V fixed output, pulse-frequency modulation, 10.5 uA quiescent current, enable with adjustable hysteresis, soft start, power good, 2.8 mm x 3.7 mm x 1.9 mm, uSiP-10 (SIL0010C).",
+ "family": "TPSM265R1",
+ "variants": [
+  {
+   "mpn": "TPSM265R1SILR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM265R1V3SILR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM265R1V5SILR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm265r1.pdf",
+   "revision": "SNVSBF6B - OCTOBER 2019 - REVISED DECEMBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "da031b6592bce44c1243a63ab3a6ad5cc99cf3a5afc8b8106a40b4a6479a945c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 68.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 28.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 10.5,
+   "max": 15.0,
+   "cond": "not switching, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 4.6,
+   "max": 6.0,
+   "cond": "EN at 0 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.6,
+   "typ": 2.75,
+   "max": 2.95,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.45,
+   "max": 2.6,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 0.13,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "overcurrent threshold at the output"
+  },
+  "soft_start_uA": {
+   "typ": 10.0,
+   "cond": "SS at 1 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "SENSE+ at the output",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No clock: hysteretic pulse-frequency modulation; the sheet gives no relation for the frequency",
+   "src": "ds",
+   "loc": "p. 12",
+   "set_by": "none",
+   "check": "the lower and the upper regulation thresholds are 1.223 and 1.233 V (table)"
+  },
+  "output_setting": {
+   "expr": "Fixed 5 V output, SENSE+ connects to the output",
+   "src": "ds",
+   "loc": "p. 5, p. 13",
+   "check": "5 V typ"
+  },
+  "soft_start": {
+   "expr": "C_SS (nF) = 8.1*t_SS (ms), from SS to ground",
+   "src": "ds",
+   "loc": "p. 17 eq. 4",
+   "check": "5 ms: 40.5 nF (computed)",
+   "method": "text"
+  },
+  "enable_uvlo_divider": {
+   "expr": "V_IN(on) = 1.212 V*(1 + R_UV1/R_UV2), V_IN(off) = 1.144 V*(1 + R_UV1/(R_UV2 + R_HYS)), R_UV1 from the input to EN, R_UV2 from EN to HYS, R_HYS from HYS to ground",
+   "src": "ds",
+   "loc": "p. 19 eq. 6 and 7",
+   "check": "100 and 21 kohm, R_HYS 0: 7 V, as printed",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "no clock: pulse-frequency modulation, no frequency printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "uSiP-10 (SIL0010C)",
+  "body_mm": [
+   3.7,
+   2.8,
+   1.9
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "SS",
+   "3": "GND",
+   "4": "VIN",
+   "5": "VIN",
+   "6": "GND",
+   "7": "HYS",
+   "8": "SENSE+",
+   "9": "EN",
+   "10": "PGOOD",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.225,
+    -1.6,
+    0.75,
+    0.3
+   ],
+   [
+    "2",
+    -1.225,
+    -0.8,
+    0.75,
+    0.3
+   ],
+   [
+    "3",
+    -1.225,
+    0.0,
+    0.75,
+    0.3
+   ],
+   [
+    "4",
+    -1.225,
+    0.8,
+    0.75,
+    0.3
+   ],
+   [
+    "5",
+    -1.225,
+    1.6,
+    0.75,
+    0.3
+   ],
+   [
+    "10",
+    1.225,
+    -1.6,
+    0.75,
+    0.3
+   ],
+   [
+    "9",
+    1.225,
+    -0.8,
+    0.75,
+    0.3
+   ],
+   [
+    "8",
+    1.225,
+    0.0,
+    0.75,
+    0.3
+   ],
+   [
+    "7",
+    1.225,
+    0.8,
+    0.75,
+    0.3
+   ],
+   [
+    "6",
+    1.225,
+    1.6,
+    0.75,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    0.4,
+    4.1
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 SIL0010C land pattern",
+  "lands_are": "mask_opening",
+  "mask_margin_mm": 0.05
+ },
+ "notes": [
+  "package.lands_mm: the drawing prints a copper keep-out between the lands of the pins and the pad, as an outline without a size of its own"
+ ]
+}

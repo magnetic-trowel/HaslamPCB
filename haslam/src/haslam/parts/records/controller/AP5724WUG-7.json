@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP5724WUG-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP5724WUG-7: LED-driver boost with an integrated 34 V switch, current mode at a fixed 1.2 MHz, 0.1 V feedback, dimming at EN, open-LED protection at 30 V, TSOT26.",
+ "family": "AP5724",
+ "variants": [
+  {
+   "mpn": "AP5724WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP5724WUG-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/44f1ee05e56477afd80773d44ede29ea.pdf?productCode=C5197489",
+   "revision": "December 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "a25375af2d3813d76e92173f9ef1499f77d0508802a2e24c936448ef3e422589",
+   "note": "copy of the maker's sheet kept by LCSC under C5197489"
+  }
+ ],
+ "package": {
+  "name": "TSOT26",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.0995,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.0995,
+    -0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.0995,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.0995,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.0995,
+    -0.0,
+    1.0,
+    0.7
+   ],
+   [
+    6,
+    1.0995,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "OVP",
+   "6": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 13 pad layout, body p. 12, pins p. 1"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1200.0,
+   "max": 1400.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "typ": 0.75,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 500.0,
+   "cond": "FB 0.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature; VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 152.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 34.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.085,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 86.0,
+   "typ": 90.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 950.0,
+   "max": 1200.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 26.0,
+   "typ": 30.0,
+   "max": 34.0,
+   "cond": "VIN 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 32.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.1 V/R_SET, R_SET from FB to GND",
+   "src": "ds",
+   "loc": "p. 2 pin FB",
+   "method": "text",
+   "check": "computed: 5 ohm: 20 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

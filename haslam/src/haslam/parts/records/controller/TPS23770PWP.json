@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS23770PWP",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS23770PWP: PoE powered-device interface (IEEE 802.3af) with a current-mode controller for a flyback, forward or low-side buck with an external MOSFET, 35.1 V turn-on threshold, voltage translator for a buck, 50 % duty cycle, 100 V input rating, HTSSOP-20 with pad (PWP, R-PDSO-G20).",
+ "family": "TPS23750, TPS23770",
+ "variants": [
+  {
+   "mpn": "TPS23750PWP",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS23770PWP",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS23770PWPR",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps23750.pdf",
+   "revision": "SLVS590B - JULY 2005 - REVISED FEBRUARY 2008",
+   "retrieved": "2026-12-25",
+   "sha256": "b878354e57ef6d8694d632e0cded20b2f01ee6fba6fcb21621f2dd69ed938356"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP, R-PDSO-G20)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "TMR",
+   "2": "FB",
+   "3": "COMP",
+   "4": "SEN",
+   "5": "NC",
+   "6": "SENP",
+   "7": "VDD",
+   "8": "DET",
+   "9": "CLASS",
+   "10": "VSS",
+   "11": "RTN",
+   "12": "RSP",
+   "13": "RSN",
+   "14": "COM",
+   "15": "GATE",
+   "16": "AUX",
+   "17": "MODE",
+   "18": "VBIAS",
+   "19": "BL",
+   "20": "FREQ",
+   "21": "VSS (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "pins from p. 7, body p. 39 and 40"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.0,
+   "max": 67.0,
+   "cond": "VDD to VSS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "RFREQ 150 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.47,
+   "typ": 1.5,
+   "max": 1.53,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1300.0,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 32.6,
+   "cond": "recommended layout of TI document SLMA002, no air flow",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.62,
+   "cond": "printed as theta_JC beside theta_JP to the pad, face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.4,
+   "cond": "junction to pad",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "AUX output, 0 to 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 48.8,
+   "typ": 49.2,
+   "max": 49.5,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_30k_kHz": {
+   "min": 435.0,
+   "typ": 487.0,
+   "max": 565.0,
+   "cond": "RFREQ 30 kohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 460.0,
+   "typ": 500.0,
+   "max": 540.0,
+   "cond": "RSP to RSN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 700.0,
+   "typ": 765.0,
+   "max": 830.0,
+   "cond": "RSP to RSN, fault",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "min": 40.0,
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "BL open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 45.0,
+   "typ": 70.0,
+   "max": 95.0,
+   "cond": "BL at RSN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_source_A": {
+   "min": 0.33,
+   "typ": 0.58,
+   "max": 0.8,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "min": 0.7,
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_regulation_V": {
+   "min": 1.456,
+   "typ": 1.492,
+   "max": 1.526,
+   "cond": "SENP - SEN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "pass_switch_mohm": {
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "300 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "pass_current_limit_A": {
+   "min": 0.405,
+   "typ": 0.45,
+   "max": 0.515,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "inrush_limit_A": {
+   "min": 0.1,
+   "typ": 0.14,
+   "max": 0.18,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 17.0,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "poe_uvlo_V": {
+   "min": 34.1,
+   "typ": 35.1,
+   "max": 36.0,
+   "cond": "rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "poe_uvlo_falling_V": {
+   "min": 29.7,
+   "typ": 30.5,
+   "max": 31.4,
+   "cond": "VDD - VSS 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FREQ = 15000/f, f in kHz, R_FREQ in kohm from FREQ to RTN",
+   "src": "ds",
+   "loc": "p. 14 axis of the frequency figure",
+   "method": "text",
+   "check": "computed: 150 kohm: 100 kHz, the table row; 30 kohm: 500 kHz, the table names 487 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 4 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 70 kohm, 30 kohm: 5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The recommended conditions give R_FREQ from 30 to 300 kohm and no clock."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

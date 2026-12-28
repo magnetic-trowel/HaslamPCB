@@ -1,0 +1,265 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP456RFCCT2G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP456RFCCT2G: 0.75 to 5.5 V, 2 A, 24 mOhm load switch with bias supply, reverse blocking and a slope set by a capacitor, WLCSP-6 (1.25 x 0.85 mm, case 567GZ).",
+ "family": "onsemi NCP456R, load switch",
+ "variants": [
+  {
+   "mpn": "NCP456RFCCT2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/70c7a9e83b08e395c5d3893ab9f1814b.pdf?productCode=C603742",
+   "revision": "April, 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "fbf57bfaac95a92e8dd37e9109b011f6b027a91b33b10941c535825485b940c5",
+   "note": "copy of the maker's sheet kept by LCSC under C603742"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-6 (1.25 x 0.85 mm, case 567GZ)",
+  "body_mm": [
+   1.25,
+   0.85,
+   0.62
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.4,
+    0.25,
+    0.25
+   ],
+   [
+    "A2",
+    0.2,
+    -0.4,
+    0.25,
+    0.25
+   ],
+   [
+    "B1",
+    -0.2,
+    0.0,
+    0.25,
+    0.25
+   ],
+   [
+    "B2",
+    0.2,
+    0.0,
+    0.25,
+    0.25
+   ],
+   [
+    "C1",
+    -0.2,
+    0.4,
+    0.25,
+    0.25
+   ],
+   [
+    "C2",
+    0.2,
+    0.4,
+    0.25,
+    0.25
+   ]
+  ],
+  "pins": {
+   "A1": "EN",
+   "A2": "GATE",
+   "B1": "IN",
+   "B2": "OUT",
+   "C1": "VBIAS",
+   "C2": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 mounting footprint, round lands of 0.25 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.75,
+   "max": 5.5,
+   "cond": "operating input",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "maximum DC current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 24.0,
+   "max": 33.0,
+   "cond": "VIN and VBIAS 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1.5,
+   "max": 6.0,
+   "cond": "bias current, enabled, VBIAS 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 0.3,
+   "cond": "input current, disabled, VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 100.0,
+   "max": 300.0,
+   "cond": "VIN 3.3 V, no capacitor at GATE, 1 uF, 25 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "CSP6, depends on the board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "bias supply, at least the higher of input and output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 3.3,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 39.0,
+   "cond": "VIN and VBIAS 3.3 V, TJ 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 50.0,
+   "max": 120.0,
+   "cond": "to 10 % of the output, VIN 3.3 V, no capacitor at GATE",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 32.0,
+   "cond": "output above input that turns the switch off, enabled or not",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     1.2,
+     28.0
+    ],
+    [
+     1.5,
+     26.0
+    ],
+    [
+     1.8,
+     25.0
+    ],
+    [
+     3.3,
+     24.0
+    ],
+    [
+     5.5,
+     24.0
+    ]
+   ],
+   "cond": "typical, VBIAS = VIN, 25 C",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "notes": [
+  "A capacitor at GATE slows the slope at 3.3 V input to 1 ms with 1 nF and 11 ms with 10 nF (p. 5)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "This version has no output discharge."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The sheet gives the threshold of the reverse blocking but no leakage."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The table gives 25 C and 125 C only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

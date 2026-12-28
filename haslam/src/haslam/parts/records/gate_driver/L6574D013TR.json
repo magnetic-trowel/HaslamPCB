@@ -1,0 +1,304 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6574D013TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "L6574D013TR: 600 V half-bridge gate driver with an oscillator for lamp ballasts: preheat and ignition frequencies by resistors, operational amplifier for a closed loop, two enable comparators, bootstrap diode inside, 15.6 V clamp on the supply, SO-16.",
+ "family": "L6574",
+ "control": "oscillator",
+ "variants": [
+  {
+   "mpn": "L6574D013TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "L6574D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/2a5b33e67b81da8c914ac54afc78d8ec.pdf?productCode=C178266",
+   "revision": "September 2003",
+   "retrieved": "2026-12-25",
+   "sha256": "dbd4ac638c679f4b8832d988ed857da5e84318e01d10844e2190152e642ffe1c",
+   "note": "copy of the maker's sheet kept by LCSC under C178266"
+  }
+ ],
+ "package": {
+  "name": "SO-16",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "CPRE",
+   "2": "RPRE",
+   "3": "CF",
+   "4": "RIGN",
+   "5": "OPOUT",
+   "6": "OPIN-",
+   "7": "OPIN+",
+   "8": "EN1",
+   "9": "EN2",
+   "10": "GND",
+   "11": "LVG",
+   "12": "VS",
+   "13": "NC",
+   "14": "OUT",
+   "15": "HVG",
+   "16": "VBOOT"
+  },
+  "src": "ds",
+  "loc": "pins p. 2, body p. 8"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "high side and low side output",
+   "src": "ds",
+   "loc": "p. 2 pin connection",
+   "method": "computed"
+  },
+  "uvlo_rising_V": {
+   "min": 9.5,
+   "typ": 10.2,
+   "max": 10.9,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.3,
+   "typ": 8.0,
+   "max": 8.7,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 0.17,
+   "typ": 0.25,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 0.3,
+   "typ": 0.45,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 80.0,
+   "max": 120.0,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "computed"
+  },
+  "switching_supply_V": {
+   "typ": 12,
+   "cond": "supply of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 4 head of the table",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "max": 120.0,
+   "cond": "SO16N",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "ambient temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -1.0,
+   "max": 618.0,
+   "cond": "VBOOT",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "VBOOT and OUT, repetitive",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "hs_max_V": {
+   "min": -3.0,
+   "max": 580.0,
+   "cond": "OUT, with less than 18 V from VBOOT to OUT",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 2.2,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 14.6,
+   "typ": 15.6,
+   "max": 16.6,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "max": 250.0,
+   "cond": "below the lockout",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 2.0,
+   "cond": "60 kHz, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 58.2,
+   "typ": 60.0,
+   "max": 61.8,
+   "cond": "RIGN 50 kohm, CF 470 pF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "preheat_kHz": {
+   "min": 114.0,
+   "typ": 120.0,
+   "max": 126.0,
+   "cond": "RIGN 50 kohm, RPRE 47 kohm, CF 470 pF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 800.0,
+   "typ": 1250.0,
+   "max": 1700.0,
+   "cond": "VS and VBOOT to OUT 12 V, 1 nF load, Tamb 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_osc_V": {
+   "min": 1.9,
+   "typ": 2.0,
+   "max": 2.1,
+   "cond": "RIGN, RPRE",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "enable_threshold_V": {
+   "min": 0.56,
+   "typ": 0.6,
+   "max": 0.64,
+   "cond": "EN1, EN2",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_IGN from pin 4 to GND and C_F set the running clock, R_PRE adds to it during preheat. The sheet gives curves",
+   "src": "ds",
+   "loc": "p. 7 figures 1 to 4",
+   "method": "text",
+   "check": "50 kohm, 470 pF: 60 kHz (p. 4)",
+   "set_by": "resistor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "boot_supply_V",
+   "reason": "Up to the clamp voltage of VCC (vcc_zener_V)."
+  },
+  {
+   "key": "supply_V",
+   "reason": "From the rising lockout threshold to the zener clamp (vcc_zener_V). The supply needs a series resistor."
+  },
+  {
+   "key": "propagation_delay_on_ns",
+   "reason": "The outputs follow the oscillator inside. There is no logic input."
+  },
+  {
+   "key": "propagation_delay_off_ns",
+   "reason": "The outputs follow the oscillator inside. There is no logic input."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the current at 60 kHz is given (supply_mA)."
+  },
+  {
+   "key": "rout_high_ohm",
+   "reason": "The table gives currents with the output shorted."
+  },
+  {
+   "key": "rout_low_ohm",
+   "reason": "The table gives currents with the output shorted."
+  },
+  {
+   "key": "boot_leakage_uA",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "boot_quiescent_uA",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range of -40 to 125 C is given. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

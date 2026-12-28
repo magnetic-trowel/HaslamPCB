@@ -1,0 +1,311 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV885201D1R2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCV885201D1R2G: 3.1 to 44 V input, automotive buck controller for an external P-channel MOSFET and diode, 100 to 500 kHz set by a resistor or a clock, peak current-mode control with external compensation, current limit by a sense resistor, 2.5 uA sleep current, SOIC-8.",
+ "family": "NCV8852",
+ "variants": [
+  {
+   "mpn": "NCV885201D1R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv8852-d.pdf",
+   "revision": "Rev. 9",
+   "retrieved": "2026-12-25",
+   "sha256": "0b927808945b15f5009bce2392f21de0adfc9b19cf2071dd2bf67c208c154579",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "loc": "p. 13: body at mid tolerance, greatest height; \"Soldering Footprint\": pads 1.52 x 0.60, 7.0 over all, 1.27 pitch. Pins from p. 2",
+  "pins": {
+   "1": "ROSC",
+   "2": "EN/SYNC",
+   "3": "COMP",
+   "4": "FB",
+   "5": "GND",
+   "6": "GDRV",
+   "7": "ISNS",
+   "8": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 44.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 3.1,
+   "max": 44.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "shutdown_uA": {
+   "typ": 2.5,
+   "max": 6.0,
+   "cond": "sleep, EN 0, VIN 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "VFB 1 V, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 3000.0,
+   "max": 5000.0,
+   "cond": "VFB 0, switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 2.9,
+   "typ": 3.1,
+   "max": 3.3,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.15,
+   "max": 0.3,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_ovp_V": {
+   "min": 36.9,
+   "typ": 38.0,
+   "max": 39.3,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 500.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 153.0,
+   "typ": 170.0,
+   "max": 187.0,
+   "cond": "ROSC open",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "min": 90.0,
+   "typ": 110.0,
+   "max": 140.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 1.0,
+   "typ": 1.5,
+   "max": 2.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gain_dB": {
+   "min": 55.0,
+   "typ": 80.0,
+   "max": 91.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gbw_MHz": {
+   "min": 1.7,
+   "typ": 2.4,
+   "max": 3.1,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "VIN to ISNS",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "min": 160.0,
+   "typ": 170.0,
+   "max": 180.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "min": 10.0,
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "VIN 3.4 to 36 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_OSC = 2859/(f_SW - 170), kohm and kHz; open: 170 kHz",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "315 kHz: 19.7 kohm (table: 20 kohm).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 42.2 kohm, R2 8.06 kohm: 4.989 V"
+  }
+ },
+ "notes": [
+  "Over-current hiccup at 125 to 175 % of the current-limit threshold (p. 5)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: 100 mV across the user resistor between VIN and ISNS; R = 0.100/I_limit (p. 8); see current_sense_threshold_mV."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The controller has no switch pin; GDRV and ISNS are rated -0.3 to 44 V (p. 3)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

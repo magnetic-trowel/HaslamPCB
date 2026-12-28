@@ -1,0 +1,423 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7375-33SA-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7375-33SA-7: 300 mA high-input-voltage CMOS low-dropout regulator, 3.3 V fixed output, 3-45 V input, 2.1 uA quiescent current, SOT-23.",
+ "family": "AP7375",
+ "variants": [
+  {
+   "mpn": "AP7375-18SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7375-30SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7375-33SA-7",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP7375-50SA-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7375-18W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7375-30W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7375-33W5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7375-50W5-7",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d6f6996becd1f6dee29a65a019d36019.pdf?productCode=C5944186",
+   "revision": "DS44490 Rev. 7 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "f0ba34bc142f9c905fcfd115f1063f1d282095f76b4d9b2808160dc46c7417ad",
+   "note": "copy of the maker's sheet kept by LCSC under C5944186"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 45.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 55.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "10 mA, VIN 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 98%,102% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "typ": 0.35,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 660.0,
+   "max": 825.0,
+   "cond": "1 to 100 mA, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.025 %/mA; times 10000*V"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.33,
+   "max": 0.66,
+   "cond": "1 mA, VIN from VOUT + 0.5 V to 45 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.02 %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 2.1,
+   "max": 5.0,
+   "cond": "no load, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 10.0,
+   "cond": "recommended operating conditions; 10 uF is typical",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "theta_ja_K_W": {
+   "typ": 164.0,
+   "cond": "SOT23",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 85.0,
+   "cond": "SOT23; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 350.0,
+   "max": 360.0,
+   "cond": "output 0.1 V low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 85.0,
+   "cond": "10 mA, VIN 12 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     50.0
+    ],
+    [
+     0.1,
+     360.0
+    ]
+   ],
+   "cond": "output 0.1 V low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "AP7375-18SA-7"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     35.0
+    ],
+    [
+     0.1,
+     350.0
+    ]
+   ],
+   "cond": "output 0.1 V low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     20.0
+    ],
+    [
+     0.05,
+     150.0
+    ],
+    [
+     0.15,
+     470.0
+    ],
+    [
+     0.2,
+     660.0
+    ],
+    [
+     0.3,
+     1100.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Dropout Voltage vs. Output Current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 20 mV"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     77.0
+    ],
+    [
+     207.7,
+     78.59
+    ],
+    [
+     386.6,
+     79.94
+    ],
+    [
+     1000.0,
+     82.0
+    ],
+    [
+     1436.0,
+     86.7
+    ],
+    [
+     2000.0,
+     91.0
+    ],
+    [
+     2528.0,
+     86.65
+    ],
+    [
+     3129.0,
+     82.7
+    ],
+    [
+     4495.0,
+     75.98
+    ],
+    [
+     5878.0,
+     71.2
+    ],
+    [
+     7579.0,
+     66.8
+    ],
+    [
+     10000.0,
+     62.0
+    ],
+    [
+     12440.0,
+     59.31
+    ],
+    [
+     15000.0,
+     57.0
+    ],
+    [
+     28840.0,
+     59.67
+    ],
+    [
+     48040.0,
+     61.6
+    ],
+    [
+     100000.0,
+     64.0
+    ],
+    [
+     133900.0,
+     65.68
+    ],
+    [
+     200000.0,
+     68.0
+    ],
+    [
+     243800.0,
+     72.0
+    ],
+    [
+     291400.0,
+     75.6
+    ],
+    [
+     400000.0,
+     82.0
+    ],
+    [
+     469000.0,
+     87.0
+    ],
+    [
+     550000.0,
+     92.0
+    ],
+    [
+     649900.0,
+     85.08
+    ],
+    [
+     793100.0,
+     76.4
+    ],
+    [
+     898500.0,
+     70.8
+    ],
+    [
+     1000000.0,
+     66.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 12 V, 0.5 V of ripple, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 Ripple Rejection vs. Frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 35, figure 46; 0.1: table 350, figure 310. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23",
+  "pins": {
+   "1": "VIN",
+   "2": "VOUT",
+   "3": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.0,
+    -0.95,
+    0.9,
+    0.8
+   ],
+   [
+    "2",
+    -1.0,
+    0.95,
+    0.9,
+    0.8
+   ],
+   [
+    "3",
+    1.0,
+    0,
+    0.9,
+    0.8
+   ]
+  ],
+  "body_mm": [
+   2.9,
+   1.3,
+   1.0
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; its table uses a ceramic capacitor"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current without load only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

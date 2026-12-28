@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BM6101FV-CE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "BM6101FV-CE2: isolated single 4.5 A gate driver with short-circuit and overtemperature sensing, soft turn-off, clamp drive, fault output and negative supply, 12.5 V lockout, 2.5 kV rms, SSOP-20W.",
+ "family": "ROHM BM6101FV-C, isolated single gate driver with short-circuit protection",
+ "variants": [
+  {
+   "mpn": "BM6101FV-CE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/gate_driver/bm6101fv-c-e.pdf",
+   "revision": "25.Dec.2015 Rev.003",
+   "retrieved": "2026-12-25",
+   "sha256": "1891f2a4352c18c4921081d66342ea6d3a2bf7522a08c1537edaad30457af65a"
+  }
+ ],
+ "package": {
+  "name": "SSOP-20W",
+  "body_mm": [
+   6.5,
+   6.1,
+   2.01
+  ],
+  "pins": {
+   "1": "VTSIN",
+   "2": "VEE2",
+   "3": "GND2",
+   "4": "SCPIN",
+   "5": "OUT2",
+   "6": "VREG",
+   "7": "VCC2",
+   "8": "OUT1",
+   "9": "VEE2",
+   "10": "PROOUT",
+   "11": "GND1",
+   "12": "NC",
+   "13": "INB",
+   "14": "FLTRLS",
+   "15": "VCC1",
+   "16": "FLT",
+   "17": "INA",
+   "18": "ENA",
+   "19": "TEST",
+   "20": "GND1"
+  },
+  "src": "ds",
+  "loc": "p. 1 greatest height and p. 30 outline of SSOP-B20W, pitch 0.65 mm; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 14.0,
+   "max": 24.0,
+   "cond": "VCC2 to GND2, recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.5,
+   "typ": 12.5,
+   "max": 13.5,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 10.5,
+   "typ": 11.5,
+   "max": 12.5,
+   "cond": "VCC2",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 3.0,
+   "typ": 4.5,
+   "cond": "VCC2 18 V, by design",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 3.0,
+   "typ": 4.5,
+   "cond": "VCC2 18 V, by design; one row of the table for both directions",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "min": 0.7,
+   "typ": 1.8,
+   "max": 4.0,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "min": 0.4,
+   "typ": 0.9,
+   "max": 2.0,
+   "cond": "40 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 180.0,
+   "typ": 265.0,
+   "max": 350.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 180.0,
+   "typ": 265.0,
+   "max": 350.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "10 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "10 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 2100.0,
+   "typ": 3500.0,
+   "max": 4900.0,
+   "cond": "VCC2 18 V, output low",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 105.3,
+   "cond": "from the derating of 9.5 mW/K on a glass-epoxy board of 70 x 70 x 1.6 mm",
+   "src": "ds",
+   "loc": "p. 11 absolute maximum ratings",
+   "method": "computed"
+  },
+  "input_supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "VCC1, recommended operating ratings",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "input_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC2 to GND2; 36 V at most between VCC2 and VEE2",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "clamp_threshold_V": {
+   "min": 1.8,
+   "typ": 2.0,
+   "max": 2.2,
+   "cond": "OUT2 turns the external clamp transistor on, relative to VEE2",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 100.0,
+   "cond": "common-mode transient immunity, by design",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 2.5,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "quiescent_on_uA": {
+   "min": 1400.0,
+   "typ": 2400.0,
+   "max": 3400.0,
+   "cond": "VCC2 18 V, output high",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_quiescent_uA": {
+   "min": 200.0,
+   "typ": 450.0,
+   "max": 700.0,
+   "cond": "VCC1, output low",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "pulse_min_ns": {
+   "min": 80.0,
+   "typ": 130.0,
+   "max": 180.0,
+   "cond": "input mask time: shorter pulses are dropped",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_uvlo_rising_V": {
+   "min": 4.05,
+   "typ": 4.25,
+   "max": 4.45,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_uvlo_falling_V": {
+   "min": 3.95,
+   "typ": 4.15,
+   "max": 4.35,
+   "cond": "VCC1",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "cs_threshold_V": {
+   "min": 0.665,
+   "typ": 0.7,
+   "max": 0.735,
+   "cond": "SCPIN to GND2",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "cs_blanking_ns": {
+   "min": 550.0,
+   "typ": 800.0,
+   "max": 1050.0,
+   "cond": "SCPIN",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 3.5,
+   "cond": "0.7 x VCC1 at VCC1 5 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics",
+   "method": "computed"
+  },
+  "input_low_V": {
+   "max": 1.5,
+   "cond": "0.3 x VCC1 at VCC1 5 V",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Short circuits are sensed through SCPIN with a threshold of 0.7 V, either at a sense emitter or, through a divider, as desaturation; the output then turns off softly through PROOUT.",
+  "OUT2 drives the gate of an external clamp transistor from VREG (10 V over VEE2).",
+  "VEE2 may lie down to 12 V under GND2, with 32 V at most between VCC2 and VEE2.",
+  "INB chooses whether the output follows INA or is its inverse."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a greatest junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "switching_supply_V",
+   "reason": "The switching times are given for the whole range of the output supply."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP5900SDX-2.5/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP5900SDX-2.5: 150 mA ultra-low-noise CMOS low-dropout regulator with enable, 2.5 V fixed output, 2.5-5.5 V input, 25 uA quiescent current, WSON-6 (NGF).",
+ "family": "LP5900",
+ "variants": [
+  {
+   "mpn": "LP5900SDX-1.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5900SDX-2.5/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP5900SDX-2.7/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5900SDX-2.8/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5900SDX-3.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP5900SDX-3.3/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp5900.pdf",
+   "revision": "SNVS358R - JULY 2005 - REVISED JUNE 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "6126aa6a22d71ba537ba6ce4554f111aa9f105ee40b6b9ec5b4ebfc1d7bf3796"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "1 to 150 mA, VIN from VOUT + 1 V to 5.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.15,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.25,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 25.0,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.001/ %/mA; times 10000*V"
+  },
+  "shutdown_uA": {
+   "typ": 0.003,
+   "max": 1.0,
+   "cond": "EN at 0.3 V, max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.3,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 6.5,
+   "cond": "rms, 10 Hz to 100 kHz, VIN 4.2 V, 150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 79.8,
+   "cond": "NGF",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.2,
+   "cond": "NGF, exposed pad",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 84.4,
+   "cond": "NGF, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.33,
+   "typ": 0.47,
+   "max": 10.0,
+   "cond": "for stability, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 5.0,
+   "max": 500.0,
+   "cond": "input and output capacitor",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 2.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "output 100 mV low, max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 50.0,
+   "cond": "input current less the load, max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     25.0
+    ],
+    [
+     0.15,
+     160.0
+    ]
+   ],
+   "cond": "input current less the load, max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP5900SDX-1.8/NOPB"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     50.0
+    ],
+    [
+     0.15,
+     230.0
+    ]
+   ],
+   "cond": "input current less the load, max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP5900SDX-1.8/NOPB"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     85.0
+    ],
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     10000.0,
+     65.0
+    ],
+    [
+     50000.0,
+     52.0
+    ],
+    [
+     100000.0,
+     40.0
+    ]
+   ],
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP5900SDX-1.8/NOPB"
+  }
+ },
+ "package": {
+  "name": "WSON-6 (NGF)",
+  "pins": {
+   "1": "OUT",
+   "2": "NC",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 3"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern for it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

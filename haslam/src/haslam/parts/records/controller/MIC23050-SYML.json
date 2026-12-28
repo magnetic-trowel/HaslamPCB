@@ -1,0 +1,236 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC23050-SYML",
+ "manufacturer": "Micrel (Microchip)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MIC23050-SYML: 2.7 to 5.5 V input, fixed 3.3 V 0.6 A synchronous buck, 0.45/0.5 ohm switches, 4 MHz, hysteretic light-load mode, 20 uA quiescent current, MLF-8 2 x 2 mm.",
+ "family": "MIC23050",
+ "variants": [
+  {
+   "mpn": "MIC23050-SYML",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/740f/A700000007207216.pdf",
+   "revision": "M9999-092211-E",
+   "retrieved": "2026-12-25",
+   "sha256": "b01e9081e38bd80c952752a6faaacaafd669015f8edcdb897eaf09c28be2dd58",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "DFN-8 2 x 2 mm (MLF-8)",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.9
+  ],
+  "loc": "p. 15: nominal body, greatest height; the sheet gives no land pattern. Pins from p. 2; the drawing shows an exposed pad of 1.2 x 0.6 mm",
+  "pins": {
+   "1": "SW",
+   "2": "EN",
+   "3": "NC",
+   "4": "SNS",
+   "5": "CFF",
+   "6": "AGND",
+   "7": "VIN",
+   "8": "PGND",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 90.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.45,
+   "typ": 2.55,
+   "max": 2.65,
+   "cond": "TA 25 C, VIN 3.6 V; limits over TJ -40 to 125 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "TA 25 C, VIN 3.6 V; limits over TJ -40 to 125 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 20.0,
+   "max": 32.0,
+   "cond": "no load, light-load mode",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 4.0,
+   "cond": "TA 25 C, VIN 3.6 V; limits over TJ -40 to 125 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vout_V": {
+   "typ": 3.3,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "current_limit_A": {
+   "min": 0.65,
+   "typ": 1.0,
+   "max": 1.7,
+   "cond": "PWM mode",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "typ": 89.0,
+   "cond": "TA 25 C, VIN 3.6 V; limits over TJ -40 to 125 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 500.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 3400.0,
+   "typ": 4000.0,
+   "max": 4600.0,
+   "cond": "120 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 0.65,
+   "cond": "to 90 % of VOUT",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_threshold_V": {
+   "min": 0.5,
+   "typ": 0.8,
+   "max": 1.2,
+   "cond": "turning on",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "TA 25 C, VIN 3.6 V; limits over TJ -40 to 125 C where printed in bold",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 4 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "3.4 to 4.6 MHz at 120 mA; lower at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V, fixed; other codes: 1.0 V (C), 1.2 V (4), 1.8 V (G)",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "The letter after MIC23050- names the output voltage."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (vout_V) and not the reference."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The drawing on p. 15 shows an exposed pad; the pin table does not name it."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

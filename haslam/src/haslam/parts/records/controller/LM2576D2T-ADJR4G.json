@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2576D2T-ADJR4G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2576D2T-ADJR4G: up to 40 V input, 3.0 A non-synchronous (external Schottky) buck, bipolar switch, 52 kHz, adjustable output, voltage-mode control with internal compensation, D2PAK-5 (TO-263-5).",
+ "family": "LM2576",
+ "variants": [
+  {
+   "mpn": "LM2576D2T-ADJR4G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/lm2576-d.pdf",
+   "revision": "Rev. 11",
+   "retrieved": "2026-12-24",
+   "sha256": "2036a7a442b012e6b225681675c7f03e2fab8a0ca9a54f181a28aa84488a4647",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "D2PAK-5 (TO-263-5)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 28",
+  "body_mm": [
+   10.02,
+   9.19,
+   4.57
+  ],
+  "lands_mm": [
+   [
+    1,
+    -6.485,
+    -3.404,
+    3.05,
+    1.016
+   ],
+   [
+    2,
+    -6.485,
+    -1.702,
+    3.05,
+    1.016
+   ],
+   [
+    3,
+    -6.485,
+    0.0,
+    3.05,
+    1.016
+   ],
+   [
+    4,
+    -6.485,
+    1.702,
+    3.05,
+    1.016
+   ],
+   [
+    5,
+    -6.485,
+    3.404,
+    3.05,
+    1.016
+   ],
+   [
+    "TAB",
+    3.82,
+    0,
+    8.38,
+    10.49
+   ]
+  ],
+  "pins": {
+   "1": "Vin",
+   "2": "Output",
+   "3": "GND",
+   "4": "Feedback",
+   "5": "ON/OFF",
+   "TAB": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "output to ground, steady state",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_V": {
+   "max": 40.0,
+   "cond": "the limits of the output voltage hold from 8.0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.217,
+   "typ": 1.23,
+   "max": 1.243,
+   "cond": "VIN 12 V, load 0.5 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vout_V": {
+   "min": 1.23,
+   "max": 37.0,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 24"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 9000.0,
+   "cond": "switch off, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 80.0,
+   "max": 200.0,
+   "cond": "ON/OFF at 5.0 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 47.0,
+   "typ": 52.0,
+   "max": 58.0,
+   "cond": "typical at TJ 25 C, limits from 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 94.0,
+   "typ": 98.0,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_off_high_V": {
+   "min": 2.2,
+   "cond": "regulator off, TJ 25 C, typical threshold 1.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_off_low_V": {
+   "max": 1.0,
+   "cond": "regulator on, TJ 25 C, typical threshold 1.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_vce_sat_V": {
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "3.0 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 4.2,
+   "typ": 5.8,
+   "max": 6.9,
+   "cond": "TJ 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 52 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "Falls when the output is overloaded.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R2/R1), R2 from the output to Feedback, R1 (1 to 5 kohm) from Feedback to ground",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R1 1.8 kohm, R2 9.88 kohm: 7.98 V; the example of the sheet"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

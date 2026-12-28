@@ -1,0 +1,290 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS63810YFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS63810YFFR: 2.2-5.5 V input, 2.5 A buck-boost converter with I2C, output of 1.8 to 5.2 V in 25 mV steps, two presets by a pin, 13 uA quiescent current, DSBGA-15, DSBGA-15 (YFF0015).",
+ "family": "TPS6381x",
+ "variants": [
+  {
+   "mpn": "TPS63810YFFR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS63811YFFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps63810.pdf",
+   "revision": "SLVSEK4C - JULY 2019 - REVISED FEBRUARY 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "0f96fceae24087f6c6c696aeab27876c0479d3bf968b813d998d6a8ab5271559"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 80.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 20.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.35,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "typ": 2.1,
+   "max": 2.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.2,
+   "max": 6.5,
+   "cond": "boost operation",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "buck operation; boost 2.6, buck-boost 1.6 MHz typ",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the mode: 2.0 MHz as buck, 1.6 MHz as buck-boost, 2.6 MHz as boost",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz: period 500 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.8 V + code*25 mV with bit RANGE (bit 6 of register CONTROL, 0x01) at 0, as at start, 2.025 V + code*25 mV with RANGE at 1; the code in register VOUT1 (VSEL low, 3.3 V at start) or VOUT2 (VSEL high, 3.45 V at start)",
+   "src": "ds",
+   "loc": "p. 23 and p. 24 register VOUT1 and VOUT2",
+   "check": "code 60: 3.3 V, 3.525 V in the high range"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is set in a register, there is no feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-15 (YFF0015)",
+  "body_mm": [
+   2.285,
+   1.374,
+   0.625
+  ],
+  "pins": {
+   "A1": "EN",
+   "A2": "VIN",
+   "A3": "VIN",
+   "B1": "VSEL",
+   "B2": "LX1",
+   "B3": "LX1",
+   "C1": "AGND",
+   "C2": "GND",
+   "C3": "GND",
+   "D1": "SCL",
+   "D2": "LX2",
+   "D3": "LX2",
+   "E1": "SDA",
+   "E2": "VOUT",
+   "E3": "VOUT"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -0.4,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.0,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "A3",
+    0.4,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.4,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.0,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B3",
+    0.4,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.4,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.0,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "C3",
+    0.4,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D1",
+    -0.4,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "D2",
+    0.0,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "D3",
+    0.4,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E1",
+    -0.4,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "E2",
+    0.0,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "E3",
+    0.4,
+    0.8,
+    0.23,
+    0.23
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 YFF0015 land pattern"
+ }
+}

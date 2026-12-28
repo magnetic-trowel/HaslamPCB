@@ -1,0 +1,370 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "INN3678C-H606-TL",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "INN3678C-H606-TL: isolated offline flyback switcher with a 750 V, 0.52 ohm PowiGaN switch, 1.7 A peak limit, secondary-side control over an isolated link, synchronous rectifier driver, quasi-resonant and continuous mode up to 132 kHz, output divider at the feedback pin, InSOP-24D, 17 pins.",
+ "family": "InnoSwitch3-EP",
+ "variants": [
+  {
+   "mpn": "INN3672C-H601-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3673C-H601-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3674C-H601-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3675C-H601-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3676C-H601-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3677C-H601-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3678C-H606-TL",
+   "note": "this record"
+  },
+  {
+   "mpn": "INN3679C-H606-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3670C-H606-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3692C-H606-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3694C-H606-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "INN3696C-H606-TL",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.power.com/sites/default/files/documents/innoswitch3-ep_family_datasheet.pdf",
+   "revision": "InnoSwitch3-EP",
+   "retrieved": "2026-12-25",
+   "sha256": "9594e37e4a9a5918f8b8fdd42f1c9970b8ec875ab71d8e1662b0fccdf5e3105f"
+  }
+ ],
+ "package": {
+  "name": "InSOP-24D, 17 pins",
+  "body_mm": [
+   10.8,
+   9.4,
+   1.6
+  ],
+  "pins": {
+   "1": "IS",
+   "2": "GND",
+   "3": "FB",
+   "4": "BPS",
+   "5": "SR",
+   "6": "VOUT",
+   "7": "FWD",
+   "8": "NC",
+   "9": "NC",
+   "10": "NC",
+   "11": "NC",
+   "12": "NC",
+   "13": "V",
+   "14": "BPP",
+   "15": "NC",
+   "16": "S",
+   "17": "S",
+   "18": "S",
+   "19": "S",
+   "24": "D"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 36"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.25,
+   "typ": 1.265,
+   "max": 1.28,
+   "cond": "FB pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.581,
+   "typ": 1.7,
+   "max": 1.819,
+   "cond": "0.47 uF at BPP, di/dt 375 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 26 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "min": 145.0,
+   "typ": 266.0,
+   "max": 425.0,
+   "cond": "BPP supply, not switching, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "evaluation layout of Figure 25",
+   "src": "ds",
+   "loc": "p. 24 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "clock_max_kHz": {
+   "min": 118.0,
+   "typ": 132.0,
+   "max": 145.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "clock_startup_kHz": {
+   "min": 23.0,
+   "typ": 25.0,
+   "max": 27.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 12.4,
+   "typ": 14.6,
+   "max": 16.9,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "bypass_V": {
+   "min": 4.65,
+   "typ": 4.9,
+   "max": 5.15,
+   "cond": "BPP pin",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "bypass_hysteresis_V": {
+   "typ": 0.39,
+   "cond": "BPP pin, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "auto_restart_on_ms": {
+   "min": 75.0,
+   "typ": 82.0,
+   "max": 89.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "min": 30.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 70.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "secondary_bypass_V": {
+   "min": 4.2,
+   "typ": 4.4,
+   "max": 4.6,
+   "cond": "BPS pin",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "secondary_uvlo_V": {
+   "min": 3.6,
+   "typ": 3.8,
+   "max": 4.0,
+   "cond": "BPS pin",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "output_current_sense_mV": {
+   "min": 35.17,
+   "typ": 35.9,
+   "max": 36.62,
+   "cond": "IS pin",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 2480.0,
+   "typ": 3380.0,
+   "max": 4370.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 29 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 7.5,
+   "typ": 11.8,
+   "max": 19.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "sr_drive_V": {
+   "min": 4.2,
+   "typ": 4.4,
+   "max": 4.6,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "sr_turn_off_mV": {
+   "typ": 2.5,
+   "cond": "drain below source",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "sr_pullup_A": {
+   "min": 0.135,
+   "typ": 0.165,
+   "max": 0.195,
+   "cond": "2 nF, 100 kHz",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "sr_pulldown_A": {
+   "min": 0.26,
+   "typ": 0.298,
+   "max": 0.336,
+   "cond": "2 nF, 100 kHz",
+   "src": "ds",
+   "loc": "p. 30 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 18.0,
+   "cond": "top of the package",
+   "src": "ds",
+   "loc": "p. 24 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 750.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 6.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 24 ratings"
+  },
+  "supply_mA": {
+   "min": 0.93,
+   "typ": 1.24,
+   "max": 1.79,
+   "cond": "BPP supply, switching at 132 kHz, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 25 electrical characteristics"
+  },
+  "current_limit_increased_A": {
+   "min": 1.767,
+   "typ": 1.9,
+   "max": 2.033,
+   "cond": "4.7 uF at BPP, di/dt 375 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 27 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 520.0,
+   "max": 680.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 28 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the secondary controller asks for each cycle, up to 132 kHz; the clock follows the load and the valleys",
+   "src": "ds",
+   "loc": "p. 3 functional description, p. 29 maximum switching frequency",
+   "method": "text",
+   "check": "118 to 145 kHz at most.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.265 V*(1 + R_UPPER/R_LOWER), R_UPPER from the output to FB, R_LOWER from FB to secondary ground",
+   "src": "ds",
+   "loc": "p. 15 output voltage feedback circuit",
+   "method": "text",
+   "check": "computed: 100 kohm, 34 kohm: 4.99 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain; the table gives only the lowest drain voltage (drain_supply_min_V) and the breakdown voltage."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The part takes its supply from the drain; see sw_abs_max_V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings. See tj_abs_max_C."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load up to clock_max_kHz."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The land pattern on p. 36 merges the SOURCE pads and does not give the place of every pad on the primary side."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

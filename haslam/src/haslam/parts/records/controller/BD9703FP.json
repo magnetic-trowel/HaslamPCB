@@ -1,0 +1,181 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9703FP",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9703FP: 8 to 35 V input, 1.5 A buck with an internal P-channel switch, external Schottky, 300 kHz, compensation inside, TO-252-5.",
+ "family": "BD9701, BD9702, BD9703: 100, 110, 300 kHz",
+ "variants": [
+  {
+   "mpn": "BD9703FP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/b780/0900766b80c27dca.pdf",
+   "revision": "Appendix1-Rev2.0",
+   "retrieved": "2026-12-25",
+   "sha256": "46d9434b2f3e82d58eabd6203193b8174cc07a1221aea6d31f483407ffb73d5e",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "TO-252-5",
+  "body_mm": [
+   6.7,
+   5.7,
+   2.5
+  ],
+  "loc": "p. 7: greatest figures, body without tab and leads; no land pattern",
+  "pins": {
+   "1": "VCC",
+   "2": "OUT",
+   "3": "GND",
+   "4": "INV",
+   "5": "STBY",
+   "FIN": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 8.0,
+   "max": 35.0,
+   "cond": "lowest: 8 V, or 3 V above VOUT where that is higher",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 32.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "switch_mohm": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "fb_current_uA": {
+   "typ": 1.0,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 5000.0,
+   "max": 12000.0,
+   "cond": "VCC 12 V, VO 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 5.0,
+   "cond": "STBY 0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "efficiency_pct": {
+   "typ": 86.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "270 to 330 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), figure 31: 5 V",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 4 kohm, R2 1 kohm: 5.0 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives only the operating ambient, -40 to 85 C (p. 2)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives dissipation: 0.8 W at 25 C without a heat sink, down 6.4 mW/K (p. 2)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

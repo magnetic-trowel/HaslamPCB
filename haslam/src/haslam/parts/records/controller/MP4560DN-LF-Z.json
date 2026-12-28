@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP4560DN-LF-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP4560DN-LF-Z: 3.8 to 55 V input, 2 A buck with a 250 mohm upper switch and an outside diode, up to 2 MHz set by a resistor, current-mode control with external compensation, 140 uA quiescent current, SOIC-8 with exposed pad.",
+ "family": "MP4560",
+ "variants": [
+  {
+   "mpn": "MP4560DN-LF-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/4ae5/A700000013717906.pdf",
+   "revision": "Rev. 1.01",
+   "retrieved": "2026-12-25",
+   "sha256": "7aed85346eeccf3a10f8d6db9fa3bd4d6da95f29d613e5af63d18056c9d083ec",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 with exposed pad",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.6,
+    0.61
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.6,
+    0.61
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.6,
+    0.61
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.6,
+    0.61
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.6,
+    0.61
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.6,
+    0.61
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.6,
+    0.61
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.6,
+    0.61
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.62,
+    3.51
+   ]
+  ],
+  "loc": "p. 19: body at mid tolerance, greatest height; \"Recommended Land Pattern\": pads 1.60 x 0.61, rows 5.40 apart, 1.27 pitch, pad 3.51 x 2.62. Pins from p. 2 and p. 4",
+  "pins": {
+   "1": "SW",
+   "2": "EN",
+   "3": "COMP",
+   "4": "FB",
+   "5": "GND",
+   "6": "FREQ",
+   "7": "VIN",
+   "8": "BST",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.8,
+   "max": 55.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 52.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "reference_V": {
+   "min": 0.78,
+   "typ": 0.8,
+   "max": 0.82,
+   "cond": "4.5 to 55 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "min": 175.0,
+   "typ": 250.0,
+   "max": 330.0,
+   "cond": "VBST-SW 5 V, bench characterization",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 1.0,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 2.6,
+   "typ": 3.2,
+   "max": 4.5,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 5.7,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gain_V_V": {
+   "typ": 400.0,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "typ": 120.0,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_source_uA": {
+   "typ": 10.0,
+   "cond": "called a least value",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_sink_uA": {
+   "typ": 10.0,
+   "cond": "called a least value, printed as a negative current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_V": {
+   "min": 2.7,
+   "typ": 3.0,
+   "max": 3.3,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.35,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "VFB from 0 to 0.8 V, bench characterization",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "RFREQ 95 kohm",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "VEN below 0.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 140.0,
+   "cond": "no load, VFB 0.9 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.4,
+   "typ": 1.55,
+   "max": 1.7,
+   "cond": "VIN 12 V, VEN 2.5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.5,
+   "cond": "SW, absolute maximum above VIN; lowest -0.5 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_FREQ[kohm] = 100000/f_SW[kHz] - 5, R_FREQ from FREQ to ground",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "computed: 500 kHz: 195 kohm, the example of the sheet; 1 MHz: 95 kohm, the test point of p. 3.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 31.6 kohm, R2 10 kohm: 3.328 V"
+  }
+ },
+ "notes": [
+  "The current limit falls to about half with FB at 0 (p. 9)."
+ ],
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "Only the top of the range is printed, 2 MHz (p. 1)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

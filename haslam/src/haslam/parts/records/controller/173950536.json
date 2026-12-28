@@ -1,0 +1,166 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "173950536",
+ "manufacturer": "Wuerth Elektronik",
+ "class": "controller",
+ "status": "research record",
+ "summary": "173950536: 6.5 to 36 V input, fixed 5 V output, 0.5 A buck module with inductor and capacitors inside, 710 kHz, current-mode control, pulse skipping at light load, pin-compatible with a 7805 regulator, SIP-3.",
+ "family": "MagI3C FDSM: 173950336 (3.3 V), 173950536 (5 V)",
+ "variants": [
+  {
+   "mpn": "173950536",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/9c08/A700000007115427.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "d42b088fdfd65706460554d907de86b068d037ee789009d1196caad2e3e3998f",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SIP-3 module, 2.54 mm pitch",
+  "body_mm": [
+   11.6,
+   7.55,
+   10.16
+  ],
+  "loc": "pp. 1 and 33: nominal; holes of 1.0 mm in a row 5.08 mm long, 2.15 mm from the edge",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 6.5,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "cout_uF": {
+   "max": 680.0,
+   "cond": "TA 25 C, 500 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "case_max_C": {
+   "max": 100.0,
+   "cond": "TA 25 C, 500 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ca_K_W": {
+   "typ": 70.0,
+   "cond": "no heat sink, still air",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "VIN 24 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "vout_V": {
+   "typ": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ripple_mV": {
+   "typ": 5.0,
+   "cond": "500 mA, 22 uF, 20 MHz",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 550.0,
+   "typ": 710.0,
+   "max": 850.0,
+   "cond": "VIN 12 V, continuous current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 200.0,
+   "max": 1500.0,
+   "cond": "no load, switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 710 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "550 to 850 kHz; pulses are skipped at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5 V fixed inside",
+   "src": "ds",
+   "loc": "p. 5",
+   "check": "within 4 % at 25 C and 500 mA; 173950336 gives 3.3 V."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed inside and the sheet gives no reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet limits the case to 100 C and gives no junction limit but the thermal shutdown (p. 5)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the resistance from the case to the air, theta_ca_K_W (p. 5)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

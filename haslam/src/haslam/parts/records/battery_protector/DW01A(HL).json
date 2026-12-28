@@ -1,0 +1,197 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "DW01A(HL)",
+ "manufacturer": "HL Microelectronics",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "DW01A(HL): single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.3 V, overdischarge 2.5 V, charges a cell at 0 V, SOT-23-6.",
+ "family": "HL DW01A, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "DW01A(HL)",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ebac348e59efd1135a6bce4dd2c7bd0f.pdf?productCode=C18164398",
+   "revision": "Version 2.1",
+   "retrieved": "2026-12-25",
+   "sha256": "e845451c29e356c3a5f48a4530f44d817432a84cd858697f060fc69d8da4c167",
+   "note": "copy of the maker's sheet kept by LCSC under C18164398"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "DOUT",
+   "2": "VM",
+   "3": "COUT",
+   "4": "NC",
+   "5": "VDD",
+   "6": "VSS"
+  },
+  "src": "ds",
+  "loc": "p. 3 package outline, middle of the length and width given, largest height"
+ },
+ "params": {
+  "vbat_abs_max_V": {
+   "min": -0.3,
+   "max": 9.0,
+   "cond": "VDD to VSS",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "overcharge_V": {
+   "min": 4.25,
+   "typ": 4.3,
+   "max": 4.35,
+   "cond": "cell voltage rising, VDD 3.6 V, 25 C; 4.3 with a tolerance of 50 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "overcharge_release_V": {
+   "min": 4.05,
+   "typ": 4.1,
+   "max": 4.15,
+   "cond": "cell voltage falling, VDD 3.6 V, 25 C; 4.1 with a tolerance of 50 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "overcharge_delay_ms": {
+   "min": 77.0,
+   "typ": 110.0,
+   "max": 143.0,
+   "cond": "overcharge, VDD 3.6 V, 25 C; 110 with a tolerance of 30 %, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "overdischarge_V": {
+   "min": 2.425,
+   "typ": 2.5,
+   "max": 2.575,
+   "cond": "cell voltage falling, VDD 3.6 V, 25 C; 2.5 with a tolerance of 75 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "overdischarge_release_V": {
+   "min": 2.825,
+   "typ": 2.9,
+   "max": 2.975,
+   "cond": "cell voltage rising, VDD 3.6 V, 25 C; 2.9 with a tolerance of 75 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "overdischarge_delay_ms": {
+   "min": 38.5,
+   "typ": 55.0,
+   "max": 71.5,
+   "cond": "overdischarge, VDD 3.6 V, 25 C; 55 with a tolerance of 30 %, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "min": 4.9,
+   "typ": 7.0,
+   "max": 9.1,
+   "cond": "discharge overcurrent, VDD 3.6 V, 25 C; 7 with a tolerance of 30 %, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "sense_below_supply_max_V": {
+   "max": 25.0,
+   "cond": "VDD less VM; VM at most 0.3 V above VDD",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "pd_W": {
+   "max": 0.625,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "short_circuit_V": {
+   "typ": 1.44,
+   "cond": "VM to VSS",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.13,
+   "typ": 0.15,
+   "max": 0.17,
+   "cond": "VM to VSS, VDD 3.6 V, 25 C; 0.15 with a tolerance of 20 mV, limits calculated",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "Other makers sell a DW01A with other thresholds, delays and currents: a board that names only DW01A leaves the maker open."
+ ],
+ "gaps": [
+  {
+   "key": "charge_overcurrent_V",
+   "reason": "The data sheet gives no protection against a charge overcurrent."
+  },
+  {
+   "key": "charge_overcurrent_delay_ms",
+   "reason": "The data sheet gives no protection against a charge overcurrent."
+  },
+  {
+   "key": "supply_V",
+   "reason": "The data sheet gives no operating range, only the absolute maximum vbat_abs_max_V and the thresholds."
+  },
+  {
+   "key": "short_circuit_delay_us",
+   "reason": "The data sheet gives the short-circuit level only."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The data sheet gives no supply current."
+  },
+  {
+   "key": "powerdown_uA",
+   "reason": "The data sheet names a low power mode without its current."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

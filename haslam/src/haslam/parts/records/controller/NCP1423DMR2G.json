@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1423DMR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1423DMR2G: 0.8 V to VOUT input, synchronous boost up to 3.3 V, 200 mA from 2.5 V, 0.3/0.6 ohm switches, pulse-frequency control, low-battery detector, Micro10.",
+ "family": "NCP1423",
+ "variants": [
+  {
+   "mpn": "NCP1423DMR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1423-d.pdf",
+   "revision": "Rev. 9",
+   "retrieved": "2026-12-24",
+   "sha256": "b73f96d08b56f0c7f4d95eef88bab1d3e95b638d6b518d5e907911429dfa662b",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "Micro10 (MSOP-10)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 15",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.12,
+    -1.0,
+    1.04,
+    0.32
+   ],
+   [
+    2,
+    -2.12,
+    -0.5,
+    1.04,
+    0.32
+   ],
+   [
+    3,
+    -2.12,
+    -0.0,
+    1.04,
+    0.32
+   ],
+   [
+    4,
+    -2.12,
+    0.5,
+    1.04,
+    0.32
+   ],
+   [
+    5,
+    -2.12,
+    1.0,
+    1.04,
+    0.32
+   ],
+   [
+    6,
+    2.12,
+    1.0,
+    1.04,
+    0.32
+   ],
+   [
+    7,
+    2.12,
+    0.5,
+    1.04,
+    0.32
+   ],
+   [
+    8,
+    2.12,
+    -0.0,
+    1.04,
+    0.32
+   ],
+   [
+    9,
+    2.12,
+    -0.5,
+    1.04,
+    0.32
+   ],
+   [
+    10,
+    2.12,
+    -1.0,
+    1.04,
+    0.32
+   ]
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "REF",
+   "3": "FB",
+   "4": "GND",
+   "5": "OUT",
+   "6": "BAT",
+   "7": "LX",
+   "8": "ADEN",
+   "9": "LBI",
+   "10": "LBO"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 0.8,
+   "cond": "highest: VOUT",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction operating temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 3.3,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "start_V": {
+   "typ": 0.85,
+   "max": 0.9,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.493,
+   "typ": 0.5,
+   "max": 0.508,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "rectifier_mohm": {
+   "typ": 600.0,
+   "max": 800.0,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "typ": 1.2,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 12.0,
+   "cond": "into OUT, FB 0.7 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_input_uA": {
+   "typ": 2.0,
+   "max": 3.0,
+   "cond": "into BAT, 1.2 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 1.5,
+   "cond": "into BAT, 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_max_us": {
+   "min": 1.15,
+   "typ": 1.4,
+   "max": 2.8,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "off_time_min_ns": {
+   "min": 80.0,
+   "typ": 200.0,
+   "max": 350.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "min": 0.2,
+   "cond": "VIN 2.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 2.0,
+   "max": 8.0,
+   "cond": "VIN 1.2 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_falling_V": {
+   "min": 0.34,
+   "typ": 0.5,
+   "max": 0.68,
+   "cond": "VBAT 1.2 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "max": 145.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "Ta 25 C, VOUT 3.3 V, limits from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "all input and output pins, LX among them",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: 560 kohm, 100 kohm: 3.3 V"
+  },
+  "clock_setting": {
+   "expr": "No fixed clock: pulse-frequency control.",
+   "src": "ds",
+   "loc": "p. 1 \"PFM\"",
+   "check": "No clock to compute.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "No fixed clock: pulse-frequency control with a longest on time (on_time_max_us) and a shortest off time (off_time_min_ns)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the longest on time (on_time_max_us)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

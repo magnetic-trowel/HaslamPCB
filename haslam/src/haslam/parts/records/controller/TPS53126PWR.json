@@ -1,0 +1,483 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS53126PWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS53126PWR: 4.5-24 V input dual synchronous step-down controller for external N-channel MOSFETs, D-CAP2 adaptive on time at 350 or 700 kHz by a pin, 0.765 V reference, no external compensation, low-side on-resistance current limit, TSSOP-24 (PW0024A).",
+ "family": "TPS53126",
+ "variants": [
+  {
+   "mpn": "TPS53126PWR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS53126RGER",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps53126.pdf",
+   "revision": "SLUS909B - MAY 2009 - REVISED AUGUST 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "f56f8ad436c4bcf9cedba14102a765f42549cca4d2166cbc2d4824dae3218ae5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "VIN, EN1, EN2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 26.0,
+   "cond": "SW1, SW2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 450.0,
+   "max": 800.0,
+   "cond": "both channels on, VFB 0.8 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 30.0,
+   "max": 60.0,
+   "cond": "EN 0 V, TA 25 C, VREG5 on",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.755,
+   "typ": 0.765,
+   "max": 0.775,
+   "cond": "TA 25 C, 350 kHz (TEST2 at ground); 748 to 768 mV, 758 typ, at 700 kHz",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vcc_V": {
+   "min": 4.6,
+   "typ": 5.0,
+   "max": 5.2,
+   "cond": "VREG5, VIN 5.5 to 24 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 5.5,
+   "max": 11.0,
+   "cond": "source, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 2.5,
+   "max": 5.0,
+   "cond": "sink, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 4.0,
+   "max": 12.0,
+   "cond": "source, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "sink, 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 0.85,
+   "typ": 1.2,
+   "max": 1.4,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.0,
+   "max": 4.3,
+   "cond": "V5FILT, wake up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.2,
+   "typ": 0.3,
+   "max": 0.4,
+   "cond": "V5FILT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "EN1, EN2",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "EN1, EN2",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "trip_current_uA": {
+   "min": 8.5,
+   "typ": 10.0,
+   "max": 11.5,
+   "cond": "TRIP source current, TA 25 C; 4000 ppm/C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "trip_voltage_mV": {
+   "min": 30.0,
+   "max": 300.0,
+   "cond": "setting range",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_ns": {
+   "typ": 490.0,
+   "cond": "channel 1, SW 12 V, VO 1.8 V, 350 kHz; 165 at 700 kHz",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 285.0,
+   "cond": "TA 25 C, 350 kHz; 216 at 700 kHz",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 350.0,
+   "cond": "TEST2 at ground",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "min": 350.0,
+   "max": 700.0,
+   "cond": "the two settings of TEST2: ground and V5FILT",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 88.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 43.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 43.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "TEST2 at ground: 350 kHz; TEST2 at V5FILT: 700 kHz",
+   "src": "ds",
+   "loc": "p. 12 switching frequency selection",
+   "set_by": "pin",
+   "check": "350 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 786 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground) at 350 kHz; 0.758 V at 700 kHz; the sheet adds half the ripple at VFB to the reference",
+   "src": "ds",
+   "loc": "p. 16 eq. 11, without the ripple term",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 13.53 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "V_trip = (I_OCL - (V_IN - V_O)*V_O/(2*L*f_SW*V_IN))*R_DS(on) of the low side; R_trip = V_trip/10 uA",
+   "src": "ds",
+   "loc": "p. 16 eq. 13 and 14",
+   "check": "V_trip 100 mV: 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the low-side MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-24 (PW0024A)",
+  "body_mm": [
+   7.8,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "DRVH1",
+   "2": "VBST1",
+   "3": "EN1",
+   "4": "VO1",
+   "5": "VFB1",
+   "6": "GND",
+   "7": "TEST1",
+   "8": "VFB2",
+   "9": "VO2",
+   "10": "EN2",
+   "11": "VBST2",
+   "12": "DRVH2",
+   "13": "SW2",
+   "14": "DRVL2",
+   "15": "PGND2",
+   "16": "TRIP2",
+   "17": "TEST2",
+   "18": "V5FILT",
+   "19": "VREG5",
+   "20": "VIN",
+   "21": "TRIP1",
+   "22": "PGND1",
+   "23": "DRVL1",
+   "24": "SW1"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    -2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "22",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "23",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "24",
+    2.9,
+    -3.575,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 30 PW0024A land pattern"
+ }
+}

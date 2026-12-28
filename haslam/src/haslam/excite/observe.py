@@ -67,8 +67,8 @@ class Observer:
 # a controller's input pin, and the output pin of its own regulator that feeds its logic and drivers from it
 CTRL_IN = re.compile(r"^(P?VIN\d?|AVIN|IN|VP|V\+|VSUP)$", re.I)
 CTRL_REG = re.compile(r"^((INT|DR|P|EXT)?VCC\w*|(P|D|A)?VDD\w*|VREG\w*|LDO\w*|VDRV|BP\d*)$", re.I)
-# how far below its ground an input pin may go where no record states it: -0.3 V in 155 of the library's 160 converter and
-# charger records that state one (the others -0.2 to -0.5 V)
+# how far below its ground an input pin may go where no record states it: -0.3 V in 1,450 of the library's 1,617 converter and
+# charger records that state one (the others 0 to -2 V)
 INPUT_BELOW_GROUND_V = 0.3
 
 

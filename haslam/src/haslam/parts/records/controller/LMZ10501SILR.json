@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ10501SILR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ10501SILR: 2.7-5.5 V input, 1 A synchronous step-down power module with the inductor inside, output 0.6 to 3.6 V set by a control voltage from a divider at the 2.35 V reference pin, fixed 2 MHz, MicroSiP-8 (SIL0008G).",
+ "family": "LMZ10501",
+ "variants": [
+  {
+   "mpn": "LMZ10501SILR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz10501.pdf",
+   "revision": "SNVS677H - MAY 2011 - REVISED OCTOBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "a10e7c9a40fe1c2e5408f418dd54cc7f1dd15814c97102d10d5abd999309dd4e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.2,
+   "max": 6.0,
+   "cond": "VIN, VREF to SGND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 3.6,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vref_out_V": {
+   "typ": 2.35,
+   "cond": "the VREF pin; the output is 2.5 times the voltage at VCON",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "reference_times_gain_V": {
+   "min": 5.7575,
+   "typ": 5.875,
+   "max": 5.9925,
+   "cond": "VIN 5.5 V, VCON 1.44 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "control_gain_ratio": {
+   "min": 2.4375,
+   "typ": 2.5,
+   "max": 2.575,
+   "cond": "VCON to FB",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1750.0,
+   "typ": 2000.0,
+   "max": 2250.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.025,
+   "typ": 1.35,
+   "cond": "VCON 1.72 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "average output"
+  },
+  "dropout_resistance_mohm": {
+   "typ": 305.0,
+   "max": 575.0,
+   "cond": "VIN to VOUT, 200 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 6500.0,
+   "max": 9500.0,
+   "cond": "VIN 5.5 V, VCON 1.6 V, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 11.0,
+   "max": 18.0,
+   "cond": "VIN 3.6 V, EN 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.24,
+   "typ": 2.41,
+   "max": 2.64,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 25.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 9.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.5,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 9.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 25.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 2 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 internal oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 180 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.875 V*R_B/(R_B + R_T), R_T (80 to 300 kohm) from VREF to VCON, R_B from VCON to SGND; 5.875 V is the 2.35 V reference times the gain of 2.5",
+   "src": "ds",
+   "loc": "p. 14 eq. 3",
+   "check": "R_T 150 k, R_B 66.5 k: 1.805 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "the output is 2.5 times the voltage at VCON; see vref_out_V and control_gain_ratio"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "MicroSiP-8 (SIL0008G)",
+  "body_mm": [
+   3,
+   2.6,
+   1.5
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "VCON",
+   "3": "FB",
+   "4": "SGND",
+   "5": "VOUT",
+   "6": "PGND",
+   "7": "VIN",
+   "8": "VREF",
+   "9": "SGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -0.95,
+    -0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -0.95,
+    0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -0.95,
+    0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    0.95,
+    0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    0.95,
+    0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    0.95,
+    -0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    0.95,
+    -0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    0.6,
+    2.25
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 SIL0008G land pattern"
+ }
+}

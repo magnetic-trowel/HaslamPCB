@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV890430MW33TXG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCV890430MW33TXG: 3.5 to 37 V input (withstands 45 V), 0.6 A automotive synchronous buck with a P-channel upper switch and 100 % duty, 550/300 mohm, fixed 3.3 V, 2 MHz (1 MHz above 20 V), reset output, DFN8 3x3.",
+ "family": "NCV890430",
+ "variants": [
+  {
+   "mpn": "NCV890430MW33TXG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv890430-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-24",
+   "sha256": "d6876decb207c6bade697a3f05dfac7d14c80234129a117d0ca9ba1cac258f3c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN8 3x3 with wettable flanks, exposed pad (GND)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 10",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.385,
+    -0.975,
+    0.53,
+    0.4
+   ],
+   [
+    2,
+    -1.385,
+    -0.325,
+    0.53,
+    0.4
+   ],
+   [
+    3,
+    -1.385,
+    0.325,
+    0.53,
+    0.4
+   ],
+   [
+    4,
+    -1.385,
+    0.975,
+    0.53,
+    0.4
+   ],
+   [
+    5,
+    1.385,
+    0.975,
+    0.53,
+    0.4
+   ],
+   [
+    6,
+    1.385,
+    0.325,
+    0.53,
+    0.4
+   ],
+   [
+    7,
+    1.385,
+    -0.325,
+    0.53,
+    0.4
+   ],
+   [
+    8,
+    1.385,
+    -0.975,
+    0.53,
+    0.4
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.66,
+    2.46
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "RSTB",
+   "3": "GND",
+   "4": "EN",
+   "5": "VOUT",
+   "6": "SYNC",
+   "7": "PGND",
+   "8": "SW",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 37.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.7,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "1 square inch, 4-layer board",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "typ": 2000.0,
+   "max": 3000.0,
+   "cond": "VIN 13.2 V, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 8.0,
+   "cond": "VIN 13.2 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 4.1,
+   "max": 4.5,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 3.2,
+   "max": 3.5,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "load above 100 mA and below 0.6 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2000.0,
+   "max": 2200.0,
+   "cond": "VIN 4.5 to 18 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_high_input_kHz": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "VIN 20 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.7,
+   "max": 1.9,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "min": 1.5,
+   "typ": 2.1,
+   "max": 2.7,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 550.0,
+   "max": 1000.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "max": 550.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "min": 45.0,
+   "max": 70.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "off_time_min_ns": {
+   "typ": 30.0,
+   "max": 50.0,
+   "cond": "2 MHz, duty below 100 %",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_sync_MHz": {
+   "min": 1.8,
+   "max": 2.5,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "max": 190.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "min": 5.0,
+   "max": 20.0,
+   "cond": "TJ -40 to 150 C, VIN 4.5 to 28 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "min": 0.6,
+   "cond": "rated output current, at least",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -3.0,
+   "cond": "SW, 20 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "Falls to 1 MHz above 20 V at the input and further in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V fixed, no divider",
+   "src": "ds",
+   "loc": "p. 4",
+   "check": "The order code sets the voltage (p. 9)."
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "Fixed output voltage: the sheet gives no feedback reference."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

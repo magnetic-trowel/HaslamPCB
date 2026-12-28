@@ -1,0 +1,218 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPV811R-5TR",
+ "manufacturer": "3PEAK",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TPV811R-5TR: Reset chip for one supply, 2.63 V, push-pull, active low, 200 ms, manual reset, SOT-23-5.",
+ "family": "TPV811, TPV812",
+ "variants": [
+  {
+   "mpn": "TPV811L-5TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV811M-5TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV811T-5TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV811S-5TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPV811R-5TR",
+   "note": "this record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/64f5d9cc024acb5917a0c0a538cdf9e9.pdf?productCode=C400850",
+   "revision": "2018/9/1 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "2ddec77f04affcc01648e7f4ab606d01de59fd8be46219b89c9254549342385f",
+   "note": "copy of the maker's sheet kept by LCSC under C400850"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "NC",
+   "3": "RESET",
+   "4": "MR",
+   "5": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 12 package outline SOT-23-5"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.55,
+   "typ": 2.63,
+   "max": 2.7,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 3.04,
+   "cond": "the limits of the threshold from its typical 2.63 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 5.26,
+   "cond": "printed as 2 x VTH in mV",
+   "src": "ds",
+   "loc": "p. 8 reset threshold hysteresis",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "50 uA; supply of 1 V or more",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "50 uA, supply of 1 V or more",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.0,
+   "max": 5.5,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "supply_A": {
+   "typ": 6e-06,
+   "max": 1.5e-05,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.5e-05,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "100 mV below the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 60.0,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "mr_pulse_ns": {
+   "min": 1000.0,
+   "cond": "text: a low level of at least 1 us",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "mr_low_ratio": {
+   "max": 0.3,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "mr_high_ratio": {
+   "min": 0.7,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "mr_pullup_kohm": {
+   "typ": 50.0,
+   "cond": "to the supply",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet prints a delay to the output, no curve and no duration of a dip that is ignored."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet prints no thermal resistance."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives the outline, no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

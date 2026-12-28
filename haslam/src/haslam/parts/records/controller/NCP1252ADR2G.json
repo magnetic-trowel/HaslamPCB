@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1252ADR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1252ADR2G: current-mode forward and flyback controller for an external MOSFET, 48 % duty, 50 to 500 kHz by a resistor, starts at 10 V, SOIC-8.",
+ "family": "NCP1252",
+ "variants": [
+  {
+   "mpn": "NCP1252ADR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b9cdf2dc80aa0322f2395f664c0374ae.pdf",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-24",
+   "sha256": "5eceb5f0fc9b12f233e469a8ca46bd02eebc7d6769879d7698cbbce3e3246693",
+   "note": "copy of the maker's sheet kept by LCSC under C904430"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 20",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.74,
+    -1.905,
+    1.52,
+    0.6
+   ],
+   [
+    2,
+    -2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    3,
+    -2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    4,
+    -2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    5,
+    2.74,
+    1.905,
+    1.52,
+    0.6
+   ],
+   [
+    6,
+    2.74,
+    0.635,
+    1.52,
+    0.6
+   ],
+   [
+    7,
+    2.74,
+    -0.635,
+    1.52,
+    0.6
+   ],
+   [
+    8,
+    2.74,
+    -1.905,
+    1.52,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "BO",
+   "3": "CS",
+   "4": "RT",
+   "5": "GND",
+   "6": "Drv",
+   "7": "VCC",
+   "8": "SSTART"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 28.0,
+   "cond": "VCC, pin table",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "vin_abs_max_V": {
+   "max": 28.0,
+   "cond": "continuous",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 169.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 9.4,
+   "typ": 10.0,
+   "max": 10.6,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 8.4,
+   "typ": 9.0,
+   "max": 9.6,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_uA": {
+   "max": 100.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "min": 500.0,
+   "typ": 1400.0,
+   "max": 2200.0,
+   "cond": "100 kHz, DRV open",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "supply_mA": {
+   "min": 2.0,
+   "typ": 2.7,
+   "max": 3.5,
+   "cond": "100 kHz, 1 nF",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 920.0,
+   "typ": 1000.0,
+   "max": 1080.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "blanking_ns": {
+   "typ": 160.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sense_delay_ns": {
+   "typ": 70.0,
+   "max": 150.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 92.0,
+   "typ": 100.0,
+   "max": 108.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_8k5_kHz": {
+   "min": 425.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "8.5 kohm at RT",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 45.6,
+   "typ": 48.0,
+   "max": 49.6,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 8.8,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "fault_timer_ms": {
+   "min": 10.0,
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "TJ 25 C, VCC 15 V, 43 kohm at RT, limits from -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_max_kHz": {
+   "min": 500.0,
+   "cond": "the part reaches at least this, guaranteed by design",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 50.0,
+   "max": 500.0,
+   "cond": "resistor at RT",
+   "src": "ds",
+   "loc": "p. 11"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by R_T from RT to GND, 50 to 500 kHz",
+   "src": "ds",
+   "loc": "p. 4 oscillator frequency",
+   "check": "No formula in the sheet; the table gives 43 kohm: 100 kHz and 8.5 kohm: 500 kHz.",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.0 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "check": "computed: 0.5 ohm: 2.0 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.0 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and the delay (sense_delay_ns)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature of 150 C is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,266 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS563252DRLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS563252DRLR: 3-17 V input, 3 A synchronous step-down converter with integrated 55/24.3 mohm switches, D-CAP3 adaptive on-time, 1.2 MHz, 0.6 V reference, power good, bootstrap capacitor inside, pulse skipping at light load, 1.6 mm x 1.6 mm SOT-563, SOT-563-6 (DRL0006A).",
+ "family": "TPS56325x",
+ "variants": [
+  {
+   "mpn": "TPS563252DRLR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS563257DRLR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps563252.pdf",
+   "revision": "SLUSEQ5A - AUGUST 2022 - REVISED MAY 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "4b277f43ea3b28d14116fc35ac69bfd70b552af7ca13413a04d68a97c6f76e4d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 10.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 137.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 58.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 29.8,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 29.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_ja_evm_K_W": {
+   "typ": 74.0,
+   "cond": "on the evaluation board of the maker",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "EN at 0 V, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.92,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.72,
+   "max": 2.8,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 55.0,
+   "cond": "25 C, VIN at least 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 24.3,
+   "cond": "25 C, VIN at least 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1200.0,
+   "cond": "25 C, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.1,
+   "typ": 4.1,
+   "max": 5.0,
+   "cond": "inductor valley current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "cond": "EN 5 V, FB 0.65 V, no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 1.2 MHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 229 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 3",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 45 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-563-6 (DRL0006A)",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "PG",
+   "5": "EN",
+   "6": "FB"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.74,
+    -0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "2",
+    -0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "3",
+    -0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "4",
+    0.74,
+    0.5,
+    0.67,
+    0.3
+   ],
+   [
+    "5",
+    0.74,
+    0.0,
+    0.67,
+    0.3
+   ],
+   [
+    "6",
+    0.74,
+    -0.5,
+    0.67,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DRL0006A land pattern"
+ }
+}

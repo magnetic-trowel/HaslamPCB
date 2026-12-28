@@ -1,0 +1,281 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP1623T-I/CHY",
+ "manufacturer": "Microchip",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MCP1623T-I/CHY: 0.65 V start-up, synchronous boost up to 5.5 V output, 600/900 mohm switches, 425 mA switch current limit, 500 kHz PWM only, output disconnect, internal compensation, SOT-23-6.",
+ "family": "MCP1623 (PWM only), MCP1624 (PFM and PWM)",
+ "variants": [
+  {
+   "mpn": "MCP1623T-I/CHY",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/1da5/0900766b8137ea39.pdf",
+   "revision": "DS41420C",
+   "retrieved": "2026-12-25",
+   "sha256": "44ed8dbb49bc53c8f7839912755349cf66e3429dd5e178fa69398e3b46793454",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.9,
+   1.55,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    2,
+    -1.4,
+    -0.0,
+    1.1,
+    0.6
+   ],
+   [
+    3,
+    -1.4,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    4,
+    1.4,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    5,
+    1.4,
+    -0.0,
+    1.1,
+    0.6
+   ],
+   [
+    6,
+    1.4,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "loc": "p. 18: middle of the printed range, greatest height; p. 19 \"Recommended land pattern\": pads 1.10 x 0.60, rows 2.80 apart, 0.95 pitch. Pins from p. 1",
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "EN",
+   "4": "VFB",
+   "5": "VOUT",
+   "6": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "transient",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 192.0,
+   "cond": "printed for the 5-lead TSOT-23, the package is a 6-lead SOT-23",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 0.65,
+   "max": 5.5,
+   "cond": "lowest start-up voltage, typical, 0.35 V once started, and below VOUT",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "startup_V": {
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "3.3 kohm load at 3.3 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vout_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.12,
+   "typ": 1.21,
+   "max": 1.299,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 220.0,
+   "cond": "into VOUT, no load, PWM",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 2.3,
+   "cond": "VOUT and EN at GND",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 600.0,
+   "cond": "VIN 3.3 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "cond": "VIN 3.3 V, 100 mA",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.3,
+   "max": 1.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.425,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 370.0,
+   "typ": 500.0,
+   "max": 630.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 0.75,
+   "cond": "EN high to 90 % of the output, 15 mA",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "inductor_uH": {
+   "min": 2.2,
+   "typ": 4.7,
+   "max": 10.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "cin_uF": {
+   "min": 4.7,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "cout_uF": {
+   "min": 10.0,
+   "max": 100.0,
+   "cond": "VIN 1.2 V, VOUT 3.3 V, 15 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 13"
+  },
+  "iout_max_A": {
+   "min": 0.05,
+   "cond": "1.5 V in, 3.3 V out",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "370 to 630 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R_TOP = R_BOT*(V_OUT/V_FB - 1), V_FB 1.21 V, R_TOP from VOUT to VFB",
+   "src": "ds",
+   "loc": "p. 13 eq. 5-1",
+   "check": "example: 3.3 V, 309 kohm: 533.7 kohm."
+  }
+ },
+ "notes": [
+  "EN is high above 90 % of VIN and low below 20 % of VIN (p. 4)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

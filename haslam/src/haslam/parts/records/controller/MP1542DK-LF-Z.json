@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP1542DK-LF-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP1542DK-LF-Z: 2.5 to 22 V input, boost up to 22 V, 0.18 ohm switch with 2 A at half duty, external Schottky, 700 kHz or 1.3 MHz by a pin, current-mode control with external compensation, adjustable soft start, MSOP-8.",
+ "family": "MP1542",
+ "variants": [
+  {
+   "mpn": "MP1542DK-LF-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/3c58/0900766b814b8201.pdf",
+   "revision": "Rev. 1.5",
+   "retrieved": "2026-12-25",
+   "sha256": "d15de2262ca33b3da742ae95216805812739f05e4f667fca7da082b0ba7e3d46",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "MSOP-8",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.3,
+    -0.975,
+    1.0,
+    0.4
+   ],
+   [
+    2,
+    -2.3,
+    -0.325,
+    1.0,
+    0.4
+   ],
+   [
+    3,
+    -2.3,
+    0.325,
+    1.0,
+    0.4
+   ],
+   [
+    4,
+    -2.3,
+    0.975,
+    1.0,
+    0.4
+   ],
+   [
+    5,
+    2.3,
+    0.975,
+    1.0,
+    0.4
+   ],
+   [
+    6,
+    2.3,
+    0.325,
+    1.0,
+    0.4
+   ],
+   [
+    7,
+    2.3,
+    -0.325,
+    1.0,
+    0.4
+   ],
+   [
+    8,
+    2.3,
+    -0.975,
+    1.0,
+    0.4
+   ]
+  ],
+  "loc": "p. 11: nominal body, greatest height; \"Recommended Land Pattern\": pads 1.00 x 0.40, rows 4.60 apart, 0.65 pitch. Pins from pp. 2 and 6",
+  "pins": {
+   "1": "COMP",
+   "2": "FB",
+   "3": "EN",
+   "4": "GND",
+   "5": "SW",
+   "6": "IN",
+   "7": "FSEL",
+   "8": "SS"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 25.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 65.0,
+   "cond": "4-layer board (JESD51-7); face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 22.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 3.0,
+   "max": 22.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 2.15,
+   "max": 2.45,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "max": 900.0,
+   "cond": "VFB 1.35 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 1100.0,
+   "typ": 1300.0,
+   "max": 1500.0,
+   "cond": "FSEL to IN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_low_kHz": {
+   "min": 560.0,
+   "typ": 700.0,
+   "max": 840.0,
+   "cond": "FSEL to ground",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "cond": "1.3 MHz",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "max": 1.5,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "min": 0.5,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_uA": {
+   "typ": 6.0,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gm_uS": {
+   "typ": 350.0,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_gain_V_V": {
+   "typ": 1000.0,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "ea_output_uA": {
+   "typ": 35.0,
+   "cond": "VIN and VEN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_mohm": {
+   "typ": 180.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "typ": 2.6,
+   "cond": "0 % duty, 2 A at 50 %, by design",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VSW 20 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "typ": 0.5,
+   "cond": "5 V in, 12 V out",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_range_kHz": {
+   "min": 700.0,
+   "max": 1300.0,
+   "cond": "typical, FSEL to ground and to IN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.0,
+   "max": 25.0,
+   "cond": "SW, below 50 ns",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.3 MHz with FSEL to IN, 700 kHz with FSEL to ground",
+   "src": "ds",
+   "loc": "p. 3, p. 6",
+   "check": "1.1 to 1.5 MHz and 560 to 840 kHz.",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), the sheet asks for R2 10 kohm; 86 kohm by its formula for 12 V",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 86 kohm, R2 10 kohm: 12.0 V (86 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  },
+  "soft_start": {
+   "expr": "t_SS[us] = 75*C_SS[nF], C_SS from SS to ground",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: 10 nF: 750 us, 0.45 V at 6 uA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

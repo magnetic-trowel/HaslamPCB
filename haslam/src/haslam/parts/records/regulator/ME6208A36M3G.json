@@ -1,0 +1,256 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ME6208A36M3G",
+ "manufacturer": "Nanjing Micro One Electronics",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "ME6208A36M3G: 150 mA high-input-voltage CMOS low-dropout regulator, 3.6 V fixed output, up to 18 V input, 3 uA quiescent current, SOT-23-3.",
+ "family": "ME6208",
+ "variants": [
+  {
+   "mpn": "ME6208A30M3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6208A33M3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6208A36M3G",
+   "note": "this record"
+  },
+  {
+   "mpn": "ME6208A44M3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6208A50M3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6208A30PG",
+   "note": "own record"
+  },
+  {
+   "mpn": "ME6208A40PG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/9d5ea595f1b0305d35246df050376953.pdf?productCode=C2835815",
+   "revision": "V08",
+   "retrieved": "2026-12-25",
+   "sha256": "2146aca3f74662bb8a3e7f323d51f71747bc95802f08f9b8ae172e961a14c700",
+   "note": "copy of the maker's sheet kept by LCSC under C2835815"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -45 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_V": {
+   "max": 18.0,
+   "cond": "input voltage; the absolute maximum is the same number",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "VIN = VOUT + 2 V; at least this much",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 101.0,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ mV; times 1/.099"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.8,
+   "cond": "10 mA, VIN from VOUT + 2 V to 18 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/ %/V; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 3.0,
+   "max": 5.0,
+   "cond": "VIN = VOUT + 2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.528,
+   "typ": 3.6,
+   "max": 3.672,
+   "cond": "10 mA, VIN = VOUT + 2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.98x,1.02x of the nominal voltage"
+  },
+  "theta_ja_K_W": {
+   "typ": 230.0,
+   "cond": "SOT23-3",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 1000.0,
+   "cond": "output 2 % low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     250.0
+    ],
+    [
+     0.1,
+     500.0
+    ],
+    [
+     0.2,
+     1000.0
+    ]
+   ],
+   "cond": "output 2 % low, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "ME6208A30M3G"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0007924,
+     11.86
+    ],
+    [
+     0.003978,
+     27.0
+    ],
+    [
+     0.006648,
+     42.36
+    ],
+    [
+     0.01302,
+     72.6
+    ],
+    [
+     0.01728,
+     95.28
+    ],
+    [
+     0.05505,
+     270.0
+    ],
+    [
+     0.07101,
+     353.4
+    ],
+    [
+     0.07686,
+     376.1
+    ],
+    [
+     0.1997,
+     1044.0
+    ]
+   ],
+   "cond": "VOUT 5.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 (3) output current vs. dropout voltage",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 1 % of the axis range",
+   "same_as": "ME6208A30M3G"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.05: table 250, figure 246.6; 0.1: table 500, figure 501.9. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-3",
+  "pins": {
+   "1": "VSS",
+   "2": "VOUT",
+   "3": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 8",
+  "body_mm": [
+   2.95,
+   1.65,
+   1.45
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no current limit, and none into a short"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the sheet gives no ripple rejection"
+  },
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; its circuit and tests use 10 uF (p. 1)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it says that a ceramic capacitor can be used (p. 1)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives an ambient range and no junction limit"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current without load only"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

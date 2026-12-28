@@ -1,0 +1,300 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MPM3830GQV-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MPM3830GQV-Z: 2.7 to 6 V input, 3 A synchronous buck module with a 1 uH inductor inside, 50/40 mohm switches, 1.2 MHz, constant on-time control, 40 uA quiescent current, 100 % duty in dropout, power good, QFN-20 3 x 5 x 1.6 mm.",
+ "family": "MPM3830",
+ "variants": [
+  {
+   "mpn": "MPM3830GQV-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/b28d/A700000013718622.pdf",
+   "revision": "Rev. 1.21",
+   "retrieved": "2026-12-25",
+   "sha256": "8882b883499c8dfd23fd7723dbd04822df9d2d7d7b0058a9b53ad6fb89eb3ef5",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-20 3 x 5 mm, module",
+  "body_mm": [
+   5.0,
+   3.0,
+   1.65
+  ],
+  "loc": "p. 17: nominal body, greatest height; pins from p. 2. The drawing also gives a land pattern with a keep-out area under the part. Pins from pp. 2 and 10",
+  "pins": {
+   "1": "EN",
+   "2": "OUT_S",
+   "3": "FB",
+   "4": "SW",
+   "5": "SW",
+   "6": "SW",
+   "7": "OUT",
+   "8": "OUT",
+   "9": "OUT",
+   "10": "NC",
+   "11": "PG",
+   "12": "IN",
+   "13": "IN",
+   "14": "IN",
+   "15": "NC",
+   "16": "PGND",
+   "17": "AGND",
+   "18": "AGND",
+   "19": "NC",
+   "20": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 46.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 10.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "inductor_uH": {
+   "typ": 1.0,
+   "cond": "at 1 MHz",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "inductor_dcr_mohm": {
+   "typ": 50.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "dropout_resistance_mohm": {
+   "typ": 100.0,
+   "cond": "always on",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 2.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.5,
+   "max": 6.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "typ": 4.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 960.0,
+   "typ": 1200.0,
+   "max": 1440.0,
+   "cond": "VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "off_time_min_ns": {
+   "typ": 30.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 1.5,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_stop_ms": {
+   "typ": 1.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 2.35,
+   "typ": 2.5,
+   "max": 2.65,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.4,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_low_V": {
+   "max": 0.35,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "VEN 0, 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "cond": "VEN 2 V, VFB 0.63 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "duty_max_pct": {
+   "max": 100.0,
+   "cond": "dropout",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -6.0,
+   "max": 10.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz at 1.2 V fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "960 to 1440 kHz; an on-time control (280 ns at 3.6 V in and 1.2 V out).",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), table 1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 14",
+   "check": "computed: R1 200 kohm, R2 44.2 kohm: 3.315 V"
+  }
+ },
+ "notes": [
+  "The pins NC must be left open (p. 10).",
+  "The output falls with the load by about I_O*DCR*R1/R_C, R_C 1 to 1.2 Mohm inside; a smaller R1 lessens it (p. 14)."
+ ],
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

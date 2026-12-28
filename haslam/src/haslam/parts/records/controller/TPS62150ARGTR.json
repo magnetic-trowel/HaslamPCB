@@ -1,0 +1,520 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62150ARGTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62150ARGTR: 3-17 V input, 1 A synchronous step-down converter with integrated 90/40 mohm switches, 2.5 or 1.25 MHz DCS-Control (constant on time with direct output sensing) with power save mode and 100 % duty cycle, adjustable output, soft start and tracking pin, 5 % higher output by a pin, power good, VQFN-16 (RGT0016C).",
+ "family": "TPS62150, TPS62150A (adjustable) and TPS62151, TPS62152, TPS62153 (1.8, 3.3 and 5 V)",
+ "variants": [
+  {
+   "mpn": "TPS62150RGTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62150ARGTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62151RGTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62152RGTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS62153RGTR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62150.pdf",
+   "revision": "SLVSAL5E - NOVEMBER 2011 - REVISED OCTOBER 2021",
+   "retrieved": "2026-12-24",
+   "sha256": "b146908d5c5505666c9fe7d49b74edabafc6b0bbf53a3558d45f0f1eda4c9dba"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVM444",
+   "revision": "SLVM444 \"TPS62150 unencrypted PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "31def53ea391c90543bf4a3f3d0f6fae10106a73761a5155ab76dcdd7de133d7",
+   "note": "TPS62150_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "no load, not switching; 25 uA max at TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.5,
+   "max": 25.0,
+   "cond": "EN low; 4 uA max at TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.6,
+   "typ": 2.7,
+   "max": 2.8,
+   "cond": "VIN falling, PWM",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "junction temperature rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "guaranteed high level of EN, DEF and FSW; 0.65 V typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "guaranteed low level of EN, DEF and FSW; 0.45 V typ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "max": 170.0,
+   "cond": "VIN 6 V or more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_low_vin_mohm": {
+   "typ": 120.0,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "max": 70.0,
+   "cond": "VIN 6 V or more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_low_vin_mohm": {
+   "typ": 50.0,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.4,
+   "typ": 1.7,
+   "max": 2.2,
+   "cond": "VIN 12 V, TA 25 C, static",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)",
+   "note": "higher in operation by the propagation delay"
+  },
+  "current_limit_valley_A": {
+   "typ": 1.2,
+   "cond": "low-side limit below which the high side turns on again",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "type": "valley (low side)",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "FSW low; 1250 kHz with FSW high; PWM at nominal conditions; it varies with VIN, VOUT and the inductance",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "on_time_ns": {
+   "typ": 400.0,
+   "cond": "times VOUT/VIN, FSW low",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "around 80 ns",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "ss_current_uA": {
+   "min": 2.3,
+   "typ": 2.5,
+   "max": 2.7,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 53.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 17.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 17.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "clock_range_kHz": {
+   "min": 1250.0,
+   "max": 2500.0,
+   "cond": "the two typical values, picked by the FSW pin",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 6.0,
+   "cond": "adjustable range, VIN above VOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.7856,
+   "typ": 0.8,
+   "max": 0.8144,
+   "cond": "FB, PWM, VIN 1 V above VOUT or more",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_leakage_nA": {
+   "typ": 1.0,
+   "max": 100.0,
+   "cond": "VFB 0.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "cond": "SW to ground, DC; the upper limit is VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_current_limit_A": {
+   "typ": 1.6,
+   "cond": "high side",
+   "src": "model",
+   "loc": "TPS62150_TRANS.lib: E_U5_ABM6 U5_N500741 0 VALUE { IF(V(U5_CL_MASK) > 0.5, 1.6, 1.6)",
+   "method": "model"
+  },
+  "model_current_limit_valley_A": {
+   "typ": 1.2,
+   "cond": "low side",
+   "src": "model",
+   "loc": "TPS62150_TRANS.lib: E_U5_ABM4 U5_N20257 0 VALUE { IF(V(VOS) < 0.5, 1.2, 1.2)",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 115.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "TPS62150_TRANS.lib: .MODEL _U7_S3 Ron=115m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 52.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "TPS62150_TRANS.lib: .MODEL _U7_S4 Ron=52m",
+   "method": "model"
+  },
+  "model_reference_V": {
+   "typ": 0.8,
+   "cond": "1.25 V of the ramp x 0.64",
+   "src": "model",
+   "loc": "TPS62150_TRANS.lib: (LIMIT(V(SS_TR), 0, 1.25) )*0.64",
+   "method": "computed"
+  },
+  "model_en_rising_V": {
+   "typ": 0.895,
+   "cond": "EN",
+   "src": "model",
+   "loc": "TPS62150_TRANS.lib: E_U4_ABM1 U4_N15535 0 VALUE { IF(V(EN) > 0.895",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "DCS-Control: t_ON = V_OUT/V_IN*400 ns with FSW low (about 2.5 MHz in PWM); FSW high halves the frequency to about 1.25 MHz. The on time is not less than about 80 ns, and below half the ripple current the converter skips pulses",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "method": "text",
+   "check": "1/400 ns = 2.5 MHz (computed)",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to AGND, up to 400 kohm); VOS senses the output. Fixed versions: FB open or to AGND, better to AGND",
+   "src": "ds",
+   "loc": "p. 13 eq. 6",
+   "check": "V_OUT 3.3 V with R2 400 kohm: R1 = 1250 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "C_SS = t_SS*2.5 uA/1.25 V",
+   "src": "ds",
+   "loc": "p. 15 eq. 10",
+   "check": "3.3 nF: 1.65 ms (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVM444",
+   "kind": "spice",
+   "note": "TPS62150 unencrypted PSpice transient model, TPS62150_TRANS.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "The A version pulls PG low while the converter is off; the others leave it open."
+ ],
+ "package": {
+  "name": "VQFN-16 (RGT0016C)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "SW",
+   "3": "SW",
+   "4": "PG",
+   "5": "FB",
+   "6": "AGND",
+   "7": "FSW",
+   "8": "DEF",
+   "9": "SS/TR",
+   "10": "AVIN",
+   "11": "PVIN",
+   "12": "PVIN",
+   "13": "EN",
+   "14": "VOS",
+   "15": "PGND",
+   "16": "PGND",
+   "17": "AGND and PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.68,
+    1.68
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 42 RGT0016C land pattern"
+ }
+}

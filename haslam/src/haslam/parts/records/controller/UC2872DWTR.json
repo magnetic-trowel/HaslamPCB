@@ -1,0 +1,247 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC2872DWTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC2872DWTR: resonant lamp ballast controller: push-pull outputs that switch at zero voltage and a buck modulator for an external P-channel MOSFET, open lamp detection, soft start, 1 uA when disabled, SOIC-16 wide (DW).",
+ "family": "UC3872",
+ "variants": [
+  {
+   "mpn": "UC2872DWTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UC3872DWTR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UC2872DW",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uc3872.pdf",
+   "revision": "07/99",
+   "retrieved": "2026-12-25",
+   "sha256": "4f021ba16ffe9cab93ce4e4de27b9451a7eeb4d563d18d7dcb084eea5cfbcc57"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (DW)",
+  "pins": {
+   "1": "BOUT",
+   "2": "AOUT",
+   "3": "VC",
+   "4": "COMP",
+   "5": "SS",
+   "6": "NC",
+   "7": "INV",
+   "8": "CT",
+   "9": "ZD",
+   "10": "NC",
+   "11": "REF",
+   "12": "VCC",
+   "13": "ENBL",
+   "14": "COUT",
+   "15": "PGND",
+   "16": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from the pin table"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "text",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 57.0,
+   "typ": 68.0,
+   "max": 78.0,
+   "cond": "free running, CT 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.445,
+   "typ": 1.475,
+   "max": 1.505,
+   "cond": "INV, COMP at 2 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 6000.0,
+   "max": 14000.0,
+   "cond": "VCC 24 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 24.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_output_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "clock_sync_kHz": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "highest, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "zero_detect_V": {
+   "min": 0.46,
+   "typ": 0.5,
+   "max": 0.56,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 4.2,
+   "max": 4.5,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.12,
+   "typ": 0.2,
+   "max": 0.28,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ss_threshold_V": {
+   "min": 2.9,
+   "typ": 3.4,
+   "max": 3.8,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 40.0,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "open_lamp_V": {
+   "min": 0.6,
+   "typ": 1.0,
+   "max": 1.4,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 30.0,
+   "max": 80.0,
+   "cond": "1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 80.0,
+   "cond": "1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "VCC 5 V, VC 15 V, CT 1 nF, limits over the junction range of the table",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vc_supply_mA": {
+   "typ": 5.0,
+   "max": 12.0,
+   "cond": "VC 24 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "ENBL 0 V, VCC 24 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "The clock follows the lamp tank: ZD starts each cycle. C_T sets the lowest frequency, f_min = 200 uA/(3 V*C_T)",
+   "src": "ds",
+   "loc": "p. 4",
+   "method": "text",
+   "check": "computed: 1 nF: 67 kHz, the table has 68 kHz",
+   "set_by": "capacitor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The sheet gives a synchronisation range of 3:1 and the highest frequency (clock_sync_kHz)."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The sheet prints no formula: the lamp current is sensed at INV against reference_V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The part has no current limit."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The tables hold for a junction of -40 to 85 C (UC2872) or 0 to 70 C (UC3872); no limit is named."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has no package drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

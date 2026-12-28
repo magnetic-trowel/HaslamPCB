@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BU33UV7NUX-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BU33UV7NUX-E2: 0.6 to 4.5 V input (starts at 0.9 V), synchronous boost with a fixed 3.3 V output, 0.5 A at 1.8 V input, 140/330 mohm switches, 800 kHz, PWM/PFM automatic or fixed PFM, 7 uA quiescent current, output disconnect, VSON010X3020.",
+ "family": "BU33UV7NUX",
+ "variants": [
+  {
+   "mpn": "BU33UV7NUX-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bu33uv7nux-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "0b559d6845093992f61b51683dc651677b30de625e1a40598444622157eba619",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VSON010X3020, exposed pad",
+  "body_mm": [
+   3.0,
+   2.0,
+   0.6
+  ],
+  "loc": "p. 19: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "INTLDO",
+   "2": "AGND",
+   "3": "FB",
+   "4": "EN",
+   "5": "RSTB",
+   "6": "MODE",
+   "7": "VOUT",
+   "8": "SW",
+   "9": "PGND",
+   "10": "VIN",
+   "EP": "NC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.4,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 0.6,
+   "max": 4.5,
+   "cond": "after the start",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "startup_vin_V": {
+   "min": 0.875,
+   "typ": 0.9,
+   "max": 0.925,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "hold_vin_V": {
+   "typ": 0.26,
+   "max": 0.6,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 2.7,
+   "max": 8.0,
+   "cond": "EN 0, VIN 1.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 7.0,
+   "max": 18.0,
+   "cond": "MODE low, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 720.0,
+   "typ": 800.0,
+   "max": 880.0,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_V": {
+   "min": 3.262,
+   "typ": 3.3,
+   "max": 3.343,
+   "cond": "1 mA, MODE high",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "iout_max_A": {
+   "min": 0.5,
+   "cond": "MODE high, VIN 1.8 V, printed as the least value of the greatest output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 0.6,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_mohm": {
+   "typ": 140.0,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 330.0,
+   "cond": "rectifier",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.3,
+   "typ": 1.55,
+   "max": 1.8,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "output_ovp_V": {
+   "min": 5.5,
+   "typ": 6.0,
+   "max": 6.5,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_discharge_ohm": {
+   "typ": 90.0,
+   "cond": "Ta 25 C, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 800 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "720 to 880 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V, fixed; VOUT follows VIN when VIN is higher",
+   "src": "ds",
+   "loc": "p. 1",
+   "check": "3.262 to 3.343 V at 1 mA, MODE high."
+  }
+ },
+ "notes": [
+  "The exposed pad is not joined to any pin inside the package (p. 2)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is fixed by an internal divider; the sheet gives the output voltage (output_V) and not the reference."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The ratings do not name SW; one rating of 6.5 V stands for the pins."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,441 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A2433DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A2433DBVR: 200 mA CMOS low-dropout regulator with enable, 3.3 V fixed output, 2.4-18 V input, 2 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "TPS7A24",
+ "variants": [
+  {
+   "mpn": "TPS7A2401DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A2418DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A2425DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A2430DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS7A2433DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS7A2450DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a24.pdf",
+   "revision": "SBVS386E - AUGUST 2019 - REVISED SEPTEMBER 2022",
+   "retrieved": "2026-12-25",
+   "sha256": "b641cd52f4f5f0337e2d606fbbcc1bf4e4c36c928eb7f9abbf6f0e6a3468eb3d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.4,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.25,
+   "typ": 0.41,
+   "max": 0.62,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.325,
+   "max": 0.65,
+   "cond": "disabled, VIN 2.4 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 300.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 1.24 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 167.8,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 86.7,
+   "cond": "DBV, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 2.2,
+   "max": 100.0,
+   "cond": "recommended operating conditions; assumed to derate by half",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.2588,
+   "typ": 3.3,
+   "max": 3.3412,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.25% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.581,
+   "cond": "1 mA, VIN from VOUT + 0.5 V to 18 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.25 %; times 10*V/(17.5-V)"
+  },
+  "load_regulation_mV_A": {
+   "max": 82.91,
+   "cond": "1 to 200 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.5 %; times 10*V/.199"
+  },
+  "dropout_mV": {
+   "typ": 160.0,
+   "max": 250.0,
+   "cond": "TJ -40 to 125 C, output 3 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 4.5,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 62.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     160.0
+    ],
+    [
+     0.2,
+     250.0
+    ]
+   ],
+   "cond": "TJ -40 to 125 C, output 3 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7A2401DBVR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     75.0
+    ],
+    [
+     100.0,
+     70.0
+    ],
+    [
+     1000.0,
+     62.0
+    ]
+   ],
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7A2401DBVR"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     2.0
+    ],
+    [
+     0.001,
+     15.0
+    ]
+   ],
+   "cond": "0: TJ -40 to 125 C; 0.001: TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7A2401DBVR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0005254,
+     10.08
+    ],
+    [
+     0.0005826,
+     11.41
+    ],
+    [
+     0.0006643,
+     11.86
+    ],
+    [
+     0.0007624,
+     13.63
+    ],
+    [
+     0.0008727,
+     15.73
+    ],
+    [
+     0.001028,
+     15.4
+    ],
+    [
+     0.01003,
+     36.34
+    ],
+    [
+     0.05001,
+     61.99
+    ],
+    [
+     0.1,
+     79.13
+    ],
+    [
+     0.15,
+     92.11
+    ],
+    [
+     0.1994,
+     103.1
+    ]
+   ],
+   "cond": "VOUT 1.24 V, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Fig. 6-12 ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range",
+   "same_as": "TPS7A2401DBVR"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.1,
+     110.0
+    ],
+    [
+     0.2,
+     160.0
+    ]
+   ],
+   "cond": "TJ -40 to 125 C, output 3 % low",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS7A2401DBVR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0003333,
+     0.9333
+    ],
+    [
+     0.01,
+     28.0
+    ],
+    [
+     0.02,
+     38.0
+    ],
+    [
+     0.05,
+     62.0
+    ],
+    [
+     0.1,
+     90.0
+    ],
+    [
+     0.15,
+     115.0
+    ],
+    [
+     0.2,
+     138.0
+    ]
+   ],
+   "cond": "VIN 2.4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 6-6 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 4 mV",
+   "same_as": "TPS7A2401DBVR"
+  }
+ },
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.001: table 15, figure 15.46. The figure curve is used between them.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 110, figure 90; 0.2: table 160, figure 138. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 29 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it asks for low-ESR capacitors (p. 14)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

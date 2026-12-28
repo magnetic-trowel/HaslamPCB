@@ -1,0 +1,261 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3489MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3489MMX: 4.5-35 V input step-down controller for one external P-channel transistor and a diode, hysteretic control without compensation, above 1 MHz possible, 1.239 V reference, enable pin, current limit on the on-resistance set by a resistor, VSSOP-8 (DGK0008A).",
+ "family": "LM3489",
+ "variants": [
+  {
+   "mpn": "LM3489MMX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3489.pdf",
+   "revision": "SNVS443C - MAY 2006 - REVISED DECEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "8486c86e0ce9150d685385141821c2d1606d758a5d181c4876c9226627932b55"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 35.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 36.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions; 150 for the Q1 version",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 163.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 56.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 83.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 82.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 280.0,
+   "max": 400.0,
+   "cond": "FB 1.5 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 7.0,
+   "max": 15.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 1.214,
+   "typ": 1.239,
+   "max": 1.264,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "hysteresis_mV": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "comparator",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 3.0,
+   "typ": 5.5,
+   "max": 7.0,
+   "cond": "ADJ",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "normal operation, 1000 pF at PGATE",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_source_A": {
+   "typ": 0.44,
+   "cond": "VIN 7 V, PGATE 3.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_sink_A": {
+   "typ": 0.1,
+   "cond": "VIN 7 V, PGATE 3.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No oscillator, hysteretic control: F = V_OUT/V_IN*(V_IN - V_OUT)*ESR/(V_HYST*a*L + V_IN*delay*ESR), a = (R1 + R2)/R2, V_HYST 10 mV typ, delay that of the chip (90 ns typ) and of the transistor",
+   "src": "ds",
+   "loc": "p. 10 eq. 4",
+   "set_by": "none",
+   "check": "V_IN 12 V, V_OUT 3.3 V, 22 uH, ESR 80 mohm, delay 110 ns: 277 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.239 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "V_OUT 3.3 V with R2 20 kohm: R1 = 33.27 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_ADJ = I_IND_PEAK*R_DS(on)/I_CL_ADJ from ADJ to VIN, I_CL_ADJ 5.5 uA typ, 3.0 uA min for the design",
+   "src": "ds",
+   "loc": "p. 17 eq. 14",
+   "check": "4 A, 100 mohm, 3 uA: 133 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "V_IN(UVLO) = 1.5 V*(1 + R4/R3), R4 from the input to EN, R3 from EN to ground; hysteresis 0.13 V*(1 + R4/R3)",
+   "src": "ds",
+   "loc": "p. 14 eq. 7 and 8, with the threshold of p. 5",
+   "check": "R4 300 kohm, R3 100 kohm: 6 V, 0.52 V of hysteresis (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "hysteretic: the parts around set it, see equations.clock_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the tables of the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "ISENSE",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "ADJ",
+   "6": "PGND",
+   "7": "PGATE",
+   "8": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DGK0008A land pattern"
+ }
+}

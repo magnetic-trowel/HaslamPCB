@@ -1,0 +1,246 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9845FV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9845FV-E2: 3.6 to 35 V input, buck controller for an external P-channel MOSFET and a diode, 100 kHz to 1.5 MHz by a capacitor, voltage-mode control with external compensation, adjustable soft start and dead time, current limit by a sense resistor, SSOP-B14.",
+ "family": "BD9845",
+ "variants": [
+  {
+   "mpn": "BD9845FV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9845fv-e.pdf",
+   "revision": "Rev.001",
+   "retrieved": "2026-12-25",
+   "sha256": "f7b4f4fa19226b7141524cbd4274e7d566d665ab0b2b23431776a0c9ff150f5c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SSOP-14 (SSOP-B14)",
+  "body_mm": [
+   5.0,
+   4.4,
+   1.35
+  ],
+  "loc": "p. 24: nominal body; greatest height from p. 1; pins from p. 2",
+  "pins": {
+   "1": "VREF",
+   "2": "CT",
+   "3": "GND",
+   "4": "STB",
+   "5": "C5V",
+   "6": "OUT",
+   "7": "VCC",
+   "8": "OCP+",
+   "9": "OCP-",
+   "10": "SEL",
+   "11": "FB",
+   "12": "INV",
+   "13": "SS",
+   "14": "DT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 3.6,
+   "max": 35.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1500.0,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 95.0,
+   "typ": 106.0,
+   "max": 117.0,
+   "cond": "CT 1800 pF",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.15,
+   "max": 0.25,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_sink_uA": {
+   "min": 500.0,
+   "typ": 1500.0,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_source_uA": {
+   "min": 50.0,
+   "typ": 105.0,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pullup_ohm": {
+   "typ": 4.0,
+   "max": 10.0,
+   "cond": "OUT to VCC, 0.1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 3.3,
+   "max": 10.0,
+   "cond": "OUT to C5V, 0.1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_sense_threshold_mV": {
+   "min": 40.0,
+   "typ": 50.0,
+   "max": 60.0,
+   "cond": "OCP+ to OCP-",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 3.0,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "Ta 25 C, VCC 6 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "STB 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "typ": 2400.0,
+   "max": 4000.0,
+   "cond": "INV 0, FB high",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 200 uA/(2*C_CT*0.5 V), C_CT from CT to ground, 47 to 3000 pF",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: 1800 pF: 111 kHz (table: 95 to 117 kHz); at high frequencies the delay of the circuit lowers it, see the curve on p. 12.",
+   "set_by": "capacitor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.0 V*(1 + R1/R2), figures chosen for the check",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 40 kohm, R2 10 kohm: 5.0 V (40 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = V_OCPTH/R_SENSE, V_OCPTH 50 mV between OCP+ and OCP-",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: 10 mohm: 5 A"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1 V/2 uA, C_SS from SS to ground",
+   "src": "ds",
+   "loc": "p. 13",
+   "check": "computed: 0.01 uF: 5 ms, the example of the sheet"
+  }
+ },
+ "notes": [
+  "The gate of the MOSFET is driven between VCC and C5V, about 5 V below VCC (p. 12)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the allowable dissipation and its derating, and no thermal resistance."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: a sense resistor in the input; see equations.current_limit_setting."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "The controller has no switch pin."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

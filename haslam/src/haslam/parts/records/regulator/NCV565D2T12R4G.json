@@ -1,0 +1,491 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV565D2T12R4G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV565D2T12R4G: 1.5 A bipolar low-dropout regulator with fast transient response, 1.2 V fixed output, 2.5-9 V input, 1.5 mA ground current, TO-263-3 (D2PAK-3, case 936-03).",
+ "family": "NCP565",
+ "variants": [
+  {
+   "mpn": "NCP565ST12T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP565D2T33R4G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV565D2T12R4G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp565-d.pdf",
+   "revision": "June, 2024 - Rev. 20",
+   "retrieved": "2026-12-25",
+   "sha256": "01842363de76c4b2268630c61a2750fd53a245cad0947824d1ac73d81dc4d6bc"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 9.0,
+   "cond": "at least VOUT plus the dropout",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 18.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 1.5,
+   "cond": "load of the tables",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.2416,
+   "cond": "10 mA to 1.5 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/ %; times 10*V/1.49"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 3.3,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 38.0,
+   "cond": "1.5 A, 100 Hz to 100 kHz, at an output of 1.2 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "10 uF is best for stability, 150 uF for the load step",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 50.0,
+   "max": 2500.0,
+   "cond": "range over which the output capacitor may be chosen; the sheet prints 50 mohm to 2.5 ohm",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "vout_V": {
+   "min": 1.176,
+   "typ": 1.2,
+   "max": 1.224,
+   "cond": "10 mA to 1.5 A, VIN up to 9.0 V, -10 to 105 C; 3 % from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "D2PAK; junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_ja_K_W": {
+   "typ": 83.0,
+   "cond": "D2PAK of 5 leads, 100 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 900.0,
+   "max": 1300.0,
+   "cond": "measured at an output of 2.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "1.5 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     1610.0
+    ],
+    [
+     0.15,
+     1585.0
+    ],
+    [
+     0.3,
+     1567.0
+    ],
+    [
+     0.6,
+     1541.0
+    ],
+    [
+     1.2,
+     1503.0
+    ],
+    [
+     1.5,
+     1488.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 10",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 5 uA",
+   "same_as": "NCP565D2T33R4G"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     85.0
+    ],
+    [
+     1000.0,
+     75.0
+    ]
+   ],
+   "cond": "1.5 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP565D2T33R4G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     88.0
+    ],
+    [
+     39.81,
+     87.1
+    ],
+    [
+     100.0,
+     86.5
+    ],
+    [
+     150.0,
+     83.0
+    ],
+    [
+     500.0,
+     81.0
+    ],
+    [
+     717.8,
+     76.3
+    ],
+    [
+     1000.0,
+     72.0
+    ],
+    [
+     1585.0,
+     68.0
+    ],
+    [
+     2188.0,
+     65.2
+    ],
+    [
+     2884.0,
+     62.8
+    ],
+    [
+     4571.0,
+     58.8
+    ],
+    [
+     6918.0,
+     55.2
+    ],
+    [
+     10000.0,
+     52.0
+    ],
+    [
+     15710.0,
+     49.06
+    ],
+    [
+     20590.0,
+     47.29
+    ],
+    [
+     27000.0,
+     45.53
+    ],
+    [
+     40540.0,
+     42.88
+    ],
+    [
+     58170.0,
+     40.53
+    ],
+    [
+     76270.0,
+     38.76
+    ],
+    [
+     100000.0,
+     37.0
+    ],
+    [
+     200000.0,
+     35.5
+    ],
+    [
+     240500.0,
+     33.51
+    ],
+    [
+     278600.0,
+     31.93
+    ],
+    [
+     360600.0,
+     29.15
+    ],
+    [
+     433600.0,
+     27.16
+    ],
+    [
+     521300.0,
+     25.18
+    ],
+    [
+     604100.0,
+     23.59
+    ],
+    [
+     700000.0,
+     22.0
+    ],
+    [
+     1000000.0,
+     22.0
+    ]
+   ],
+   "cond": "VOUT 0.9 V in the table of the sheet, 1.5 A",
+   "src": "ds",
+   "loc": "p. 6 Figure 11",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "NCP565D2T33R4G"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.002756,
+     976.7
+    ],
+    [
+     0.002947,
+     724.3
+    ],
+    [
+     0.003513,
+     540.4
+    ],
+    [
+     0.004437,
+     406.0
+    ],
+    [
+     0.005706,
+     307.4
+    ],
+    [
+     0.007305,
+     234.7
+    ],
+    [
+     0.01011,
+     163.7
+    ],
+    [
+     0.01283,
+     123.3
+    ],
+    [
+     0.01907,
+     67.98
+    ],
+    [
+     0.0224,
+     48.06
+    ],
+    [
+     0.02486,
+     38.41
+    ],
+    [
+     0.02733,
+     31.83
+    ],
+    [
+     0.03141,
+     24.35
+    ],
+    [
+     0.03632,
+     18.44
+    ],
+    [
+     0.04846,
+     13.98
+    ],
+    [
+     0.07109,
+     11.37
+    ],
+    [
+     0.1017,
+     9.81
+    ],
+    [
+     0.1767,
+     8.296
+    ],
+    [
+     0.3076,
+     7.214
+    ],
+    [
+     0.5959,
+     6.337
+    ],
+    [
+     1.288,
+     5.702
+    ],
+    [
+     1.495,
+     5.119
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 10 uF; stable below the curve",
+   "src": "ds",
+   "loc": "p. 6 Figure 12. output capacitor ESR stability vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range",
+   "same_as": "NCP565D2T33R4G"
+  }
+ },
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 120: table 85, figure 84.93; 1000: table 75, figure 72. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "TO-263-3 (D2PAK-3, case 936-03)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -6.326,
+    -2.54,
+    3.504,
+    1.016
+   ],
+   [
+    "3",
+    -6.326,
+    2.54,
+    3.504,
+    1.016
+   ],
+   [
+    "TAB",
+    3.888,
+    0,
+    8.38,
+    10.49
+   ]
+  ],
+  "body_mm": [
+   10.02,
+   9.194,
+   4.572
+  ]
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the table gives the ground current at full load only; Figure 10 shows about 1.6 mA at no load"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.03 % typical at 10 mA (p. 4), without the input range"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figure shows it against temperature at two loads only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

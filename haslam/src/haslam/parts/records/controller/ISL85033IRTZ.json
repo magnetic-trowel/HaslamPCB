@@ -1,0 +1,510 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL85033IRTZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL85033IRTZ: 4.5 to 28 V input, dual 3 A non-synchronous (external Schottky) buck, 75 mohm switches, 300 kHz to 2 MHz, peak current-mode control, 28-lead TQFN.",
+ "family": "ISL85033",
+ "variants": [
+  {
+   "mpn": "ISL85033IRTZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl85033-datasheet",
+   "revision": "Rev.8.02",
+   "retrieved": "2026-12-24",
+   "sha256": "cbb6d03803166cff4b1d4107cbd7549743f114495bcc594634803f8cb2c423fe",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TQFN 4x4, 28 leads, exposed pad (signal ground)",
+  "loc": "pins from pp. 3 and 4; body (greatest height) and lands from the drawing on p. 25",
+  "body_mm": [
+   4.0,
+   4.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.9,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    2,
+    -1.9,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    3,
+    -1.9,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    4,
+    -1.9,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    5,
+    -1.9,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    6,
+    -1.9,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    7,
+    -1.9,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    8,
+    -1.2,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    9,
+    -0.8,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    10,
+    -0.4,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    11,
+    0.0,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    12,
+    0.4,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    13,
+    0.8,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    14,
+    1.2,
+    1.9,
+    0.2,
+    0.6
+   ],
+   [
+    15,
+    1.9,
+    1.2,
+    0.6,
+    0.2
+   ],
+   [
+    16,
+    1.9,
+    0.8,
+    0.6,
+    0.2
+   ],
+   [
+    17,
+    1.9,
+    0.4,
+    0.6,
+    0.2
+   ],
+   [
+    18,
+    1.9,
+    -0.0,
+    0.6,
+    0.2
+   ],
+   [
+    19,
+    1.9,
+    -0.4,
+    0.6,
+    0.2
+   ],
+   [
+    20,
+    1.9,
+    -0.8,
+    0.6,
+    0.2
+   ],
+   [
+    21,
+    1.9,
+    -1.2,
+    0.6,
+    0.2
+   ],
+   [
+    22,
+    1.2,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    23,
+    0.8,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    24,
+    0.4,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    25,
+    -0.0,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    26,
+    -0.4,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    27,
+    -0.8,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    28,
+    -1.2,
+    -1.9,
+    0.2,
+    0.6
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.5,
+    2.5
+   ]
+  ],
+  "pins": {
+   "1": "COMP1",
+   "2": "FB1",
+   "3": "SS1",
+   "4": "PGND1",
+   "5": "BOOT1",
+   "6": "PHASE1",
+   "7": "PHASE1",
+   "8": "VIN1",
+   "9": "VIN1",
+   "10": "EN1",
+   "11": "VCC",
+   "12": "EN2",
+   "13": "VIN2",
+   "14": "VIN2",
+   "15": "PHASE2",
+   "16": "PHASE2",
+   "17": "BOOT2",
+   "18": "PGND2",
+   "19": "SS2",
+   "20": "FB2",
+   "21": "COMP2",
+   "22": "PGOOD2",
+   "23": "SYNCOUT",
+   "24": "SYNCIN",
+   "25": "SGND",
+   "26": "NC",
+   "27": "FS",
+   "28": "PGOOD1",
+   "EP": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 8 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 33.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "for continuous operation, the ratings allow 150 C",
+   "src": "ds",
+   "loc": "p. 18 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 8 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2200.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "shutdown_uA": {
+   "typ": 20.0,
+   "max": 45.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.9,
+   "max": 4.4,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_falling_V": {
+   "min": 3.2,
+   "typ": 3.7,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 500.0,
+   "max": 580.0,
+   "cond": "FS at VCC",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_383k_kHz": {
+   "typ": 300.0,
+   "cond": "383 kohm from FS to ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_40k2_kHz": {
+   "typ": 2000.0,
+   "cond": "40.2 kohm from FS to ground",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "typ": 130.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 18"
+  },
+  "ea_gm_uS": {
+   "min": 125.0,
+   "typ": 205.0,
+   "max": 285.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_sense_ohm": {
+   "min": 0.18,
+   "typ": 0.21,
+   "max": 0.24,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_ms": {
+   "min": 1.5,
+   "typ": 2.5,
+   "max": 3.5,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "soft_start_uA": {
+   "min": 1.4,
+   "typ": 2.0,
+   "max": 2.6,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "current_limit_A": {
+   "min": 4.1,
+   "typ": 5.1,
+   "max": 6.1,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 9",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "max": 150.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta -40 to 85 C, VIN 4.5 to 28 V, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "each channel",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_total_A": {
+   "max": 6.0,
+   "cond": "all outputs together: 3 + 3",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "computed"
+  },
+  "clock_range_kHz": {
+   "min": 300.0,
+   "max": 2000.0,
+   "cond": "resistor from FS to ground; the inside 500 kHz with FS at VCC",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -7.0,
+   "cond": "PHASE1, PHASE2, below 10 ns",
+   "src": "ds",
+   "loc": "p. 8 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz with FS at VCC; a resistor from FS to ground sets 300 kHz to 2 MHz",
+   "src": "ds",
+   "loc": "p. 8 nominal switching frequency, p. 18",
+   "check": "383 kohm: 300 kHz; 40.2 kohm: 2000 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "R2 = (V_OUT - 0.8 V)*R3/0.8 V, R2 from VOUT to FB, R3 from FB to GND",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "computed: 3.3 V, R3 10 kohm: R2 31.3 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

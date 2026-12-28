@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51217DSCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51217DSCR: 3-28 V conversion input synchronous step-down controller for external N-channel transistors, output 0.6 to 2.6 V, D-CAP adaptive on-time, 340 kHz, 0.6 V reference, output voltage transitions, low-side on-resistance current limit, power good, WSON-10 (DSC0010J).",
+ "family": "TPS51217",
+ "variants": [
+  {
+   "mpn": "TPS51217DSCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51217.pdf",
+   "revision": "SLUS947B - JUNE 2009 - REVISED APRIL 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "570e4a6cca99822c88a2529406f2af35bedae8b78da8c98d0194ef3ca9f923f4"
+  }
+ ],
+ "params": {
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 320.0,
+   "max": 500.0,
+   "cond": "V5IN, no load",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "V5IN, EN at 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TRIP source",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 185.0,
+   "typ": 200.0,
+   "max": 215.0,
+   "cond": "TRIP at 1.6 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 4.2,
+   "typ": 4.38,
+   "max": 4.5,
+   "cond": "V5IN",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_V": {
+   "min": 3.0,
+   "max": 28.0,
+   "cond": "conversion input; the chip runs from 5 V at V5IN",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 2.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "continuous conduction",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_kHz": {
+   "min": 312.0,
+   "typ": 340.0,
+   "max": 368.0,
+   "cond": "VIN 8 V, VOUT 1.1 V, 10 A",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 86.0,
+   "cond": "VIN 28 V, VOUT 0.6 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the internal on-time, 340 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "340 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 809 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_OUT - ripple/2 - 0.6 V)/0.6 V*R2, ripple the output ripple I_ripple*ESR; R1 from the output to VFB, R2 10 to 20 kohm to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 9",
+   "check": "V_OUT 1.2 V, no ripple, R2 10 kohm: 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "I_OCP = V_TRIP/(8*R_DS(on)) + half the ripple current, V_TRIP = R_TRIP*10 uA, 0.2 to 3 V",
+   "src": "ds",
+   "loc": "p. 15 eq. 4 and 5",
+   "check": "100 kohm, 5 mohm: 25 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "only a power rating in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSC0010J)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "PGOOD",
+   "2": "TRIP",
+   "3": "EN",
+   "4": "VFB",
+   "5": "TRAN",
+   "6": "DRVL",
+   "7": "V5IN",
+   "8": "SW",
+   "9": "DRVH",
+   "10": "VBST",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.65,
+    2.4
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 DSC0010J land pattern"
+ }
+}

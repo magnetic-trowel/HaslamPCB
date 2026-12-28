@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3410YSD/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3410YSD/NOPB: 2.7-5.5 V input LED-driver boost and SEPIC with an integrated 24 V, 0.17 ohm switch to ground, 2.8 A, peak current mode, 190 mV sense, 525 kHz fixed, PWM dimming, WSON-6 (NGG0006A).",
+ "family": "LM3410",
+ "variants": [
+  {
+   "mpn": "LM3410XMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410XSD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410XMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410YMF/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410YSD/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3410YMY/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3410YSDX/NOPB",
+   "note": "large reel"
+  },
+  {
+   "mpn": "LM3410YSDE/NOPB",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3410.pdf",
+   "revision": "SNVS541H - OCTOBER 2007 - REVISED AUGUST 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "0311b7eeee2c8ced3c485db95017ba17b8eea5528ae32f43768229e96fe80e50"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (NGG0006A)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "2",
+    -1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "3",
+    -1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "4",
+    1.4,
+    0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "5",
+    1.4,
+    0.0,
+    0.6,
+    0.35
+   ],
+   [
+    "6",
+    1.4,
+    -0.95,
+    0.6,
+    0.35
+   ],
+   [
+    "7",
+    0,
+    0,
+    1.6,
+    2.1
+   ]
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "DIM",
+   "4": "FB",
+   "5": "AGND",
+   "6": "SW",
+   "7": "PGND and AGND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 53 NGG0006A recommended land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 525.0,
+   "max": 680.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.178,
+   "typ": 0.19,
+   "max": 0.202,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.1,
+   "typ": 2.8,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3400.0,
+   "max": 7000.0,
+   "cond": "switching, FB 0.25 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.3,
+   "cond": "NGG package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 26.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 3.0,
+   "max": 24.0,
+   "cond": "switch output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.65,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 1.7,
+   "typ": 1.9,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.08,
+   "cond": "DIM 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 95.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_min_pct": {
+   "typ": 2.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 190.0,
+   "max": 350.0,
+   "cond": "VIN 5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 65.9,
+   "cond": "NGG package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.3,
+   "cond": "NGG package, junction to case bottom",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "I_LED = V_FB/R_SET, V_FB 190 mV, R_SET from FB to GND",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "method": "text",
+   "check": "computed: 0.27 ohm: 0.70 A"
+  },
+  "clock_setting": {
+   "expr": "f_SW = 525 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a least duty cycle."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

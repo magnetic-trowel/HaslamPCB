@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TOP252PN",
+ "manufacturer": "Power Integrations",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TOP252PN: offline flyback switcher with a 700 V, 19.1 ohm MOSFET and a 0.43 A peak limit, 66 kHz, voltage-mode control by a current into the CONTROL pin, one pin for line voltage monitor, output over-voltage, current limit and remote off, DIP-8, 7 pins.",
+ "family": "TOPSwitch-HX",
+ "variants": [
+  {
+   "mpn": "TOP252PN",
+   "note": "this record"
+  },
+  {
+   "mpn": "TOP252GN-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP253PN",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP253GN-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP254PN",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP254GN-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP255PN",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP255GN-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP256PN",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP256GN-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP257PN",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP257GN-TL",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP258PN",
+   "note": "own record"
+  },
+  {
+   "mpn": "TOP258GN-TL",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/63561850f4589080f77c03e6087c5932.pdf?productCode=C62317",
+   "revision": "Rev. H",
+   "retrieved": "2026-12-25",
+   "sha256": "15f4160fe1d4579af46511b3745da1dd4c509f8f51010d1d391a3682df4c5c9b",
+   "note": "copy of the maker's sheet kept by LCSC under C62317"
+  }
+ ],
+ "package": {
+  "name": "DIP-8, 7 pins",
+  "body_mm": [
+   9.44,
+   6.35,
+   3.68
+  ],
+  "pins": {
+   "1": "M",
+   "2": "C",
+   "4": "D",
+   "5": "S",
+   "6": "S",
+   "7": "S",
+   "8": "S"
+  },
+  "src": "ds",
+  "loc": "pins from p. 6, body p. 44"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 59.4,
+   "typ": 66.0,
+   "max": 72.6,
+   "cond": "average, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 32 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.4,
+   "typ": 0.43,
+   "max": 0.46,
+   "cond": "di/dt 45 mA/us, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "min": 600.0,
+   "typ": 1200.0,
+   "max": 2000.0,
+   "cond": "into the CONTROL pin, MOSFET switching at 66 kHz",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "soldered to 1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 32 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 32 ratings"
+  },
+  "clock_jitter_kHz": {
+   "typ": 2.5,
+   "cond": "either side",
+   "src": "ds",
+   "loc": "p. 32 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 75.0,
+   "typ": 78.0,
+   "max": 83.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 32 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 17.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 32 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.8,
+   "cond": "CONTROL pin",
+   "src": "ds",
+   "loc": "p. 33 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.5,
+   "typ": 4.8,
+   "max": 5.1,
+   "cond": "CONTROL pin",
+   "src": "ds",
+   "loc": "p. 33 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 220.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 142.0,
+   "max": 150.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 75.0,
+   "cond": "SOURCE 0 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "drain_supply_min_V": {
+   "min": 18.0,
+   "cond": "TJ up to 85 C",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 300.0,
+   "typ": 600.0,
+   "max": 1300.0,
+   "cond": "into the CONTROL pin, MOSFET off",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 70.0,
+   "cond": "soldered to 0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 11.0,
+   "cond": "SOURCE pin close to the plastic",
+   "src": "ds",
+   "loc": "p. 32 thermal characteristics"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.68,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 32 ratings"
+  },
+  "switch_mohm": {
+   "typ": 19100.0,
+   "max": 22000.0,
+   "cond": "50 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 66 kHz fixed",
+   "src": "ds",
+   "loc": "p. 32",
+   "method": "text",
+   "check": "The control skips cycles; jitter 2.5 kHz.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler that feeds the CONTROL pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler that feeds the CONTROL pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The CONTROL pin regulates itself at about 5.8 V; the drain feeds it at the start."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "The part takes its supply from the drain; see sw_abs_max_V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The operating range of -40 to 150 C stands under the absolute maximum ratings. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints a hole pattern (0.86 mm holes, 2.54 mm apart, rows 7.62 mm apart), but gives the pads as .06 in and as 1.41 mm, which do not agree."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

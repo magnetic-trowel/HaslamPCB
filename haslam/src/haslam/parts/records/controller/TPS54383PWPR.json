@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54383PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54383PWPR: 4.5-28 V input, dual 3 A non-synchronous step-down converter with integrated 85 mohm high-side switches, 310 kHz, outputs 180 degrees out of phase, internally compensated current mode, 0.8 V reference, sequencing by a pin, current limit of output 2 by a pin, HTSSOP-14 with pad (PWP0014K).",
+ "family": "TPS54383 and TPS54386",
+ "variants": [
+  {
+   "mpn": "TPS54383PWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS54386PWPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54386.pdf",
+   "revision": "SLUS774C - AUGUST 2007 - REVISED DECEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "39fce6f59b613d37ab60fa46e9c4e7100fe9816bd1630a89ca103f7d901cbf44"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "PVDD2, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "PVDD1, PVDD2",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 30.0,
+   "cond": "SW1, SW2",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "each output",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 6.0,
+   "cond": "all outputs together: 3 + 3",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 29.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 24.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 3000.0,
+   "cond": "not switching, FB at 0.9 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "max": 150.0,
+   "cond": "both disabled",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.1,
+   "max": 4.4,
+   "cond": "PVDD2",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.786,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 1.5,
+   "typ": 2.1,
+   "max": 2.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.5,
+   "max": 5.6,
+   "cond": "output 1",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 85.0,
+   "cond": "25 C; 165 at most over temperature",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "switch peak current above 1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 148.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 255.0,
+   "typ": 310.0,
+   "max": 375.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed, 310 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "310 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 887 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 17 eq. 2",
+   "check": "V_OUT 3.3 V with R2 3.2 kohm: R1 = 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "the front page gives 0.8 V to 90 % of the input, no upper figure in volts"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014K)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "PVDD1",
+   "2": "BOOT1",
+   "3": "SW1",
+   "4": "GND",
+   "5": "EN1",
+   "6": "EN2",
+   "7": "FB1",
+   "8": "FB2",
+   "9": "ILIM2",
+   "10": "SEQ",
+   "11": "BP",
+   "12": "SW2",
+   "13": "BOOT2",
+   "14": "PVDD2",
+   "15": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 PWP0014K land pattern"
+ }
+}

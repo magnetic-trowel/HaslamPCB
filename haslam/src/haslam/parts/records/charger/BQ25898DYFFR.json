@@ -1,0 +1,632 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25898DYFFR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25898DYFFR: 3.9-14 V input, 4 A switching charger for one lithium cell, 1.5 MHz, power path with integrated switches and a 5 mohm battery switch, 4.55-5.55 V 2.4 A boost out of the battery, detection and high-voltage adapter handshake at D+ and D-, set over I2C, DSBGA-42 (YFF0042).",
+ "family": "bq25898 and bq25898D",
+ "variants": [
+  {
+   "mpn": "BQ25898YFFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ25898DYFFR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25898.pdf",
+   "revision": "SLUSCA6B - MARCH 2016 - REVISED MARCH 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "47fc682a384f9a0776e6ae3f11eb458daa7bf7f1dca8815b59f04b6c3bae37d8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.9,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -2.0,
+   "max": 22.0,
+   "cond": "VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -3.0,
+   "max": 16.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 7 Absolute Maximum Ratings"
+  },
+  "vin_ovp_V": {
+   "min": 13.9,
+   "max": 14.6,
+   "cond": "VBUS rising",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.6,
+   "cond": "VBUS, for active I2C, no battery",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iin_max_A": {
+   "max": 3.25,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vreg_V": {
+   "min": 3.84,
+   "max": 4.608,
+   "cond": "register range in 16 mV steps; accuracy 0.5 % at 4.208 and 4.352 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "icharge_max_A": {
+   "max": 4.0,
+   "cond": "recommended operating conditions; register range 0 to 4032 mA in 64 mA steps",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iprecharge_A": {
+   "min": 0.064,
+   "max": 1.024,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "iterm_A": {
+   "min": 0.064,
+   "max": 1.024,
+   "cond": "register range",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "vprecharge_V": {
+   "min": 2.8,
+   "typ": 3.0,
+   "max": 3.15,
+   "cond": "precharge to fast charge, REG06[1] = 1",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "recharge_drop_V": {
+   "typ": 0.1,
+   "cond": "below the regulated voltage, REG06[0] = 0; 200 mV with 1",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "into VBUS, converter not switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_leakage_uA": {
+   "max": 5.0,
+   "cond": "VBUS below the lockout, VBAT 4.2 V, between BAT and VBUS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "battery_standby_uA": {
+   "typ": 32.0,
+   "max": 60.0,
+   "cond": "no VBUS, high-impedance mode, battery switch on, TJ below 85 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "rds_on_in_mohm": {
+   "typ": 28.0,
+   "max": 47.0,
+   "cond": "reverse blocking switch, VBUS to PMID, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 24.0,
+   "max": 40.0,
+   "cond": "PMID to SW, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 12.0,
+   "max": 21.0,
+   "cond": "SW to GND, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 5.0,
+   "max": 10.0,
+   "cond": "SYS to BAT, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "ilim_gain_V": {
+   "min": 290.0,
+   "typ": 320.0,
+   "max": 350.0,
+   "cond": "input current limit times RILIM, 1.5 A",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1320.0,
+   "typ": 1500.0,
+   "max": 1680.0,
+   "cond": "digital clock; the PWM frequency row prints the same limits without a typical value",
+   "src": "ds",
+   "loc": "p. 13 Specifications"
+  },
+  "boost_vout_V": {
+   "min": 4.55,
+   "max": 5.55,
+   "cond": "register range in 64 mV steps",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_reg_C": {
+   "typ": 120.0,
+   "cond": "REG08[1:0] = 11, junction temperature regulation",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "30 C hysteresis",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "upper end of the characterised range, table heading; no recommended value printed",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 53.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 8.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 8.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 8 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.5 MHz nominal; no setting pin",
+   "src": "ds",
+   "loc": "p. 13 and p. 11",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1500 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 183 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "I_CHG = 64 mA*n, n the seven bits REG04[6:0] (I2C register), up to 4032 mA; input current limit 320 V/R_ILIM at most",
+   "src": "ds",
+   "loc": "p. 9 fast charge current, p. 10 K_ILIM, p. 38 REG04",
+   "check": "n = 63: 4032 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is set in a register, not by a resistor"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "set in a register as a current, see iprecharge_A"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "set in a register as a current, see iterm_A"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger without a linear pass element: see the switch_ and rds_on_bat_ values"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no curve of charge current over junction temperature was digitised; tj_reg_C has the regulated temperature"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives no peak limit of the converter switches"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-42 (YFF0042)",
+  "body_mm": [
+   2.822,
+   2.528,
+   0.625
+  ],
+  "pins": {
+   "A1": "BAT",
+   "B1": "BAT",
+   "C1": "BAT",
+   "D1": "BAT",
+   "E1": "BAT",
+   "A2": "SYS",
+   "B2": "SYS",
+   "C2": "SYS",
+   "D2": "SYS",
+   "E2": "SYS",
+   "F1": "BATSEN",
+   "G1": "STAT",
+   "F2": "INT",
+   "G2": "ILIM",
+   "A3": "SCL",
+   "B3": "SDA",
+   "C3": "D+",
+   "D3": "D-",
+   "E3": "VBUS",
+   "F3": "VBUS",
+   "G3": "VBUS",
+   "A4": "TS",
+   "B4": "CE",
+   "C4": "OTG",
+   "D4": "PMID",
+   "E4": "PMID",
+   "F4": "PMID",
+   "G4": "PMID",
+   "A5": "REGN",
+   "B5": "DSEL",
+   "C5": "SW",
+   "D5": "SW",
+   "E5": "SW",
+   "F5": "SW",
+   "G5": "SW",
+   "A6": "BTST",
+   "B6": "QON",
+   "C6": "PGND",
+   "D6": "PGND",
+   "E6": "PGND",
+   "F6": "PGND",
+   "G6": "PGND"
+  },
+  "src": "ds",
+  "loc": "p. 60 land pattern YFF0042",
+  "lands_mm": [
+   [
+    "A1",
+    -1.0,
+    -1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    -0.6,
+    -1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "A3",
+    -0.2,
+    -1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "A4",
+    0.2,
+    -1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "A5",
+    0.6,
+    -1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "A6",
+    1.0,
+    -1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -1.0,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    -0.6,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B3",
+    -0.2,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B4",
+    0.2,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B5",
+    0.6,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "B6",
+    1.0,
+    -0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -1.0,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    -0.6,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C3",
+    -0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C4",
+    0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C5",
+    0.6,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C6",
+    1.0,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "D1",
+    -1.0,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D2",
+    -0.6,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D3",
+    -0.2,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D4",
+    0.2,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D5",
+    0.6,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "D6",
+    1.0,
+    0.0,
+    0.23,
+    0.23
+   ],
+   [
+    "E1",
+    -1.0,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E2",
+    -0.6,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E3",
+    -0.2,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E4",
+    0.2,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E5",
+    0.6,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "E6",
+    1.0,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "F1",
+    -1.0,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "F2",
+    -0.6,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "F3",
+    -0.2,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "F4",
+    0.2,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "F5",
+    0.6,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "F6",
+    1.0,
+    0.8,
+    0.23,
+    0.23
+   ],
+   [
+    "G1",
+    -1.0,
+    1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "G2",
+    -0.6,
+    1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "G3",
+    -0.2,
+    1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "G4",
+    0.2,
+    1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "G5",
+    0.6,
+    1.2,
+    0.23,
+    0.23
+   ],
+   [
+    "G6",
+    1.0,
+    1.2,
+    0.23,
+    0.23
+   ]
+  ]
+ }
+}

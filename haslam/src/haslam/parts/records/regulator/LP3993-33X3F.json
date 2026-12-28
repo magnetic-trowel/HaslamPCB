@@ -1,0 +1,185 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP3993-33X3F",
+ "manufacturer": "LowPowerSemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP3993-33X3F: 200 mA low-dropout regulator, 3.3 V fixed output, up to 24 V input, 5 uA quiescent current, SOT-89.",
+ "family": "LP3993",
+ "variants": [
+  {
+   "mpn": "LP3993-33B3F",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3993-50B3F",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP3993-33X3F",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP3993-50X3F",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/debb8583d46ad8df2893edb39b7a8a69.pdf?productCode=C387705",
+   "revision": "LP3993-00",
+   "retrieved": "2026-12-25",
+   "sha256": "04e6e2a2f1900b29b420b108f32b2e28bb85759daafa58e849cad6afb6018103",
+   "note": "copy of the maker's sheet kept by LCSC under C387705"
+  }
+ ],
+ "params": {
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "supply input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "typ": 0.2,
+   "cond": "output loading current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 0.8571,
+   "cond": "VIN from VOUT + 1 V to 12 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.2 %; times 10*V/(11-V)"
+  },
+  "load_regulation_mV_A": {
+   "max": 443.0,
+   "cond": "1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //2 %; times 10*V/.149"
+  },
+  "quiescent_uA": {
+   "typ": 5.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.25,
+   "cond": "load 1 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "ceramic, ensures stability",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 25.0,
+   "cond": "given for a 10 uF ceramic capacitor",
+   "src": "ds",
+   "loc": "p. 5 output capacitor"
+  },
+  "vin_V": {
+   "max": 24.0,
+   "cond": "the least input is VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "1 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "notes": [
+  "The sheet is marked preliminary, April 2017."
+ ],
+ "package": {
+  "name": "SOT-89",
+  "pins": {
+   "1": "GND",
+   "2": "VIN",
+   "3": "VOUT",
+   "TAB": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 6",
+  "body_mm": [
+   4.495,
+   2.49,
+   1.6
+  ],
+  "note": "the tab is one piece with the middle lead"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the sheet gives no value"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet contradicts itself: operating junction range -40 to 85 C (p. 3), maximum operating junction temperature 125 C (p. 5); absolute maximum (tj_abs_max_C) 150 C"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet, which gives only a power rating"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the sheet has no figures"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet has no figures"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet has no figures"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UC3846DWTR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UC3846DWTR: peak current mode PWM controller with two alternating 200 mA totem-pole outputs for push-pull and bridge converters, 5.1 V reference, differential current sense amplifier, clock by a resistor and a capacitor, SOIC-16 wide (DW).",
+ "family": "UC3846",
+ "variants": [
+  {
+   "mpn": "UC3846DWTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/uc3846.pdf",
+   "revision": "SLUS352C - JANUARY 1997 - REVISED DECEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "0d1e2750f80a16bebb7fd046395e2e17e2c4fbd7cc1cdd2a12243705f6908869"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16 wide (DW)",
+  "pins": {
+   "1": "C/S_SS",
+   "2": "VREF",
+   "3": "C/S-",
+   "4": "C/S+",
+   "5": "E/A+",
+   "6": "E/A-",
+   "7": "COMP",
+   "8": "CT",
+   "9": "RT",
+   "10": "SYNC",
+   "11": "A_OUT",
+   "12": "GND",
+   "13": "VC",
+   "14": "B_OUT",
+   "15": "VIN",
+   "16": "SHUTDOWN"
+  },
+  "src": "ds",
+  "loc": "pins from the pin table"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 17000.0,
+   "max": 21000.0,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 73.1,
+   "cond": "DW package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "ambient_max_C": {
+   "min": 0.0,
+   "max": 70.0,
+   "cond": "range of the table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.2,
+   "cond": "DW package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "reference_output_V": {
+   "min": 5.0,
+   "typ": 5.1,
+   "max": 5.2,
+   "cond": "VREF, 1 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 39.0,
+   "typ": 43.0,
+   "max": 47.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_gain_V_V": {
+   "min": 2.5,
+   "typ": 2.75,
+   "max": 3.0,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1100.0,
+   "typ": 1200.0,
+   "cond": "highest differential input",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "max": 500.0,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_threshold_mV": {
+   "min": 250.0,
+   "typ": 350.0,
+   "max": 400.0,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "shutdown_delay_ns": {
+   "typ": 300.0,
+   "max": 600.0,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "max": 300.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 50.0,
+   "max": 300.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 7.7,
+   "max": 8.0,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.75,
+   "cond": "VIN 15 V, RT 10 kohm, CT 4.7 nF, limits from TA 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = 2.2/(R_T*C_T), f in kHz, R_T in kohm, C_T in uF, each output at half of it",
+   "src": "ds",
+   "loc": "p. 12 eq. 3",
+   "method": "text",
+   "check": "computed: 10 kohm, 4.7 nF: 46.8 kHz; the table has 43 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = V_NI*(1 + R1/R2), V_NI the voltage made from VREF at E/A+, R1 from the output to E/A-, R2 to GND",
+   "src": "ds",
+   "loc": "error amplifier with both inputs on pins, p. 3",
+   "method": "text",
+   "check": "computed: 5.1 V at E/A+, 13.5 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.2 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a resistor and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Both inputs of the error amplifier are on pins; the reference is at VREF (reference_output_V)."
+  },
+  {
+   "key": "vin_V",
+   "reason": "From the lockout threshold to the 40 V rating; the table gives no recommended range."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Table point only, no range."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the shunt at C/S+ and C/S- and the voltage at pin 1 set it, up to 1.2 V."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range is given."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has no package drawing."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

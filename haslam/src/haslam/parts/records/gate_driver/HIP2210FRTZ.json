@@ -1,0 +1,400 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "HIP2210FRTZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "HIP2210FRTZ: 3 A source / 4 A sink half-bridge driver with one three-level input, enable and a dead time set by a resistor, 100 V, 6 V lockout version, on-chip bootstrap diode, TDFN-10-EP.",
+ "family": "Renesas HIP2210, HIP2211, 100 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "HIP2210FRTZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "HIP2211FBZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "HIP2211FRTZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "HIP2211FR8Z",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/hip2210-hip2211-datasheet",
+   "revision": "FN9347 Rev.1.02",
+   "retrieved": "2026-12-25",
+   "sha256": "9351f6c4d68b8951f3f10147dfaeaf80e48a084181843db5ab4a8e24898b6d35"
+  }
+ ],
+ "package": {
+  "name": "TDFN-10-EP",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.6,
+    3.0
+   ]
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "HB",
+   "3": "HO",
+   "4": "HS",
+   "5": "VREF",
+   "6": "RDT",
+   "7": "EN",
+   "8": "PWM",
+   "9": "VSS",
+   "10": "LO",
+   "11": "exposed pad, isolated from the other pins; the sheet asks for it on the ground plane"
+  },
+  "src": "ds",
+  "loc": "p. 25 L10.4x4 outline and land pattern: rows 3.80 mm apart, pads 0.30 x 0.60 mm, middle pad 3.00 x 2.60 mm; height 0.75 plus the general tolerance of 0.05 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "the outputs LO and HO of the pin table, counted",
+   "src": "ds",
+   "loc": "pin table",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 6.0,
+   "max": 18.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 5.3,
+   "typ": 5.6,
+   "max": 5.9,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.75,
+   "typ": 5.1,
+   "max": 5.35,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 3.0,
+   "cond": "peak, output at 0 V, 12 V supply; not tested in production",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.0,
+   "cond": "peak, output at 12 V; not tested in production",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.6,
+   "max": 2.7,
+   "cond": "LO and HO, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 1.7,
+   "cond": "LO and HO, drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 30.0,
+   "max": 43.0,
+   "cond": "low side, 12 V supply, 1 kohm on RDT, to the output falling",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 20.0,
+   "cond": "1 nF, 10 to 90 %, 12 V supply",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 20.0,
+   "cond": "1 nF, 90 to 10 %, 12 V supply",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VDD and HB to HS of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 455.0,
+   "max": 700.0,
+   "cond": "VDD, input in the middle state, 1 kohm or 100 kohm on RDT; 800 typ at 10 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "temperature of the recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "DFN, test board of high conductivity with vias",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "hs_max_V": {
+   "max": 100.0,
+   "cond": "HS, continuous, recommended operating conditions; the lower limit is the greater of -10 V and VDD - 20 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "max": 120.0,
+   "cond": "HS, continuous",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_abs_max_V": {
+   "max": 120.0,
+   "cond": "HB to VSS",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_supply_V": {
+   "max": 18.0,
+   "cond": "HB to HS, recommended operating conditions; the lower limit is VDD - 1 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "highest slew rate allowed on HS",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 4.8,
+   "typ": 5.1,
+   "max": 5.4,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 4.25,
+   "typ": 4.6,
+   "max": 4.85,
+   "cond": "HB to HS",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_diode_vf_V": {
+   "typ": 0.85,
+   "max": 1.0,
+   "cond": "on-chip bootstrap diode, 100 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_diode_ohm": {
+   "typ": 0.5,
+   "max": 0.9,
+   "cond": "on-chip bootstrap diode, dynamic, 80 to 100 mA",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_diode_trr_ns": {
+   "typ": 50.0,
+   "cond": "on-chip bootstrap diode, from 100 mA to 100 V",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 370.0,
+   "max": 475.0,
+   "cond": "HB to HS, high side on",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 28.0,
+   "max": 52.0,
+   "cond": "HB to VSS, HS and HB at 100 V, input in the middle state",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_high_off_ns": {
+   "typ": 30.0,
+   "max": 40.0,
+   "cond": "high side, 12 V supply, 1 kohm on RDT",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "min": -10.0,
+   "typ": 2.0,
+   "max": 10.0,
+   "cond": "between the turn-off of both sides, 1 kohm on RDT",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 5.0,
+   "typ": 11.0,
+   "max": 18.0,
+   "cond": "1 kohm on RDT, both edges",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "dead_time_10k_ns": {
+   "min": 30.0,
+   "typ": 36.0,
+   "max": 45.0,
+   "cond": "10 kohm on RDT, both edges",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "dead_time_100k_ns": {
+   "min": 300.0,
+   "typ": 360.0,
+   "max": 425.0,
+   "cond": "100 kohm on RDT, both edges",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.5,
+   "cond": "DFN, case bottom",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "propagation_delay_on_ns",
+   "reason": "The table gives the turn-on delay from the middle state only (60 ns typ); from the other state it is the turn-off delay plus the dead time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

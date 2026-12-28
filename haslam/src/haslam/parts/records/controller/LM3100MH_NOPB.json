@@ -1,0 +1,369 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3100MH/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3100MH: 4.5-36 V input, 1.5 A synchronous step-down converter with integrated 180/110 mohm switches, constant on-time without loop compensation, on-time by a resistor, up to 1 MHz, 0.8 V reference, soft start pin, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM3100",
+ "variants": [
+  {
+   "mpn": "LM3100MH/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3100.pdf",
+   "revision": "SNVS421H - JANUARY 2006 - REVISED OCTOBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "8c300d5e0621b48a09165837af32cfe0e8fd89e839c744b9fe9279cadf04c0ce"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN, RON to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "output current",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.5,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "FB at 1 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.6,
+   "typ": 3.75,
+   "max": 3.85,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "max": 350.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 6.0,
+   "typ": 8.0,
+   "max": 9.8,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 1.9,
+   "cond": "synchronous switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "on_time_min_ns": {
+   "typ": 200.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 260.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.3e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON, in continuous conduction",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "set_by": "resistor",
+   "check": "V_OUT 3.3 V, 50 kohm: 508 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 3",
+   "check": "V_OUT 3.3 V with R_FB2 10 kohm: R_FB1 = 31.25 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/8 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 13",
+   "check": "10 nF: 1 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor at RON and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 1 MHz"
+  },
+  {
+   "key": "vout_V",
+   "reason": "the front page gives no range; the lower end is the 0.8 V reference"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "the thermal table has only junction to case"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "SW",
+   "3": "SW",
+   "4": "VIN",
+   "5": "VIN",
+   "6": "BST",
+   "7": "GND",
+   "8": "SS",
+   "9": "NC",
+   "10": "NC",
+   "11": "TST",
+   "12": "NC",
+   "13": "FB",
+   "14": "EN",
+   "15": "RON",
+   "16": "VCC",
+   "17": "PGND",
+   "18": "PGND",
+   "19": "NC",
+   "20": "NC",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 PWP0020A land pattern"
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP3883ESX-1.2/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP3883ESX-1.2: 3 A low-dropout regulator with a bias supply and shutdown, 1.2 V fixed output, input down to the output plus 0.21 V, TO-263-5 (KTT).",
+ "family": "LP3883",
+ "variants": [
+  {
+   "mpn": "LP3883ESX-1.2/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP3883ES-1.5/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp3883.pdf",
+   "revision": "SNVS223F - NOVEMBER 2002 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "061dbdc7e51e9c5ed28f86bee8b4fc265c722925fc232aad01218cfd7525ceef"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 5.5,
+   "cond": "operating ratings; the lower end is the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vbias_V": {
+   "min": 4.5,
+   "max": 6.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.12,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.48,
+   "max": 0.72,
+   "cond": "10 mA to 3 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.04/0.06 %/A; times 10*V"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 7000.0,
+   "cond": "from the input, 10 mA to 3 A, 25 C; the bias supply takes 1 typ, 2 max",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.03,
+   "max": 1.0,
+   "cond": "from the input, shutdown at 0.3 V, 25 C; as much from the bias supply",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 6.0,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 150.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "KTT on at least 1.5 square inches of copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 4.7,
+   "cond": "tantalum",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.3,
+   "cond": "output on",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "output off",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 1.198,
+   "typ": 1.216,
+   "max": 1.234,
+   "cond": "10 mA to 3 A, 25 C; 1.186 to 1.246 V over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 210.0,
+   "max": 270.0,
+   "cond": "output 2 % low, 25 C; 420 max over temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 3.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "from the input, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     80.0
+    ],
+    [
+     1000.0,
+     65.0
+    ]
+   ],
+   "cond": "from the input, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP3883ES-1.5/NOPB"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     210.0
+    ]
+   ],
+   "cond": "25 C, bias 5 V",
+   "src": "ds",
+   "loc": "p. 4 Figure 3 dropout vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 5 mV",
+   "same_as": "LP3883ES-1.5/NOPB"
+  }
+ },
+ "package": {
+  "name": "TO-263-5 (KTT)",
+  "pins": {
+   "1": "SHUTDOWN",
+   "2": "INPUT",
+   "3": "GND",
+   "4": "OUTPUT",
+   "5": "BIAS",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 19 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -7.085,
+    -3.4,
+    2.16,
+    1.07
+   ],
+   [
+    "2",
+    -7.085,
+    -1.7,
+    2.16,
+    1.07
+   ],
+   [
+    "3",
+    -7.085,
+    0.0,
+    2.16,
+    1.07
+   ],
+   [
+    "4",
+    -7.085,
+    1.7,
+    2.16,
+    1.07
+   ],
+   [
+    "5",
+    -7.085,
+    3.4,
+    2.16,
+    1.07
+   ],
+   [
+    "TAB",
+    2.635,
+    0,
+    5.08,
+    8.33
+   ],
+   [
+    "TAB",
+    6.13,
+    0,
+    1.91,
+    10.8
+   ]
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "Figure 33 on p. 9 draws a lower limit that rises with the load; ceramic capacitors are not suitable; the curve was not taken over"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

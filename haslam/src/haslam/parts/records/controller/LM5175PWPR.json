@@ -1,0 +1,640 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5175PWPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5175PWPR: 3.5-42 V input, 0.8-55 V output synchronous four-switch buck-boost controller for external N-channel MOSFETs, valley current mode in buck and peak current mode in boost operation, 100 to 600 kHz set by a resistor, synchronizable, 0.8 V reference, external compensation, average current limit, hiccup by a pin, HTSSOP-28 with pad (PWP0028V).",
+ "family": "LM5175",
+ "variants": [
+  {
+   "mpn": "LM5175PWPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM5175RHFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5175.pdf",
+   "revision": "SNVSA37A - OCTOBER 2015 - REVISED MAY 2016",
+   "retrieved": "2026-12-24",
+   "sha256": "62e3195aee3f8b44bd4c88f87b7711b75bff95b6b61d77af1444af1626e3a7df"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM731",
+   "revision": "SNVM731 \"LM5175 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "b695e6f2a921fbea68a161d8b159d93803e79d696d3d3938236a774c8e3acb61",
+   "note": "LM5175_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.5,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 60.0,
+   "cond": "SW1 and SW2",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 55.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 1650.0,
+   "max": 4000.0,
+   "cond": "EN/UVLO 2 V, FB 0.9 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.4,
+   "max": 10.0,
+   "cond": "EN/UVLO 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.95,
+   "typ": 7.35,
+   "max": 7.88,
+   "cond": "BIAS 0 V, VCC open",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.11,
+   "typ": 3.27,
+   "max": 3.43,
+   "cond": "VCC rising, 160 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "bias_switchover_V": {
+   "min": 7.25,
+   "typ": 8.0,
+   "max": 8.75,
+   "cond": "BIAS, VIN 24 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_threshold_V": {
+   "min": 1.17,
+   "typ": 1.23,
+   "max": 1.29,
+   "cond": "EN/UVLO rising, operating",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_hyst_uA": {
+   "min": 1.5,
+   "typ": 3.5,
+   "max": 5.5,
+   "cond": "EN/UVLO 2.4 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_standby_V": {
+   "min": 0.55,
+   "typ": 0.79,
+   "max": 0.97,
+   "cond": "EN/UVLO rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_current_uA": {
+   "min": 4.3,
+   "typ": 5.65,
+   "max": 7.25,
+   "cond": "SS 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "FB connected to COMP",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fb_bias_nA": {
+   "max": 100.0,
+   "cond": "FB in regulation",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gm_uS": {
+   "typ": 1270.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "ea_gbw_MHz": {
+   "typ": 2.0,
+   "cond": "unity gain bandwidth",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "RT 133 kohm; 500 typ (430 to 565) at 47 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_sense_valley_mV": {
+   "min": 53.2,
+   "typ": 76.0,
+   "max": 98.0,
+   "cond": "buck operation: valley limit at CS - CSG, VIN 24 V, VOUT 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 119.0,
+   "typ": 170.0,
+   "max": 221.0,
+   "cond": "boost operation: peak limit at CS - CSG, VIN 12 V, VOUT 18 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_average_mV": {
+   "min": 43.0,
+   "typ": 50.0,
+   "max": 57.0,
+   "cond": "average loop, ISNS(+) - ISNS(-)",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_sense_gain_V_V": {
+   "typ": 5.0,
+   "cond": "CS amplifier",
+   "src": "ds",
+   "loc": "p. 24 text",
+   "method": "text"
+  },
+  "ovp_V": {
+   "typ": 0.86,
+   "cond": "at FB, 21 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 1.9,
+   "cond": "HDRV1 and HDRV2, BOOT - SW 7 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.3,
+   "cond": "HDRV1 and HDRV2, BOOT - SW 7 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 2.0,
+   "cond": "LDRV1 and LDRV2, 0.1 A",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 1.5,
+   "cond": "LDRV1 and LDRV2, 0.1 A",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_source_A": {
+   "typ": 1.8,
+   "cond": "each driver",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_sink_A": {
+   "typ": 2.2,
+   "cond": "each driver",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "dead_time_ns": {
+   "typ": 55.0,
+   "cond": "each edge",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 17.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 14.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "model_ea_gm_uS": {
+   "typ": 1100.0,
+   "cond": "error amplifier, output limited to +/-300 uA",
+   "src": "model",
+   "loc": "LM5175_TRANS.lib: LIMIT((V(BUCK_SS) - V(FB))*1.1m, -300u,300u)",
+   "method": "model"
+  },
+  "model_reference_V": {
+   "typ": 0.8,
+   "cond": "smaller of this and SS less 10 mV",
+   "src": "model",
+   "loc": "LM5175_TRANS.lib: MIN((V(SS)-10m),0.8)",
+   "method": "model"
+  },
+  "model_oscillator_cap_pF": {
+   "typ": 37.0,
+   "cond": "charged by the RT current",
+   "src": "model",
+   "loc": "LM5175_TRANS.lib: C_OSC_C79 OSC_N16673143 0 37p",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1/F_SW - 200 ns)/37 pF",
+   "src": "ds",
+   "loc": "p. 16 eq. 5",
+   "check": "200 kHz: 4.8 us/37 pF = 129.7 kohm (computed); the table gives 133 kohm",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R_FB2/R_FB1) (R_FB2 from V_OUT to FB, R_FB1 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 21 eq. 12",
+   "check": "V_OUT 12 V with R_FB1 20 kohm: R_FB2 = 280 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "boost operation: I_L(peak) = 170 mV/R_SENSE; buck operation: I_L(valley) = 76 mV/R_SENSE; the sheet designs with 70 % of both; average limit 50 mV/R_SNS",
+   "src": "ds",
+   "loc": "p. 16 section 8.3.5 and eq. 4, p. 23 eq. 22 and 23",
+   "check": "8 mohm: 21 A peak in boost and 9.5 A valley in buck operation (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/5 uA",
+   "src": "ds",
+   "loc": "p. 15 eq. 3",
+   "check": "0.1 uF: 16 ms, as printed on p. 24"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM731",
+   "kind": "spice",
+   "note": "LM5175 PSpice transient model, LM5175_TRANS.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-28 with pad (PWP0028V)",
+  "body_mm": [
+   9.7,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "EN/UVLO",
+   "2": "VIN",
+   "3": "VISNS",
+   "4": "MODE",
+   "5": "DITH",
+   "6": "RT/SYNC",
+   "7": "SLOPE",
+   "8": "SS",
+   "9": "COMP",
+   "10": "AGND",
+   "11": "FB",
+   "12": "VOSNS",
+   "13": "ISNS(-)",
+   "14": "ISNS(+)",
+   "15": "CSG",
+   "16": "CS",
+   "17": "PGOOD",
+   "18": "SW2",
+   "19": "HDRV2",
+   "20": "BOOT2",
+   "21": "LDRV2",
+   "22": "PGND",
+   "23": "VCC",
+   "24": "BIAS",
+   "25": "LDRV1",
+   "26": "BOOT1",
+   "27": "HDRV1",
+   "28": "SW1",
+   "29": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    -2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    -2.9,
+    4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "22",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "23",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "24",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "25",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "26",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "27",
+    2.9,
+    -3.575,
+    1.5,
+    0.45
+   ],
+   [
+    "28",
+    2.9,
+    -4.225,
+    1.5,
+    0.45
+   ],
+   [
+    "29",
+    0,
+    0,
+    3.4,
+    9.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 PWP0028V land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "model",
+   "keys": [
+    "ea_gm_uS",
+    "model_ea_gm_uS"
+   ],
+   "used": "the data sheet value, under its own name; the value of the maker's model is kept beside it. Check both when a simulation with the model differs.",
+   "says": "ea_gm_uS: the data sheet gives typ 1270 (no condition stated; p. 6 Specifications), the maker's model typ 1100 (error amplifier, output limited to +/-300 uA)."
+  }
+ ]
+}

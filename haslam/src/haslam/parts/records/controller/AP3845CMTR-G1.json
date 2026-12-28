@@ -1,0 +1,307 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3845CMTR-G1",
+ "manufacturer": "BCD Semiconductor (Diodes Incorporated)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3845CMTR-G1: PWM controller for an external MOSFET, flyback, forward and boost, peak current mode, clock by a resistor and a capacitor up to 500 kHz, 8.4 V start, 48 % duty, SOIC-8.",
+ "family": "AP3842C, AP3843C, AP3844C, AP3845C",
+ "variants": [
+  {
+   "mpn": "AP3842CMTR-G1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP3843CMTR-G1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP3844CMTR-G1",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP3845CMTR-G1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP3845CM-G1",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7f87c42e3d9cc3ba235a0c32fb720ad.pdf?productCode=C5208861",
+   "revision": "Jul. 2013 Rev. 2. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "489e939c4048332f67d4092ba193c58679d3c8b75ed7446cdf5c455b2594ec2b",
+   "note": "copy of the maker's sheet kept by LCSC under C5208861"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.7,
+    -1.905,
+    1.5,
+    0.65
+   ],
+   [
+    2,
+    -2.7,
+    -0.635,
+    1.5,
+    0.65
+   ],
+   [
+    3,
+    -2.7,
+    0.635,
+    1.5,
+    0.65
+   ],
+   [
+    4,
+    -2.7,
+    1.905,
+    1.5,
+    0.65
+   ],
+   [
+    5,
+    2.7,
+    1.905,
+    1.5,
+    0.65
+   ],
+   [
+    6,
+    2.7,
+    0.635,
+    1.5,
+    0.65
+   ],
+   [
+    7,
+    2.7,
+    -0.635,
+    1.5,
+    0.65
+   ],
+   [
+    8,
+    2.7,
+    -1.905,
+    1.5,
+    0.65
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "VFB",
+   "3": "ISENSE",
+   "4": "RT/CT",
+   "5": "GND",
+   "6": "OUTPUT",
+   "7": "VCC",
+   "8": "VREF"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 11, mounting pads p. 13"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 47.0,
+   "typ": 52.0,
+   "max": 57.0,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "VFB, COMP 2.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "max": 12000.0,
+   "cond": "VFB and ISENSE 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction operating temperature, absolute maximum table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "clock_max_kHz": {
+   "max": 500.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VREF pin, 1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 900.0,
+   "typ": 1000.0,
+   "max": 1100.0,
+   "cond": "COMP 5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 150.0,
+   "max": 300.0,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "max": 150.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 50.0,
+   "max": 150.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 30.0,
+   "typ": 34.0,
+   "cond": "25 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.8,
+   "typ": 8.4,
+   "max": 9.0,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.0,
+   "typ": 7.6,
+   "max": 8.2,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "VCC 6.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 46.0,
+   "typ": 48.0,
+   "max": 50.0,
+   "cond": "VCC 15 V, RT 10 kohm, CT 3.3 nF, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "By R_T from VREF to RT/CT and C_T from RT/CT to ground; the sheet gives charts and one table point, no formula",
+   "src": "ds",
+   "loc": "p. 2 pin 4, p. 6",
+   "method": "text",
+   "check": "10 kohm, 3.3 nF: 52 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 6 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 38 kohm, 10 kohm: 12 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK = 1 V/R_CS, R_CS from the source of the external MOSFET to ground",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "computed: 1 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "VCC runs from the lockout thresholds to the 30 V rating; no recommended range."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "Only the highest clock, 500 kHz, is given."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The table gives a smallest duty cycle of 0 %."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,459 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP2981-33DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP2981-33DBVR: 100 mA low-dropout regulator with enable, 3.3 V fixed output, 2.5-16 V input, 69 uA quiescent current, SOT-23-5 (DBV0005A).",
+ "family": "LP2981",
+ "variants": [
+  {
+   "mpn": "LP2981-28DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2981-30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2981-33DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP2981-50DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2981A-28DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2981A-30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2981A-33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2981A-50DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lp2981.pdf",
+   "revision": "SLVS521I - JULY 2004 - REVISED FEBRUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "58738d536e5927cb0c61a381767966a217d41ad67bb5d8279e0088472cd44959"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 16.0,
+   "cond": "recommended operating conditions, new chip",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "new chip; 16 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "1 to 100 mA, TJ -40 to 125 C, new chip; the legacy chip has 3.5 %, 2.5 % in the A grade",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.1,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.066,
+   "max": 0.462,
+   "cond": "VIN from VOUT + 1 V to 16 V, 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/0.014 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 3.3,
+   "max": 16.5,
+   "cond": "1 to 100 mA, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.1/0.5 %/A; times 10*V"
+  },
+  "shutdown_uA": {
+   "typ": 1.12,
+   "max": 2.75,
+   "cond": "ON/OFF below 0.15 V, VIN 16 V, TJ -40 to 125 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.35,
+   "cond": "peak output current with the output 5 % low, new chip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.15,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "max": 2.4,
+   "cond": "VIN rising, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 178.6,
+   "cond": "DBV, new chip",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 77.9,
+   "cond": "DBV, new chip, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "typ": 2.2,
+   "max": 200.0,
+   "cond": "new chip; at least 1 uF effective. 3.3 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 1000.0,
+   "cond": "new chip; the legacy chip needs the resistance range drawn in the application section",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.6,
+   "cond": "on",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.15,
+   "cond": "off",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 160.0,
+   "max": 175.0,
+   "cond": "output 100 mV low, 25 C, new chip; 218 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 69.0,
+   "max": 95.0,
+   "cond": "no load, 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "10 uF at the output, new chip; 63 for the legacy chip",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     14.0
+    ],
+    [
+     0.025,
+     132.0
+    ],
+    [
+     0.1,
+     175.0
+    ]
+   ],
+   "cond": "0.001: output 100 mV low, 25 C, new chip; 0.025: output 100 mV low, 25 C, new chip; 0.1: output 100 mV low, 25 C, new chip; 218 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2981-28DBVR"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     95.0
+    ],
+    [
+     0.001,
+     110.0
+    ],
+    [
+     0.025,
+     295.0
+    ],
+    [
+     0.1,
+     790.0
+    ]
+   ],
+   "cond": "0: no load, 25 C, new chip; 0.001: 25 C, new chip; 0.025: 25 C, new chip; 0.1: 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2981-28DBVR"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     11.5
+    ],
+    [
+     0.025,
+     110.0
+    ],
+    [
+     0.1,
+     160.0
+    ]
+   ],
+   "cond": "0.001: output 100 mV low, 25 C, new chip; 0.025: output 100 mV low, 25 C, new chip; 0.1: output 100 mV low, 25 C, new chip; 218 max to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2981-28DBVR"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.007778,
+     75.44
+    ],
+    [
+     0.01,
+     97.0
+    ],
+    [
+     0.025,
+     108.0
+    ],
+    [
+     0.1,
+     145.0
+    ]
+   ],
+   "cond": "25 C, VOUT 3.3 V, new chip",
+   "src": "ds",
+   "loc": "p. 9 Figure 5-9 dropout voltage vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 4 mV",
+   "same_as": "LP2981-28DBVR"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     69.0
+    ],
+    [
+     0.001,
+     78.0
+    ],
+    [
+     0.025,
+     225.0
+    ],
+    [
+     0.1,
+     620.0
+    ]
+   ],
+   "cond": "0: no load, 25 C, new chip; 0.001: 25 C, new chip; 0.025: 25 C, new chip; 0.1: 25 C, new chip",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2981-28DBVR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     75.0
+    ],
+    [
+     0.002,
+     115.0
+    ],
+    [
+     0.02,
+     215.0
+    ],
+    [
+     0.05,
+     365.0
+    ],
+    [
+     0.06,
+     430.0
+    ],
+    [
+     0.07,
+     520.0
+    ],
+    [
+     0.08,
+     600.0
+    ],
+    [
+     0.09,
+     640.0
+    ],
+    [
+     0.1,
+     670.0
+    ]
+   ],
+   "cond": "25 C, VOUT 3.3 V, new chip",
+   "src": "ds",
+   "loc": "p. 9 Figure 5-11 ground pin current vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 15 uA",
+   "same_as": "LP2981-28DBVR"
+  }
+ },
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-silicon values where the sheet tells them apart.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.001: table 11.5, figure 9.699; 0.025: table 110, figure 108; 0.1: table 160, figure 145. The figure curve is used between them.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 69, figure 75; 0.001: table 78, figure 95; 0.025: table 225, figure 240; 0.1: table 620, figure 670. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "ON/OFF",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 DBV0005A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

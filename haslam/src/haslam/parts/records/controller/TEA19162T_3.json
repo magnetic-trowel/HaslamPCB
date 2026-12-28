@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA19162T/3",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TEA19162T/3: power factor controller for a boundary-conduction or discontinuous boost with an external MOSFET, valley switching, discharge of the X capacitor, made to run with a TEA19161T LLC controller, SO8 (SOT96-1).",
+ "family": "TEA19162T",
+ "variants": [
+  {
+   "mpn": "TEA19162T/3",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA19162T.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "9b7cfec5f28968c4b7799b2f1a073106d30f357d938e21e0653e5ed401c1e27f"
+  }
+ ],
+ "package": {
+  "name": "SO8 (SOT96-1)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GATEPFC",
+   "2": "GND",
+   "3": "SNSCUR",
+   "4": "SUPIC",
+   "5": "SNSBOOST",
+   "6": "SNSMAINS",
+   "7": "PFCCOMP",
+   "8": "SNSAUX"
+  },
+  "src": "ds",
+  "loc": "pins from p. 5, body p. 26"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "SNSBOOST",
+   "src": "ds",
+   "loc": "p. 22 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 20 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 38.0,
+   "cond": "SUPIC, continuous",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 90.0,
+   "cond": "JEDEC board, junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 20 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.35,
+   "typ": 13.0,
+   "max": 13.65,
+   "cond": "SUPIC",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.55,
+   "typ": 9.0,
+   "max": 9.45,
+   "cond": "SUPIC",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "supply_mA": {
+   "max": 0.8,
+   "cond": "100 kHz, driver pin open",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "standby_uA": {
+   "max": 200.0,
+   "cond": "power-save mode",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.6,
+   "cond": "GATEPFC at 2 V",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.4,
+   "cond": "GATEPFC at 10 V",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "gate_high_V": {
+   "min": 10.0,
+   "typ": 11.0,
+   "max": 12.0,
+   "cond": "highest",
+   "src": "ds",
+   "loc": "p. 21 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 480.0,
+   "typ": 500.0,
+   "max": 520.0,
+   "cond": "SNSCUR, 0 V/us",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 30.0,
+   "typ": 37.5,
+   "max": 45.0,
+   "cond": "lowest mains",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 120.0,
+   "typ": 134.0,
+   "max": 148.0,
+   "cond": "TA 25 C, SUPIC 20 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 1250.0,
+   "typ": 1550.0,
+   "max": 1850.0,
+   "cond": "TA 25 C, SUPIC 20 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 80.0,
+   "cond": "TA 25 C, SUPIC 20 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "TA 25 C, SUPIC 20 V",
+   "src": "ds",
+   "loc": "p. 23 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.59,
+   "typ": 2.63,
+   "max": 2.67,
+   "cond": "SNSBOOST",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 150.0,
+   "max": 160.0,
+   "cond": "TA 25 C, SUPIC 20 V",
+   "src": "ds",
+   "loc": "p. 24 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 23",
+   "method": "text",
+   "check": "The table limits it to 134 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 22 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1590 kohm, 10 kohm: 400 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 38 V."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

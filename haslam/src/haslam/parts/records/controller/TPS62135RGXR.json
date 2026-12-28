@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62135RGXR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62135RGXR: 3-17 V input, 4 A synchronous step-down converter with integrated 100/39 mohm switches, 2.5 MHz on time from VOUT and VIN (DCS-Control), PFM/PWM or forced PWM, two output voltages by a pin, 0.7 V reference, output discharge, soft start and tracking, 2 mm x 3 mm QFN, VQFN-11 (RGX0011A).",
+ "family": "TPS62135",
+ "variants": [
+  {
+   "mpn": "TPS62135RGXR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62135.pdf",
+   "revision": "SLVSBH3B - JUNE 2016 - REVISED APRIL 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "9b718325c5216c529eaa19730d0deba8dd72518ecb837c90dd6e839d2b8b811d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 17.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 12.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "title and features of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 38.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.1,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 7.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 46.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 8.0,
+   "cond": "EN at 0 V, max at TJ 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.5,
+   "typ": 2.6,
+   "max": 2.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 2.5,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 100.0,
+   "max": 180.0,
+   "cond": "VIN 4 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 39.0,
+   "max": 67.0,
+   "cond": "VIN 4 V or more",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.8,
+   "typ": 5.6,
+   "max": 6.5,
+   "cond": "DC value",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 4.8,
+   "typ": 5.6,
+   "max": 6.5,
+   "cond": "low-side switch, DC value",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 2500.0,
+   "cond": "MODE high, VIN 12 V, output 3.3 V, 1 A",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.7,
+   "cond": "1 % in PWM mode",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: t_on = V_OUT/V_IN*400 ns in PWM, 2.5 MHz nominal",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "set_by": "fixed",
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_on = 110 ns (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.7 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 13 eq. 8",
+   "check": "V_OUT 3.3 V with R2 100 kohm: R1 = 371.4 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.7 V/2.5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 15 eq. 12",
+   "check": "10 nF: 2.8 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "the text gives an absolute minimum of about 50 ns, no figure in a table"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-11 (RGX0011A)",
+  "body_mm": [
+   3,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "GND",
+   "4": "FB2",
+   "5": "FB",
+   "6": "VOS",
+   "7": "PG",
+   "8": "EN",
+   "9": "SS/TR",
+   "10": "MODE",
+   "11": "VSEL"
+  },
+  "lands_mm": [
+   [
+    "1",
+    0,
+    -0.5,
+    2.4,
+    0.25
+   ],
+   [
+    "2",
+    0,
+    0.0,
+    2.4,
+    0.25
+   ],
+   [
+    "3",
+    0,
+    0.5,
+    2.4,
+    0.25
+   ],
+   [
+    "4",
+    -0.75,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "5",
+    -0.25,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "6",
+    0.25,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    0.75,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    0.25,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    -0.25,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    -0.75,
+    -1.4,
+    0.25,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 45 RGX0011A land pattern"
+ }
+}

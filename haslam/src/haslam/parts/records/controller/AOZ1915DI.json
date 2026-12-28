@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AOZ1915DI",
+ "manufacturer": "Alpha & Omega Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AOZ1915DI: 2.7 to 5.5 V input, boost up to 22 V with a 2.2 A, 200 mohm switch, internal Schottky diode, 600 kHz or 1.2 MHz by a pin, peak current-mode control with external compensation, DFN.",
+ "family": "AOZ1915DI",
+ "variants": [
+  {
+   "mpn": "AOZ1915DI",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.aosmd.com/res/datasheets/AOZ1915DI.pdf",
+   "revision": "Rev. 1.1",
+   "retrieved": "2026-12-24",
+   "sha256": "24785fd5a97ab701c14d0e81ad090ccf652ed4501592672490846725bc5feef9",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN 4x3, 12 leads, two exposed pads (OUT, ground)",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 12",
+  "body_mm": [
+   4.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.35,
+    -1.25,
+    0.5,
+    0.23
+   ],
+   [
+    2,
+    -1.35,
+    -0.75,
+    0.5,
+    0.23
+   ],
+   [
+    3,
+    -1.35,
+    -0.25,
+    0.5,
+    0.23
+   ],
+   [
+    4,
+    -1.35,
+    0.25,
+    0.5,
+    0.23
+   ],
+   [
+    5,
+    -1.35,
+    0.75,
+    0.5,
+    0.23
+   ],
+   [
+    6,
+    -1.35,
+    1.25,
+    0.5,
+    0.23
+   ],
+   [
+    7,
+    1.35,
+    1.25,
+    0.5,
+    0.23
+   ],
+   [
+    8,
+    1.35,
+    0.75,
+    0.5,
+    0.23
+   ],
+   [
+    9,
+    1.35,
+    0.25,
+    0.5,
+    0.23
+   ],
+   [
+    10,
+    1.35,
+    -0.25,
+    0.5,
+    0.23
+   ],
+   [
+    11,
+    1.35,
+    -0.75,
+    0.5,
+    0.23
+   ],
+   [
+    12,
+    1.35,
+    -1.25,
+    0.5,
+    0.23
+   ],
+   [
+    "OUT",
+    0.0,
+    -1.2325,
+    1.6,
+    1.035
+   ],
+   [
+    "GND",
+    0.0,
+    0.7175,
+    1.6,
+    2.065
+   ]
+  ],
+  "pins": {
+   "1": "LX",
+   "2": "LX",
+   "3": "LX",
+   "4": "IN",
+   "5": "FSEL",
+   "6": "SS",
+   "7": "COMP",
+   "8": "FB",
+   "9": "EN",
+   "10": "GND",
+   "11": "GND",
+   "12": "OUT",
+   "OUT": "OUT",
+   "GND": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "max": 22.0,
+   "cond": "least value: VIN",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "max": 2.6,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "max": 1200.0,
+   "cond": "FB 1.4 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 1.143,
+   "typ": 1.17,
+   "max": 1.197,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 7.0,
+   "typ": 10.0,
+   "max": 13.0,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "ea_gm_uS": {
+   "typ": 200.0,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 960.0,
+   "typ": 1200.0,
+   "max": 1440.0,
+   "cond": "FSEL at IN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_low_kHz": {
+   "min": 480.0,
+   "typ": 600.0,
+   "max": 720.0,
+   "cond": "FSEL at ground",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "typ": 87.0,
+   "cond": "FSEL at IN",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "rectifier_vf_V": {
+   "typ": 0.3,
+   "cond": "100 mA, internal diode",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_mohm": {
+   "typ": 200.0,
+   "max": 250.0,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 2.2,
+   "max": 2.9,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "tj_max_C": {
+   "typ": 145.0,
+   "cond": "maximum junction temperature by the text on the thermal design; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 10 ratings"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.3 V; the limits printed in bold hold from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_range_kHz": {
+   "min": 600.0,
+   "max": 1200.0,
+   "cond": "two steps by the pin FSEL, typical values",
+   "src": "ds",
+   "loc": "p. 4"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz with FSEL at IN, 600 kHz with FSEL at ground",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "960 to 1440 kHz, 480 to 720 kHz.",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R2/R1), R2 from VOUT to FB, R1 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "The table of the sheet gives R2 270 kohm, R1 30 kohm for 12 V."
+  }
+ },
+ "notes": [
+  "The output equation on p. 7 uses 1.2 V; the table gives the feedback voltage as 1.17 V typical."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

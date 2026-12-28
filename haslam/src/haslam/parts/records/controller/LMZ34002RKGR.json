@@ -1,0 +1,545 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ34002RKGR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ34002RKGR: 4.5-40 V input, inverting power module with inductor and switches inside, output -3 to -17 V at up to 2 A and 15 W by one resistor, 800 or 500 kHz, synchronisation, adjustable soft start, B1QFN-41 (RKG0041A).",
+ "family": "LMZ34002",
+ "variants": [
+  {
+   "mpn": "LMZ34002RKGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz34002.pdf",
+   "revision": "SNVS989C - JULY 2013 - REVISED APRIL 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "0bf53f4988ba4d2a30e75ff1475bc55e840abfc510e4df809a2a20d85208af2a"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 40.0,
+   "cond": "recommended operating conditions; VIN and the magnitude of VOUT together are limited, see the sheet",
+   "src": "ds",
+   "loc": "p. 2 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN, against A_VOUT",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "VIN 12 V, VOUT -5 V; 15 W at most",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "typ": 0.798,
+   "cond": "equation 1; 2 % set point at TA 25 C",
+   "src": "ds",
+   "loc": "p. 15 Specifications"
+  },
+  "clock_kHz": {
+   "min": 700.0,
+   "typ": 800.0,
+   "max": 900.0,
+   "cond": "RT to A_VOUT",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 500.0,
+   "max": 800.0,
+   "cond": "the two settings of table 5",
+   "src": "ds",
+   "loc": "p. 20 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 700.0,
+   "max": 900.0,
+   "cond": "RT short; 400 to 600 with 93.1 kohm",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 3.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications",
+   "type": "output overcurrent"
+  },
+  "shutdown_uA": {
+   "typ": 1.3,
+   "max": 4.0,
+   "cond": "INH to A_VOUT",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tsd_C": {
+   "typ": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 14.0,
+   "cond": "100 x 100 mm board, 1 oz copper, natural convection",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.3,
+   "cond": "the same board",
+   "src": "ds",
+   "loc": "p. 3 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT to A_VOUT: 800 kHz typ; 93.1 kohm from RT to A_VOUT: 500 kHz",
+   "src": "ds",
+   "loc": "p. 20 table 5",
+   "set_by": "resistor",
+   "check": "0 ohm: 800 kHz, 93.1 kohm: 500 kHz (table)"
+  },
+  "output_setting": {
+   "expr": "|V_OUT| = 0.798 V*(1 + R_SET/10 kohm), R_SET from GND to VADJ; the other resistor of 10 kohm is inside",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "-5 V: R_SET = 52.7 kohm (computed), 52.3 in the table"
+  },
+  "uvlo_divider": {
+   "expr": "R_UVLO1 = 0.5 V/2.9 uA = 172 kohm, R_UVLO2 = 1.25 V/((V_ON - 1.25 V)/R_UVLO1 + 0.9 uA), from the input to INH/UVLO and from INH/UVLO to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 2 and 3",
+   "check": "on at 8 V: 31.2 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet prints only the standby current with INH/UVLO at ground (shutdown_uA)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "B1QFN-41 (RKG0041A)",
+  "body_mm": [
+   11,
+   9,
+   2.8
+  ],
+  "pins": {
+   "1": "A_VOUT",
+   "2": "DNC",
+   "3": "DNC",
+   "4": "A_VOUT",
+   "5": "A_VOUT",
+   "6": "PH",
+   "7": "PH",
+   "8": "VOUT_PT",
+   "9": "VOUT_PT",
+   "10": "GND",
+   "11": "GND",
+   "12": "GND",
+   "13": "GND",
+   "14": "GND",
+   "15": "GND",
+   "16": "VOUT",
+   "17": "VOUT",
+   "18": "VOUT",
+   "19": "VOUT",
+   "20": "VOUT",
+   "21": "PH",
+   "22": "PH",
+   "23": "PH",
+   "24": "PH",
+   "25": "DNC",
+   "26": "VIN",
+   "27": "INH/UVLO",
+   "28": "SS",
+   "29": "STSEL",
+   "30": "RT",
+   "31": "CLK",
+   "32": "A_VOUT",
+   "33": "A_VOUT",
+   "34": "A_VOUT",
+   "35": "DNC",
+   "36": "VADJ",
+   "37": "A_VOUT",
+   "38": "PH",
+   "39": "GND",
+   "40": "VOUT",
+   "41": "PH"
+  },
+  "src": "ds",
+  "loc": "p. 36 RKG0041A land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -4.025,
+    -4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "2",
+    -4.35,
+    -3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "3",
+    -4.35,
+    -2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "4",
+    -4.35,
+    -1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "5",
+    -4.35,
+    -0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "6",
+    -4.35,
+    0.0,
+    0.7,
+    0.6
+   ],
+   [
+    "7",
+    -4.35,
+    0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "8",
+    -4.35,
+    1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "9",
+    -4.35,
+    2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "10",
+    -4.35,
+    3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "11",
+    -4.025,
+    4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "12",
+    -2.7,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "13",
+    -1.8,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "14",
+    -0.9,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "15",
+    0.0,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "16",
+    0.9,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "17",
+    1.8,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "18",
+    2.7,
+    5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "19",
+    4.025,
+    4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "20",
+    4.35,
+    3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "21",
+    4.35,
+    2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "22",
+    4.35,
+    1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "23",
+    4.35,
+    0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "24",
+    4.35,
+    0.0,
+    0.7,
+    0.6
+   ],
+   [
+    "25",
+    4.35,
+    -0.9,
+    0.7,
+    0.6
+   ],
+   [
+    "26",
+    4.35,
+    -1.8,
+    0.7,
+    0.6
+   ],
+   [
+    "27",
+    4.35,
+    -2.7,
+    0.7,
+    0.6
+   ],
+   [
+    "28",
+    4.35,
+    -3.6,
+    0.7,
+    0.6
+   ],
+   [
+    "29",
+    4.025,
+    -4.975,
+    1.35,
+    1.45
+   ],
+   [
+    "30",
+    2.7,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "31",
+    1.8,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "32",
+    0.9,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "33",
+    0.0,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "34",
+    -0.9,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "35",
+    -1.8,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "36",
+    -2.7,
+    -5.35,
+    0.6,
+    0.7
+   ],
+   [
+    "37",
+    -0.24,
+    -3.3,
+    1.0,
+    2.15
+   ],
+   [
+    "38",
+    -1.295,
+    0.11,
+    3.0,
+    2.1
+   ],
+   [
+    "39",
+    -1.295,
+    3.59,
+    3.0,
+    2.1
+   ],
+   [
+    "40",
+    2.34,
+    4.07,
+    1.3,
+    1.14
+   ],
+   [
+    "41",
+    2.66,
+    1.325,
+    1.94,
+    2.95
+   ]
+  ],
+  "lands_are": {
+   "1": "copper",
+   "2": "copper",
+   "3": "copper",
+   "4": "copper",
+   "5": "copper",
+   "6": "copper",
+   "7": "copper",
+   "8": "copper",
+   "9": "copper",
+   "10": "copper",
+   "11": "copper",
+   "12": "copper",
+   "13": "copper",
+   "14": "copper",
+   "15": "copper",
+   "16": "copper",
+   "17": "copper",
+   "18": "copper",
+   "19": "copper",
+   "20": "copper",
+   "21": "copper",
+   "22": "copper",
+   "23": "copper",
+   "24": "copper",
+   "25": "copper",
+   "26": "copper",
+   "27": "copper",
+   "28": "copper",
+   "29": "copper",
+   "30": "copper",
+   "31": "copper",
+   "32": "copper",
+   "33": "copper",
+   "34": "copper",
+   "35": "copper",
+   "36": "copper",
+   "37": "mask_opening",
+   "38": "copper",
+   "39": "copper",
+   "40": "copper",
+   "41": "copper"
+  },
+  "mask_margin_mm": 0.05
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "PN8034SSC-R1B",
+ "manufacturer": "Wuxi Chipown Micro-electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "PN8034SSC-R1B: offline buck and buck-boost switcher for 12 V outputs without isolation, integrated 650 V MOSFET, 8 ohm, pulse frequency modulation, SOP-7.",
+ "family": "PN8034",
+ "variants": [
+  {
+   "mpn": "PN8034SSC-R1B",
+   "note": "this record"
+  },
+  {
+   "mpn": "PN8034NSC-T1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b5db2af0194674237b90aece347b7b66.pdf?productCode=C2798024",
+   "revision": "Rev.1801",
+   "retrieved": "2026-12-25",
+   "sha256": "36b99022db0a8251a36ec1ecc07eb3ebd7bebca3a743eca11265afdc5c1d7265",
+   "note": "copy of the maker's sheet kept by LCSC under C2798024"
+  }
+ ],
+ "package": {
+  "name": "SOP-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "VDD",
+   "4": "NC",
+   "5": "NC",
+   "6": "SW",
+   "7": "SW"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 8"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 12.3,
+   "cond": "at VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.49,
+   "typ": 0.59,
+   "max": 0.69,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "min": 300.0,
+   "typ": 600.0,
+   "max": 900.0,
+   "cond": "VDD 6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "drain_start_V": {
+   "typ": 30.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.5,
+   "typ": 11.5,
+   "max": 12.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.0,
+   "typ": 9.0,
+   "max": 10.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 2.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 18.0,
+   "typ": 20.0,
+   "max": 22.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 1.2,
+   "cond": "VDD 13 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 300.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 15000.0,
+   "typ": 18000.0,
+   "max": 21000.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 13.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 150.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "TA 25 C, VDD 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 8000.0,
+   "cond": "0.4 A, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 80.0,
+   "cond": "SOP-7, junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: pulse frequency modulation, the switch turns on when the feedback falls below the reference and off at the peak current",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "The shortest off time is 18 us.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "Fixed: VDD, fed from the output by a diode, is regulated to 12.3 V, for an output near 12 V",
+   "src": "ds",
+   "loc": "p. 3 feedback reference",
+   "method": "text",
+   "check": "No resistor sets it."
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "VDD runs from the turn-off threshold (uvlo_falling_V) to the clamp (vcc_zener_V)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Pulse frequency modulation: the clock follows the load."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives its thermal resistance as junction to case (theta_jc_K_W)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

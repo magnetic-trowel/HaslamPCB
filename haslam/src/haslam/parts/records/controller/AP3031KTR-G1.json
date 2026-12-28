@@ -1,0 +1,238 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP3031KTR-G1",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AP3031KTR-G1: LED-driver boost with an integrated 38 V bipolar switch, 1.4 A, current mode at a fixed 1 MHz, 0.2 V feedback, dimming at CTRL, output over-voltage protection at 17.5 V, SOT-23-6.",
+ "family": "AP3031",
+ "variants": [
+  {
+   "mpn": "AP3031KTR-G1",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP3031KTTR-G1",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/98802a8c271448208bd799724cd58c9b.pdf?productCode=C82636",
+   "revision": "Rev. 1. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "254031d5ec67df635a3ff1f8989b7819193df07001868115e14472dcfec42a64",
+   "note": "copy of the maker's sheet kept by LCSC under C82636"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "CTRL",
+   "5": "OV",
+   "6": "VIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 14"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 16.0,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 750.0,
+   "typ": 1000.0,
+   "max": 1300.0,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.188,
+   "typ": 0.2,
+   "max": 0.212,
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.4,
+   "cond": "duty cycle 60 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 3000.0,
+   "typ": 4000.0,
+   "max": 5000.0,
+   "cond": "no switching",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 265.0,
+   "cond": "no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 38.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "shutdown_uA": {
+   "min": 20.0,
+   "typ": 50.0,
+   "max": 80.0,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 93.0,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.3,
+   "cond": "0.6 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.01,
+   "max": 5.0,
+   "cond": "SW 16 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "CTRL",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "CTRL",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 0.25,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 15.5,
+   "typ": 17.5,
+   "max": 19.5,
+   "cond": "OV pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "inductor_uH": {
+   "typ": 4.7,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "cin_uF": {
+   "typ": 10.0,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "cout_uF": {
+   "typ": 0.47,
+   "cond": "typical application",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "VIN 5 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.2 V/R_ISET, R_ISET from FB to GND",
+   "src": "ds",
+   "loc": "p. 10 LED current, p. 5 feedback voltage",
+   "method": "text",
+   "check": "computed: 10 ohm: 20 mA"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum are given. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

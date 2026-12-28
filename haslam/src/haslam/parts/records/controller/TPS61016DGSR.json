@@ -1,0 +1,298 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61016DGSR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61016DGSR: 0.8 V and up input synchronous step-up converter for one or two cells with integrated switches, 3.3 V fixed output, 500 kHz, external compensation, low-battery comparator, output discharge pin, VSSOP-10 (DGS0010A).",
+ "family": "TPS61010 (adjustable), TPS61011 (1.5 V), TPS61012 (1.8 V), TPS61013 (2.5 V), TPS61014 (2.8 V), TPS61015 (3.0 V) and TPS61016 (3.3 V)",
+ "variants": [
+  {
+   "mpn": "TPS61010DGSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61015DGSR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61016DGSR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61016.pdf",
+   "revision": "SLVS314F - SEPTEMBER 2000 - REVISED AUGUST 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "99b6ef94e44c4553f8b2462d7415870a3d7f1eb4aa0e4e49718b1d711621b1f8"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 3.6,
+   "cond": "VBAT, VOUT, EN, LBI, FB, ADEN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vin_start_V": {
+   "typ": 0.85,
+   "max": 0.9,
+   "cond": "start-up into 33 ohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.25,
+   "cond": "largest continuous output current, printed in the min column, VIN above 1.8 V; 100 above 0.8 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 500.0,
+   "max": 780.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 85.0,
+   "cond": "printed without a column",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 31.0,
+   "max": 46.0,
+   "cond": "into VBAT and SW, no load; into VOUT 5 typ, 8 max",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "EN at ground, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 161.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 82.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 81.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "output_V": {
+   "min": 3.2,
+   "typ": 3.3,
+   "max": 3.4,
+   "cond": "VIN 0.8 V to VOUT, 0 to 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.07,
+   "typ": 1.13,
+   "cond": "once started",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 3.3,
+   "cond": "once started; up to VOUT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "max": 370.0,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 500 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 545 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "TPS61010: V_OUT = 0.5 V*(1 + R3/R4), R3 from V_OUT to FB, R4 from FB to ground; the fixed versions have the divider inside and FB open",
+   "src": "ds",
+   "loc": "p. 17 eq. 1",
+   "check": "V_OUT 2.5 V with R4 500 kohm: R3 = 2000 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "printed for the TPS61010 only; in a fixed version the divider is inside"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-10 (DGS0010A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "COMP",
+   "3": "FB",
+   "4": "GND",
+   "5": "VOUT",
+   "6": "VBAT",
+   "7": "SW",
+   "8": "ADEN",
+   "9": "LBI",
+   "10": "LBO"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "2",
+    -2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "3",
+    -2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "4",
+    -2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "5",
+    -2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "6",
+    2.2,
+    1.0,
+    1.45,
+    0.3
+   ],
+   [
+    "7",
+    2.2,
+    0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "8",
+    2.2,
+    0.0,
+    1.45,
+    0.3
+   ],
+   [
+    "9",
+    2.2,
+    -0.5,
+    1.45,
+    0.3
+   ],
+   [
+    "10",
+    2.2,
+    -1.0,
+    1.45,
+    0.3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 DGS0010A land pattern"
+ }
+}

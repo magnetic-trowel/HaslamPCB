@@ -12,7 +12,10 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase,skipUnless
 
 import corpus_coverage
+import equalfigures
+import partgen_leftovers
 import partgen_regulator
+import partgen_ti_switcher_more
 import _haslam  # noqa: F401
 from haslam.parts import library as partlib
 from haslam.parts import refuse,regulator
@@ -174,7 +177,10 @@ class Records(TestCase):
                         self.assertTrue(all(b>=a*.97-1 for a,b in zip(y,y[1:])),name)
                     self.assertGreaterEqual(min(y),0,name)
                 top = c.get('dropout_max_vs_current')
+                low = min((q[0] for n in ('dropout_vs_current','dropout_table_vs_current') for q in c.get(n,{}).get('points',[])),default=0)
                 for x,y in top['points'] if top else ():
+                    if x<low:      # below its first typical point the helper answers with that point, a higher current
+                        continue
                     typ,_ = regulator.dropout_mV(r,x)
                     self.assertTrue(typ is None or typ<=y,x)
 
@@ -190,7 +196,7 @@ class Records(TestCase):
         for r in RECORDS:
             p = r['params']
             if 'current_limit_A' in p:
-                rated = p['iout_max_A'].get('max',p['iout_max_A'].get('min'))
+                i = p['iout_max_A']; rated = i.get('max',i.get('min',i.get('typ')))
                 self.assertGreaterEqual(regulator.limits(p['current_limit_A'])[2],rated*.99,r['mpn'])
 
 
@@ -242,16 +248,38 @@ class Records(TestCase):
 class Generator(TestCase):
     def test_records_follow_the_generator(self):
         """Pins and variants of every record are those of its generator entry: a record left over from an older run shows here."""
-        have = {r['mpn']:r for r in RECORDS}
-        entries = {q['mpn']:(f,q) for f in partgen_regulator.F for q in f['parts']}
+        other = {m for f in partgen_ti_switcher_more.F.values() for m in f['parts']}       # DDR termination regulators of that generator
+        have = {r['mpn']:r for r in RECORDS if r['mpn'] not in other}
+        own = list(partgen_regulator.F)
+        partgen_leftovers.regulators()                                         # puts its families in the place of the others
+        entries = {q['mpn']:(f,q) for f in own+partgen_regulator.F for q in f['parts']}
+        partgen_regulator.F[:] = own
         self.assertEqual(set(have),set(entries))
         for mpn,(f,q) in entries.items():
             with self.subTest(mpn):
-                want = {str(i+1):x for i,x in enumerate(q.get('pins',f.get('pins')).split())}
+                pad = q.get('pad',f.get('pad'))
+                want = {str(i+1):pad if pad and x=='EP' else x for i,x in enumerate(q.get('pins',f.get('pins')).split()) if x!='-'}
                 pins = have[mpn]['package']['pins']
                 self.assertEqual({k:v for k,v in pins.items() if k in want},want)
                 self.assertLessEqual(set(pins)-set(want),{'TAB','7'})
                 self.assertEqual([v['mpn'] for v in have[mpn]['variants']],[x['mpn'] for x in f['parts']])
+
+    def test_one_figure_in_several_records(self):
+        """same_as names a record that holds the same points from the same place and stands for itself."""
+        r = {m:dict(mpn=m,sources=[dict(id='ds',sha256='f')],curves=dict(c=dict(x='a_V',y='b_V',points=p,src='ds',loc='p. 1'))) for m,p in
+             dict(A=[[0,1],[1,2]],B=[[0.,1.],[1.,2.]],C=[[0,1],[1,3]]).items()}
+        equalfigures.mark(r,{'A','C'})                  # B is not to be written, so it stands for the pair
+        self.assertEqual({m:x['curves']['c'].get('same_as') for m,x in r.items()},dict(A='B',B=None,C=None))
+        have,marked = {},0
+        for kind in equalfigures.CLASSES:
+            have.update((q['mpn'],q) for q in (partlib.load(p) for p in (partlib.ROOT/kind).glob('*.json')))
+        for m,q in have.items():
+            for k,c in q.get('curves',{}).items():
+                if 'same_as' in c:
+                    marked += 1
+                    self.assertEqual(equalfigures.place(q,k),equalfigures.place(have[c['same_as']],k),(m,k))
+                    self.assertNotIn('same_as',have[c['same_as']]['curves'][k])
+        self.assertGreater(marked,0)
 
     def test_spice_numbers(self):
         self.assertEqual([partgen_regulator.spice(x) for x in ('1meg','2.5k','10m','3e-3','4u')],[1e6,2.5e3,1e-2,3e-3,4e-6])

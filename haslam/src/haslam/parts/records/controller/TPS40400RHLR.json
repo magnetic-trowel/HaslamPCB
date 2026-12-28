@@ -1,0 +1,382 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS40400RHLR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS40400RHLR: 3-20 V input synchronous step-down controller with PMBus for external N-channel transistors, 200 kHz to 2 MHz by a register, voltage mode control with input feed-forward, 0.6 V reference adjustable from 0.45 to 0.75 V, output and current telemetry, VQFN-24 (RHL0024A).",
+ "family": "TPS40400",
+ "variants": [
+  {
+   "mpn": "TPS40400RHLR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps40400.pdf",
+   "revision": "SLUS930D - APRIL 2011 - REVISED NOVEMBER 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "53c6e098f70328fc4a83f367d5cab483997a2740bdacb4c3a755a17920f79d59"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "max": 27.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 31.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 6000.0,
+   "max": 15000.0,
+   "cond": "switching, no driver load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.594,
+   "typ": 0.6,
+   "max": 0.606,
+   "cond": "default",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 480.0,
+   "typ": 600.0,
+   "max": 720.0,
+   "cond": "default",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2000.0,
+   "cond": "nominal range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_high_pullup_ohm": {
+   "typ": 1.25,
+   "max": 2.5,
+   "cond": "HDRV",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_high_pulldown_ohm": {
+   "typ": 1.3,
+   "max": 2.6,
+   "cond": "HDRV",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_low_pullup_ohm": {
+   "typ": 1.25,
+   "max": 2.5,
+   "cond": "LDRV",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_low_pulldown_ohm": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "LDRV",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.475,
+   "typ": 2.75,
+   "max": 3.025,
+   "cond": "VDD, default",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "typ": 145.0,
+   "max": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Register FREQUENCY_SWITCH (33h), 200 kHz to 2 MHz, 600 kHz by default",
+   "src": "ds",
+   "loc": "p. 24 and p. 33",
+   "set_by": "register",
+   "check": "default: 600 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R_BIAS) (R1 from V_OUT to FB, R_BIAS from FB to ground)",
+   "src": "ds",
+   "loc": "p. 63 eq. 53",
+   "check": "V_OUT 1.2 V with R_BIAS 10 kohm: R1 = 10 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RHL0024A)",
+  "body_mm": [
+   5.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "CLK",
+   "2": "CNTL",
+   "3": "PGOOD",
+   "4": "SYNC",
+   "5": "TRACK",
+   "6": "COMP",
+   "7": "FB",
+   "8": "DIFFO",
+   "9": "VSNS+",
+   "10": "VSNS-",
+   "11": "ISNS-",
+   "12": "ISNS+",
+   "13": "BP3",
+   "14": "BP6",
+   "15": "GND",
+   "16": "LDRV",
+   "17": "SW",
+   "18": "BOOT",
+   "19": "HDRV",
+   "20": "VDD",
+   "21": "ADDR0",
+   "22": "ADDR1",
+   "23": "SMBALRT",
+   "24": "DATA",
+   "25": "SGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.75,
+    -2.65,
+    0.24,
+    0.6
+   ],
+   [
+    "2",
+    -1.65,
+    -2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.65,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.65,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.65,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -1.65,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    -1.65,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    -1.65,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "9",
+    -1.65,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    -1.65,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    -1.65,
+    2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    -0.75,
+    2.65,
+    0.24,
+    0.6
+   ],
+   [
+    "13",
+    0.75,
+    2.65,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    1.65,
+    2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "15",
+    1.65,
+    1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "16",
+    1.65,
+    1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "17",
+    1.65,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "18",
+    1.65,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "19",
+    1.65,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "20",
+    1.65,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "21",
+    1.65,
+    -1.25,
+    0.6,
+    0.24
+   ],
+   [
+    "22",
+    1.65,
+    -1.75,
+    0.6,
+    0.24
+   ],
+   [
+    "23",
+    1.65,
+    -2.25,
+    0.6,
+    0.24
+   ],
+   [
+    "24",
+    0.75,
+    -2.65,
+    0.24,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.05,
+    4.05
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 80 RHL0024A land pattern"
+ }
+}

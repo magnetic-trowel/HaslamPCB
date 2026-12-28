@@ -1,0 +1,389 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5528-3.0YMX-T5",
+ "manufacturer": "Microchip Technology",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MIC5528-3.0YMX-T5: 500 mA CMOS low-dropout regulator with enable and output discharge, 3 V fixed output, 2.5-5.5 V input, 38 uA quiescent current, DFN-6 (XTDFN 1.2 x 1.2 mm).",
+ "family": "MIC5528",
+ "variants": [
+  {
+   "mpn": "MIC5528-1.2YMX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5528-1.8YMX-T5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5528-2.8YMX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5528-3.0YMX-T5",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC5528-3.3YMX-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5528-3.3YMT-TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/cc0f633f89ca85bf9383359cd3928a3a.pdf?productCode=C622490",
+   "revision": "DS20005982B",
+   "retrieved": "2026-12-25",
+   "sha256": "4f56b145d23b99856b8841551d02335cd5e351c8a516bd759d7c7eaa893f8a4b",
+   "note": "copy of the maker's sheet kept by LCSC under C622490"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "operating rating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "supply voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.91,
+   "typ": 3.0,
+   "max": 3.09,
+   "cond": "-40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3.0% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.6,
+   "max": 9.0,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 100 uA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.3 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 28.01,
+   "max": 130.0,
+   "cond": "0.1 to 500 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /14/65 mV; times 1/.4999"
+  },
+  "current_short_A": {
+   "min": 0.525,
+   "typ": 0.8,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature range; 150 C is the maximum",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "required for stability",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "discharge_ohm": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 173.0,
+   "cond": "XTDFN",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 260.0,
+   "max": 500.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 38.0,
+   "max": 55.0,
+   "cond": "-40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 60.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.15,
+     80.0
+    ],
+    [
+     0.5,
+     260.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5528-1.2YMX-TR"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.15,
+     180.0
+    ],
+    [
+     0.5,
+     500.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5528-1.2YMX-TR"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.5,
+     65.0
+    ]
+   ],
+   "cond": "-40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5528-1.2YMX-TR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     70.0
+    ],
+    [
+     1000.0,
+     60.0
+    ]
+   ],
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5528-1.2YMX-TR"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     38.0
+    ],
+    [
+     0.5,
+     42.0
+    ]
+   ],
+   "cond": "-40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5528-1.2YMX-TR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     38.0
+    ],
+    [
+     0.025,
+     39.7
+    ],
+    [
+     0.05,
+     42.0
+    ],
+    [
+     0.1,
+     43.1
+    ],
+    [
+     0.5,
+     44.8
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 Figure 2-5 ground current vs. load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 0.2 uA",
+   "same_as": "MIC5528-1.2YMX-TR"
+  }
+ },
+ "notes": [
+  "Below 2.5 V output the dropout is the difference at the least input of 2.5 V (p. 4 note 3).",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0: table 38, figure 38; 0.5: table 42, figure 44.8. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "DFN-6 (XTDFN 1.2 x 1.2 mm)",
+  "pins": {
+   "1": "VOUT",
+   "2": "VOUT",
+   "3": "GND",
+   "4": "EN",
+   "5": "NC",
+   "6": "VIN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 17 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.525,
+    -0.4,
+    0.35,
+    0.18
+   ],
+   [
+    "2",
+    -0.525,
+    0.0,
+    0.35,
+    0.18
+   ],
+   [
+    "3",
+    -0.525,
+    0.4,
+    0.35,
+    0.18
+   ],
+   [
+    "4",
+    0.525,
+    0.4,
+    0.35,
+    0.18
+   ],
+   [
+    "5",
+    0.525,
+    0.0,
+    0.35,
+    0.18
+   ],
+   [
+    "6",
+    0.525,
+    -0.4,
+    0.35,
+    0.18
+   ],
+   [
+    "7",
+    0,
+    0,
+    0.3,
+    0.94
+   ]
+  ],
+  "body_mm": [
+   1.2,
+   1.2,
+   0.4
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it is designed for low-ESR ceramic capacitors and says that a high resistance may cause oscillation (p. 13)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

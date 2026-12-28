@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28019ADR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28019ADR: power factor controller for a continuous-conduction boost with an external MOSFET, average current mode, 65 kHz fixed, input brown-out protection, SOIC-8 (D0008A).",
+ "family": "UCC28019A",
+ "variants": [
+  {
+   "mpn": "UCC28019ADR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28019a.pdf",
+   "revision": "SLUS828D - DECEMBER 2008 - REVISED OCTOBER 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "9d03ec22a5f1f18baf7a7cda52a96f809f5f64a9783347e654671b7e797722c0"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "ICOMP",
+   "3": "ISENSE",
+   "4": "VINS",
+   "5": "VCOMP",
+   "6": "VSENSE",
+   "7": "VCC",
+   "8": "GATE"
+  },
+  "src": "ds",
+  "loc": "p. 50 D0008A land pattern"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 61.7,
+   "typ": 65.0,
+   "max": 68.3,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "VSENSE",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 113.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 22.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 61.5,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "startup_uA": {
+   "min": 25.0,
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "VCC 15 V, TJ from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "standby_uA": {
+   "min": 1000.0,
+   "typ": 2200.0,
+   "max": 2900.0,
+   "cond": "VSENSE 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "min": 4.0,
+   "typ": 7.5,
+   "max": 10.0,
+   "cond": "4.7 nF at GATE",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.0,
+   "typ": 10.5,
+   "max": 11.0,
+   "cond": "VCC 15 V, TJ from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 9.5,
+   "max": 10.0,
+   "cond": "VCC 15 V, TJ from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.8,
+   "typ": 1.0,
+   "max": 1.2,
+   "cond": "VCC 15 V, TJ from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 94.0,
+   "typ": 98.0,
+   "max": 99.3,
+   "cond": "VCC 15 V, TJ from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 100.0,
+   "typ": 250.0,
+   "max": 600.0,
+   "cond": "VCC 15 V, TJ from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_over_current_mV": {
+   "min": 660.0,
+   "typ": 730.0,
+   "max": 790.0,
+   "cond": "magnitude, ISENSE is negative",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1000.0,
+   "typ": 1080.0,
+   "max": 1150.0,
+   "cond": "peak limit, magnitude, ISENSE is negative",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.76,
+   "typ": 0.82,
+   "max": 0.88,
+   "cond": "VINS falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 1.4,
+   "typ": 1.5,
+   "max": 1.6,
+   "cond": "VINS rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_loop_gm_uS": {
+   "min": 750.0,
+   "typ": 950.0,
+   "max": 1150.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 31.5,
+   "typ": 42.0,
+   "max": 52.5,
+   "cond": "magnitude",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "min": 8.0,
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "4.7 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "min": 8.0,
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "4.7 nF",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5 V*(1 + R_FB1/R_FB2), R_FB1 from the output to the feedback pin, R_FB2 from there to GND",
+   "src": "ds",
+   "loc": "p. 29",
+   "method": "text",
+   "check": "computed: 1000 kohm, 13 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.08 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.16 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The recommended range runs from 1 V above the turn-off threshold of VCC to 21 V; no single number is printed for its lower end."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the supply current with a load of 4.7 nF (supply_mA) and in standby (standby_uA)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.08 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives a least duty of 0 % and a shortest off time."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

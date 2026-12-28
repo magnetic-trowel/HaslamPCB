@@ -1,0 +1,420 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR24220TL/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR24220TL: 4.5-42 V input, 2 A synchronous step-down converter, constant on-time without loop compensation, up to 1 MHz by a resistor, external soft start, 0.8 V reference, DSBGA-28 (YPA0028).",
+ "family": "LMR24220",
+ "variants": [
+  {
+   "mpn": "LMR24220TL/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr24220.pdf",
+   "revision": "SNVS737F - OCTOBER 2011 - REVISED JUNE 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "13df24cfb97c0e366ce69fe5a16fa2f576cbcafd0d069f4cc1c570d771eec946"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 43.5,
+   "cond": "VIN to SW, SW to AGND",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "28-ball DSBGA, note 2 of the sheet",
+   "src": "ds",
+   "loc": "p. 4 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 700.0,
+   "max": 1000.0,
+   "cond": "not switching, FB at 1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 180.0,
+   "max": 375.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 110.0,
+   "max": 225.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 11.0,
+   "cond": "SS at 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.156,
+   "typ": 2.8,
+   "max": 3.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (synchronous switch)"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 260.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.13,
+   "typ": 1.18,
+   "max": 1.23,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.3e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON, in continuous conduction; t_ON = 1.3e-10*R_ON/V_IN must be 150 ns or more",
+   "src": "ds",
+   "loc": "p. 10 eq. 2",
+   "set_by": "resistor",
+   "check": "V_OUT 3.3 V, R_ON 50 k: 508 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 3",
+   "check": "V_OUT 3.3 V with R2 1.07 kohm: R1 = 3.344 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/8 uA, C_SS from the soft-start pin to ground; the table of characteristics has 11 uA typ",
+   "src": "ds",
+   "loc": "p. 12 eq. 7",
+   "check": "10 nF: 1 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor at RON and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page says up to 1 MHz; no lower end is printed"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-28 (YPA0028)",
+  "body_mm": [
+   3.676,
+   2.48,
+   0.675
+  ],
+  "pins": {
+   "A1": "PGND",
+   "B1": "PGND",
+   "C1": "PGND",
+   "D1": "PGND",
+   "A2": "SW",
+   "A3": "SW",
+   "B2": "SW",
+   "B3": "SW",
+   "C2": "SW",
+   "C3": "SW",
+   "D2": "SW",
+   "D3": "SW",
+   "D4": "SW",
+   "A4": "VIN",
+   "B4": "VIN",
+   "C4": "BST",
+   "E1": "VCC",
+   "E2": "VCC",
+   "E3": "AGND",
+   "E4": "AGND",
+   "F1": "AGND",
+   "F2": "AGND",
+   "F3": "AGND",
+   "G3": "AGND",
+   "F4": "RON",
+   "G1": "FB",
+   "G2": "SS",
+   "G4": "EN"
+  },
+  "src": "ds",
+  "loc": "p. 26 YPA0028 land pattern, turned to ball A1 upper left; the lands are 0.250 to 0.275 mm round, the middle is recorded",
+  "lands_mm": [
+   [
+    "A1",
+    -0.75,
+    -1.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "A2",
+    -0.25,
+    -1.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "A3",
+    0.25,
+    -1.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "A4",
+    0.75,
+    -1.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "B1",
+    -0.75,
+    -0.964,
+    0.2625,
+    0.2625
+   ],
+   [
+    "B2",
+    -0.25,
+    -0.964,
+    0.2625,
+    0.2625
+   ],
+   [
+    "B3",
+    0.25,
+    -0.964,
+    0.2625,
+    0.2625
+   ],
+   [
+    "B4",
+    0.75,
+    -0.964,
+    0.2625,
+    0.2625
+   ],
+   [
+    "C1",
+    -0.75,
+    -0.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "C2",
+    -0.25,
+    -0.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "C3",
+    0.25,
+    -0.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "C4",
+    0.75,
+    -0.464,
+    0.2625,
+    0.2625
+   ],
+   [
+    "D1",
+    -0.75,
+    0.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "D2",
+    -0.25,
+    0.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "D3",
+    0.25,
+    0.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "D4",
+    0.75,
+    0.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "E1",
+    -0.75,
+    0.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "E2",
+    -0.25,
+    0.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "E3",
+    0.25,
+    0.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "E4",
+    0.75,
+    0.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "F1",
+    -0.75,
+    1.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "F2",
+    -0.25,
+    1.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "F3",
+    0.25,
+    1.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "F4",
+    0.75,
+    1.036,
+    0.2625,
+    0.2625
+   ],
+   [
+    "G1",
+    -0.75,
+    1.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "G2",
+    -0.25,
+    1.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "G3",
+    0.25,
+    1.536,
+    0.2625,
+    0.2625
+   ],
+   [
+    "G4",
+    0.75,
+    1.536,
+    0.2625,
+    0.2625
+   ]
+  ]
+ }
+}

@@ -1,0 +1,493 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S-1206B30-M3T1U",
+ "manufacturer": "ABLIC",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "S-1206B30-M3T1U: 250 mA CMOS low-dropout regulator, 3 V fixed output, 1.7-6.5 V input, 1 uA quiescent current, SOT-23-3 (MP003-C).",
+ "family": "S-1206",
+ "variants": [
+  {
+   "mpn": "S-1206B30-M3T1U",
+   "note": "this record"
+  },
+  {
+   "mpn": "S-1206B33-M3T1U",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-1206B50-M3T1U",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ablic.com/en/doc/datasheet/voltage_regulator/S1206_E.pdf",
+   "revision": "Rev.3.2_02",
+   "retrieved": "2026-12-25",
+   "sha256": "6cf610a2fba1dc31d2b3cc1575a26277c16f5bb651b168bd9d43defab0724c74"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 1.7,
+   "max": 6.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VIN to VSS",
+   "src": "ds",
+   "loc": "p. 6 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.25,
+   "cond": "output 5 % low, VIN at least VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.97,
+   "typ": 3.0,
+   "max": 3.03,
+   "cond": "30 mA, VIN = VOUT + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.99x,1.01x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.5,
+   "max": 6.0,
+   "cond": "30 mA, VIN from VOUT + 0.5 V to 6.5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.2 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "up to 100 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 1.0,
+   "max": 1.5,
+   "cond": "no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.1,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "over the whole temperature range",
+   "src": "ds",
+   "loc": "p. 9 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 0.0,
+   "max": 100000.0,
+   "cond": "0.1 uF, 0.001 to 250 mA, 25 C, example in the reference data",
+   "src": "ds",
+   "loc": "p. 21 output capacitor"
+  },
+  "dropout_mV": {
+   "typ": 150.0,
+   "max": 230.0,
+   "cond": "output 2 % low, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0005243,
+     1.872
+    ],
+    [
+     0.00563,
+     8.048
+    ],
+    [
+     0.009694,
+     13.37
+    ],
+    [
+     0.02069,
+     29.57
+    ],
+    [
+     0.05,
+     69.67
+    ],
+    [
+     0.0994,
+     142.4
+    ],
+    [
+     0.1502,
+     222.1
+    ],
+    [
+     0.2501,
+     363.7
+    ]
+   ],
+   "cond": "VOUT 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 15 3 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 1 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     66.0
+    ],
+    [
+     50.0,
+     66.0
+    ],
+    [
+     100.0,
+     64.0
+    ],
+    [
+     147.7,
+     60.62
+    ],
+    [
+     200.0,
+     58.0
+    ],
+    [
+     270.3,
+     54.09
+    ],
+    [
+     333.8,
+     51.35
+    ],
+    [
+     412.4,
+     48.6
+    ],
+    [
+     559.7,
+     44.6
+    ],
+    [
+     736.8,
+     41.0
+    ],
+    [
+     1000.0,
+     37.0
+    ],
+    [
+     1265.0,
+     34.64
+    ],
+    [
+     1540.0,
+     32.68
+    ],
+    [
+     1873.0,
+     30.71
+    ],
+    [
+     2192.0,
+     29.14
+    ],
+    [
+     2885.0,
+     26.39
+    ],
+    [
+     3563.0,
+     24.43
+    ],
+    [
+     4232.0,
+     22.86
+    ],
+    [
+     5026.0,
+     21.29
+    ],
+    [
+     5969.0,
+     19.71
+    ],
+    [
+     7089.0,
+     18.14
+    ],
+    [
+     8065.0,
+     16.96
+    ],
+    [
+     10000.0,
+     15.0
+    ],
+    [
+     11480.0,
+     14.15
+    ],
+    [
+     13790.0,
+     13.03
+    ],
+    [
+     16580.0,
+     11.9
+    ],
+    [
+     19030.0,
+     11.05
+    ],
+    [
+     21840.0,
+     10.21
+    ],
+    [
+     25060.0,
+     9.359
+    ],
+    [
+     27480.0,
+     8.795
+    ],
+    [
+     33020.0,
+     7.667
+    ],
+    [
+     37900.0,
+     6.821
+    ],
+    [
+     43500.0,
+     5.974
+    ],
+    [
+     47690.0,
+     5.41
+    ],
+    [
+     52270.0,
+     4.846
+    ],
+    [
+     60000.0,
+     4.0
+    ],
+    [
+     65330.0,
+     3.417
+    ],
+    [
+     71140.0,
+     2.833
+    ],
+    [
+     77460.0,
+     2.25
+    ],
+    [
+     84340.0,
+     1.667
+    ],
+    [
+     88010.0,
+     1.375
+    ],
+    [
+     91840.0,
+     1.083
+    ],
+    [
+     95830.0,
+     0.7917
+    ],
+    [
+     100000.0,
+     0.5
+    ],
+    [
+     104400.0,
+     0.7188
+    ],
+    [
+     109100.0,
+     0.9375
+    ],
+    [
+     113900.0,
+     1.156
+    ],
+    [
+     118900.0,
+     1.375
+    ],
+    [
+     129700.0,
+     1.812
+    ],
+    [
+     135400.0,
+     2.031
+    ],
+    [
+     147700.0,
+     2.469
+    ],
+    [
+     168200.0,
+     3.125
+    ],
+    [
+     183400.0,
+     3.562
+    ],
+    [
+     200000.0,
+     4.0
+    ],
+    [
+     216800.0,
+     4.8
+    ],
+    [
+     234900.0,
+     5.6
+    ],
+    [
+     254600.0,
+     6.4
+    ],
+    [
+     275900.0,
+     7.2
+    ],
+    [
+     311300.0,
+     8.4
+    ],
+    [
+     351300.0,
+     9.6
+    ],
+    [
+     412600.0,
+     11.2
+    ],
+    [
+     484700.0,
+     12.8
+    ],
+    [
+     569300.0,
+     14.4
+    ],
+    [
+     696200.0,
+     16.4
+    ],
+    [
+     817800.0,
+     18.0
+    ],
+    [
+     1000000.0,
+     20.0
+    ]
+   ],
+   "cond": "VOUT 3 V, VIN 4 V, 30 mA, 0.1 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 21 4",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "notes": [
+  "The maker numbers the single lead 1 and the pair 2 and 3 (p. 5, p. 25); the usual SOT-23 numbering has the single lead as 3."
+ ],
+ "package": {
+  "name": "SOT-23-3 (MP003-C)",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 25",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives the current into a short only (p. 7)"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the table has no row; the figures on p. 21 show it"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not given; the ambient range is -40 to 85 C (p. 6)"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not given; the sheet has a power dissipation at 25 C instead (p. 6)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current at no load only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern for this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

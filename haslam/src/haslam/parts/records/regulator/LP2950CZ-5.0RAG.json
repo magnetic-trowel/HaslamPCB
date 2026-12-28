@@ -1,0 +1,521 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LP2950CZ-5.0RAG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "LP2950CZ-5.0RAG: 100 mA bipolar low-dropout regulator, 5 V fixed output, up to 30 V input, 93 uA quiescent current, TO-92 (case 29-10).",
+ "family": "LP2950",
+ "variants": [
+  {
+   "mpn": "LP2950CZ-3.3RAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2950CZ-5.0RAG",
+   "note": "this record"
+  },
+  {
+   "mpn": "LP2950ACZ-3.3RAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2950ACZ-5.0RAG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2950CDT-3.3RKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "LP2950CDT-5.0RKG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/lp2950-d.pdf",
+   "revision": "February, 2023 - Rev. 35",
+   "retrieved": "2026-12-25",
+   "sha256": "085f836f8db8aaad01e1a51d7012d2cfaa12b0b8025fd38c798a107a5deb06fa"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 30.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "range of the output voltage specification",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.22,
+   "max": 0.3,
+   "cond": "output shorted to ground",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ambient temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "required for stability",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "vin_V": {
+   "min": 6.0,
+   "max": 30.0,
+   "cond": "range of the output voltage specification",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.88,
+   "max": 5.12,
+   "cond": "0.1 to 100 mA, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1667,
+   "max": 0.4167,
+   "cond": "VIN from VOUT + 1 V to 30 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.08/0.20 %; times 10*V/24"
+  },
+  "load_regulation_mV_A": {
+   "typ": 65.07,
+   "max": 100.1,
+   "cond": "0.1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.13/0.20 %; times 10*V/.0999"
+  },
+  "theta_ja_K_W": {
+   "typ": 160.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "dropout_mV": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 93.0,
+   "max": 120.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     80.0
+    ],
+    [
+     0.1,
+     450.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2950ACZ-3.3RAG"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     93.0
+    ],
+    [
+     0.1,
+     4000.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2950ACZ-3.3RAG"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     120.0
+    ],
+    [
+     0.1,
+     12000.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2950ACZ-3.3RAG"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     30.0
+    ],
+    [
+     0.1,
+     350.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "LP2950ACZ-3.3RAG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.00015,
+     50.0
+    ],
+    [
+     0.0001768,
+     55.45
+    ],
+    [
+     0.0002141,
+     61.82
+    ],
+    [
+     0.0002593,
+     68.18
+    ],
+    [
+     0.000314,
+     74.55
+    ],
+    [
+     0.0004017,
+     82.73
+    ],
+    [
+     0.0005,
+     90.0
+    ],
+    [
+     0.0005563,
+     94.31
+    ],
+    [
+     0.0006528,
+     100.8
+    ],
+    [
+     0.0007867,
+     108.3
+    ],
+    [
+     0.001083,
+     121.7
+    ],
+    [
+     0.001271,
+     129.1
+    ],
+    [
+     0.001532,
+     137.7
+    ],
+    [
+     0.001896,
+     147.5
+    ],
+    [
+     0.002055,
+     150.9
+    ],
+    [
+     0.002549,
+     157.9
+    ],
+    [
+     0.003618,
+     169.4
+    ],
+    [
+     0.004738,
+     178.2
+    ],
+    [
+     0.005713,
+     183.8
+    ],
+    [
+     0.00766,
+     192.3
+    ],
+    [
+     0.01,
+     200.0
+    ],
+    [
+     0.01221,
+     212.7
+    ],
+    [
+     0.01454,
+     223.9
+    ],
+    [
+     0.01914,
+     241.4
+    ],
+    [
+     0.02457,
+     257.3
+    ],
+    [
+     0.03,
+     270.0
+    ],
+    [
+     0.03913,
+     293.8
+    ],
+    [
+     0.05287,
+     320.8
+    ],
+    [
+     0.07271,
+     349.4
+    ],
+    [
+     0.1,
+     378.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 7 dropout voltage versus output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 8 mV",
+   "same_as": "LP2950ACZ-3.3RAG"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1.0,
+     48.0
+    ],
+    [
+     300.0,
+     48.0
+    ],
+    [
+     500.0,
+     46.0
+    ],
+    [
+     604.0,
+     44.09
+    ],
+    [
+     729.7,
+     42.18
+    ],
+    [
+     1000.0,
+     39.0
+    ],
+    [
+     1477.0,
+     36.47
+    ],
+    [
+     2000.0,
+     34.5
+    ],
+    [
+     3000.0,
+     34.0
+    ],
+    [
+     6000.0,
+     34.0
+    ],
+    [
+     10000.0,
+     35.0
+    ],
+    [
+     12880.0,
+     31.48
+    ],
+    [
+     15850.0,
+     28.6
+    ],
+    [
+     19050.0,
+     26.04
+    ],
+    [
+     22390.0,
+     23.8
+    ],
+    [
+     25700.0,
+     21.88
+    ],
+    [
+     28840.0,
+     20.28
+    ],
+    [
+     35480.0,
+     17.4
+    ],
+    [
+     39810.0,
+     15.8
+    ],
+    [
+     43650.0,
+     14.52
+    ],
+    [
+     51290.0,
+     12.28
+    ],
+    [
+     57540.0,
+     10.68
+    ],
+    [
+     64570.0,
+     9.08
+    ],
+    [
+     70790.0,
+     7.8
+    ],
+    [
+     75860.0,
+     6.84
+    ],
+    [
+     85110.0,
+     5.24
+    ],
+    [
+     93330.0,
+     3.96
+    ],
+    [
+     100000.0,
+     3.0
+    ]
+   ],
+   "cond": "VIN 6 V, VOUT 5 V, 0.1 mA, 1 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 8 Figure 13 ripple rejection",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "LP2950ACZ-3.3RAG"
+  }
+ },
+ "notes": [
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.1: table 350, figure 378. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "TO-92 (case 29-10)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 17",
+  "body_mm": [
+   4.9,
+   3.9,
+   8.0
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the table gives no ripple rejection; psrr_vs_frequency is read from Figure 13"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no limit is printed; Figure 17 shows a 1 uF capacitor stable at any low resistance and, for 0.1 and 100 uF, unstable above about 30 ohm at 100 mA"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

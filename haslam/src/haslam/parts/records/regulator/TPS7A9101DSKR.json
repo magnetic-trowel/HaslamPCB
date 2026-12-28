@@ -1,0 +1,536 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS7A9101DSKR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS7A9101DSKR: 1 A low-noise low-dropout regulator with enable, power good and soft start, adjustable output 0.8-5.2 V, 1.4-6.5 V input, 4.7 uVrms noise, WSON-10 (DSK0010A).",
+ "family": "TPS7A91",
+ "variants": [
+  {
+   "mpn": "TPS7A9101DSKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps7a91.pdf",
+   "revision": "SBVS282A - DECEMBER 2016 - REVISED SEPTEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "1ab38416ceb4a3cd22b9e7665acc4409ac28f7c3a95c71ea195620f7d1ad7924"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.4,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, PG, EN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 5.2,
+   "cond": "recommended operating conditions; within 1 % over line, load and temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 2100.0,
+   "max": 3500.0,
+   "cond": "ground current at 5 mA, VIN 6.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 15.0,
+   "cond": "VIN 6.5 V, EN 0.4 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.5,
+   "typ": 1.7,
+   "max": 1.9,
+   "cond": "output at 90 %, VIN = VOUT + 300 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 4.7,
+   "cond": "rms, 10 Hz to 100 kHz, VIN 1.8 V, VOUT 0.8 V, 1 A, 10 nF at NR/SS and as feed-forward",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.31,
+   "max": 1.39,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.5,
+   "cond": "DSK",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 7.8,
+   "cond": "DSK, exposed pad",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 59.7,
+   "cond": "DSK, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 200.0,
+   "cond": "VIN at least 1.4 V, FB 3 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 39.0,
+   "cond": "VIN 3.8 V, VOUT 3.3 V, 750 mA, 10 nF at NR/SS and as feed-forward",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 500000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05007,
+     7.054
+    ],
+    [
+     0.3,
+     39.91
+    ],
+    [
+     0.5,
+     65.82
+    ],
+    [
+     0.9972,
+     128.8
+    ]
+   ],
+   "cond": "VIN 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Figure 5-14 dropout voltage vs output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.00253,
+     1440.0
+    ],
+    [
+     0.02185,
+     1621.0
+    ],
+    [
+     0.03927,
+     1766.0
+    ],
+    [
+     0.05006,
+     1833.0
+    ],
+    [
+     0.06343,
+     1876.0
+    ],
+    [
+     0.09304,
+     1883.0
+    ],
+    [
+     0.44,
+     2074.0
+    ],
+    [
+     0.9972,
+     2444.0
+    ]
+   ],
+   "cond": "VIN 1.4 V, 25 C",
+   "src": "ds",
+   "loc": "p. 11 Figure 5-19 ground current vs output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.4 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     53.0
+    ],
+    [
+     18.3,
+     54.1
+    ],
+    [
+     30.0,
+     55.0
+    ],
+    [
+     42.43,
+     58.5
+    ],
+    [
+     60.0,
+     62.0
+    ],
+    [
+     100.0,
+     66.0
+    ],
+    [
+     1000.0,
+     66.0
+    ],
+    [
+     2280.0,
+     64.5
+    ],
+    [
+     6000.0,
+     62.0
+    ],
+    [
+     7746.0,
+     60.0
+    ],
+    [
+     10000.0,
+     58.0
+    ],
+    [
+     16120.0,
+     54.52
+    ],
+    [
+     25990.0,
+     51.04
+    ],
+    [
+     35350.0,
+     49.05
+    ],
+    [
+     51860.0,
+     46.82
+    ],
+    [
+     72010.0,
+     44.91
+    ],
+    [
+     100000.0,
+     43.0
+    ],
+    [
+     128100.0,
+     41.21
+    ],
+    [
+     164100.0,
+     39.43
+    ],
+    [
+     200000.0,
+     38.0
+    ],
+    [
+     290500.0,
+     36.38
+    ],
+    [
+     400000.0,
+     35.0
+    ],
+    [
+     489900.0,
+     37.0
+    ],
+    [
+     600000.0,
+     39.0
+    ],
+    [
+     751200.0,
+     42.96
+    ],
+    [
+     940500.0,
+     46.92
+    ],
+    [
+     1000000.0,
+     48.0
+    ],
+    [
+     1300000.0,
+     51.0
+    ],
+    [
+     1544000.0,
+     47.4
+    ],
+    [
+     1773000.0,
+     44.52
+    ],
+    [
+     2369000.0,
+     38.09
+    ],
+    [
+     2850000.0,
+     33.82
+    ],
+    [
+     3325000.0,
+     30.27
+    ],
+    [
+     4000000.0,
+     26.0
+    ],
+    [
+     4702000.0,
+     23.88
+    ],
+    [
+     5380000.0,
+     22.12
+    ],
+    [
+     5993000.0,
+     20.71
+    ],
+    [
+     7435000.0,
+     17.88
+    ],
+    [
+     8739000.0,
+     15.76
+    ],
+    [
+     10000000.0,
+     14.0
+    ]
+   ],
+   "cond": "VIN 3.8 V, VOUT 3.3 V, 1 A, 10 uF at the output, 10 nF at NR/SS and as feed-forward",
+   "src": "ds",
+   "loc": "p. 8 Figure 5-6 PSRR vs frequency and output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = V_REF*(1 + R1/R2), R1 from OUT to FB, R2 from FB to ground, V_REF 0.8 V, divider current at least 5 uA",
+   "loc": "p. 20 equation 3",
+   "check": "R1 36.5 kohm, R2 11.8 kohm: 0.8*(1 + 3.0932) = 3.27 V (computed)"
+  }
+ },
+ "package": {
+  "name": "WSON-10 (DSK0010A)",
+  "body_mm": [
+   2.5,
+   2.5,
+   0.8
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "OUT",
+   "3": "FB",
+   "4": "GND",
+   "5": "PG",
+   "6": "SS_CTRL",
+   "7": "EN",
+   "8": "NR/SS",
+   "9": "IN",
+   "10": "IN",
+   "11": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.2,
+    2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 35 DSK0010A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "0.005 %/V typ (p. 5): in mV/V it depends on the output that is set"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "0.02 %/A typ (p. 5): in mV/A it depends on the output that is set"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; it is designed for low-ESR ceramic capacitors (p. 22)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

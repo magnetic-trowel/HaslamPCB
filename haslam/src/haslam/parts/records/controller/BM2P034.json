@@ -1,0 +1,277 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BM2P034",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BM2P034: offline flyback switcher with a 650 V, 2.4 ohm MOSFET, current mode, 65 kHz, 650 V start-up source, frequency reduction and burst at light load, frequency hopping, current limit by a source resistor, DIP7F.",
+ "family": "BM2P014, BM2P034, BM2P054, BM2P094",
+ "variants": [
+  {
+   "mpn": "BM2P014",
+   "note": "own record"
+  },
+  {
+   "mpn": "BM2P034",
+   "note": "this record"
+  },
+  {
+   "mpn": "BM2P054",
+   "note": "own record"
+  },
+  {
+   "mpn": "BM2P094",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/33fc8861c5bf8e06b759a03a27349b61.pdf?productCode=C3190726",
+   "revision": "Rev.011",
+   "retrieved": "2026-12-25",
+   "sha256": "d5fc48c5272bae2da52570825af9e096e6a6a61e4def4b61ed0d120b60aa6726",
+   "note": "copy of the maker's sheet kept by LCSC under C3190726"
+  }
+ ],
+ "package": {
+  "name": "DIP7F",
+  "body_mm": [
+   9.2,
+   6.35,
+   4.3
+  ],
+  "pins": {
+   "1": "SOURCE",
+   "2": "NC",
+   "3": "GND",
+   "4": "FB",
+   "5": "VCC",
+   "6": "DRAIN",
+   "7": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "pins p. 4, body p. 17"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.9,
+   "max": 26.0,
+   "cond": "VCC, operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 60.0,
+   "typ": 65.0,
+   "max": 70.0,
+   "cond": "FB 2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 550.0,
+   "typ": 775.0,
+   "max": 1050.0,
+   "cond": "FB 2 V, in operation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 650.0,
+   "cond": "DRAIN",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "switch_breakdown_V": {
+   "min": 650.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "burst_uA": {
+   "typ": 400.0,
+   "max": 500.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.5,
+   "typ": 13.5,
+   "max": 14.5,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.2,
+   "max": 8.9,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 5.3,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 26.0,
+   "typ": 27.5,
+   "max": 29.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 118.0,
+   "typ": 145.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_low_kHz": {
+   "min": 20.0,
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "FB 0.4 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "clock_jitter_kHz": {
+   "typ": 4.0,
+   "cond": "width of the hopping",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 4.8,
+   "typ": 8.0,
+   "max": 11.2,
+   "cond": "last of four steps",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 68.0,
+   "typ": 75.0,
+   "max": 82.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "feedback_sense_gain_V_V": {
+   "typ": 4.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "overload_V": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 380.0,
+   "typ": 400.0,
+   "max": 420.0,
+   "cond": "at zero on time",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "drain_current_abs_max_A": {
+   "max": 5.2,
+   "cond": "pulse of 10 us, 1 % duty",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "switch_mohm": {
+   "typ": 2400.0,
+   "max": 3600.0,
+   "cond": "0.25 A",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.4 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.8 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.4 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C). The operating range is an ambient of -40 to 105 C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power of 2 W at 25 C ambient on a double-layer board and a derating of 16 mW/K."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

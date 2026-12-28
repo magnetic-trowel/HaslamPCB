@@ -1,0 +1,368 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SGM2007-3.0XN5/TR",
+ "manufacturer": "SGMICRO",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "SGM2007-3.0XN5: 300 mA low-noise CMOS low-dropout regulator with enable and noise bypass pin, 3 V fixed output, 2.5-5.5 V input, 77 uA quiescent current, SOT-23-5.",
+ "family": "SGM2007",
+ "variants": [
+  {
+   "mpn": "SGM2007-1.8XN5/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2007-2.5XN5/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2007-3.0XN5/TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "SGM2007-2.8XN5/TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "SGM2007-3.3XN5/TR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f73a99fcf4cdfba669d8008ae52415c2.pdf?productCode=C193687",
+   "revision": "REV. B",
+   "retrieved": "2026-12-25",
+   "sha256": "d8ca10eebdaa2904076127635d80edb0af739ab15fec8597c2eb3ba753090f52",
+   "note": "copy of the maker's sheet kept by LCSC under C193687"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "IN to GND",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.91,
+   "typ": 3.0,
+   "max": 3.09,
+   "cond": "1 to 300 mA, VIN from VOUT + 0.5 V to 5.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -3%,+3% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.3,
+   "cond": "maximum output current; at least this much",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.31,
+   "typ": 0.75,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.9,
+   "max": 4.5,
+   "cond": "1 mA, VIN from VOUT + 0.5 V (2.5 V at least) to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.03/0.15 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 24.0,
+   "max": 60.0,
+   "cond": "0.1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.0008/0.002 %/mA; times 10000*V"
+  },
+  "quiescent_uA": {
+   "typ": 77.0,
+   "max": 145.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "disabled, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 30.0,
+   "cond": "rms, 10 Hz to 100 kHz, 10 nF at BP, 10 uF at the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT23-5",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 73.0,
+   "cond": "50 mA, 0.1 uF at BP, 1 uF at the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 300.0,
+   "max": 380.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     78.0
+    ],
+    [
+     1000.0,
+     73.0
+    ]
+   ],
+   "cond": "50 mA, 0.1 uF at BP, 1 uF at the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "SGM2007-1.8XN5/TR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     79.0
+    ],
+    [
+     33.11,
+     77.18
+    ],
+    [
+     75.86,
+     75.92
+    ],
+    [
+     218.8,
+     74.65
+    ],
+    [
+     524.8,
+     73.7
+    ],
+    [
+     1000.0,
+     73.0
+    ],
+    [
+     1380.0,
+     71.18
+    ],
+    [
+     1905.0,
+     69.36
+    ],
+    [
+     3162.0,
+     66.5
+    ],
+    [
+     4786.0,
+     64.16
+    ],
+    [
+     7244.0,
+     61.82
+    ],
+    [
+     10000.0,
+     60.0
+    ],
+    [
+     12020.0,
+     58.51
+    ],
+    [
+     18180.0,
+     55.17
+    ],
+    [
+     26270.0,
+     52.2
+    ],
+    [
+     34610.0,
+     49.97
+    ],
+    [
+     45610.0,
+     47.74
+    ],
+    [
+     59460.0,
+     45.5
+    ],
+    [
+     77110.0,
+     43.25
+    ],
+    [
+     100000.0,
+     41.0
+    ],
+    [
+     147700.0,
+     38.75
+    ],
+    [
+     200000.0,
+     37.0
+    ],
+    [
+     282800.0,
+     39.5
+    ],
+    [
+     400000.0,
+     42.0
+    ],
+    [
+     486800.0,
+     44.36
+    ],
+    [
+     573300.0,
+     46.32
+    ],
+    [
+     769700.0,
+     49.86
+    ],
+    [
+     1000000.0,
+     53.0
+    ]
+   ],
+   "cond": "50 mA, VIN = VOUT + 1 V, 0.1 uF at BP, 1 uF at the output",
+   "src": "ds",
+   "loc": "p. 8 Power-Supply Rejection Ratio vs. Frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "SGM2007-1.8XN5/TR"
+  }
+ },
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 78, figure 75.59; 1000: table 73, figure 73. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 10",
+  "body_mm": [
+   2.92,
+   1.6,
+   1.25
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet states no minimum; its circuit and tests use 1 uF (p. 4)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figures show the 2.8 and 3.3 V parts only (p. 6)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figure shows the 2.8 and 3.3 V parts only (p. 5)"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

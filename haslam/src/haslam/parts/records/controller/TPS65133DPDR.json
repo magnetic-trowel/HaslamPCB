@@ -1,0 +1,330 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS65133DPDR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS65133DPDR: 2.9-5 V input dual converter with integrated switches: fixed 5 V step-up output and fixed -5 V inverting buck-boost output, 250 mA each, 1.7 MHz, output discharge, WSON-12 (DPD0012A).",
+ "family": "TPS65133",
+ "variants": [
+  {
+   "mpn": "TPS65133DPDR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps65133.pdf",
+   "revision": "SLVSC01A - JUNE 2013 - REVISED APRIL 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "1f3847a5f71aabc70acf70ec069af0dab46eb96fa688408c3e3804b44af0f28d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.9,
+   "max": 5.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "PVIN, AVIN, EN, SWP, VPOS",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "SWP; SWN -6.5 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "output_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "VPOS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_neg_V": {
+   "min": -5.05,
+   "typ": -5.0,
+   "max": -4.95,
+   "cond": "VNEG",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "max": 0.25,
+   "cond": "each output, title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "uvlo_rising_V": {
+   "max": 2.5,
+   "cond": "VI rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "max": 2.1,
+   "cond": "VI falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 15.0,
+   "cond": "EN at ground, into AVIN, PVIN and SWP",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "cond": "step-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "cond": "step-up",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.1,
+   "cond": "step-up, inductor valley current",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley"
+  },
+  "current_limit_negative_A": {
+   "min": 1.5,
+   "typ": 2.2,
+   "cond": "inverting converter, inductor valley current",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1200.0,
+   "typ": 1700.0,
+   "max": 2200.0,
+   "cond": "step-up at 200 mA; 1 to 2.4 MHz for the inverting converter",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 135.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 51.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 41.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 25.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 25.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: about 1.7 MHz, varying slightly with the operating point",
+   "src": "ds",
+   "loc": "p. 8 and p. 9",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1700 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 160 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Both outputs fixed at the factory: 5 V and -5 V, 1 %",
+   "src": "ds",
+   "loc": "p. 8 and p. 9",
+   "check": "4.95 to 5.05 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed outputs: no feedback pin"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DPD0012A)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "SWP",
+   "2": "PGND",
+   "3": "VPOS",
+   "4": "GND",
+   "5": "AGND",
+   "6": "GND",
+   "7": "EN",
+   "8": "GND",
+   "9": "VNEG",
+   "10": "SWN",
+   "11": "AVIN",
+   "12": "PVIN",
+   "13": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.125,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.4,
+    -0.675,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.4,
+    -0.225,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.4,
+    0.225,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.4,
+    0.675,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -1.4,
+    1.125,
+    0.6,
+    0.2
+   ],
+   [
+    "7",
+    1.4,
+    1.125,
+    0.6,
+    0.2
+   ],
+   [
+    "8",
+    1.4,
+    0.675,
+    0.6,
+    0.2
+   ],
+   [
+    "9",
+    1.4,
+    0.225,
+    0.6,
+    0.2
+   ],
+   [
+    "10",
+    1.4,
+    -0.225,
+    0.6,
+    0.2
+   ],
+   [
+    "11",
+    1.4,
+    -0.675,
+    0.6,
+    0.2
+   ],
+   [
+    "12",
+    1.4,
+    -1.125,
+    0.6,
+    0.2
+   ],
+   [
+    "13",
+    0,
+    0,
+    1.21,
+    2.02
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 20 DPD0012A land pattern"
+ }
+}

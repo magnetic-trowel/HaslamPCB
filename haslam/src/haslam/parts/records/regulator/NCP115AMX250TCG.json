@@ -1,0 +1,253 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP115AMX250TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP115AMX250TCG: 300 mA CMOS low-dropout regulator with enable and output discharge, 2.5 V fixed output, 1.7-5.5 V input, 50 uA quiescent current, XDFN-4 (1.0 x 1.0 mm, case 711AJ).",
+ "family": "NCP115",
+ "variants": [
+  {
+   "mpn": "NCP115AMX120TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP115AMX250TCG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP115AMX330TCG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp115-d.pdf",
+   "revision": "June, 2024 - Rev. 6",
+   "retrieved": "2026-12-25",
+   "sha256": "25f4cb9410e6985c72d417672b02c80ab5e8e441e5fe4d6179382cc3e3a9128f"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.25,
+   "max": 2.5,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.13,
+   "max": 100.3,
+   "cond": "XDFN4, 1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /12/30 mV; times 1/.299"
+  },
+  "current_limit_A": {
+   "min": 0.3,
+   "typ": 0.6,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "max": 95.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 208.0,
+   "cond": "XDFN4, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "minimum value for stability",
+   "src": "ds",
+   "loc": "p. 2 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1800.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 12 output capacitor"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN 3.8 V, VOUT 3.5 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.001062,
+     20.01
+    ],
+    [
+     0.006858,
+     11.98
+    ],
+    [
+     0.0111,
+     8.183
+    ],
+    [
+     0.01446,
+     6.123
+    ],
+    [
+     0.01716,
+     4.916
+    ],
+    [
+     0.02113,
+     3.787
+    ],
+    [
+     0.02501,
+     3.448
+    ],
+    [
+     0.03591,
+     3.173
+    ],
+    [
+     0.08535,
+     2.548
+    ],
+    [
+     0.1265,
+     2.275
+    ],
+    [
+     0.3,
+     1.8
+    ]
+   ],
+   "cond": "VOUT and input of the figure, 1 uF; no minimum is required",
+   "src": "ds",
+   "loc": "p. 6 Figure 20 maximum COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP115AMX120TCG"
+  }
+ },
+ "package": {
+  "name": "XDFN-4 (1.0 x 1.0 mm, case 711AJ)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 18",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.43
+  ]
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "the table gives rows for 1.8, 2.8 and 3.3 V only"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

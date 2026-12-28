@@ -1,0 +1,236 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMZ30606RKGR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMZ30606RKGR: 2.95-6 V input, 6 A step-down power module with inductor and switches inside, output 0.8 to 3.6 V by one resistor, 500 kHz to 2 MHz, synchronisation, tracking, power good, B1QFN-39 (RKG).",
+ "family": "LMZ30606",
+ "variants": [
+  {
+   "mpn": "LMZ30606RKGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmz30606.pdf",
+   "revision": "SNVS995B - JULY 2013 - REVISED APRIL 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "90ca568ec02556cf0fa7a8603e633663dce0cda17942e0407f6352649c379551"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "max": 6.0,
+   "cond": "the minimum rises with the output and the frequency",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN, PWRGD",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.6,
+   "max": 7.0,
+   "cond": "PH; -2 V below 10 ns",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 6.0,
+   "cond": "TA 85 C, natural convection",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 3.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 Absolute Maximum Ratings"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 500.0,
+   "max": 600.0,
+   "cond": "RT/CLK open",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 500.0,
+   "max": 2000.0,
+   "cond": "the range of synchronisation; table 4 uses 650 to 1000",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 500.0,
+   "max": 2000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 9.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications",
+   "type": "output overcurrent"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "INH to AGND",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 3.05,
+   "max": 3.135,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.5,
+   "typ": 2.75,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 12.0,
+   "cond": "100 x 100 mm board, 1 oz copper, natural convection",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.2,
+   "cond": "the same board",
+   "src": "ds",
+   "loc": "p. 2 Thermal Information"
+  },
+  "reference_V": {
+   "typ": 0.799,
+   "cond": "equation 1, printed as a picture; 1 % set point at TA 25 C",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "method": "table"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "RT/CLK open: 500 kHz typ; other values by the resistor from RT/CLK to AGND, table of the sheet: 1200 kohm 650 kHz, 715 kohm 750 kHz, 348 kohm 1000 kHz",
+   "src": "ds",
+   "loc": "p. 10 table 4",
+   "set_by": "resistor",
+   "check": "348 kohm: 1000 kHz (table)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.799 V*(1 + 1.43 kohm/R_SET), R_SET from VADJ to AGND, SENSE+ to V_OUT; the upper resistor of 1.43 kohm is inside",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "V_OUT 1.8 V: R_SET = 1.141 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet prints only the standby current with INH/UVLO at ground (shutdown_uA)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the module has many lands of several sizes; they were not transcribed, see the drawing in the sheet"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "B1QFN-39 (RKG)",
+  "body_mm": [
+   11,
+   9,
+   2.8
+  ],
+  "pins": {
+   "1": "AGND",
+   "2": "DNC",
+   "3": "DNC",
+   "4": "RT/CLK",
+   "5": "AGND",
+   "6": "SS/TR",
+   "7": "STSEL",
+   "8": "VOUT",
+   "9": "VOUT",
+   "10": "VOUT",
+   "11": "VOUT",
+   "12": "VOUT",
+   "13": "VOUT",
+   "14": "VOUT",
+   "15": "DNC",
+   "16": "DNC",
+   "17": "PH",
+   "18": "PH",
+   "19": "PH",
+   "20": "PH",
+   "21": "PH",
+   "22": "PH",
+   "23": "PH",
+   "24": "PH",
+   "25": "PH",
+   "26": "DNC",
+   "27": "PWRGD",
+   "28": "INH/UVLO",
+   "29": "AGND",
+   "30": "VIN",
+   "31": "VIN",
+   "32": "VIN",
+   "33": "AGND",
+   "34": "AGND",
+   "35": "VADJ",
+   "36": "SENSE+",
+   "37": "PGND",
+   "38": "VOUT",
+   "39": "PH"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

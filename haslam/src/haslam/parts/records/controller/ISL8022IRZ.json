@@ -1,0 +1,353 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL8022IRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL8022IRZ: 2.8 to 5.5 V input, dual synchronous buck, 2 A and 1.7 A, 90/80 and 100/90 mohm switches, 2.25 MHz in opposite phase, synchronizable, current-mode control with internal compensation, light-load skip mode with 40 uA quiescent current, 100 % duty, output discharge, power good, DFN-12 4 x 3 mm.",
+ "family": "ISL8022",
+ "variants": [
+  {
+   "mpn": "ISL8022IRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl8022-datasheet",
+   "revision": "Rev 3.00",
+   "retrieved": "2026-12-25",
+   "sha256": "ff54b3ece20f6ef1ea5d8146f4409a9665b4b7b718f7fe3afe1f673fe64bc81a",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-12 4 x 3 mm, exposed pad",
+  "body_mm": [
+   4.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.4,
+    -1.25,
+    0.6,
+    0.23
+   ],
+   [
+    2,
+    -1.4,
+    -0.75,
+    0.6,
+    0.23
+   ],
+   [
+    3,
+    -1.4,
+    -0.25,
+    0.6,
+    0.23
+   ],
+   [
+    4,
+    -1.4,
+    0.25,
+    0.6,
+    0.23
+   ],
+   [
+    5,
+    -1.4,
+    0.75,
+    0.6,
+    0.23
+   ],
+   [
+    6,
+    -1.4,
+    1.25,
+    0.6,
+    0.23
+   ],
+   [
+    7,
+    1.4,
+    1.25,
+    0.6,
+    0.23
+   ],
+   [
+    8,
+    1.4,
+    0.75,
+    0.6,
+    0.23
+   ],
+   [
+    9,
+    1.4,
+    0.25,
+    0.6,
+    0.23
+   ],
+   [
+    10,
+    1.4,
+    -0.25,
+    0.6,
+    0.23
+   ],
+   [
+    11,
+    1.4,
+    -0.75,
+    0.6,
+    0.23
+   ],
+   [
+    12,
+    1.4,
+    -1.25,
+    0.6,
+    0.23
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.7,
+    3.3
+   ]
+  ],
+  "loc": "p. 18: nominal body, greatest height; \"Typical Recommended Land Pattern\": pads 0.60 x 0.23, rows 2.80 apart, 0.50 pitch, pad 1.70 x 3.30. Pins from p. 4",
+  "pins": {
+   "1": "FB1",
+   "2": "EN1",
+   "3": "PG",
+   "4": "VIN1",
+   "5": "LX1",
+   "6": "PGND1",
+   "7": "PGND2",
+   "8": "LX2",
+   "9": "VIN2",
+   "10": "SYNC",
+   "11": "EN2",
+   "12": "FB2",
+   "EP": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "7 V for 20 ms",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "LX1, LX2, dc",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.0,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.5,
+   "max": 2.8,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.4,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 55.0,
+   "cond": "both channels, not switching, SYNC at VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 860.0,
+   "max": 1000.0,
+   "cond": "no load, SYNC at ground",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 6.5,
+   "max": 12.0,
+   "cond": "VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.59,
+   "typ": 0.6,
+   "max": 0.61,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 1.3,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.2,
+   "max": 3.6,
+   "cond": "channel 1, 2.3/2.8/3.2 at channel 2",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "max": 115.0,
+   "cond": "channel 1, VIN 5.5 V, 100/125 at channel 2",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "max": 103.0,
+   "cond": "channel 1, VIN 5.5 V, 90/112 at channel 2",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2250.0,
+   "max": 2700.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 65.0,
+   "cond": "forced PWM",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_discharge_ohm": {
+   "min": 80.0,
+   "typ": 100.0,
+   "max": 130.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 3.6 V, TA -40 to 85 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "channel 1, 1.7 at channel 2",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_total_A": {
+   "max": 3.7,
+   "cond": "all outputs together: 2 + 1.7",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "computed"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.5,
+   "max": 7.0,
+   "cond": "LX, 100 ns low, 20 ms high",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.25 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "1.8 to 2.7 MHz; a clock at SYNC of twice the frequency, 5.4 to 8 MHz, replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), figure 2 (p. 2): 2.5 V; the sheet names the resistors R2 and R3",
+   "src": "ds",
+   "loc": "p. 16",
+   "check": "computed: R1 316 kohm, R2 100 kohm: 2.496 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 150 C as the end of the junction range among the ratings."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

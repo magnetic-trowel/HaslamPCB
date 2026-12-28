@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC803-30D3VM3-TR",
+ "manufacturer": "Microchip",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "MIC803-30D3VM3-TR: Reset chip for one supply, 3.00 V, open drain, active low, 230 ms, SOT-23.",
+ "family": "MIC803",
+ "variants": [
+  {
+   "mpn": "MIC803-46D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-44D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-41D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-40D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-31D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-30D3VM3-TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC803-29D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-26D3VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-40D3VC3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-29D2VC3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-29D3VC3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-31D2VM3-TR",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC803-29D4VM3-TR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b4b26ab7d21cb8bf0206adc0582475b2.pdf?productCode=C626164",
+   "revision": "DS20006456A",
+   "retrieved": "2026-12-25",
+   "sha256": "96c9285fadb8d26af5cf6b4c8b289514e870c2f2e40c1b01e836f5c5195e1f8b",
+   "note": "copy of the maker's sheet kept by LCSC under C626164"
+  }
+ ],
+ "package": {
+  "name": "SOT-23",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.11
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.145,
+    -0.96,
+    0.76,
+    0.76
+   ],
+   [
+    "2",
+    -1.145,
+    0.96,
+    0.76,
+    0.76
+   ],
+   [
+    "3",
+    1.145,
+    0,
+    0.76,
+    0.76
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 13 land pattern SOT23-3LD-PL-1"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.93,
+   "typ": 3.0,
+   "max": 3.08,
+   "cond": "falling supply, -40 to 85 C junction",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.67,
+   "cond": "the limits of the threshold from its typical 3.00 V, -40 to 85 C junction",
+   "src": "ds",
+   "loc": "p. 4 voltage threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 230.0,
+   "max": 360.0,
+   "cond": "-40 to 85 C junction",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "50 uA; supply of 1.0 V or more",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "1.2 mA, supply of 2.5 V or more",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "-40 to 125 C junction; from 1.0 V to 85 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_A": {
+   "typ": 4.5e-06,
+   "max": 1e-05,
+   "cond": "3.6 V, no load, -40 to 85 C junction",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.8e-05,
+   "cond": "5.5 V, no load, 85 to 125 C junction",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 15.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 203.0,
+   "cond": "SOT-23",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "open_drain_leakage_uA": {
+   "max": 1.0,
+   "cond": "output released",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "threshold_hot_V": {
+   "min": 2.9,
+   "max": 3.11,
+   "cond": "falling supply, -40 to 125 C junction",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reset_timeout_hot_ms": {
+   "min": 112.0,
+   "max": 420.0,
+   "cond": "-40 to 125 C junction",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_to_C": {
+   "max": 85,
+   "cond": "above it threshold_hot_V holds",
+   "src": "ds",
+   "loc": "p. 4 voltage threshold",
+   "method": "computed"
+  },
+  "reset_timeout_to_C": {
+   "max": 85,
+   "cond": "above it reset_timeout_hot_ms holds; junction",
+   "src": "ds",
+   "loc": "p. 4 reset timeout period",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "hysteresis_mV",
+   "reason": "The sheet names no hysteresis."
+  },
+  {
+   "key": "ambient_max_C",
+   "reason": "The sheet gives the range for the junction."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 2-6 is drawn for a threshold of 2.93 V alone."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

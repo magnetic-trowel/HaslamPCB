@@ -1,0 +1,233 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD83070GWL-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD83070GWL-E2: 2.0 to 5.5 V input, synchronous buck-boost with four switches, 3.3 or 2.5 V output by a pin, 50 to 65 mohm, 1.5 MHz, PWM/PFM automatic or forced PWM, 2.8 uA quiescent current, output discharge, 12-ball UCSP50L1C.",
+ "family": "BD83070GWL",
+ "variants": [
+  {
+   "mpn": "BD83070GWL-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd83070gwl-e.pdf",
+   "revision": "Rev.001",
+   "retrieved": "2026-12-24",
+   "sha256": "d23eac2fa7a8f9d842ef6eb6960c4a41f4cf2099b19d76e61854e9c30d33ddd5",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "UCSP50L1C 1.2 x 1.6 mm, 0.4 mm pitch",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.57
+  ],
+  "loc": "p. 20: nominal body, greatest height; the sheet gives no land pattern. Pins from p. 3",
+  "pins": {
+   "A1": "EN",
+   "A2": "GND",
+   "A3": "REF",
+   "B1": "FB",
+   "B2": "MODE",
+   "B3": "VIN",
+   "C1": "VOUT",
+   "C2": "VSEL",
+   "C3": "PVIN",
+   "D1": "LX2",
+   "D2": "PGND",
+   "D3": "LX1"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 7.0,
+   "cond": "LX1 and LX2",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 186.6,
+   "cond": "4-layer board (2s2p)",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "typ": 3.6,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "clock_kHz": {
+   "min": 1350.0,
+   "typ": 1500.0,
+   "max": 1650.0,
+   "cond": "MODE at VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "typ": 87.0,
+   "max": 95.0,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 50.0,
+   "cond": "LX1 upper switch, 55 at LX2",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "cond": "LX1 lower switch, 65 at LX2",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "cond": "PVIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "output_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "VSEL at VIN, no load, PWM",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_ovp_V": {
+   "min": 5.3,
+   "typ": 5.5,
+   "max": 5.7,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "output_discharge_ohm": {
+   "min": 40.0,
+   "typ": 85.0,
+   "max": 200.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.74,
+   "max": 1.99,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 1.51,
+   "typ": 1.56,
+   "max": 1.61,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 2.8,
+   "max": 5.6,
+   "cond": "VIN pin, MODE 0, FB 3.5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.5 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "1.35 to 1.65 MHz in PWM.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V with VSEL at VIN, 2.5 V with VSEL at GND; FB joined to VOUT",
+   "src": "ds",
+   "loc": "p. 5, p. 3",
+   "check": "2.5 V: 2.468 to 2.532 V."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is selected by a pin and divided inside; the sheet gives the output voltage (output_V) and not the reference."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

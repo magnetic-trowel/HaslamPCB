@@ -1,0 +1,235 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPSM63603SRDHR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPSM63603SRDHR: 3-36 V input, 3 A step-down power module with inductor and switches inside, adjustable output, 200 kHz to 2.2 MHz by a resistor, synchronizable, switch-node slew rate by a resistor, power good, 4 mm x 6 mm x 1.8 mm, B0QFN-30 (RDH0030A).",
+ "family": "TPSM63603",
+ "variants": [
+  {
+   "mpn": "TPSM63603RDHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM63603SRDHR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPSM63603V3RDHR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPSM63603V5RDHR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tpsm63603.pdf",
+   "revision": "SLVSFS5A - OCTOBER 2021 - REVISED NOVEMBER 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "ffb05dbfc1fb35d79778fda2242d4880a0dfae146c28481afba8dff778b72dc6"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 36.0,
+   "cond": "after start-up; 3.95 V needed to start",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "by a resistor at RT or a clock",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "cond": "not switching, TA 25 C; VLDOIN draws 25 uA more",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "cond": "EN/SYNC at 0 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1980.0,
+   "typ": 2200.0,
+   "max": 2420.0,
+   "cond": "R_RT 5.76 kohm; 200 kHz with 66.5 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "max": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "min": 158.0,
+   "typ": 168.0,
+   "max": 180.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.5,
+   "cond": "board of the sheet's note 2; 29.1 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 21.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "current_limit_A": {
+   "min": 5.6,
+   "typ": 6.2,
+   "max": 6.8,
+   "cond": "duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 2.9,
+   "typ": 3.4,
+   "max": 3.8,
+   "cond": "low-side switch",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 16.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "typ": 1.0,
+   "cond": "TA 25 C; 1 % over the input range",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_RT (kohm) = 13.46/f (MHz) - 0.44, from RT to AGND",
+   "src": "ds",
+   "loc": "p. 18 eq. 5",
+   "set_by": "resistor",
+   "check": "2.2 MHz: 5.68 kohm (computed), 5.76 kohm in the table; 0.2 MHz: 66.86 kohm, 66.5 kohm in the table"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 1",
+   "check": "V_OUT 3.3 V with R2 10 kohm: R1 = 23 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.263 V - 1), R_ENT from the input to EN, R_ENB from EN to ground",
+   "src": "ds",
+   "loc": "p. 19 eq. 6",
+   "check": "on at 6 V with R_ENB 100 kohm: 375.1 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the module has many lands of several sizes; they were not transcribed, see the drawing in the sheet"
+  }
+ ],
+ "package": {
+  "name": "B0QFN-30 (RDH0030A)",
+  "body_mm": [
+   6,
+   4,
+   1.9
+  ],
+  "pins": {
+   "1": "RT",
+   "2": "EN/SYNC",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "VOUT",
+   "8": "VOUT",
+   "9": "VOUT",
+   "10": "VOUT",
+   "11": "SW",
+   "12": "VOUT",
+   "13": "VOUT",
+   "14": "VOUT",
+   "15": "VOUT",
+   "16": "PGND",
+   "17": "PGND",
+   "18": "VIN",
+   "19": "VIN",
+   "20": "CBOOT",
+   "21": "RBOOT",
+   "22": "VLDOIN",
+   "23": "VCC",
+   "24": "AGND",
+   "25": "FB",
+   "26": "PG",
+   "27": "AGND",
+   "28": "PGND",
+   "29": "PGND",
+   "30": "VOUT"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL97631IHTZ-T7",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL97631IHTZ-T7: 2.7 to 5.5 V input, LED-driver boost with internal Schottky diode and a 350 mA, 750 mohm switch, 1.35 MHz, 100 mV feedback, 6-lead TSOT.",
+ "family": "ISL97631",
+ "variants": [
+  {
+   "mpn": "ISL97631IHTZ-T7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl97631-datasheet",
+   "revision": "Rev 1.00",
+   "retrieved": "2026-12-24",
+   "sha256": "618ded1810980af498087a5714759c893c12a23a03f46b4d279efafe698dd9d0",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOT, 6 leads",
+  "loc": "pins from p. 1; body (greatest height) from the drawing on p. 8",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ],
+  "pins": {
+   "1": "VOUT",
+   "2": "GND",
+   "3": "LX",
+   "4": "ENAB",
+   "5": "FB",
+   "6": "VIN"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_min_V": {
+   "min": 2.7,
+   "cond": "VOUT 16 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "vin_V": {
+   "max": 5.5,
+   "cond": "VOUT 25 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 27.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, the only junction limit printed; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "reference_V": {
+   "min": 0.08,
+   "typ": 0.1,
+   "max": 0.12,
+   "cond": "VIN 3 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "enabled, not switching",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VIN 3 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1350.0,
+   "max": 1800.0,
+   "cond": "VIN 3 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "duty_max_pct": {
+   "min": 85.0,
+   "typ": 90.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "current_limit_A": {
+   "min": 0.28,
+   "typ": 0.35,
+   "cond": "25 C, 250 mA least over temperature",
+   "src": "ds",
+   "loc": "p. 2",
+   "type": "peak"
+  },
+  "switch_mohm": {
+   "typ": 750.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "rectifier_vf_V": {
+   "typ": 0.75,
+   "max": 0.9,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "en_high_V": {
+   "min": 2.5,
+   "cond": "VIN 3 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "VIN 3 V, Ta -40 to 85 C, typical at 25 C",
+   "src": "ds",
+   "loc": "p. 2"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.35 MHz fixed",
+   "src": "ds",
+   "loc": "p. 2 switching frequency",
+   "check": "0.8 to 1.8 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "I_LED = V_FB/R_SET, V_FB 100 mV",
+   "src": "ds",
+   "loc": "p. 4",
+   "check": "computed: 4.75 ohm: 21 mA"
+  }
+ },
+ "notes": [
+  "The first page is marked as not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

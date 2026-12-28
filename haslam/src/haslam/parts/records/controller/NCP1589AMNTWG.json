@@ -1,0 +1,276 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1589AMNTWG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1589AMNTWG: synchronous buck controller for 4.5 to 13.2 V supply, external N-MOSFETs, 300 kHz, voltage mode, power good, DFN10.",
+ "family": "NCP1589",
+ "variants": [
+  {
+   "mpn": "NCP1589AMNTWG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1589a-d.pdf",
+   "revision": "Rev. 5",
+   "retrieved": "2026-12-24",
+   "sha256": "68bfc69b8d5bbf24128bdea857ca003dd4d260c855dd7aff9c7d2c4255e58a4e",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN10, exposed pad",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 11",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.375,
+    -1.0,
+    0.55,
+    0.3
+   ],
+   [
+    2,
+    -1.375,
+    -0.5,
+    0.55,
+    0.3
+   ],
+   [
+    3,
+    -1.375,
+    -0.0,
+    0.55,
+    0.3
+   ],
+   [
+    4,
+    -1.375,
+    0.5,
+    0.55,
+    0.3
+   ],
+   [
+    5,
+    -1.375,
+    1.0,
+    0.55,
+    0.3
+   ],
+   [
+    6,
+    1.375,
+    1.0,
+    0.55,
+    0.3
+   ],
+   [
+    7,
+    1.375,
+    0.5,
+    0.55,
+    0.3
+   ],
+   [
+    8,
+    1.375,
+    -0.0,
+    0.55,
+    0.3
+   ],
+   [
+    9,
+    1.375,
+    -0.5,
+    0.55,
+    0.3
+   ],
+   [
+    10,
+    1.375,
+    -1.0,
+    0.55,
+    0.3
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.9,
+    2.64
+   ]
+  ],
+  "pins": {
+   "1": "BOOT",
+   "2": "LX",
+   "3": "UG",
+   "4": "LG",
+   "5": "GND",
+   "6": "VCC",
+   "7": "COMP/DISB",
+   "8": "FB",
+   "9": "VOS",
+   "10": "PGOOD",
+   "EP": "UNSPECIFIED"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 13.2,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 165.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 45.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "quiescent_uA": {
+   "min": 1000.0,
+   "max": 8000.0,
+   "cond": "VCC 13.2 V, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_rising_V": {
+   "min": 3.8,
+   "typ": 4.0,
+   "max": 4.2,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 3.4,
+   "typ": 3.6,
+   "max": 3.8,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.7936,
+   "typ": 0.8,
+   "max": 0.8064,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "typ": 75.0,
+   "max": 80.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 3.0,
+   "max": 7.0,
+   "cond": "Ta 0 to 70 C, VCC 4.5 to 13.2 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "max": 35.0,
+   "cond": "supply return of the upper driver",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -10.0,
+   "max": 40.0,
+   "cond": "LX, highest below 100 ns, lowest below 200 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R4 = R1*V_REF/(V_OUT - V_REF), V_REF 0.8 V, R1 from the output to FB, R4 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8",
+   "check": "computed: 1.65 V, R1 4.12 kohm: 3.878 kohm, the result on p. 9"
+  },
+  "current_limit_setting": {
+   "expr": "I_OC = 10 uA*R_OCSET/R_DS(on), R_OCSET 5 to 55 kohm from LG to GND; 640 mV without it",
+   "src": "ds",
+   "loc": "p. 6",
+   "check": "computed: 10 kohm: 100 mV, the example of the sheet"
+  }
+ },
+ "notes": [
+  "The first page is marked as discontinued."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: the drop across the lower MOSFET against 10 uA times the resistor at LG; see equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.pins.EP",
+   "reason": "The sheet draws an exposed pad and gives it no name and no net."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

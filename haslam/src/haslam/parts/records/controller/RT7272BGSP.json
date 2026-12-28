@@ -1,0 +1,346 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT7272BGSP",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT7272BGSP: 4.5 to 36 V input, 3 A synchronous buck, 150/80 mohm switches, 500 kHz, current-mode control with external compensation, current limit set by a resistor, SOP-8 with exposed pad.",
+ "family": "RT7272B",
+ "variants": [
+  {
+   "mpn": "RT7272BGSP",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt72/rt7272b/product-data-sheets/pdf/RT7272B_DS-11.pdf",
+   "revision": "RT7272B_DS-11",
+   "retrieved": "2026-12-25",
+   "sha256": "99775294032de1400009301e1a3653f5c36692d47607f79a419b5943953855dc",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOP-8 with exposed pad",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.753
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.75,
+    -1.905,
+    1.3,
+    0.7
+   ],
+   [
+    2,
+    -2.75,
+    -0.635,
+    1.3,
+    0.7
+   ],
+   [
+    3,
+    -2.75,
+    0.635,
+    1.3,
+    0.7
+   ],
+   [
+    4,
+    -2.75,
+    1.905,
+    1.3,
+    0.7
+   ],
+   [
+    5,
+    2.75,
+    1.905,
+    1.3,
+    0.7
+   ],
+   [
+    6,
+    2.75,
+    0.635,
+    1.3,
+    0.7
+   ],
+   [
+    7,
+    2.75,
+    -0.635,
+    1.3,
+    0.7
+   ],
+   [
+    8,
+    2.75,
+    -1.905,
+    1.3,
+    0.7
+   ],
+   [
+    "EP",
+    0,
+    0,
+    2.4,
+    3.4
+   ]
+  ],
+  "loc": "p. 18: body at mid tolerance, greatest height; p. 19 option 2 (note 11): pads 1.30 x 0.70, 6.80 over all, 1.27 pitch, pad 3.40 x 2.40. Pins from p. 4",
+  "pins": {
+   "1": "SW",
+   "2": "BOOT",
+   "3": "EN",
+   "4": "GND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "RLIM",
+   "8": "VIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 40.3,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 39.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 61.5,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.94,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "shutdown_uA": {
+   "typ": 0.5,
+   "max": 3.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "quiescent_uA": {
+   "typ": 900.0,
+   "max": 1200.0,
+   "cond": "VEN 3 V, VFB 0.9 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.5,
+   "max": 4.2,
+   "cond": "upper switch, RLIM 84.5 kohm",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "current_limit_range_A": {
+   "min": 1.9,
+   "max": 7.0,
+   "cond": "by RLIM",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_valley_A": {
+   "typ": 1.5,
+   "cond": "lower switch, from drain to source",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_short_kHz": {
+   "typ": 75.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 3.9,
+   "typ": 4.1,
+   "max": 4.3,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.25,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 4.7,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "ea_gm_uS": {
+   "typ": 1000.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 30.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 46.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "450 to 550 kHz; 75 kHz with FB at 0.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 75 kohm, R2 24 kohm: 3.3 V"
+  }
+ },
+ "notes": [
+  "Current limit of the upper switch (p. 6 note 7): RLIM[kohm] = ILIM*24.14*(1 + 0.024*(ILIM - 3.5)) - 1.3."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

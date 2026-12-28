@@ -1,0 +1,377 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ29717DSER",
+ "manufacturer": "Texas Instruments",
+ "class": "battery_protector",
+ "status": "research record",
+ "summary": "BQ29717DSER: single-cell lithium battery protector for two external N-channel MOSFETs, overcharge 4.425 V, overdischarge 2.500 V, discharge overcurrent 130 mV, WSON-6 (DSE0006A), 1.5 x 1.5 mm.",
+ "family": "Texas Instruments BQ297xx, protector of one lithium cell for external MOSFETs",
+ "variants": [
+  {
+   "mpn": "BQ29700DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29701DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29702DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29703DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29704DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29705DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29706DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29707DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29716DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29717DSER",
+   "note": "this record"
+  },
+  {
+   "mpn": "BQ29718DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29723DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29728DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29729DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29732DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29733DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29737DSER",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ29740DSER",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq2970.pdf",
+   "revision": "SLUSBU9I – MARCH 2014 – REVISED AUGUST 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "011527de4b541f4ce5170c7621b383cb5fcc5e2e01fee9caeaaaaa54cc495e56"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DSE0006A), 1.5 x 1.5 mm",
+  "body_mm": [
+   1.5,
+   1.5,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.55,
+    -0.5,
+    0.8,
+    0.25
+   ],
+   [
+    "2",
+    -0.6,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    "3",
+    -0.6,
+    0.5,
+    0.7,
+    0.25
+   ],
+   [
+    "4",
+    0.6,
+    0.5,
+    0.7,
+    0.25
+   ],
+   [
+    "5",
+    0.6,
+    0,
+    0.7,
+    0.25
+   ],
+   [
+    "6",
+    0.6,
+    -0.5,
+    0.7,
+    0.25
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "COUT",
+   "3": "DOUT",
+   "4": "VSS",
+   "5": "BAT",
+   "6": "V-"
+  },
+  "src": "ds",
+  "loc": "p. 33 DSE0006A land pattern"
+ },
+ "params": {
+  "supply_V": {
+   "min": 1.5,
+   "max": 8.0,
+   "cond": "BAT to VSS, device operating range",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vbat_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "BAT",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "overcharge_V": {
+   "min": 4.415,
+   "typ": 4.425,
+   "max": 4.435,
+   "cond": "cell voltage rising, 25 C; 20 mV either way from 0 to 60 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "overcharge_release_V": {
+   "typ": 4.325,
+   "cond": "overcharge_V less the hysteresis of 100 mV (80 to 120 mV), 25 C",
+   "src": "ds",
+   "loc": "p. 3 and p. 6",
+   "method": "computed"
+  },
+  "overcharge_delay_ms": {
+   "min": 1000.0,
+   "typ": 1250.0,
+   "max": 1500.0,
+   "cond": "20 % either way",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "overdischarge_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "cell voltage falling, 25 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "overdischarge_release_V": {
+   "typ": 2.6,
+   "cond": "overdischarge_V plus the hysteresis of 100 mV (50 to 150 mV), 25 C",
+   "src": "ds",
+   "loc": "p. 3 and p. 6",
+   "method": "computed"
+  },
+  "overdischarge_delay_ms": {
+   "min": 16.0,
+   "typ": 20.0,
+   "max": 24.0,
+   "cond": "20 % either way",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "discharge_overcurrent_delay_ms": {
+   "min": 6.4,
+   "typ": 8.0,
+   "max": 9.6,
+   "cond": "20 % either way",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "short_circuit_delay_us": {
+   "min": 125.0,
+   "typ": 250.0,
+   "max": 375.0,
+   "cond": "50 % either way",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "charge_overcurrent_delay_ms": {
+   "min": 6.4,
+   "typ": 8.0,
+   "max": 9.6,
+   "cond": "20 % either way",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "quiescent_uA": {
+   "typ": 4.0,
+   "max": 5.5,
+   "cond": "BAT 3.8 V, V- 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "powerdown_uA": {
+   "max": 0.1,
+   "cond": "BAT = V- = 1.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_below_supply_max_V": {
+   "max": 28.0,
+   "cond": "BAT less V-; V- at most 0.3 V above BAT",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overcharge_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "25 C; 20 mV either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "overdischarge_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "25 C; 50 mV either way",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.5,
+   "cond": "DSE, JEDEC high-K board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 94.9,
+   "cond": "DSE, junction to the top of the case",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 149.3,
+   "cond": "DSE, junction to board",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "charge_overcurrent_V": {
+   "min": -0.11,
+   "typ": -0.1,
+   "max": -0.09,
+   "cond": "V- to VSS, 25 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "charge_overcurrent_over_temp_V": {
+   "min": -0.115,
+   "typ": -0.1,
+   "max": -0.085,
+   "cond": "V- to VSS, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "discharge_overcurrent_V": {
+   "min": 0.12,
+   "typ": 0.13,
+   "max": 0.14,
+   "cond": "V- to VSS, 25 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "discharge_overcurrent_over_temp_V": {
+   "min": 0.115,
+   "typ": 0.13,
+   "max": 0.145,
+   "cond": "V- to VSS, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  },
+  "short_circuit_V": {
+   "min": 0.4,
+   "typ": 0.5,
+   "max": 0.6,
+   "cond": "V- to VSS, 25 C",
+   "src": "ds",
+   "loc": "p. 3 device comparison table with the accuracy of p. 6",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "short_circuit_V"
+   ],
+   "says": "The thresholds by part number (p. 3, p. 6) are 0.3 to 0.6 V; the DC table on p. 5 besides names a short detection voltage of VBAT - 1 V (typical, VBAT 3.8 V, 2.2 kohm at V-).",
+   "used": "The threshold of the part number."
+  },
+  {
+   "kind": "document",
+   "keys": [
+    "theta_ja_K_W"
+   ],
+   "says": "p. 5 prints 250 C/W in the recommended operating conditions and 190.5 C/W in the thermal table.",
+   "used": "The thermal table."
+  }
+ ]
+}

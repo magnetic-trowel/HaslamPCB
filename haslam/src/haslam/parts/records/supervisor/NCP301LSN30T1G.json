@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP301LSN30T1G",
+ "manufacturer": "onsemi",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "NCP301LSN30T1G: Voltage detector with 0.5 uA supply current, 3.0 V, open drain, active low, released at once, TSOP-5 (CASE 483).",
+ "family": "NCP300, NCP301, NCV300, NCV301",
+ "variants": [
+  {
+   "mpn": "NCV300LSN28T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV301LSN22T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV301LSN28T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP300LSN27T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP300LSN30T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP300LSN45T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP301LSN27T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP301LSN30T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP301LSN45T1G",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp300-d.pdf",
+   "revision": "Rev. 31",
+   "retrieved": "2026-12-25",
+   "sha256": "7cf530b6d0b385c6439c788dd95c1cbddb250b52faacff8d4efeeaa706980596"
+  }
+ ],
+ "package": {
+  "name": "TSOP-5 (CASE 483)",
+  "body_mm": [
+   3,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0,
+    1,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "RESET",
+   "2": "VIN",
+   "3": "GND",
+   "4": "NC",
+   "5": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 25 CASE 483"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.91,
+   "max": 3.09,
+   "cond": "falling supply, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 3.0,
+   "cond": "the limits of the threshold from its typical 3.00 V, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 6 detector threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "min": 90.0,
+   "typ": 150.0,
+   "max": 210.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "max": 0.3,
+   "cond": "no timer: the delay of the release, supply from 0.7 V to 2 V above the release",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "valid_output_V": {
+   "typ": 0.65,
+   "max": 0.8,
+   "cond": "minimum operating voltage, -40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.5,
+   "cond": "1.0 mA, supply 1.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 10.0,
+   "cond": "-40 to 125 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "max": 1.3e-06,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 1.3e-06,
+   "cond": "5.0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 49.0,
+   "cond": "supply from 2 V above the release to 0.7 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "types of 1.2 V and more",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "the sheet names no board",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "threshold_25C_V": {
+   "min": 2.94,
+   "typ": 3.0,
+   "max": 3.06,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "glitch_us": {
+   "typ": 5.0,
+   "cond": "text: a shorter dip gives no reset as a rule",
+   "src": "ds",
+   "loc": "p. 15 text",
+   "method": "text"
+  },
+  "glitch_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold, text",
+   "src": "ds",
+   "loc": "p. 15 text",
+   "method": "text"
+  }
+ },
+ "notes": [
+  "Order list pp. 21-23: NCV300LSN28T1G, NCV301LSN22T1G and NCV301LSN28T1G stand as current; the NCP types are under DISCONTINUED, not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 23 draws thresholds of 4.9, 3.1 and 1.6 V only and prints no unit at its axes; the text gives one point, glitch_us."
+  },
+  {
+   "key": "open_drain_leakage_uA",
+   "reason": "The sheet prints no leakage current of the open-drain output."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

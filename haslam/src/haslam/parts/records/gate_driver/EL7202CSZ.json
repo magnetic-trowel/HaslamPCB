@@ -1,0 +1,199 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "EL7202CSZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "EL7202CSZ: dual 2 A non-inverting low-side gate driver, 4.5 to 15 V, no undervoltage lockout, SOIC-8.",
+ "family": "Renesas (Intersil, Elantec) EL7202, EL7212, EL7222, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "EL7202CSZ",
+   "note": "this record"
+  },
+  {
+   "mpn": "EL7212CSZ",
+   "note": "own record"
+  },
+  {
+   "mpn": "EL7222CSZ",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/el7202-el7212-el7222-datasheet",
+   "revision": "FN7282 Rev 2.00",
+   "retrieved": "2026-12-25",
+   "sha256": "299cfb8b966df44808a6575708ce5a7fe8529d1266f610302d4db9712691b8d7"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.9,
+   3.91,
+   1.73
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "INA",
+   "3": "GND",
+   "4": "INB",
+   "5": "OUTB",
+   "6": "V+",
+   "7": "OUTA",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 8 MDP0027 table, SO-8: 0.193 x 0.154 in, height 0.068 in maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 1 pinouts",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 15.0,
+   "cond": "operating voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 2.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 2.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 3.0,
+   "max": 6.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 4.0,
+   "max": 6.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 18.0,
+   "max": 25.0,
+   "cond": "15 V supply, 1 nF, input rising, to the output rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 20.0,
+   "max": 25.0,
+   "cond": "15 V supply, 1 nF, input falling, to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "15 V supply, 1 nF, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 13.0,
+   "max": 20.0,
+   "cond": "15 V supply, 1 nF, 90 to 10 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 15.0,
+   "cond": "supply of the switching times",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 4500.0,
+   "max": 7500.0,
+   "cond": "inputs high; the table gives no value for low inputs",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 16.5,
+   "cond": "V+",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "notes": [
+  "No undervoltage lockout."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power dissipation of 570 mW for the SOIC at 25 C ambient and no thermal resistance."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

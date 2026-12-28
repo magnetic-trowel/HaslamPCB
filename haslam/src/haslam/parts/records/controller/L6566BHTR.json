@@ -1,0 +1,411 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6566BHTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L6566BHTR: flyback controller for an external MOSFET, fixed clock by a resistor or quasi-resonant, 840 V start-up source, line feed-forward, burst mode at light load with a lower lockout threshold, brown-out input, latched protections, SO-16 narrow.",
+ "family": "L6566BH",
+ "variants": [
+  {
+   "mpn": "L6566BHTR",
+   "note": "this record"
+  },
+  {
+   "mpn": "L6566BH",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/15b1d12280c69dc18cd41deb2f45b5eb.pdf?productCode=C2971649",
+   "revision": "Rev 2",
+   "retrieved": "2026-12-25",
+   "sha256": "aae29de3f38be7d86fd79de691da8ae97941ac2793e51b080455d385fec2ce32",
+   "note": "copy of the maker's sheet kept by LCSC under C2971649"
+  }
+ ],
+ "package": {
+  "name": "SO-16 narrow",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.675,
+    -4.445,
+    1.25,
+    0.55
+   ],
+   [
+    2,
+    -2.675,
+    -3.175,
+    1.25,
+    0.55
+   ],
+   [
+    3,
+    -2.675,
+    -1.905,
+    1.25,
+    0.55
+   ],
+   [
+    4,
+    -2.675,
+    -0.635,
+    1.25,
+    0.55
+   ],
+   [
+    5,
+    -2.675,
+    0.635,
+    1.25,
+    0.55
+   ],
+   [
+    6,
+    -2.675,
+    1.905,
+    1.25,
+    0.55
+   ],
+   [
+    7,
+    -2.675,
+    3.175,
+    1.25,
+    0.55
+   ],
+   [
+    8,
+    -2.675,
+    4.445,
+    1.25,
+    0.55
+   ],
+   [
+    9,
+    2.675,
+    4.445,
+    1.25,
+    0.55
+   ],
+   [
+    10,
+    2.675,
+    3.175,
+    1.25,
+    0.55
+   ],
+   [
+    11,
+    2.675,
+    1.905,
+    1.25,
+    0.55
+   ],
+   [
+    12,
+    2.675,
+    0.635,
+    1.25,
+    0.55
+   ],
+   [
+    13,
+    2.675,
+    -0.635,
+    1.25,
+    0.55
+   ],
+   [
+    14,
+    2.675,
+    -1.905,
+    1.25,
+    0.55
+   ],
+   [
+    15,
+    2.675,
+    -3.175,
+    1.25,
+    0.55
+   ],
+   [
+    16,
+    2.675,
+    -4.445,
+    1.25,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "HVS",
+   "2": "NC",
+   "3": "GND",
+   "4": "GD",
+   "5": "VCC",
+   "6": "FMOD",
+   "7": "CS",
+   "8": "DIS",
+   "9": "COMP",
+   "10": "VREF",
+   "11": "ZCD",
+   "12": "MODE/SC",
+   "13": "OSC",
+   "14": "SS",
+   "15": "VFF",
+   "16": "AC_OK"
+  },
+  "src": "ds",
+  "loc": "pins from p. 8, body p. 46, recommended footprint p. 48"
+ },
+ "params": {
+  "vin_V": {
+   "min": 10.6,
+   "max": 23.0,
+   "cond": "operating range after turn-on",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 95.0,
+   "typ": 100.0,
+   "max": 105.0,
+   "cond": "RT 20 kohm, VCC 12 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2600.0,
+   "max": 2800.0,
+   "cond": "after turn-on",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 11 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "SO-16N",
+   "src": "ds",
+   "loc": "p. 11 thermal characteristics"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 840.0,
+   "cond": "HVS pin",
+   "src": "ds",
+   "loc": "p. 11 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 13.0,
+   "typ": 14.0,
+   "max": 15.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.4,
+   "typ": 10.0,
+   "max": 10.6,
+   "cond": "COMP above the burst level",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 4.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 23.0,
+   "typ": 25.0,
+   "max": 27.0,
+   "cond": "20 mA",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 200.0,
+   "max": 250.0,
+   "cond": "VCC 13 V, before turn-on",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 4.0,
+   "max": 4.6,
+   "cond": "1 nF at GD",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 4.95,
+   "typ": 5.0,
+   "max": 5.05,
+   "cond": "VREF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 12 electrical characteristics"
+  },
+  "clock_range_kHz": {
+   "min": 10.0,
+   "max": 300.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 70.0,
+   "max": 75.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 150.0,
+   "typ": 250.0,
+   "max": 300.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "max": 100.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 920.0,
+   "typ": 1000.0,
+   "max": 1080.0,
+   "cond": "VFF 0 V",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 1400.0,
+   "typ": 1500.0,
+   "max": 1600.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 13 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 4.85,
+   "typ": 5.0,
+   "max": 5.15,
+   "cond": "ZCD pin",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 14 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 14.0,
+   "typ": 20.0,
+   "max": 26.0,
+   "cond": "SS below 2 V",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "gate_source_A": {
+   "min": 0.6,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "min": 0.8,
+   "cond": "VCC 12 V, RT 20 kohm, TJ -25 to 125 C",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 15 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 2e3/R_T, f in kHz, R_T in kohm, from OSC to GND; with MODE/SC above 3 V, as in quasi-resonant operation, it is the highest clock",
+   "src": "ds",
+   "loc": "p. 20 eq. 2",
+   "method": "text",
+   "check": "computed: 20 kohm: 100 kHz, as in the table",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Self-limited by the zener diode at the supply pin (vcc_zener_V)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR14010ADDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR14010ADDCR: 4-40 V input (45 V transient), 1 A step-down converter with an integrated 500 mohm switch and an external diode, fixed 700 kHz, pulse skipping at light load, 0.765 V reference, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LMR14010A",
+ "variants": [
+  {
+   "mpn": "LMR14010ADDCR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr14010a.pdf",
+   "revision": "SLUSD87A - MARCH 2018 - REVISED JANUARY 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "df4a152006f28ac08632b3cc5be1fd7a260a2fb3e65290489b1bfad4354b2f9e"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 45.0,
+   "cond": "SW to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 0.74,
+   "typ": 0.765,
+   "max": 0.79,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 550.0,
+   "typ": 700.0,
+   "max": 850.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 500.0,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 1.5,
+   "cond": "VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "switch"
+  },
+  "quiescent_uA": {
+   "typ": 30.0,
+   "cond": "no load, VIN 12 V, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "SHDN at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "max": 4.0,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.0,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_threshold_V": {
+   "min": 1.05,
+   "typ": 1.25,
+   "max": 1.38,
+   "cond": "SHDN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 102.0,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.9,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "on_time_min_ns": {
+   "typ": 95.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 700 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "700 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 393 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 8 section 6.3.3",
+   "check": "V_OUT 5 V with R2 10 kohm: R1 = 55.36 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DDC0006A land pattern"
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC4426YM",
+ "manufacturer": "Microchip Technology",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "MIC4426YM: dual 1.5 A inverting low-side gate driver, 4.5 to 18 V, no undervoltage lockout, SOIC-8.",
+ "family": "Microchip (Micrel) MIC4426, MIC4427, MIC4428, dual low-side driver",
+ "variants": [
+  {
+   "mpn": "MIC4426YM",
+   "note": "this record"
+  },
+  {
+   "mpn": "MIC4427YM",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC4428YM",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/41c6f1fa81b965bad2d7d8913ebbedeb.pdf?productCode=C637538",
+   "revision": "DS20006202A",
+   "retrieved": "2026-12-25",
+   "sha256": "2d840005217a3aea3b37105e564d91dc87099fc4cfd36a937fae027926fb4b3b",
+   "note": "copy of the maker's sheet kept by LCSC under C637538"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8",
+  "body_mm": [
+   4.93,
+   3.94,
+   1.73
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.75,
+    -1.905,
+    2.2,
+    0.7
+   ],
+   [
+    "2",
+    -2.75,
+    -0.635,
+    2.2,
+    0.7
+   ],
+   [
+    "3",
+    -2.75,
+    0.635,
+    2.2,
+    0.7
+   ],
+   [
+    "4",
+    -2.75,
+    1.905,
+    2.2,
+    0.7
+   ],
+   [
+    "5",
+    2.75,
+    1.905,
+    2.2,
+    0.7
+   ],
+   [
+    "6",
+    2.75,
+    0.635,
+    2.2,
+    0.7
+   ],
+   [
+    "7",
+    2.75,
+    -0.635,
+    2.2,
+    0.7
+   ],
+   [
+    "8",
+    2.75,
+    -1.905,
+    2.2,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "INA",
+   "3": "GND",
+   "4": "INB",
+   "5": "OUTB*",
+   "6": "VDD",
+   "7": "OUTA*",
+   "8": "NC"
+  },
+  "src": "ds",
+  "loc": "p. 11 8-lead SOICN outline and land pattern: rows 5.50 mm apart, pads 0.70 x 2.20 mm; body nominal, height maximum"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 1 package types",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 4.5,
+   "max": 18.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 1.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.5,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "10 mA, VS 18 V, both transistors",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 6.0,
+   "max": 10.0,
+   "cond": "10 mA, VS 18 V, both transistors",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "typ": 23.0,
+   "max": 50.0,
+   "cond": "VS 18 V, 1 nF, input falling, 25 C, to the output rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "typ": 17.0,
+   "max": 30.0,
+   "cond": "VS 18 V, 1 nF, input rising, 25 C, to the output falling",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 18.0,
+   "max": 30.0,
+   "cond": "VS 18 V, 1 nF, 10 to 90 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 15.0,
+   "max": 20.0,
+   "cond": "VS 18 V, 1 nF, 90 to 10 %, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 18.0,
+   "cond": "VS of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 180.0,
+   "max": 400.0,
+   "cond": "both inputs at 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating range of the Y grade",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 120.0,
+   "cond": "SOIC-8",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 22.0,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_high_V": {
+   "min": 2.4,
+   "cond": "25 C; the input switches at 1.4 V typ",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_low_V": {
+   "max": 0.8,
+   "cond": "25 C; the input switches at 1.1 V typ",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_on_uA": {
+   "min": 600.0,
+   "typ": 1400.0,
+   "max": 4500.0,
+   "cond": "both inputs at 3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 75.0,
+   "cond": "SOIC-8; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  }
+ },
+ "notes": [
+  "No undervoltage lockout: below 4.5 V the output follows the input with less and less drive, and the transistor may be left half on.",
+  "The two inputs are independent: no dead time and no interlock in the driver."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "uvlo_falling_V",
+   "reason": "The sheet states no undervoltage lockout."
+  },
+  {
+   "key": "delay_matching_ns",
+   "reason": "The sheet gives no matching of the channels."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

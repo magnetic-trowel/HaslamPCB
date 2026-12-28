@@ -1,0 +1,297 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28089DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28089DR: open-loop push-pull oscillator and driver for the primary side of a push-pull, half-bridge or full-bridge stage, two alternating outputs of 0.5 A source and 1 A sink, dead time and clock by two resistors and a capacitor to 1 MHz, over-current shut-down with retry, SOIC-8 (D0008A).",
+ "family": "UCC28089",
+ "variants": [
+  {
+   "mpn": "UCC28089DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28089D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28089.pdf",
+   "revision": "SLUS623A -- SEPTEMBER 2004 -- REVISED AUGUST 2006",
+   "retrieved": "2026-12-25",
+   "sha256": "52074a2afdb95ddc028e1c49f435f4c9a9fa1ac71e0655a084ee58f8c0260168"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "SYNC",
+   "2": "DIS",
+   "3": "CT",
+   "4": "CS",
+   "5": "GND",
+   "6": "OUTB",
+   "7": "OUTA",
+   "8": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 23 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.5,
+   "max": 14.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1400.0,
+   "max": 2000.0,
+   "cond": "CS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "gate_abs_max_A": {
+   "min": -0.5,
+   "max": 1.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "startup_uA": {
+   "typ": 130.0,
+   "max": 260.0,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 9.5,
+   "typ": 10.5,
+   "max": 11.5,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.4,
+   "typ": 8.0,
+   "max": 8.4,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 2.1,
+   "typ": 2.5,
+   "max": 2.9,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "oscillator_kHz": {
+   "min": 180.0,
+   "typ": 200.0,
+   "max": 220.0,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 650.0,
+   "typ": 725.0,
+   "max": 800.0,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 45.0,
+   "max": 100.0,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "VDD 9 V, RA 110 kohm, RB 182 ohm, CT 220 pF, TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "min": 70.0,
+   "typ": 80.0,
+   "max": 90.0,
+   "cond": "1 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "min": 6.5,
+   "typ": 7.5,
+   "max": 8.5,
+   "cond": "1 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 28.0,
+   "max": 50.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 13.0,
+   "max": 30.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 1/(t_C + t_D), t_C = 0.175*(R_A + R_B)*(C_T + 40 pF) + 20 ns, t_D = 1.37*(R_B + 44 ohm)*(C_T + 14 pF) + 20 ns for R_A of 32 to 300 kohm or C_T of 100 to 300 pF; each output switches at half of it, t_D is about the dead time",
+   "src": "ds",
+   "loc": "p. 7",
+   "method": "text",
+   "check": "computed: 110 kohm, 182 ohm, 220 pF: 194 kHz, the table names 200 kHz",
+   "set_by": "resistor"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.725 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.45 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by two resistors and a capacitor; oscillator_kHz holds the test point of the oscillator, each output switches at half of it."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The recommended conditions name 1 MHz as the largest and no lower end."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Open loop: the part has no feedback."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "Open loop: the turns ratio of the transformer or a second stage sets the output."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Each output is on for half a period less the dead time; the table gives a least duty cycle of 0 % in current limit."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: 0.725 V across the shunt shuts the part down until it has counted at least 56 oscillator cycles."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

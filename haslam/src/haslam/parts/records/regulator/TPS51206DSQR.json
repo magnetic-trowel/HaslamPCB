@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51206DSQR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS51206DSQR: memory termination regulator that sources and sinks 2 A peak, output half of the sensed memory supply, 3.1-6.5 V supply, buffered 10 mA reference output, S3 and S5 power states, one 10 uF ceramic output capacitor, WSON-10 (DSQ0010A).",
+ "family": "TPS51206",
+ "variants": [
+  {
+   "mpn": "TPS51206DSQR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51206.pdf",
+   "revision": "SLUSAH1E - MAY 2011 - REVISED JULY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "c3e923f1b2bcb292e5970354cbde6ad2ed654cc5955887c96e75e92dc5c50875"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "max": 3.5,
+   "cond": "VLDOIN, the power input",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vbias_V": {
+   "min": 3.1,
+   "max": 6.5,
+   "cond": "VDD, the supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 3.6,
+   "cond": "VLDOIN, VTTSNS, VDDQSNS",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vbias_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VDD, S3, S5",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "peak, source and sink; title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tracking_error_mV": {
+   "min": -40.0,
+   "max": 40.0,
+   "cond": "VTT against half of VDDQSNS below 2 A, VDDQSNS 1.4 to 1.8 V, by design; 20 mV to 10 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "cond": "source limit, VDDQSNS 1.8 V, VTT 0.7 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "output overcurrent"
+  },
+  "current_limit_sink_A": {
+   "min": 2.0,
+   "cond": "sink limit, VDDQSNS 1.8 V, VTT 1.1 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 170.0,
+   "cond": "into VDD, S3 and S5 at 5 V, no load, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "standby_uA": {
+   "typ": 80.0,
+   "cond": "into VDD, S3 at 0 V, S5 at 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.67,
+   "typ": 2.9,
+   "max": 3.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "cout_min_uF": {
+   "min": 10.0,
+   "cond": "ceramic, close to VTT",
+   "src": "ds",
+   "loc": "p. 10 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum; the recommended conditions give only TA -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 46.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 2.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 33.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 16.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 0.9,
+   "cond": "half of VDDQSNS 1.2 to 1.8 V",
+   "src": "ds",
+   "loc": "p. 5 VTT output",
+   "method": "computed"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_TT = V_VDDQSNS/2, set inside",
+   "src": "ds",
+   "loc": "p. 5 VTT output",
+   "check": "VDDQSNS 1.5 V: 0.75 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no limit in the sheet; above 2 mohm it asks for a filter at VTTSNS"
+  },
+  {
+   "key": "dropout_mV",
+   "reason": "the sheet has it as a curve only, not digitised"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "a termination regulator: the sheet gives the error against its reference instead, tracking_error_mV"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "a termination regulator: the sheet gives the error against its reference over load instead, tracking_error_mV"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "no figure in the sheet"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "not digitised"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "no curve in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSQ0010A)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "pins": {
+   "1": "VDDQSNS",
+   "2": "VLDOIN",
+   "3": "VTT",
+   "4": "PGND",
+   "5": "VTTSNS",
+   "6": "VTTREF",
+   "7": "S3",
+   "8": "GND",
+   "9": "S5",
+   "10": "VDD",
+   "11": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    -0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "2",
+    -0.95,
+    -0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "3",
+    -0.95,
+    0.0,
+    0.5,
+    0.2
+   ],
+   [
+    "4",
+    -0.95,
+    0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "5",
+    -0.95,
+    0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "6",
+    0.95,
+    0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "7",
+    0.95,
+    0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "8",
+    0.95,
+    0.0,
+    0.5,
+    0.2
+   ],
+   [
+    "9",
+    0.95,
+    -0.4,
+    0.5,
+    0.2
+   ],
+   [
+    "10",
+    0.95,
+    -0.8,
+    0.5,
+    0.2
+   ],
+   [
+    "11",
+    0,
+    0,
+    0.9,
+    1.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 25 DSQ0010A land pattern"
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA19161T/2",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TEA19161T/2: half-bridge LLC controller with high- and low-side gate drivers, regulation of the voltage at the resonant capacitor, low-power and burst mode, 700 V start-up source, made to run with a TEA19162T power factor controller, SO16 (SOT109-1).",
+ "family": "TEA19161T",
+ "variants": [
+  {
+   "mpn": "TEA19161T/2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA19161T.pdf",
+   "revision": "Rev. 2.2",
+   "retrieved": "2026-12-25",
+   "sha256": "492fde8bdab1eb825b11786d9f26831e811057ef3f7d4fe3452bdc9d1ab321ec"
+  }
+ ],
+ "package": {
+  "name": "SO16 (SOT109-1)",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "SUPIC",
+   "2": "SNSFB",
+   "3": "SNSOUT",
+   "4": "GND",
+   "5": "SUPREG",
+   "6": "GATELS",
+   "7": "NC",
+   "8": "SUPHV",
+   "9": "GATEHS",
+   "10": "SUPHS",
+   "11": "HB",
+   "12": "NC",
+   "13": "SNSSET",
+   "14": "SNSCUR",
+   "15": "SNSCAP",
+   "16": "SNSBOOST"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 40"
+ },
+ "params": {
+  "on_time_min_ns": {
+   "typ": 830.0,
+   "cond": "TA 25 C, SUPIC 19.5 V",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 107.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 34 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 36.0,
+   "cond": "SUPIC, continuous",
+   "src": "ds",
+   "loc": "p. 33 ratings"
+  },
+  "high_side_abs_max_V": {
+   "max": 700.0,
+   "cond": "SUPHV, during a mains surge",
+   "src": "ds",
+   "loc": "p. 33 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 33 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "JEDEC board, junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 34 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 18.3,
+   "typ": 19.1,
+   "max": 19.8,
+   "cond": "SUPIC",
+   "src": "ds",
+   "loc": "p. 34 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 12.7,
+   "typ": 13.2,
+   "max": 13.7,
+   "cond": "SUPIC",
+   "src": "ds",
+   "loc": "p. 34 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 5.6,
+   "cond": "100 kHz",
+   "src": "ds",
+   "loc": "p. 34 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 10.6,
+   "typ": 11.0,
+   "max": 11.4,
+   "cond": "SUPREG, 50 mA",
+   "src": "ds",
+   "loc": "p. 34 electrical characteristics"
+  },
+  "overcurrent_sense_V": {
+   "min": 1.35,
+   "typ": 1.5,
+   "max": 1.65,
+   "cond": "SNSCUR, positive level",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 3.36,
+   "typ": 3.5,
+   "max": 3.64,
+   "cond": "SNSOUT",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.34,
+   "cond": "GATEHS and GATELS 4 V above their return",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 2.0,
+   "cond": "GATEHS and GATELS 11 V above their return",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 14.8,
+   "typ": 17.4,
+   "max": 20.0,
+   "cond": "TA 25 C, SUPIC 19.5 V",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "typ": 200.0,
+   "cond": "shortest",
+   "src": "ds",
+   "loc": "p. 38 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 140.0,
+   "max": 150.0,
+   "cond": "TA 25 C, SUPIC 19.5 V",
+   "src": "ds",
+   "loc": "p. 38 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: each switch turns off when the voltage of the resonant capacitor at SNSCAP reaches the level that the feedback sets, so the clock follows the load",
+   "src": "ds",
+   "loc": "p. 37",
+   "method": "text",
+   "check": "The on time runs from 0.83 to 17.4 us; the first page names 500 kHz at most.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "SUPIC runs from the lockout threshold (uvlo_falling_V) up to the rating."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The current measurement at SNSCUR sets it: overcurrent_sense_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

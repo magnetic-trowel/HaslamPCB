@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TEA1713T",
+ "manufacturer": "NXP Semiconductors",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TEA1713T: controller for a boundary-conduction power factor boost and a half-bridge LLC converter, one low-side driver and a high- and low-side driver pair, 630 V start-up source, burst mode, lowest clock of the LLC part by a capacitor and highest by a resistor, SO24 (SOT137-1).",
+ "family": "TEA1713T",
+ "variants": [
+  {
+   "mpn": "TEA1713T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.nxp.com/docs/en/data-sheet/TEA1713T.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "ca8138e1a309e642a7e7814c1014ec1562164aedef98fba289d598fb264e56e5"
+  }
+ ],
+ "package": {
+  "name": "SO24 (SOT137-1)",
+  "body_mm": [
+   15.4,
+   7.5,
+   2.65
+  ],
+  "pins": {
+   "1": "COMPPFC",
+   "2": "SNSMAINS",
+   "3": "SNSAUXPFC",
+   "4": "SNSCURPFC",
+   "5": "SNSOUT",
+   "6": "SUPIC",
+   "7": "GATEPFC",
+   "8": "PGND",
+   "9": "SUPREG",
+   "10": "GATELS",
+   "11": "NC",
+   "12": "SUPHV",
+   "13": "GATEHS",
+   "14": "SUPHS",
+   "15": "HB",
+   "16": "NC",
+   "17": "SNSCURHBC",
+   "18": "SGND",
+   "19": "CFMIN",
+   "20": "RFMAX",
+   "21": "SNSFB",
+   "22": "SSHBC/EN",
+   "23": "RCPROT",
+   "24": "SNSBOOST"
+  },
+  "src": "ds",
+  "loc": "pins from p. 4, body p. 41"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 40.0,
+   "typ": 44.0,
+   "max": 48.0,
+   "cond": "lowest frequency of the LLC part, 390 pF at CFMIN",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 90.0,
+   "cond": "JEDEC single-layer board",
+   "src": "ds",
+   "loc": "p. 33 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.4,
+   "max": 38.0,
+   "cond": "SUPIC, continuous",
+   "src": "ds",
+   "loc": "p. 32 ratings"
+  },
+  "high_side_abs_max_V": {
+   "min": -0.4,
+   "max": 570.0,
+   "cond": "SUPHS, DC",
+   "src": "ds",
+   "loc": "p. 32 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 32 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 21.0,
+   "typ": 22.0,
+   "max": 23.0,
+   "cond": "SUPIC, high-voltage supply present",
+   "src": "ds",
+   "loc": "p. 33 electrical characteristics"
+  },
+  "supply_start_V": {
+   "min": 16.1,
+   "typ": 17.0,
+   "max": 17.9,
+   "cond": "SUPIC, no high-voltage supply",
+   "src": "ds",
+   "loc": "p. 33 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 14.2,
+   "typ": 15.0,
+   "max": 15.8,
+   "cond": "SUPIC",
+   "src": "ds",
+   "loc": "p. 34 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 3.0,
+   "cond": "driver pins open",
+   "src": "ds",
+   "loc": "p. 34 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 3.4,
+   "typ": 3.5,
+   "max": 3.6,
+   "cond": "SNSOUT",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 150.0,
+   "max": 160.0,
+   "cond": "TA 25 C, SUPIC 20 V, SUPHV above 40 V",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_source_current_A": {
+   "typ": 0.5,
+   "cond": "GATEPFC at 2 V",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_sink_current_A": {
+   "typ": 0.7,
+   "cond": "GATEPFC at 2 V",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_clock_max_kHz": {
+   "min": 100.0,
+   "typ": 125.0,
+   "max": 150.0,
+   "cond": "TA 25 C, SUPIC 20 V, SUPHV above 40 V",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_reference_V": {
+   "min": 2.475,
+   "typ": 2.5,
+   "max": 2.525,
+   "cond": "SNSBOOST",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_off_time_min_ns": {
+   "typ": 1400.0,
+   "cond": "TA 25 C, SUPIC 20 V, SUPHV above 40 V",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_on_time_max_us": {
+   "min": 29.0,
+   "typ": 44.0,
+   "max": 59.0,
+   "cond": "SNSMAINS 0.97 V",
+   "src": "ds",
+   "loc": "p. 35 electrical characteristics"
+  },
+  "pfc_sense_threshold_mV": {
+   "min": 490.0,
+   "typ": 520.0,
+   "max": 550.0,
+   "cond": "SNSCURPFC, 50 mV/us",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "pfc_blanking_ns": {
+   "min": 250.0,
+   "typ": 310.0,
+   "max": 370.0,
+   "cond": "TA 25 C, SUPIC 20 V, SUPHV above 40 V",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "pfc_ovp_threshold_V": {
+   "min": 2.59,
+   "typ": 2.63,
+   "max": 2.67,
+   "cond": "SNSBOOST",
+   "src": "ds",
+   "loc": "p. 36 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 0.31,
+   "cond": "GATEHS and GATELS 4 V above their return",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 1.9,
+   "cond": "GATEHS and GATELS 11 V above their return",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "typ": 37.0,
+   "cond": "SUPHS 11 V above HB",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "dead_time_ns": {
+   "max": 160.0,
+   "cond": "shortest",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "clock_limit_kHz": {
+   "min": 500.0,
+   "typ": 670.0,
+   "cond": "20 pF at CFMIN",
+   "src": "ds",
+   "loc": "p. 37 electrical characteristics"
+  },
+  "llc_sense_threshold_V": {
+   "min": 0.45,
+   "typ": 0.5,
+   "max": 0.55,
+   "cond": "SNSCURHBC, positive level, regulation",
+   "src": "ds",
+   "loc": "p. 38 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Lowest LLC frequency by the capacitor from CFMIN to ground, 390 pF gives 44 kHz; highest by the resistor from RFMAX to ground; the feedback current moves the clock between them",
+   "src": "ds",
+   "loc": "p. 37",
+   "method": "text",
+   "check": "Points of the table: 390 pF 44 kHz, 20 pF 670 kHz (the limit).",
+   "set_by": "capacitor"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the range of the limiting values is given (tj_abs_max_C)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The LLC part gets its feedback through an optocoupler; the reference of the PFC part is pfc_reference_V."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "vin_V",
+   "reason": "SUPIC runs from the lockout threshold (uvlo_falling_V) up to the rating."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the operating current is given (supply_mA)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The table gives the lowest frequency with 390 pF and the upper limit (clock_limit_kHz)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The LLC part switches at 50 % duty cycle; the sheet gives no shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sense resistors set it: pfc_sense_threshold_mV and llc_sense_threshold_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

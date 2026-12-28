@@ -1,0 +1,317 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3488MMX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3488MMX: 2.97-40 V input low-side N-channel controller for step-up, SEPIC and flyback converters, 100 kHz to 1 MHz, 1.26 V reference, peak current mode control with a sense resistor, VSSOP-8 (DGK0008A).",
+ "family": "LM3488",
+ "variants": [
+  {
+   "mpn": "LM3488MMX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3488.pdf",
+   "revision": "SNVS089P - JULY 2000 - REVISED SEPTEMBER 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "866c1093f50a00cd27cab7842bb4e23278aeb86566e8a4d7f223786ea59dac31"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.97,
+   "max": 40.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 1000.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "reference_V": {
+   "min": 1.24,
+   "typ": 1.26,
+   "max": 1.28,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.85,
+   "max": 2.97,
+   "cond": "threshold, direction not stated; limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 360.0,
+   "typ": 400.0,
+   "max": 430.0,
+   "cond": "RFA 40 kohm, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_pullup_ohm": {
+   "typ": 16.0,
+   "cond": "0.2 A, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 4.5,
+   "cond": "0.2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_drive_V": {
+   "typ": 7.2,
+   "cond": "VIN 7.2 V and above; it follows a lower VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "gate_peak_A": {
+   "max": 1.0,
+   "cond": "driver output, below 10 us, absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 230.0,
+   "typ": 325.0,
+   "max": 550.0,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 2700.0,
+   "max": 3000.0,
+   "cond": "switching, limit over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "cond": "FA/SYNC/SD at 5 V, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 125.0,
+   "typ": 156.0,
+   "max": 190.0,
+   "cond": "VIN 5 V, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "short_circuit_threshold_mV": {
+   "min": 250.0,
+   "typ": 343.0,
+   "max": 415.0,
+   "cond": "VIN 5 V, limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 365.0,
+   "typ": 800.0,
+   "max": 1265.0,
+   "cond": "limits over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 151.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 85.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 84.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "A resistor from FA/SYNC/SD to ground sets the oscillator, 100 kHz to 1 MHz; the sheet gives the relation in a curve only, no formula",
+   "src": "ds",
+   "loc": "p. 15 frequency adjust",
+   "set_by": "resistor",
+   "check": "R_FA 40 kohm: 400 kHz typ, table on p. 5"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.26 V*(1 + R_F1/R_F2) (R_F1 from V_OUT to FB, R_F2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 21 eq. 14",
+   "check": "V_OUT 5 V with R_F2 20 kohm: R_F1 = 59.37 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak current at the V_SENSE threshold: V_SENSE/R_SEN, 156 mV typ, less the internal compensation ramp of 92 mV typ over a full period",
+   "src": "ds",
+   "loc": "p. 5 current sense threshold",
+   "check": "25 mohm: 6.2 A at a short on time (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VSSOP-8 (DGK0008A)",
+  "body_mm": [
+   3,
+   3,
+   1.1
+  ],
+  "pins": {
+   "1": "ISEN",
+   "2": "COMP",
+   "3": "FB",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "DR",
+   "7": "FA/SYNC/SD",
+   "8": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 39 DGK0008A land pattern"
+ }
+}

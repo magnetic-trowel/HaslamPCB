@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CAT811LTBI-GT3",
+ "manufacturer": "onsemi",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "CAT811LTBI-GT3: Reset chip for one supply, 4.63 V, push-pull, active low, 240 ms, manual reset, SOT-143-4 (CASE 527AF).",
+ "family": "CAT811",
+ "variants": [
+  {
+   "mpn": "CAT811LTBI-GT3",
+   "note": "this record"
+  },
+  {
+   "mpn": "CAT811TTBI-GT3",
+   "note": "own record"
+  },
+  {
+   "mpn": "CAT811STBI-GT3",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/cat811-d.pdf",
+   "revision": "Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "3fe7a2320df29fb34a92e69d60c8a3f7c33e9ca43904e9918c9eccfdbb81f745"
+  }
+ ],
+ "package": {
+  "name": "SOT-143-4 (CASE 527AF)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.22
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "MR",
+   "4": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 9 CASE 527AF"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.5,
+   "max": 4.75,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.81,
+   "cond": "the limits of the threshold from its typical 4.63 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 reset threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 240.0,
+   "max": 400.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "valid_output_V": {
+   "max": 1.0,
+   "cond": "text: below 1.0 V the state of the output needs a pull-down resistor",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "3.2 mA, supply at the lowest threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "-40 to 85 C ambient; from 1.0 V at 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum, any pin",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_A": {
+   "typ": 8e-06,
+   "max": 2e-05,
+   "cond": "supply below 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2e-05,
+   "cond": "supply below 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "glitch_us": {
+   "typ": 4.0,
+   "cond": "text: a shorter dip gives no reset as a rule",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
+  },
+  "glitch_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold, text",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
+  },
+  "tempco_ppm_C": {
+   "typ": 30.0,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "mr_pulse_ns": {
+   "min": 10000.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "mr_pullup_kohm": {
+   "min": 10.0,
+   "typ": 20.0,
+   "max": 75.0,
+   "cond": "to the supply",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_25C_V": {
+   "min": 4.56,
+   "typ": 4.63,
+   "max": 4.7,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "mr_low_V": {
+   "max": 0.8,
+   "cond": "supply above the highest threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "mr_high_V": {
+   "min": 2.3,
+   "cond": "supply above the highest threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "gaps": [
+  {
+   "key": "hysteresis_mV",
+   "reason": "The sheet names no hysteresis."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power dissipation of 320 mW and its derating of 4 mW/C, no thermal resistance."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 7 draws the types Z and M only; the text gives one point, glitch_us."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives the outline, no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

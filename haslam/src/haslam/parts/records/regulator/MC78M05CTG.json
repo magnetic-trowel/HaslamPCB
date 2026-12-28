@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MC78M05CTG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MC78M05CTG: 500 mA bipolar regulator with 2 V dropout, 5 V fixed output, TO-220-3 (case 221AB).",
+ "family": "MC78M00",
+ "variants": [
+  {
+   "mpn": "MC78M05CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78M05CTG",
+   "note": "this record"
+  },
+  {
+   "mpn": "MC78M08CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78M09CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78M12CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78M12CTG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78M15CDTRKG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MC78M18CDTRKG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/mc78m00-d.pdf",
+   "revision": "November, 2021 - Rev. 29",
+   "retrieved": "2026-12-25",
+   "sha256": "7afd936f4b426162ba2e621a184e81624a7cd2b981f401af815e7cce23723479"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "input voltage, parts of 5 to 18 V",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "with adequate heatsinking",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "typ": 0.7,
+   "cond": "peak output current, TJ 25 C; the same in every table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.35,
+   "cond": "TJ 25 C, VIN 35 V; the same in every table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "vin_V": {
+   "min": 7.0,
+   "max": 20.0,
+   "cond": "input range of the output voltage row",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.75,
+   "max": 5.25,
+   "cond": "5 mA to 350 mA, over the operating temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1667,
+   "max": 2.778,
+   "cond": "200 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3.0/50 mV; times 1/18"
+  },
+  "load_regulation_mV_A": {
+   "typ": 40.4,
+   "max": 202.0,
+   "cond": "5 to 500 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /20/100 mV; times 1/0.495"
+  },
+  "quiescent_uA": {
+   "typ": 3200.0,
+   "max": 6000.0,
+   "cond": "TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 40.0,
+   "cond": "rms, 10 Hz to 100 kHz, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 70.0,
+   "cond": "junction to air",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "range of the electrical tables, C grade; 150 C is the maximum rating",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "min": 62.0,
+   "typ": 80.0,
+   "cond": "300 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 120.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 2000.0,
+   "cond": "TJ 25 C; at the general test current of the table",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.35,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     1350.0
+    ],
+    [
+     0.1,
+     1580.0
+    ],
+    [
+     0.5,
+     1860.0
+    ]
+   ],
+   "cond": "25 C, output 100 mV low; one point from each of the three curves over temperature",
+   "src": "ds",
+   "loc": "p. 8 Figure 5 dropout voltage versus junction temperature",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 30 mV",
+   "same_as": "MC78M05CDTRKG"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     3140.0
+    ],
+    [
+     0.4,
+     3120.0
+    ]
+   ],
+   "cond": "TJ 25 C, 5 V across the part",
+   "src": "ds",
+   "loc": "p. 8 Figure 9 bias current versus output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 50 uA",
+   "same_as": "MC78M05CDTRKG"
+  }
+ },
+ "package": {
+  "name": "TO-220-3 (case 221AB)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12",
+  "body_mm": [
+   15.12,
+   9.97,
+   4.82
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "the sheet says no external components are required (p. 1)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet says nothing about it"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "Figure 6 (p. 8) shows two curves that carry the same label; not digitized"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP171AMX330325TCG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP171AMX330325TCG: 80 mA low-dropout regulator with enable and a 50 nA low-power mode for loads to 5 mA, 3.3 V fixed output, 1.7-5.5 V input, XDFN-4 (1.2 x 1.2 mm, case 711BC).",
+ "family": "NCP171",
+ "variants": [
+  {
+   "mpn": "NCP171AMX080075TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP171AMX120100TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP171AMX180175TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP171AMX250245TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP171AMX280275TCG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP171AMX330325TCG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP171AMX330310TCG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp171-d.pdf",
+   "revision": "October, 2022 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "0d6acc3b79b09ba484181d19b5fa82f4b9abfaf7db5fe1c453cf0eba90d487f3"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.7,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.201,
+   "typ": 3.3,
+   "max": 3.399,
+   "cond": "active mode, 0 to 80 mA, TJ -40 to 85 C; 2 % at 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±3% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.08,
+   "cond": "active mode; 5 mA in low-power mode",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 5.882,
+   "cond": "active mode, 1 mA, VIN from VOUT + 0.5 V and at least 1.7 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ mV; times 1/(5.5-(V+0.5 if V>1.2 else 1.7))"
+  },
+  "load_regulation_mV_A": {
+   "typ": 126.6,
+   "cond": "active mode, 1 to 80 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /10/ mV; times 1000/79"
+  },
+  "current_limit_A": {
+   "min": 0.14,
+   "typ": 0.17,
+   "cond": "active mode, output at 90 %; 9 mA min, 15 mA typ in low-power mode",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 95.0,
+   "cond": "active mode",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.03,
+   "cond": "enable at 0.4 V or less, VIN 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 54.0,
+   "cond": "rms, 10 Hz to 100 kHz, active mode, VOUT 0.8 V, 80 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "XDFN4, 800 mm2 of 2 oz copper, simulated",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "tj_abs_max_C": {
+   "max": 85.0,
+   "cond": "maximum rating",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "cout_max_uF": {
+   "max": 4.7,
+   "cond": "largest output capacitor for stable operation",
+   "src": "ds",
+   "loc": "p. 6 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "active mode, 10 mA, VIN = VOUT + 1 V and at least 2 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 41.0,
+   "max": 55.0,
+   "cond": "active mode, output 3 % low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.08,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     55.0
+    ],
+    [
+     0.001,
+     120.0
+    ],
+    [
+     0.01,
+     190.0
+    ],
+    [
+     0.08,
+     420.0
+    ]
+   ],
+   "cond": "active mode",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table; p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP171AMX080075TCG"
+  }
+ },
+ "notes": [
+  "The ECO pin selects the mode: at the output voltage the part is active, at ground it is in the low-power mode with the lower output voltage.",
+  "In low-power mode the output is 50 mV lower."
+ ],
+ "package": {
+  "name": "XDFN-4 (1.2 x 1.2 mm, case 711BC)",
+  "pins": {
+   "1": "ECO",
+   "2": "OUT",
+   "3": "IN",
+   "4": "EN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 21",
+  "body_mm": [
+   1.2,
+   1.2,
+   0.45
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "1 uF ceramic is called sufficient; no lower limit is stated (p. 6)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no limit is stated; a high ESR may cause oscillation (p. 6)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

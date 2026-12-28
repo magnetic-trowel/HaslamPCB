@@ -1,0 +1,743 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ADP150AUJZ-3.3-R7",
+ "manufacturer": "Analog Devices",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "ADP150AUJZ-3.3-R7: 150 mA ultralow-noise CMOS low-dropout regulator with enable, 3.3 V fixed output, 2.2-5.5 V input, 9 uVrms noise, SOT-23-5 (TSOT, UJ-5).",
+ "family": "ADP150",
+ "variants": [
+  {
+   "mpn": "ADP150AUJZ-1.8-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP150AUJZ-2.5-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP150AUJZ-2.8-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP150AUJZ-3.0-R7",
+   "note": "own record"
+  },
+  {
+   "mpn": "ADP150AUJZ-3.3-R7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0e49bcfafe314c0694ab389c1d8230f7.pdf?productCode=C29149",
+   "revision": "Rev. 0",
+   "retrieved": "2026-12-25",
+   "sha256": "f2c55d0a2ee4a5fba0b941eaacbf3613e03eb41ffec595f849b0e9be7a1e9aa0",
+   "note": "copy of the maker's sheet kept by LCSC under C29149"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.2175,
+   "typ": 3.3,
+   "max": 3.3495,
+   "cond": "0.1 to 150 mA, VIN from VOUT + 0.4 V to 5.5 V, TJ -40 to 125 C; 1 % either way at 10 mA and 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2.5%,+1.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "maximum output current",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.19,
+   "typ": 0.26,
+   "max": 0.4,
+   "cond": "output 10 % low, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 1.0,
+   "cond": "EN low; typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "max": 1.65,
+   "cond": "TJ -40 to 125 C, magnitude",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //0.05 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 99.0,
+   "max": 247.5,
+   "cond": "0.1 to 150 mA; typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.003/0.0075 %/mA; times 10000*V"
+  },
+  "uvlo_rising_V": {
+   "max": 1.96,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "EN",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 9.0,
+   "cond": "rms, 10 Hz to 100 kHz, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "cond": "over the full range of operating conditions, TA -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 200.0,
+   "cond": "input and output capacitor",
+   "src": "ds",
+   "loc": "p. 4 output capacitor"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 170.0,
+   "cond": "4-layer board",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "quiescent_uA": {
+   "typ": 10.0,
+   "max": 22.0,
+   "cond": "typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 105.0,
+   "max": 160.0,
+   "cond": "typ 25 C, max TJ -40 to 125 C; for outputs above 2.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "10 mA, VIN = VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 10000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     22.0
+    ],
+    [
+     0.0001,
+     40.0
+    ],
+    [
+     0.01,
+     100.0
+    ],
+    [
+     0.15,
+     320.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP150AUJZ-1.8-R7"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     35.0
+    ],
+    [
+     0.15,
+     160.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C; for outputs above 2.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP150AUJZ-1.8-R7"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.0001,
+     20.0
+    ],
+    [
+     0.01,
+     60.0
+    ],
+    [
+     0.15,
+     220.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP150AUJZ-1.8-R7"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     24.0
+    ],
+    [
+     0.0001445,
+     25.76
+    ],
+    [
+     0.0001995,
+     27.3
+    ],
+    [
+     0.0002754,
+     28.84
+    ],
+    [
+     0.0003802,
+     30.38
+    ],
+    [
+     0.0005012,
+     31.7
+    ],
+    [
+     0.000631,
+     32.8
+    ],
+    [
+     0.001,
+     35.0
+    ],
+    [
+     0.001259,
+     38.0
+    ],
+    [
+     0.00166,
+     41.6
+    ],
+    [
+     0.002291,
+     45.8
+    ],
+    [
+     0.00302,
+     49.4
+    ],
+    [
+     0.003981,
+     53.0
+    ],
+    [
+     0.005248,
+     56.6
+    ],
+    [
+     0.007244,
+     60.8
+    ],
+    [
+     0.01,
+     65.0
+    ],
+    [
+     0.01147,
+     70.0
+    ],
+    [
+     0.01316,
+     75.0
+    ],
+    [
+     0.0151,
+     80.0
+    ],
+    [
+     0.0178,
+     86.0
+    ],
+    [
+     0.0228,
+     95.0
+    ],
+    [
+     0.03,
+     105.0
+    ],
+    [
+     0.03525,
+     115.0
+    ],
+    [
+     0.04141,
+     125.0
+    ],
+    [
+     0.0519,
+     139.0
+    ],
+    [
+     0.06,
+     148.0
+    ],
+    [
+     0.07303,
+     162.6
+    ],
+    [
+     0.08546,
+     174.3
+    ],
+    [
+     0.1,
+     186.0
+    ],
+    [
+     0.1236,
+     209.5
+    ],
+    [
+     0.15,
+     231.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, VIN 3.7 V",
+   "src": "ds",
+   "loc": "p. 7 Figure 9 ground current vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 4 uA",
+   "same_as": "ADP150AUJZ-1.8-R7"
+  },
+  "dropout_table_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.01,
+     10.0
+    ],
+    [
+     0.15,
+     105.0
+    ]
+   ],
+   "cond": "typ 25 C, max TJ -40 to 125 C; for outputs above 2.2 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.001,
+     4.7
+    ],
+    [
+     0.001353,
+     4.92
+    ],
+    [
+     0.00178,
+     5.12
+    ],
+    [
+     0.002343,
+     5.32
+    ],
+    [
+     0.003,
+     5.5
+    ],
+    [
+     0.003944,
+     6.068
+    ],
+    [
+     0.005329,
+     6.693
+    ],
+    [
+     0.007401,
+     7.375
+    ],
+    [
+     0.01,
+     8.0
+    ],
+    [
+     0.01113,
+     8.692
+    ],
+    [
+     0.01238,
+     9.385
+    ],
+    [
+     0.01377,
+     10.08
+    ],
+    [
+     0.01573,
+     10.94
+    ],
+    [
+     0.02,
+     12.5
+    ],
+    [
+     0.02352,
+     14.1
+    ],
+    [
+     0.02621,
+     15.17
+    ],
+    [
+     0.03,
+     16.5
+    ],
+    [
+     0.03664,
+     19.36
+    ],
+    [
+     0.0428,
+     21.58
+    ],
+    [
+     0.05,
+     23.8
+    ],
+    [
+     0.05876,
+     27.5
+    ],
+    [
+     0.07,
+     31.5
+    ],
+    [
+     0.07829,
+     36.61
+    ],
+    [
+     0.08879,
+     42.37
+    ],
+    [
+     0.1,
+     47.8
+    ],
+    [
+     0.1173,
+     56.73
+    ],
+    [
+     0.1324,
+     63.71
+    ],
+    [
+     0.15,
+     71.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V; the axis is labelled mA",
+   "src": "ds",
+   "loc": "p. 8 Figure 12 dropout voltage vs load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1 mV"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10000.0,
+     70.0
+    ],
+    [
+     100000.0,
+     55.0
+    ]
+   ],
+   "cond": "10 mA, VIN = VOUT + 0.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "ADP150AUJZ-1.8-R7"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     61.0
+    ],
+    [
+     100.0,
+     60.7
+    ],
+    [
+     393.8,
+     61.3
+    ],
+    [
+     1000.0,
+     61.7
+    ],
+    [
+     3000.0,
+     61.7
+    ],
+    [
+     10000.0,
+     60.5
+    ],
+    [
+     15520.0,
+     58.3
+    ],
+    [
+     22800.0,
+     56.38
+    ],
+    [
+     30000.0,
+     55.0
+    ],
+    [
+     39440.0,
+     53.86
+    ],
+    [
+     64540.0,
+     51.82
+    ],
+    [
+     100000.0,
+     50.0
+    ],
+    [
+     200000.0,
+     48.0
+    ],
+    [
+     250500.0,
+     46.06
+    ],
+    [
+     300000.0,
+     44.5
+    ],
+    [
+     360000.0,
+     42.54
+    ],
+    [
+     500000.0,
+     39.0
+    ],
+    [
+     726200.0,
+     36.85
+    ],
+    [
+     1000000.0,
+     35.0
+    ],
+    [
+     1452000.0,
+     36.62
+    ],
+    [
+     2000000.0,
+     38.0
+    ],
+    [
+     2426000.0,
+     41.81
+    ],
+    [
+     3000000.0,
+     46.0
+    ],
+    [
+     3355000.0,
+     49.55
+    ],
+    [
+     3800000.0,
+     53.5
+    ],
+    [
+     4493000.0,
+     49.95
+    ],
+    [
+     5214000.0,
+     46.8
+    ],
+    [
+     5939000.0,
+     44.04
+    ],
+    [
+     6765000.0,
+     41.28
+    ],
+    [
+     8302000.0,
+     36.94
+    ],
+    [
+     10000000.0,
+     33.0
+    ]
+   ],
+   "cond": "VIN 3.8 V, 150 mA, 1 uF in and out, 50 mV of ripple",
+   "src": "ds",
+   "loc": "p. 9 Figure 17 power supply rejection ratio vs frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (TSOT, UJ-5)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 18",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ]
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "figure",
+   "keys": [
+    "dropout_mV",
+    "dropout_vs_current"
+   ],
+   "says": "The table on p. 3 gives 105 mV typical at 150 mA, Figure 12 on p. 8 shows about 71 mV there.",
+   "used": "both, as printed: dropout_mV holds the table, the curve the figure"
+  }
+ ],
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.0001: table 20, figure 24; 0.01: table 60, figure 65; 0.15: table 220, figure 231. The figure curve is used between them.",
+  "dropout_vs_current: table points against the figure (dropout_mV at iout_A) 0.01: table 10, figure 8; 0.15: table 105, figure 71. The figure curve is used between them.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 10000: table 70, figure 60.5; 100000: table 55, figure 50. The figure curve is used between them."
+ ]
+}

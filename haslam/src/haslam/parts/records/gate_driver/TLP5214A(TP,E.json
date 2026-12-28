@@ -1,0 +1,377 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP5214A(TP,E",
+ "manufacturer": "Toshiba",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "TLP5214A(TP,E: isolated single 4 A gate driver with a light-emitting diode as input, desaturation detection, soft turn-off, fault feedback and Miller clamp, 11.6 V lockout, 5 kV rms, SOIC-16W.",
+ "family": "Toshiba TLP5214A, optocoupled gate driver with desaturation detection",
+ "variants": [
+  {
+   "mpn": "TLP5214A(TP,E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/eb44286de4f47df73092f4556c8da6cf.pdf?productCode=C396025",
+   "revision": "2017-03-09",
+   "retrieved": "2026-12-25",
+   "sha256": "8694a90d2ae20d79ff99b9d14754051edea368c756fff5d1bb97ed745121b97e",
+   "note": "copy of the maker's sheet kept by LCSC under C396025"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16W",
+  "body_mm": [
+   10.3,
+   7.5,
+   2.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -4.75,
+    -4.445,
+    1.3,
+    0.8
+   ],
+   [
+    "2",
+    -4.75,
+    -3.175,
+    1.3,
+    0.8
+   ],
+   [
+    "3",
+    -4.75,
+    -1.905,
+    1.3,
+    0.8
+   ],
+   [
+    "4",
+    -4.75,
+    -0.635,
+    1.3,
+    0.8
+   ],
+   [
+    "5",
+    -4.75,
+    0.635,
+    1.3,
+    0.8
+   ],
+   [
+    "6",
+    -4.75,
+    1.905,
+    1.3,
+    0.8
+   ],
+   [
+    "7",
+    -4.75,
+    3.175,
+    1.3,
+    0.8
+   ],
+   [
+    "8",
+    -4.75,
+    4.445,
+    1.3,
+    0.8
+   ],
+   [
+    "9",
+    4.75,
+    4.445,
+    1.3,
+    0.8
+   ],
+   [
+    "10",
+    4.75,
+    3.175,
+    1.3,
+    0.8
+   ],
+   [
+    "11",
+    4.75,
+    1.905,
+    1.3,
+    0.8
+   ],
+   [
+    "12",
+    4.75,
+    0.635,
+    1.3,
+    0.8
+   ],
+   [
+    "13",
+    4.75,
+    -0.635,
+    1.3,
+    0.8
+   ],
+   [
+    "14",
+    4.75,
+    -1.905,
+    1.3,
+    0.8
+   ],
+   [
+    "15",
+    4.75,
+    -3.175,
+    1.3,
+    0.8
+   ],
+   [
+    "16",
+    4.75,
+    -4.445,
+    1.3,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "VS",
+   "2": "VCC1",
+   "3": "FAULT*",
+   "4": "VS",
+   "5": "CATHODE",
+   "6": "ANODE",
+   "7": "ANODE",
+   "8": "CATHODE",
+   "9": "VEE",
+   "10": "VCLAMP",
+   "11": "VOUT",
+   "12": "VEE",
+   "13": "VCC2",
+   "14": "DESAT",
+   "15": "VLED",
+   "16": "VE"
+  },
+  "src": "ds",
+  "loc": "p. 1 outline 11-10M1 and greatest height; p. 17 land pattern: rows 9.5 mm apart, pads 0.8 x 1.3 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin configuration",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 15.0,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.5,
+   "typ": 11.6,
+   "max": 13.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.2,
+   "typ": 10.3,
+   "max": 11.1,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 1.2,
+   "typ": 4.0,
+   "cond": "peak, 4 V of drop at the high and 2.5 V at the low level; 3 A or more at 7 V of drop",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 1.2,
+   "typ": 3.5,
+   "cond": "peak, 4 V of drop at the high and 2.5 V at the low level; 3 A or more at 7 V of drop",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1,
+   "max": 3,
+   "cond": "drop from the supply of 0.1 V typ and 0.3 V max at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics",
+   "method": "computed"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "drop at 100 mA over the current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 50.0,
+   "typ": 85.0,
+   "max": 150.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 50.0,
+   "typ": 90.0,
+   "max": 150.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 32.0,
+   "cond": "30 V supply, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 18.0,
+   "cond": "30 V supply, 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 25.0,
+   "cond": "load of the switching times, behind 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 30.0,
+   "cond": "output supply of the switching times",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2400.0,
+   "max": 3800.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 35.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_current_mA": {
+   "min": 7.5,
+   "max": 10.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 0.8,
+   "max": 6.0,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.4,
+   "max": 1.7,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 35.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 5.0,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "input_supply_V": {
+   "min": 3.3,
+   "max": 5.5,
+   "cond": "VCC1, supply of the fault output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "desat_threshold_V": {
+   "min": 5.9,
+   "typ": 6.5,
+   "max": 7.5,
+   "cond": "DESAT to VE",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "desat_blanking_ns": {
+   "typ": 1100.0,
+   "cond": "leading edge",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "clamp_threshold_V": {
+   "typ": 2.5,
+   "cond": "Miller clamp pin to VEE",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clamp_current_A": {
+   "min": 0.56,
+   "typ": 1.8,
+   "cond": "Miller clamp, 2.5 V of drop",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 8.0,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The gate resistor of the switching times is in series with the output, so the delays hold for the gate, not for the pin alone.",
+  "VCC1 supplies the fault output only; the drive input is a diode with two anode pins (6, 7) and two cathode pins (5, 8). VEE is on pins 9 and 12."
+ ],
+ "gaps": [
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating ambient range of -40 to 110 C and no junction temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

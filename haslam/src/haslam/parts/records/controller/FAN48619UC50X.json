@@ -1,0 +1,267 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN48619UC50X",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN48619UC50X: 2.7 to 4.5 V input, 5.0 V fixed output synchronous boost, 1 A, 63/52 mohm switches, 2.3 MHz, pass-through mode, WLCSP-9.",
+ "family": "FAN48619",
+ "variants": [
+  {
+   "mpn": "FAN48619UC50X",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan48619-d.pdf",
+   "revision": "Rev. 3",
+   "retrieved": "2026-12-24",
+   "sha256": "b5dcb1c13211ddd040385958c530f913b5918064409e16f5a186e4ef54a1b8a4",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-9, 0.4 mm pitch",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 11",
+  "body_mm": [
+   1.215,
+   1.215,
+   0.62
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.4,
+    -0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "A2",
+    0.0,
+    -0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "A3",
+    0.4,
+    -0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "B1",
+    -0.4,
+    0.0,
+    0.215,
+    0.215
+   ],
+   [
+    "B2",
+    0.0,
+    0.0,
+    0.215,
+    0.215
+   ],
+   [
+    "B3",
+    0.4,
+    0.0,
+    0.215,
+    0.215
+   ],
+   [
+    "C1",
+    -0.4,
+    0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "C2",
+    0.0,
+    0.4,
+    0.215,
+    0.215
+   ],
+   [
+    "C3",
+    0.4,
+    0.4,
+    0.215,
+    0.215
+   ]
+  ],
+  "pins": {
+   "A1": "VOUT",
+   "A2": "VOUT",
+   "A3": "VIN",
+   "B1": "SW",
+   "B2": "SW",
+   "B3": "EN",
+   "C1": "PGND",
+   "C2": "PGND",
+   "C3": "AGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 4.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 101.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 95.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "pass_through_uA": {
+   "typ": 3.5,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.2,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.15,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.05,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 1800.0,
+   "typ": 2300.0,
+   "max": 2800.0,
+   "cond": "300 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_us": {
+   "typ": 425.0,
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_mohm": {
+   "typ": 63.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "rectifier_mohm": {
+   "typ": 52.0,
+   "cond": "Ta 25 C, VIN 3.6 V, VOUT 5.0 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -1.0,
+   "max": 8.0,
+   "cond": "SW, 10 ns, 3 MHz",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.3 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V fixed",
+   "src": "ds",
+   "loc": "p. 2",
+   "check": "Other voltages are other order codes."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Fixed output voltage, 5.0 V within 2 % (p. 5)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "A valley current limit is described (p. 9), without a value."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

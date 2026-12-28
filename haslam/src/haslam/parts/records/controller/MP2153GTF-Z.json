@@ -1,0 +1,315 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2153GTF-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP2153GTF-Z: 2.5 to 5.5 V input, 3 A synchronous buck, 65/35 mohm switches, 1.1 MHz, constant on-time control with internal compensation, 100 % duty, 25 uA quiescent current, output discharge, overvoltage protection, SOT563.",
+ "family": "MP2153 (adjustable, 1.2, 1.5, 1.8, 2.5, 3.3 V)",
+ "variants": [
+  {
+   "mpn": "MP2153GTF-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/59d2/A700000013716434.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "a42e9986b1ffa54faf1fb455ccf2150efa8df35ec39efc52fc1f9505c3fb1c2a",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "SOT563",
+  "body_mm": [
+   1.6,
+   1.2,
+   0.6
+  ],
+  "lands_mm": [
+   [
+    1,
+    -0.7,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    2,
+    -0.7,
+    -0.0,
+    0.6,
+    0.25
+   ],
+   [
+    3,
+    -0.7,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    4,
+    0.7,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    5,
+    0.7,
+    -0.0,
+    0.6,
+    0.25
+   ],
+   [
+    6,
+    0.7,
+    -0.5,
+    0.6,
+    0.25
+   ]
+  ],
+  "loc": "p. 20: nominal body, greatest height; \"Recommended Land Pattern\": pads 0.60 x 0.25, rows 1.40 apart, 0.50 pitch. Pins from p. 3",
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "EN",
+   "5": "FB",
+   "6": "OUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 130.0,
+   "cond": "SOT563, 4-layer board (JESD51-7), 80 on the evaluation board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 60.0,
+   "cond": "SOT563, 4-layer board (JESD51-7), 50 on the evaluation board; face not stated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.3,
+   "max": 2.45,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.2,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.591,
+   "typ": 0.6,
+   "max": 0.609,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 65.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 35.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "max": 6.0,
+   "cond": "upper switch, peak",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "current_limit_valley_A": {
+   "typ": 3.5,
+   "cond": "lower switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "typ": 1100.0,
+   "cond": "VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_ns": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "VIN 3.6 V, VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 0.5,
+   "cond": "VOUT from 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_discharge_ohm": {
+   "typ": 200.0,
+   "cond": "VEN 0, VOUT 1.2 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "quiescent_uA": {
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "VFB 0.63 V, VIN 5 V, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 3.6 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vin_ovp_V": {
+   "typ": 6.1,
+   "cond": "after the output overvoltage protection has acted",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "by characterization",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 10.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "Typical only; an on-time control.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R1/R2), table 1: 1.8 V",
+   "src": "ds",
+   "loc": "p. 17",
+   "check": "computed: R1 200 kohm, R2 100 kohm: 1.8 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

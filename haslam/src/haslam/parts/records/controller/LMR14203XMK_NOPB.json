@@ -1,0 +1,210 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR14203XMK/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR14203XMK: 4.5-42 V input, 0.3 A step-down converter with an integrated 0.9 ohm switch and an external diode, output 0.765 to 34 V, fixed 1.25 MHz, 0.765 V reference, SOT-23-THIN-6 (DDC0006A).",
+ "family": "LMR14203",
+ "variants": [
+  {
+   "mpn": "LMR14203XMK/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr14203.pdf",
+   "revision": "SNVS732C - OCTOBER 2011 - REVISED APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "22ad23ec1e4b45d6cff2309ba1145ff56a769a67ccaf08e751c4e833906bcba8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "reference_V": {
+   "min": 0.747,
+   "typ": 0.765,
+   "max": 0.782,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 950.0,
+   "typ": 1250.0,
+   "max": 1500.0,
+   "cond": "FB at 0.5 V; 0.35 MHz typ with FB at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 900.0,
+   "max": 1600.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 0.525,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "switch"
+  },
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 1750.0,
+   "cond": "on, not switching",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 16.0,
+   "max": 40.0,
+   "cond": "SHDN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 81.0,
+   "typ": 87.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 121.0,
+   "cond": "soldered to a 3 inch x 3 inch board with 2 oz copper on 4 layers, still air",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.25 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1250 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 220 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.765 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 7 eq. 2",
+   "check": "V_OUT 5 V with R2 1 kohm: R1 = 5.536 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "CB",
+   "2": "GND",
+   "3": "FB",
+   "4": "SHDN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 17 DDC0006A land pattern"
+ }
+}

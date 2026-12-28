@@ -1,0 +1,200 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP51460SN33T1G",
+ "manufacturer": "onsemi",
+ "class": "reference",
+ "status": "research record",
+ "summary": "NCP51460SN33T1G: series reference, 3.3 V, 1 %, 28 V input, 20 mA, 0 to 100 C, SOT-23 (CASE 318).",
+ "family": "onsemi NCP51460, micropower series reference",
+ "variants": [
+  {
+   "mpn": "NCP51460SN33T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp51460-d.pdf",
+   "revision": "January, 2026 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "63050444d1f1bd758b53b761c7dff92fcdf66672123ac719b0067631cd063366"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (CASE 318)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.11
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    "2",
+    0.95,
+    0.975,
+    0.56,
+    0.95
+   ],
+   [
+    "3",
+    0,
+    -0.975,
+    0.56,
+    0.95
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VOUT",
+   "3": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12 recommended mounting footprint"
+ },
+ "params": {
+  "reference_V": {
+   "min": 3.267,
+   "typ": 3.3,
+   "max": 3.333,
+   "cond": "no load, 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 1,
+   "cond": "0 to 100 C, with the drift",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics",
+   "method": "computed"
+  },
+  "load_capacitance_uF": {
+   "min": 0,
+   "max": 100,
+   "cond": "25 C; aluminium, ceramic and tantalum",
+   "src": "ds",
+   "loc": "p. 9 output decoupling capacitor",
+   "method": "computed"
+  },
+  "theta_ja_K_W": {
+   "typ": 246.0,
+   "cond": "50 mm2 of 1 oz copper on FR4",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tempco_ppm_C": {
+   "typ": 18.0,
+   "cond": "0 to 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 150.0,
+   "max": 500.0,
+   "cond": "VOUT + 0.9 V to VOUT + 2.5 V; 65 typical and 130 maximum from there to VOUT + 20 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 120.0,
+   "max": 300.0,
+   "cond": "sourcing 0 to 20 mA; 150 typical to 10 mA, 1100 typical and 4000 maximum to 0.1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "dropout_mV": {
+   "typ": 900.0,
+   "max": 1400.0,
+   "cond": "10 mA, output 2 % low; 0.65 V typical and 0.9 V maximum without load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 140.0,
+   "max": 200.0,
+   "cond": "no load, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_hot_uA": {
+   "max": 220.0,
+   "cond": "no load, 0 to 100 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "max": 20.0,
+   "cond": "sourcing",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 80.0,
+   "cond": "output at ground, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "noise_pp_uV": {
+   "typ": 12.0,
+   "cond": "peak to peak, 0.1 to 10 Hz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 18.0,
+   "cond": "rms, 10 Hz to 1 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -15.0,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "vin_V": {
+   "min": 4.2,
+   "max": 28,
+   "cond": "the output voltage and 0.9 V at least",
+   "src": "ds",
+   "loc": "p. 2 operating ranges",
+   "method": "computed"
+  }
+ },
+ "notes": [
+  "The output takes no load capacitance or up to 100 uF; ceramic capacitors ring least with 2 ohm in series (p. 8 and 9)."
+ ],
+ "gaps": [
+  {
+   "key": "reference_vs_temperature",
+   "reason": "The figures (p. 3) show single parts."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

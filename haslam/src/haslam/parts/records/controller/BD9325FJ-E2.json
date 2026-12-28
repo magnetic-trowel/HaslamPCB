@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9325FJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9325FJ-E2: 4.75 to 18 V input, 2 A buck with an external diode, 160 mohm switch, 380 kHz, current-mode control with external compensation, adjustable soft start, SOP-J8.",
+ "family": "BD9325FJ (2 A), BD9326EFJ (3 A), BD9327EFJ (4 A)",
+ "variants": [
+  {
+   "mpn": "BD9325FJ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9325fj-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "7249c683781f3f147224bd4413da62c47d8d223b3243e75ad3c63da4dc867e7d",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "SOP-J8",
+  "body_mm": [
+   5.1,
+   4.1,
+   1.65
+  ],
+  "loc": "pins from p. 2; body from the drawing on p. 17: 4.9 +/- 0.2 by 3.9 +/- 0.2 mm, height 1.375 +/- 0.1 on a stand-off of 0.175",
+  "pins": {
+   "1": "BST",
+   "2": "VIN",
+   "3": "SW",
+   "4": "GND",
+   "5": "FB",
+   "6": "COMP",
+   "7": "EN",
+   "8": "SS"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.75,
+   "typ": 12.0,
+   "max": 18.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.886,
+   "typ": 0.9,
+   "max": 0.914,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 160.0,
+   "cond": "0.8 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 4.05,
+   "typ": 4.4,
+   "max": 4.75,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.1,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_uA": {
+   "min": 23.0,
+   "typ": 41.0,
+   "max": 62.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "typ": 1.6,
+   "cond": "0.1 uF at SS",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 300.0,
+   "typ": 380.0,
+   "max": 460.0,
+   "cond": "Ta 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 2100.0,
+   "max": 4300.0,
+   "cond": "VFB 1.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "shutdown_uA": {
+   "typ": 80.0,
+   "max": 170.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 380 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "300 to 460 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.9 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 27 kohm, R2 10 kohm: 3.33 V"
+  },
+  "compensation_setting": {
+   "expr": "R3 = 5800*C_OUT*f_C*V_OUT with f_C = 38 kHz; C1 = 3/(2*pi*f_LC*R3), R3 and C1 in series from COMP to ground",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: 40 uF, 3.3 V: 29 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives the allowable dissipation and its derating, and no thermal resistance."
+  },
+  {
+   "key": "switch_low_side_mohm",
+   "reason": "The lower switch of 10 ohm only charges the bootstrap capacitor; the load current flows in the external diode."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a junction limit only among the absolute maximum ratings (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

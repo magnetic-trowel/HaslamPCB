@@ -1,0 +1,214 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "iW1700-00",
+ "manufacturer": "Renesas",
+ "class": "controller",
+ "status": "research record",
+ "summary": "iW1700-00: offline primary-side regulated flyback controller for an external bipolar transistor, digital control, constant voltage and constant current from the auxiliary winding, quasi-resonant, 72 kHz, less than 5 mW without load, active start-up, SOT23-6.",
+ "family": "iW1700",
+ "variants": [
+  {
+   "mpn": "iW1700-00",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/iw1700-datasheet",
+   "revision": "Rev. 1.8",
+   "retrieved": "2026-12-25",
+   "sha256": "09a5cf97d67d0ab0b4a2ab0d2f54b743b06a646c297d424b079f226255c6ebc6"
+  }
+ ],
+ "package": {
+  "name": "SOT23-6",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "VSENSE",
+   "3": "ASU",
+   "4": "ISENSE",
+   "5": "GND",
+   "6": "OUTPUT"
+  },
+  "src": "ds",
+  "loc": "pins from p. 3, body p. 15"
+ },
+ "params": {
+  "reference_V": {
+   "min": 1.518,
+   "typ": 1.533,
+   "max": 1.548,
+   "cond": "VSENSE pin, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2700.0,
+   "max": 4000.0,
+   "cond": "no base current",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 190.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "output_ovp_V": {
+   "typ": 1.926,
+   "cond": "TA 25 C, full load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "overcurrent_threshold_mV": {
+   "min": 1110.0,
+   "typ": 1150.0,
+   "max": 1190.0,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "typ": 1000.0,
+   "cond": "highest regulated peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_sense_min_mV": {
+   "typ": 230.0,
+   "cond": "lowest regulated peak",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 1.0,
+   "max": 3.0,
+   "cond": "5 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "typ": 72.0,
+   "cond": "above half load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_max_V": {
+   "max": 16.0,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.0,
+   "typ": 11.0,
+   "max": 12.0,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.8,
+   "typ": 4.0,
+   "max": 4.2,
+   "cond": "VCC 12 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "min": 1.0,
+   "typ": 1.7,
+   "max": 3.0,
+   "cond": "VCC 10 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_clamp_V": {
+   "min": 18.5,
+   "typ": 19.5,
+   "max": 20.5,
+   "cond": "5 mA, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: 72 kHz above half load, the frequency falls with the load below that",
+   "src": "ds",
+   "loc": "p. 1 and p. 5",
+   "method": "text",
+   "check": "72 kHz: period 13.9 us",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk = 1.0 V/R_ISENSE",
+   "src": "ds",
+   "loc": "p. 5 upper limit of the ISENSE regulation",
+   "method": "text",
+   "check": "computed: 2 ohm: 0.5 A"
+  },
+  "output_setting": {
+   "expr": "V_AUX = (V_O + dV)*N_AUX/N_S, regulated so that the divider from the auxiliary winding gives 1.533 V at VSENSE",
+   "src": "ds",
+   "loc": "p. 11 eq. 9.5",
+   "method": "text",
+   "check": "dV is the drop of the output rectifier and the leads at low current."
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load up to clock_max_kHz."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start, stop and highest operating voltages (vcc_max_V) and no range."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the voltage at ISENSE over the sense resistor sets the limit."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range and the absolute maximum of the junction are given. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

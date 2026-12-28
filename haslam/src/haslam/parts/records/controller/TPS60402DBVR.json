@@ -1,0 +1,222 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS60402DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS60402DBVR: 1.8-5.25 V input unregulated charge-pump inverter, 60 mA, 50 kHz, SOT-23-5 (DBV0005A).",
+ "family": "TPS60400 (variable frequency), TPS60401 (20 kHz), TPS60402 (50 kHz) and TPS60403 (250 kHz)",
+ "variants": [
+  {
+   "mpn": "TPS60400DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS60401DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS60402DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS60403DBVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps60403.pdf",
+   "revision": "SLVS324C - JULY 2001 - REVISED OCTOBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "0da006734e307cccaa46c02d40626b09ac0c4e1f424c9504f5093f616013b9b4"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.25,
+   "cond": "recommended operating conditions; from 1.6 V at TC 0 C and above",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "IN to GND",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 0.06,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "output_resistance_ohm": {
+   "typ": 12.0,
+   "max": 15.0,
+   "cond": "25 C, VI 5 V, with the typical flying capacitor",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 221.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 81.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 39.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 3.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 38.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 120.0,
+   "max": 270.0,
+   "cond": "no load, VI 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 30.0,
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "fixed frequency",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "flying_capacitor_uF": {
+   "typ": 3.3,
+   "cond": "typical, device comparison table",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 internal switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "50 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 7200 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = -V_I + I_O*R_OUT, unregulated",
+   "src": "ds",
+   "loc": "p. 5 output voltage and impedance",
+   "check": "V_I 5 V, 20 mA in 12 ohm: -4.76 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "a charge pump without a stated current limit"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "IN",
+   "3": "CFLY-",
+   "4": "GND",
+   "5": "CFLY+"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 DBV0005A land pattern"
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP380LSN05AAT1G",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP380LSN05AAT1G: 2.5 to 5.5 V, 1.0 A, 70 mOhm P-channel power switch with fixed 0.5 A current limit and reverse voltage protection, enabled by a low level, SOT-23-5 (TSOP-5, case 483).",
+ "family": "onsemi NCP380, USB power switch",
+ "variants": [
+  {
+   "mpn": "NCP380LSNAJAAT1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP380HSNAJAAT1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP380HMUAJAATBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP380LSN05AAT1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP380LSN10AAT1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP380HSN10AAT1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP380HMU20AATBG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp380-d.pdf",
+   "revision": "August, 2021 - Rev. 19",
+   "retrieved": "2026-12-25",
+   "sha256": "efa5b6515fb25554dba5c1d935c1604564c52c3f5b9582ca9663dbc944643999"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "body_mm": [
+   3,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "FLAG",
+   "4": "EN",
+   "5": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 23 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN, ILIM, FLAG; -7 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "maximum DC current of the package",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 70.0,
+   "max": 95.0,
+   "cond": "VIN 5 V, typ at 25 C, max -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 70.0,
+   "cond": "VIN 5 V, enabled; maximum, the sheet gives no typical value",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 2.1,
+   "cond": "VIN 5 V, no load, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 0.58,
+   "max": 0.65,
+   "cond": "VIN 5 V, fixed version",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 300.0,
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "VIN 5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "max": 1.0,
+   "cond": "VOUT 5 V, VIN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 305.0,
+   "cond": "two-layer 2 x 2 inch board, 2 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 100.0,
+   "cond": "VOUT - VIN of the reverse voltage comparator",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 2.0,
+   "cond": "short circuit, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_2V5_us": {
+   "min": 200.0,
+   "typ": 650.0,
+   "max": 1000.0,
+   "cond": "VIN 2.5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "min": 2000.0,
+   "typ": 3000.0,
+   "max": 4000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_off_us": {
+   "min": 1000.0,
+   "max": 3000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.0,
+   "typ": 2.3,
+   "max": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 6.0,
+   "typ": 8.0,
+   "max": 12.0,
+   "cond": "from the overcurrent to FLAG",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "regulation from 125 C in overcurrent",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_2V5_mohm": {
+   "max": 135.0,
+   "cond": "2.5 to 5.5 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     56.5
+    ],
+    [
+     0.0,
+     66.0
+    ],
+    [
+     25.0,
+     71.0
+    ],
+    [
+     50.0,
+     77.5
+    ],
+    [
+     85.0,
+     85.0
+    ],
+    [
+     125.0,
+     94.5
+    ]
+   ],
+   "cond": "typical",
+   "method": "digitized",
+   "loc": "p. 14 Figure 20",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "NCP380HSN10AAT1G"
+  }
+ },
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it."
+ ],
+ "gaps": [
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table has the typical value at 5 V and only a maximum for 2.5 to 5.5 V."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,288 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "IR3883MTRPBF",
+ "manufacturer": "Infineon (formerly International Rectifier)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "IR3883MTRPBF: 2.5 to 14 V input, 3 A synchronous buck, 82/26 mohm switches, 800 kHz, constant on-time control without external compensation, three current limits by a pin, power good, PQFN 3 x 3 mm.",
+ "family": "IR3883",
+ "variants": [
+  {
+   "mpn": "IR3883MTRPBF",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-ir3883mtrpbf-datasheet-en.pdf",
+   "revision": "Rev 3.1",
+   "retrieved": "2026-12-25",
+   "sha256": "346e564d700b5c6f46558247a9551dcb730900174e4db6dde3a4dc969fa846fc",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "PQFN-16 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.9
+  ],
+  "loc": "p. 40 of the file: nominal body, greatest height; pins from p. 5. The sheet also gives a metal pattern (p. 37 of the file)",
+  "pins": {
+   "1": "Vin",
+   "2": "Vcc",
+   "3": "OCSet",
+   "4": "Gnd",
+   "5": "En/FCCM",
+   "6": "PGood",
+   "7": "Fb",
+   "8": "Vo",
+   "9": "Boot",
+   "10": "SW",
+   "11": "SW",
+   "12": "SW",
+   "13": "PGnd",
+   "14": "PGnd",
+   "15": "PVin",
+   "16": "PVin",
+   "EP": "PGnd"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 16.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 6.0,
+   "cond": "junction to the board",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 38.0,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 5.5,
+   "max": 14.0,
+   "cond": "with the internal regulator, 2.5 V and up at PVin with external Vcc",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_supply_V": {
+   "min": 4.5,
+   "max": 5.5,
+   "cond": "Vin 5.5 to 14 V, Tj 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vout_V": {
+   "min": 0.5,
+   "max": 5.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "switch_high_side_mohm": {
+   "typ": 82.0,
+   "max": 106.4,
+   "cond": "5.2 V drive, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "switch_low_side_mohm": {
+   "typ": 26.0,
+   "max": 33.9,
+   "cond": "Vcc 5.2 V, Tj 25 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "shutdown_uA": {
+   "typ": 1.8,
+   "max": 10.0,
+   "cond": "En low",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "quiescent_uA": {
+   "typ": 137.0,
+   "max": 200.0,
+   "cond": "En 2 V, not switching",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "reference_V": {
+   "typ": 0.5,
+   "cond": "plus or minus 1 % at Tj -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_min_ns": {
+   "typ": 20.0,
+   "max": 50.0,
+   "cond": "Vin 12 V, Vo 0",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "on_time_ns": {
+   "typ": 109.0,
+   "cond": "Vin 12 V, Vo 1.05 V",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "off_time_min_ns": {
+   "typ": 240.0,
+   "max": 320.0,
+   "cond": "Tj 25 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "vcc_V": {
+   "min": 4.9,
+   "typ": 5.2,
+   "max": 5.4,
+   "cond": "Vin 5.5 to 14 V, Tj 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.0,
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "Vcc rising",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "not tested",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "not tested",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "en_rising_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.36,
+   "cond": "Vin 5.5 to 14 V, Tj 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "en_falling_V": {
+   "min": 0.9,
+   "typ": 1.0,
+   "max": 1.06,
+   "cond": "Vin 5.5 to 14 V, Tj 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 5.14,
+   "max": 5.9,
+   "cond": "OCSet at PGnd (4.04 A typical with OCSet open, 2.95 A at Vcc)",
+   "src": "ds",
+   "loc": "p. 9",
+   "type": "valley"
+  },
+  "ss_rate_V_ms": {
+   "min": 0.16,
+   "typ": 0.2,
+   "max": 0.24,
+   "cond": "Vin 5.5 to 14 V, Tj 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "typ": 800.0,
+   "cond": "Vin 5.5 to 14 V, Tj 0 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -4.0,
+   "max": 18.0,
+   "cond": "SW, 10 ns",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 800 kHz fixed",
+   "src": "ds",
+   "loc": "p. 1 switching frequency",
+   "check": "Set by the on time: 109 ns at 12 V in, 1.05 V out.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 23",
+   "check": "computed: R1 20 kohm, R2 10 kohm: 1.5 V (10 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

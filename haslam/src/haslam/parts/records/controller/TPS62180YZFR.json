@@ -1,0 +1,408 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS62180YZFR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS62180YZFR: 4-15 V input, 6 A two-phase synchronous step-down converter with integrated 27/21 mohm switches in each phase, adjustable output, predictive off time, pulse skipping at light load, 28 uA quiescent current, soft start, power good, 2.1 mm x 3.1 mm wafer-level package, DSBGA-24 (YZF0024).",
+ "family": "TPS62180 (adjustable) and TPS62182 (3.3 V)",
+ "variants": [
+  {
+   "mpn": "TPS62180YZFR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS62182YZFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62180.pdf",
+   "revision": "SLVSBB8B - AUGUST 2014 - REVISED MAY 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "af3033e490c815fcf4ab55ce79e208438e70003e0d8e44f75620b553c4e611f6"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 17.0,
+   "cond": "VIN1, VIN2",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 6.0,
+   "cond": "output 0.9 to 3.3 V",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 61.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 10.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 10.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 28.0,
+   "max": 55.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.8,
+   "max": 15.0,
+   "cond": "EN low, TJ -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.5,
+   "typ": 3.6,
+   "max": 3.7,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "TJ rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "SS/TR",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 27.0,
+   "max": 65.0,
+   "cond": "each phase, VIN 7.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 21.0,
+   "max": 45.0,
+   "cond": "each phase, VIN 7.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 4.0,
+   "typ": 4.7,
+   "max": 5.5,
+   "cond": "each phase, VIN 7.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 6.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: t_off = V_IN/(5*V_OUT)*500 ns + 50 ns, f = (1 - V_OUT/V_IN)/t_off for each phase",
+   "src": "ds",
+   "loc": "p. 9 and 10 eq. 1 to 3",
+   "set_by": "fixed",
+   "check": "V_IN 12 V, V_OUT 3.3 V: t_off = 414 ns, f = 1753 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 15 eq. 9",
+   "check": "V_OUT 1.8 V with R2 160 kohm: R1 = 200 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.25 V/5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 14",
+   "check": "10 nF: 2.5 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "no figure in the tables; it follows the input and output voltage"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "DSBGA-24 (YZF0024)",
+  "body_mm": [
+   3.1,
+   2.1,
+   0.625
+  ],
+  "pins": {
+   "A2": "SW1",
+   "B2": "SW1",
+   "C2": "SW1",
+   "D2": "SW2",
+   "E2": "SW2",
+   "F2": "SW2",
+   "A3": "PGND",
+   "B3": "PGND",
+   "C3": "PGND",
+   "D3": "PGND",
+   "E3": "PGND",
+   "F3": "PGND",
+   "A1": "VIN1",
+   "B1": "VIN1",
+   "C1": "VIN1",
+   "D1": "VIN2",
+   "E1": "VIN2",
+   "F1": "VIN2",
+   "A4": "VO",
+   "B4": "FB",
+   "C4": "AGND",
+   "D4": "SS/TR",
+   "E4": "EN",
+   "F4": "PG"
+  },
+  "lands_mm": [
+   [
+    "A1",
+    -0.75,
+    -1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "A2",
+    -0.25,
+    -1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "A3",
+    0.25,
+    -1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "A4",
+    0.75,
+    -1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "B1",
+    -0.75,
+    -0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "B2",
+    -0.25,
+    -0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "B3",
+    0.25,
+    -0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "B4",
+    0.75,
+    -0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "C1",
+    -0.75,
+    -0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "C2",
+    -0.25,
+    -0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "C3",
+    0.25,
+    -0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "C4",
+    0.75,
+    -0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "D1",
+    -0.75,
+    0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "D2",
+    -0.25,
+    0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "D3",
+    0.25,
+    0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "D4",
+    0.75,
+    0.25,
+    0.245,
+    0.245
+   ],
+   [
+    "E1",
+    -0.75,
+    0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "E2",
+    -0.25,
+    0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "E3",
+    0.25,
+    0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "E4",
+    0.75,
+    0.75,
+    0.245,
+    0.245
+   ],
+   [
+    "F1",
+    -0.75,
+    1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "F2",
+    -0.25,
+    1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "F3",
+    0.25,
+    1.25,
+    0.245,
+    0.245
+   ],
+   [
+    "F4",
+    0.75,
+    1.25,
+    0.245,
+    0.245
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 YZF0024 land pattern"
+ }
+}

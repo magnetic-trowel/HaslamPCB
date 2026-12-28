@@ -1,0 +1,340 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FAN8060EMPX",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FAN8060EMPX: 2.5 to 5.5 V input, 1 A synchronous buck, 200/200 mohm switches, current limit 1.2 or 0.6 A by a pin, 1.2 MHz, synchronizable, current-mode control with external compensation, pulse skipping at light load, 100 % duty, MLP-10 3 x 3 mm.",
+ "family": "FAN8060",
+ "variants": [
+  {
+   "mpn": "FAN8060EMPX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fan8060-d.pdf",
+   "revision": "Rev. 1.0.1",
+   "retrieved": "2026-12-24",
+   "sha256": "531b18b58b6f08f4fcf54eaf561354ef23ed51fa6fa8f02ce5c7f76c78e0a65c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN-10 (MLP) 3 x 3 mm, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.275,
+    -1.0,
+    0.55,
+    0.25
+   ],
+   [
+    2,
+    -1.275,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    3,
+    -1.275,
+    -0.0,
+    0.55,
+    0.25
+   ],
+   [
+    4,
+    -1.275,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    5,
+    -1.275,
+    1.0,
+    0.55,
+    0.25
+   ],
+   [
+    6,
+    1.275,
+    1.0,
+    0.55,
+    0.25
+   ],
+   [
+    7,
+    1.275,
+    0.5,
+    0.55,
+    0.25
+   ],
+   [
+    8,
+    1.275,
+    -0.0,
+    0.55,
+    0.25
+   ],
+   [
+    9,
+    1.275,
+    -0.5,
+    0.55,
+    0.25
+   ],
+   [
+    10,
+    1.275,
+    -1.0,
+    0.55,
+    0.25
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.55,
+    2.2
+   ]
+  ],
+  "loc": "p. 13: nominal body, greatest height; \"Land Pattern Recommendation\": pads 0.55 x 0.25, 3.10 over all, 0.50 pitch, pad 2.20 x 1.55. Pins from p. 3",
+  "pins": {
+   "1": "EN",
+   "2": "AVIN",
+   "3": "PVIN",
+   "4": "SW",
+   "5": "PGND",
+   "6": "SYNC",
+   "7": "SS",
+   "8": "COMP",
+   "9": "FB",
+   "10": "AGND",
+   "EP": "AGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "or VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.0,
+   "cond": "four-layer board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 8.0,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "quiescent_uA": {
+   "min": 250.0,
+   "typ": 371.0,
+   "max": 500.0,
+   "cond": "VEN 5 V, VSS 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.34,
+   "max": 0.6,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_rising_V": {
+   "min": 2.1,
+   "typ": 2.19,
+   "max": 2.25,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.07,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "typ": 1.7,
+   "max": 2.0,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "typ": 1.22,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 200.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 200.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 1.2,
+   "cond": "SYNC at 0 V, 100 % duty",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1105.0,
+   "typ": 1210.0,
+   "max": 1350.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sync_range_kHz": {
+   "min": 500.0,
+   "max": 2000.0,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "min": 700.0,
+   "typ": 1000.0,
+   "max": 1400.0,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 3.0,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 1.181,
+   "typ": 1.205,
+   "max": 1.229,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_uA": {
+   "min": 3.5,
+   "typ": 4.5,
+   "max": 5.5,
+   "cond": "printed as negative",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "VIN 5 V, VOUT 2.5 V, TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "typ": 1.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 2"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1.2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "1.105 to 1.350 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.2 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "computed: R1 16.2 kohm, R2 15 kohm: 2.496 V"
+  }
+ },
+ "notes": [
+  "SYNC at VIN lowers the current limit to 0.6 A typical (p. 5).",
+  "Switch resistance at VIN 3.3 V: 300 mohm each (p. 5).",
+  "The equation for the output rounds the reference to 1.2 V (p. 10)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 125 C as absolute maximum."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

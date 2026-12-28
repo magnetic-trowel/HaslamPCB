@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XCL206F083CR-G",
+ "manufacturer": "Torex Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XCL206F083CR-G: 1.8 to 6 V input, 0.6 A synchronous buck module with its inductor, 350/450 mohm switches, 3 MHz, PWM/PFM automatic, internal compensation, 2.5 x 2.0 x 1.0 mm.",
+ "family": "XCL205 (PWM), XCL206 (PWM/PFM), XCL207 (selectable)",
+ "variants": [
+  {
+   "mpn": "XCL206F083CR-G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/3c2848a1f5f82f73c81d5ff88fd50829.pdf?productCode=C7396672",
+   "revision": "ETR28001-018a",
+   "retrieved": "2026-12-25",
+   "sha256": "f3625e35a4a96f7f18a885a3750e486e1ba4d175f91b28ec9e3682120ad67ccc",
+   "note": "copy of the maker's sheet kept by LCSC under C7396672"
+  }
+ ],
+ "package": {
+  "name": "CL-2025-02 module 2.5 x 2.0 mm",
+  "body_mm": [
+   2.5,
+   2.0,
+   1.0
+  ],
+  "loc": "p. 1: 2.5 x 2.0 mm, height 1.0 mm (nominal); pins from p. 4; the dissipation pad goes to VSS where it is connected (p. 3); the package drawing is on the web site of the maker",
+  "pins": {
+   "1": "LX",
+   "2": "VSS",
+   "3": "FB",
+   "4": "CE",
+   "5": "VSS",
+   "6": "VIN",
+   "7": "L1",
+   "8": "L2",
+   "EP": "VSS"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 6.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 9 recommended operating conditions"
+  },
+  "uvlo_falling_V": {
+   "min": 1.0,
+   "typ": 1.4,
+   "max": 1.78,
+   "cond": "includes the hysteresis",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "quiescent_uA": {
+   "typ": 21.0,
+   "max": 35.0,
+   "cond": "VFB 0.88 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 1.0,
+   "cond": "VCE 0",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "clock_kHz": {
+   "min": 2550.0,
+   "typ": 3000.0,
+   "max": 3450.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "pfm_current_A": {
+   "min": 0.17,
+   "typ": 0.22,
+   "max": 0.27,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "duty_max_pct": {
+   "min": 100.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "max": 550.0,
+   "cond": "0.1 A, printed in ohm",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "max": 650.0,
+   "cond": "design value, printed in ohm",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.05,
+   "max": 1.35,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 9",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "min": 0.65,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "en_low_V": {
+   "max": 0.25,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "soft_start_ms": {
+   "typ": 0.25,
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "lx_discharge_ohm": {
+   "min": 200.0,
+   "typ": 300.0,
+   "max": 450.0,
+   "cond": "Ta 25 C, VIN 5 V",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "inductor_uH": {
+   "typ": 1.5,
+   "cond": "built in",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "iout_max_A": {
+   "min": 0.6,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "inductor_rated_A": {
+   "typ": 1.0,
+   "cond": "40 K rise",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "LX, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 3 MHz fixed",
+   "src": "ds",
+   "loc": "p. 9 switching frequency",
+   "check": "2.55 to 3.45 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(R1 + R2)/R2, R1 from the output to FB, R2 from FB to VSS",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 470 kohm, R2 150 kohm: 3.307 V"
+  }
+ },
+ "notes": [
+  "The sheet builds the order code from designators (p. 3)."
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and no junction limit."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

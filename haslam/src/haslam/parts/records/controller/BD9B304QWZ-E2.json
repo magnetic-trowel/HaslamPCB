@@ -1,0 +1,249 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9B304QWZ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9B304QWZ-E2: 2.7 to 5.5 V input, 3 A synchronous buck, 40/40 mohm switches, 1 or 2 MHz by the FREQ pin, constant on-time control, light-load mode, 2 x 2 mm.",
+ "family": "BD9B304QWZ",
+ "variants": [
+  {
+   "mpn": "BD9B304QWZ-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9b304qwz-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "fb483e802651b12a1772a775b4427b126a8acb26e27d35ea96d68567d486963b",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "UMMP008AZ020, exposed pad",
+  "body_mm": [
+   2.0,
+   2.0,
+   0.4
+  ],
+  "loc": "body from p. 1 (greatest height), pins from p. 2; exposed pad: joined to the ground plane of the board",
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "BOOT",
+   "4": "SW",
+   "5": "MODE",
+   "6": "FREQ",
+   "7": "FB",
+   "8": "GND",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 60.0,
+   "cond": "FREQ high, no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "FREQ high, 2 MHz with FREQ low",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "clock_high_kHz": {
+   "typ": 2000.0,
+   "cond": "FREQ low",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "on_time_1V2_ns": {
+   "min": 192.0,
+   "typ": 240.0,
+   "max": 288.0,
+   "cond": "VOUT 1.2 V, FREQ high",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_1V2_fast_ns": {
+   "min": 96.0,
+   "typ": 120.0,
+   "max": 144.0,
+   "cond": "VOUT 1.2 V, FREQ low",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "max": 80.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "typ": 5.5,
+   "cond": "upper switch",
+   "src": "ds",
+   "loc": "p. 17",
+   "type": "peak"
+  },
+  "uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.45,
+   "max": 2.55,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 2.425,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings (the only junction limit printed)",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 67.8,
+   "cond": "4-layer board (2s2p), 376.0 on one layer",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN times 0.8",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_range_kHz": {
+   "min": 1000.0,
+   "max": 2000.0,
+   "cond": "two modes by the pin FREQ",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz with FREQ at VIN, 2 MHz with FREQ at ground, set by the on time",
+   "src": "ds",
+   "loc": "p. 1, p. 6 on time",
+   "check": "VOUT 1.2 V, VIN 5 V, 240 ns: 1 MHz; 120 ns: 2 MHz.",
+   "set_by": "pin"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 21",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 3.2 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the on time at VOUT 1.2 V (on_time_1V2_ns) and no least one."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

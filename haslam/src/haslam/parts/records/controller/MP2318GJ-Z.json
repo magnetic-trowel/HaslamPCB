@@ -1,0 +1,339 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MP2318GJ-Z",
+ "manufacturer": "Monolithic Power Systems (MPS)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MP2318GJ-Z: 4.5 to 24 V input, 2 A synchronous buck, 90/40 mohm switches, 2 MHz, current-mode control with internal compensation, light-load mode with a threshold set by a resistor, internal soft start, TSOT23-8.",
+ "family": "MP2318",
+ "variants": [
+  {
+   "mpn": "MP2318GJ-Z",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/0b44/A700000013717086.pdf",
+   "revision": "Rev. 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "a54c1fa605fec1bd9ac42e8e9e0274c2ac9e999a17006bd8d687ef9bc95a02d2",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-8",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.3,
+    -0.975,
+    1.2,
+    0.4
+   ],
+   [
+    2,
+    -1.3,
+    -0.325,
+    1.2,
+    0.4
+   ],
+   [
+    3,
+    -1.3,
+    0.325,
+    1.2,
+    0.4
+   ],
+   [
+    4,
+    -1.3,
+    0.975,
+    1.2,
+    0.4
+   ],
+   [
+    5,
+    1.3,
+    0.975,
+    1.2,
+    0.4
+   ],
+   [
+    6,
+    1.3,
+    0.325,
+    1.2,
+    0.4
+   ],
+   [
+    7,
+    1.3,
+    -0.325,
+    1.2,
+    0.4
+   ],
+   [
+    8,
+    1.3,
+    -0.975,
+    1.2,
+    0.4
+   ]
+  ],
+  "loc": "p. 18: nominal body, greatest height; \"Recommended Land Pattern\": pads 1.20 x 0.40, rows 2.60 apart, 0.65 pitch. Pins from pp. 2 and 8",
+  "pins": {
+   "1": "AAM",
+   "2": "IN",
+   "3": "SW",
+   "4": "GND",
+   "5": "BST",
+   "6": "EN",
+   "7": "VCC",
+   "8": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 100.0,
+   "cond": "4-layer board (JESD51-7)",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 55.0,
+   "cond": "4-layer board (JESD51-7); face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VIN times the largest duty cycle",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 200.0,
+   "cond": "VFB 1 V, AAM 0.5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_pwm_uA": {
+   "typ": 700.0,
+   "cond": "VFB 1 V, AAM 5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "VBST-SW 5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_low_side_mohm": {
+   "typ": 40.0,
+   "cond": "VCC 5 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_leakage_uA": {
+   "max": 1.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.6,
+   "cond": "40 % duty",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 1700.0,
+   "typ": 2000.0,
+   "max": 2400.0,
+   "cond": "VFB 0.75 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "min": 78.0,
+   "typ": 83.0,
+   "cond": "VFB 0.7 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 35.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "reference_V": {
+   "min": 0.786,
+   "typ": 0.798,
+   "max": 0.81,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_rising_V": {
+   "min": 1.2,
+   "typ": 1.4,
+   "max": 1.6,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "en_hysteresis_mV": {
+   "min": 80.0,
+   "typ": 150.0,
+   "max": 220.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.65,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "vcc_V": {
+   "typ": 4.9,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "soft_start_ms": {
+   "min": 0.8,
+   "typ": 1.5,
+   "max": 2.2,
+   "cond": "VOUT from 10 to 90 %",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "aam_source_uA": {
+   "min": 5.6,
+   "typ": 6.2,
+   "max": 6.8,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 30.0,
+   "cond": "SW, below 10 ns",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2 MHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "1.7 to 2.4 MHz; 0.3 times that below 0.4 V at FB.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.798 V*(1 + R1/R2), table 1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: R1 20 kohm, R2 6.34 kohm: 3.315 V"
+  },
+  "light_load_threshold": {
+   "expr": "V_AAM = R3*6.2 uA, R3 from AAM to ground",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "computed: 40.2 kohm of the circuit on p. 1: 0.249 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

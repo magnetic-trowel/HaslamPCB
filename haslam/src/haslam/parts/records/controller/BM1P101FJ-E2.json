@@ -1,0 +1,275 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BM1P101FJ-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BM1P101FJ-E2: current-mode flyback controller of 100 kHz, restart after an over-voltage, 650 V start-up source, frequency reduction and burst at light load, input voltage monitor, frequency hopping, SOP-J8.",
+ "family": "BM1P061FJ, BM1P062FJ, BM1P101FJ, BM1P102FJ",
+ "variants": [
+  {
+   "mpn": "BM1P061FJ-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BM1P062FJ-E2",
+   "note": "own record"
+  },
+  {
+   "mpn": "BM1P101FJ-E2",
+   "note": "this record"
+  },
+  {
+   "mpn": "BM1P102FJ-E2",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/aacb8577d241ba404e366797aba45d0a.pdf?productCode=C3093713",
+   "revision": "Rev.006",
+   "retrieved": "2026-12-25",
+   "sha256": "6cb9092ac84d89520eec4f50e073a81fa4d64638583c829f0a3e7845b4879cab",
+   "note": "copy of the maker's sheet kept by LCSC under C3093713"
+  }
+ ],
+ "package": {
+  "name": "SOP-J8",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.65
+  ],
+  "pins": {
+   "1": "ACMONI",
+   "2": "FB",
+   "3": "CS",
+   "4": "GND",
+   "5": "OUT",
+   "6": "VCC",
+   "7": "NC",
+   "8": "VH"
+  },
+  "src": "ds",
+  "loc": "pins p. 4, body p. 18, height p. 1"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.9,
+   "max": 26.0,
+   "cond": "VCC, operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "clock_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "average",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "typ": 400.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 600.0,
+   "max": 1000.0,
+   "cond": "FB 2 V, in operation",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "start_supply_abs_max_V": {
+   "min": -0.3,
+   "max": 650.0,
+   "cond": "VH",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "gate_abs_max_A": {
+   "max": 1.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "standby_uA": {
+   "typ": 12.0,
+   "max": 20.0,
+   "cond": "before the start",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "burst_uA": {
+   "typ": 350.0,
+   "max": 450.0,
+   "cond": "FB 0 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 12.5,
+   "typ": 13.5,
+   "max": 14.5,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.2,
+   "max": 8.9,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 5.3,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 26.0,
+   "typ": 27.5,
+   "max": 29.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "brown_out_rising_V": {
+   "min": 0.92,
+   "typ": 1.0,
+   "max": 1.08,
+   "cond": "ACMONI",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "brown_out_falling_V": {
+   "min": 0.63,
+   "typ": 0.7,
+   "max": 0.77,
+   "cond": "ACMONI",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "clock_low_kHz": {
+   "typ": 25.0,
+   "cond": "FB 0.4 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "min": 2.4,
+   "typ": 4.0,
+   "max": 5.6,
+   "cond": "last of four steps",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 68.0,
+   "typ": 75.0,
+   "max": 82.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "feedback_sense_gain_V_V": {
+   "typ": 4.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "overload_V": {
+   "min": 2.6,
+   "typ": 2.8,
+   "max": 3.0,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 380.0,
+   "typ": 400.0,
+   "max": 420.0,
+   "cond": "at zero on time",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 250.0,
+   "cond": "TA 25 C, VCC 15 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 100 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.4 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 0.8 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.4 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C). The operating range is an ambient of -40 to 105 C."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives a power of 0.67 W at 25 C ambient on a single-layer board and a derating of 5.40 mW/K."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

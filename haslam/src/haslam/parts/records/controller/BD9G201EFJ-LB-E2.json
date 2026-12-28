@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9G201EFJ-LB-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9G201EFJ-LB-E2: 4.5 to 42 V input, 1.5 A non-synchronous (external Schottky) buck, 140 mohm switch, 300 kHz, 250 to 500 kHz by an external clock, current-mode control with external compensation, HTSOP-J8ES.",
+ "family": "BD9G201EFJ-LB",
+ "variants": [
+  {
+   "mpn": "BD9G201EFJ-LB-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9g201efj-lb-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "3bfe3fc6f7e39801e9d655e00e74bc4b99d6936e4651eda711f1cde20f9cdfdf",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "HTSOP-J8ES, exposed pad",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 27; exposed pad: joined to the ground plane of the board",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.0
+  ],
+  "pins": {
+   "1": "LX",
+   "2": "GND",
+   "3": "VC",
+   "4": "FB",
+   "5": "SYNC",
+   "6": "EN",
+   "7": "BST",
+   "8": "VCC",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 42.0,
+   "cond": "4.65 V to start",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 45.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2400.0,
+   "cond": "VFB 1.2 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "no external clock",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_range_kHz": {
+   "min": 250.0,
+   "max": 500.0,
+   "cond": "external clock",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 95.0,
+   "typ": 97.0,
+   "max": 99.9,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 140.0,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "on_time_min_ns": {
+   "max": 200.0,
+   "cond": "note 7",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 3.0,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "soft_start_ms": {
+   "min": 5.6,
+   "typ": 8.0,
+   "max": 10.4,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_falling_V": {
+   "min": 3.65,
+   "typ": 4.0,
+   "max": 4.35,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.05,
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.65,
+   "typ": 1.8,
+   "max": 1.95,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_high_V": {
+   "min": 2.0,
+   "max": 5.5,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sync_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VCC 12 V, EN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings (the only junction limit printed)",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.2,
+   "cond": "4-layer board (2s2p), 206.4 on one layer",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.5,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "least value",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "inductor_uH": {
+   "min": 11.0,
+   "cond": "least value",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz, or the clock at SYNC, 250 to 500 kHz",
+   "src": "ds",
+   "loc": "p. 6 oscillating frequency, p. 5",
+   "check": "270 to 330 kHz without a clock.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 19",
+   "check": "computed: R1 43 kohm, R2 8.2 kohm: 4.995 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

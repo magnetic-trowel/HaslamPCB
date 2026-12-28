@@ -1,0 +1,201 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L6920DBTR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L6920DBTR: 0.8 to 5.5 V input, synchronous boost up to 5.2 V, 300/300 mohm switches, 0.8 A current limit, fixed off time and limited on time (no clock), low-battery detector, MSOP-8.",
+ "family": "L6920DB",
+ "variants": [
+  {
+   "mpn": "L6920DBTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e58626739aed4698a80f5845547c246d.pdf?productCode=C21095",
+   "revision": "L6920DB",
+   "retrieved": "2026-12-25",
+   "sha256": "ff4d5f1b31c1b070f1aa3ebbb8f36fdb8cd6feb8d20aa10b4af448f1667eba13",
+   "note": "copy of the maker's sheet kept by LCSC under C21095"
+  }
+ ],
+ "package": {
+  "name": "MSOP-8",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ],
+  "loc": "p. 13: nominal body, greatest height; pins from p. 3",
+  "pins": {
+   "1": "FB",
+   "2": "LBI",
+   "3": "LBO",
+   "4": "REF",
+   "5": "SHDN",
+   "6": "GND",
+   "7": "LX",
+   "8": "OUT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "max": 180.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 1 recommended operating conditions"
+  },
+  "startup_vin_V": {
+   "typ": 0.8,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 12.0,
+   "cond": "no load, VFB 1.4 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "TJ 25 C, VIN 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 300.0,
+   "cond": "active switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 300.0,
+   "cond": "synchronous switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.2,
+   "cond": "external divider",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 0.7,
+   "typ": 0.8,
+   "max": 0.9,
+   "cond": "TJ 25 C, VIN 2 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "on_time_max_us": {
+   "min": 3.75,
+   "typ": 5.0,
+   "max": 6.25,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "min": 750.0,
+   "typ": 1000.0,
+   "max": 1250.0,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.2,
+   "cond": "TJ 25 C, VIN 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 0.6,
+   "cond": "TJ 25 C, VIN 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 1.18,
+   "typ": 1.23,
+   "max": 1.27,
+   "cond": "TJ 25 C, VIN 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "hysteretic: the switch turns on when FB falls below the reference, off at the current limit or after 5 us, and stays off at least 1 us",
+   "src": "ds",
+   "loc": "p. 5, p. 7",
+   "check": "The frequency follows from the inductor and the load; none is printed.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R4/R5), R4 from OUT to FB, R5 from FB to GND; FB at GND: 5 V, FB at OUT: 3.3 V",
+   "src": "ds",
+   "loc": "p. 11",
+   "check": "computed: R4 144 kohm, R5 100 kohm: 3.001 V (144 kohm, 100 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives only a maximum junction temperature of 150 C with its thermal data (tj_abs_max_C)."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "The converter has no clock: a current limit, a longest on time and a least off time set the frequency."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

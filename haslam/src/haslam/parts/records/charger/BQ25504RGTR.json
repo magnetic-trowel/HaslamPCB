@@ -1,0 +1,407 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25504RGTR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25504RGTR: 0.13-3 V input energy-harvesting step-up charger with maximum power point tracking, 600 mV cold start, 330 nA quiescent current, 2.5-5.25 V battery, thresholds set by dividers, VQFN-16 (RGT0016C).",
+ "family": "BQ25504",
+ "variants": [
+  {
+   "mpn": "BQ25504RGTR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25504.pdf",
+   "revision": "SLUSAH0G - OCTOBER 2011 - REVISED AUGUST 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "971c8f2e3296bf393ea2b865dbe6b847b318f896e0bd39aacdb660d3b81ba289"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 0.13,
+   "max": 3.0,
+   "cond": "recommended operating conditions, after the cold start",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "VIN_DC",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vin_cold_start_V": {
+   "typ": 0.6,
+   "max": 0.7,
+   "cond": "VSTOR empty, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vreg_V": {
+   "min": 2.5,
+   "max": 5.25,
+   "cond": "overvoltage threshold, battery rising, by a divider; accuracy 5 % with 0.1 % resistors",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "recharge_drop_V": {
+   "min": 0.018,
+   "typ": 0.035,
+   "max": 0.089,
+   "cond": "hysteresis of the overvoltage threshold",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vbat_uv_hysteresis_mV": {
+   "min": 40.0,
+   "typ": 80.0,
+   "max": 125.0,
+   "cond": "undervoltage threshold",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "bias_V": {
+   "min": 1.21,
+   "typ": 1.25,
+   "max": 1.27,
+   "cond": "VBIAS, reference of the thresholds",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 0.2,
+   "max": 0.3,
+   "cond": "VIN 0.5 to 3 V, VSTOR 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak input current"
+  },
+  "switch_low_side_mohm": {
+   "max": 2000.0,
+   "cond": "VBAT 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "max": 5000.0,
+   "cond": "rectifier, VBAT 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "rds_on_bat_mohm": {
+   "max": 2000.0,
+   "cond": "VBAT to VSTOR, VBAT 4.2 V, 50 mA",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "max": 1000.0,
+   "cond": "step-up converter mode; pulse frequency modulation",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 0.33,
+   "max": 0.75,
+   "cond": "into VSTOR, no input, undervoltage; 570 typ, 1400 max in overvoltage",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.001,
+   "max": 0.005,
+   "cond": "VBAT 2.1 V, 25 C; 80 max at -40 to 65 C",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 120.0,
+   "cond": "OT_PROG high; 65 C with OT_PROG low",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "inductor_uH": {
+   "min": 19.8,
+   "typ": 22.0,
+   "max": 24.2,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 48.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 63.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed: up to 1 MHz typ, pulse frequency modulation; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 boost converter mode switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "500 kHz (middle of the range), V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 545 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "Not programmed: the charger holds the input at the sampled fraction of its open-circuit voltage, and the battery takes what the source gives",
+   "src": "ds",
+   "loc": "p. 7 and p. 12",
+   "check": "no formula, so no number to compute"
+  },
+  "output_setting": {
+   "expr": "highest battery voltage V_BAT_OV = 1.5*1.25 V*(1 + ROV2/ROV1), ROV2 from VRDIV to VBAT_OV, ROV1 from VBAT_OV to ground",
+   "src": "ds",
+   "loc": "p. 13 VBAT_OV",
+   "check": "ROV1 5.62 Mohm, ROV2 4.22 Mohm: 3.28 V, as printed on p. 25"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is not programmed: it follows the power of the source"
+  },
+  {
+   "key": "icharge_max_A",
+   "reason": "not stated: the current follows the power of the source, see current_limit_A"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "no precharge phase"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "no precharge phase"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "no termination by current: the converter stops at the overvoltage threshold"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger: see switch_high_side_mohm, switch_low_side_mohm and rds_on_bat_mohm"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no regulation of the junction temperature"
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "no input lockout stated; vin_cold_start_V is what starts it from empty"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-16 (RGT0016C)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "VSS",
+   "2": "VIN_DC",
+   "3": "VOC_SAMP",
+   "4": "VREF_SAMP",
+   "5": "OT_PROG",
+   "6": "VBAT_OV",
+   "7": "VRDIV",
+   "8": "VBAT_UV",
+   "9": "OK_HYST",
+   "10": "OK_PROG",
+   "11": "VBAT_OK",
+   "12": "AVSS",
+   "13": "VSS",
+   "14": "VBAT",
+   "15": "VSTOR",
+   "16": "LBST",
+   "17": "VSS (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.75,
+    1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    1.4,
+    0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "10",
+    1.4,
+    0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "11",
+    1.4,
+    -0.25,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.4,
+    -0.75,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "14",
+    0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "15",
+    -0.25,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "16",
+    -0.75,
+    -1.4,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    1.68,
+    1.68
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 36 RGT0016C land pattern"
+ }
+}

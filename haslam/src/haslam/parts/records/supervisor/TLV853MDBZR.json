@@ -1,0 +1,220 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV853MDBZR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TLV853MDBZR: Reset chip for one supply, 4.38 V, open drain, active low, 200 ms, SOT-23-3 (DBZ0003A).",
+ "family": "TLV803, TLV853, TLV863",
+ "variants": [
+  {
+   "mpn": "TLV803ZDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803RDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803SDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV803MDBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV853MDBZR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV863MDBZR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "open drain",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv803.pdf",
+   "revision": "SBVS157E - APRIL 2011",
+   "retrieved": "2026-12-25",
+   "sha256": "06903c775157dc9d5ce422a18b84bb003c76e20f6f0ec66084f0841f298acf89"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "RESET",
+   "2": "GND",
+   "3": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 23 DBZ0003A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.28,
+   "typ": 4.38,
+   "max": 4.48,
+   "cond": "falling supply, -40 to 125 C junction",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.28,
+   "cond": "the limits of the threshold from its typical 4.38 V, -40 to 125 C junction",
+   "src": "ds",
+   "loc": "p. 6 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 60.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 120.0,
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "supply 0.2 V above the threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.1,
+   "cond": "50 uA; the lowest supply at which the output is valid",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "2 mA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.1,
+   "max": 6.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_A": {
+   "typ": 9e-06,
+   "max": 1.5e-05,
+   "cond": "2 V, output unconnected",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 2e-05,
+   "max": 3e-05,
+   "cond": "6 V, output unconnected",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 328.5,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "open_drain_leakage_uA": {
+   "max": 0.35,
+   "cond": "6 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_pulse_us": {
+   "typ": 10.0,
+   "cond": "supply from 1.08 to 0.92 x threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 135.4,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_pulse_at_pct": {
+   "typ": 8,
+   "cond": "0.92 x threshold",
+   "src": "ds",
+   "loc": "p. 6 switching characteristics",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "ambient_max_C",
+   "reason": "The sheet gives the range for the junction."
+  },
+  {
+   "key": "trip_delay_us",
+   "reason": "The sheet gives the shortest dip that resets (reset_pulse_us), no delay to the output."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet draws no curve; it gives one point, reset_pulse_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

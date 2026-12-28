@@ -1,0 +1,430 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM25118MHX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM25118MHX: 3-42 V input buck-boost controller for two external N-channel transistors and two diodes, moving from step-down to buck-boost as the input nears the output, to 500 kHz, 1.23 V reference, emulated current mode control, HTSSOP-20 with pad (PWP0020A).",
+ "family": "LM25118",
+ "variants": [
+  {
+   "mpn": "LM25118MHX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm25118.pdf",
+   "revision": "SNVS726F - JULY 2011 - REVISED MARCH 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "1fe62968ea65975cb35119154a9a6cadd73ec3ca67ecf003071ebede3207fba2"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 42.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 45.0,
+   "cond": "VIN, EN, VOUT",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.0,
+   "cond": "JEDEC 4-layer board, 4 thermal vias",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_ja_12_vias_K_W": {
+   "typ": 35.0,
+   "cond": "JEDEC 4-layer board, 12 thermal vias",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_ja_2_layer_K_W": {
+   "typ": 110.0,
+   "cond": "JEDEC 2-layer board",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 4500.0,
+   "max": 5500.0,
+   "cond": "into VIN, VCCX at 0 V; 1 typ with VCCX at 5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.8,
+   "typ": 7.0,
+   "max": 7.2,
+   "cond": "VCCX at 0 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.52,
+   "typ": 3.7,
+   "max": 3.86,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_pin_V": {
+   "min": 1.191,
+   "typ": 1.231,
+   "max": 1.271,
+   "cond": "UVLO pin rising",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 7.5,
+   "typ": 10.5,
+   "max": 13.5,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 1.212,
+   "typ": 1.23,
+   "max": 1.248,
+   "cond": "FB at COMP",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "cond": "HO",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 178.0,
+   "typ": 200.0,
+   "max": 224.0,
+   "cond": "RT 29.11 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_9k5_kHz": {
+   "min": 450.0,
+   "typ": 515.0,
+   "max": 575.0,
+   "cond": "RT 9.525 kohm",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": -147.0,
+   "typ": -125.0,
+   "max": -103.0,
+   "cond": "CS to CSG, step-down mode, RAMP at 0",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_sense_threshold_bb_mV": {
+   "min": -300.0,
+   "typ": -255.0,
+   "max": -218.0,
+   "cond": "CS to CSG, buck-boost mode, RAMP at 0",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_source_A": {
+   "typ": 2.2,
+   "cond": "LO, 8 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_low_sink_A": {
+   "typ": 2.7,
+   "cond": "LO, 8 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "gate_high_source_A": {
+   "typ": 2.2,
+   "cond": "HO, 8 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "gate_high_sink_A": {
+   "typ": 3.5,
+   "cond": "HO, 8 V",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 50,
+   "max": 500,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 4 RT pin, p. 12",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 6.4e9/f - 3.02e3 (ohm, Hz)",
+   "src": "ds",
+   "loc": "p. 15",
+   "set_by": "resistor",
+   "check": "200 kHz: 28.98 kohm (computed), 29.11 kohm in the table on p. 8"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.23 V*(1 + R8/R9) (R8 from V_OUT to FB, R9 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 30 eq. 43",
+   "check": "V_OUT 12 V with R9 0.309 kohm: R8 = 2.706 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak current from V_CS(TH)/R_S, 125 mV typ in step-down mode and 255 mV typ in buck-boost mode, less the emulated ramp",
+   "src": "ds",
+   "loc": "p. 8 current limit",
+   "check": "15 mohm, step-down: 8.3 A before the ramp (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1.23 V/10 uA, C_SS from the soft-start pin to ground; the table of characteristics has 10.5 uA typ",
+   "src": "ds",
+   "loc": "p. 30 eq. 42",
+   "check": "10 nF: 1.23 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "vout_V",
+   "reason": "no range in the sheet: the power stage outside sets it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "UVLO",
+   "3": "RT",
+   "4": "EN",
+   "5": "RAMP",
+   "6": "AGND",
+   "7": "SS",
+   "8": "FB",
+   "9": "COMP",
+   "10": "VOUT",
+   "11": "SYNC",
+   "12": "CS",
+   "13": "CSG",
+   "14": "PGND",
+   "15": "LO",
+   "16": "VCC",
+   "17": "VCCX",
+   "18": "HB",
+   "19": "HO",
+   "20": "HS",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 44 PWP0020A land pattern"
+ }
+}

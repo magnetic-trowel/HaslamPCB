@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC5235-5.0YM5",
+ "manufacturer": "Microchip Technology (Micrel)",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "MIC5235-5.0YM5: 150 mA bipolar low-dropout regulator with enable and reverse battery protection, 5 V fixed output, 2.3-24 V input, 18 uA quiescent current, SOT-23-5 (M5).",
+ "family": "MIC5235",
+ "variants": [
+  {
+   "mpn": "MIC5235-1.8YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5235-2.5YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5235-3.0YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5235-3.3YM5",
+   "note": "own record"
+  },
+  {
+   "mpn": "MIC5235-5.0YM5",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/0befb81946ff4cfeb82f152bf5a8e85d.pdf?productCode=C89886",
+   "revision": "M9999-051508",
+   "retrieved": "2026-12-25",
+   "sha256": "4d67a34c4fb53ef415853769e928dc9edcb04f3a9c022c3d720125ca29ff9bbc",
+   "note": "copy of the maker's sheet kept by LCSC under C89886"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.3,
+   "max": 24.0,
+   "cond": "operating rating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -20.0,
+   "max": 38.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 4.9,
+   "typ": 5.0,
+   "max": 5.1,
+   "cond": "100 uA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.0% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "range of the load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.1111,
+   "cond": "VIN from VOUT + 1 V to 24 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.04/ %; times 10*V/(23-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 83.39,
+   "max": 333.6,
+   "cond": "0.1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.25/1 %; times 10*V/.1499"
+  },
+  "current_short_A": {
+   "typ": 0.35,
+   "max": 0.5,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings, junction temperature range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 235.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "required for stability",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 3000.0,
+   "cond": "recommended maximum",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 310.0,
+   "max": 500.0,
+   "cond": "typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 18.0,
+   "max": 35.0,
+   "cond": "typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0001,
+     50.0
+    ],
+    [
+     0.05,
+     230.0
+    ],
+    [
+     0.1,
+     270.0
+    ],
+    [
+     0.15,
+     310.0
+    ]
+   ],
+   "cond": "typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5235-1.8YM5"
+  },
+  "dropout_max_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.05,
+     400.0
+    ],
+    [
+     0.1,
+     450.0
+    ],
+    [
+     0.15,
+     500.0
+    ]
+   ],
+   "cond": "typical at 25 C, maximum over TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5235-1.8YM5"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     18.0
+    ],
+    [
+     0.05,
+     350.0
+    ],
+    [
+     0.1,
+     1000.0
+    ],
+    [
+     0.15,
+     2000.0
+    ]
+   ],
+   "cond": "0.0001: typical at 25 C, maximum over TJ -40 to 125 C; 0.05: 25 C; 0.1: 25 C; 0.15: 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5235-1.8YM5"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0001,
+     35.0
+    ],
+    [
+     0.05,
+     700.0
+    ],
+    [
+     0.1,
+     2000.0
+    ],
+    [
+     0.15,
+     4000.0
+    ]
+   ],
+   "cond": "0.0001: typical at 25 C, maximum over TJ -40 to 125 C; 0.05: 25 C; 0.1: 25 C; 0.15: 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "MIC5235-1.8YM5"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     53.0
+    ],
+    [
+     14.14,
+     54.5
+    ],
+    [
+     20.0,
+     56.0
+    ],
+    [
+     35.13,
+     58.44
+    ],
+    [
+     40.0,
+     59.0
+    ],
+    [
+     60.0,
+     59.0
+    ],
+    [
+     88.01,
+     57.5
+    ],
+    [
+     113.9,
+     56.62
+    ],
+    [
+     200.0,
+     55.0
+    ],
+    [
+     259.4,
+     53.88
+    ],
+    [
+     400.0,
+     52.0
+    ],
+    [
+     577.1,
+     49.2
+    ],
+    [
+     773.7,
+     46.96
+    ],
+    [
+     1000.0,
+     45.0
+    ],
+    [
+     1096.0,
+     44.46
+    ],
+    [
+     1655.0,
+     42.02
+    ],
+    [
+     2280.0,
+     40.12
+    ],
+    [
+     3000.0,
+     38.5
+    ],
+    [
+     3920.0,
+     37.61
+    ],
+    [
+     6123.0,
+     36.13
+    ],
+    [
+     8748.0,
+     34.94
+    ],
+    [
+     13780.0,
+     33.19
+    ],
+    [
+     18980.0,
+     31.88
+    ],
+    [
+     30000.0,
+     30.0
+    ],
+    [
+     44810.0,
+     28.5
+    ],
+    [
+     64020.0,
+     27.17
+    ],
+    [
+     83660.0,
+     26.17
+    ],
+    [
+     100000.0,
+     25.5
+    ],
+    [
+     129700.0,
+     24.75
+    ],
+    [
+     200000.0,
+     23.5
+    ],
+    [
+     244900.0,
+     26.25
+    ],
+    [
+     300000.0,
+     29.0
+    ]
+   ],
+   "cond": "150 mA",
+   "src": "ds",
+   "loc": "p. 4 Power Supply Rejection Ratio",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 1.5 dB; above 300 kHz it is not smooth and was left out",
+   "same_as": "MIC5235-1.8YM5"
+  }
+ },
+ "notes": [
+  "The table gives the ground current as the current of the regulator at the stated load."
+ ],
+ "package": {
+  "name": "SOT-23-5 (M5)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 9",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "psrr_dB",
+   "reason": "the table gives no ripple rejection; psrr_vs_frequency is read from the figure on p. 4"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

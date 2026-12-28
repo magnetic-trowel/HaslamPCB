@@ -1,0 +1,224 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AL8805W5-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "controller",
+ "status": "research record",
+ "summary": "AL8805W5-7: 6-36 V input LED-driver buck with an integrated 0.25 ohm low-side switch, 1 A, hysteretic control, 0.1 V high-side sense, PWM and analog dimming, SOT25.",
+ "family": "AL8805",
+ "variants": [
+  {
+   "mpn": "AL8805W5-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8f964ef4821e54aebc0b29ea3fd85b07.pdf?productCode=C127927",
+   "revision": "July 2012",
+   "retrieved": "2026-12-25",
+   "sha256": "1ea2a0364c53d10433c4f78702b629394de05cfdca27d4366711785aec9e4049",
+   "note": "copy of the maker's sheet kept by LCSC under C127927"
+  }
+ ],
+ "package": {
+  "name": "SOT25",
+  "body_mm": [
+   3,
+   1.6,
+   1.3
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    0.8,
+    0.55
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    5,
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "CTRL",
+   "4": "SET",
+   "5": "VIN"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body and land pattern pp. 15-19"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.095,
+   "typ": 0.1,
+   "max": 0.105,
+   "cond": "LED current sense, VIN - SET",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 350.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "SOT25",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "clock_max_kHz": {
+   "max": 1000.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "vin_start_V": {
+   "max": 5.9,
+   "cond": "start of the internal regulator, VIN rising",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "start_hysteresis_mV": {
+   "min": 100.0,
+   "max": 300.0,
+   "cond": "VIN 12 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 1.8,
+   "max": 5.0,
+   "cond": "CTRL open, 250 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_output_V": {
+   "typ": 2.5,
+   "cond": "internal reference, at CTRL",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "continuous switch current",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the comparator with hysteresis turns the switch on and off at the two edges of the current ripple, so the clock follows the inductor, the hysteresis, the input and the LED voltage",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "The test point of the table is 250 kHz.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "I_LED = 0.1 V/R_S, R_S from VIN to the sense pin; less with analog dimming",
+   "src": "ds",
+   "loc": "p. 3",
+   "method": "text",
+   "check": "computed: 0.1 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the inductor, the input and the LED voltage."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The sense resistor sets the current; the table gives no limit of its own."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "Only the highest start-up voltage is given (vin_start_V)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

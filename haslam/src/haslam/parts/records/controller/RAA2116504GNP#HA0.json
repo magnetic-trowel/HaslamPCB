@@ -1,0 +1,318 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RAA2116504GNP#HA0",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RAA2116504GNP#HA0: 4.5 to 60 V input, 5 A synchronous buck, 90/37 mohm switches, 200 kHz to 2.5 MHz set by a resistor or 500 kHz without, synchronizable, spread spectrum, current-mode control with internal or external compensation, adjustable soft start and delay, power good, QFN-28 4 x 5 mm.",
+ "family": "RAA211650",
+ "variants": [
+  {
+   "mpn": "RAA2116504GNP#HA0",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/raa211650-datasheet",
+   "revision": "Rev.2.00",
+   "retrieved": "2026-12-24",
+   "sha256": "0485016ec0462cb53a1358a1ac4d1e813a727318ed32c9b2668b1a107c80961e",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-28 4 x 5 mm, exposed pad",
+  "body_mm": [
+   5.0,
+   4.0,
+   0.9
+  ],
+  "loc": "p. 33: nominal body, greatest height; the drawing gives a land pattern for reference. Pins from p. 5",
+  "pins": {
+   "1": "PGND",
+   "2": "PGND",
+   "3": "PVIN",
+   "4": "PVIN",
+   "5": "EN",
+   "6": "SYNC/MODE",
+   "7": "RT",
+   "8": "SET",
+   "9": "SS",
+   "10": "COMP",
+   "11": "FB",
+   "12": "V3_DLY",
+   "13": "PG",
+   "14": "AGND",
+   "15": "AVCC",
+   "16": "EBIAS",
+   "17": "PVCC",
+   "18": "PVIN",
+   "19": "PVIN",
+   "20": "PGND",
+   "21": "PGND",
+   "22": "BOOT",
+   "23": "PHASE",
+   "24": "PHASE",
+   "25": "PHASE",
+   "26": "PHASE",
+   "27": "PHASE",
+   "28": "PGND",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 65.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 35.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.2,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 8 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "up to the greatest duty times VIN",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 8 ratings"
+  },
+  "bias_vin_V": {
+   "min": 3.15,
+   "max": 12.0,
+   "cond": "at EBIAS",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 4.0,
+   "cond": "PVIN 24 V, EN 0",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "cond": "PVCC and AVCC, not switching",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_rising_V": {
+   "min": 3.95,
+   "typ": 4.15,
+   "max": 4.45,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.3,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "vcc_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 8"
+  },
+  "clock_kHz": {
+   "min": 465.0,
+   "typ": 500.0,
+   "max": 535.0,
+   "cond": "RT at AVCC",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "plus or minus 1 % at -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "ea_gm_uS": {
+   "typ": 2000.0,
+   "cond": "external compensation, printed as 2 mS",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "on_time_min_ns": {
+   "typ": 45.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "off_time_min_ns": {
+   "min": 235.0,
+   "typ": 265.0,
+   "max": 295.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "switch_low_side_mohm": {
+   "typ": 37.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "en_rising_V": {
+   "min": 1.425,
+   "typ": 1.5,
+   "max": 1.575,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 9"
+  },
+  "soft_start_ms": {
+   "min": 1.73,
+   "typ": 2.0,
+   "max": 2.33,
+   "cond": "SS at AVCC",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "soft_start_uA": {
+   "min": 4.0,
+   "typ": 5.0,
+   "max": 6.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "current_limit_valley_A": {
+   "min": 6.0,
+   "typ": 7.2,
+   "max": 9.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "current_limit_A": {
+   "min": 10.0,
+   "typ": 12.0,
+   "cond": "upper switch, design value",
+   "src": "ds",
+   "loc": "p. 10",
+   "type": "peak"
+  },
+  "current_limit_negative_A": {
+   "min": 2.9,
+   "typ": 3.5,
+   "max": 4.3,
+   "cond": "printed negative",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "hiccup_off_ms": {
+   "typ": 200.0,
+   "cond": "VIN 4.5 to 60 V, TJ -40 to 125 C (typical: TA 25 C)",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_C": {
+   "typ": 153.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "design value",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "PHASE, absolute maximum above PVIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW by a resistor from RT to AGND: 499 kohm 200 kHz, 90.9 kohm 1000 kHz, 40.2 kohm 2160 kHz; RT at AVCC: 500 kHz",
+   "src": "ds",
+   "loc": "p. 9",
+   "check": "90.9 kohm: 925 to 1075 kHz; equation 6 on p. 23 gives further values.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 30",
+   "check": "computed: R1 62.5 kohm, R2 20 kohm: 3.3 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_range_kHz",
+   "reason": "The range is printed as 200 kHz to 2.5 MHz, in two units (p. 1)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 33); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

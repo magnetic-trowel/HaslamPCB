@@ -1,0 +1,172 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL4016E1",
+ "manufacturer": "XLSEMI",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL4016E1: 8 to 36 V input, 12 A switch current non-synchronous (external Schottky) buck, 40 mohm P-channel switch, 180 kHz, internal compensation, 100 % duty, TO-220-5L.",
+ "family": "XL4016",
+ "variants": [
+  {
+   "mpn": "XL4016E1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ee7ce2503de0571a123bfac9e7690713.pdf?productCode=C55881",
+   "revision": "Rev 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "af9fe1b7a2838fe9d51d43e096a48508cc399180f7d5f2a60655e46c275c9285",
+   "note": "copy of the maker's sheet kept by LCSC under C55881"
+  }
+ ],
+ "package": {
+  "name": "TO-220-5L",
+  "body_mm": [
+   14.86,
+   10.16,
+   4.83
+  ],
+  "loc": "p. 9: case with its tab at mid tolerance, greatest thickness; pins from p. 2, 6 is the tab",
+  "pins": {
+   "1": "GND",
+   "2": "FB",
+   "3": "SW",
+   "4": "VC",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "free air, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 8.0,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "VIN 8 to 40 V, 5 V output, 0.5 to 8 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 2100.0,
+   "max": 5000.0,
+   "cond": "VFB 5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 144.0,
+   "typ": 180.0,
+   "max": 216.0,
+   "cond": "TA 25 C, VIN 24 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_short_kHz": {
+   "typ": 48.0,
+   "cond": "output short",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 14.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "TA 25 C, VIN 24 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "12 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "max": 32.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 180 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "144 to 216 kHz; 48 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND (the sheet numbers them the other way round)",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: R1 10 kohm, R2 3.3 kohm: 5.038 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2770SD-1215/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2770SD-1215: 2.7-5.5 V input, 250 mA step-down charge pump with several gains, output 1.5 or 1.2 V by a pin, 700 kHz, 20 mA linear regulator for the sleep mode, WSON-10 (DSC0010A).",
+ "family": "LM2770",
+ "variants": [
+  {
+   "mpn": "LM2770SD-1215/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2770.pdf",
+   "revision": "SNVS318E - NOVEMBER 2004 - REVISED MAY 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "2ba4cc905d53992cf06bfe7d177e839a33d70b0d92307faaadcc3500e702c980"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "output_V": {
+   "min": 1.42,
+   "typ": 1.495,
+   "max": 1.57,
+   "cond": "VSEL high, 150 mA, VIN 3 to 4.5 V, limits over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "output_low_V": {
+   "min": 1.14,
+   "typ": 1.205,
+   "max": 1.27,
+   "cond": "VSEL low, 150 mA, limits over temperature",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 0.25,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 75.0,
+   "cond": "no load, SLEEP low; 50 typ, 65 max in the sleep mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.5,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 475.0,
+   "typ": 700.0,
+   "max": 925.0,
+   "cond": "VIN 2.7 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_short_A": {
+   "typ": 0.4,
+   "cond": "into an output below 165 mV",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "recovers at 140 C",
+   "src": "ds",
+   "loc": "p. 11 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -30.0,
+   "max": 105.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "WSON-10, depends on the board",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 700 kHz typ (475 to 925 kHz); no setting pin",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "700 kHz, V_IN 5 V, V_OUT 1.5 V: on time (V_OUT/V_IN)/f = 429 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "Fixed outputs: VSEL high gives 1.5 V, low 1.2 V",
+   "src": "ds",
+   "loc": "p. 4 output voltage",
+   "check": "VSEL at 1.8 V: 1.495 V typ"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "only the current into a shorted output is printed, see current_short_A"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSC0010A)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "VSEL",
+   "2": "EN",
+   "3": "C2+",
+   "4": "GND",
+   "5": "C2-",
+   "6": "VOUT",
+   "7": "C1-",
+   "8": "C1+",
+   "9": "VIN",
+   "10": "SLEEP",
+   "11": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 19 recommended land pattern DSC0010A",
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.4,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.4,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.4,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.4,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.4,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.4,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.4,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.4,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.6,
+    2
+   ]
+  ]
+ }
+}

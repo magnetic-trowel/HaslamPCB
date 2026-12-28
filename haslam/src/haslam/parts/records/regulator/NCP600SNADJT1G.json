@@ -1,0 +1,523 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP600SNADJT1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP600SNADJT1G: 150 mA low-noise low-dropout regulator with enable, adjustable output, 1.75-6 V input, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCP600",
+ "variants": [
+  {
+   "mpn": "NCP600SN330T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP600SNADJT1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp600-d.pdf",
+   "revision": "February, 2026 - Rev. 12",
+   "retrieved": "2026-12-25",
+   "sha256": "53526ec0a2dfb302903d3020e552fdf945ccd042009b4f117e30e7d6afbf42e7"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.75,
+   "max": 6.0,
+   "cond": "at least the output plus the dropout",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.15,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 50.0,
+   "cond": "10 Hz to 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "ENABLE at 0 V, VIN 6 V, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "voltage increasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "voltage decreasing",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "turn_on_us": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "ENABLE from 0 V to VIN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum; the limits hold for an ambient of -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 215.0,
+   "cond": "TSOP-5, 645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic or tantalum; no minimum series resistance",
+   "src": "ds",
+   "loc": "p. 11 output capacitor"
+  },
+  "vout_V": {
+   "min": 1.25,
+   "max": 5.0,
+   "cond": "setting range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "reference_V": {
+   "min": 1.231,
+   "typ": 1.25,
+   "max": 1.269,
+   "cond": "ADJ tied to the output, 1 to 150 mA, VIN 1.75 to 6.0 V, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.2353,
+   "max": 2.353,
+   "cond": "1.25 V output, VIN 1.75 to 6.0 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /1.0/10 mV; times 1/4.25"
+  },
+  "load_regulation_mV_A": {
+   "typ": 13.42,
+   "max": 100.7,
+   "cond": "1.25 V output, 1 to 150 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /2.0/15 mV; times 1000/149"
+  },
+  "current_short_A": {
+   "min": 0.3,
+   "typ": 0.55,
+   "max": 0.8,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 135.0,
+   "cond": "1 to 150 mA, 1.25 V output",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 55.0,
+   "cond": "1 to 150 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 175.0,
+   "max": 250.0,
+   "cond": "1.25 V output; 75 typical, 125 at most from 2.8 to 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 1840.0,
+   "cond": "stable at every point of the figure: VOUT 1.25 V, 1 to 10 uF; stable below the curve; the 5.0 V curve lies higher",
+   "src": "ds",
+   "loc": "p. 10 Figure 30. output stability with output capacitor ESR",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0003419,
+     9.558
+    ],
+    [
+     0.002011,
+     6.506
+    ],
+    [
+     0.003086,
+     5.11
+    ],
+    [
+     0.00492,
+     3.7
+    ],
+    [
+     0.006763,
+     3.017
+    ],
+    [
+     0.008541,
+     2.671
+    ],
+    [
+     0.01444,
+     2.235
+    ],
+    [
+     0.02414,
+     1.999
+    ],
+    [
+     0.07997,
+     1.837
+    ],
+    [
+     0.1496,
+     1.845
+    ]
+   ],
+   "cond": "VOUT 1.25 V, 1 to 10 uF; stable below the curve; the 5.0 V curve lies higher",
+   "src": "ds",
+   "loc": "p. 10 Figure 30. output stability with output capacitor ESR",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range",
+   "same_as": "NCP600SN330T1G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0002068,
+     104.0
+    ],
+    [
+     0.005806,
+     103.1
+    ],
+    [
+     0.01126,
+     102.2
+    ],
+    [
+     0.0142,
+     101.9
+    ],
+    [
+     0.01876,
+     101.4
+    ],
+    [
+     0.02265,
+     101.1
+    ],
+    [
+     0.0324,
+     100.6
+    ],
+    [
+     0.03922,
+     100.4
+    ],
+    [
+     0.04626,
+     100.2
+    ],
+    [
+     0.06142,
+     99.97
+    ],
+    [
+     0.07047,
+     99.9
+    ],
+    [
+     0.09483,
+     99.87
+    ],
+    [
+     0.1185,
+     99.93
+    ],
+    [
+     0.1281,
+     100.1
+    ],
+    [
+     0.1497,
+     101.0
+    ]
+   ],
+   "cond": "VOUT 1.25 V, VIN 1.75 V",
+   "src": "ds",
+   "loc": "p. 8 Figure 22. ground current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     120.0,
+     62.0
+    ],
+    [
+     1000.0,
+     55.0
+    ],
+    [
+     10000.0,
+     38.0
+    ]
+   ],
+   "cond": "1 to 150 mA, VIN 1 V above the output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP600SN330T1G"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     69.0
+    ],
+    [
+     183.0,
+     67.35
+    ],
+    [
+     300.0,
+     66.0
+    ],
+    [
+     416.6,
+     64.23
+    ],
+    [
+     628.0,
+     62.01
+    ],
+    [
+     1000.0,
+     59.5
+    ],
+    [
+     1238.0,
+     57.81
+    ],
+    [
+     1573.0,
+     55.9
+    ],
+    [
+     2549.0,
+     52.01
+    ],
+    [
+     3717.0,
+     48.93
+    ],
+    [
+     5713.0,
+     45.25
+    ],
+    [
+     7262.0,
+     43.0
+    ],
+    [
+     10000.0,
+     40.0
+    ],
+    [
+     11730.0,
+     38.15
+    ],
+    [
+     15730.0,
+     34.77
+    ],
+    [
+     20000.0,
+     32.0
+    ],
+    [
+     24830.0,
+     30.13
+    ],
+    [
+     30000.0,
+     28.5
+    ],
+    [
+     40000.0,
+     28.5
+    ],
+    [
+     52370.0,
+     26.59
+    ],
+    [
+     66750.0,
+     24.87
+    ],
+    [
+     82810.0,
+     23.34
+    ],
+    [
+     100000.0,
+     22.0
+    ]
+   ],
+   "cond": "VOUT 1.25 V, VIN 2.25 V, 1 to 150 mA, 1 uF",
+   "src": "ds",
+   "loc": "p. 9 Figure 29",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "src": "ds",
+   "method": "text",
+   "expr": "V_OUT = 1.250*(1 + R1/R2) + I_ADJ*R1, R1 from OUT to ADJ, R2 from ADJ to ground",
+   "loc": "p. 12 eq. 1",
+   "check": "R1 = R2, no ADJ current: 2.5 V (computed)"
+  }
+ },
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 120: table 62, figure 68.5; 1000: table 55, figure 59.5; 10000: table 38, figure 40. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "ENABLE",
+   "4": "ADJ",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 15 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the figures show it against temperature"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

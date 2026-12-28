@@ -1,0 +1,387 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "S-1167B30-M5T1U",
+ "manufacturer": "ABLIC",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "S-1167B30-M5T1U: 150 mA CMOS low-dropout regulator with enable, 3 V fixed output, 2-6.5 V input, 9 uA quiescent current, SOT-23-5 (MP005-A).",
+ "family": "S-1167",
+ "variants": [
+  {
+   "mpn": "S-1167B30-M5T1U",
+   "note": "this record"
+  },
+  {
+   "mpn": "S-1167B33-M5T1U",
+   "note": "own record"
+  },
+  {
+   "mpn": "S-1167B50-M5T1U",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ablic.com/en/doc/datasheet/voltage_regulator/S1167_E.pdf",
+   "revision": "Rev.3.2_02",
+   "retrieved": "2026-12-25",
+   "sha256": "fe96da83925e0609f822c2f5d321d2359ef1b22e61ee382eac6499a616bb5495"
+  }
+ ],
+ "params": {
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.5,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VIN to VSS",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "output 5 % low, VIN at least VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 2.97,
+   "typ": 3.0,
+   "max": 3.03,
+   "cond": "30 mA, VIN = VOUT + 1 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.99x,1.01x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 1.5,
+   "max": 6.0,
+   "cond": "30 mA, VIN from VOUT + 0.5 V to 6.5 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.05/0.2 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 200.0,
+   "max": 400.0,
+   "cond": "0.01 to 100 mA",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 9.0,
+   "max": 16.0,
+   "cond": "no load, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 0.9,
+   "cond": "ON/OFF pin off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.3,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "over the whole temperature range",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1000.0,
+   "cond": "condition of application",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "on",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 150.0,
+   "max": 230.0,
+   "cond": "output 2 % low, TA 25 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "30 mA, VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     83.0
+    ],
+    [
+     18.13,
+     85.17
+    ],
+    [
+     30.0,
+     87.0
+    ],
+    [
+     100.0,
+     87.0
+    ],
+    [
+     147.0,
+     83.11
+    ],
+    [
+     200.0,
+     80.0
+    ],
+    [
+     316.8,
+     76.86
+    ],
+    [
+     457.6,
+     74.34
+    ],
+    [
+     692.2,
+     71.51
+    ],
+    [
+     1000.0,
+     69.0
+    ],
+    [
+     1246.0,
+     66.2
+    ],
+    [
+     1552.0,
+     63.4
+    ],
+    [
+     1933.0,
+     60.6
+    ],
+    [
+     2408.0,
+     57.8
+    ],
+    [
+     3000.0,
+     55.0
+    ],
+    [
+     3242.0,
+     54.23
+    ],
+    [
+     4599.0,
+     50.74
+    ],
+    [
+     6275.0,
+     47.65
+    ],
+    [
+     7921.0,
+     45.32
+    ],
+    [
+     10000.0,
+     43.0
+    ],
+    [
+     12170.0,
+     41.04
+    ],
+    [
+     14800.0,
+     39.07
+    ],
+    [
+     20260.0,
+     35.93
+    ],
+    [
+     25640.0,
+     33.57
+    ],
+    [
+     33470.0,
+     30.82
+    ],
+    [
+     40170.0,
+     28.85
+    ],
+    [
+     48210.0,
+     26.88
+    ],
+    [
+     55780.0,
+     25.3
+    ],
+    [
+     64540.0,
+     23.73
+    ],
+    [
+     83330.0,
+     20.97
+    ],
+    [
+     100000.0,
+     19.0
+    ],
+    [
+     112500.0,
+     20.18
+    ],
+    [
+     131600.0,
+     21.75
+    ],
+    [
+     148000.0,
+     22.93
+    ],
+    [
+     173200.0,
+     24.5
+    ],
+    [
+     228000.0,
+     27.25
+    ],
+    [
+     266700.0,
+     28.82
+    ],
+    [
+     312300.0,
+     30.4
+    ],
+    [
+     366700.0,
+     32.0
+    ],
+    [
+     430500.0,
+     33.6
+    ],
+    [
+     570200.0,
+     36.4
+    ],
+    [
+     755100.0,
+     39.2
+    ],
+    [
+     1000000.0,
+     42.0
+    ]
+   ],
+   "cond": "VOUT 3 V, VIN 4 V, 30 mA, 1 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 19 7",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (MP005-A)",
+  "pins": {
+   "1": "VIN",
+   "2": "VSS",
+   "3": "ON/OFF",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 24",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the sheet gives the current into a short only (p. 8)"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "not given; the ambient range is -40 to 85 C (p. 7)"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not given; the sheet has a power dissipation at 25 C instead (p. 7)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the current at no load only"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the drawing gives the body and the leads; the sheet shows no land pattern for this package"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

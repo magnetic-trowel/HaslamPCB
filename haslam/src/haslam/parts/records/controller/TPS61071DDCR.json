@@ -1,0 +1,321 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61071DDCR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61071DDCR: adjustable output, 0.5 V feedback synchronous step-up (boost) converter with integrated 0.48 and 0.6 ohm switches and a 0.6 A switch limit, 1.2 MHz peak current mode, fixed frequency at light load, internal compensation, load disconnected in shutdown, SOT-23-THIN-6 (DDC0006A).",
+ "family": "TPS61070, TPS61071, TPS61072 and TPS61073 (one data sheet)",
+ "variants": [
+  {
+   "mpn": "TPS61070DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61071DDCR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS61072DDCR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS61073DDCR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61070.pdf",
+   "revision": "SLVS510E - JULY 2006 - REVISED MARCH 2015",
+   "retrieved": "2026-12-24",
+   "sha256": "75fcbbb1236b3fc8839e94608140d90e53d19ae57c503222adc310832883e308"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SLVMB37",
+   "revision": "SLVMB37 \"TPS61070 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "53c8a66daaf59acbffd1a9b132727a04e9be38a7425569cf49d16b64dada8f81",
+   "note": "TPS61070_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW, VOUT, VBAT, EN, FB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 139.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 34.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 42.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 40.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "reference_V": {
+   "min": 0.495,
+   "typ": 0.5,
+   "max": 0.505,
+   "cond": "feedback voltage",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "fb_bias_nA": {
+   "typ": 10.0,
+   "cond": "typical current into FB",
+   "src": "ds",
+   "loc": "p. 12 text",
+   "method": "text"
+  },
+  "current_limit_A": {
+   "min": 0.5,
+   "typ": 0.6,
+   "max": 0.7,
+   "cond": "VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (switch)"
+  },
+  "switch_low_side_mohm": {
+   "typ": 480.0,
+   "cond": "boost switch, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 600.0,
+   "cond": "rectifying switch, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 0.8,
+   "cond": "VBAT falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vin_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "recommended supply at VBAT, after start-up",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_start_V": {
+   "typ": 1.1,
+   "max": 1.2,
+   "cond": "minimum input for start-up, 270 ohm load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vout_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "adjustable",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 19.0,
+   "max": 30.0,
+   "cond": "from VOUT, no load, VBAT 1.2 V, VOUT 3.3 V, 25 C; 0.5 typ, 1 max more from VBAT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 0.5,
+   "cond": "EN 0 V, VBAT 1.2 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_pct": {
+   "max": 20.0,
+   "cond": "share of VBAT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_pct": {
+   "min": 80.0,
+   "cond": "share of VBAT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 960.0,
+   "typ": 1200.0,
+   "max": 1440.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 480.0,
+   "cond": "boost switch",
+   "src": "model",
+   "loc": "TPS61070_TRANS.LIB: .MODEL _U5_S1 Ron=480m",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 600.0,
+   "cond": "rectifying switch",
+   "src": "model",
+   "loc": "TPS61070_TRANS.LIB: .MODEL _U5_S2 Ron=600m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed inside",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 227 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2), R2 about 180 to 200 kohm (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "V_OUT 3.3 V with R2 180 kohm: R1 = 1008 kohm (computed); the sheet chooses 1 Mohm"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SLVMB37",
+   "kind": "spice",
+   "note": "TPS61070 PSpice transient model, TPS61070_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "notes": [
+  "Model values are of the sister part TPS61070, which adds the power save mode."
+ ],
+ "package": {
+  "name": "SOT-23-THIN-6 (DDC0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "EN",
+   "4": "FB",
+   "5": "VOUT",
+   "6": "VBAT"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.35,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 27 DDC0006A land pattern"
+ }
+}

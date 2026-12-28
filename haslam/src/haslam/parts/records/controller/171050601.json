@@ -1,0 +1,227 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "171050601",
+ "manufacturer": "Wuerth Elektronik",
+ "class": "controller",
+ "status": "research record",
+ "summary": "171050601: 6 to 36 V input, 0.8 to 6 V output, 5 A synchronous buck module with a 3.3 uH inductor inside, 812 kHz, synchronizable, current-mode control with internal compensation, soft start and tracking, TO-263-7 with exposed pad.",
+ "family": "MagI3C VDRM: WPMDM1500602",
+ "variants": [
+  {
+   "mpn": "171050601",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/06df/0900766b814589c9.pdf",
+   "revision": "REV 1.0",
+   "retrieved": "2026-12-25",
+   "sha256": "92bd4de201d64192d42e7114d25dbe9d868b9123adae797bba331a9d76c4837b",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "TO-263-7EP module, 1.27 mm pitch",
+  "body_mm": [
+   10.16,
+   9.85,
+   4.67
+  ],
+  "loc": "p. 20: nominal body, greatest height without the stand-off; exposed pad 8.54 x 5.35; the recommended soldering pad there (seven of 3.06 x 0.89, row centre 7.305 from the centre of the 8.54 x 5.35 pad) is not copied. Pins from p. 2",
+  "pins": {
+   "1": "VIN",
+   "2": "SYNC",
+   "3": "EN",
+   "4": "AGND",
+   "5": "FB",
+   "6": "SS/TRK",
+   "7": "VOUT",
+   "EP": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 6.0,
+   "max": 36.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 3 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 6.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 12.0,
+   "cond": "four-layer board 3.5 x 3.5 inch, 3 oz copper outside, 60 vias",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.9,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "current_limit_A": {
+   "min": 5.4,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3",
+   "type": "peak"
+  },
+  "en_rising_V": {
+   "min": 1.1,
+   "typ": 1.279,
+   "max": 1.458,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 711.0,
+   "typ": 812.0,
+   "max": 914.0,
+   "cond": "SYNC at ground",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "sync_range_kHz": {
+   "min": 650.0,
+   "max": 950.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "duty_max_pct": {
+   "typ": 83.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_uA": {
+   "min": 40.0,
+   "typ": 50.0,
+   "max": 60.0,
+   "cond": "VSS 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 1.6,
+   "cond": "set inside",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.796,
+   "max": 0.816,
+   "cond": "5 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 2600.0,
+   "cond": "VFB 0.86 V, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "cout_uF": {
+   "min": 200.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 10"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 812 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "711 to 914 kHz; 650 to 950 kHz by a clock at SYNC.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.796 V*(1 + R_FBT/R_FBB), 1 to 10 kohm each",
+   "src": "ds",
+   "loc": "p. 9 eq. 1",
+   "check": "computed: 3.32 and 1.07 kohm, figures chosen for the check: 3.266 V."
+  },
+  "soft_start": {
+   "expr": "C_SS = t_SS*50 uA/0.796 V; 1.6 ms without a capacitor",
+   "src": "ds",
+   "loc": "p. 11 eq. 6",
+   "check": "computed: 0.22 uF: 3.50 ms, 0.47 uF: 7.48 ms, the examples of the sheet"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 20); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

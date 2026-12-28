@@ -1,0 +1,193 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL7005A",
+ "manufacturer": "XLSemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL7005A: 5 to 80 V input, 0.4 A non-synchronous (external Schottky) buck, bipolar switch, 150 kHz, SOP8-EP.",
+ "family": "XL7005A",
+ "variants": [
+  {
+   "mpn": "XL7005A",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/03709da1532840a69ffb43b2a0452964.pdf",
+   "revision": "Rev 1.0",
+   "retrieved": "2026-12-24",
+   "sha256": "6a632bb19da8e76696b717c6143ad0d7eb770bb9981ced8f1c66eb4ce4ed58f7",
+   "note": "copy of the maker's sheet kept by LCSC under C50848"
+  }
+ ],
+ "package": {
+  "name": "SOP8-EP, exposed pad (ground)",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 9",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "SW",
+   "3": "FB",
+   "4": "EN",
+   "5": "GND",
+   "6": "GND",
+   "7": "GND",
+   "8": "GND",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 80.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 60.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "reference_V": {
+   "min": 1.225,
+   "typ": 1.25,
+   "max": 1.275,
+   "cond": "Ta 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 85.0,
+   "max": 200.0,
+   "cond": "EN 2 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 5000.0,
+   "cond": "Ta 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 120.0,
+   "typ": 150.0,
+   "max": 180.0,
+   "cond": "Ta 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 0.5,
+   "cond": "Ta 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "en_off_V": {
+   "typ": 1.6,
+   "cond": "EN is active low",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_on_V": {
+   "typ": 0.8,
+   "cond": "EN is active low",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_vcesat_V": {
+   "typ": 0.87,
+   "cond": "0.4 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "Ta 25 C, VIN 48 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 0.4,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 150 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R2/R1), R2 from the output to FB, R1 from FB to GND",
+   "src": "ds",
+   "loc": "p. 8 Figure 10",
+   "check": "computed: R2 10 kohm, R1 3.3 kohm: 5.04 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

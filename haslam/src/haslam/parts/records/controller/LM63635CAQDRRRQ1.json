@@ -1,0 +1,360 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM63635CAQDRRRQ1",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM63635CAQDRRRQ1: 3.5-adjustable output V input, 3.25 A automotive synchronous step-down converter, 2.1 MHz, adjustable output, 1 V reference, 23 uA quiescent current, WSON-12 (DRR0012E).",
+ "family": "LM63635-Q1",
+ "variants": [
+  {
+   "mpn": "LM63635DQPWPRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM63635DQDRRRQ1",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM63635CAQDRRRQ1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm63635-q1.pdf",
+   "revision": "SNVSBK9J - NOVEMBER 2019 - REVISED JUNE 2026",
+   "retrieved": "2026-12-25",
+   "sha256": "7904f16c623702a88f1560b64de9e0ab3b7bfbe31f015175be28a9475d7e5923"
+  }
+ ],
+ "params": {
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "adjustable version",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 20.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 3.25,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 23.0,
+   "max": 40.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.3,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "max": 3.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.9,
+   "typ": 4.4,
+   "max": 5.4,
+   "cond": "high side, duty cycle near 0",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "min": 3.2,
+   "typ": 3.7,
+   "max": 4.4,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 93.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 61.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "max": 75.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1850.0,
+   "typ": 2100.0,
+   "max": 2350.0,
+   "cond": "RT at GND; fixed in the C version",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "typ": 163.0,
+   "max": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 12 Specifications"
+  },
+  "vin_V": {
+   "min": 3.5,
+   "max": 36.0,
+   "cond": "recommended operating conditions, WSON",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "WSON",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.4,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 44.6,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 20.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 20.7,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 6.3,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 250,
+   "max": 2200,
+   "cond": "by the resistor at RT",
+   "src": "ds",
+   "loc": "p. 15 switching frequency selection",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended junction temperature range, table heading",
+   "src": "ds",
+   "loc": "p. 6 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 2.1 MHz; SYNC/MODE takes 250 to 2200 kHz",
+   "src": "ds",
+   "loc": "p. 3 device comparison table",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 25 eq. 5",
+   "check": "V_OUT 5 V with R2 24.9 kohm: R1 = 99.6 kohm (computed)"
+  },
+  "enable_uvlo_divider": {
+   "expr": "R_ENT = R_ENB*(V_ON/1.5 V - 1), R_ENT from the input to EN, R_ENB from EN to ground; V_OFF = 0.94 V*V_ON/1.5 V",
+   "src": "ds",
+   "loc": "p. 29 eq. 12, with the thresholds of p. 8",
+   "check": "on at 6 V with R_ENB 100 kohm: 300 kohm (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-12 (DRR0012E)",
+  "body_mm": [
+   3,
+   3,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "CBOOT",
+   "3": "NC",
+   "4": "VCC",
+   "5": "SYNC/MODE",
+   "6": "RESET",
+   "7": "FB",
+   "8": "NC",
+   "9": "AGND",
+   "10": "EN",
+   "11": "NC",
+   "12": "VIN",
+   "13": "PGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.39,
+    -1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "2",
+    -1.39,
+    -0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "3",
+    -1.39,
+    -0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "4",
+    -1.39,
+    0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "5",
+    -1.39,
+    0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "6",
+    -1.39,
+    1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "7",
+    1.39,
+    1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "8",
+    1.39,
+    0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "9",
+    1.39,
+    0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "10",
+    1.39,
+    -0.25,
+    0.62,
+    0.25
+   ],
+   [
+    "11",
+    1.39,
+    -0.75,
+    0.62,
+    0.25
+   ],
+   [
+    "12",
+    1.39,
+    -1.25,
+    0.62,
+    0.25
+   ],
+   [
+    "13",
+    0,
+    0,
+    1.3,
+    2.5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 54 DRR0012E land pattern"
+ }
+}

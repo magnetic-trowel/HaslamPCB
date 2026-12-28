@@ -1,0 +1,456 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR23625CFDDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR23625CFDDAR: 4-36 V input, 2.5 A synchronous step-down converter with integrated 185/105 mohm switches, 2.1 MHz fixed clock with synchronisation, peak current mode, forced PWM at light load, 1 V reference, internal compensation and soft start, HSOIC-8 with pad (DDA0008B).",
+ "family": "LMR23625 (F: forced PWM, P: power good; one data sheet)",
+ "variants": [
+  {
+   "mpn": "LMR23625CDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR23625CFDDAR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMR23625CFPDRRR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr23625.pdf",
+   "revision": "SNVSAH3E - FEBRUARY 2018 - REVISED JULY 2020",
+   "retrieved": "2026-12-24",
+   "sha256": "564b91c76207d83909bac1c8dbc51ecb11f6ad6c5909f5dff776b72e47adccbe"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMAU8",
+   "revision": "SNVMAU8 \"LMR23625CF PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "bc2971602e4b058030de926532a7e8a4910cbf727d38ace4833da1fb6dcb9655",
+   "note": "LMR23625CF_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 36.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 42.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 3.3,
+   "typ": 3.7,
+   "max": 3.9,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.9,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "max": 4.0,
+   "cond": "EN 0 V, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.4,
+   "typ": 1.55,
+   "max": 1.7,
+   "cond": "0.4 V hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.98,
+   "typ": 1.0,
+   "max": 1.02,
+   "cond": "VIN 4 to 36 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "fb_leakage_nA": {
+   "typ": 10.0,
+   "cond": "VFB 1 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "typ": 4.1,
+   "cond": "internal LDO",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "min": 162.0,
+   "typ": 170.0,
+   "max": 178.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 100.0,
+   "cond": "specified by design",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "sw_abs_max_V": {
+   "min": -5.0,
+   "max": 42.0,
+   "cond": "SW to PGND, less than 10 ns; DC -1 V to VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 45.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 5.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "switch_high_side_mohm": {
+   "typ": 185.0,
+   "cond": "12 V input, 1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 105.0,
+   "cond": "12 V input, 1 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.6,
+   "typ": 4.8,
+   "max": 6.2,
+   "cond": "HSOIC",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_low_side_A": {
+   "min": 2.8,
+   "typ": 3.5,
+   "max": 4.6,
+   "cond": "HSOIC",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "valley (low side)"
+  },
+  "soft_start_ms": {
+   "typ": 2.0,
+   "cond": "HSOIC, internal",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "hiccup_ms": {
+   "typ": 5.0,
+   "cond": "HSOIC, wait before a retry",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1785.0,
+   "typ": 2100.0,
+   "max": 2415.0,
+   "cond": "fixed clock",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "clock at EN/SYNC",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "current_limit_negative_A": {
+   "min": 1.3,
+   "typ": 2.0,
+   "max": 2.7,
+   "cond": "magnitude, current sinking into the low side, forced PWM version; printed as negative",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "text; the table gives the typical value and the limit of 90 ns for the WSON package only",
+   "src": "ds",
+   "loc": "p. 14 Specifications"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW above VIN, DC; printed as VIN + 0.3 V",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "model_reference_V": {
+   "typ": 1.01,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: V_U2_V1 U2_N16645822 0 1.01",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 5.0,
+   "cond": "peak command, less the slope compensation",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: { LIMIT ( (( V(COMP)-0.25)*6.7) - V(ISLOPE), 5,",
+   "method": "model"
+  },
+  "model_current_sense_gain_A_V": {
+   "typ": 6.7,
+   "cond": "COMP to peak switch current, zero at COMP 0.25 V",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: { LIMIT ( (( V(COMP)-0.25)*6.7) - V(ISLOPE), 5,",
+   "method": "model"
+  },
+  "model_ea_gm_uS": {
+   "typ": 20.0,
+   "cond": "output limited to +/-3 uA; 7 uS until the reference is up",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: (V(VREF) - V(U1_N16743905))*20u,",
+   "method": "model"
+  },
+  "model_uvlo_rising_V": {
+   "typ": 3.699,
+   "cond": "0.4 V hysteresis",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: V_U7_V4 U7_N16734846 0 3.699",
+   "method": "model"
+  },
+  "model_en_rising_V": {
+   "typ": 1.499,
+   "cond": "enable threshold",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: V_U7_V7 U7_N16735086 0 1.499",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 185.0,
+   "cond": "high-side switch",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: .MODEL _U4_S1 Ron=185m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 105.0,
+   "cond": "low-side switch",
+   "src": "model",
+   "loc": "LMR23625CF_TRANS.LIB: .MODEL _U4_S2 Ron=105m",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 2.1 MHz typ, or a clock of 200 kHz to 2.2 MHz at EN/SYNC",
+   "src": "ds",
+   "loc": "p. 8 switching characteristics",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "2100 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 131 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + RFBT/RFBB) (RFBT from V_OUT to FB, RFBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 adjustable output voltage",
+   "check": "V_OUT 5 V with RFBB 22.1 kohm: RFBT = 88.4 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAU8",
+   "kind": "spice",
+   "note": "LMR23625CF PSpice transient model, LMR23625CF_TRANS.LIB; readable, values in the model_ parameters"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAU2",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  },
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMAU9",
+   "kind": "spice",
+   "note": "encrypted PSpice library: it runs in PSpice, its values cannot be read"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives it for the pulse-skipping (PFM) versions only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BOOT",
+   "3": "VCC",
+   "4": "FB",
+   "5": "EN/SYNC",
+   "6": "AGND",
+   "7": "VIN",
+   "8": "PGND",
+   "9": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 41 DDA0008B land pattern"
+ }
+}

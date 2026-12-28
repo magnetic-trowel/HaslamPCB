@@ -1,0 +1,211 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TX4138",
+ "manufacturer": "XDS",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TX4138: 4.5 to 60 V input, 4 A non-synchronous (external Schottky) buck, 32 mohm switch, 200 kHz, current-mode control with internal compensation, current limit by an external sense resistor, power good, ESOIC-8.",
+ "family": "TX4138",
+ "variants": [
+  {
+   "mpn": "TX4138",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d024c4d04581d564b9ef26614fc64acf.pdf?productCode=C329267",
+   "revision": "TX4138_V1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "cd9a50cd5518466792e8d75385aa5ff688a823e27babec7d15f765a9abb18e52",
+   "note": "copy of the maker's sheet kept by LCSC under C329267"
+  }
+ ],
+ "package": {
+  "name": "SO-8 with exposed pad (ESOIC8)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.65
+  ],
+  "loc": "p. 7: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "SW",
+   "2": "ILIM",
+   "3": "VIN",
+   "4": "GND",
+   "5": "FB",
+   "6": "EN",
+   "7": "POK",
+   "8": "BS",
+   "EP": "ILIM"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 62.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 2 recommended operating conditions"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 40.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 2"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "on about 42 x 45 mm of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 15.0,
+   "cond": "on about 42 x 45 mm of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "reference_V": {
+   "min": 0.785,
+   "typ": 0.805,
+   "max": 0.825,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "switch_high_side_mohm": {
+   "typ": 32.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_kHz": {
+   "min": 160.0,
+   "typ": 200.0,
+   "max": 240.0,
+   "cond": "VFB 0.6 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "clock_short_kHz": {
+   "typ": 70.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "VFB 1 V, by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_rising_V": {
+   "min": 3.0,
+   "typ": 3.3,
+   "max": 3.6,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.2,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 700.0,
+   "cond": "VEN 2 V, VFB 1 V",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 3"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "ff_cap_pF": {
+   "min": 4.7,
+   "max": 12.0,
+   "cond": "recommended between FB and the output",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 200 kHz fixed",
+   "src": "ds",
+   "loc": "p. 3 switching frequency",
+   "check": "160 to 240 kHz; 70 kHz with FB at 0.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.805 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: R1 300 kohm, R2 57.1 kohm: 5.034 V"
+  }
+ },
+ "notes": [
+  "The feedback row is printed for an input up to 80 V, above the 62 V maximum rating of the input."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "Set by an external sense resistor between VIN and ILIM (p. 3 note 4)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C, 150 C as absolute maximum and a 160 C thermal shutdown."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

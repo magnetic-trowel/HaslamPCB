@@ -1,0 +1,254 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1077STAT3G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1077STAT3G: offline switcher with a 700 V, 65 kHz, 4.7 ohm MOSFET and a 0.94 A peak limit, with frequency foldback and jitter, supplied from the drain, for an optocoupler, SOT-223.",
+ "family": "NCP1070, NCP1071, NCP1072, NCP1075, NCP1076, NCP1077",
+ "variants": [
+  {
+   "mpn": "NCP1071STBT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1072STBT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1072STAT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1075STBT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1075STAT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1076STBT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1076STAT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1077STBT3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP1077STAT3G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1070-d.pdf",
+   "revision": "Rev. 11",
+   "retrieved": "2026-12-25",
+   "sha256": "fcb67a8495b461a9faf6b60ae984f66f11634d1c96d4a1d90a0b3f97aec9f287"
+  }
+ ],
+ "package": {
+  "name": "SOT-223",
+  "pins": {
+   "1": "VCC",
+   "2": "FB",
+   "3": "DRAIN",
+   "4": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2"
+ },
+ "params": {
+  "clock_kHz": {
+   "min": 59.0,
+   "typ": 65.0,
+   "max": 71.0,
+   "cond": "TJ 25 C, without jitter",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.846,
+   "typ": 0.94,
+   "max": 1.034,
+   "cond": "at the start of the cycle, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "type": "peak"
+  },
+  "theta_ja_K_W": {
+   "typ": 55.0,
+   "cond": "1 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_abs_max_V": {
+   "min": -0.3,
+   "max": 10.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "drain",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_0p36in2_K_W": {
+   "typ": 74.0,
+   "cond": "0.36 square inch of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vcc_source_on_V": {
+   "min": 6.5,
+   "typ": 6.8,
+   "max": 7.2,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 6.1,
+   "typ": 6.3,
+   "max": 6.6,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 200.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_light_load_min_kHz": {
+   "min": 21.0,
+   "typ": 25.0,
+   "max": 29.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fault_timer_ms": {
+   "min": 40.0,
+   "typ": 53.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 1.0,
+   "max": 1.3,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 4700.0,
+   "max": 6900.0,
+   "cond": "50 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_source_mA": {
+   "min": 5.2,
+   "typ": 9.2,
+   "max": 12.2,
+   "cond": "VCC 0.2 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.7,
+   "typ": 8.1,
+   "max": 8.5,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "duty_max_pct": {
+   "min": 65.0,
+   "typ": 69.0,
+   "max": 73.0,
+   "cond": "VCC 8 V, typical at TJ 25 C, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 65 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "The letter after ST names the clock; folds back to 25 kHz at light load.",
+   "set_by": "fixed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from the drain (breakdown 700 V)."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "The table gives the supply current while switching (supply_mA)."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum junction temperature is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has no drawing of the SOT-223 package, so neither body size nor land pattern is given."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

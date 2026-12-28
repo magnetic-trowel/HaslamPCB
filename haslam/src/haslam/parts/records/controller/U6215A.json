@@ -1,0 +1,247 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "U6215A",
+ "manufacturer": "UNI-Semiconductor (Youen)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "U6215A: quasi-resonant flyback switcher with primary-side voltage and current regulation, integrated 700 V bipolar transistor, external emitter shunt, cable drop compensation, SOP-7.",
+ "family": "U6215A&B&C",
+ "variants": [
+  {
+   "mpn": "U6215A",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e9115c56b11177d296de0a6d29f52655.pdf?productCode=C2763853",
+   "revision": "VJ13E",
+   "retrieved": "2026-12-25",
+   "sha256": "9eaed4894b621fff8eefc05bc9031d07fb697dacc7998d4d4f0147e22976f9b7",
+   "note": "copy of the maker's sheet kept by LCSC under C2763853"
+  }
+ ],
+ "package": {
+  "name": "SOP-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "pins": {
+   "1": "VDD",
+   "2": "FB",
+   "3": "FB",
+   "4": "CS",
+   "5": "C",
+   "6": "C",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 2, body p. 10"
+ },
+ "params": {
+  "vin_V": {
+   "min": 5.0,
+   "max": 21.0,
+   "cond": "VDD, recommended operation conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.97,
+   "typ": 2.0,
+   "max": 2.03,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 83.0,
+   "cond": "SOP-7, the sheet does not say to where",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vin_abs_max_V": {
+   "max": 26.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "clock_range_kHz": {
+   "min": 35.0,
+   "max": 70.0,
+   "cond": "at full load, recommended operation conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 3.0,
+   "max": 20.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.8,
+   "max": 1.5,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 500.0,
+   "max": 1000.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 10.5,
+   "typ": 12.0,
+   "max": 13.5,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 5.5,
+   "typ": 6.5,
+   "max": 7.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 22.0,
+   "typ": 24.0,
+   "max": 26.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_clamp_V": {
+   "min": 23.5,
+   "typ": 25.5,
+   "max": 27.5,
+   "cond": "7 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 2000.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 20.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 500.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 490.0,
+   "typ": 500.0,
+   "max": 510.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 100.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "VDD 18 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_vce_sat_V": {
+   "typ": 0.4,
+   "max": 0.8,
+   "cond": "collector to emitter, 0.5 A, base 0.1 A",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the switch turns on in a valley of its voltage, the frequency follows the load",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "35 to 70 kHz are recommended at full load.",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "equations.output_setting",
+   "reason": "The divider at the auxiliary winding sets FB to 2 V; the sheet prints no formula."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "quiescent_uA",
+   "reason": "Only the currents while switching and in standby are given."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

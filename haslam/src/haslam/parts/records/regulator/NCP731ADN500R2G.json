@@ -1,0 +1,451 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP731ADN500R2G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP731ADN500R2G: 150 mA low-noise low-dropout regulator with enable and soft start, 5 V fixed output, 2.7-38 V input, 48 uA quiescent current, MSOP-8 with pad (case 846AT).",
+ "family": "NCP731",
+ "variants": [
+  {
+   "mpn": "NCP731ADNADJR2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP731ADN330R2G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP731ADN500R2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp731-d.pdf",
+   "revision": "December, 2022 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "b911e2eaef88794d93d6a020c37b3503e86f57baa89f157a151fc2e56c924f0b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 38.0,
+   "cond": "recommended input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 40.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0001,
+   "max": 0.15,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 48.0,
+   "max": 100.0,
+   "cond": "no load, VIN up to 38 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.07,
+   "max": 1.0,
+   "cond": "EN at 0 V, VIN 38 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.21,
+   "typ": 0.295,
+   "max": 0.45,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.21,
+   "typ": 0.365,
+   "max": 0.45,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 2.43,
+   "typ": 2.55,
+   "max": 2.69,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.0,
+   "cond": "JEDEC board, 645 mm2 of copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_K_W": {
+   "typ": 19.0,
+   "cond": "exposed pad",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 99.0,
+   "cond": "case top",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "max": 1000.0,
+   "cond": "effective",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 1.0,
+   "max": 50.0,
+   "cond": "output capacitor",
+   "src": "ds",
+   "loc": "p. 14 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "highest rising threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.7,
+   "cond": "lowest rising threshold; the hysteresis of 0.02 to 0.2 V comes off it",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 4.925,
+   "typ": 5.0,
+   "max": 5.075,
+   "cond": "VIN from VOUT + 1 V to 38 V, 0.1 to 150 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "dropout_mV": {
+   "typ": 230.0,
+   "max": 480.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 70.0,
+   "cond": "VIN = VOUT + 2 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 10000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     80.0
+    ],
+    [
+     10000.0,
+     70.0
+    ],
+    [
+     100000.0,
+     42.0
+    ],
+    [
+     1000000.0,
+     48.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 2 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP731ADN330R2G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     1e-05,
+     50.5
+    ],
+    [
+     5.588e-05,
+     50.64
+    ],
+    [
+     0.0001349,
+     51.64
+    ],
+    [
+     0.0002831,
+     53.19
+    ],
+    [
+     0.0005093,
+     54.72
+    ],
+    [
+     0.001,
+     56.84
+    ],
+    [
+     0.001383,
+     58.61
+    ],
+    [
+     0.001741,
+     60.8
+    ],
+    [
+     0.00256,
+     65.55
+    ],
+    [
+     0.003783,
+     71.06
+    ],
+    [
+     0.005678,
+     78.38
+    ],
+    [
+     0.007167,
+     83.56
+    ],
+    [
+     0.008451,
+     88.05
+    ],
+    [
+     0.009999,
+     93.57
+    ],
+    [
+     0.01216,
+     101.2
+    ],
+    [
+     0.01394,
+     107.2
+    ],
+    [
+     0.01732,
+     118.1
+    ],
+    [
+     0.02126,
+     129.6
+    ],
+    [
+     0.02661,
+     142.7
+    ],
+    [
+     0.0334,
+     156.6
+    ],
+    [
+     0.04481,
+     177.2
+    ],
+    [
+     0.05548,
+     195.6
+    ],
+    [
+     0.06487,
+     211.6
+    ],
+    [
+     0.08782,
+     246.6
+    ],
+    [
+     0.1191,
+     286.1
+    ],
+    [
+     0.1498,
+     327.0
+    ]
+   ],
+   "cond": "VIN = VOUT + 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Figure 7 ground current vs. load",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP731ADN330R2G"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.15,
+     240.0
+    ]
+   ],
+   "cond": "25 C, all versions",
+   "src": "ds",
+   "loc": "p. 6 Figure 15 dropout voltage vs. IOUT",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 10 mV; a straight line",
+   "same_as": "NCP731ADN330R2G"
+  }
+ },
+ "package": {
+  "name": "MSOP-8 with pad (case 846AT)",
+  "pins": {
+   "1": "OUT",
+   "2": "FF",
+   "3": "NC",
+   "4": "GND",
+   "5": "EN",
+   "6": "SS",
+   "7": "NC",
+   "8": "IN",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 17 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "2",
+    -2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "3",
+    -2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "4",
+    -2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "5",
+    2.2,
+    0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "6",
+    2.2,
+    0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "7",
+    2.2,
+    -0.325,
+    1.4,
+    0.45
+   ],
+   [
+    "8",
+    2.2,
+    -0.975,
+    1.4,
+    0.45
+   ],
+   [
+    "9",
+    0,
+    0,
+    1.57,
+    1.89
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   3.0,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "no row; the output accuracy covers the input range (p. 4)"
+  },
+  {
+   "key": "load_regulation_mV_A",
+   "reason": "no row; the output accuracy covers 0.1 to 150 mA (p. 4)"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

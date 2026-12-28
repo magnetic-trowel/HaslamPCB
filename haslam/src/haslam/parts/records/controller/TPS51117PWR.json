@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51117PWR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51117PWR: 1.8-28 V conversion input synchronous step-down controller for external N-channel transistors, output 0.75 to 5.5 V, D-CAP adaptive on-time set by a resistor, 100 to 550 kHz, low-side on-resistance current limit, power good, TSSOP-14 (PW0014A).",
+ "family": "TPS51117",
+ "variants": [
+  {
+   "mpn": "TPS51117PWR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51117.pdf",
+   "revision": "SLVS631C - DECEMBER 2005 - REVISED MAY 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "d34880195fd7c293e2f93b5fcd303e768f15cb4e2c50fd82c2ed781a264b2ee8"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 28.0,
+   "cond": "conversion input; the chip runs from 5 V",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "vout_V": {
+   "min": 0.75,
+   "max": 5.5,
+   "cond": "adjustable range",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "max": 750.0,
+   "cond": "V5FILT and V5DRV, PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_skip_uA": {
+   "typ": 250.0,
+   "max": 470.0,
+   "cond": "V5FILT and V5DRV, automatic skipping",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 4.5,
+   "max": 7.5,
+   "cond": "V5FILT, EN_PSV at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.75,
+   "cond": "1.6 % over TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_ns": {
+   "typ": 750.0,
+   "cond": "RTON 250 kohm, LL 12 V, VOUT 2.5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 80.0,
+   "typ": 110.0,
+   "max": 140.0,
+   "cond": "VOUT 0.75 V, RTON 100 kohm, 28 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "V5FILT",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "limit_set_current_uA": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TRIP source",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 550.0,
+   "cond": "programmable",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "T_ON = 19e-12*R_TON*((2/3*V_OUT + 100 mV)/V_IN) + 50 ns, f = V_OUT/(V_IN*T_ON); R_TON from TON to V_IN",
+   "src": "ds",
+   "loc": "p. 11 eq. 1",
+   "set_by": "resistor",
+   "check": "250 kohm, 12 V in, 2.5 V out: 749 ns, 278 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.75 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 14 eq. 4",
+   "check": "V_OUT 1.5 V with R2 10 kohm: R1 = 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "V_TRIP = R_TRIP*10 uA (30 to 200 mV); I_OCP = V_TRIP/R_DS(on) + half the ripple current",
+   "src": "ds",
+   "loc": "p. 12",
+   "check": "10 kohm, 5 mohm: 20 A valley (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by a resistor and the on-resistance of the MOSFET outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "set by a resistor and the voltages; the sheet prints on-times, no frequency"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "no thermal resistance found in the sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "only the absolute maximum is printed, see tj_abs_max_C"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-14 (PW0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "EN_PSV",
+   "2": "TON",
+   "3": "VOUT",
+   "4": "V5FILT",
+   "5": "VFB",
+   "6": "PGOOD",
+   "7": "GND",
+   "8": "PGND",
+   "9": "DRVL",
+   "10": "V5DRV",
+   "11": "TRIP",
+   "12": "LL",
+   "13": "DRVH",
+   "14": "VBST"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 PW0014A land pattern"
+ }
+}

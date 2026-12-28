@@ -1,0 +1,212 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV809K33DBZR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TLV809K33DBZR: Reset chip for one supply, 2.93 V, push-pull, active low, 200 ms, SOT-23-3 (DBZ0003A).",
+ "family": "TLV809",
+ "variants": [
+  {
+   "mpn": "TLV809J25DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809L30DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809K33DBZR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TLV809I50DBZR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TLV809K33DBVR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv809.pdf",
+   "revision": "SLVSA03F - JUNE 2010 - REVISED DECEMBER 2020",
+   "retrieved": "2026-12-25",
+   "sha256": "58c5cc97b5ea5efb462061cdbebbedbd02d53abe9a0f00d18ae91acdee3ccad5"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-3 (DBZ0003A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.05,
+    -0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "2",
+    -1.05,
+    0.95,
+    1.3,
+    0.6
+   ],
+   [
+    "3",
+    1.05,
+    0,
+    1.3,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 24 DBZ0003A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.87,
+   "typ": 2.93,
+   "max": 2.99,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.05,
+   "cond": "the limits of the threshold from its typical 2.93 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 6 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 40.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 120.0,
+   "typ": 200.0,
+   "max": 280.0,
+   "cond": "supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.1,
+   "cond": "50 uA; the lowest supply at which the output is valid",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "2 mA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "supply_A": {
+   "typ": 9e-06,
+   "max": 1.2e-05,
+   "cond": "2 V, output unconnected",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 2e-05,
+   "max": 2.5e-05,
+   "cond": "6 V, output unconnected",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 10.0,
+   "cond": "from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 286.9,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_pulse_us": {
+   "min": 10.0,
+   "cond": "supply from 0.2 V above to 0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 105.6,
+   "cond": "DBZ",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_pulse_at_mV": {
+   "typ": 200,
+   "cond": "0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 6 timing requirements",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet draws no curve; it gives one point, reset_pulse_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

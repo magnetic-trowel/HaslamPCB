@@ -1,0 +1,342 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR38010FDDAR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR38010FDDAR: 4.2-80 V input, 1 A synchronous step-down converter with integrated 303/133 mohm switches, 200 kHz to 2.2 MHz peak current mode set by a resistor, forced continuous conduction, 1 V reference, internal compensation, power good, HSOIC-8 with pad (DDA0008B).",
+ "family": "LMR38010 (S: spread spectrum, F: forced continuous conduction; one data sheet)",
+ "variants": [
+  {
+   "mpn": "LMR38010SDDAR",
+   "note": "own record"
+  },
+  {
+   "mpn": "LMR38010FDDAR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMR38010FSDDAR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr38010.pdf",
+   "revision": "SNVSC73B - JANUARY 2022 - REVISED SEPTEMBER 2023",
+   "retrieved": "2026-12-23",
+   "sha256": "b8b6dced113ffb83012e0d38187af8b807dab8cbfa8b842e3af54387f98d7418"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 80.0,
+   "cond": "recommended operating conditions; runs down to 3.8 V once started",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 42.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 54.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 13.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_ja_board_K_W": {
+   "typ": 29.0,
+   "cond": "maker's evaluation board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 3.0,
+   "max": 10.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "typ": 1.25,
+   "max": 1.4,
+   "cond": "EN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.95,
+   "typ": 1.1,
+   "max": 1.22,
+   "cond": "EN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "forced continuous conduction; 0.99 to 1.01 at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.3,
+   "typ": 1.6,
+   "max": 1.9,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_valley_A": {
+   "min": 0.9,
+   "typ": 1.2,
+   "max": 1.5,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley (low side)"
+  },
+  "switch_high_side_mohm": {
+   "typ": 303.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 133.0,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "max": 131.0,
+   "cond": "VIN 24 V, 1 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 190.0,
+   "max": 300.0,
+   "cond": "minimum off time",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 430.0,
+   "typ": 525.0,
+   "max": 650.0,
+   "cond": "RT 49.9 kohm",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 200.0,
+   "max": 2200.0,
+   "cond": "set by the resistor at RT/SYNC",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 4.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 163.0,
+   "cond": "recovery at 150 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_negative_A": {
+   "typ": 0.5,
+   "cond": "magnitude, current sinking into the low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T (kohm) = 30970*f_SW^-1.027 (kHz)",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "400 kHz: R_T = 65.86 kohm (computed)",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FBT/R_FBB) (R_FBT from V_OUT to FB, R_FBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "V_OUT 5 V with R_FBB 24.9 kohm: R_FBT = 99.6 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "quiescent_uA",
+   "reason": "the sheet gives it for the pulse-skipping version only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the product page offers no PSpice model"
+  }
+ ],
+ "package": {
+  "name": "HSOIC-8 with pad (DDA0008B)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.7
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "EN",
+   "3": "VIN",
+   "4": "RT/SYNC",
+   "5": "FB",
+   "6": "PG",
+   "7": "BOOT",
+   "8": "SW",
+   "9": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    0,
+    0,
+    2.95,
+    4.9
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 38 DDA0008B land pattern"
+ }
+}

@@ -1,0 +1,438 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LMR36015BRNXR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LMR36015BRNXR: 4.2-60 V input, 1.5 A synchronous step-down converter with integrated 225/150 mohm switches, 1 MHz fixed clock, peak current mode, pulse skipping at light load, 1 V reference, internal compensation and soft start, power good, VQFN-HR-12 (RNX0012B).",
+ "family": "LMR36015 (A: 400 kHz, B: 1 MHz, FB: 1 MHz forced PWM; one data sheet; the A version has its own, longer record)",
+ "variants": [
+  {
+   "mpn": "LMR36015BRNXR",
+   "note": "this record"
+  },
+  {
+   "mpn": "LMR36015FBRNXR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lmr36015.pdf",
+   "revision": "SNVSB49D - APRIL 2018 - REVISED SEPTEMBER 2020",
+   "retrieved": "2026-12-22",
+   "sha256": "debff5752da9f7fd226c514909578ce49a46dcea4c98b5e1617d8aa742ce0d67"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVMBR2",
+   "revision": "SNVMBR2 \"LMR36015B PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "c543ccac7d08a8058be122b303b903846345f765c11d8bb7c5a7471335f8d3af",
+   "note": "LMR36015B_TRANS.LIB, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.2,
+   "max": 60.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 66.0,
+   "cond": "VIN to PGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 66.3,
+   "cond": "SW to PGND",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "range over which the limits hold",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 35.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "cond": "EN 0 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_rising_V": {
+   "min": 1.157,
+   "typ": 1.231,
+   "max": 1.3,
+   "cond": "110 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vcc_V": {
+   "min": 4.75,
+   "typ": 5.0,
+   "max": 5.25,
+   "cond": "VIN 6 to 60 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.6,
+   "typ": 3.8,
+   "max": 4.0,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.1,
+   "typ": 3.3,
+   "max": 3.5,
+   "cond": "VCC falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.985,
+   "typ": 1.0,
+   "max": 1.015,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.0,
+   "typ": 2.4,
+   "max": 2.8,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (high side)"
+  },
+  "current_limit_low_side_A": {
+   "min": 1.55,
+   "typ": 1.8,
+   "max": 2.07,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "pg_threshold_high_pct": {
+   "min": 105.0,
+   "typ": 107.0,
+   "max": 110.0,
+   "cond": "FB rising, of the reference",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "pg_threshold_low_pct": {
+   "min": 90.0,
+   "typ": 93.0,
+   "max": 95.0,
+   "cond": "FB falling, of the reference",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1000.0,
+   "max": 1150.0,
+   "cond": "1 MHz version",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 225.0,
+   "max": 435.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "max": 280.0,
+   "cond": "0.5 A",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 55.0,
+   "max": 83.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 53.0,
+   "max": 73.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_max_us": {
+   "typ": 7.0,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 3.0,
+   "typ": 4.5,
+   "max": 6.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "recovers at 158 C",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "min": 18.0,
+   "typ": 26.0,
+   "max": 36.0,
+   "cond": "not switching, EN 3.3 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "model_reference_V": {
+   "typ": 1.0,
+   "cond": "voltage reference",
+   "src": "model",
+   "loc": "LMR36015B_TRANS.LIB: vref=1",
+   "method": "model"
+  },
+  "model_clock_kHz": {
+   "typ": 1000.0,
+   "cond": "oscillator",
+   "src": "model",
+   "loc": "LMR36015B_TRANS.LIB: freq=1000k",
+   "method": "model"
+  },
+  "model_switch_high_side_mohm": {
+   "typ": 225.0,
+   "cond": "",
+   "src": "model",
+   "loc": "LMR36015B_TRANS.LIB: rdshs=225m",
+   "method": "model"
+  },
+  "model_switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "model",
+   "loc": "LMR36015B_TRANS.LIB: rdsls=150m",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 2.4,
+   "cond": "high side, peak",
+   "src": "model",
+   "loc": "LMR36015B_TRANS.LIB: imaxpk=2.4",
+   "method": "model"
+  },
+  "model_current_peak_min_A": {
+   "typ": 0.48,
+   "cond": "smallest peak current; the sheet says 0.45",
+   "src": "model",
+   "loc": "LMR36015B_TRANS.LIB: iminpk=0.48",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: 1 MHz (B, FB), 400 kHz (A)",
+   "src": "ds",
+   "loc": "p. 7 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 12 V, V_OUT 3.3 V: on time (V_OUT/V_IN)/f = 275 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + RFBT/RFBB) (RFBT from V_OUT to FB, RFBB from FB to ground)",
+   "src": "ds",
+   "loc": "p. 21 eq. 3",
+   "check": "V_OUT 5 V with RFBB 24.9 kohm: RFBT = 99.6 kohm (computed)"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVMBR2",
+   "kind": "spice",
+   "note": "LMR36015B PSpice transient model, LMR36015B_TRANS.LIB; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-12 (RNX0012B)",
+  "body_mm": [
+   3,
+   2,
+   0.9
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "VIN",
+   "3": "NC",
+   "4": "BOOT",
+   "5": "VCC",
+   "6": "AGND",
+   "7": "FB",
+   "8": "PG",
+   "9": "EN",
+   "10": "VIN",
+   "11": "PGND",
+   "12": "SW"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -1.125,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -0.9,
+    -0.475,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -0.9,
+    0.175,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -0.9,
+    0.675,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -0.5,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "6",
+    0.0,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    0.5,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    0.9,
+    0.675,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    0.9,
+    0.175,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    0.9,
+    -0.475,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0.9,
+    -1.125,
+    0.6,
+    0.25
+   ],
+   [
+    "12",
+    0,
+    -0.788,
+    0.25,
+    1.825
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 48 RNX0012B land pattern"
+ }
+}

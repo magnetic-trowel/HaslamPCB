@@ -1,0 +1,487 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25570RGRR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25570RGRR: 0.1-5.1 V input energy-harvesting step-up charger with maximum power point tracking and a 93 mA step-down converter behind it, 600 mV cold start, 488 nA quiescent current, 2.2-5.5 V battery, thresholds and output set by dividers, VQFN-20 (RGR0020A).",
+ "family": "bq25570",
+ "variants": [
+  {
+   "mpn": "BQ25570RGRR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25570.pdf",
+   "revision": "SLUSBH2G - MARCH 2013 - REVISED MARCH 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "3caec3945eab27823d07532c39a862bb8f90927019dd8c3811836bedad6b33b7"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.5,
+   "cond": "VIN_DC",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "vin_V": {
+   "min": 0.1,
+   "max": 5.1,
+   "cond": "recommended operating conditions, after the cold start",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_cold_start_V": {
+   "typ": 0.6,
+   "max": 0.7,
+   "cond": "VSTOR empty, TA 0 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "typ": 0.23,
+   "max": 0.285,
+   "cond": "VIN 0.5 to 4 V, VSTOR 4.2 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak"
+  },
+  "rds_on_bat_mohm": {
+   "typ": 950.0,
+   "max": 1500.0,
+   "cond": "battery to VSTOR, 4.2 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 700.0,
+   "max": 900.0,
+   "cond": "battery at 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 2300.0,
+   "max": 3000.0,
+   "cond": "rectifier, battery at 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tsd_C": {
+   "typ": 125.0,
+   "cond": "junction temperature when charging is discontinued",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vreg_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "overvoltage threshold, battery rising, by a divider; accuracy 2 % with 0.1 % resistors",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vbat_uv_V": {
+   "min": 1.91,
+   "typ": 1.95,
+   "max": 2.0,
+   "cond": "battery falling, internal",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "bias_V": {
+   "min": 1.205,
+   "typ": 1.21,
+   "max": 1.217,
+   "cond": "VBIAS, reference of the thresholds",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 105.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 5 Absolute Maximum Ratings"
+  },
+  "recharge_drop_V": {
+   "typ": 0.024,
+   "max": 0.055,
+   "cond": "hysteresis of the overvoltage threshold at 5.25 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 1000.0,
+   "cond": "charger, the highest frequency; pulse frequency modulation",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 0.488,
+   "max": 0.7,
+   "cond": "both converters enabled, no input, VSTOR 2.1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.001,
+   "max": 0.005,
+   "cond": "ship mode, VBAT 2.1 V, 25 C; 30 max at -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "buck_vout_V": {
+   "min": 1.3,
+   "cond": "up to VSTOR - 0.2 V, by a divider at VOUT_SET",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "buck_iout_max_A": {
+   "min": 0.093,
+   "typ": 0.11,
+   "cond": "VSTOR 3.3 V, VOUT 1.8 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "buck_current_limit_A": {
+   "min": 0.16,
+   "typ": 0.185,
+   "max": 0.205,
+   "cond": "VSTOR 2.4 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications",
+   "type": "peak"
+  },
+  "buck_switch_low_side_mohm": {
+   "typ": 800.0,
+   "max": 1000.0,
+   "cond": "battery at 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "buck_switch_high_side_mohm": {
+   "typ": 1600.0,
+   "max": 2000.0,
+   "cond": "battery at 4.2 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_buck_kHz": {
+   "typ": 500.0,
+   "cond": "the highest frequency; pulse frequency modulation",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 22.0,
+   "cond": "LBOOST; 10 uH typ, 4.7 min at LBUCK",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 49.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed: up to 1 MHz (charger) and 500 kHz (step-down converter), pulse frequency modulation; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 maximum switching frequencies",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 273 ns without the switch and diode drops (computed)"
+  },
+  "charge_current": {
+   "expr": "Not programmed: the charger holds the input at the sampled fraction of its open-circuit voltage, and the battery takes what the source gives",
+   "src": "ds",
+   "loc": "p. 7 and p. 8",
+   "check": "no formula, so no number to compute"
+  },
+  "output_setting": {
+   "expr": "highest battery voltage V_BAT_OV = 1.5*1.21 V*(1 + ROV2/ROV1), ROV2 from VRDIV to VBAT_OV, ROV1 from VBAT_OV to ground",
+   "src": "ds",
+   "loc": "p. 15 VBAT_OV",
+   "check": "ROV1 5.62 Mohm, ROV2 7.32 Mohm: 4.18 V, as printed on p. 25"
+  },
+  "buck_output_setting": {
+   "expr": "V_OUT = 1.21 V*(ROUT1 + ROUT2)/ROUT1",
+   "src": "ds",
+   "loc": "p. 16 VOUT",
+   "check": "ROUT1 8.66 Mohm, ROUT2 4.22 Mohm: 1.80 V (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "prog_gain_V",
+   "reason": "the charge current is not programmed: it follows the power of the source"
+  },
+  {
+   "key": "icharge_max_A",
+   "reason": "not stated: the current follows the power of the source, see current_limit_A"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "no precharge phase"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "no precharge phase"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "no termination by current: the converter stops at the overvoltage threshold"
+  },
+  {
+   "key": "rds_on_mohm",
+   "reason": "a switching charger: see switch_high_side_mohm, switch_low_side_mohm and rds_on_bat_mohm"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "no regulation of the junction temperature, only a shutdown"
+  },
+  {
+   "key": "icharge_vs_tj",
+   "reason": "no regulation of the junction temperature"
+  },
+  {
+   "key": "uvlo_rising_V",
+   "reason": "no input lockout stated; vin_cold_start_V is what starts it from empty"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-20 (RGR0020A)",
+  "body_mm": [
+   3.5,
+   3.5,
+   1
+  ],
+  "pins": {
+   "1": "VSS",
+   "2": "VIN_DC",
+   "3": "VOC_SAMP",
+   "4": "VREF_SAMP",
+   "5": "EN",
+   "6": "VOUT_EN",
+   "7": "VBAT_OV",
+   "8": "VRDIV",
+   "9": "NC",
+   "10": "OK_HYST",
+   "11": "OK_PROG",
+   "12": "VOUT_SET",
+   "13": "VBAT_OK",
+   "14": "VOUT",
+   "15": "VSS",
+   "16": "LBUCK",
+   "17": "NC",
+   "18": "VBAT",
+   "19": "VSTOR",
+   "20": "LBOOST",
+   "21": "VSS (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.65,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.65,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.65,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.65,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.65,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -1.0,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "7",
+    -0.5,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "8",
+    0.0,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    0.5,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "10",
+    1.0,
+    1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "11",
+    1.65,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "12",
+    1.65,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "13",
+    1.65,
+    -0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "14",
+    1.65,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "15",
+    1.65,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "16",
+    1.0,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "17",
+    0.5,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "18",
+    -0.0,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "19",
+    -0.5,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "20",
+    -1.0,
+    -1.65,
+    0.24,
+    0.6
+   ],
+   [
+    "21",
+    0,
+    0,
+    2.05,
+    2.05
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 44 RGR0020A land pattern"
+ }
+}

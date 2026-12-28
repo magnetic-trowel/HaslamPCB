@@ -1,0 +1,327 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP22802BW5-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "AP22802BW5-7: 2.7 to 5.5 V, 2 A, 50 mOhm power switch with fixed current limit and output discharge, enabled by a low level, SOT-23-5 (SOT25).",
+ "family": "Diodes AP22802, USB power switch",
+ "variants": [
+  {
+   "mpn": "AP22802AW5-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP22802BW5-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/89eb1d8e1b8d7dc791161312d23b0c9c.pdf?productCode=C211404",
+   "revision": "DS36218 Rev. 4 - 3",
+   "retrieved": "2026-12-24",
+   "sha256": "668c200e5936c283d6f00b4236a92b285d49816f760a6a85535fea8060b469fb",
+   "note": "copy of the maker's sheet kept by LCSC under C211404"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (SOT25)",
+  "body_mm": [
+   3,
+   1.6,
+   1.4
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    0.8,
+    0.55
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    0.8,
+    0.55
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    0.8,
+    0.55
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "FLG",
+   "4": "EN",
+   "5": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 13 suggested pad layout"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 5.7,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "recommended output current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 50.0,
+   "cond": "VIN 5 V, 2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 50.0,
+   "cond": "VIN 5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 5 V, output open, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.2,
+   "typ": 2.7,
+   "max": 3.2,
+   "cond": "VIN 5 V, VOUT 4.5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rise_time_us": {
+   "min": 1000.0,
+   "typ": 2100.0,
+   "max": 3500.0,
+   "cond": "VIN 3.3 V, 4.7 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 90.0,
+   "cond": "VIN 5 V, disabled, 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "at IN, VOUT 5 V, VIN 0 V, disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 180.0,
+   "cond": "SOT25 on 1 x 1 inch FR-4 board with 2 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "rds_on_3V3_mohm": {
+   "typ": 60.0,
+   "cond": "VIN 3.3 V, 2 A, 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_short_A": {
+   "typ": 1.1,
+   "cond": "enabled into a short",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 0.7,
+   "cond": "short circuit, VIN 5 V, no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1700.0,
+   "cond": "delay, VIN 3.3 V, 4.7 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 2.0,
+   "typ": 6.0,
+   "max": 13.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 1.6,
+   "typ": 2.0,
+   "max": 2.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 75.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 60.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_K_W": {
+   "typ": 50.0,
+   "cond": "SOT25; junction to case, face not stated",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     3.3,
+     60.0
+    ],
+    [
+     5.0,
+     50.0
+    ]
+   ],
+   "cond": "typical, 2 A, 25 C",
+   "method": "table",
+   "loc": "p. 3 electrical characteristics",
+   "src": "ds",
+   "same_as": "AP22802AW5-7"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     40.0
+    ],
+    [
+     0.0,
+     47.0
+    ],
+    [
+     25.0,
+     52.0
+    ],
+    [
+     50.0,
+     56.0
+    ],
+    [
+     85.0,
+     62.0
+    ]
+   ],
+   "cond": "typical, VIN 5 V",
+   "method": "digitized",
+   "loc": "p. 9 figure RDS(ON) vs. temperature",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "AP22802AW5-7"
+  }
+ },
+ "notes": [
+  "The switch is on while EN is low: en_low_V enables it and en_high_V disables it.",
+  "The body height of 1.40 mm is the largest: 1.30 mm of the body and 0.10 mm of standoff.",
+  "The sheet is marked not recommended for new design, use AP22811."
+ ],
+ "gaps": [
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

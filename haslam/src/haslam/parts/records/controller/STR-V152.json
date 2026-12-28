@@ -1,0 +1,208 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "STR-V152",
+ "manufacturer": "Sanken Electric",
+ "class": "controller",
+ "status": "research record",
+ "summary": "STR-V152: offline flyback switcher with a 650 V, 2.8 ohm MOSFET, current mode with a fixed off time of 8 us, 600 V start-up source, burst at light load, 4 mm between high- and low-voltage leads, current limit by a source resistor, SIP8L.",
+ "family": "STR-V152",
+ "variants": [
+  {
+   "mpn": "STR-V152",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/f8e55ca994e43d3aa7b78673a55ec780.pdf?productCode=C17458168",
+   "revision": "Mar/28/2012",
+   "retrieved": "2026-12-25",
+   "sha256": "9c9f09347249e16a9349221c0103bc1a3de74c376490fe6f6855a8e097091a6d",
+   "note": "copy of the maker's sheet kept by LCSC under C17458168"
+  }
+ ],
+ "package": {
+  "name": "SIP8L",
+  "body_mm": [
+   20.15,
+   4,
+   9
+  ],
+  "pins": {
+   "1": "D",
+   "3": "S/OCP",
+   "4": "VCC",
+   "5": "GND",
+   "6": "FB/OLP",
+   "8": "STARTUP"
+  },
+  "src": "ds",
+  "loc": "pins p. 6, body p. 8: length, depth, height without the leads"
+ },
+ "params": {
+  "quiescent_uA": {
+   "max": 4000.0,
+   "cond": "in operation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "start_supply_abs_max_V": {
+   "min": -0.3,
+   "max": 600.0,
+   "cond": "STARTUP",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 4.0,
+   "cond": "single pulse",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 16.0,
+   "typ": 17.5,
+   "max": 19.2,
+   "cond": "TA 25 C, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "TA 25 C, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "standby_uA": {
+   "max": 50.0,
+   "cond": "before the start, VCC 14 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "off_time_max_us": {
+   "min": 7.3,
+   "typ": 8.0,
+   "max": 8.7,
+   "cond": "longest off time",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 1070.0,
+   "typ": 1200.0,
+   "max": 1330.0,
+   "cond": "TA 25 C, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "min": 168.0,
+   "typ": 280.0,
+   "max": 392.0,
+   "cond": "TA 25 C, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "overload_V": {
+   "min": 6.5,
+   "typ": 7.2,
+   "max": 7.9,
+   "cond": "FB/OLP",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 28.7,
+   "typ": 31.2,
+   "max": 34.1,
+   "cond": "TA 25 C, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "cond": "TA 25 C, VCC 18 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the off time is fixed at 8 us and the on time follows the load and the input",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "computed: duty 0.4: 13.3 us period, 75 kHz",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 1.2 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 2.4 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "The off time is fixed (off_time_max_us), the clock follows the duty."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 35 V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 1.2 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the channel temperature of the ratings is given (tj_abs_max_C)."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives 1.6 W without a heat sink at 25 C ambient."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "Through-hole part: the sheet prints no hole pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1400ASN50T1G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1400ASN50T1G: 0.8 V start-up, 5.0 V fixed output boost up to 100 mA, internal switch, external Schottky, 180 kHz, TSOP-5.",
+ "family": "NCP1400A",
+ "variants": [
+  {
+   "mpn": "NCP1400ASN50T1G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1400a-d.pdf",
+   "revision": "Rev. 12",
+   "retrieved": "2026-12-24",
+   "sha256": "1f27ef6c0cefa3c1add12ae99455456a3f2317e20a5fc0b40daa8fda53451252",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOP-5 (SOT-23-5)",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 17",
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    2,
+    -1.2,
+    -0.0,
+    1.0,
+    0.7
+   ],
+   [
+    3,
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    4,
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    5,
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "pins": {
+   "1": "CE",
+   "2": "OUT",
+   "3": "NC",
+   "4": "GND",
+   "5": "LX"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "at OUT",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 250.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vout_V": {
+   "min": 4.875,
+   "typ": 5.0,
+   "max": 5.125,
+   "cond": "VIN 0.7 times VOUT, 10 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 144.0,
+   "typ": 180.0,
+   "max": 216.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "duty_max_pct": {
+   "min": 68.0,
+   "typ": 75.0,
+   "max": 82.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "start_V": {
+   "typ": 0.8,
+   "max": 0.95,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 2.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_voltage_limit_V": {
+   "min": 0.65,
+   "typ": 0.8,
+   "max": 1.0,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_sink_mA": {
+   "min": 100.0,
+   "typ": 160.0,
+   "cond": "0.4 V at LX",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 0.9,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "Ta 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 7.0,
+   "max": 15.0,
+   "cond": "VOUT 0.5 V above its setting",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "supply_switching_uA": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "VOUT 0.96 times its setting",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 0.6,
+   "max": 1.5,
+   "cond": "Ta -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 2"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 180 kHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.0 V fixed",
+   "src": "ds",
+   "loc": "p. 5 output voltage",
+   "check": "The last two digits before T1G name the voltage."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start-up voltage (start_V) and no operating range of the input."
+  },
+  {
+   "key": "reference_V",
+   "reason": "Fixed output voltage; see vout_V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "The switch is limited by its voltage (switch_voltage_limit_V), not by a current in the table."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

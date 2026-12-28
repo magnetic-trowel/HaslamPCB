@@ -1,0 +1,434 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS92660PWPR/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS92660PWPR/NOPB: 8.6-80 V input two-string LED-driver controller, buck with an external high-side N-channel MOSFET and controlled on time, linear regulator with an external MOSFET, both references trimmed over I2C, PWM and analog dimming, HTSSOP-20 with pad (PWP0020A).",
+ "family": "TPS92660",
+ "variants": [
+  {
+   "mpn": "TPS92660PWPR/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS92660PWP/NOPB",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps92660.pdf",
+   "revision": "SLUSBC2 - APRIL 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "04afef63ae4940cc9af595c25472a2af499d7a11a662acabe2f89eb5e7a4343f"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 with pad (PWP0020A)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    -2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    -2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    -2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    2.9,
+    0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "16",
+    2.9,
+    -0.325,
+    1.5,
+    0.45
+   ],
+   [
+    "17",
+    2.9,
+    -0.975,
+    1.5,
+    0.45
+   ],
+   [
+    "18",
+    2.9,
+    -1.625,
+    1.5,
+    0.45
+   ],
+   [
+    "19",
+    2.9,
+    -2.275,
+    1.5,
+    0.45
+   ],
+   [
+    "20",
+    2.9,
+    -2.925,
+    1.5,
+    0.45
+   ],
+   [
+    "21",
+    0,
+    0,
+    3.4,
+    6.5
+   ]
+  ],
+  "pins": {
+   "1": "SVDD",
+   "2": "SCL",
+   "3": "SDA",
+   "4": "REF",
+   "5": "SADJ",
+   "6": "LADJ",
+   "7": "RON",
+   "8": "VO",
+   "9": "COMP",
+   "10": "NC",
+   "11": "GND",
+   "12": "CS",
+   "13": "LNCS",
+   "14": "LNG",
+   "15": "SW",
+   "16": "GATE",
+   "17": "BOOT",
+   "18": "VCC",
+   "19": "VIN",
+   "20": "EN/UVLO",
+   "21": "exposed pad"
+  },
+  "src": "ds",
+  "loc": "p. 31 PWP0020A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 8.6,
+   "max": 80.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.196,
+   "typ": 0.202,
+   "max": 0.209,
+   "cond": "CS, buck, not trimmed",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "on_time_min_ns": {
+   "min": 80.0,
+   "typ": 120.0,
+   "max": 180.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 2200.0,
+   "cond": "VIN 80 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.9,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 80.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 165.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 22.7,
+   "cond": "junction to case top",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.9,
+   "cond": "junction to case bottom",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vcc_V": {
+   "min": 7.75,
+   "typ": 8.2,
+   "max": 8.55,
+   "cond": "VCC regulator",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 6.4,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 6.1,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.26,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "pin VO",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 200.0,
+   "typ": 255.0,
+   "max": 340.0,
+   "cond": "CS 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 600.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 232.0,
+   "typ": 275.0,
+   "max": 329.0,
+   "cond": "VIN to SW, over the high-side MOSFET",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "type": "peak"
+  },
+  "blanking_ns": {
+   "typ": 200.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "linear_reference_V": {
+   "min": 0.19,
+   "typ": 0.2,
+   "max": 0.209,
+   "cond": "LNCS, linear regulator",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 2.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 2.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reference_output_V": {
+   "min": 2.92,
+   "typ": 3.0,
+   "max": 3.08,
+   "cond": "REF pin",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = (R_VO1 + R_VO2)/(R_VO2*R_T*C_T), R_T from VIN to RON, C_T from there to GND, the divider from the output to VO",
+   "src": "ds",
+   "loc": "p. 12 eq. 5",
+   "method": "text",
+   "check": "computed: 200 kohm, 10 kohm, 105 kohm, 1 nF: 200 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 202 mV/R_SNS for the buck, 200 mV/R_SNS_LN for the linear string",
+   "src": "ds",
+   "loc": "p. 13 eq. 6 and 7",
+   "method": "text",
+   "check": "computed: 0.4 ohm: 0.5 A"
+  },
+  "current_limit_setting": {
+   "expr": "I_PEAK = 275 mV/R_DS(on) of the high-side MOSFET",
+   "src": "ds",
+   "loc": "p. 13 eq. 8",
+   "method": "text",
+   "check": "computed: 0.05 ohm: 5.5 A"
+  }
+ },
+ "notes": [
+  "The pin table does not name the net of the thermal pad."
+ ],
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Controlled on time: the clock is set by R_T, C_T and the output divider."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the on resistance of the high-side MOSFET sets it, see equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

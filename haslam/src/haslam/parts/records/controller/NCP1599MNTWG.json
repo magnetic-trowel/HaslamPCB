@@ -1,0 +1,286 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1599MNTWG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1599MNTWG: 3.0 to 5.5 V input, 3 A synchronous buck, 140/90 mohm switches, 1 MHz, external compensation, DFN6.",
+ "family": "NCP1599",
+ "variants": [
+  {
+   "mpn": "NCP1599MNTWG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1599-d.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-24",
+   "sha256": "8ae8e2b2e3b1c02c74676393f30cc7dad48a276dd7596cf4cd85727d182d981c",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "DFN6, exposed pad",
+  "loc": "pins from the pin table; body (greatest height) and lands from the drawing on p. 15",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "lands_mm": [
+   [
+    1,
+    -1.34,
+    -0.95,
+    0.63,
+    0.45
+   ],
+   [
+    2,
+    -1.34,
+    -0.0,
+    0.63,
+    0.45
+   ],
+   [
+    3,
+    -1.34,
+    0.95,
+    0.63,
+    0.45
+   ],
+   [
+    4,
+    1.34,
+    0.95,
+    0.63,
+    0.45
+   ],
+   [
+    5,
+    1.34,
+    -0.0,
+    0.63,
+    0.45
+   ],
+   [
+    6,
+    1.34,
+    -0.95,
+    0.63,
+    0.45
+   ],
+   [
+    "EP",
+    0,
+    0,
+    1.7,
+    2.6
+   ]
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "GND",
+   "3": "LX",
+   "4": "VCCP",
+   "5": "VCC",
+   "6": "COMP",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 68.5,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 2.3,
+   "typ": 2.75,
+   "max": 2.99,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "uvlo_hysteresis_V": {
+   "typ": 0.5,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2200.0,
+   "cond": "VIN 5 V, not switching",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gm_uS": {
+   "typ": 1000.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "min": 82.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "max": 50.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_sense_gain_A_V": {
+   "typ": 5.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 3.83,
+   "typ": 4.18,
+   "max": 4.54,
+   "cond": "VIN 4.0 to 5.5 V",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 870.0,
+   "typ": 1000.0,
+   "max": 1130.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 140.0,
+   "max": 175.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 90.0,
+   "max": 100.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 170.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 40.0,
+   "cond": "TJ 25 C, VIN 3.0 to 5.5 V, VOUT 1.2 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.7,
+   "cond": "LX, absolute maximum above VCCP; lowest -0.7 V to ground",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "cond": "LX, highest below 20 ns, lowest below 100 ns",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_above_vin_V": {
+   "max": 1.0,
+   "cond": "LX, highest below 20 ns, lowest below 100 ns, above the input",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "No other clock setting.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "R1 = R2*(V_OUT/0.8 V - 1), R1 from the output to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: 1.2 V, R2 10 kohm: 5 kohm"
+  }
+ },
+ "notes": [
+  "The first page is marked as discontinued."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "Only the absolute maximum of 150 C is given."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

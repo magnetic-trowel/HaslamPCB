@@ -1,0 +1,332 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS2551DRVR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS2551DRVR: 2.5 to 6.5 V, 1.1 A power distribution switch with adjustable folding current limit and reverse protection, enabled by a high level, WSON-6 (DRV0006D).",
+ "family": "Texas Instruments TPS255x, USB power switch",
+ "variants": [
+  {
+   "mpn": "TPS2550DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2550DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2551DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS2551DRVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2550.pdf",
+   "revision": "SLVS736C - FEBRUARY 2008 - REVISED OCTOBER 2023",
+   "retrieved": "2026-12-25",
+   "sha256": "3e5b44a7548998337c5612f8942a28d685c35a221f93a6d6051d965bbb7ea605"
+  }
+ ],
+ "package": {
+  "name": "WSON-6 (DRV0006D)",
+  "body_mm": [
+   2,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "2",
+    -0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "3",
+    -0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "4",
+    0.975,
+    0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "5",
+    0.975,
+    0.0,
+    0.45,
+    0.3
+   ],
+   [
+    "6",
+    0.975,
+    -0.65,
+    0.45,
+    0.3
+   ],
+   [
+    "7",
+    0,
+    0,
+    1,
+    1.6
+   ]
+  ],
+  "pins": {
+   "1": "OUT",
+   "2": "ILIM",
+   "3": "FAULT",
+   "4": "EN",
+   "5": "GND",
+   "6": "IN",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 30 DRV0006D land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "IN, OUT, EN, ILIM, FAULT; -7 to 7 V from IN to OUT",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.1,
+   "cond": "recommended continuous output current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "max": 150.0,
+   "cond": "VIN 6.5 V, RILIM 15 kohm, no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 6.5 V, no load",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "typ": 1.7,
+   "max": 1.8,
+   "cond": "largest load current before the limit folds back, RILIM 15 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "VIN 6.5 V, 1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "VOUT 6.5 V, VIN 0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 75.0,
+   "cond": "DRV, JEDEC high-K board; 140 on the low-K board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "en_high_V": {
+   "min": 1.1,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.66,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_short_A": {
+   "min": 1.1,
+   "typ": 1.45,
+   "max": 1.7,
+   "cond": "output at ground, RILIM 15 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.365,
+   "max": 1.7,
+   "cond": "typical thresholds of the table, RILIM 80.6 to 15 kohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 2.0,
+   "cond": "VIN 5 V, short circuit",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "min": 95.0,
+   "typ": 135.0,
+   "max": 190.0,
+   "cond": "VOUT - VIN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "min": 3000.0,
+   "typ": 5000.0,
+   "max": 7000.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.35,
+   "max": 2.45,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_mV": {
+   "typ": 25.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "fault_delay_ms": {
+   "min": 5.0,
+   "typ": 7.5,
+   "max": 10.0,
+   "cond": "overcurrent",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_limit_C": {
+   "min": 135.0,
+   "cond": "while limiting the current",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_on_us": {
+   "max": 3000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "turn_off_us": {
+   "max": 3000.0,
+   "cond": "1 uF, 100 ohm",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 150.0,
+   "cond": "-40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "IOS(typ) = 28700/RILIM^1.114 + 50, max 25500/RILIM^1.013 + 50, min 39700/RILIM^1.342 + 50, mA with RILIM in kohm from 14.3 to 80.6; this is the folded-back short-circuit current",
+   "src": "ds",
+   "loc": "p. 14 short-circuit current equations",
+   "method": "text",
+   "check": "RILIM 15 kohm gives 1455 mA; the table has 1450"
+  }
+ },
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "vin_at_V",
+   "reason": "The table names no input voltage: rds_on_mohm holds over the recommended 2.5 to 6.5 V."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table and the figures give no resistance against the input voltage."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The table has the limits at 25 and 125 C only."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

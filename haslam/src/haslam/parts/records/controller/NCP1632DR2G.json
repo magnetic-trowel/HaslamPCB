@@ -1,0 +1,395 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP1632DR2G",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP1632DR2G: interleaved power factor controller for two boost phases with external MOSFETs, frequency-clamped critical conduction, 180 degrees apart, frequency foldback, brown-out detection, SOIC-16.",
+ "family": "NCP1632",
+ "variants": [
+  {
+   "mpn": "NCP1632DR2G",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp1632-d.pdf",
+   "revision": "Rev. 8",
+   "retrieved": "2026-12-25",
+   "sha256": "4a53ceec0fc4b292b3596decc7aed1cfe8a5d099323d6a009798d96890ce9afa"
+  }
+ ],
+ "package": {
+  "name": "SOIC-16",
+  "body_mm": [
+   9.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.64,
+    -4.445,
+    1.12,
+    0.58
+   ],
+   [
+    2,
+    -2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    3,
+    -2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    4,
+    -2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    5,
+    -2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    6,
+    -2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    7,
+    -2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    8,
+    -2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    9,
+    2.64,
+    4.445,
+    1.12,
+    0.58
+   ],
+   [
+    10,
+    2.64,
+    3.175,
+    1.12,
+    0.58
+   ],
+   [
+    11,
+    2.64,
+    1.905,
+    1.12,
+    0.58
+   ],
+   [
+    12,
+    2.64,
+    0.635,
+    1.12,
+    0.58
+   ],
+   [
+    13,
+    2.64,
+    -0.635,
+    1.12,
+    0.58
+   ],
+   [
+    14,
+    2.64,
+    -1.905,
+    1.12,
+    0.58
+   ],
+   [
+    15,
+    2.64,
+    -3.175,
+    1.12,
+    0.58
+   ],
+   [
+    16,
+    2.64,
+    -4.445,
+    1.12,
+    0.58
+   ]
+  ],
+  "pins": {
+   "1": "ZCD2",
+   "2": "FB",
+   "3": "Rt",
+   "4": "OSC",
+   "5": "Vcontrol",
+   "6": "FFOLD",
+   "7": "BO",
+   "8": "OVP/UVP",
+   "9": "CS",
+   "10": "Latch",
+   "11": "DRV2",
+   "12": "VCC",
+   "13": "GND",
+   "14": "DRV1",
+   "15": "REF5V/pfcOK",
+   "16": "ZCD1"
+  },
+  "src": "ds",
+  "loc": "p. 26 mounting footprint, case 751B, numbers in the drawing"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.56,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 3500.0,
+   "max": 7000.0,
+   "cond": "oscillator 130 kHz, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 145.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "sense_current_uA": {
+   "min": 202.0,
+   "typ": 210.0,
+   "max": 226.0,
+   "cond": "current of pin CS at the limit, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pulldown_ohm": {
+   "typ": 7.0,
+   "max": 15.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_pullup_ohm": {
+   "typ": 15.0,
+   "max": 25.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 11.0,
+   "typ": 12.0,
+   "max": 13.0,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.4,
+   "typ": 10.0,
+   "max": 10.4,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.5,
+   "typ": 2.0,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "VCC 9.4 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 400.0,
+   "max": 800.0,
+   "cond": "BO at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "latch_threshold_V": {
+   "min": 0.14,
+   "typ": 0.166,
+   "max": 0.2,
+   "cond": "pin Latch",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.8,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.5,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 40.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 20.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "min": 115.0,
+   "typ": 200.0,
+   "max": 285.0,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 14.5,
+   "typ": 19.5,
+   "max": 22.5,
+   "cond": "50 uA from Rt, BO 1.1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "brown_out_V": {
+   "min": 0.97,
+   "typ": 1.0,
+   "max": 1.03,
+   "cond": "pin BO",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "restart_us": {
+   "min": 80.0,
+   "typ": 200.0,
+   "max": 320.0,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 130.0,
+   "typ": 140.0,
+   "max": 150.0,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 50.0,
+   "cond": "VCC 15 V, limits from TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_OSC = 60e-6/(C_OSC + 10 pF), C_OSC from OSC to ground, f_OSC in Hz, C in F; each output switches at half of it at most, slower in critical conduction",
+   "src": "ds",
+   "loc": "p. 17 eq. 22 and 23",
+   "method": "text",
+   "check": "computed: 220 pF: 261 kHz, each output 130 kHz (the text names 120 kHz)",
+   "set_by": "capacitor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 5 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 1550 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_IN(max) = 210 uA*R_OCP/R_CS, R_CS in the return of the input current, R_OCP from it to CS",
+   "src": "ds",
+   "loc": "p. 2 circuit and current sense protection threshold of the table",
+   "method": "text",
+   "check": "computed: 4.7 kohm, 0.1 ohm: 9.9 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Set by a capacitor as the highest frequency; below it the clock follows the line voltage and the load."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 20 V."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the sum of the phase currents through a shunt, compared as a current of 210 uA into the pin CS; see equations.current_limit_setting."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

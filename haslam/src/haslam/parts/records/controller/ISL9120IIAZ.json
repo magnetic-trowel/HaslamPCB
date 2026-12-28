@@ -1,0 +1,282 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL9120IIAZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL9120IIAZ: 1.8 to 5.5 V input, 0.8 A synchronous buck-boost with four switches, 50/50 mohm, adaptive current limit in place of a clock, bypass mode, 1.41 x 1.41 mm ball package.",
+ "family": "ISL9120 (IINZ: 3.3 V output)",
+ "variants": [
+  {
+   "mpn": "ISL9120IIAZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl9120-datasheet",
+   "revision": "Rev.3.00",
+   "retrieved": "2026-12-24",
+   "sha256": "58dacd1535f2d1e8280ce8ce4390c2f7bcfd9e69a67cdaf745b5703734517110",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WLCSP 1.41x1.41, 9 balls",
+  "loc": "pins from p. 2; body (greatest height) and lands from the drawing on p. 13",
+  "body_mm": [
+   1.41,
+   1.41,
+   0.55
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.4,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "A2",
+    0.0,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "A3",
+    0.4,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "B1",
+    -0.4,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "B2",
+    0.0,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "B3",
+    0.4,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "C1",
+    -0.4,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "C2",
+    0.0,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "C3",
+    0.4,
+    0.4,
+    0.24,
+    0.24
+   ]
+  ],
+  "pins": {
+   "A1": "LX1",
+   "A2": "VIN",
+   "A3": "BYP",
+   "B1": "PGND",
+   "B2": "EN",
+   "B3": "GND",
+   "C1": "LX2",
+   "C2": "VOUT",
+   "C3": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "max": 125.0,
+   "cond": "maximum junction temperature; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 95.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 27.0,
+   "cond": "junction to the board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.725,
+   "max": 1.79,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.55,
+   "typ": 1.65,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 41.0,
+   "max": 55.0,
+   "cond": "VOUT 3.7 V",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.005,
+   "max": 1.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 5.2,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_p_mohm": {
+   "typ": 50.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_n_mohm": {
+   "typ": 50.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 2.0,
+   "cond": "highest of 32 levels from 0.35 A up",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "from EN to the output voltage",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "Ta -40 to 85 C, VIN 1.8 to 5.5 V, typical at 25 C, 3.6 V input, 3.3 V output",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 0.8,
+   "cond": "VIN 2.5 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 10",
+   "check": "The sheet proposes R1 187 kohm."
+  },
+  "clock_setting": {
+   "expr": "The part has no clock: it sends pulses up to a current level that follows the load (p. 9).",
+   "src": "ds",
+   "loc": "p. 1 \"PFM\"",
+   "check": "No clock to compute.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "The part has no clock: it sends pulses up to a current level that follows the load (p. 9)."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

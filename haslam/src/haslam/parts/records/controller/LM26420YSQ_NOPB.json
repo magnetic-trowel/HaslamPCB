@@ -1,0 +1,370 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM26420YSQ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM26420YSQ: 3-5.5 V input, dual 2 A synchronous step-down converter with integrated 75/55 mohm switches, 550 kHz, outputs 180 degrees out of phase, internally compensated current mode, 0.8 V reference, separate enable and power good, WQFN-16 (RUM0016A).",
+ "family": "LM26420",
+ "variants": [
+  {
+   "mpn": "LM26420XSQ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM26420XMH/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM26420YSQ/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM26420YMH/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm26420.pdf",
+   "revision": "SNVS579L - FEBRUARY 2009 - REVISED MAY 2018",
+   "retrieved": "2026-12-25",
+   "sha256": "691d0f33d437be9fd525d4a974bf5ab38705b927df95740fffc93b5b199ec21d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.5,
+   "max": 7.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 4.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "each output, title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_total_A": {
+   "max": 4.0,
+   "cond": "all outputs together: 2 + 2",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.628,
+   "max": 2.9,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 2.0,
+   "typ": 2.3,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 3300.0,
+   "max": 5000.0,
+   "cond": "into VINC, both outputs on, not switching; 0.9 mA typ more into VIND",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.4,
+   "typ": 3.3,
+   "cond": "VIN 3.3 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications",
+   "type": "peak"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 36.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 14.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 14.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 4.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 6 Thermal Information"
+  },
+  "switch_high_side_mohm": {
+   "typ": 75.0,
+   "max": 135.0,
+   "cond": "P-channel",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 55.0,
+   "max": 100.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 550.0,
+   "max": 700.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed by the version, 550 kHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 7 switching frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "550 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 655 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 eq. 1",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 12.5 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WQFN-16 (RUM0016A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "VIND1",
+   "2": "VIND1",
+   "3": "SW1",
+   "4": "PGND1",
+   "5": "FB1",
+   "6": "PG1",
+   "7": "PG2",
+   "8": "FB2",
+   "9": "PGND2",
+   "10": "SW2",
+   "11": "VIND2",
+   "12": "VIND2",
+   "13": "EN2",
+   "14": "AGND",
+   "15": "VINC",
+   "16": "EN1",
+   "17": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -0.975,
+    1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "6",
+    -0.325,
+    1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "7",
+    0.325,
+    1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "8",
+    0.975,
+    1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "9",
+    1.9,
+    0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.9,
+    0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    1.9,
+    -0.325,
+    0.6,
+    0.3
+   ],
+   [
+    "12",
+    1.9,
+    -0.975,
+    0.6,
+    0.3
+   ],
+   [
+    "13",
+    0.975,
+    -1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "14",
+    0.325,
+    -1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "15",
+    -0.325,
+    -1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "16",
+    -0.975,
+    -1.9,
+    0.3,
+    0.6
+   ],
+   [
+    "17",
+    0,
+    0,
+    2.6,
+    2.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 47 RUM0016A land pattern"
+ }
+}

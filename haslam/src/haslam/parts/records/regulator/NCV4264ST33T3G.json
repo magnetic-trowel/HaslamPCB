@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCV4264ST33T3G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCV4264ST33T3G: 100 mA automotive low-dropout regulator, 3.3 V fixed output, up to 45 V input, SOT-223 (case 318E).",
+ "family": "NCV4264",
+ "variants": [
+  {
+   "mpn": "NCV4264ST50T3G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV4264ST33T3G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCV4264D50R2G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncv4264-d.pdf",
+   "revision": "November, 2018 - Rev. 4",
+   "retrieved": "2026-12-25",
+   "sha256": "42d613c82b5a6b9dff811430701facac2fc084f34e380f951c0c1a35fd258726"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 45.0,
+   "cond": "operating range; the output accuracy holds up to 28 V",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -42.0,
+   "max": 45.0,
+   "cond": "DC",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.1,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 52.63,
+   "max": 421.1,
+   "cond": "5 to 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5.0/40 mV; times 1000/95"
+  },
+  "quiescent_uA": {
+   "typ": 100.0,
+   "max": 400.0,
+   "cond": "1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.15,
+   "max": 0.5,
+   "cond": "output 0.3 to 0.5 V low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.04,
+   "max": 0.5,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tsd_C": {
+   "min": 150.0,
+   "max": 200.0,
+   "cond": "by design, not tested",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "max": 99.0,
+   "cond": "100 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "5 to 100 mA, VIN 4.5 to 28 V, TJ -40 to 150 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.2128,
+   "max": 1.277,
+   "cond": "VIN 4.5 to 28 V, 5 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /5.0/30 mV; times 1/23.5"
+  },
+  "cout_min_uF": {
+   "min": 22.0,
+   "cond": "1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 16000.0,
+   "cond": "output capacitor, 1 to 100 mA",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "psrr_dB": {
+   "typ": 67.0,
+   "cond": "0.5 V ripple",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "max": 1266.0,
+   "cond": "the 4.5 V minimum input less the lowest output",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.1,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     400.0
+    ],
+    [
+     0.1,
+     15000.0
+    ]
+   ],
+   "cond": "0.001: 1 mA; 0.1: 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCV4264D50R2G"
+  },
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.001,
+     100.0
+    ],
+    [
+     0.1,
+     4000.0
+    ]
+   ],
+   "cond": "0.001: 1 mA; 0.1: 100 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCV4264D50R2G"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     93.13
+    ],
+    [
+     0.001366,
+     126.4
+    ],
+    [
+     0.003297,
+     176.2
+    ],
+    [
+     0.005227,
+     209.5
+    ],
+    [
+     0.00698,
+     242.8
+    ],
+    [
+     0.01031,
+     276.1
+    ],
+    [
+     0.01224,
+     309.2
+    ],
+    [
+     0.0147,
+     392.6
+    ],
+    [
+     0.01979,
+     492.2
+    ],
+    [
+     0.02488,
+     608.6
+    ],
+    [
+     0.02996,
+     708.5
+    ],
+    [
+     0.04031,
+     991.1
+    ],
+    [
+     0.05049,
+     1357.0
+    ],
+    [
+     0.05487,
+     1540.0
+    ],
+    [
+     0.05996,
+     1706.0
+    ],
+    [
+     0.06505,
+     1923.0
+    ],
+    [
+     0.07979,
+     2638.0
+    ],
+    [
+     0.08558,
+     2937.0
+    ],
+    [
+     0.09505,
+     3470.0
+    ],
+    [
+     0.09961,
+     3753.0
+    ],
+    [
+     0.1091,
+     4435.0
+    ],
+    [
+     0.1124,
+     4617.0
+    ],
+    [
+     0.1219,
+     5233.0
+    ],
+    [
+     0.127,
+     5616.0
+    ],
+    [
+     0.1496,
+     7661.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 7 Figure 16. quiescent current vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.8 % of the axis range"
+  }
+ },
+ "notes": [
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.001: table 100, figure 117.5; 0.1: table 4000, figure 3781. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-223 (case 318E)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "VOUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 1"
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the sheet gives one value at 100 Hz and no curve"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the sheet has no package drawing or land pattern for SOT-223"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

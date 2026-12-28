@@ -1,0 +1,438 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP167BMX330TBG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP167BMX330TBG: 700 mA low-noise low-dropout regulator with enable, 3.3 V fixed output, 1.9-5.5 V input, 85 dB ripple rejection at 1 kHz, XDFN-4 (1.0 x 1.0 mm, case 711AJ).",
+ "family": "NCP167",
+ "variants": [
+  {
+   "mpn": "NCP167AMX180TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX280TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX285TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX300TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167AMX330TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP167BMX330TBG",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP167AMX350TBG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp167-d.pdf",
+   "revision": "May, 2023 - Rev. 5",
+   "retrieved": "2026-12-25",
+   "sha256": "f43517c444670936b7358e8d5b039c2de982db176e05afb7b415f2654e5f993b"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.9,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 0 to 700 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.7,
+   "cond": "range of the output accuracy and load regulation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 66.0,
+   "cond": "XDFN4, 1 to 700 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/ %/mA; times 10000*V"
+  },
+  "current_limit_A": {
+   "min": 0.8,
+   "typ": 1.0,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 1.05,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 9.7,
+   "max": 18.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.01,
+   "max": 1.0,
+   "cond": "EN at 0.4 V or less, VIN 4.8 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 8.5,
+   "cond": "rms, 10 Hz to 100 kHz, 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the electrical characteristics; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 198.0,
+   "cond": "XDFN4, JESD51-7 board",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.7,
+   "cond": "effective; 1 uF is recommended",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 1700.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 7 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 85.0,
+   "cond": "VOUT 3.3 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 190.0,
+   "max": 290.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.7,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     9.632e-05,
+     43.26
+    ],
+    [
+     0.005436,
+     45.22
+    ],
+    [
+     0.01208,
+     46.05
+    ],
+    [
+     0.1772,
+     56.49
+    ],
+    [
+     0.1958,
+     58.14
+    ],
+    [
+     0.2086,
+     59.92
+    ],
+    [
+     0.2347,
+     64.51
+    ],
+    [
+     0.2599,
+     70.29
+    ],
+    [
+     0.4534,
+     124.9
+    ],
+    [
+     0.5754,
+     160.7
+    ],
+    [
+     0.7445,
+     213.7
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 Figure 8 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.5 % of the axis range",
+   "same_as": "NCP167AMX330TBG"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     83.0
+    ],
+    [
+     1000.0,
+     85.0
+    ],
+    [
+     10000.0,
+     80.0
+    ],
+    [
+     100000.0,
+     63.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 20 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP167AMX330TBG"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     83.0
+    ],
+    [
+     1000.0,
+     83.0
+    ],
+    [
+     10000.0,
+     82.0
+    ],
+    [
+     15420.0,
+     78.88
+    ],
+    [
+     20000.0,
+     77.0
+    ],
+    [
+     29930.0,
+     72.6
+    ],
+    [
+     38690.0,
+     69.8
+    ],
+    [
+     50000.0,
+     67.0
+    ],
+    [
+     73840.0,
+     64.19
+    ],
+    [
+     100000.0,
+     62.0
+    ],
+    [
+     200000.0,
+     60.0
+    ],
+    [
+     340900.0,
+     57.25
+    ],
+    [
+     500000.0,
+     55.0
+    ],
+    [
+     599300.0,
+     49.62
+    ],
+    [
+     700000.0,
+     45.0
+    ],
+    [
+     846700.0,
+     41.8
+    ],
+    [
+     1000000.0,
+     39.0
+    ],
+    [
+     1500000.0,
+     40.0
+    ],
+    [
+     2000000.0,
+     44.0
+    ],
+    [
+     2473000.0,
+     48.19
+    ],
+    [
+     3000000.0,
+     52.0
+    ],
+    [
+     3670000.0,
+     57.6
+    ],
+    [
+     4300000.0,
+     62.0
+    ],
+    [
+     5113000.0,
+     56.8
+    ],
+    [
+     6000000.0,
+     52.0
+    ],
+    [
+     7841000.0,
+     47.81
+    ],
+    [
+     10000000.0,
+     44.0
+    ]
+   ],
+   "cond": "VIN 3.8 V, VOUT 3.3 V, 20 mA, 1 uF; the axis is printed in kHz with values that can only be Hz",
+   "src": "ds",
+   "loc": "p. 6 Figure 15 power supply rejection ratio vs. current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "NCP167AMX330TBG"
+  }
+ },
+ "notes": [
+  "Without active output discharge (version B).",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 83, figure 83; 1000: table 85, figure 83; 10000: table 80, figure 82; 100000: table 63, figure 62. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "XDFN-4 (1.0 x 1.0 mm, case 711AJ)",
+  "pins": {
+   "1": "OUT",
+   "2": "GND",
+   "3": "EN",
+   "4": "IN",
+   "5": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 12",
+  "body_mm": [
+   1.0,
+   1.0,
+   0.43
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the footprint has four lands with a cut corner around a square pad turned by 45 degrees; rectangles do not describe it"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

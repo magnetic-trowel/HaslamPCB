@@ -1,0 +1,235 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9E202FP4-ZTL",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9E202FP4-ZTL: 4.5 to 28 V input, 2 A synchronous buck, 185/98 mohm switches, 500 kHz, current-mode control with internal compensation, light-load mode, TSOT23-6CJ.",
+ "family": "BD9E202FP4-Z",
+ "variants": [
+  {
+   "mpn": "BD9E202FP4-ZTL",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9e202fp4-z-e.pdf",
+   "revision": "Rev.002",
+   "retrieved": "2026-12-24",
+   "sha256": "4aa6fdaf25efb094dc7587a8061578d6d6177ab06b298c7e7c6a774a71fd4373",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "TSOT23-6CJ",
+  "loc": "pins from p. 2; body (greatest height) from the drawing on p. 34",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.1
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "FB",
+   "5": "EN",
+   "6": "BOOT"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 28.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 6 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature, absolute maximum ratings (the only junction limit printed)",
+   "src": "ds",
+   "loc": "p. 5 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 123.0,
+   "cond": "4-layer board (2s2p), 231.1 on one layer",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 95.0,
+   "max": 175.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 4.0,
+   "max": 15.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.587,
+   "typ": 0.596,
+   "max": 0.605,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 390.0,
+   "typ": 500.0,
+   "max": 590.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 185.0,
+   "max": 270.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 98.0,
+   "max": 140.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "min": 2.5,
+   "typ": 3.2,
+   "max": 3.9,
+   "cond": "upper switch, not tested at outgoing inspection (note 3)",
+   "src": "ds",
+   "loc": "p. 6",
+   "type": "peak"
+  },
+  "uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 3.9,
+   "max": 4.1,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 0.3,
+   "typ": 0.35,
+   "max": 0.4,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "typ": 1.21,
+   "max": 1.28,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_falling_V": {
+   "min": 1.1,
+   "typ": 1.19,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 3.5,
+   "typ": 5.0,
+   "max": 6.5,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "duty_max_pct": {
+   "min": 80.0,
+   "cond": "Ta 25 C, VIN 12 V, VEN 3 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 2.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "vout_V": {
+   "min": 0.7,
+   "cond": "and at least 0.1 times VIN, highest: VIN times 0.8",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -4.0,
+   "cond": "SW, 5 ns",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 500 kHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "390 to 590 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.596 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 26",
+   "check": "computed: R1 110 kohm, R2 15 kohm: 4.967 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  }
+ ]
+}

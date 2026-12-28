@@ -1,0 +1,237 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL21080DIH310Z-TK",
+ "manufacturer": "Renesas",
+ "class": "reference",
+ "status": "research record",
+ "summary": "ISL21080DIH310Z-TK: series reference with 0.31 uA supply, 1.024 V, 0.7 %, 50 ppm/C, -40 to 85 C, SOT-23 (P3.064A).",
+ "family": "Renesas ISL21080, nanopower floating-gate series reference",
+ "variants": [
+  {
+   "mpn": "ISL21080DIH309Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080DIH310Z-TK",
+   "note": "this record"
+  },
+  {
+   "mpn": "ISL21080DIH312Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH315Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH320Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH325Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH330Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH333Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH341Z-TK",
+   "note": "own record"
+  },
+  {
+   "mpn": "ISL21080CIH350Z-TK",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/www/doc/datasheet/isl21080.pdf",
+   "revision": "FN6934 Rev.7.00",
+   "retrieved": "2026-12-25",
+   "sha256": "7437996474a8eb283c6e9b6758b4184d51c3d0706ab20f9f5c732cbce203c81d"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (P3.064A)",
+  "body_mm": [
+   2.92,
+   1.3,
+   1.12
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.95,
+    1.075,
+    0.6,
+    1.25
+   ],
+   [
+    "2",
+    0.95,
+    1.075,
+    0.6,
+    1.25
+   ],
+   [
+    "3",
+    0,
+    -1.075,
+    0.6,
+    1.25
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "VOUT",
+   "3": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 22 recommended land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "typ": 1.024,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tolerance_pct": {
+   "max": 0.7,
+   "cond": "initial accuracy, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 275.0,
+   "cond": "board of high thermal conductivity",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 110.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 107.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tempco_ppm_C": {
+   "max": 50.0,
+   "cond": "box method, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "-40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 0.31,
+   "max": 1.5,
+   "cond": "maximum from -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "line_regulation_ppm_V": {
+   "typ": 78.125,
+   "max": 341.797,
+   "cond": "printed as 80 typical and 350 uV/V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "load_regulation_ppm_mA": {
+   "typ": 24.4141,
+   "max": 97.6562,
+   "cond": "sourcing 0 to 7 mA; printed as 25 typical and 100 uV/mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "load_regulation_sink_ppm_mA": {
+   "typ": 48.8281,
+   "max": 341.797,
+   "cond": "sinking 0 to 7 mA; printed as 50 typical and 350 uV/mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_max_mA": {
+   "max": 7.0,
+   "cond": "the range of the load regulation, sourcing and sinking",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_short_mA": {
+   "typ": 50.0,
+   "cond": "25 C, output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 4000.0,
+   "cond": "to 0.1 %, no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "noise_pp_uV": {
+   "typ": 30.0,
+   "cond": "peak to peak, 0.1 to 10 Hz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "noise_uV": {
+   "typ": 52.0,
+   "cond": "rms, 10 Hz to 1 kHz",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "notes": [
+  "X-ray inspection after assembly may shift the output (p. 15)."
+ ],
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "Given as figures only; the smallest input is in vin_V."
+  },
+  {
+   "key": "load_capacitance_uF",
+   "reason": "The sheet gives no range: 1 nF lowers the noise, 0.1 uF makes the amplifier less stable (p. 17)."
+  },
+  {
+   "key": "reference_vs_temperature",
+   "reason": "The figures show three single parts."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the absolute maximum only: tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

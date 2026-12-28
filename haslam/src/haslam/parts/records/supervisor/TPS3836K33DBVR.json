@@ -1,0 +1,292 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS3836K33DBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "TPS3836K33DBVR: Reset chip with 220 nA supply current, 2.93 V, push-pull, active low, 10 or 200 ms, manual reset, SOT-23-5 (DBV0005A).",
+ "family": "TPS3836, TPS3837, TPS3838",
+ "variants": [
+  {
+   "mpn": "TPS3836E18DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3836J25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3836H30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3836L30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3836K33DBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS3837J25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3837L30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3837K33DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3838E18DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3838J25DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3838L30DBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS3838K33DBVR",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps3836.pdf",
+   "revision": "SLVS292F - JUNE 2000 - REVISED SEPTEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "68ef39a4d248ae39e1ef1d9d6d55394049410a62119e869881b05912ac110888"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-5 (DBV0005A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "CT",
+   "2": "GND",
+   "3": "MR",
+   "4": "RESET",
+   "5": "VDD"
+  },
+  "src": "ds",
+  "loc": "p. 24 DBV0005A land pattern"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.84,
+   "typ": 2.93,
+   "max": 2.99,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 3.07,
+   "cond": "the limits of the threshold from its typical 2.93 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 reset threshold",
+   "method": "computed"
+  },
+  "hysteresis_mV": {
+   "typ": 40.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reset_timeout_ms": {
+   "min": 100.0,
+   "typ": 200.0,
+   "max": 300.0,
+   "cond": "CT at the supply; supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.1,
+   "cond": "50 uA; the lowest supply at which the output is active",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_low_V": {
+   "max": 0.4,
+   "cond": "2 mA, 3.3 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.6,
+   "max": 6.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "supply_A": {
+   "typ": 2.5e-07,
+   "max": 4.5e-07,
+   "cond": "supply above 3 V and above the threshold; 220 nA typ, 400 nA max below 3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 1e-05,
+   "max": 1.5e-05,
+   "cond": "below the threshold, output active",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 10.0,
+   "cond": "from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 153.6,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_timeout_ct_gnd_ms": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "CT at ground; supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "reset_pulse_us": {
+   "typ": 6.0,
+   "cond": "supply from 0.2 V above to 0.2 V below the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "mr_low_ratio": {
+   "max": 0.3,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "mr_high_ratio": {
+   "min": 0.7,
+   "cond": "of the supply",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "mr_pulse_ns": {
+   "typ": 1000.0,
+   "cond": "supply 0.2 V above the threshold, 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "mr_pullup_kohm": {
+   "typ": 30.0,
+   "cond": "to the supply",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 108.1,
+   "cond": "DBV",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "reset_pulse_at_mV": {
+   "typ": 200,
+   "cond": "0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 6 timing requirements",
+   "method": "computed"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range, no junction temperature."
+  },
+  {
+   "key": "equations.timeout_setting",
+   "reason": "CT takes no capacitor: at the supply it selects 200 ms, at ground 10 ms."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "Figure 6 does not name the threshold it was drawn for and is labelled in ms where the table has us; the table gives one point, reset_pulse_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL91108IIAZ-T",
+ "manufacturer": "Intersil (Renesas)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL91108IIAZ-T: 1.8 to 5.5 V input, synchronous buck-boost with four switches, 1 to 5.2 V output, 1.6 A at 2.8 V input, 90/75 mohm switches, 2.6 MHz, synchronizable, automatic PFM or forced PWM, 27.5 uA quiescent current, 20-ball WLCSP.",
+ "family": "ISL91108",
+ "variants": [
+  {
+   "mpn": "ISL91108IIAZ-T",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl91108-datasheet",
+   "revision": "Rev 1.00",
+   "retrieved": "2026-12-24",
+   "sha256": "9894634d4b42b174ca524c4c23680d3ab0ff3d7ea2ce2a4e04b0526be4b18dd6",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-20 1.72 x 2.335 mm, 0.4 mm pitch",
+  "body_mm": [
+   2.335,
+   1.72,
+   0.59
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.6,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "B1",
+    -0.2,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "C1",
+    0.2,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "D1",
+    0.6,
+    -0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "A2",
+    -0.6,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "B2",
+    -0.2,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "C2",
+    0.2,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "D2",
+    0.6,
+    -0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "A3",
+    -0.6,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "B3",
+    -0.2,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "C3",
+    0.2,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "D3",
+    0.6,
+    0.0,
+    0.24,
+    0.24
+   ],
+   [
+    "A4",
+    -0.6,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "B4",
+    -0.2,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "C4",
+    0.2,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "D4",
+    0.6,
+    0.4,
+    0.24,
+    0.24
+   ],
+   [
+    "A5",
+    -0.6,
+    0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "B5",
+    -0.2,
+    0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "C5",
+    0.2,
+    0.8,
+    0.24,
+    0.24
+   ],
+   [
+    "D5",
+    0.6,
+    0.8,
+    0.24,
+    0.24
+   ]
+  ],
+  "loc": "p. 9: nominal body, greatest height; \"Recommended Land Pattern\": 0.24 mm round pads (0.29 mm opening), 0.40 pitch; the letters name the columns. Pins from p. 2",
+  "pins": {
+   "A1": "PVIN",
+   "B1": "PVIN",
+   "C1": "PVIN",
+   "A2": "LX1",
+   "B2": "LX1",
+   "C2": "LX1",
+   "A3": "PGND",
+   "B3": "PGND",
+   "C3": "PGND",
+   "A4": "LX2",
+   "B4": "LX2",
+   "C4": "LX2",
+   "A5": "VOUT",
+   "B5": "VOUT",
+   "C5": "VOUT",
+   "D1": "VIN",
+   "D2": "EN",
+   "D3": "MODE/SYNC",
+   "D4": "GND",
+   "D5": "FB"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.5,
+   "cond": "LX1 and LX2",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 66.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.0,
+   "cond": "junction to case, center of the exposed metal pad on the underside (note 5)",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "printed as the maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.725,
+   "max": 1.775,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.55,
+   "typ": 1.65,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 27.5,
+   "max": 60.0,
+   "cond": "PFM mode, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.4,
+   "max": 1.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "vout_V": {
+   "min": 1.0,
+   "max": 5.2,
+   "cond": "0.1 A",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "reference_V": {
+   "min": 0.788,
+   "typ": 0.8,
+   "max": 0.812,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "clock_kHz": {
+   "min": 2400.0,
+   "typ": 2600.0,
+   "max": 2900.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "on_time_min_ns": {
+   "typ": 80.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "output_ovp_V": {
+   "min": 5.25,
+   "max": 5.95,
+   "cond": "clamp, rising",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 1.0,
+   "cond": "to 95 % of VOUT in buck mode, 0.2 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_discharge_ohm": {
+   "typ": 110.0,
+   "cond": "EN low",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_high_side_mohm": {
+   "typ": 90.0,
+   "cond": "each P-channel switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "switch_low_side_mohm": {
+   "typ": 75.0,
+   "cond": "each N-channel switch",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "min": 3.7,
+   "typ": 4.2,
+   "max": 4.7,
+   "cond": "peak in the P-channel switch",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "sync_range_kHz": {
+   "min": 2750.0,
+   "max": 3250.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 35.0,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN 3.6 V, VOUT 3.3 V, TA 25 C (limits: -40 to 85 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "iout_max_A": {
+   "max": 1.6,
+   "cond": "VIN 2.8 V, VOUT 3.3 V",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 2.6 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "2.4 to 2.9 MHz in PWM; an external clock of 2.75 to 3.25 MHz replaces it.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 7",
+   "check": "computed: R1 187 kohm, R2 60 kohm: 3.293 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an ambient range of -40 to 85 C and 125 C as the maximum junction temperature among the absolute ratings."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

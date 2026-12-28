@@ -1,0 +1,228 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "CN809M",
+ "manufacturer": "Consonance",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "CN809M: Reset chip for one supply, 4.38 V, push-pull, active low, 240 ms, SOT23-3.",
+ "family": "CN803, CN809, CN810",
+ "variants": [
+  {
+   "mpn": "CN809L",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN809M",
+   "note": "this record"
+  },
+  {
+   "mpn": "CN809J",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN809T",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN809S",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN809R",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN803S",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN803R",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN810L",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN810M",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN810T",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN810S",
+   "note": "own record"
+  },
+  {
+   "mpn": "CN810R",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/8339d4df1baa34e477cfba61843dc435.pdf?productCode=C246392",
+   "revision": "Rev 0",
+   "retrieved": "2026-12-25",
+   "sha256": "4105c79299e10a528d25dcb204ded4b9eaf0b5327b701a6dd3adfde0c1490316",
+   "note": "copy of the maker's sheet kept by LCSC under C246392"
+  }
+ ],
+ "package": {
+  "name": "SOT23-3",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.15
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 7 package outline"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 4.25,
+   "typ": 4.38,
+   "max": 4.5,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.97,
+   "cond": "the limits of the threshold from its typical 4.38 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 reset threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "typ": 240.0,
+   "max": 400.0,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.15,
+   "cond": "text: the output is valid down to this supply",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "3.2 mA, supply 3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.15,
+   "max": 5.5,
+   "cond": "-40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_A": {
+   "typ": 3.2e-06,
+   "max": 6e-06,
+   "cond": "3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_max_A": {
+   "typ": 4e-06,
+   "max": 7.5e-06,
+   "cond": "5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 20.0,
+   "cond": "supply from 0.1 V above to 0.1 V below the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 85.0,
+   "cond": "operating",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 300.0,
+   "cond": "the sheet says thermal resistance, without its two ends",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "hysteresis_pct": {
+   "typ": 1.3,
+   "cond": "of the threshold",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "glitch_us": {
+   "typ": 10.0,
+   "cond": "text: a shorter dip gives no reset as a rule",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "glitch_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold, text",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet prints the absolute maximum only (tj_abs_max_C)."
+  },
+  {
+   "key": "glitch_vs_overdrive",
+   "reason": "The sheet draws no curve; it gives one point in its text, glitch_us."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet gives the outline, no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "L4981AD013TR",
+ "manufacturer": "STMicroelectronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "L4981AD013TR: power factor controller for a continuous-conduction boost with an external MOSFET, average current mode, fixed clock by a resistor and a capacitor, line and load feed-forward, 5.1 V reference, synchronisation, start threshold by a divider, SO-20.",
+ "family": "L4981A",
+ "variants": [
+  {
+   "mpn": "L4981AD013TR",
+   "note": "this record"
+  },
+  {
+   "mpn": "L4981AD",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/61deea8b26134d168a4ed903e9379d46.pdf?productCode=C37111",
+   "revision": "November 2001",
+   "retrieved": "2026-12-25",
+   "sha256": "607996fde19865e3a33f217e3cbc685666a7376a77f6b174b6d644b22b10ee70",
+   "note": "copy of the maker's sheet kept by LCSC under C37111"
+  }
+ ],
+ "package": {
+  "name": "SO-20",
+  "body_mm": [
+   12.8,
+   7.5,
+   2.65
+  ],
+  "pins": {
+   "1": "P-GND",
+   "2": "IPK",
+   "3": "OVP",
+   "4": "IAC",
+   "5": "CA-OUT",
+   "6": "LFF",
+   "7": "VRMS",
+   "8": "MULT-OUT",
+   "9": "ISENSE",
+   "10": "S-GND",
+   "11": "VREF",
+   "12": "SS",
+   "13": "VA-OUT",
+   "14": "VFEED",
+   "15": "P-UVLO",
+   "16": "SYNC",
+   "17": "ROSC",
+   "18": "COSC",
+   "19": "VCC",
+   "20": "GDRV"
+  },
+  "src": "ds",
+  "loc": "pins p. 2, body p. 14"
+ },
+ "params": {
+  "vin_V": {
+   "max": 19.5,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 text",
+   "method": "text"
+  },
+  "clock_kHz": {
+   "min": 85.0,
+   "typ": 100.0,
+   "max": 115.0,
+   "cond": "24 kohm, 1 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 4.97,
+   "typ": 5.1,
+   "max": 5.23,
+   "cond": "TJ -25 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 8000.0,
+   "max": 12000.0,
+   "cond": "oscillator stopped",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 120.0,
+   "cond": "SO20",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ambient temperature",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "gate_abs_max_A": {
+   "max": 1.5,
+   "cond": "source, 1 us",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "reference_output_V": {
+   "min": 5.01,
+   "typ": 5.1,
+   "max": 5.19,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "soft_start_uA": {
+   "min": 60.0,
+   "typ": 100.0,
+   "max": 140.0,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "typ": 5.1,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "output_ovp_hysteresis_V": {
+   "min": 0.18,
+   "typ": 0.25,
+   "max": 0.32,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "peak_limit_source_uA": {
+   "min": 65.0,
+   "typ": 85.0,
+   "max": 105.0,
+   "cond": "IPK pin at -0.1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 400.0,
+   "max": 900.0,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "typ": 50.0,
+   "max": 150.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "typ": 30.0,
+   "max": 100.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 13.0,
+   "typ": 16.0,
+   "max": 19.0,
+   "cond": "highest, no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "startup_uA": {
+   "typ": 300.0,
+   "max": 500.0,
+   "cond": "VCC 14 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 12.0,
+   "max": 16.0,
+   "cond": "1 nF at GDRV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_zener_V": {
+   "min": 20.0,
+   "typ": 25.0,
+   "max": 30.0,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.5,
+   "typ": 15.5,
+   "max": 16.5,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 9.0,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "VCC 18 V, 24 kohm, 1 nF, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_OSC from pin 17 and C_OSC from pin 18 to ground set the clock. The sheet gives one point and no formula",
+   "src": "ds",
+   "loc": "p. 4 head of the table and oscillator section",
+   "method": "text",
+   "check": "24 kohm, 1 nF: 100 kHz",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 5.1 V*(1 + R1/R2), R1 from the output to the feedback pin, R2 from there to ground",
+   "src": "ds",
+   "loc": "p. 4 feedback voltage reference",
+   "method": "text",
+   "check": "computed: 3090 kohm, 40 kohm: 399 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_abs_max_V",
+   "reason": "Clamped inside, up to 50 mA (vcc_zener_V)."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: a source of 85 uA through a resistor at IPK sets the limit at the shunt."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the ambient range of -40 to 125 C is given."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

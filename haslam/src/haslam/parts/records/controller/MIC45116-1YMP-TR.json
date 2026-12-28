@@ -1,0 +1,295 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MIC45116-1YMP-TR",
+ "manufacturer": "Microchip (Micrel)",
+ "class": "controller",
+ "status": "research record",
+ "summary": "MIC45116-1YMP-TR: 4.75 to 20 V input, 6 A synchronous buck module with a 1 uH inductor inside, 600 kHz, adaptive on-time control, light-load mode, power good, QFN-52 8 x 8 x 3 mm.",
+ "family": "MIC45116-1 (light-load mode), MIC45116-2 (without)",
+ "variants": [
+  {
+   "mpn": "MIC45116-1YMP-TR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/6b267ec6d35d37849838051c0143781b.pdf?productCode=C219488",
+   "revision": "DS20005571A",
+   "retrieved": "2026-12-25",
+   "sha256": "c940cdd17ae686475ae9ba723b1c45ee8ee5fd0a1d28efe24f2923daa1b96186",
+   "note": "copy of the maker's sheet kept by LCSC under C219488"
+  }
+ ],
+ "package": {
+  "name": "QFN-52 8 x 8 mm module, four pads underneath",
+  "body_mm": [
+   8.0,
+   8.0,
+   3.0
+  ],
+  "loc": "p. 31: nominal body, nominal height; p. 32 gives a land pattern with keep-out areas. Pins from pp. 2 and 18; positions 3, 7, 11, 22 and 46 have no lead; EP1 to EP4 stand for the pads SW, VOUT and twice PGND",
+  "pins": {
+   "1": "PVIN",
+   "2": "PVIN",
+   "4": "PVDD",
+   "5": "BST",
+   "6": "BST",
+   "8": "SW",
+   "9": "SW",
+   "10": "SW",
+   "12": "VOUT",
+   "13": "VOUT",
+   "14": "VOUT",
+   "15": "VOUT",
+   "16": "VOUT",
+   "17": "VOUT",
+   "18": "VOUT",
+   "19": "VOUT",
+   "20": "VOUT",
+   "21": "VOUT",
+   "23": "NC",
+   "24": "NC",
+   "25": "NC",
+   "26": "PGND",
+   "27": "NC",
+   "28": "NC",
+   "29": "NC",
+   "30": "NC",
+   "31": "PGND",
+   "32": "NC",
+   "33": "NC",
+   "34": "NC",
+   "35": "PGND",
+   "36": "FB",
+   "37": "PG",
+   "38": "EN",
+   "39": "VIN",
+   "40": "NC",
+   "41": "NC",
+   "42": "PGND",
+   "43": "5VDD",
+   "44": "PVDD",
+   "45": "PGND",
+   "47": "ILIM",
+   "48": "SW",
+   "49": "SW",
+   "50": "SW",
+   "51": "SW",
+   "52": "PVIN",
+   "EP1": "SW",
+   "EP2": "VOUT",
+   "EP3": "PGND",
+   "EP4": "PGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "PVIN and VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.75,
+   "max": 20.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 350.0,
+   "max": 750.0,
+   "cond": "VFB 1.5 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 5.3,
+   "max": 10.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_V": {
+   "min": 4.8,
+   "typ": 5.2,
+   "max": 5.4,
+   "cond": "5VDD, VIN 7 to 20 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_uvlo_V": {
+   "min": 3.8,
+   "typ": 4.2,
+   "max": 4.6,
+   "cond": "5VDD rising",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 0.784,
+   "typ": 0.8,
+   "max": 0.816,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "min": 1.8,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.6,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 400.0,
+   "typ": 600.0,
+   "max": 750.0,
+   "cond": "2 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 85.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "min": 140.0,
+   "typ": 250.0,
+   "max": 350.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "soft_start_ms": {
+   "typ": 3.3,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 15.0,
+   "cond": "VIN 12 V, VOUT 3.3 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 7 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 7 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 22.0,
+   "cond": "evaluation board",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.0,
+   "cond": "evaluation board, case bottom",
+   "src": "ds",
+   "loc": "p. 7 thermal characteristics"
+  },
+  "switch_low_side_mohm": {
+   "typ": 16.0,
+   "cond": "from the text of the current limit",
+   "src": "ds",
+   "loc": "p. 21"
+  },
+  "output_current_limit_A": {
+   "typ": 8.0,
+   "cond": "R26 1.62 kohm, C16 15 pF",
+   "src": "ds",
+   "loc": "p. 22"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 600 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "400 to 750 kHz; an on-time control; lower at light load.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), table 5-1: 3.3 V",
+   "src": "ds",
+   "loc": "p. 24",
+   "check": "computed: R1 10 kohm, R2 3.24 kohm: 3.269 V"
+  },
+  "current_limit_setting": {
+   "expr": "R26 = ((I_CLIM + 0.5*dI_L - 0.1)*R_DS(on) + V_CL)/I_CL, R26 from ILIM to SW, R_DS(on) 16 mohm, V_CL 14 mV, I_CL 80 uA",
+   "src": "ds",
+   "loc": "p. 21 eq. 4-3",
+   "check": "computed: 7 A with 1 A of ripple: 1.66 kohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "switch_high_side_mohm",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "Set by a resistor at ILIM, see equations.current_limit_setting; the sheet gives the output current limit (p. 22)."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 31); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,301 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP4060AMNTXG",
+ "manufacturer": "onsemi",
+ "class": "controller",
+ "status": "research record",
+ "summary": "NCP4060AMNTXG: 16 to 80 V input, 6 A synchronous buck, 20/22 mohm switches, 100 to 500 kHz set by a resistor, voltage-mode control with input feed-forward and external compensation, adjustable soft start and current limit, QFN-19 6 x 6 mm.",
+ "family": "NCP4060A",
+ "variants": [
+  {
+   "mpn": "NCP4060AMNTXG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://docs.rs-online.com/c5ec/0900766b816e30a8.pdf",
+   "revision": "Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "0e79b37f2b4d280ee7c8540c17b744648ece16f56b505453789028c4f9627844",
+   "note": "copy of the maker's sheet kept by RS"
+  }
+ ],
+ "package": {
+  "name": "QFN-19 6 x 6 mm, 0.5 mm pitch",
+  "body_mm": [
+   6.0,
+   6.0,
+   1.0
+  ],
+  "loc": "p. 20, case 485FL: nominal body, greatest height; the footprint has large pads of several shapes and was not copied. Pins from p. 3",
+  "pins": {
+   "1": "NC",
+   "2": "BST",
+   "3": "VSW",
+   "4": "VSW",
+   "5": "PGND",
+   "6": "VIN",
+   "7": "AGND",
+   "8": "RT",
+   "9": "ISET",
+   "10": "SS",
+   "11": "FB",
+   "12": "COMP",
+   "13": "EN",
+   "14": "PG",
+   "15": "VDD",
+   "16": "VB",
+   "17": "VEXT",
+   "18": "NC",
+   "19": "VCC"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "max": 100.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 27.0,
+   "cond": "controller die, 25 and 26 for the switches, simulated",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_V": {
+   "min": 16.0,
+   "max": 80.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vcc_V": {
+   "min": 5.0,
+   "typ": 5.25,
+   "max": 5.6,
+   "cond": "VB",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vcc_uvlo_V": {
+   "min": 4.3,
+   "typ": 4.6,
+   "max": 4.8,
+   "cond": "VDD, rising",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 5500.0,
+   "max": 10000.0,
+   "cond": "COMP low, 300 kHz",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 160.0,
+   "cond": "EN 0 V, 700 at 1 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "reference_V": {
+   "min": 1.237,
+   "typ": 1.25,
+   "max": 1.262,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gain_dB": {
+   "min": 60.0,
+   "typ": 85.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_gbw_MHz": {
+   "typ": 24.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_source_mA": {
+   "min": 6.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ea_sink_mA": {
+   "min": 17.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "off_time_min_ns": {
+   "typ": 330.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_min_pct": {
+   "typ": 8.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "on_time_min_ns": {
+   "typ": 50.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "ramp_offset_V": {
+   "typ": 0.18,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 500.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 270.0,
+   "typ": 300.0,
+   "max": 330.0,
+   "cond": "RT 40 kohm",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_rising_V": {
+   "min": 1.13,
+   "typ": 1.2,
+   "max": 1.27,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_hysteresis_mV": {
+   "typ": 190.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 2.0,
+   "typ": 3.0,
+   "max": 4.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 20.0,
+   "max": 38.0,
+   "cond": "2 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 22.0,
+   "max": 38.0,
+   "cond": "2 A",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 48 V, TJ -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "10 A peak",
+   "src": "ds",
+   "loc": "p. 1"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 12e9/R_T, R_T from RT to AGND",
+   "src": "ds",
+   "loc": "p. 13 eq. 1",
+   "check": "40 kohm: 300 kHz, as in the table on p. 6; 120 kohm: 100 kHz.",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from the output to FB, R_REF from FB to AGND (p. 17)",
+   "src": "ds",
+   "loc": "p. 18",
+   "check": "computed: R1 20 kohm, R2 6.65 kohm: 5.009 V"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*V_REF/I_SS",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "The text uses 2.5 uA, the table on p. 6 gives 3 uA."
+  }
+ },
+ "notes": [
+  "The ramp is VIN/30 (p. 5).",
+  "The pin of RT is 8 in the table on p. 3 and 9 in the text on p. 13; the table is used."
+ ],
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "The lockout watches VDD, see vcc_uvlo_V; a divider at EN sets one for the input."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "A resistor at ISET sets it, R = 2*I_LIM*R_DS(on)/I_SET with R_DS(on)/I_SET 440 ohm/A (p. 16); open pin: 150 mV across the lower switch (p. 5)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 20); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

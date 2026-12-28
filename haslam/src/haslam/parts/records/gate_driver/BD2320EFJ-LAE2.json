@@ -1,0 +1,298 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD2320EFJ-LAE2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "BD2320EFJ-LAE2: 3.5 A source / 4.5 A sink high-side and low-side driver, 100 V, independent inputs, 6.0 V lockout, bootstrap diode on chip, SOIC-8EP.",
+ "family": "ROHM BD2320EFJ-LA, 100 V half-bridge driver",
+ "variants": [
+  {
+   "mpn": "BD2320EFJ-LAE2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/gate_driver/bd2320efj-la-e.pdf",
+   "revision": "29.Mar.2022 Rev.002",
+   "retrieved": "2026-12-25",
+   "sha256": "fdb5bb320e60f2ce6570f4459c8f09248e8862a5f02e52b3c43ad8f5b42772a7"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8EP",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.0
+  ],
+  "pins": {
+   "1": "VCC",
+   "2": "VB",
+   "3": "HO",
+   "4": "VS",
+   "5": "HIN",
+   "6": "LIN",
+   "7": "GND",
+   "8": "LO",
+   "9": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 17 outline of HTSOP-J8 (EX169-5002-2), pitch 1.27 mm, pad on the underside 3.2 x 2.4 mm, joined to GND; no land pattern in the sheet"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin description",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 7.5,
+   "max": 14.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 4.6,
+   "typ": 6.0,
+   "max": 7.4,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.2,
+   "typ": 5.5,
+   "max": 6.8,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "typ": 3.5,
+   "cond": "output at 0 V, not tested on every part",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "typ": 4.5,
+   "cond": "output at 12 V, not tested on every part",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.6,
+   "cond": "drop at 10 mA over the current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_low_ohm": {
+   "typ": 0.8,
+   "cond": "drop at 10 mA over the current",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 10.0,
+   "typ": 27.0,
+   "max": 50.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 10.0,
+   "typ": 29.0,
+   "max": 50.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 8.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 6.0,
+   "cond": "1 nF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 1.0,
+   "cond": "load of the rise and fall times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 12.0,
+   "cond": "VCC and VB to VS of the table",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 60.0,
+   "typ": 120.0,
+   "max": 240.0,
+   "cond": "both inputs low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.2,
+   "cond": "four-layer board of JESD 51 with thermal vias; 206.4 K/W on one layer",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "supply_abs_max_V": {
+   "min": -0.3,
+   "max": 15.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "boot_supply_V": {
+   "min": 7.0,
+   "max": 14.5,
+   "cond": "VB to VS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_abs_max_V": {
+   "min": -0.3,
+   "max": 100.0,
+   "cond": "VB to GND",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "hs_max_V": {
+   "min": -7.0,
+   "max": 95.0,
+   "cond": "VS, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "hs_abs_max_V": {
+   "min": -15.0,
+   "max": 100.0,
+   "cond": "VS",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "dvdt_immunity_V_ns": {
+   "max": 50.0,
+   "cond": "slew rate allowed on VB and VS",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "boot_leakage_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "VB and VS at 100 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_quiescent_uA": {
+   "min": 40.0,
+   "typ": 80.0,
+   "max": 160.0,
+   "cond": "both inputs low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_uvlo_rising_V": {
+   "min": 4.1,
+   "typ": 5.4,
+   "max": 6.7,
+   "cond": "VB to VS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_uvlo_falling_V": {
+   "min": 3.7,
+   "typ": 4.9,
+   "max": 6.1,
+   "cond": "VB to VS",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_high_V": {
+   "min": 1.5,
+   "typ": 2.15,
+   "max": 2.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_low_V": {
+   "min": 0.8,
+   "typ": 1.25,
+   "max": 1.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_diode_vf_V": {
+   "min": 0.95,
+   "typ": 1.9,
+   "max": 3.8,
+   "cond": "100 mA; 0.53 V typ at 100 uA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "boot_diode_ohm": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 20.0,
+   "cond": "80 to 100 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "delay_matching_ns": {
+   "typ": 2.0,
+   "max": 12.0,
+   "cond": "one side turning off against the other turning on",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "notes": [
+  "VB may not pass 100 V, so the bridge voltage must stay below that by the boot supply."
+ ],
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a greatest junction temperature of 150 C and an operating range for the ambient only."
+  },
+  {
+   "key": "dead_time_ns",
+   "reason": "The two inputs are independent: no dead time and no interlock in the driver."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the data sheet gives no land pattern"
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

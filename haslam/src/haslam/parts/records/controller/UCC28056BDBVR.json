@@ -1,0 +1,325 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28056BDBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28056BDBVR: power factor controller for a boost with an external MOSFET, transition mode at full load and discontinuous mode at light load, no second winding on the inductor, two levels of over-voltage protection, bursts below 15 % load, SOT-23-6, SOT-23-6 (DBV0006A).",
+ "family": "UCC28056A, UCC28056B, UCC28056C",
+ "variants": [
+  {
+   "mpn": "UCC28056ADBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28056BDBVR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28056CDBVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "UCC28056BDBVT",
+   "note": "small reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28056.pdf",
+   "revision": "SLUSD37E - OCTOBER 2017 - REVISED NOVEMBER 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "88bddd312c898620139340e080747ebafa9c3f4c703b879ff1b010e307ac9154"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "VOSNS",
+   "2": "ZCD/CS",
+   "3": "VCC",
+   "4": "GND",
+   "5": "DRV",
+   "6": "COMP"
+  },
+  "src": "ds",
+  "loc": "p. 53 DBV0006A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 2.45,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "VOSNS",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1800.0,
+   "max": 2200.0,
+   "cond": "run",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 116.4,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.5,
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 74.9,
+   "cond": "DBV package",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 10.65,
+   "max": 11.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.5,
+   "typ": 8.85,
+   "max": 9.2,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_hysteresis_V": {
+   "min": 1.5,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "startup_uA": {
+   "max": 46.0,
+   "cond": "VCC 0.2 V below the start threshold, TA below 110 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "standby_uA": {
+   "max": 130.0,
+   "cond": "fault",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 10.0,
+   "typ": 13.7,
+   "max": 15.0,
+   "cond": "VCC 25 V, 10 mA",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_rise_ns": {
+   "min": 10.0,
+   "typ": 34.0,
+   "max": 61.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_fall_ns": {
+   "min": 4.0,
+   "typ": 15.0,
+   "max": 40.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.7,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 1.0,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ea_gm_uS": {
+   "typ": 50.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 12.1,
+   "typ": 12.8,
+   "max": 13.2,
+   "cond": "lowest line range",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "zcd_delay_ns": {
+   "typ": 170.0,
+   "max": 235.0,
+   "cond": "least, ZCD to DRV",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "brown_in_V": {
+   "min": 0.282,
+   "typ": 0.3,
+   "max": 0.318,
+   "cond": "ZCD/CS",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "typ": 500.0,
+   "max": 550.0,
+   "cond": "cycle by cycle",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "short_circuit_sense_mV": {
+   "min": 670.0,
+   "typ": 750.0,
+   "max": 825.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 56.0,
+   "max": 120.0,
+   "cond": "VCC 12 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 2.69,
+   "typ": 2.75,
+   "max": 2.81,
+   "cond": "VOSNS rising",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: critical conduction, the switch turns on when the inductor current has fallen to zero, so the clock follows the line voltage and the load",
+   "src": "ds",
+   "loc": "p. 1",
+   "method": "text",
+   "check": "Discontinuous conduction with a lower frequency at light load.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R_OS1/R_OS2), R_OS1 from the output to VOSNS, R_OS2 from there to ground",
+   "src": "ds",
+   "loc": "p. 39 eq. 70",
+   "method": "text",
+   "check": "computed: 1550 kohm, 10 kohm: 390 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the line voltage and the load: critical conduction."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet; it gives the delay from the current limit to DRV (sense_delay_ns)."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The recommended table gives 12 V only; the first page names 8.5 to 34 V."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The recommended table gives the ambient range of -40 to 125 C. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

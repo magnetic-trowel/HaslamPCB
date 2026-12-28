@@ -1,0 +1,291 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TL497AIDR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TL497AIDR: switching regulator with an uncommitted 500 mA transistor and a Schottky diode for step-up, step-down and inverting, fixed on time by a capacitor, variable frequency, 1.2 V reference of 5 %, SOIC-14 (D0014A).",
+ "family": "TL497A",
+ "variants": [
+  {
+   "mpn": "TL497ACDR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL497ACPWR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TL497AIDR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TL497AID",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tl497a.pdf",
+   "revision": "SLVS009F",
+   "retrieved": "2026-12-25",
+   "sha256": "1db7e8215e6757f96d2069f4388e5ab588a5a39e78e9f420b3645966d7d7b204"
+  }
+ ],
+ "package": {
+  "name": "SOIC-14 (D0014A)",
+  "body_mm": [
+   8.65,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    -2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    -2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    -2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    3.81,
+    1.55,
+    0.6
+   ],
+   [
+    "9",
+    2.7,
+    2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "10",
+    2.7,
+    1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "11",
+    2.7,
+    0.0,
+    1.55,
+    0.6
+   ],
+   [
+    "12",
+    2.7,
+    -1.27,
+    1.55,
+    0.6
+   ],
+   [
+    "13",
+    2.7,
+    -2.54,
+    1.55,
+    0.6
+   ],
+   [
+    "14",
+    2.7,
+    -3.81,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "COMP",
+   "2": "INHIBIT",
+   "3": "FREQ_CONTROL",
+   "4": "SUBSTRATE",
+   "5": "GND",
+   "6": "CATHODE",
+   "7": "ANODE",
+   "8": "EMIT_OUT",
+   "9": "NC",
+   "10": "COL_OUT",
+   "11": "BASE",
+   "12": "BASE_DRIVE",
+   "13": "CUR_LIM_SENS",
+   "14": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 15 D0014A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 12.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 1.14,
+   "typ": 1.2,
+   "max": 1.26,
+   "cond": "VCC 4.5 to 6 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 6000.0,
+   "max": 9000.0,
+   "cond": "switch off, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 86.0,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 3 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 15.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vout_abs_max_V": {
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "switch_current_abs_max_A": {
+   "max": 0.75,
+   "cond": "power switch current",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "iout_max_A": {
+   "max": 0.5,
+   "cond": "switch current, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "current_sense_threshold_mV": {
+   "min": 450.0,
+   "max": 1000.0,
+   "cond": "CUR LIM SENS, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 11.0,
+   "max": 14.0,
+   "cond": "switch on, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "The on time is set, C_T = 12*t_on with C_T in pF and t_on in us, from FREQ CONTROL to GND. The off time follows the load.",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "the table on p. 1 of the sheet has 44 us at 500 pF, the formula gives 42 us",
+   "set_by": "capacitor"
+  },
+  "output_setting": {
+   "expr": "R1 = (V_O - 1.2 V) kohm with R2 = 1.2 kohm, R1 from the output to COMP INPUT, R2 to ground",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "computed: 5 V: 3.8 kohm"
+  },
+  "current_limit_setting": {
+   "expr": "R_CL = 0.5 V/I_pk, from VCC to CUR LIM SENS",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "computed: 0.5 A: 1 ohm"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load, because the on time is fixed."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "The sheet gives on times from 19 to 180 us (p. 1) and no range of frequency."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The capacitor sets the on time, 19 us at 200 pF is the shortest of the table (p. 1)."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: 0.45 to 1 V across the resistor at CUR LIM SENS, see equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives the ambient range and the absolute maximum of the junction. See tj_abs_max_C."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

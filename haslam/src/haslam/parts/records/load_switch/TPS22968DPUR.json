@@ -1,0 +1,405 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS22968DPUR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS22968DPUR: two 0.8 to 5.5 V, 4 A, 27 mOhm N-channel load switches with bias pin and adjustable rise, with output discharge, WSON-14 (DPU).",
+ "family": "Texas Instruments TPS229xx, load switch",
+ "variants": [
+  {
+   "mpn": "TPS22968DPUR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS22968NDPUR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps22968.pdf",
+   "revision": "SLVSCG3F - JANUARY 2014 - REVISED JULY 2017",
+   "retrieved": "2026-12-24",
+   "sha256": "ed99e01fa1b0f6701b18ec48e887344e96037ae2691a220c6f1494a55e5e99f4"
+  }
+ ],
+ "package": {
+  "name": "WSON-14 (DPU)",
+  "body_mm": [
+   3,
+   2,
+   0.8
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.025,
+    -1.2,
+    0.75,
+    0.2
+   ],
+   [
+    "2",
+    -1.025,
+    -0.8,
+    0.75,
+    0.2
+   ],
+   [
+    "3",
+    -1.025,
+    -0.4,
+    0.75,
+    0.2
+   ],
+   [
+    "4",
+    -1.025,
+    0.0,
+    0.75,
+    0.2
+   ],
+   [
+    "5",
+    -1.025,
+    0.4,
+    0.75,
+    0.2
+   ],
+   [
+    "6",
+    -1.025,
+    0.8,
+    0.75,
+    0.2
+   ],
+   [
+    "7",
+    -1.025,
+    1.2,
+    0.75,
+    0.2
+   ],
+   [
+    "8",
+    1.025,
+    1.2,
+    0.75,
+    0.2
+   ],
+   [
+    "9",
+    1.025,
+    0.8,
+    0.75,
+    0.2
+   ],
+   [
+    "10",
+    1.025,
+    0.4,
+    0.75,
+    0.2
+   ],
+   [
+    "11",
+    1.025,
+    0.0,
+    0.75,
+    0.2
+   ],
+   [
+    "12",
+    1.025,
+    -0.4,
+    0.75,
+    0.2
+   ],
+   [
+    "13",
+    1.025,
+    -0.8,
+    0.75,
+    0.2
+   ],
+   [
+    "14",
+    1.025,
+    -1.2,
+    0.75,
+    0.2
+   ],
+   [
+    "15",
+    0,
+    0,
+    0.9,
+    2.5
+   ]
+  ],
+  "pins": {
+   "1": "VIN1",
+   "2": "VIN1",
+   "3": "ON1",
+   "4": "VBIAS",
+   "5": "ON2",
+   "6": "VIN2",
+   "7": "VIN2",
+   "8": "VOUT2",
+   "9": "VOUT2",
+   "10": "CT2",
+   "11": "GND",
+   "12": "CT1",
+   "13": "VOUT1",
+   "14": "VOUT1",
+   "15": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 32 DPU land pattern (drawing)"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 2.0,
+   "cond": "two switches",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions: at most VBIAS, 5.5 V at its highest",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, VOUT, VBIAS, VON",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 4.0,
+   "cond": "absolute maximum continuous current of one switch, 30 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 27.0,
+   "max": 36.0,
+   "cond": "VIN 5 V, VBIAS 5 V, 200 mA, 25 C, one switch",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 55.0,
+   "max": 70.0,
+   "cond": "into VBIAS at 5 V, both switches on, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "into VBIAS at 5 V, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1387.0,
+   "cond": "VIN 5 V, VBIAS 5 V, CT 1000 pF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "typ": 270.0,
+   "max": 320.0,
+   "cond": "VIN 5 V, 10 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 62.5,
+   "cond": "DPU, JEDEC board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 6.0,
+   "cond": "below 300 us, 2 % duty cycle",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.5,
+   "cond": "~",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 42.0,
+   "cond": "VIN 5 V, VBIAS 5 V, 200 mA, -40 to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.5,
+   "max": 8.0,
+   "cond": "into one VIN at 5 V, switch off, -40 to 85 C; 10 max to 105 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 1128.0,
+   "cond": "VIN 5 V, VBIAS 5 V, CT 1000 pF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "turn_off_us": {
+   "typ": 5.0,
+   "cond": "VIN 5 V, VBIAS 5 V, CT 1000 pF, 0.1 uF, 10 ohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 125.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 70.2,
+   "cond": "DPU",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.2,
+   "cond": "DPU",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 9.0,
+   "cond": "DPU, case bottom",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.8,
+     25.0
+    ],
+    [
+     1.2,
+     25.0
+    ],
+    [
+     1.5,
+     25.0
+    ],
+    [
+     1.8,
+     25.0
+    ],
+    [
+     3.3,
+     25.0
+    ],
+    [
+     5.0,
+     27.0
+    ]
+   ],
+   "cond": "typical, VBIAS 5 V, 200 mA, 25 C",
+   "method": "table",
+   "loc": "p. 5 electrical characteristics",
+   "src": "ds"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     23.0
+    ],
+    [
+     25.0,
+     26.0
+    ],
+    [
+     85.0,
+     27.7
+    ],
+    [
+     105.0,
+     28.6
+    ]
+   ],
+   "cond": "typical, VIN 5 V, VBIAS 5 V, 200 mA",
+   "method": "digitized",
+   "loc": "p. 8 Figure 6, 5 V curve",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "rise_time_setting": {
+   "expr": "SR = 0.32*CT + 13.7, us/V with CT in pF; rise time = SR*VIN",
+   "src": "ds",
+   "loc": "p. 16 adjustable rise time",
+   "method": "text",
+   "check": "CT 1000 pF at 5 V: 333.7*5 = 1670 us; the switching table measures 1387 us"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The data sheet describes no current limit; the pulsed current rating is all it gives."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "No reverse blocking: the body diode of the switch conducts from the output to the input."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The data sheet gives only the absolute maximum, tj_abs_max_C."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

@@ -1,0 +1,603 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS26601RHFR",
+ "manufacturer": "Texas Instruments",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "TPS26601RHFR: 4.2 to 60 V, 2.23 A, 150 mOhm eFuse with adjustable current limit, slew rate and voltage thresholds, reverse polarity protection to -60 V and reverse current blocking; adjustable overvoltage cut-off, stays off after an overload, VQFN-24 (RHF0024A).",
+ "family": "Texas Instruments TPS2660, eFuse",
+ "variants": [
+  {
+   "mpn": "TPS26600PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS26602PWPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS26600RHFR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS26601RHFR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS26602RHFR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps2660.pdf",
+   "revision": "SLVSDG2G - JULY 2016 - REVISED DECEMBER 2019",
+   "retrieved": "2026-12-24",
+   "sha256": "b781cbce51984715771bde540df2b36404b4fae4b41e27166c84c19b6598e1de"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RHF0024A)",
+  "body_mm": [
+   5,
+   4,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.5,
+    0.6,
+    0.24
+   ],
+   [
+    "2",
+    -1.9,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "3",
+    -1.9,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "4",
+    -1.9,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "5",
+    -1.9,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "6",
+    -1.9,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "7",
+    -1.9,
+    1.5,
+    0.6,
+    0.24
+   ],
+   [
+    "8",
+    -1.0,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "9",
+    -0.5,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "10",
+    0.0,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "11",
+    0.5,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "12",
+    1.0,
+    2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.5,
+    0.6,
+    0.24
+   ],
+   [
+    "14",
+    1.9,
+    1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "15",
+    1.9,
+    0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "16",
+    1.9,
+    0.0,
+    0.6,
+    0.24
+   ],
+   [
+    "17",
+    1.9,
+    -0.5,
+    0.6,
+    0.24
+   ],
+   [
+    "18",
+    1.9,
+    -1.0,
+    0.6,
+    0.24
+   ],
+   [
+    "19",
+    1.9,
+    -1.5,
+    0.6,
+    0.24
+   ],
+   [
+    "20",
+    1.0,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "21",
+    0.5,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "22",
+    0.0,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "23",
+    -0.5,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "24",
+    -1.0,
+    -2.4,
+    0.24,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.65,
+    3.65
+   ]
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "NC",
+   "3": "NC",
+   "4": "NC",
+   "5": "NC",
+   "6": "NC",
+   "7": "NC",
+   "8": "IN",
+   "9": "IN",
+   "10": "UVLO",
+   "11": "NC",
+   "12": "OVP",
+   "13": "MODE",
+   "14": "SHDN",
+   "15": "RTN",
+   "16": "NC",
+   "17": "GND",
+   "18": "IMON",
+   "19": "ILIM",
+   "20": "dVdT",
+   "21": "NC",
+   "22": "FLT",
+   "23": "OUT",
+   "24": "OUT",
+   "25": "RTN"
+  },
+  "src": "ds",
+  "loc": "p. 49 RHF0024A land pattern"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "two transistors back to back, one path",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 4.2,
+   "max": 60.0,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -60.0,
+   "max": 62.0,
+   "cond": "IN and IN to OUT; -70 to 70 V for 10 ms at 25 C",
+   "src": "ds",
+   "loc": "p. 6 ratings"
+  },
+  "iout_max_A": {
+   "typ": 2.23,
+   "cond": "highest current limit of the table, RILIM 5.36 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "min": 140.0,
+   "typ": 150.0,
+   "max": 160.0,
+   "cond": "0.1 to 2 A, 25 C, both transistors",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "min": 190.0,
+   "typ": 300.0,
+   "max": 390.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "min": 11.0,
+   "typ": 20.0,
+   "max": 33.0,
+   "cond": "SHDN at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.425,
+   "typ": 1.5,
+   "max": 1.575,
+   "cond": "RILIM 8 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1600.0,
+   "cond": "24 V, dVdT open",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "typ": 11.0,
+   "cond": "into the output at 24 V, input at 0 V, off",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "typ": 25.0,
+   "max": 125.0,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.2,
+   "cond": "RHF, JEDEC board",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 24.0,
+   "cond": "the table is for 24 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "rds_on_hot_mohm": {
+   "max": 250.0,
+   "cond": "0.1 to 2 A, -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.1,
+   "max": 2.23,
+   "cond": "typical limits of the table, RILIM 120 to 5.36 kohm",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 0.25,
+   "cond": "fast trip",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "monitor_gain_uA_A": {
+   "min": 72.0,
+   "typ": 78.28,
+   "max": 85.0,
+   "cond": "IMON, 0.1 to 2 A",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "min": 5.0,
+   "typ": 10.0,
+   "max": 15.0,
+   "cond": "VOUT - VIN; the sheet prints VIN - VOUT",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 1.5,
+   "cond": "100 mV beyond the threshold",
+   "src": "ds",
+   "loc": "p. 9 electrical characteristics"
+  },
+  "reverse_input_uA": {
+   "typ": 66.0,
+   "cond": "input at -60 V, output at 0 V",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_rising_V": {
+   "min": 1.175,
+   "typ": 1.19,
+   "max": 1.225,
+   "cond": "UVLO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "en_falling_V": {
+   "min": 1.08,
+   "typ": 1.1,
+   "max": 1.125,
+   "cond": "UVLO pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.25,
+   "typ": 14.9,
+   "max": 15.75,
+   "cond": "input, UVLO pin at RTN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 13.25,
+   "typ": 13.8,
+   "max": 14.75,
+   "cond": "input, UVLO pin at RTN",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "por_rising_V": {
+   "min": 3.9,
+   "typ": 4.0,
+   "max": 4.1,
+   "cond": "input",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "shutdown_threshold_V": {
+   "min": 0.55,
+   "typ": 0.76,
+   "max": 0.94,
+   "cond": "SHDN falling",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 157.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 20.8,
+   "cond": "RHF",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 7.6,
+   "cond": "RHF",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.7,
+   "cond": "RHF, case bottom",
+   "src": "ds",
+   "loc": "p. 6 thermal characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 31.0,
+   "typ": 32.6,
+   "max": 34.0,
+   "cond": "OVP pin at RTN, input rising",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ovlo_rising_V": {
+   "min": 1.17,
+   "typ": 1.19,
+   "max": 1.225,
+   "cond": "OVP pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  },
+  "ovlo_falling_V": {
+   "min": 1.085,
+   "typ": 1.1,
+   "max": 1.125,
+   "cond": "OVP pin",
+   "src": "ds",
+   "loc": "p. 7 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -40.0,
+     110.0
+    ],
+    [
+     0.0,
+     135.0
+    ],
+    [
+     25.0,
+     151.0
+    ],
+    [
+     50.0,
+     173.0
+    ],
+    [
+     85.0,
+     204.0
+    ],
+    [
+     125.0,
+     240.0
+    ]
+   ],
+   "cond": "typical, 0.1 to 2 A",
+   "method": "digitized",
+   "loc": "p. 10 Figure 1",
+   "uncertainty": "read by eye against the grid of the enlarged page; within about 1 % of full scale",
+   "src": "ds",
+   "same_as": "TPS26600PWPR"
+  },
+  "current_limit_vs_resistor": {
+   "x": "rilim_kohm",
+   "y": "current_limit_A",
+   "points": [
+    [
+     5.36,
+     2.23
+    ],
+    [
+     8.0,
+     1.5
+    ],
+    [
+     12.0,
+     1.0
+    ],
+    [
+     120.0,
+     0.1
+    ]
+   ],
+   "cond": "typical",
+   "method": "table",
+   "loc": "p. 7 electrical characteristics",
+   "src": "ds",
+   "same_as": "TPS26600PWPR"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "IOL = 12/RILIM, A with RILIM in kohm",
+   "src": "ds",
+   "loc": "p. 22 equation 3",
+   "method": "text",
+   "check": "8 kohm gives 1.5 A, as in the table"
+  }
+ },
+ "notes": [
+  "The exposed pad is RTN, the reference of the control circuits, and not GND."
+ ],
+ "gaps": [
+  {
+   "key": "en_high_V",
+   "reason": "UVLO is a comparator input and SHDN has its own threshold: en_rising_V, en_falling_V and shutdown_threshold_V."
+  },
+  {
+   "key": "en_low_V",
+   "reason": "UVLO is a comparator input and SHDN has its own threshold: en_rising_V, en_falling_V and shutdown_threshold_V."
+  },
+  {
+   "key": "turn_on_us",
+   "reason": "The timing table has the delays of the single pins and the ramp time."
+  },
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rds_on_vs_vin",
+   "reason": "The table gives one resistance for the whole input range."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

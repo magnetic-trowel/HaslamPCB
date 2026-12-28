@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS54J060RPGR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS54J060RPGR: 4-16 V input (from 2.7 V with an external 3.3 V supply), 6 A synchronous step-down converter with integrated 22/8.5 mohm switches, D-CAP3 adaptive on-time, 600, 1100 or 2200 kHz and the light load mode by a resistor, 0.9 V reference, current limit by a resistor, soft start or external reference, power good, VQFN-HR-14 (RPG0014A).",
+ "family": "TPS54J060",
+ "variants": [
+  {
+   "mpn": "TPS54J060RPGR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps54j060.pdf",
+   "revision": "SLVSES4D - SEPTEMBER 2019 - REVISED JUNE 2024",
+   "retrieved": "2026-12-25",
+   "sha256": "c6d4ee59efe3daa23af44d9ec0c37a96e2c0f07578b19fdb86e03024ea1e3c82"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.0,
+   "max": 16.0,
+   "cond": "with the internal 3 V regulator",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.9,
+   "max": 5.5,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 6.0,
+   "cond": "title of the sheet",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 64.0,
+   "cond": "JEDEC board; 43.5 on the evaluation module",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 40.0,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 16.2,
+   "cond": "JEDEC board",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.7,
+   "cond": "evaluation module",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 21.0,
+   "cond": "evaluation module",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 900.0,
+   "cond": "not switching, no external bias on VCC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.8,
+   "typ": 2.85,
+   "max": 2.9,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.891,
+   "typ": 0.9,
+   "max": 0.909,
+   "cond": "TJ -40 to 125 C; typical value at 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 935.0,
+   "typ": 1100.0,
+   "max": 1265.0,
+   "cond": "MODE at AGND, forced continuous conduction",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 70.0,
+   "max": 95.0,
+   "cond": "first pulse",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "max": 220.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_ms": {
+   "min": 1.0,
+   "typ": 1.5,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 22.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 8.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 5.1,
+   "typ": 6.0,
+   "max": 6.9,
+   "cond": "TRIP resistor 4.99 kohm",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "tsd_C": {
+   "min": 155.0,
+   "typ": 170.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 600,
+   "max": 2200,
+   "cond": "the lowest and the highest of the three settings, nominal",
+   "src": "ds",
+   "loc": "p. 13 table of the MODE pin",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "MODE to VCC 1100 kHz, 243 kohm to AGND 2200, 121 kohm to AGND 600, all with pulse skipping; 60.4 kohm to AGND 600, 30.1 kohm to AGND 2200, short to AGND 1100 kHz, forced continuous conduction",
+   "src": "ds",
+   "loc": "p. 13 table of the MODE pin",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "60.4 kohm: 600 kHz"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.9 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "V_OUT 1.8 V with R2 10 kohm: R1 = 10 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "R_TRIP = 30000/(I_OCP - half the ripple current) (ohm, A), I_OCP the load current at the limit; 3.74 to 30.1 kohm",
+   "src": "ds",
+   "loc": "p. 15 eq. 4",
+   "check": "valley 6 A: 5.0 kohm, the table has 4.99"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-14 (RPG0014A)",
+  "body_mm": [
+   3,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "SW",
+   "3": "VIN",
+   "4": "TRIP",
+   "5": "EN",
+   "6": "FB",
+   "7": "AGND",
+   "8": "SS/REFIN",
+   "9": "PGOOD",
+   "10": "BOOT",
+   "11": "SW",
+   "12": "MODE",
+   "13": "VCC",
+   "14": "PGND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.8999999999999999,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -0.7999999999999999,
+    -0.5,
+    0.8,
+    0.25
+   ],
+   [
+    "3",
+    -0.6,
+    0.0,
+    1.2,
+    0.25
+   ],
+   [
+    "4",
+    -0.7999999999999999,
+    0.5,
+    0.8,
+    0.25
+   ],
+   [
+    "5",
+    -0.8999999999999999,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -0.25,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "7",
+    0.25,
+    1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    0.8999999999999999,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    0.7999999999999999,
+    0.5,
+    0.8,
+    0.25
+   ],
+   [
+    "10",
+    0.7999999999999999,
+    0.0,
+    0.8,
+    0.25
+   ],
+   [
+    "11",
+    0.7999999999999999,
+    -0.5,
+    0.8,
+    0.25
+   ],
+   [
+    "12",
+    0.8999999999999999,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "13",
+    0.25,
+    -1.4,
+    0.25,
+    0.6
+   ],
+   [
+    "14",
+    -0.25,
+    -1.4,
+    0.25,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 40 RPG0014A land pattern"
+ },
+ "notes": [
+  "The sheet prints a formula for the soft-start time (p. 12 eq. 2); it is not stored in this record"
+ ]
+}

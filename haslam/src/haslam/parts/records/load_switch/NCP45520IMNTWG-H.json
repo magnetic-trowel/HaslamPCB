@@ -1,0 +1,459 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP45520IMNTWG-H",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "NCP45520IMNTWG-H: 0.5 to 13.5 V, 7.8 A, 10 mOhm N-channel load switch with supply pin, power good and output bleed, enabled by a high level, DFN-8 (2 x 2 mm, case 506CC).",
+ "family": "onsemi NCP455xx ecoSWITCH, load switch",
+ "variants": [
+  {
+   "mpn": "NCP45520IMNTWG-H",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP45520IMNTWG-L",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP45521IMNTWG-H",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP45521IMNTWG-L",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp45520-d.pdf",
+   "revision": "May, 2026 - Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "74d857d843a35bde88d1f9ffe4cf6460fecf00d8ebe3e0b6d732f50b7235bd00"
+  }
+ ],
+ "package": {
+  "name": "DFN-8 (2 x 2 mm, case 506CC)",
+  "body_mm": [
+   2,
+   2,
+   1
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.9,
+    -0.75,
+    0.5,
+    0.3
+   ],
+   [
+    "2",
+    -0.9,
+    -0.25,
+    0.5,
+    0.3
+   ],
+   [
+    "3",
+    -0.9,
+    0.25,
+    0.5,
+    0.3
+   ],
+   [
+    "4",
+    -0.9,
+    0.75,
+    0.5,
+    0.3
+   ],
+   [
+    "5",
+    0.9,
+    0.75,
+    0.5,
+    0.3
+   ],
+   [
+    "6",
+    0.9,
+    0.25,
+    0.5,
+    0.3
+   ],
+   [
+    "7",
+    0.9,
+    -0.25,
+    0.5,
+    0.3
+   ],
+   [
+    "8",
+    0.9,
+    -0.75,
+    0.5,
+    0.3
+   ],
+   [
+    "9",
+    0,
+    0,
+    1,
+    1.7
+   ]
+  ],
+  "pins": {
+   "1": "VIN",
+   "2": "EN",
+   "3": "VCC",
+   "4": "GND",
+   "5": "BLEED",
+   "6": "PG",
+   "7": "VOUT",
+   "8": "VOUT",
+   "9": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 17 soldering footprint: 2.30 over the rows, lands 0.50 x 0.30, pitch 0.50, pad 1.00 x 1.70 mm; lands 7 and 8 are drawn joined"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 0.5,
+   "max": 13.5,
+   "cond": "operating ranges",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 18.0,
+   "cond": "VIN, VOUT; VCC -0.3 to 6 V",
+   "src": "ds",
+   "loc": "p. 2 ratings"
+  },
+  "iout_max_A": {
+   "max": 7.8,
+   "cond": "25 C, minimum pad with 1 oz copper; 10.5 A with 1 in2 of pad",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 10.1,
+   "max": 13.9,
+   "cond": "VCC 3.3 V, VIN 5 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 280.0,
+   "max": 400.0,
+   "cond": "into VCC at 3 V, VIN 12 V, on; 530 typ at VCC 5.5 V and VIN 1.8 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 0.65,
+   "max": 2.0,
+   "cond": "into VCC at 3 V, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "discharge_ohm": {
+   "min": 86.0,
+   "typ": 115.0,
+   "max": 144.0,
+   "cond": "BLEED pin tied to the output, VCC 3 V, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 72.7,
+   "cond": "minimum pad, 1 oz copper",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  },
+  "vbias_V": {
+   "min": 3.0,
+   "max": 5.5,
+   "cond": "VCC, supply of the control circuit",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "iout_pulse_A": {
+   "max": 24.0,
+   "cond": "up to 500 ms",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_1V8_mohm": {
+   "typ": 9.5,
+   "max": 12.7,
+   "cond": "VCC 3.3 V, VIN 1.8 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rds_on_12V_mohm": {
+   "typ": 12.8,
+   "max": 22.5,
+   "cond": "VCC 3.3 V, VIN 12 V, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "VIN 13.5 V to the output, off",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "bleed_leakage_uA": {
+   "typ": 60.0,
+   "max": 70.0,
+   "cond": "into BLEED, VCC 3 V, VIN 12 V, on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "short_threshold_V": {
+   "min": 0.1,
+   "typ": 0.285,
+   "max": 0.5,
+   "cond": "VIN - VOUT that turns the switch off, VCC 3 V, VIN 13.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "slew_rate_V_us": {
+   "typ": 0.0135,
+   "cond": "VCC 3.3 V, VIN 12 V, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 270.0,
+   "cond": "delay, VCC 3.3 V, VIN 12 V, 10 ohm, 0.1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 0.25,
+   "typ": 0.35,
+   "max": 0.45,
+   "cond": "VIN, VCC 3 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 145.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.3,
+   "cond": "VIN pad",
+   "src": "ds",
+   "loc": "p. 2 thermal characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     0.5049,
+     9.062
+    ],
+    [
+     2.002,
+     9.418
+    ],
+    [
+     5.312,
+     10.06
+    ],
+    [
+     6.872,
+     10.43
+    ],
+    [
+     7.932,
+     10.74
+    ],
+    [
+     8.869,
+     11.07
+    ],
+    [
+     9.555,
+     11.35
+    ],
+    [
+     10.12,
+     11.62
+    ],
+    [
+     10.8,
+     12.01
+    ],
+    [
+     11.37,
+     12.39
+    ],
+    [
+     11.93,
+     12.86
+    ],
+    [
+     12.24,
+     13.16
+    ],
+    [
+     12.43,
+     13.36
+    ],
+    [
+     12.68,
+     13.7
+    ],
+    [
+     12.8,
+     13.9
+    ],
+    [
+     12.93,
+     14.14
+    ],
+    [
+     12.99,
+     14.29
+    ],
+    [
+     13.05,
+     14.46
+    ],
+    [
+     13.18,
+     14.86
+    ],
+    [
+     13.49,
+     15.98
+    ]
+   ],
+   "cond": "typical, VCC 3 V and 5.5 V, 25 C",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 3",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  },
+  "rds_on_vs_temperature": {
+   "x": "temperature_C",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     -45.17,
+     7.712
+    ],
+    [
+     -32.63,
+     8.096
+    ],
+    [
+     -7.598,
+     8.974
+    ],
+    [
+     23.73,
+     10.16
+    ],
+    [
+     36.27,
+     10.71
+    ],
+    [
+     56.32,
+     11.46
+    ],
+    [
+     87.61,
+     12.78
+    ],
+    [
+     125.2,
+     14.58
+    ]
+   ],
+   "cond": "typical, VCC 3.3 V, VIN 5 V",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 6 Figure 4",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale"
+  }
+ },
+ "notes": [
+  "Pin 1 must be joined to the pad (VIN)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "The switch turns off when VIN - VOUT exceeds short_threshold_V; the sheet gives no current."
+  },
+  {
+   "key": "reverse_leakage_uA",
+   "reason": "The data sheet does not mention reverse current."
+  },
+  {
+   "key": "rise_time_us",
+   "reason": "The switching table has the slew rate instead: slew_rate_V_us."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

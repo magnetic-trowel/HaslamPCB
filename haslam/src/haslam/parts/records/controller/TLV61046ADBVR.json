@@ -1,0 +1,297 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLV61046ADBVR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TLV61046ADBVR: 1.8-5.5 V input step-up converter with integrated 450 mohm switch, power diode and isolation switch, output 3.3 to 28 V, 0.98 A peak current limit, quasi-constant 1.05 MHz, pulse frequency modulation at light load, SOT-23-6 (DBV0006A).",
+ "family": "TLV61046A",
+ "variants": [
+  {
+   "mpn": "TLV61046ADBVR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tlv61046a.pdf",
+   "revision": "SLVSD82B - APRIL 2017 - REVISED FEBRUARY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "a3749e059bbbe29aa685d5e45275b867ea7bd0bb24a3bc9aaa812640cdf363f5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN, EN, FB",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 32.0,
+   "cond": "SW, VOUT",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 3.3,
+   "max": 28.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.75,
+   "max": 1.8,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.55,
+   "max": 1.6,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 110.0,
+   "max": 200.0,
+   "cond": "into VIN, not switching, VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.775,
+   "typ": 0.795,
+   "max": 0.815,
+   "cond": "PWM mode, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_fb_vin_V": {
+   "min": 11.7,
+   "typ": 12.1,
+   "max": 12.4,
+   "cond": "FB tied to VIN, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 450.0,
+   "cond": "VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_isolation_mohm": {
+   "typ": 850.0,
+   "cond": "VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 850.0,
+   "typ": 1050.0,
+   "max": 1250.0,
+   "cond": "VIN 3.6 V, VOUT 12 V, PWM mode",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.68,
+   "typ": 0.98,
+   "max": 1.25,
+   "cond": "VIN 3.6 V, VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "ovp_V": {
+   "min": 28.0,
+   "typ": 29.2,
+   "max": 30.4,
+   "cond": "0.9 V hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "inductor_uH": {
+   "typ": 10.0,
+   "cond": "recommended operating conditions, 2.2 less 30 % to 22 plus 30 %",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 177.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 120.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 33.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 21.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 32.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "on_time_min_ns": {
+   "typ": 150.0,
+   "max": 250.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting pin: quasi-constant 1.05 MHz typ (1.0 MHz in the text)",
+   "src": "ds",
+   "loc": "p. 5 and p. 9",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1050 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 260 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.795 V*(1 + R1/R2), R1 from V_OUT to FB, R2 from FB to ground, below 80 kohm; FB tied to V_IN gives 12 V",
+   "src": "ds",
+   "loc": "p. 12 eq. 1",
+   "check": "V_OUT 12 V with R2 80 kohm: R1 = 1128 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "SOT-23-6 (DBV0006A)",
+  "body_mm": [
+   2.9,
+   1.6,
+   1.45
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "GND",
+   "3": "FB",
+   "4": "EN",
+   "5": "VOUT",
+   "6": "VIN"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.3,
+    -0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "2",
+    -1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "3",
+    -1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "4",
+    1.3,
+    0.95,
+    1.1,
+    0.6
+   ],
+   [
+    "5",
+    1.3,
+    0.0,
+    1.1,
+    0.6
+   ],
+   [
+    "6",
+    1.3,
+    -0.95,
+    1.1,
+    0.6
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DBV0006A land pattern"
+ },
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "clock_kHz"
+   ],
+   "says": "clock_kHz: the table has 1050 kHz typ (p. 5), the front page and the text 1.0 MHz; they disagree by 5 %",
+   "used": "as printed at the place each value names; nothing is corrected."
+  }
+ ]
+}

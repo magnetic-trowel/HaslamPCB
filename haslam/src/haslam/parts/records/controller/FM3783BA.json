@@ -1,0 +1,229 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FM3783BA",
+ "manufacturer": "Shenzhen Fine Made Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "FM3783BA: flyback switcher with primary-side voltage and current regulation, integrated 750 V, 2.5 A bipolar transistor, external emitter shunt, cable drop compensation, SOP-7.",
+ "family": "FM3783",
+ "variants": [
+  {
+   "mpn": "FM3783AA",
+   "note": "own record"
+  },
+  {
+   "mpn": "FM3783BA",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/a06461f8b3e790f5c6ebb65e56785a08.pdf?productCode=C2931993",
+   "revision": "Version 1.1",
+   "retrieved": "2026-12-25",
+   "sha256": "18ea801cb0eaa7d2a54603e089a3755f4e7799fb8c7939c0bbe4196b0bafa6c8",
+   "note": "copy of the maker's sheet kept by LCSC under C2931993"
+  }
+ ],
+ "package": {
+  "name": "SOP-7",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.55
+  ],
+  "pins": {
+   "1": "FB",
+   "2": "CS",
+   "3": "VCC",
+   "4": "E",
+   "5": "C",
+   "6": "C",
+   "7": "GND"
+  },
+  "src": "ds",
+  "loc": "pins from p. 1, body p. 6"
+ },
+ "params": {
+  "reference_V": {
+   "min": 3.95,
+   "typ": 4.0,
+   "max": 4.05,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 580.0,
+   "cond": "operating current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 145.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 14.0,
+   "typ": 15.5,
+   "max": 18.0,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 4.0,
+   "typ": 4.5,
+   "max": 4.8,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "startup_uA": {
+   "min": 0.0,
+   "typ": 0.1,
+   "max": 0.6,
+   "cond": "VCC 1 V below the start threshold",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "typ": 500.0,
+   "cond": "constant current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "current_sense_low_mV": {
+   "typ": 330.0,
+   "cond": "light load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 500.0,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sense_delay_ns": {
+   "typ": 200.0,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "output_ovp_V": {
+   "min": 6.0,
+   "typ": 6.5,
+   "max": 7.0,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "typ": 25.0,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 30.0,
+   "cond": "VCC 16 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 750.0,
+   "cond": "collector to base, 1 mA",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 2.5,
+   "cond": "collector, DC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: discontinuous conduction with frequency modulation, the clock follows the load",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "No setting pin.",
+   "set_by": "none"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 4 V*(R_FBL + R_FBH)/R_FBL*N_S/N_AUX, R_FBH from the auxiliary winding to FB, R_FBL to GND",
+   "src": "ds",
+   "loc": "p. 5",
+   "method": "text",
+   "check": "computed: 30 kohm, 10 kohm, 5:16 turns: 5 V"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.5 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 30 V."
+  },
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.5 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating range of -40 to 150 C under the limiting values. See tj_abs_max_C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

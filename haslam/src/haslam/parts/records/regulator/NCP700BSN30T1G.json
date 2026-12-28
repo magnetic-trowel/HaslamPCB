@@ -1,0 +1,324 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP700BSN30T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP700BSN30T1G: 200 mA low-noise low-dropout regulator with enable and noise bypass pin, 3 V fixed output, 2.5-5.5 V input, 82 dB ripple rejection at 1 kHz, SOT-23-5 (TSOP-5, case 483).",
+ "family": "NCP700B",
+ "variants": [
+  {
+   "mpn": "NCP700BSN30T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP700BSN33T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP700BMT28TBG",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCP700BMT33TBG",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp700b-d.pdf",
+   "revision": "February, 2025 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "282e3f002ab97b79b0ecbb25f751273fe080a4530a9e55b36689322c0fa0f41a"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 5.5,
+   "cond": "input voltage range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 2.925,
+   "typ": 3.0,
+   "max": 3.075,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 1 to 200 mA, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2.5% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 0.2,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.3,
+   "max": 2.0,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 1 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.6/4 mV; times 1/(5-V)"
+  },
+  "load_regulation_mV_A": {
+   "typ": 1.0,
+   "max": 25.0,
+   "cond": "0 to 200 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.2/5 mV; times 5"
+  },
+  "current_limit_A": {
+   "min": 0.2,
+   "typ": 0.31,
+   "max": 0.47,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 0.205,
+   "typ": 0.32,
+   "max": 0.49,
+   "cond": "output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 70.0,
+   "max": 110.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 15.0,
+   "cond": "rms, 10 Hz to 100 kHz, VOUT 1.8 V, 150 mA, 10 nF bypass; 10 with 100 nF",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 204.0,
+   "cond": "645 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "psrr_dB": {
+   "typ": 82.0,
+   "cond": "VOUT 1.8 V, VIN 2.8 V, 150 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 115.0,
+   "max": 190.0,
+   "cond": "output 100 mV low",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.2,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     70.0
+    ],
+    [
+     0.2,
+     75.0
+    ]
+   ],
+   "cond": "0: no load; 0.2: 200 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP700BMT28TBG"
+  },
+  "ground_current_max_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     110.0
+    ],
+    [
+     0.2,
+     130.0
+    ]
+   ],
+   "cond": "0: no load; 0.2: 200 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "table",
+   "same_as": "NCP700BMT28TBG"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.009945,
+     44.2
+    ],
+    [
+     0.07096,
+     53.6
+    ],
+    [
+     0.09995,
+     59.13
+    ],
+    [
+     0.1045,
+     60.53
+    ],
+    [
+     0.1121,
+     64.13
+    ],
+    [
+     0.125,
+     73.01
+    ],
+    [
+     0.2,
+     115.5
+    ]
+   ],
+   "cond": "VOUT 3.0 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Figure 8 dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (TSOP-5, case 483)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "BYP",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 21 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.2,
+    -0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "2",
+    -1.2,
+    0.0,
+    1.0,
+    0.7
+   ],
+   [
+    "3",
+    -1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "4",
+    1.2,
+    0.95,
+    1.0,
+    0.7
+   ],
+   [
+    "5",
+    1.2,
+    -0.95,
+    1.0,
+    0.7
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.5,
+   1.1
+  ]
+ },
+ "gaps": [
+  {
+   "key": "cout_min_uF",
+   "reason": "1 uF or more is recommended; no lower limit is stated (p. 17)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "no figure is stated in words; the curve of Figure 56 (p. 16) ends near 1.5 ohm for 3.3 V and 1.3 ohm for 2.8 V at 200 mA"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "the tables give the ripple rejection at fewer than two frequencies and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

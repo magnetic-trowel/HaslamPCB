@@ -1,0 +1,501 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "FPF2895UCX",
+ "manufacturer": "onsemi",
+ "class": "load_switch",
+ "status": "research record",
+ "summary": "FPF2895UCX: 4 to 22 V, 5 A, 27 mOhm load switch with adjustable current limit, selectable overvoltage lockout, reverse blocking and selectable polarity of the enable pin, WLCSP-24 (2.6 x 1.67 mm, case 567TQ).",
+ "family": "onsemi FPF28xx IntelliMAX, protected load switch",
+ "variants": [
+  {
+   "mpn": "FPF2895UCX",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/fpf2895-d.pdf",
+   "revision": "March, 2024 - Rev. 2",
+   "retrieved": "2026-12-25",
+   "sha256": "6bfe453172b6ebafca34783970578cb2f5933e998845737723e8144096eaa494"
+  }
+ ],
+ "package": {
+  "name": "WLCSP-24 (2.6 x 1.67 mm, case 567TQ)",
+  "body_mm": [
+   2.6,
+   1.67,
+   0.612
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.6,
+    -1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    -0.19999999999999996,
+    -1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "A3",
+    0.20000000000000007,
+    -1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "A4",
+    0.6000000000000002,
+    -1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.6,
+    -0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    -0.19999999999999996,
+    -0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "B3",
+    0.20000000000000007,
+    -0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "B4",
+    0.6000000000000002,
+    -0.6,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.6,
+    -0.19999999999999996,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    -0.19999999999999996,
+    -0.19999999999999996,
+    0.23,
+    0.23
+   ],
+   [
+    "C3",
+    0.20000000000000007,
+    -0.19999999999999996,
+    0.23,
+    0.23
+   ],
+   [
+    "C4",
+    0.6000000000000002,
+    -0.19999999999999996,
+    0.23,
+    0.23
+   ],
+   [
+    "D1",
+    -0.6,
+    0.20000000000000018,
+    0.23,
+    0.23
+   ],
+   [
+    "D2",
+    -0.19999999999999996,
+    0.20000000000000018,
+    0.23,
+    0.23
+   ],
+   [
+    "D3",
+    0.20000000000000007,
+    0.20000000000000018,
+    0.23,
+    0.23
+   ],
+   [
+    "D4",
+    0.6000000000000002,
+    0.20000000000000018,
+    0.23,
+    0.23
+   ],
+   [
+    "E1",
+    -0.6,
+    0.6000000000000001,
+    0.23,
+    0.23
+   ],
+   [
+    "E2",
+    -0.19999999999999996,
+    0.6000000000000001,
+    0.23,
+    0.23
+   ],
+   [
+    "E3",
+    0.20000000000000007,
+    0.6000000000000001,
+    0.23,
+    0.23
+   ],
+   [
+    "E4",
+    0.6000000000000002,
+    0.6000000000000001,
+    0.23,
+    0.23
+   ],
+   [
+    "F1",
+    -0.6,
+    1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "F2",
+    -0.19999999999999996,
+    1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "F3",
+    0.20000000000000007,
+    1.0,
+    0.23,
+    0.23
+   ],
+   [
+    "F4",
+    0.6000000000000002,
+    1.0,
+    0.23,
+    0.23
+   ]
+  ],
+  "pins": {
+   "A1": "NC",
+   "A2": "ON",
+   "A3": "FLAGB",
+   "A4": "POL",
+   "B1": "GND",
+   "B2": "OC_MODE",
+   "B3": "OV1",
+   "B4": "GND",
+   "C1": "ISET",
+   "C2": "OUT",
+   "C3": "IN",
+   "C4": "OV2",
+   "D1": "OUT",
+   "D2": "OUT",
+   "D3": "IN",
+   "D4": "IN",
+   "E1": "OUT",
+   "E2": "OUT",
+   "E3": "IN",
+   "E4": "IN",
+   "F1": "OUT",
+   "F2": "OUT",
+   "F3": "IN",
+   "F4": "IN"
+  },
+  "src": "ds",
+  "loc": "p. 10 land pattern, round lands of 0.230 mm; body length and width from the title"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1.0,
+   "cond": "one switch",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 4.0,
+   "max": 22.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 28.0,
+   "cond": "VIN, VOUT; the other pins 6 V",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated current; 5.5 A absolute maximum",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 27.0,
+   "max": 39.0,
+   "cond": "VIN 5, 12 and 20 V, 1 A, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 270.0,
+   "max": 330.0,
+   "cond": "VIN 5 V, on, no load; 300 typ at 12 V, 350 at 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 75.0,
+   "max": 100.0,
+   "cond": "VIN 5.5 V, off, output at ground",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 2.7,
+   "typ": 3.0,
+   "max": 3.3,
+   "cond": "VIN 5 V, VOUT 4 V, RSET 1.48 kohm, -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rise_time_us": {
+   "typ": 1000.0,
+   "cond": "100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_leakage_uA": {
+   "max": 2.0,
+   "cond": "into the output at 5 V, input at ground, off",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 60.0,
+   "cond": "1 in2 of 2 oz copper",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_at_V": {
+   "typ": 5.0,
+   "cond": "input of rds_on_mohm",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reverse_threshold_mV": {
+   "typ": 25.0,
+   "max": 40.0,
+   "cond": "VOUT - VIN",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "reverse_response_us": {
+   "typ": 5.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_set_A": {
+   "min": 0.5,
+   "max": 4.0,
+   "cond": "typical limits of the table, RSET 8.89 to 1.11 kohm; page 1 says 500 mA to 5 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "limit_response_us": {
+   "typ": 20.0,
+   "cond": "moderate overcurrent; 5 us into a hard short",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "ON; active high while POL is low, active low while POL is high or open",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "ON",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 22.54,
+   "typ": 23.0,
+   "max": 23.46,
+   "cond": "VIN rising, OV1 and OV2 low; 10 V with OV2 high, 14 V with OV1 high, 5.95 V with both high",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "overvoltage_response_us": {
+   "max": 0.15,
+   "cond": "100 ohm, no capacitor",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "turn_on_us": {
+   "typ": 2000.0,
+   "cond": "100 ohm, 1 uF",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "typ": 2.7,
+   "max": 2.95,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "typ": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  }
+ },
+ "curves": {
+  "rds_on_vs_vin": {
+   "x": "vin_V",
+   "y": "rds_on_mohm",
+   "points": [
+    [
+     5.0,
+     27.0
+    ],
+    [
+     12.0,
+     27.0
+    ],
+    [
+     20.0,
+     27.0
+    ]
+   ],
+   "cond": "typical, 1 A, 25 C",
+   "method": "table",
+   "loc": "p. 4 electrical characteristics",
+   "src": "ds"
+  },
+  "current_limit_vs_resistor": {
+   "x": "rset_kohm",
+   "y": "current_limit_mA",
+   "points": [
+    [
+     1.11,
+     4000.0
+    ],
+    [
+     1.27,
+     3500.0
+    ],
+    [
+     1.48,
+     3000.0
+    ],
+    [
+     1.78,
+     2500.0
+    ],
+    [
+     2.22,
+     2000.0
+    ],
+    [
+     2.96,
+     1500.0
+    ],
+    [
+     4.45,
+     1000.0
+    ],
+    [
+     5.56,
+     800.0
+    ],
+    [
+     8.89,
+     500.0
+    ]
+   ],
+   "cond": "typical",
+   "method": "table",
+   "loc": "p. 6 electrical characteristics",
+   "src": "ds"
+  }
+ },
+ "equations": {
+  "current_limit_setting": {
+   "expr": "RSET = 4448.6/ILIM, kohm with ILIM in mA",
+   "src": "ds",
+   "loc": "p. 6 setting current limit, equation 1",
+   "method": "text",
+   "check": "3000 mA gives 1.48 kohm, as in the table"
+  }
+ },
+ "notes": [
+  "onsemi marks the sheet active, not recommended for new designs."
+ ],
+ "gaps": [
+  {
+   "key": "discharge_ohm",
+   "reason": "The data sheet describes no output discharge."
+  },
+  {
+   "key": "rds_on_vs_temperature",
+   "reason": "The sheet has no figures of characteristics."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

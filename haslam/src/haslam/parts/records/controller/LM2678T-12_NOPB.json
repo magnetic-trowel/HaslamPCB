@@ -1,0 +1,331 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2678T-12/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2678T-12: 8-40 V input, 5 A non-synchronous (external Schottky) step-down converter with an integrated 0.12 ohm high-side switch, 260 kHz fixed frequency, internal voltage-mode compensation, 12 V fixed output, ON/OFF pin, TO-220-7 (NDZ0007B).",
+ "family": "LM2678 (fixed 3.3, 5, 12 V and adjustable)",
+ "variants": [
+  {
+   "mpn": "LM2678S-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678S-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678S-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678S-12/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678T-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678T-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678T-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678T-12/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM2678SD-ADJ/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678SD-3.3/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678SD-5.0/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM2678SD-12/NOPB",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2678.pdf",
+   "revision": "SNVS029L - MARCH 2000 - REVISED JUNE 2025",
+   "retrieved": "2026-12-24",
+   "sha256": "d0c40bf3d1fe1b445d65a4dde72382ce03cb81ffb960f11b6d04a777f247722f"
+  },
+  {
+   "id": "model",
+   "kind": "model",
+   "url": "https://www.ti.com/lit/zip/SNVM880",
+   "revision": "SNVM880 \"LM2678 PSpice transient model\"",
+   "retrieved": "2026-12-24",
+   "sha256": "5d9b49c1cf283be959a6d661b55af5dbdceb43f7878987a3e566dbfd947276ce",
+   "note": "LM2678_TRANS.lib, plain text netlist"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "max": 45.0,
+   "cond": "input supply voltage",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "load range of the output specification, from 100 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "clock_kHz": {
+   "min": 225.0,
+   "typ": 260.0,
+   "max": 280.0,
+   "cond": "typical at 25 C, limits -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 120.0,
+   "max": 140.0,
+   "cond": "5 A, 25 C; 0.225 ohm max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 4200.0,
+   "max": 6000.0,
+   "cond": "not switching",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "duty_max_pct": {
+   "typ": 91.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_limit_A": {
+   "min": 6.1,
+   "typ": 7.0,
+   "max": 8.3,
+   "cond": "25 C; 5.75 to 8.75 A from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "peak (switch), pulse by pulse"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "ON/OFF 0 V, 25 C; 150 max from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "max": 2.0,
+   "cond": "ON/OFF, limit for on over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "en_low_V": {
+   "min": 0.8,
+   "cond": "ON/OFF, limit for off over temperature",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "vin_V": {
+   "min": 15.0,
+   "max": 40.0,
+   "cond": "range of the output specification",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "min": 11.76,
+   "typ": 12.0,
+   "max": 12.24,
+   "cond": "25 C, 15 to 40 V, 0.1 to 5 A; 11.64 to 12.36 V from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 45.0,
+   "cond": "TO-220 upright, leads soldered to about 4 in2 of 1 oz copper; 65 with minimum copper",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 2.0,
+   "cond": "TO-220",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0,
+   "cond": "SW above VIN, DC; printed as VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.0,
+   "cond": "switch to ground, DC; -3 V for pulses up to 100 ns, -6 V up to 60 ns, -10 V up to 20 ns; the upper limit is VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "model_reference_V": {
+   "typ": 1.215,
+   "cond": "reference",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: 1.215 , 0)",
+   "method": "model"
+  },
+  "model_comp_r_kohm": {
+   "typ": 15.0,
+   "cond": "in series with model_comp_c_nF at the amplifier output",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: R5 17 18 15K",
+   "method": "model"
+  },
+  "model_comp_c_nF": {
+   "typ": 10.0,
+   "cond": "in series with model_comp_r_kohm",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: C1 18 GND 10NF",
+   "method": "model"
+  },
+  "model_comp_cp_pF": {
+   "typ": 105.0,
+   "cond": "across model_comp_r_kohm",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: C6 17 18 105P",
+   "method": "model"
+  },
+  "model_ea_ro_kohm": {
+   "typ": 300.0,
+   "cond": "amplifier output to ground",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: R10 17 GND 300K",
+   "method": "model"
+  },
+  "model_ea_gain_ratio": {
+   "typ": 0.8,
+   "cond": "from the compensation node to the comparator",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: E1 ErrOut Gnd 17 Gnd 0.8",
+   "method": "model"
+  },
+  "model_startup_V": {
+   "typ": 7.9,
+   "cond": "the model does not run below this input",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: V(VINX,GND)>7.90",
+   "method": "model"
+  },
+  "model_switch_drain_mohm": {
+   "typ": 46.5,
+   "cond": "drain resistance of the switch; the channel comes on top",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: RD 10 1 46.5M",
+   "method": "model"
+  },
+  "model_current_limit_A": {
+   "typ": 7.0,
+   "cond": "first limit, ends the pulse",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: IF(I(VSENSE) > 7 , 5 , 0)",
+   "method": "model"
+  },
+  "model_current_limit_second_A": {
+   "typ": 8.26,
+   "cond": "second limit, lowers the oscillator reference",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: IF(I(VSENSE) > 8.26",
+   "method": "model"
+  },
+  "model_ea_gm_mS": {
+   "typ": 1.54,
+   "cond": "error amplifier, from the comment that lists the versions",
+   "src": "model",
+   "loc": "LM2678_TRANS.lib: 12V - 1.54M",
+   "method": "model"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 260 kHz typ, 225 to 280 kHz; no setting pin",
+   "src": "ds",
+   "loc": "p. 6 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "260 kHz, V_IN 24 V, V_OUT 12 V: on time (V_OUT/V_IN)/f = 1923 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "ADJ: V_OUT = 1.21 V*(1 + R2/R1), R1 (1 kohm recommended) from FB to ground, R2 from V_OUT to FB; fixed versions: FB to the output capacitor",
+   "src": "ds",
+   "loc": "p. 22",
+   "check": "R1 1 kohm, R2 11.23 kohm: 1.21*12.23 = 14.80 V (computed); the example of the sheet asks for 14.8 V"
+  }
+ },
+ "models": [
+  {
+   "url": "https://www.ti.com/lit/zip/SNVM880",
+   "kind": "spice",
+   "note": "LM2678 PSpice transient model, LM2678_TRANS.lib; readable, values in the model_ parameters"
+  }
+ ],
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "fixed output version: the divider is inside; the adjustable version has 1.21 V"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "through-hole package"
+  }
+ ],
+ "notes": [
+  "A part number with X after the package letters is the same part on a reel.",
+  "The vendor model is of the 3.3 V version; its comments give the transconductance of the others."
+ ],
+ "package": {
+  "name": "TO-220-7 (NDZ0007B)",
+  "pins": {
+   "1": "Switch_output",
+   "2": "Input",
+   "3": "CB",
+   "4": "GND",
+   "5": "NC",
+   "6": "FB",
+   "7": "ON/OFF"
+  },
+  "src": "ds",
+  "loc": "pin functions table"
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM2700MTX-ADJ/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM2700MTX-ADJ: 2.2-12 V input step-up converter with integrated 18 V 80 mohm switch, 3.6 A switch current limit, 600 kHz or 1.25 MHz by a pin, 1.26 V reference, external compensation, TSSOP-14 (PW0014A).",
+ "family": "LM2700",
+ "variants": [
+  {
+   "mpn": "LM2700MTX-ADJ/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm2700.pdf",
+   "revision": "SNVS152C - MAY 2001 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "c83e7022b7437d78058c148b99aeb865a0c293e0f194a4d91e74d44419305ab5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "max": 12.0,
+   "cond": "VIN, FSLCT",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "max": 18.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 17.5,
+   "cond": "operating switch voltage",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "reference_V": {
+   "min": 1.2285,
+   "typ": 1.26,
+   "max": 1.2915,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 2.55,
+   "typ": 3.6,
+   "max": 4.3,
+   "cond": "VIN 2.7 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "quiescent_uA": {
+   "typ": 1200.0,
+   "max": 2000.0,
+   "cond": "not switching, FSLCT at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 5.0,
+   "max": 20.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "ea_gm_uS": {
+   "min": 40.0,
+   "typ": 155.0,
+   "max": 290.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 78.0,
+   "typ": 85.0,
+   "cond": "FSLCT at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 480.0,
+   "typ": 600.0,
+   "max": 720.0,
+   "cond": "FSLCT at ground",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_high_kHz": {
+   "min": 1000.0,
+   "typ": 1250.0,
+   "max": 1500.0,
+   "cond": "FSLCT at VIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 80.0,
+   "max": 150.0,
+   "cond": "VIN 2.7 V, 2 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "TSSOP, package only",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "clock_range_kHz": {
+   "min": 600,
+   "max": 1250,
+   "cond": "typical values of the two settings of FSLCT",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "FSLCT at ground: 600 kHz; FSLCT at V_IN: 1.25 MHz",
+   "src": "ds",
+   "loc": "p. 2 pin description, p. 5",
+   "set_by": "pin",
+   "check": "600 kHz, V_IN 5 V, V_OUT 12 V: on time (1 - V_IN/V_OUT)/f = 972 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.26 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 9 eq. 2",
+   "check": "V_OUT 8 V with R_FB2 20 kohm: R_FB1 = 107 kohm (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "printed as a duty cycle instead: 15 % typ at 600 kHz, 30 % typ at 1.25 MHz"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "TSSOP-14 (PW0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "VC",
+   "2": "FB",
+   "3": "SHDN",
+   "4": "AGND",
+   "5": "PGND",
+   "6": "PGND",
+   "7": "PGND",
+   "8": "SW",
+   "9": "SW",
+   "10": "SW",
+   "11": "NC",
+   "12": "VIN",
+   "13": "FSLCT",
+   "14": "NC"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 PW0014A land pattern"
+ }
+}

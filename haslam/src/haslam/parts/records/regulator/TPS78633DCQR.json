@@ -1,0 +1,489 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS78633DCQR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS78633DCQR: 1.5 A low-noise CMOS low-dropout regulator with enable, 3.3 V fixed output, 2.7-5.5 V input, SOT-223-6 (DCQ0006A).",
+ "family": "TPS786",
+ "variants": [
+  {
+   "mpn": "TPS78601DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78601DRBR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78618DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78625DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78628DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78630DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS78633DCQR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps786.pdf",
+   "revision": "SLVS389M - SEPTEMBER 2002 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "a032609aeaabb3b1456905a2f12e203a64a190cc628b258cb56c8b0205d4a422"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "min": 2.4,
+   "max": 4.2,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 260.0,
+   "max": 385.0,
+   "cond": "ground current from 0 to 1.5 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.07,
+   "max": 1.0,
+   "cond": "EN at 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 49.0,
+   "cond": "rms, 100 Hz to 100 kHz, 1.5 A, 3.0 V version, 0.01 uF at NR",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "uvlo_rising_V": {
+   "min": 2.25,
+   "max": 2.65,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "load_regulation_mV_A": {
+   "typ": 4.667,
+   "cond": "0 to 1.5 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /7/ mV; times 1/1.5"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "the family is stable with a small 1 uF ceramic capacitor; 2.2 uF for the adjustable version without its feed-forward capacitor",
+   "src": "ds",
+   "loc": "p. 1 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.7,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.7,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 54.2,
+   "cond": "DCQ",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 33.3,
+   "cond": "DCQ, case top",
+   "src": "ds",
+   "loc": "p. 5 thermal data"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "0 to 1.5 A, VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "psrr_dB": {
+   "typ": 52.0,
+   "cond": "3.0 V version, 1.5 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 340.0,
+   "max": 510.0,
+   "cond": "input 0.1 V below the nominal output",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.5,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     52.0
+    ],
+    [
+     10000.0,
+     49.0
+    ],
+    [
+     100000.0,
+     32.0
+    ]
+   ],
+   "cond": "3.0 V version, 1.5 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS78601DCQR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1.0,
+     56.0
+    ],
+    [
+     2.154,
+     54.33
+    ],
+    [
+     4.084,
+     52.94
+    ],
+    [
+     6.813,
+     51.83
+    ],
+    [
+     10.0,
+     51.0
+    ],
+    [
+     38.31,
+     50.42
+    ],
+    [
+     100.0,
+     50.0
+    ],
+    [
+     10000.0,
+     50.0
+    ],
+    [
+     12870.0,
+     47.45
+    ],
+    [
+     16040.0,
+     45.23
+    ],
+    [
+     20000.0,
+     43.0
+    ],
+    [
+     21260.0,
+     42.73
+    ],
+    [
+     34660.0,
+     40.6
+    ],
+    [
+     50000.0,
+     39.0
+    ],
+    [
+     60710.0,
+     36.76
+    ],
+    [
+     73710.0,
+     34.52
+    ],
+    [
+     87060.0,
+     32.6
+    ],
+    [
+     100000.0,
+     31.0
+    ],
+    [
+     145200.0,
+     28.85
+    ],
+    [
+     200000.0,
+     27.0
+    ],
+    [
+     223400.0,
+     25.09
+    ],
+    [
+     249500.0,
+     23.18
+    ],
+    [
+     300000.0,
+     20.0
+    ],
+    [
+     438800.0,
+     19.37
+    ],
+    [
+     602300.0,
+     18.84
+    ],
+    [
+     1000000.0,
+     18.0
+    ],
+    [
+     1127000.0,
+     16.45
+    ],
+    [
+     1270000.0,
+     14.9
+    ],
+    [
+     1397000.0,
+     13.66
+    ],
+    [
+     1538000.0,
+     12.41
+    ],
+    [
+     1775000.0,
+     10.55
+    ],
+    [
+     2000000.0,
+     9.0
+    ],
+    [
+     2587000.0,
+     7.96
+    ],
+    [
+     3139000.0,
+     7.18
+    ],
+    [
+     3807000.0,
+     6.4
+    ],
+    [
+     4330000.0,
+     5.88
+    ],
+    [
+     5253000.0,
+     5.1
+    ],
+    [
+     5975000.0,
+     4.58
+    ],
+    [
+     6796000.0,
+     4.06
+    ],
+    [
+     7248000.0,
+     3.8
+    ],
+    [
+     8244000.0,
+     3.28
+    ],
+    [
+     8792000.0,
+     3.02
+    ],
+    [
+     10000000.0,
+     2.5
+    ]
+   ],
+   "cond": "3.0 V version, 1.5 A, VIN 4 V, 10 uF, 0.01 uF at NR",
+   "src": "ds",
+   "loc": "p. 8 Figure 9 ripple rejection vs frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "TPS78601DCQR"
+  }
+ },
+ "notes": [
+  "The tab is pin 6 of the drawing and of the land pattern; it is listed under both names.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 52, figure 50; 10000: table 49, figure 50; 100000: table 32, figure 31. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-223-6 (DCQ0006A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "EN",
+   "2": "IN",
+   "3": "GND",
+   "4": "OUT",
+   "5": "NR",
+   "6": "GND",
+   "TAB": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -3,
+    -2.54,
+    2.05,
+    0.65
+   ],
+   [
+    "2",
+    -3,
+    -1.27,
+    2.05,
+    0.65
+   ],
+   [
+    "3",
+    -3,
+    0.0,
+    2.05,
+    0.65
+   ],
+   [
+    "4",
+    -3,
+    1.27,
+    2.05,
+    0.65
+   ],
+   [
+    "5",
+    -3,
+    2.54,
+    2.05,
+    0.65
+   ],
+   [
+    "6",
+    3,
+    0,
+    2.05,
+    3.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 DCQ0006A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "line_regulation_mV_V",
+   "reason": "the table on p. 6 prints 5 typ and 12 max in %/V, which cannot be the unit meant; no value was taken"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "Figures 19 to 21 on p. 10 draw the stable region against the load; they were not taken over"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

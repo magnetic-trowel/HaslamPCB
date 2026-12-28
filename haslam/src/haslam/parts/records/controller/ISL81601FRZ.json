@@ -1,0 +1,278 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "ISL81601FRZ",
+ "manufacturer": "Renesas Electronics",
+ "class": "controller",
+ "status": "research record",
+ "summary": "ISL81601FRZ: 4.5 to 60 V input, bidirectional buck-boost controller for four external N-channel MOSFETs, 100 to 600 kHz set by a resistor, synchronizable, peak current-mode control with external compensation, average current limits of input and output, 8 V gate supply, QFN-32 5 x 5 mm.",
+ "family": "ISL81601 (FRZ: QFN-32, FVEZ: HTSSOP-38)",
+ "variants": [
+  {
+   "mpn": "ISL81601FRZ",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.renesas.com/en/document/dst/isl81601-datasheet",
+   "revision": "Rev.3.1",
+   "retrieved": "2026-12-24",
+   "sha256": "0c77f39dd51b83e89003ecae04757ab158db523e97ff3a87ed1c8418def061d4",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "QFN-32 5 x 5 mm, exposed pad",
+  "body_mm": [
+   5.0,
+   5.0,
+   1.0
+  ],
+  "loc": "p. 52: nominal body, greatest height; pins from p. 10 to 12",
+  "pins": {
+   "1": "BSTEN",
+   "2": "FB_IN",
+   "3": "VCC5V",
+   "4": "NC",
+   "5": "RT/SYNC",
+   "6": "PLL_COMP",
+   "7": "CLKOUT/DITHER",
+   "8": "SS/TRK",
+   "9": "COMP",
+   "10": "FB_OUT",
+   "11": "IMON_OUT",
+   "12": "OV",
+   "13": "ISEN-",
+   "14": "ISEN+",
+   "15": "PGOOD",
+   "16": "UG2",
+   "17": "PHASE2",
+   "18": "BOOT2",
+   "19": "LG2/OC_MODE",
+   "20": "VDD",
+   "21": "PGND",
+   "22": "LG1/PWM_MODE",
+   "23": "BOOT1",
+   "24": "PHASE1",
+   "25": "UG1",
+   "26": "EXTBIAS",
+   "27": "VIN",
+   "28": "CS+",
+   "29": "CS-",
+   "30": "EN/UVLO",
+   "31": "IMON_IN",
+   "32": "CLKEN",
+   "EP": "SGND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 13 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 29.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.2,
+   "cond": "junction to case",
+   "src": "ds",
+   "loc": "p. 13 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "min": -55.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 13 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 4.5,
+   "max": 60.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 14 recommended operating conditions"
+  },
+  "shutdown_uA": {
+   "typ": 2.7,
+   "max": 6.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "quiescent_uA": {
+   "typ": 4700.0,
+   "max": 6000.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "vcc_V": {
+   "min": 7.5,
+   "typ": 8.0,
+   "max": 8.3,
+   "cond": "VDD, supply of the drivers, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 14"
+  },
+  "uvlo_rising_V": {
+   "min": 3.2,
+   "typ": 3.5,
+   "max": 3.85,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "uvlo_falling_V": {
+   "min": 3.0,
+   "typ": 3.2,
+   "max": 3.4,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "en_rising_V": {
+   "min": 1.77,
+   "typ": 1.8,
+   "max": 1.83,
+   "cond": "PWM starts",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "soft_start_uA": {
+   "typ": 2.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "reference_V": {
+   "typ": 0.8,
+   "cond": "1 % over -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "ea_gm_uS": {
+   "typ": 1750.0,
+   "cond": "printed in mS",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "ea_gain_dB": {
+   "typ": 82.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "ea_gbw_MHz": {
+   "typ": 8.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 15"
+  },
+  "on_time_min_ns": {
+   "typ": 100.0,
+   "cond": "buck, 140 ns in boost",
+   "src": "ds",
+   "loc": "p. 16"
+  },
+  "off_time_min_ns": {
+   "typ": 220.0,
+   "cond": "buck, 180 ns in boost",
+   "src": "ds",
+   "loc": "p. 16"
+  },
+  "ramp_V": {
+   "typ": 1.0,
+   "cond": "buck, 300 kHz, VIN and VOUT 12 V",
+   "src": "ds",
+   "loc": "p. 16"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 450.0,
+   "max": 485.0,
+   "cond": "RT 72 kohm",
+   "src": "ds",
+   "loc": "p. 17"
+  },
+  "sync_range_kHz": {
+   "min": 140.0,
+   "max": 600.0,
+   "cond": "VIN 4.5 to 60 V, TA -40 to 125 C (typical: 25 C)",
+   "src": "ds",
+   "loc": "p. 17"
+  },
+  "current_sense_threshold_mV": {
+   "min": 68.0,
+   "typ": 82.0,
+   "max": 96.0,
+   "cond": "CS+ to CS-, peak",
+   "src": "ds",
+   "loc": "p. 18"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -5.0,
+   "max": 70.0,
+   "cond": "PHASE1 and PHASE2, 20 ns",
+   "src": "ds",
+   "loc": "p. 13 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = 34.7/f_SW - 4.78, kohm and MHz; RT at ground 575 kHz, RT open 120 kHz",
+   "src": "ds",
+   "loc": "p. 10 eq. 1",
+   "check": "computed: 450 kHz: 72.3 kohm (table, p. 17: 72 kohm).",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), figures chosen for the check: RFBO1 from the output to FB_OUT, RFBO2 from FB_OUT to ground",
+   "src": "ds",
+   "loc": "p. 29",
+   "check": "computed: R1 140 kohm, R2 10 kohm: 12.0 V (140 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "notes": [
+  "Hiccup starts at 100 mV across CS+ and CS- (p. 18)."
+ ],
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "External: 82 mV across the user shunt between CS+ and CS-; see current_sense_threshold_mV."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives a temperature range of -40 to 125 C and 150 C as the greatest junction temperature among the ratings."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "100 to 600 kHz by the resistor (p. 10), in running text; see equations.clock_setting."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "PHASE1 and PHASE2: -0.3 V DC (-5 V below 20 ns) to 70 V (p. 13)."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet prints a land pattern (p. 52); it was not copied."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

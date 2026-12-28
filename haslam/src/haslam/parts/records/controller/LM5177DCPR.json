@@ -1,0 +1,548 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5177DCPR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5177DCPR: 3.5-60 V input synchronous four-switch buck-boost controller for external N-channel transistors, output 3.3 to 60 V, 100 to 600 kHz by a resistor, 1 V reference, peak current mode, bidirectional, average current monitor or limiter, 60 uA quiescent current, HTSSOP-38 with pad (DCP0038A).",
+ "family": "LM5177",
+ "variants": [
+  {
+   "mpn": "LM5177DCPR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5177.pdf",
+   "revision": "SNVSBU4F - JUNE 2022 - REVISED JANUARY 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "046505c9d73312adc5dc6348448e1be5745d5e7b5b754b78c8613b27b194718c"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.9,
+   "max": 60.0,
+   "cond": "VIN sense, recommended operating conditions; below 3.5 V only with BIAS above 3.5 V",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 85.0,
+   "cond": "VIN to AGND",
+   "src": "ds",
+   "loc": "p. 6 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 3.3,
+   "max": 60.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 33.6,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 18.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 15.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 15.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 1.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 7 Thermal Information"
+  },
+  "shutdown_uA": {
+   "typ": 2.8,
+   "max": 5.0,
+   "cond": "into VIN, EN at 0 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 90.0,
+   "cond": "into BIAS, EN at 3.3 V, FB above 1 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.4,
+   "typ": 3.45,
+   "max": 3.5,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "reference_V": {
+   "min": 0.99,
+   "typ": 1.0,
+   "max": 1.01,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "clock_kHz": {
+   "min": 540.0,
+   "typ": 600.0,
+   "max": 660.0,
+   "cond": "RT 49.9 kohm",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_316k_kHz": {
+   "min": 90.0,
+   "typ": 100.0,
+   "max": 110.0,
+   "cond": "RT 316 kohm",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 100.0,
+   "max": 600.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 7 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 197.0,
+   "cond": "buck mode, RT 49.9 kohm; 154 typ in boost mode",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "limit_threshold_mV": {
+   "min": 38.5,
+   "typ": 50.0,
+   "max": 58.5,
+   "cond": "CSA to CSB, peak",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "average_current_threshold_mV": {
+   "min": 49.0,
+   "typ": 50.0,
+   "max": 51.7,
+   "cond": "ISNSP to ISNSN, limiter on, 25 C",
+   "src": "ds",
+   "loc": "p. 10 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 8.9,
+   "typ": 10.0,
+   "max": 11.0,
+   "cond": "SS/ATRK",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 164.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 11 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "R_T = (1/f_SW - 20 ns)*30.3e9 ohm/s from RT to ground",
+   "src": "ds",
+   "loc": "p. 23 eq. 2",
+   "set_by": "resistor",
+   "check": "600 kHz: 49.9 kohm (computed), as in the table"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1 V*(1 + R_FB,top/R_FB,bot) (R_FB,top from V_OUT to FB, R_FB,bot from FB to ground)",
+   "src": "ds",
+   "loc": "p. 39 eq. 18",
+   "check": "V_OUT 16 V with R_FB,bot 4.77 kohm: R_FB,top = 71.55 kohm (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak inductor current = 50 mV/R_CS between CSA and CSB",
+   "src": "ds",
+   "loc": "p. 9 current sense",
+   "check": "5 mohm: 10 A (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*1 V/10 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 27 eq. 14",
+   "check": "10 nF: 1 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-38 with pad (DCP0038A)",
+  "body_mm": [
+   9.7,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "BIAS",
+   "2": "NC",
+   "3": "VIN",
+   "4": "EN/UVLO",
+   "5": "NC",
+   "6": "IMONOUT",
+   "7": "nFLT",
+   "8": "HO1_LL",
+   "9": "HO2_LL",
+   "10": "DTRK",
+   "11": "SYNC",
+   "12": "MODE",
+   "13": "CFG",
+   "14": "SLOPE",
+   "15": "RT",
+   "16": "SS/ATRK",
+   "17": "AGND",
+   "18": "COMP",
+   "19": "FB",
+   "20": "VOUT",
+   "21": "NC",
+   "22": "ISNSN",
+   "23": "ISNSP",
+   "24": "NC",
+   "25": "SW2",
+   "26": "HB2",
+   "27": "HO2",
+   "28": "NC",
+   "29": "LO2",
+   "30": "PGND",
+   "31": "VCC",
+   "32": "LO1",
+   "33": "NC",
+   "34": "HO1",
+   "35": "HB1",
+   "36": "SW1",
+   "37": "CSA",
+   "38": "CSB",
+   "39": "AGND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -4.5,
+    1.5,
+    0.3
+   ],
+   [
+    "2",
+    -2.9,
+    -4.0,
+    1.5,
+    0.3
+   ],
+   [
+    "3",
+    -2.9,
+    -3.5,
+    1.5,
+    0.3
+   ],
+   [
+    "4",
+    -2.9,
+    -3.0,
+    1.5,
+    0.3
+   ],
+   [
+    "5",
+    -2.9,
+    -2.5,
+    1.5,
+    0.3
+   ],
+   [
+    "6",
+    -2.9,
+    -2.0,
+    1.5,
+    0.3
+   ],
+   [
+    "7",
+    -2.9,
+    -1.5,
+    1.5,
+    0.3
+   ],
+   [
+    "8",
+    -2.9,
+    -1.0,
+    1.5,
+    0.3
+   ],
+   [
+    "9",
+    -2.9,
+    -0.5,
+    1.5,
+    0.3
+   ],
+   [
+    "10",
+    -2.9,
+    0.0,
+    1.5,
+    0.3
+   ],
+   [
+    "11",
+    -2.9,
+    0.5,
+    1.5,
+    0.3
+   ],
+   [
+    "12",
+    -2.9,
+    1.0,
+    1.5,
+    0.3
+   ],
+   [
+    "13",
+    -2.9,
+    1.5,
+    1.5,
+    0.3
+   ],
+   [
+    "14",
+    -2.9,
+    2.0,
+    1.5,
+    0.3
+   ],
+   [
+    "15",
+    -2.9,
+    2.5,
+    1.5,
+    0.3
+   ],
+   [
+    "16",
+    -2.9,
+    3.0,
+    1.5,
+    0.3
+   ],
+   [
+    "17",
+    -2.9,
+    3.5,
+    1.5,
+    0.3
+   ],
+   [
+    "18",
+    -2.9,
+    4.0,
+    1.5,
+    0.3
+   ],
+   [
+    "19",
+    -2.9,
+    4.5,
+    1.5,
+    0.3
+   ],
+   [
+    "20",
+    2.9,
+    4.5,
+    1.5,
+    0.3
+   ],
+   [
+    "21",
+    2.9,
+    4.0,
+    1.5,
+    0.3
+   ],
+   [
+    "22",
+    2.9,
+    3.5,
+    1.5,
+    0.3
+   ],
+   [
+    "23",
+    2.9,
+    3.0,
+    1.5,
+    0.3
+   ],
+   [
+    "24",
+    2.9,
+    2.5,
+    1.5,
+    0.3
+   ],
+   [
+    "25",
+    2.9,
+    2.0,
+    1.5,
+    0.3
+   ],
+   [
+    "26",
+    2.9,
+    1.5,
+    1.5,
+    0.3
+   ],
+   [
+    "27",
+    2.9,
+    1.0,
+    1.5,
+    0.3
+   ],
+   [
+    "28",
+    2.9,
+    0.5,
+    1.5,
+    0.3
+   ],
+   [
+    "29",
+    2.9,
+    0.0,
+    1.5,
+    0.3
+   ],
+   [
+    "30",
+    2.9,
+    -0.5,
+    1.5,
+    0.3
+   ],
+   [
+    "31",
+    2.9,
+    -1.0,
+    1.5,
+    0.3
+   ],
+   [
+    "32",
+    2.9,
+    -1.5,
+    1.5,
+    0.3
+   ],
+   [
+    "33",
+    2.9,
+    -2.0,
+    1.5,
+    0.3
+   ],
+   [
+    "34",
+    2.9,
+    -2.5,
+    1.5,
+    0.3
+   ],
+   [
+    "35",
+    2.9,
+    -3.0,
+    1.5,
+    0.3
+   ],
+   [
+    "36",
+    2.9,
+    -3.5,
+    1.5,
+    0.3
+   ],
+   [
+    "37",
+    2.9,
+    -4.0,
+    1.5,
+    0.3
+   ],
+   [
+    "38",
+    2.9,
+    -4.5,
+    1.5,
+    0.3
+   ],
+   [
+    "39",
+    0,
+    0,
+    2.9,
+    4.7
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 58 DCP0038A land pattern"
+ }
+}

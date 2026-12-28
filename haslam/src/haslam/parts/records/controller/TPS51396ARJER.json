@@ -1,0 +1,419 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS51396ARJER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS51396ARJER: 4.5-24 V input, 8 A synchronous step-down converter with integrated 19.5/9.5 mohm switches, D-CAP3 adaptive on-time, 600, 800 or 1000 kHz and the light load mode by resistors, 0.6 V reference, 90 uA supply current without load, power good, soft start, VQFN-HR-20 (RJE0020A).",
+ "family": "TPS51396A",
+ "variants": [
+  {
+   "mpn": "TPS51396ARJER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps51396a.pdf",
+   "revision": "SLVSEY3C - FEBRUARY 2019 - REVISED APRIL 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "fe709e232cd473db48a52bd6068dd7322a9899a916108ad6c360bf8fc0cdc89d"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.5,
+   "max": 24.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 26.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -2.0,
+   "max": 26.0,
+   "cond": "SW",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 0.6,
+   "max": 7.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "max": 8.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 44.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 32.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 13.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 13.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 16.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "cond": "EN 3.3 V, no load, switching",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 2.0,
+   "cond": "EN at 0 V, no load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.592,
+   "typ": 0.6,
+   "max": 0.611,
+   "cond": "TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "typ": 600.0,
+   "cond": "600 kHz setting, VO 1 V, 25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 60.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "off_time_min_ns": {
+   "max": 190.0,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 19.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 9.5,
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_ms": {
+   "typ": 1.3,
+   "cond": "SS open",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 5.0,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 8.1,
+   "typ": 9.8,
+   "max": 12.0,
+   "cond": "inductor valley current",
+   "src": "ds",
+   "loc": "p. 6 Specifications",
+   "type": "valley (low side)"
+  },
+  "uvlo_rising_V": {
+   "typ": 4.2,
+   "max": 4.4,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_falling_V": {
+   "min": 3.6,
+   "typ": 3.8,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "by design",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 600,
+   "max": 1000,
+   "cond": "the lowest and the highest of the three settings",
+   "src": "ds",
+   "loc": "p. 15 table 7-1",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Two resistors at MODE, R_MH from VCC and R_ML to ground: 330 kohm with 5.1, 15 or 27 kohm gives 600, 800 or 1000 kHz with pulse skipping; 300 with 43, 150 with 33, 160 with 51 the same above the audible range",
+   "src": "ds",
+   "loc": "p. 15 table 7-1",
+   "set_by": "resistor",
+   "method": "table",
+   "check": "R_MH 330 kohm, R_ML 15 kohm: 800 kHz, pulse skipping"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_UPPER/R_LOWER) (R_UPPER from V_OUT to FB, R_LOWER from FB to ground)",
+   "src": "ds",
+   "loc": "p. 18 eq. 4",
+   "check": "V_OUT 5 V with R_LOWER 10 kohm: R_UPPER = 73.33 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/5 uA, C_SS from the soft-start pin to ground; 1.3 ms at least, by the internal ramp",
+   "src": "ds",
+   "loc": "p. 13 eq. 2",
+   "check": "10 nF: 1.2 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-HR-20 (RJE0020A)",
+  "body_mm": [
+   3,
+   3,
+   1
+  ],
+  "pins": {
+   "1": "BST",
+   "2": "VIN",
+   "3": "VIN",
+   "4": "VIN",
+   "5": "VIN",
+   "6": "SW",
+   "7": "GND",
+   "8": "GND",
+   "9": "PGOOD",
+   "10": "NC",
+   "11": "SS",
+   "12": "EN",
+   "13": "AGND",
+   "14": "FB",
+   "15": "MODE",
+   "16": "NC",
+   "17": "VCC",
+   "18": "GND",
+   "19": "SW",
+   "20": "SW",
+   "21": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.4,
+    -0.9,
+    0.6,
+    0.2
+   ],
+   [
+    "2",
+    -1.4,
+    -0.45,
+    0.6,
+    0.2
+   ],
+   [
+    "3",
+    -1.4,
+    0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "4",
+    -1.4,
+    0.45,
+    0.6,
+    0.2
+   ],
+   [
+    "5",
+    -1.4,
+    0.9,
+    0.6,
+    0.2
+   ],
+   [
+    "6",
+    -0.9,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "7",
+    -0.45,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "8",
+    0.0,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "9",
+    0.45,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "10",
+    0.9,
+    1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "11",
+    1.4,
+    0.9,
+    0.6,
+    0.2
+   ],
+   [
+    "12",
+    1.4,
+    0.45,
+    0.6,
+    0.2
+   ],
+   [
+    "13",
+    1.4,
+    -0.0,
+    0.6,
+    0.2
+   ],
+   [
+    "14",
+    1.4,
+    -0.45,
+    0.6,
+    0.2
+   ],
+   [
+    "15",
+    1.4,
+    -0.9,
+    0.6,
+    0.2
+   ],
+   [
+    "16",
+    0.9,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "17",
+    0.45,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "18",
+    -0.0,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "19",
+    -0.45,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "20",
+    -0.9,
+    -1.4,
+    0.2,
+    0.6
+   ],
+   [
+    "21",
+    -0.06,
+    0.018,
+    0.675,
+    0.76
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 32 RJE0020A land pattern"
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5141RGER",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5141RGER: 3.8-65 V input synchronous step-down controller for external N-channel transistors, 440 kHz or 2.2 MHz by a pin and trimmed by a resistor, 3.3 V, 5 V or 1.5 to 15 V by a divider, peak current mode control, 75 mV current limit threshold, gate drivers with separate source and sink pins, 35 uA standby current, VQFN-24 (RGE0024B).",
+ "family": "LM5141",
+ "variants": [
+  {
+   "mpn": "LM5141RGER",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5141.pdf",
+   "revision": "SNVSAU0 - MARCH 2017",
+   "retrieved": "2026-12-25",
+   "sha256": "a5fb1824cc3baca69427cb6cb841ebdc9022fa79e485ab1c892ae69033007ea5"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.8,
+   "max": 65.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 70.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "min": 1.5,
+   "max": 15.0,
+   "cond": "VOUT and CS pins, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 34.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 36.8,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 12.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 12.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 45.0,
+   "cond": "standby, output in regulation, no load, not switching, DEMB at ground",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 10.0,
+   "max": 12.5,
+   "cond": "EN at 0 V, VIN 8 to 18 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 3.25,
+   "typ": 3.4,
+   "max": 3.55,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "current_sense_threshold_mV": {
+   "min": 68.0,
+   "typ": 75.0,
+   "max": 82.0,
+   "cond": "CS to VOUT",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_3v3_V": {
+   "min": 3.273,
+   "typ": 3.3,
+   "max": 3.327,
+   "cond": "FB at VDDA, VIN 3.8 to 42 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "output_5v_V": {
+   "min": 4.96,
+   "typ": 5.0,
+   "max": 5.04,
+   "cond": "FB at ground, VIN 5.5 to 42 V",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "reference_V": {
+   "min": 1.193,
+   "typ": 1.2,
+   "max": 1.207,
+   "cond": "FB with a divider",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 16.0,
+   "typ": 22.0,
+   "max": 28.0,
+   "cond": "SS",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_kHz": {
+   "min": 420.0,
+   "typ": 440.0,
+   "max": 460.0,
+   "cond": "OSC at ground, VIN 8 to 18 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_2m2_kHz": {
+   "min": 2100.0,
+   "typ": 2200.0,
+   "max": 2300.0,
+   "cond": "OSC at VDDA, VIN 8 to 18 V",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 45.0,
+   "max": 66.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 8 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 300,
+   "max": 2530,
+   "cond": "typical ends: 300 to 500 kHz with OSC at ground, 1.8 to 2.53 MHz with OSC at VDDA",
+   "src": "ds",
+   "loc": "p. 8 switching characteristics",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "OSC at ground 440 kHz, at VDDA 2.2 MHz; a resistor from RT to ground moves it: R_T = (1/f - 0.0216)/0.0086 kohm (f in MHz) in the 2.2 MHz range, R_T = (1/f - 1.38e-5)/4.5e-5 kohm (f in kHz) in the 440 kHz range; RT open or grounded: the fixed frequency",
+   "src": "ds",
+   "loc": "p. 13 eq. 1, p. 14 eq. 2",
+   "set_by": "pin",
+   "check": "2.2 MHz: 50.3 kohm; 440 kHz: 50.2 kohm (computed)"
+  },
+  "output_setting": {
+   "expr": "FB at VDDA: 3.3 V; FB at ground: 5 V; with a divider V_OUT = 1.2 V*(1 + R_FB2/R_FB1), R_FB2 from the output to FB, R_FB1 from FB to ground, their parallel value above 5 kohm",
+   "src": "ds",
+   "loc": "p. 16 eq. 4 and 5",
+   "check": "R_FB2 90 kohm, R_FB1 10 kohm: 12 V (computed)"
+  },
+  "current_limit_setting": {
+   "expr": "Peak inductor current = 75 mV/R_SENSE between CS and VOUT",
+   "src": "ds",
+   "loc": "p. 18 current limit",
+   "check": "7 mohm: 10.7 A (computed)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "set by the sense resistor outside; see equations.current_limit_setting"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-24 (RGE0024B)",
+  "body_mm": [
+   4,
+   4,
+   1
+  ],
+  "pins": {
+   "1": "DEMB",
+   "2": "VDDA",
+   "3": "AGND",
+   "4": "RT",
+   "5": "DITH",
+   "6": "OSC",
+   "7": "LOL",
+   "8": "LO",
+   "9": "PGND",
+   "10": "VCC",
+   "11": "HB",
+   "12": "SW",
+   "13": "HO",
+   "14": "HOL",
+   "15": "VIN",
+   "16": "VCCX",
+   "17": "VOUT",
+   "18": "CS",
+   "19": "FB",
+   "20": "COMP",
+   "21": "PG",
+   "22": "SS",
+   "23": "EN",
+   "24": "RES",
+   "25": "GND (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    -1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    -1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "8",
+    -0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "9",
+    -0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "10",
+    0.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "11",
+    0.75,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "12",
+    1.25,
+    1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "13",
+    1.9,
+    1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "14",
+    1.9,
+    0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "15",
+    1.9,
+    0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "16",
+    1.9,
+    -0.25,
+    0.6,
+    0.25
+   ],
+   [
+    "17",
+    1.9,
+    -0.75,
+    0.6,
+    0.25
+   ],
+   [
+    "18",
+    1.9,
+    -1.25,
+    0.6,
+    0.25
+   ],
+   [
+    "19",
+    1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "20",
+    0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "21",
+    0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "22",
+    -0.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "23",
+    -0.75,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "24",
+    -1.25,
+    -1.9,
+    0.25,
+    0.6
+   ],
+   [
+    "25",
+    0,
+    0,
+    2.45,
+    2.45
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 46 RGE0024B land pattern"
+ }
+}

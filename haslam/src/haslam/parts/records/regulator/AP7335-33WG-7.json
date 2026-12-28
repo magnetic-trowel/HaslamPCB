@@ -1,0 +1,400 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7335-33WG-7",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7335-33WG-7: 300 mA CMOS low-dropout regulator with enable, 3.3 V fixed output, 2-6 V input, 35 uA quiescent current, SOT-25 (SOT-23-5).",
+ "family": "AP7335",
+ "variants": [
+  {
+   "mpn": "AP7335-WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7335-18WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7335-28WG-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7335-33WG-7",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/d7fb65445fd0fb26920e96a435620396.pdf?productCode=C460382",
+   "revision": "DS32259 Rev. 3 - 2",
+   "retrieved": "2026-12-25",
+   "sha256": "2ba8060680dae6b489e2048f39f468f7c0196d53e103386d048e5f4682a83fe6",
+   "note": "copy of the maker's sheet kept by LCSC under C460382"
+  }
+ ],
+ "params": {
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "ambient_max_C": {
+   "max": 85.0,
+   "cond": "operating ambient temperature, from -40 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_V": {
+   "min": 2.0,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 3 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "max": 0.3,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 187.0,
+   "cond": "SOT25",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "quiescent_uA": {
+   "typ": 35.0,
+   "max": 80.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.14,
+   "cond": "output shorted",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 0.4,
+   "typ": 0.6,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "ceramic, ensures stability",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "min": 15.0,
+   "max": 5000.0,
+   "cond": "given for 1 uF; the upper border is in esr_max_vs_current",
+   "src": "ds",
+   "loc": "p. 10 output capacitor",
+   "note": "max read from the figure: p. 10 Region of stable COUT ESR vs. load current, VIN 4.3 V, CIN = COUT = 1 uF"
+  },
+  "en_high_V": {
+   "min": 1.4,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.234,
+   "typ": 3.3,
+   "max": 3.366,
+   "cond": "TA -40 to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±2% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "max": 6.6,
+   "cond": "VIN from VOUT + 1 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.20 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "min": -66.22,
+   "max": 66.22,
+   "cond": "1 to 300 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as -0.6//0.6 %; times 10*V/.299"
+  },
+  "psrr_dB": {
+   "typ": 65.0,
+   "cond": "50 mA",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 150.0,
+   "max": 200.0,
+   "cond": "VOUT from 2.5 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.3,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0.0,
+     10.0
+    ],
+    [
+     0.1,
+     10.0
+    ],
+    [
+     0.1274,
+     6.841
+    ],
+    [
+     0.15,
+     5.0
+    ],
+    [
+     0.3,
+     5.0
+    ]
+   ],
+   "cond": "VIN 4.3 V, CIN = COUT = 1 uF",
+   "src": "ds",
+   "loc": "p. 10 Region of stable COUT ESR vs. load current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 15 %",
+   "same_as": "AP7335-18WG-7"
+  },
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.008333,
+     3.833
+    ],
+    [
+     0.05,
+     23.0
+    ],
+    [
+     0.15,
+     71.0
+    ],
+    [
+     0.2,
+     97.0
+    ],
+    [
+     0.25,
+     122.0
+    ],
+    [
+     0.3,
+     146.0
+    ]
+   ],
+   "cond": "25 C",
+   "src": "ds",
+   "loc": "p. 9 Dropout voltage vs. output current, VOUT 3.3 V",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 4 mV"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     69.5
+    ],
+    [
+     400.0,
+     68.0
+    ],
+    [
+     600.0,
+     66.5
+    ],
+    [
+     1000.0,
+     65.0
+    ],
+    [
+     1492.0,
+     62.69
+    ],
+    [
+     2905.0,
+     58.31
+    ],
+    [
+     4000.0,
+     56.0
+    ],
+    [
+     6156.0,
+     53.41
+    ],
+    [
+     8739.0,
+     51.31
+    ],
+    [
+     11130.0,
+     49.96
+    ],
+    [
+     15320.0,
+     48.35
+    ],
+    [
+     20000.0,
+     47.0
+    ],
+    [
+     29050.0,
+     45.65
+    ],
+    [
+     40000.0,
+     44.5
+    ],
+    [
+     52370.0,
+     42.59
+    ],
+    [
+     64970.0,
+     41.06
+    ],
+    [
+     80610.0,
+     39.53
+    ],
+    [
+     100000.0,
+     38.0
+    ]
+   ],
+   "cond": "VIN 4.3 V + 0.5 Vpp, 50 mA, no input capacitor",
+   "src": "ds",
+   "loc": "p. 7 PSRR, VOUT 3.3 V",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB; the decades of its frequency axis are not evenly spaced"
+  }
+ },
+ "package": {
+  "name": "SOT-25 (SOT-23-5)",
+  "pins": {
+   "1": "IN",
+   "2": "GND",
+   "3": "EN",
+   "4": "NC",
+   "5": "OUT"
+  },
+  "src": "ds",
+  "loc": "p. 14 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.35,
+    -0.95,
+    1.05,
+    0.6
+   ],
+   [
+    "2",
+    -1.35,
+    0.0,
+    1.05,
+    0.6
+   ],
+   [
+    "3",
+    -1.35,
+    0.95,
+    1.05,
+    0.6
+   ],
+   [
+    "4",
+    1.35,
+    0.95,
+    1.05,
+    0.6
+   ],
+   [
+    "5",
+    1.35,
+    -0.95,
+    1.05,
+    0.6
+   ]
+  ],
+  "body_mm": [
+   3.0,
+   1.6,
+   1.3
+  ]
+ },
+ "gaps": [
+  {
+   "key": "tj_max_C",
+   "reason": "the sheet recommends TA -40 to 85 C and gives no junction limit but the absolute maximum (tj_abs_max_C) of 150 C (p. 3)"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the sheet gives the no-load value only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

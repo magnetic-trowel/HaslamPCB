@@ -1,0 +1,372 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM21212MHX-1/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM21212MHX-1: 2.95-5.5 V input, 12 A synchronous step-down converter with integrated 7 and 4.3 mohm switches, 1 MHz or synchronized to 300 kHz to 1.5 MHz, voltage mode control with external compensation, 0.6 V reference, tracking soft start, HTSSOP-20 (PWP0020AA).",
+ "family": "LM21212-1",
+ "variants": [
+  {
+   "mpn": "LM21212MHX-1/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm21212-1.pdf",
+   "revision": "SNVS671F - FEBRUARY 2011 - REVISED MAY 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "3e7a70f5af2a059a67ac84559a0fe2631521dfd6aa6760471900c9711389b7df"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.95,
+   "max": 5.5,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "PVIN, AVIN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 12.0,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 24.0,
+   "cond": "four-layer test board",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 1500.0,
+   "max": 3000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 50.0,
+   "max": 70.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "10 C hysteresis",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.45,
+   "typ": 2.7,
+   "max": 2.95,
+   "cond": "AVIN",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "typ": 0.6,
+   "cond": "1 % tolerance",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 7.0,
+   "max": 9.0,
+   "cond": "12 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 4.3,
+   "max": 6.0,
+   "cond": "12 A",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 15.0,
+   "typ": 17.0,
+   "max": 19.0,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "current_limit_valley_A": {
+   "typ": 12.0,
+   "cond": "low side",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 1.3,
+   "typ": 1.9,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 950.0,
+   "typ": 1000.0,
+   "max": 1050.0,
+   "cond": "no signal at SYNC",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "sync_range_kHz": {
+   "min": 300.0,
+   "max": 1500.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 140.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed 1 MHz; SYNC takes 300 kHz to 1.5 MHz",
+   "src": "ds",
+   "loc": "p. 5 oscillator",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1000 kHz, V_IN 5 V, V_OUT 1.8 V: on time (V_OUT/V_IN)/f = 360 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.6 V*(1 + R_FB1/R_FB2) (R_FB1 from V_OUT to FB, R_FB2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 16 output voltage",
+   "check": "V_OUT 1.2 V with R_FB2 10 kohm: R_FB1 = 10 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.6 V/1.9 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 4, with the current of the table on p. 5",
+   "check": "10 nF: 3.16 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "vout_V",
+   "reason": "the sheet gives no output voltage range"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-20 (PWP0020AA)",
+  "body_mm": [
+   6.5,
+   4.4,
+   1.1
+  ],
+  "pins": {
+   "1": "SYNC",
+   "2": "SS/TRK",
+   "3": "EN",
+   "4": "AVIN",
+   "5": "PVIN",
+   "6": "PVIN",
+   "7": "PVIN",
+   "8": "PGND",
+   "9": "PGND",
+   "10": "PGND",
+   "11": "SW",
+   "12": "SW",
+   "13": "SW",
+   "14": "SW",
+   "15": "SW",
+   "16": "SW",
+   "17": "PGOOD",
+   "18": "COMP",
+   "19": "FB",
+   "20": "AGND",
+   "21": "GND (exposed pad)"
+  },
+  "src": "ds",
+  "loc": "p. 37 PWP0020AA land pattern, turned to pin 1 upper left",
+  "lands_mm": [
+   [
+    "1",
+    -2.97,
+    -2.925,
+    1.78,
+    0.42
+   ],
+   [
+    "2",
+    -2.97,
+    -2.275,
+    1.78,
+    0.42
+   ],
+   [
+    "3",
+    -2.97,
+    -1.625,
+    1.78,
+    0.42
+   ],
+   [
+    "4",
+    -2.97,
+    -0.975,
+    1.78,
+    0.42
+   ],
+   [
+    "5",
+    -2.97,
+    -0.325,
+    1.78,
+    0.42
+   ],
+   [
+    "6",
+    -2.97,
+    0.325,
+    1.78,
+    0.42
+   ],
+   [
+    "7",
+    -2.97,
+    0.975,
+    1.78,
+    0.42
+   ],
+   [
+    "8",
+    -2.97,
+    1.625,
+    1.78,
+    0.42
+   ],
+   [
+    "9",
+    -2.97,
+    2.275,
+    1.78,
+    0.42
+   ],
+   [
+    "10",
+    -2.97,
+    2.925,
+    1.78,
+    0.42
+   ],
+   [
+    "11",
+    2.97,
+    2.925,
+    1.78,
+    0.42
+   ],
+   [
+    "12",
+    2.97,
+    2.275,
+    1.78,
+    0.42
+   ],
+   [
+    "13",
+    2.97,
+    1.625,
+    1.78,
+    0.42
+   ],
+   [
+    "14",
+    2.97,
+    0.975,
+    1.78,
+    0.42
+   ],
+   [
+    "15",
+    2.97,
+    0.325,
+    1.78,
+    0.42
+   ],
+   [
+    "16",
+    2.97,
+    -0.325,
+    1.78,
+    0.42
+   ],
+   [
+    "17",
+    2.97,
+    -0.975,
+    1.78,
+    0.42
+   ],
+   [
+    "18",
+    2.97,
+    -1.625,
+    1.78,
+    0.42
+   ],
+   [
+    "19",
+    2.97,
+    -2.275,
+    1.78,
+    0.42
+   ],
+   [
+    "20",
+    2.97,
+    -2.925,
+    1.78,
+    0.42
+   ],
+   [
+    "21",
+    0,
+    0.37,
+    3.32,
+    4.55
+   ]
+  ]
+ }
+}

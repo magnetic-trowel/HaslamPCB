@@ -1,0 +1,497 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP4624DSN33T1G",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP4624DSN33T1G: 150 mA low-dropout regulator with enable, output discharge and reverse-current protection, 3.3 V fixed output, 2 uA quiescent current, SOT-23-5 (case 1212).",
+ "family": "NCP4624",
+ "variants": [
+  {
+   "mpn": "NCP4624DSN33T1G",
+   "note": "this record"
+  },
+  {
+   "mpn": "NCP4624DSN50T1G",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp4624-d.pdf",
+   "revision": "August, 2017 - Rev. 3",
+   "retrieved": "2026-12-25",
+   "sha256": "ee9d50acfc02fd030e9f7d699507a6eef7df4a3b948804b6c0d115625aac8073"
+  }
+ ],
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 12.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.15,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vout_V": {
+   "min": 3.2406,
+   "typ": 3.3,
+   "max": 3.3594,
+   "cond": "-40 to 85 C; 1 % at 25 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.982x,1.018x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.66,
+   "max": 6.6,
+   "cond": "VIN from 0.5 V above the output to the maximum, 1 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.02/0.20 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 20.01,
+   "max": 233.5,
+   "cond": "0.1 to 150 mA, VIN 2 V above the output; size of the change, the sheet prints -35, -3 and 35",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /3/35 mV; times 1000/149.9"
+  },
+  "quiescent_uA": {
+   "typ": 2.0,
+   "max": 3.7,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.2,
+   "max": 0.6,
+   "cond": "CE at 0 V, highest input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.045,
+   "cond": "output at 0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_high_V": {
+   "min": 1.7,
+   "cond": "CE",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "CE",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "noise_uV": {
+   "typ": 105.0,
+   "cond": "rms, 1.2 V output, 30 mA, 100 Hz to 100 kHz",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 238.0,
+   "cond": "SOT-23-5",
+   "src": "ds",
+   "loc": "p. 3 thermal data"
+  },
+  "cout_min_uF": {
+   "min": 0.1,
+   "cond": "ceramic, enough for stable operation",
+   "src": "ds",
+   "loc": "p. 13 output capacitor"
+  },
+  "vin_V": {
+   "min": 2.5,
+   "max": 9.8,
+   "cond": "the highest is the output plus 6.5 V (p. 3)",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 610.0,
+   "max": 1050.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 0.15,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 18.0,
+   "cond": "3.3 V output, VIN 2.5 V above it, 50 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.0,
+     37.84
+    ],
+    [
+     0.001802,
+     40.61
+    ],
+    [
+     0.00928,
+     50.49
+    ],
+    [
+     0.01303,
+     56.79
+    ],
+    [
+     0.01491,
+     60.8
+    ],
+    [
+     0.01865,
+     70.74
+    ],
+    [
+     0.02426,
+     88.47
+    ],
+    [
+     0.03175,
+     114.8
+    ],
+    [
+     0.04672,
+     174.3
+    ],
+    [
+     0.1497,
+     552.8
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 25 C",
+   "src": "ds",
+   "loc": "p. 6 Figure 16. dropout voltage vs. output current",
+   "method": "digitized",
+   "uncertainty": "vector figure; within about 0.7 % of the axis range"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     45.0
+    ],
+    [
+     13.18,
+     43.08
+    ],
+    [
+     16.6,
+     41.48
+    ],
+    [
+     23.99,
+     38.92
+    ],
+    [
+     33.11,
+     36.68
+    ],
+    [
+     43.65,
+     34.76
+    ],
+    [
+     54.95,
+     33.16
+    ],
+    [
+     69.18,
+     31.56
+    ],
+    [
+     100.0,
+     29.0
+    ],
+    [
+     144.2,
+     26.83
+    ],
+    [
+     189.8,
+     25.21
+    ],
+    [
+     238.6,
+     23.85
+    ],
+    [
+     300.0,
+     22.5
+    ],
+    [
+     374.9,
+     21.3
+    ],
+    [
+     448.1,
+     20.33
+    ],
+    [
+     612.3,
+     18.65
+    ],
+    [
+     800.1,
+     17.2
+    ],
+    [
+     1000.0,
+     16.0
+    ],
+    [
+     1477.0,
+     14.88
+    ],
+    [
+     2000.0,
+     14.0
+    ],
+    [
+     3466.0,
+     13.4
+    ],
+    [
+     5000.0,
+     13.0
+    ],
+    [
+     7384.0,
+     12.16
+    ],
+    [
+     10000.0,
+     11.5
+    ],
+    [
+     12970.0,
+     10.38
+    ],
+    [
+     16100.0,
+     9.438
+    ],
+    [
+     19150.0,
+     8.688
+    ],
+    [
+     23780.0,
+     7.7
+    ],
+    [
+     28280.0,
+     6.9
+    ],
+    [
+     32210.0,
+     6.3
+    ],
+    [
+     36680.0,
+     5.7
+    ],
+    [
+     40000.0,
+     5.3
+    ],
+    [
+     45890.0,
+     6.155
+    ],
+    [
+     52660.0,
+     7.01
+    ],
+    [
+     60410.0,
+     7.865
+    ],
+    [
+     72560.0,
+     9.005
+    ],
+    [
+     87160.0,
+     10.14
+    ],
+    [
+     100000.0,
+     11.0
+    ],
+    [
+     120100.0,
+     12.33
+    ],
+    [
+     144200.0,
+     13.67
+    ],
+    [
+     181300.0,
+     15.33
+    ],
+    [
+     228000.0,
+     17.0
+    ],
+    [
+     286600.0,
+     18.67
+    ],
+    [
+     328000.0,
+     19.52
+    ],
+    [
+     392000.0,
+     20.56
+    ],
+    [
+     512300.0,
+     22.11
+    ],
+    [
+     640200.0,
+     23.41
+    ],
+    [
+     800100.0,
+     24.7
+    ],
+    [
+     1000000.0,
+     26.0
+    ]
+   ],
+   "cond": "VOUT 3.3 V, 50 mA",
+   "src": "ds",
+   "loc": "p. 7 Figure 22",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB"
+  }
+ },
+ "package": {
+  "name": "SOT-23-5 (case 1212)",
+  "pins": {
+   "1": "VIN",
+   "2": "GND",
+   "3": "CE",
+   "4": "NC",
+   "5": "VOUT"
+  },
+  "src": "ds",
+  "loc": "p. 16 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -1.225,
+    -0.95,
+    0.85,
+    0.56
+   ],
+   [
+    "2",
+    -1.225,
+    0.0,
+    0.85,
+    0.56
+   ],
+   [
+    "3",
+    -1.225,
+    0.95,
+    0.85,
+    0.56
+   ],
+   [
+    "4",
+    1.225,
+    0.95,
+    0.85,
+    0.56
+   ],
+   [
+    "5",
+    1.225,
+    -0.95,
+    0.85,
+    0.56
+   ]
+  ],
+  "body_mm": [
+   2.9,
+   1.65,
+   1.45
+  ]
+ },
+ "gaps": [
+  {
+   "key": "current_limit_A",
+   "reason": "the data sheet gives only the current into a short, current_short_A; at full output the part delivers at least iout_max_A"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "Figures 42 to 44 (p. 14) show the whole range up to 100 ohm as stable, above a border of about 15 mohm; the text on p. 13 warns of a tantalum capacitor with a high series resistance"
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "the data sheet gives only the absolute maximum, tj_abs_max_C"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the figures show the quiescent current against input voltage only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

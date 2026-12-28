@@ -1,0 +1,239 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BD9A300MUV-E2",
+ "manufacturer": "ROHM Semiconductor",
+ "class": "controller",
+ "status": "research record",
+ "summary": "BD9A300MUV-E2: 2.7 to 5.5 V input, 3 A synchronous buck, 60/60 mohm switches, 1 MHz, current-mode control with external compensation, light-load mode, power good, VQFN016V3030.",
+ "family": "BD9A300MUV",
+ "variants": [
+  {
+   "mpn": "BD9A300MUV-E2",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://fscdn.rohm.com/en/products/databook/datasheet/ic/power/switching_regulator/bd9a300muv-e.pdf",
+   "revision": "Rev.003",
+   "retrieved": "2026-12-24",
+   "sha256": "767c9d106307af749426ca0475e4e6cef06d0616945f566474b4c2a50122bd95",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "VQFN016V3030, exposed pad",
+  "body_mm": [
+   3.0,
+   3.0,
+   1.0
+  ],
+  "loc": "body from p. 1 (greatest height), pins from p. 2; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board; exposed pad: joined to the ground plane of the board",
+  "pins": {
+   "1": "PVIN",
+   "2": "PVIN",
+   "3": "PGND",
+   "4": "PGND",
+   "5": "AGND",
+   "6": "FB",
+   "7": "ITH",
+   "8": "MODE",
+   "9": "SS",
+   "10": "SW",
+   "11": "SW",
+   "12": "SW",
+   "13": "BOOT",
+   "14": "PGD",
+   "15": "EN",
+   "16": "AVIN",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_V": {
+   "min": 2.7,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  },
+  "quiescent_uA": {
+   "typ": 350.0,
+   "max": 500.0,
+   "cond": "no load, not switching",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "shutdown_uA": {
+   "typ": 0.0,
+   "max": 10.0,
+   "cond": "EN at GND",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "reference_V": {
+   "min": 0.792,
+   "typ": 0.8,
+   "max": 0.808,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_high_side_mohm": {
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "switch_low_side_mohm": {
+   "typ": 60.0,
+   "max": 120.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "current_limit_A": {
+   "typ": 6.0,
+   "cond": "upper switch, design value",
+   "src": "ds",
+   "loc": "p. 20",
+   "type": "peak"
+  },
+  "current_limit_low_A": {
+   "min": 3.8,
+   "cond": "least value in the soft-start design example",
+   "src": "ds",
+   "loc": "p. 22"
+  },
+  "tj_max_C": {
+   "max": 150.0,
+   "cond": "as named by the text on the thermal shutdown; the sheet says neither operating nor absolute maximum",
+   "src": "ds",
+   "loc": "p. 20 ratings"
+  },
+  "uvlo_falling_V": {
+   "min": 2.35,
+   "typ": 2.45,
+   "max": 2.55,
+   "cond": "VIN falling",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "uvlo_rising_V": {
+   "min": 2.425,
+   "typ": 2.55,
+   "max": 2.7,
+   "cond": "VIN rising",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_ms": {
+   "min": 0.5,
+   "typ": 1.0,
+   "max": 2.0,
+   "cond": "internal",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "soft_start_uA": {
+   "min": 0.9,
+   "typ": 1.8,
+   "max": 3.6,
+   "cond": "Ta 25 C, VIN 5 V, VEN 5 V",
+   "src": "ds",
+   "loc": "p. 6"
+  },
+  "iout_max_A": {
+   "max": 3.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "cond": "highest: VPVIN times 0.7",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "theta_ja_K_W": {
+   "typ": 47.0,
+   "cond": "4-layer board with 5505 mm2 of copper on each layer, 70.62 with 6.28 mm2, 201.6 on one layer",
+   "src": "ds",
+   "loc": "p. 26 thermal characteristics"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.3,
+   "cond": "SW, absolute maximum above PVIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 5 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 6 switching frequency",
+   "check": "800 to 1200 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND",
+   "src": "ds",
+   "loc": "p. 23",
+   "check": "computed: R1 30 kohm, R2 10 kohm: 3.2 V"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

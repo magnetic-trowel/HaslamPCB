@@ -1,0 +1,240 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "RT6150B-33GQW",
+ "manufacturer": "Richtek",
+ "class": "controller",
+ "status": "research record",
+ "summary": "RT6150B-33GQW: 1.8 to 5.5 V input, fixed 3.3 V output, synchronous buck-boost with four switches, 150/150 mohm, 1 MHz, current-mode control, WDFN-10L 2.5x2.5.",
+ "family": "RT6150A (WDFN-10L 3x3), RT6150B (2.5x2.5)",
+ "variants": [
+  {
+   "mpn": "RT6150B-33GQW",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.richtek.com/content/dam/richtek/data/en/resources/product-specifications/rt61/rt6150a-rt6150b/product-data-sheets/pdf/DS6150AB-06.pdf",
+   "revision": "DS6150A/B-06",
+   "retrieved": "2026-12-25",
+   "sha256": "6a211238810773979ca1ccc577f9184f07c48ceb77bdf3707c4d469253f4045e",
+   "note": "the maker's own copy"
+  }
+ ],
+ "package": {
+  "name": "WDFN-10L 2.5x2.5, exposed pad",
+  "body_mm": [
+   2.5,
+   2.5,
+   0.8
+  ],
+  "loc": "p. 13: nominal body, greatest height; pins from p. 2",
+  "pins": {
+   "1": "VOUT",
+   "2": "LX2",
+   "3": "GND",
+   "4": "LX1",
+   "5": "VIN",
+   "6": "EN",
+   "7": "PS",
+   "8": "VINA",
+   "9": "GND",
+   "10": "FB",
+   "EP": "GND"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "LX1 and LX2",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 40.9,
+   "cond": "4-layer board (JEDEC 51-7), WDFN-10 2.5x2.5",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "theta_jc_K_W": {
+   "typ": 18.6,
+   "cond": "at the exposed pad",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 4 recommended operating conditions"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "uvlo_rising_V": {
+   "typ": 1.65,
+   "max": 1.8,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "uvlo_falling_V": {
+   "min": 1.4,
+   "typ": 1.55,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "cond": "power save mode (PS 0), IOUT 0, not switching",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "shutdown_uA": {
+   "typ": 0.1,
+   "max": 1.0,
+   "cond": "EN 0, without the switch leakage",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_leakage_uA": {
+   "typ": 0.1,
+   "max": 10.0,
+   "cond": "P-channel switches",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_high_side_mohm": {
+   "typ": 150.0,
+   "cond": "each P-channel switch, printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "switch_low_side_mohm": {
+   "typ": 150.0,
+   "cond": "each N-channel switch, printed in ohm",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "current_limit_A": {
+   "min": 1.6,
+   "cond": "VIN 3.6 V",
+   "src": "ds",
+   "loc": "p. 4",
+   "type": "peak"
+  },
+  "clock_kHz": {
+   "min": 800.0,
+   "typ": 1000.0,
+   "max": 1200.0,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "soft_start_ms": {
+   "typ": 0.65,
+   "max": 1.0,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 4"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "tsd_C": {
+   "typ": 140.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "output_V": {
+   "typ": 3.3,
+   "cond": "VIN and VOUT 3.6 V, TA 25 C",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "inductor_range_uH": {
+   "min": 1.5,
+   "max": 4.7,
+   "cond": "recommended",
+   "src": "ds",
+   "loc": "p. 10 recommended operating conditions"
+  },
+  "sw_pulse_abs_max_V": {
+   "min": -2.0,
+   "max": 7.5,
+   "cond": "LX1 and LX2, below 10 ns",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 1 MHz fixed",
+   "src": "ds",
+   "loc": "p. 4 switching frequency",
+   "check": "0.8 to 1.2 MHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 3.3 V fixed, FB joined to VOUT",
+   "src": "ds",
+   "loc": "p. 1 ordering information, p. 2 pin FB",
+   "check": "The RT6150B without the suffix is set by a divider from 0.5 V."
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "reference_V",
+   "reason": "A fixed output of 3.3 V; the sheet gives the 0.5 V reference of the adjustable versions and no tolerance of the 3.3 V output."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

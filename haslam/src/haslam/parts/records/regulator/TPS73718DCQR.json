@@ -1,0 +1,545 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS73718DCQR",
+ "manufacturer": "Texas Instruments",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "TPS73718DCQR: 1 A NMOS low-dropout regulator with enable and reverse current protection, 1.8 V fixed output, 2.2-5.5 V input, 122 mV dropout at 1 A, SOT-223-6 (DCQ0006A).",
+ "family": "TPS737",
+ "variants": [
+  {
+   "mpn": "TPS73701DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73701DRBR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73701DRVR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73718DCQR",
+   "note": "this record"
+  },
+  {
+   "mpn": "TPS73718DRBR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73725DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73733DCQR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS73733DRVR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps737.pdf",
+   "revision": "SBVS067W - JANUARY 2006 - REVISED AUGUST 2025",
+   "retrieved": "2026-12-25",
+   "sha256": "b12609fa0ae037a7c73b697b491de1034da568f5cb23bdd1cd20081e1cac4f85"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 5.5,
+   "cond": "also at least VOUT + the dropout",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 0.0,
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 400.0,
+   "cond": "ground current at 10 mA, which the sheet calls the quiescent current",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.02,
+   "cond": "EN at most 0.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.05,
+   "typ": 1.6,
+   "max": 2.2,
+   "cond": "output at 90 %; folds back as the output falls",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.51,
+   "cond": "output at 0 V, new silicon",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "any type, required for stability",
+   "src": "ds",
+   "loc": "p. 3 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.7,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "en_low_V": {
+   "min": 0.0,
+   "max": 0.5,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 76.0,
+   "cond": "DCQ, new silicon",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 46.6,
+   "cond": "DCQ, new silicon, case top",
+   "src": "ds",
+   "loc": "p. 4 thermal data"
+  },
+  "vout_V": {
+   "min": 1.773,
+   "typ": 1.8,
+   "max": 1.827,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V, 10 mA to 1 A, TJ -40 to 125 C, new silicon; 3 % for the legacy silicon",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as ±1.5% of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.18,
+   "cond": "VIN from VOUT + 0.5 V to 5.5 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/ %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 9.0,
+   "cond": "10 mA to 1 A; 0.002 %/mA from 1 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.0005/ %/mA; times 1e4*V"
+  },
+  "psrr_dB": {
+   "typ": 58.0,
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 100.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table"
+  }
+ },
+ "curves": {
+  "ground_current_table_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.01,
+     400.0
+    ],
+    [
+     1.0,
+     880.0
+    ]
+   ],
+   "cond": "0.01: 10 mA; 1: new silicon; 1300 for the legacy silicon",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS73701DCQR"
+  },
+  "ground_current_vs_current": {
+   "x": "iout_A",
+   "y": "ground_current_uA",
+   "points": [
+    [
+     0.0,
+     355.0
+    ],
+    [
+     0.1,
+     432.0
+    ],
+    [
+     0.15,
+     462.0
+    ],
+    [
+     0.25,
+     515.0
+    ],
+    [
+     0.4,
+     613.0
+    ],
+    [
+     0.5,
+     655.0
+    ],
+    [
+     1.0,
+     958.0
+    ]
+   ],
+   "cond": "VIN 3.3 V, 25 C, new silicon",
+   "src": "ds",
+   "loc": "p. 9 Figure 5-12 ground pin current vs output current",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 20 uA",
+   "same_as": "TPS73701DCQR"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     100.0,
+     58.0
+    ],
+    [
+     10000.0,
+     37.0
+    ]
+   ],
+   "cond": "1 A",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics table",
+   "method": "table",
+   "same_as": "TPS73701DCQR"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     64.0
+    ],
+    [
+     500.0,
+     64.5
+    ],
+    [
+     1000.0,
+     66.5
+    ],
+    [
+     1500.0,
+     65.0
+    ],
+    [
+     2079.0,
+     59.35
+    ],
+    [
+     2765.0,
+     54.41
+    ],
+    [
+     3000.0,
+     53.0
+    ],
+    [
+     3773.0,
+     50.14
+    ],
+    [
+     4612.0,
+     47.64
+    ],
+    [
+     5637.0,
+     45.14
+    ],
+    [
+     6694.0,
+     43.0
+    ],
+    [
+     7951.0,
+     40.86
+    ],
+    [
+     10000.0,
+     38.0
+    ],
+    [
+     11120.0,
+     36.94
+    ],
+    [
+     13760.0,
+     34.81
+    ],
+    [
+     16420.0,
+     33.03
+    ],
+    [
+     19610.0,
+     31.26
+    ],
+    [
+     22590.0,
+     29.84
+    ],
+    [
+     30000.0,
+     27.0
+    ],
+    [
+     37080.0,
+     24.88
+    ],
+    [
+     45830.0,
+     22.75
+    ],
+    [
+     58670.0,
+     20.27
+    ],
+    [
+     70000.0,
+     18.5
+    ],
+    [
+     89980.0,
+     17.67
+    ],
+    [
+     110000.0,
+     17.0
+    ],
+    [
+     152400.0,
+     18.64
+    ],
+    [
+     200000.0,
+     20.0
+    ],
+    [
+     226800.0,
+     21.8
+    ],
+    [
+     257200.0,
+     23.59
+    ],
+    [
+     291600.0,
+     25.39
+    ],
+    [
+     339100.0,
+     27.55
+    ],
+    [
+     436100.0,
+     31.14
+    ],
+    [
+     560800.0,
+     34.73
+    ],
+    [
+     652100.0,
+     36.89
+    ],
+    [
+     758300.0,
+     39.05
+    ],
+    [
+     881800.0,
+     41.2
+    ],
+    [
+     1026000.0,
+     43.35
+    ],
+    [
+     1228000.0,
+     45.81
+    ],
+    [
+     1432000.0,
+     47.93
+    ],
+    [
+     2000000.0,
+     52.5
+    ],
+    [
+     2462000.0,
+     49.35
+    ],
+    [
+     2962000.0,
+     46.55
+    ],
+    [
+     4000000.0,
+     42.0
+    ],
+    [
+     5266000.0,
+     39.9
+    ],
+    [
+     6621000.0,
+     38.15
+    ],
+    [
+     8326000.0,
+     36.4
+    ],
+    [
+     10000000.0,
+     35.0
+    ]
+   ],
+   "cond": "100 mA, 10 uF at the output, new silicon",
+   "src": "ds",
+   "loc": "p. 11 Figure 5-24 ripple rejection vs frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "TPS73701DCQR"
+  }
+ },
+ "notes": [
+  "TI ships two chips under this number. The record holds the new-silicon values where the sheet tells them apart.",
+  "The tab is pin 6 of the drawing and of the land pattern; it is listed under both names.",
+  "ground_current_vs_current: table points against the figure (ground_current_uA at iout_A) 0.01: table 400, figure 362.7; 1: table 880, figure 958. The figure curve is used between them.",
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 100: table 58, figure 64.29; 10000: table 37, figure 38. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-223-6 (DCQ0006A)",
+  "body_mm": [
+   6.5,
+   3.5,
+   1.8
+  ],
+  "pins": {
+   "1": "IN",
+   "2": "OUT",
+   "3": "GND",
+   "4": "NR",
+   "5": "EN",
+   "6": "GND",
+   "TAB": "GND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -3,
+    -2.54,
+    2.05,
+    0.65
+   ],
+   [
+    "2",
+    -3,
+    -1.27,
+    2.05,
+    0.65
+   ],
+   [
+    "3",
+    -3,
+    0.0,
+    2.05,
+    0.65
+   ],
+   [
+    "4",
+    -3,
+    1.27,
+    2.05,
+    0.65
+   ],
+   [
+    "5",
+    -3,
+    2.54,
+    2.05,
+    0.65
+   ],
+   [
+    "6",
+    3,
+    0,
+    2.05,
+    3.2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 44 DCQ0006A land pattern"
+ },
+ "gaps": [
+  {
+   "key": "dropout_mV",
+   "reason": "not measured below 2.3 V of output, where the minimum input sets the headroom (p. 7 note 5)"
+  },
+  {
+   "key": "cout_esr_mohm",
+   "reason": "the sheet states no limit; the output capacitor may be of any type (p. 3)"
+  },
+  {
+   "key": "dropout_vs_current",
+   "reason": "the tables give the dropout at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

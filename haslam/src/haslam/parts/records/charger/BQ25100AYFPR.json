@@ -1,0 +1,299 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "BQ25100AYFPR",
+ "manufacturer": "Texas Instruments",
+ "class": "charger",
+ "status": "research record",
+ "summary": "BQ25100AYFPR: 250 mA linear charger for one small lithium cell, 4.3 V, 75 nA battery leakage, thermal regulation, input voltage regulation, 30 V input rating with 6.67 V overvoltage cutoff, termination current set by resistor, DSBGA-6 (YFP0006).",
+ "family": "bq2510x",
+ "variants": [
+  {
+   "mpn": "BQ25100YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ25101YFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ25100AYFPR",
+   "note": "this record"
+  },
+  {
+   "mpn": "BQ25100HYFPR",
+   "note": "own record"
+  },
+  {
+   "mpn": "BQ25101HYFPR",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/bq25100.pdf",
+   "revision": "SLUSBV8C – AUGUST 2014 – REVISED NOVEMBER 2014",
+   "retrieved": "2026-12-25",
+   "sha256": "085f9e461632bcbaf70cc94a6863728e6797f63877c9c939961e450dce9edba7"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 4.45,
+   "max": 6.45,
+   "cond": "recommended operating conditions, restricted by the input regulation and the overvoltage cutoff; the row above gives 3.5 to 28 V as the voltage range of IN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.15,
+   "typ": 3.3,
+   "max": 3.45,
+   "cond": "VIN rising; hysteresis 250 mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vreg_V": {
+   "min": 4.26,
+   "typ": 4.3,
+   "max": 4.33,
+   "cond": "0 to 250 mA, VIN 5 V, TJ 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "max": 0.25,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "min": 129.0,
+   "typ": 135.0,
+   "max": 145.0,
+   "cond": "charge current times RISET, 20 to 250 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iprecharge_ratio": {
+   "min": 0.18,
+   "typ": 0.2,
+   "max": 0.22,
+   "cond": "of the fast charge current, PRE-TERM open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vprecharge_V": {
+   "min": 2.4,
+   "typ": 2.5,
+   "max": 2.6,
+   "cond": "battery rising",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "iterm_ratio": {
+   "min": 0.09,
+   "typ": 0.1,
+   "max": 0.11,
+   "cond": "of the fast charge current, PRE-TERM open",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "recharge_drop_V": {
+   "min": 0.075,
+   "typ": 0.095,
+   "max": 0.125,
+   "cond": "VIN 5 V, normal temperature; regulated voltage less the threshold",
+   "src": "ds",
+   "loc": "p. 6 recharge or refresh",
+   "method": "computed"
+  },
+  "rds_on_mohm": {
+   "typ": 1100.0,
+   "max": 2000.0,
+   "cond": "0.2 A: dropout of 220 mV typ, 400 max",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 750.0,
+   "max": 1000.0,
+   "cond": "VIN 6 V, no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "max": 0.075,
+   "cond": "VIN 0 V, 0 to 125 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_reg_C": {
+   "typ": 125.0,
+   "cond": "the charge current falls to hold this junction temperature",
+   "src": "ds",
+   "loc": "p. 1 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": 0.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 132.9,
+   "cond": "YFP",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 30.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_ovp_V": {
+   "min": 6.52,
+   "typ": 6.67,
+   "max": 6.82,
+   "cond": "input overvoltage protection",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_dpm_V": {
+   "min": 4.25,
+   "typ": 4.31,
+   "max": 4.37,
+   "cond": "the charge current falls to hold the input here",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rprog_kohm": {
+   "min": 0.54,
+   "max": 13.5,
+   "cond": "RISET",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "prog_gain_low_V": {
+   "min": 125.0,
+   "typ": 135.0,
+   "max": 145.0,
+   "cond": "charge current times RISET, 5 to 20 mA",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "standby_uA": {
+   "max": 125.0,
+   "cond": "TS low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_jb_K_W": {
+   "typ": 21.8,
+   "cond": "YFP",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tsd_C": {
+   "typ": 155.0,
+   "cond": "thermal shutdown",
+   "src": "ds",
+   "loc": "p. 8 electrical characteristics"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_OUT = K_ISET/R_ISET, K_ISET = 135 A*ohm",
+   "src": "ds",
+   "loc": "p. 6 fast charge",
+   "method": "text",
+   "check": "R_ISET 0.54 kohm: 250 mA, the range of the table"
+  }
+ },
+ "package": {
+  "name": "DSBGA-6 (YFP0006)",
+  "body_mm": [
+   1.578,
+   0.88,
+   0.5
+  ],
+  "lands_mm": [
+   [
+    "A1",
+    -0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "A2",
+    0.2,
+    -0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "B1",
+    -0.2,
+    0,
+    0.23,
+    0.23
+   ],
+   [
+    "B2",
+    0.2,
+    0,
+    0.23,
+    0.23
+   ],
+   [
+    "C1",
+    -0.2,
+    0.4,
+    0.23,
+    0.23
+   ],
+   [
+    "C2",
+    0.2,
+    0.4,
+    0.23,
+    0.23
+   ]
+  ],
+  "loc": "p. 32 YFP0006 land pattern, round lands of 0.23 mm; body p. 31, middle of the limits",
+  "pins": {
+   "A1": "OUT",
+   "A2": "IN",
+   "B1": "TS",
+   "B2": "ISET",
+   "C1": "PRE-TERM",
+   "C2": "VSS"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "icharge_vs_tj",
+   "reason": "the sheet gives the regulated junction temperature only"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ],
+ "ambiguities": [
+  {
+   "kind": "document",
+   "keys": [
+    "tsd_C"
+   ],
+   "says": "The table (p. 8) gives a thermal shutdown at 155 C typical, the features (p. 1) name 150 C.",
+   "used": "The table value."
+  }
+ ]
+}

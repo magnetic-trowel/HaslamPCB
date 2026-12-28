@@ -1,0 +1,453 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "AP7361C-18Y5-13",
+ "manufacturer": "Diodes Incorporated",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "AP7361C-18Y5-13: 1 A CMOS low-dropout regulator with enable and output discharge, 1.8 V fixed output, 2.2-6 V input, 60 uA quiescent current, SOT-89-5.",
+ "family": "AP7361C",
+ "variants": [
+  {
+   "mpn": "AP7361C-FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-12FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-15FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-18FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-25FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-28FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-33FGE-7",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-Y5-13",
+   "note": "own record"
+  },
+  {
+   "mpn": "AP7361C-18Y5-13",
+   "note": "this record"
+  },
+  {
+   "mpn": "AP7361C-33Y5-13",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/ede62dc0e0b0cdea60995fdce24a9165.pdf?productCode=C151007",
+   "revision": "DS37274",
+   "retrieved": "2026-12-25",
+   "sha256": "9b64f49c5975b2baf2360248a75212599bde8bf083d315d936e4f1c93b2e1f92",
+   "note": "copy of the maker's sheet kept by LCSC under C151007"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.2,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "max": 6.5,
+   "cond": "input voltage",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "iout_max_A": {
+   "min": 1.0,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 60.0,
+   "max": 80.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "shutdown_uA": {
+   "typ": 0.05,
+   "max": 1.0,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "typ": 1.5,
+   "cond": "VIN = VOUT + 1 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "current_short_A": {
+   "typ": 0.4,
+   "cond": "output below 15 %",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 150.0,
+   "cond": "operating junction temperature, in the absolute maximum table",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 2.2,
+   "cond": "ceramic",
+   "src": "ds",
+   "loc": "p. 2 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 150.0,
+   "cond": "SOT89-5, 1 x 1 inch board",
+   "src": "ds",
+   "loc": "p. 6 thermal data"
+  },
+  "vout_V": {
+   "min": 1.782,
+   "typ": 1.8,
+   "max": 1.818,
+   "cond": "100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as 0.99x,1.01x of the nominal voltage"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.18,
+   "max": 1.8,
+   "cond": "VIN from VOUT + 1 V to 5.5 V, 100 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.01/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "max": 18.02,
+   "cond": "1 mA to 1 A",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as //1.0 %; times 10*V/.999"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 570.0,
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table"
+  },
+  "cout_esr_mohm": {
+   "max": 10000.0,
+   "cond": "stable at every point of the figure: -40 to 85 C; the stable region starts at 0 ohm",
+   "src": "ds",
+   "loc": "p. 12 ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis"
+  }
+ },
+ "curves": {
+  "dropout_vs_current": {
+   "x": "iout_A",
+   "y": "dropout_mV",
+   "points": [
+    [
+     0.3,
+     200.0
+    ],
+    [
+     1.0,
+     570.0
+    ]
+   ],
+   "cond": "output 2 % low",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "AP7361C-15E-13"
+  },
+  "esr_max_vs_current": {
+   "x": "iout_A",
+   "y": "esr_ohm",
+   "points": [
+    [
+     0,
+     10.0
+    ],
+    [
+     1.0,
+     10.0
+    ]
+   ],
+   "cond": "-40 to 85 C; the stable region starts at 0 ohm",
+   "src": "ds",
+   "loc": "p. 12 ESR vs. output current",
+   "method": "digitized",
+   "uncertainty": "corners read by eye from a bitmap figure; about 5 % on its logarithmic axis",
+   "same_as": "AP7361C-12E-13"
+  },
+  "psrr_table_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     1000.0,
+     75.0
+    ],
+    [
+     10000.0,
+     55.0
+    ]
+   ],
+   "cond": "100 mA",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics table",
+   "method": "table",
+   "same_as": "AP7361C-12FGE-7"
+  },
+  "psrr_vs_frequency": {
+   "x": "frequency_Hz",
+   "y": "psrr_dB",
+   "points": [
+    [
+     10.0,
+     70.0
+    ],
+    [
+     19.05,
+     71.26
+    ],
+    [
+     31.62,
+     72.25
+    ],
+    [
+     72.44,
+     73.87
+    ],
+    [
+     181.8,
+     76.36
+    ],
+    [
+     315.7,
+     78.07
+    ],
+    [
+     500.0,
+     79.5
+    ],
+    [
+     1000.0,
+     79.0
+    ],
+    [
+     1480.0,
+     75.07
+    ],
+    [
+     2026.0,
+     71.93
+    ],
+    [
+     2667.0,
+     69.18
+    ],
+    [
+     3600.0,
+     66.03
+    ],
+    [
+     5378.0,
+     61.7
+    ],
+    [
+     7469.0,
+     58.15
+    ],
+    [
+     10000.0,
+     55.0
+    ],
+    [
+     11840.0,
+     53.46
+    ],
+    [
+     15260.0,
+     51.15
+    ],
+    [
+     18850.0,
+     49.23
+    ],
+    [
+     26430.0,
+     46.15
+    ],
+    [
+     34130.0,
+     43.82
+    ],
+    [
+     42320.0,
+     41.86
+    ],
+    [
+     52470.0,
+     39.89
+    ],
+    [
+     74010.0,
+     36.75
+    ],
+    [
+     100000.0,
+     34.0
+    ],
+    [
+     126000.0,
+     29.67
+    ],
+    [
+     152200.0,
+     26.12
+    ],
+    [
+     176300.0,
+     23.36
+    ],
+    [
+     200000.0,
+     21.0
+    ],
+    [
+     251700.0,
+     22.57
+    ],
+    [
+     302500.0,
+     23.83
+    ],
+    [
+     380700.0,
+     25.4
+    ],
+    [
+     457600.0,
+     26.66
+    ],
+    [
+     575900.0,
+     28.23
+    ],
+    [
+     692200.0,
+     29.49
+    ],
+    [
+     1000000.0,
+     32.0
+    ]
+   ],
+   "cond": "VOUT 1.8 V, 100 mA, VIN 2.8 V, 0.5 V of ripple, 4.7 uF, 25 C",
+   "src": "ds",
+   "loc": "p. 10 PSRR vs Frequency",
+   "method": "digitized",
+   "uncertainty": "read by eye from the figure, about 2 dB",
+   "same_as": "AP7361C-18FGE-7"
+  }
+ },
+ "notes": [
+  "psrr_vs_frequency: table points against the figure (psrr_dB at frequency_Hz) 1000: table 75, figure 79; 10000: table 55, figure 55. The figure curve is used between them."
+ ],
+ "package": {
+  "name": "SOT-89-5",
+  "pins": {
+   "1": "EN",
+   "2": "GND",
+   "3": "NC",
+   "4": "IN",
+   "5": "OUT",
+   "TAB": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 20",
+  "body_mm": [
+   4.5,
+   2.5,
+   1.6
+  ]
+ },
+ "gaps": [
+  {
+   "key": "ground_current_vs_current",
+   "reason": "the tables give the ground current at fewer than two load currents and no figure of it was read"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the middle land of the drawing is not a rectangle"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

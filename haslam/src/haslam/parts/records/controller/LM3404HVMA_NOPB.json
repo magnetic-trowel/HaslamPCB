@@ -1,0 +1,293 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM3404HVMA/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM3404HVMA/NOPB: 6-75 V input LED-driver buck with an integrated 0.37 ohm high-side switch, 1 A, controlled on time, 200 mV sense, PWM dimming, SOIC-8 (D0008A).",
+ "family": "LM3404, LM3404HV",
+ "variants": [
+  {
+   "mpn": "LM3404MA/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3404MR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3404HVMA/NOPB",
+   "note": "this record"
+  },
+  {
+   "mpn": "LM3404HVMR/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM3404HVMAX/NOPB",
+   "note": "large reel"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm3404.pdf",
+   "revision": "SNVS465G - OCTOBER 2006 - REVISED SEPTEMBER 2015",
+   "retrieved": "2026-12-25",
+   "sha256": "4c22cec91017cf8a505f8812774220bf3230d1657366188afbad8530c3e3f3d9"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 (D0008A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "7",
+    2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BOOT",
+   "3": "DIM",
+   "4": "GND",
+   "5": "CS",
+   "6": "RON",
+   "7": "VCC",
+   "8": "VIN"
+  },
+  "src": "ds",
+  "loc": "p. 45 D0008A land pattern"
+ },
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "reference_V": {
+   "min": 0.194,
+   "typ": 0.2,
+   "max": 0.206,
+   "cond": "CS falling, LED current sense",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 1.2,
+   "typ": 1.5,
+   "max": 1.8,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 625.0,
+   "max": 900.0,
+   "cond": "not switching, CS 0.5 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 106.8,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "cs_ovp_mV": {
+   "typ": 300.0,
+   "cond": "CS rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 6.4,
+   "typ": 7.0,
+   "max": 7.4,
+   "cond": "VCC regulator",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vcc_uvlo_V": {
+   "typ": 5.3,
+   "cond": "VCC rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "shutdown_uA": {
+   "typ": 95.0,
+   "max": 180.0,
+   "cond": "RON 0 V",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.2,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "DIM",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_high_side_mohm": {
+   "typ": 370.0,
+   "max": 750.0,
+   "cond": "200 mA, BOOT - SW 6.3 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 165.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 25.0,
+   "cond": "VIN 24 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "typ": 270.0,
+   "cond": "CS 0 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -1.5,
+   "max": 76.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 46.2,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = V_O/(1.34e-10*R_ON), t_ON = 1.34e-10*R_ON/V_IN, R_ON from VIN to RON",
+   "src": "ds",
+   "loc": "p. 11 eq. 1 and 2",
+   "method": "text",
+   "check": "computed: 7.1 V, 133 kohm: 398 kHz, the example of p. 24",
+   "set_by": "resistor"
+  },
+  "output_setting": {
+   "expr": "I_LED = 200 mV/R_SNS + (V_IN - V_O)*t_ON/(2*L) in continuous conduction (the comparator holds the valley), R_SNS from CS to GND",
+   "src": "ds",
+   "loc": "p. 11 constant current regulation, p. 15 eq. 9",
+   "method": "text",
+   "check": "computed: 0.33 ohm, no ripple: 0.61 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Controlled on time: the clock is set by R_ON and the output voltage."
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "No range in the tables; p. 15 names tens of kHz to over 1 MHz."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "No row in the tables; p. 12 recommends at least 300 ns."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

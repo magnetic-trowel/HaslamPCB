@@ -1,0 +1,284 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM34910SDX/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM34910SDX: 8-36 V input, 1.25 A step-down converter with an integrated 0.45 ohm, 40 V switch and an external diode, constant on-time without loop compensation, on-time by a resistor, valley current limit, external soft start, 2.5 V reference, WSON-10 (DPR0010A).",
+ "family": "LM34910",
+ "variants": [
+  {
+   "mpn": "LM34910SDX/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm34910.pdf",
+   "revision": "SNVS297B - OCTOBER 2004 - REVISED MARCH 2013",
+   "retrieved": "2026-12-25",
+   "sha256": "19b89eb15c3826bff5a1e09b9e302fba69ad01bbec5b34c334cd39a00ed30266"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 8.0,
+   "max": 36.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "vin_abs_max_V": {
+   "max": 40.0,
+   "cond": "VIN to GND",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "iout_max_A": {
+   "typ": 1.25,
+   "cond": "front page",
+   "src": "ds",
+   "loc": "p. 1 text",
+   "method": "text"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating ratings",
+   "src": "ds",
+   "loc": "p. 3 text",
+   "method": "text"
+  },
+  "quiescent_uA": {
+   "typ": 630.0,
+   "max": 1000.0,
+   "cond": "not switching, FB at 3 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 80.0,
+   "max": 250.0,
+   "cond": "RON/SD at 0 V",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 450.0,
+   "max": 950.0,
+   "cond": "200 mA",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "soft_start_uA": {
+   "typ": 11.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "uvlo_rising_V": {
+   "typ": 5.8,
+   "cond": "VCC rising; 150 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "vcc_V": {
+   "min": 6.6,
+   "typ": 7.0,
+   "max": 7.4,
+   "cond": "start-up regulator",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.25,
+   "max": 1.5,
+   "cond": "current out of ISEN",
+   "src": "ds",
+   "loc": "p. 4 Specifications",
+   "type": "valley"
+  },
+  "reference_V": {
+   "min": 2.44,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 280.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "on_time_min_ns": {
+   "min": 200.0,
+   "cond": "to be kept at the highest input voltage; sets the highest frequency",
+   "src": "ds",
+   "loc": "p. 8 text",
+   "method": "text"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "20 C hysteresis",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT/(1.3e-10*R_ON) (Hz, V, ohm), R_ON from VIN to RON/SD, in continuous conduction; t_ON = 1.3e-10*R_ON/V_IN",
+   "src": "ds",
+   "loc": "p. 6 eq. 1, p. 8 eq. 5",
+   "set_by": "resistor",
+   "check": "V_OUT 5 V, 200 kohm: 192 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 7 eq. 4",
+   "check": "V_OUT 5 V with R2 2.5 kohm: R1 = 2.5 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*2.5 V/11.5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 16",
+   "check": "10 nF: 2.17 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "no range in the sheet; the shortest on-time of 200 ns limits it"
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "vout_V",
+   "reason": "2.5 V and up; no upper figure in the tables"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DPR0010A)",
+  "body_mm": [
+   4,
+   4,
+   0.8
+  ],
+  "pins": {
+   "1": "SW",
+   "2": "BST",
+   "3": "ISEN",
+   "4": "SGND",
+   "5": "RTN",
+   "6": "FB",
+   "7": "SS",
+   "8": "RON/SD",
+   "9": "VCC",
+   "10": "VIN",
+   "11": "ground plane (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "2",
+    -1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "3",
+    -1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "4",
+    -1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "5",
+    -1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "6",
+    1.9,
+    1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "7",
+    1.9,
+    0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "8",
+    1.9,
+    0.0,
+    0.6,
+    0.3
+   ],
+   [
+    "9",
+    1.9,
+    -0.8,
+    0.6,
+    0.3
+   ],
+   [
+    "10",
+    1.9,
+    -1.6,
+    0.6,
+    0.3
+   ],
+   [
+    "11",
+    0,
+    0,
+    2.6,
+    3
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 18 DPR0010A land pattern"
+ }
+}

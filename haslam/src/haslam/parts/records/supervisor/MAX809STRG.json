@@ -1,0 +1,378 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MAX809STRG",
+ "manufacturer": "onsemi",
+ "class": "supervisor",
+ "status": "research record",
+ "summary": "MAX809STRG: Reset chip for one supply, 2.93 V, push-pull, active low, 140 to 460 ms, SOT-23 (CASE 318).",
+ "family": "MAX809S, MAX810S",
+ "variants": [
+  {
+   "mpn": "MAX809STRG",
+   "note": "this record"
+  },
+  {
+   "mpn": "MAX809SQ308T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "NCV809SN293D2T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809LTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809MTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809JTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809TTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809RTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809HTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809SN490T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809SN232T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809SN160T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809SN120T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809SN293D1T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX809SN293D3T1G",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX810LTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX810MTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX810TTRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX810STRG",
+   "note": "own record"
+  },
+  {
+   "mpn": "MAX810RTRG",
+   "note": "own record"
+  }
+ ],
+ "outputs": [
+  {
+   "pin": "RESET",
+   "stage": "push-pull",
+   "active": "low"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/max809s-d.pdf",
+   "revision": "Rev. 30",
+   "retrieved": "2026-12-25",
+   "sha256": "36b21a175c2da401a7b336f6d50e6a24d10055625c6b77cae3a6082abd211287"
+  }
+ ],
+ "package": {
+  "name": "SOT-23 (CASE 318)",
+  "body_mm": [
+   2.9,
+   1.3,
+   1.11
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -0.975,
+    -0.95,
+    0.95,
+    0.56
+   ],
+   [
+    "2",
+    -0.975,
+    0.95,
+    0.95,
+    0.56
+   ],
+   [
+    "3",
+    0.975,
+    0,
+    0.95,
+    0.56
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "RESET",
+   "3": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 14 CASE 318 soldering footprint"
+ },
+ "params": {
+  "threshold_V": {
+   "min": 2.85,
+   "max": 3.0,
+   "cond": "falling supply, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_tolerance_pct": {
+   "max": 2.73,
+   "cond": "the limits of the threshold from its typical 2.93 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 reset threshold",
+   "method": "computed"
+  },
+  "reset_timeout_ms": {
+   "min": 140.0,
+   "max": 460.0,
+   "cond": "-40 to 105 C ambient; the sheet gives no typical value",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "valid_output_V": {
+   "min": 1.0,
+   "cond": "text: the output is valid down to this supply",
+   "src": "ds",
+   "loc": "p. 9 text",
+   "method": "text"
+  },
+  "output_low_V": {
+   "max": 0.3,
+   "cond": "1.2 mA, supply 0.2 V below the threshold",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "vin_V": {
+   "min": 1.2,
+   "max": 5.5,
+   "cond": "-40 to 105 C ambient; from 1.0 V at 0 to 70 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 6.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "supply_A": {
+   "typ": 5e-07,
+   "cond": "3.3 V, -40 to 85 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_max_A": {
+   "max": 2.5e-06,
+   "cond": "5.5 V, 85 to 105 C ambient; 1.8 uA to 85 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "trip_delay_us": {
+   "typ": 10.0,
+   "cond": "supply from the threshold to 100 mV below it",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "ambient_max_C": {
+   "min": -40,
+   "max": 105,
+   "cond": "range of the characteristics",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "method": "computed"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 301,
+   "cond": "10 mm2 of 1 oz copper",
+   "src": "ds",
+   "loc": "p. 3 maximum ratings",
+   "method": "computed"
+  },
+  "trip_delay_at_mV": {
+   "typ": 100.0,
+   "cond": "depth below the threshold of trip_delay_us",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "threshold_25C_V": {
+   "min": 2.89,
+   "typ": 2.93,
+   "max": 2.96,
+   "cond": "falling supply, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_hot_V": {
+   "min": 2.78,
+   "max": 3.08,
+   "cond": "falling supply, 85 to 105 C ambient",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "threshold_to_C": {
+   "max": 85,
+   "cond": "above it threshold_hot_V holds",
+   "src": "ds",
+   "loc": "p. 4 reset threshold",
+   "method": "computed"
+  }
+ },
+ "curves": {
+  "glitch_vs_overdrive": {
+   "x": "overdrive_mV",
+   "y": "duration_us",
+   "points": [
+    [
+     11.46,
+     205.2
+    ],
+    [
+     11.94,
+     195.3
+    ],
+    [
+     13.06,
+     183.2
+    ],
+    [
+     14.73,
+     169.7
+    ],
+    [
+     16.86,
+     155.7
+    ],
+    [
+     19.36,
+     141.9
+    ],
+    [
+     22.14,
+     129.3
+    ],
+    [
+     25.1,
+     118.8
+    ],
+    [
+     28.16,
+     111.1
+    ],
+    [
+     31.43,
+     105.3
+    ],
+    [
+     38.67,
+     95.09
+    ],
+    [
+     46.14,
+     86.82
+    ],
+    [
+     53.04,
+     80.68
+    ],
+    [
+     69.39,
+     70.1
+    ],
+    [
+     90.41,
+     59.25
+    ],
+    [
+     110.2,
+     51.55
+    ],
+    [
+     129.5,
+     46.77
+    ],
+    [
+     155.3,
+     42.02
+    ],
+    [
+     196.3,
+     36.34
+    ],
+    [
+     301.4,
+     27.67
+    ],
+    [
+     411.3,
+     23.22
+    ]
+   ],
+   "cond": "typical, 25 C, threshold 2.93 V; longest dip that gives no reset",
+   "method": "digitized",
+   "src": "ds",
+   "loc": "p. 9 Figure 16",
+   "uncertainty": "read from the vector drawing through its grid, thinned to within 0.2% of the frame height; reading error about 0.5 % of full scale",
+   "same_as": "MAX809SN293D1T1G"
+  }
+ },
+ "notes": [
+  "Order list pp. 10-12: MAX809STRG, MAX809SQ308T1G and NCV809SN293D2T1G stand as current; the types under DISCONTINUED are no longer made (note 9)."
+ ],
+ "gaps": [
+  {
+   "key": "hysteresis_mV",
+   "reason": "The sheet names no hysteresis."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

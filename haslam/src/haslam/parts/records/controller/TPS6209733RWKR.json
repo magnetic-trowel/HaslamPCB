@@ -1,0 +1,305 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS6209733RWKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS6209733RWKR: 2.5-6 V input, 2 A synchronous step-down converter, 3.3 V fixed output, 1.5 to 2.5 MHz by a resistor, power save or forced PWM mode, soft start by a capacitor, 2x2 mm QFN-11, VQFN-11 (RWK0011B).",
+ "family": "TPS62097",
+ "variants": [
+  {
+   "mpn": "TPS62097RWKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6209718RWKR",
+   "note": "own record"
+  },
+  {
+   "mpn": "TPS6209733RWKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps62097.pdf",
+   "revision": "SLVSCD6A - DECEMBER 2015 - REVISED JANUARY 2021",
+   "retrieved": "2026-12-25",
+   "sha256": "19a2d1092a95984411d72bbd5453898f75bb70d1c070b403dd4ef77eedd36240"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 2.5,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "iout_max_A": {
+   "max": 2.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 83.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 61.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 19.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 4.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 19.9,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 2.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "quiescent_uA": {
+   "typ": 40.0,
+   "max": 65.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 0.7,
+   "max": 10.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_rising_V": {
+   "min": 2.3,
+   "typ": 2.4,
+   "max": 2.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "soft_start_uA": {
+   "min": 5.5,
+   "typ": 7.5,
+   "max": 9.5,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 40.0,
+   "max": 68.0,
+   "cond": "VIN 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 3.1,
+   "typ": 3.6,
+   "max": 4.2,
+   "cond": "high side",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak (high-side switch)"
+  },
+  "clock_kHz": {
+   "typ": 2000.0,
+   "cond": "MODE at AGND",
+   "src": "ds",
+   "loc": "p. 9 Specifications"
+  },
+  "tsd_C": {
+   "typ": 160.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "output_V": {
+   "typ": 3.3,
+   "cond": "fixed",
+   "src": "ds",
+   "loc": "p. 3 Specifications"
+  },
+  "clock_range_kHz": {
+   "min": 1500,
+   "max": 2500,
+   "cond": "five values by the resistor at MODE",
+   "src": "ds",
+   "loc": "p. 9 table 8-1",
+   "method": "text"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Resistor from MODE to AGND, read at start: 8.2 kohm 1.5 MHz, 18 kohm 1.75, 0 ohm 2.0, 39 kohm 2.25, 75 kohm or open 2.5 MHz",
+   "src": "ds",
+   "loc": "p. 9 table 8-1",
+   "set_by": "resistor",
+   "check": "39 kohm: 2.25 MHz"
+  },
+  "output_setting": {
+   "expr": "Fixed output, 3.3 V",
+   "src": "ds",
+   "loc": "p. 3 device comparison table",
+   "check": "3.3 V"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.8 V/7.5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 10 eq. 3",
+   "check": "10 nF: 1.07 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "not in the data sheet"
+  },
+  {
+   "key": "reference_V",
+   "reason": "the output is not set by a divider at a feedback pin"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "VQFN-11 (RWK0011B)",
+  "body_mm": [
+   2,
+   2,
+   1
+  ],
+  "pins": {
+   "1": "PGND",
+   "2": "SW",
+   "3": "VOS",
+   "4": "FB",
+   "5": "PG",
+   "6": "EN",
+   "7": "PVIN",
+   "8": "AVIN",
+   "9": "SS/TR",
+   "10": "MODE",
+   "11": "AGND"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -0.675,
+    -0.225,
+    1.05,
+    0.2
+   ],
+   [
+    "2",
+    0,
+    0.225,
+    2.4,
+    0.2
+   ],
+   [
+    "3",
+    -0.75,
+    0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "4",
+    -0.25,
+    0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "5",
+    0.25,
+    0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "6",
+    0.75,
+    0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "7",
+    0.675,
+    -0.225,
+    1.05,
+    0.2
+   ],
+   [
+    "8",
+    0.75,
+    -0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "9",
+    0.25,
+    -0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "10",
+    -0.25,
+    -0.9125,
+    0.25,
+    0.575
+   ],
+   [
+    "11",
+    -0.75,
+    -0.9125,
+    0.25,
+    0.575
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 28 RWK0011B land pattern"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL4005E1",
+ "manufacturer": "XLSEMI",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL4005E1: 5 to 32 V input, 5 A non-synchronous (external Schottky) buck, 300 kHz, internal compensation, 100 % duty, TO-263-5L.",
+ "family": "XL4005",
+ "variants": [
+  {
+   "mpn": "XL4005E1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/c07e791923eb31fd54eea7ed5aec6300.pdf?productCode=C73332",
+   "revision": "Rev 2.5",
+   "retrieved": "2026-12-25",
+   "sha256": "dccfa80a42b888ff5a761dec91b652149ce1a2288f9966ed0f452bbc4b1fb5b5",
+   "note": "copy of the maker's sheet kept by LCSC under C73332"
+  }
+ ],
+ "package": {
+  "name": "TO-263-5L",
+  "body_mm": [
+   10.16,
+   8.7,
+   4.7
+  ],
+  "loc": "p. 9: nominal body without the tab, greatest height; pins from p. 2, 6 is the tab",
+  "pins": {
+   "1": "GND",
+   "2": "FB",
+   "3": "SW",
+   "4": "EN",
+   "5": "VIN",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 35.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 30.0,
+   "cond": "free air, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 5.0,
+   "max": 32.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 0.776,
+   "typ": 0.8,
+   "max": 0.824,
+   "cond": "VIN 5 to 32 V, 5 V output, 0.5 to 5 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 60.0,
+   "max": 200.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 3000.0,
+   "max": 5000.0,
+   "cond": "VEN 2 V, VFB at VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 240.0,
+   "typ": 300.0,
+   "max": 360.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 8.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "typ": 0.8,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 100.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_short_kHz": {
+   "typ": 60.0,
+   "cond": "output short",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "vout_V": {
+   "min": 0.8,
+   "max": 30.0,
+   "cond": "output voltage range",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "dropout_V": {
+   "typ": 0.6,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "iout_max_A": {
+   "max": 5.0,
+   "cond": "rated output current",
+   "src": "ds",
+   "loc": "p. 1"
+  },
+  "sw_abs_max_above_vin_V": {
+   "max": 0.0,
+   "cond": "SW, absolute maximum above VIN; lowest -0.3 V to ground",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 300 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "240 to 360 kHz; 60 kHz in a short circuit.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.8 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND (the sheet numbers them the other way round)",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: R1 5.6 kohm, R2 1 kohm: 5.28 V (5.6 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "sw_abs_max_V",
+   "reason": "Printed relative to the input: see sw_abs_max_above_vin_V."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "No land pattern was read from the sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

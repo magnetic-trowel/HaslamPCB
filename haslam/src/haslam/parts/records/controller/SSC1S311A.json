@@ -1,0 +1,251 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "SSC1S311A",
+ "manufacturer": "Sanken Electric",
+ "class": "controller",
+ "status": "research record",
+ "summary": "SSC1S311A: quasi-resonant flyback controller with a 600 V start-up source, bottom skip at medium load, burst at light load, over-current level that follows the input voltage, restart after over-voltage, overload and over-temperature, SOIC8 less pin 3.",
+ "family": "SSC1S310A series",
+ "variants": [
+  {
+   "mpn": "SSC1S311A",
+   "note": "this record"
+  },
+  {
+   "mpn": "SSC1S312A",
+   "note": "own record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/188890ef0b6ec14c965f529ede3c7d65.pdf?productCode=C17633326",
+   "revision": "Rev.2.3",
+   "retrieved": "2026-12-25",
+   "sha256": "58ed27fcbf92d62d93eebc74d65ab0f3b8ab37a02a02bb922a448ec13668b333",
+   "note": "copy of the maker's sheet kept by LCSC under C17633326"
+  }
+ ],
+ "package": {
+  "name": "SOIC8 less pin 3",
+  "body_mm": [
+   5.02,
+   3.9,
+   1.65
+  ],
+  "pins": {
+   "1": "FB/OLP",
+   "2": "BD",
+   "4": "ST",
+   "5": "DRV",
+   "6": "OCP",
+   "7": "VCC",
+   "8": "GND"
+  },
+  "src": "ds",
+  "loc": "pins p. 5, body p. 7"
+ },
+ "params": {
+  "quiescent_uA": {
+   "typ": 1300.0,
+   "max": 3700.0,
+   "cond": "in operation",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "max": 180.0,
+   "cond": "junction to ambient",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 35.0,
+   "cond": "VCC",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "start_supply_abs_max_V": {
+   "min": -0.3,
+   "max": 600.0,
+   "cond": "ST",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "uvlo_rising_V": {
+   "min": 13.8,
+   "typ": 15.1,
+   "max": 17.3,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 8.4,
+   "typ": 9.4,
+   "max": 10.7,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 4.5,
+   "max": 50.0,
+   "cond": "before the start, VCC 13 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "start_clock_kHz": {
+   "min": 18.4,
+   "typ": 21.0,
+   "max": 24.4,
+   "cond": "PWM clock at the start",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "soft_start_ms": {
+   "typ": 6.05,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 30.0,
+   "typ": 40.0,
+   "max": 50.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "blanking_ns": {
+   "typ": 495.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "current_sense_threshold_mV": {
+   "min": 820.0,
+   "typ": 910.0,
+   "max": 1000.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "compensated_threshold_mV": {
+   "min": 560.0,
+   "typ": 660.0,
+   "max": 760.0,
+   "cond": "BD at -3 V, high input voltage",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "overload_V": {
+   "min": 5.5,
+   "typ": 5.96,
+   "max": 6.4,
+   "cond": "FB/OLP",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "vcc_ovp_V": {
+   "min": 28.5,
+   "typ": 31.5,
+   "max": 34.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "min": 135.0,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_drive_V": {
+   "min": 7.5,
+   "typ": 8.1,
+   "max": 8.7,
+   "cond": "TA 25 C, VCC 20 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_source_A": {
+   "typ": 0.15,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "gate_sink_A": {
+   "typ": 0.608,
+   "cond": "peak",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: quasi-resonant, the switch turns on in a valley of its voltage, so the clock follows the load and the input",
+   "src": "ds",
+   "loc": "p. 12",
+   "method": "text",
+   "check": "A clock of 21 kHz runs at the start (p. 3).",
+   "set_by": "none"
+  },
+  "current_limit_setting": {
+   "expr": "I_pk(max) = 0.91 V/R_S",
+   "src": "ds",
+   "loc": "current sense threshold of the table",
+   "method": "text",
+   "check": "computed: 0.5 ohm: 1.82 A"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load and the input: the switch turns on in a valley of its voltage."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The table gives the start threshold and the lowest operating voltage; the maximum rating of VCC is 35 V."
+  },
+  {
+   "key": "reference_V",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The output is set outside, through an optocoupler at the feedback pin."
+  },
+  {
+   "key": "current_limit_A",
+   "reason": "External: the limit is 0.91 V across the user shunt in the source of the MOSFET; see current_sense_threshold_mV and equations.current_limit_setting."
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "The sheet gives the leading edge blanking (blanking_ns) and not the shortest on time."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "Only the maximum of the ratings is given (tj_abs_max_C). The operating range is an ambient of -40 to 125 C."
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "The sheet has a package drawing but prints no land pattern."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

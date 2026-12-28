@@ -1,0 +1,322 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "LM5010AMH/NOPB",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "LM5010AMH: 6-75 V input, 1 A step-down converter with an integrated 0.35 ohm, 80 V switch and an external diode, constant on-time without loop compensation, up to 1 MHz by a resistor, valley current limit, external soft start, 2.5 V reference, HTSSOP-14 with pad (PWP0014A).",
+ "family": "LM5010A",
+ "variants": [
+  {
+   "mpn": "LM5010ASD/NOPB",
+   "note": "own record"
+  },
+  {
+   "mpn": "LM5010AMH/NOPB",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/lm5010a.pdf",
+   "revision": "SNVS376F - OCTOBER 2005 - REVISED MAY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "016c46c6d3f3d000e24cd5c9f3bb7bdb5643faf1482714465d21b3821f342e94"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 6.0,
+   "max": 75.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 76.0,
+   "cond": "VIN to RTN",
+   "src": "ds",
+   "loc": "p. 4 Absolute Maximum Ratings"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "quiescent_uA": {
+   "typ": 675.0,
+   "max": 950.0,
+   "cond": "not switching, FB at 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "typ": 100.0,
+   "max": 200.0,
+   "cond": "RON/SD at 0 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 1.0,
+   "typ": 1.25,
+   "max": 1.5,
+   "cond": "current out of ISEN",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "valley"
+  },
+  "reference_V": {
+   "min": 2.445,
+   "typ": 2.5,
+   "max": 2.55,
+   "cond": "TJ up to 125 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_high_side_mohm": {
+   "typ": 350.0,
+   "max": 800.0,
+   "cond": "200 mA, TJ up to 125 C",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "off_time_min_ns": {
+   "typ": 260.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "tsd_C": {
+   "typ": 175.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 6 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 41.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 26.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 22.5,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 0.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 22.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 3.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 5 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f = V_OUT*(V_IN - 1.4)/(V_IN*1.18e-10*(R_ON + 1400)) (Hz, V, ohm), R_ON from VIN to RON/SD, in continuous conduction; t_ON = 1.18e-10*(R_ON + 1400)/(V_IN - 1.4) + 67 ns",
+   "src": "ds",
+   "loc": "p. 11 eq. 5 and 7",
+   "set_by": "resistor",
+   "check": "V_OUT 5 V, 200 kohm: 204 kHz (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 2.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 11 section 7.3.3",
+   "check": "V_OUT 5 V with R2 1 kohm: R1 = 1 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*2.5 V/11.5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 18 eq. 22",
+   "check": "10 nF: 2.17 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "the resistor and the output voltage set it (equations.clock_setting); the table has no value"
+  },
+  {
+   "key": "clock_range_kHz",
+   "reason": "the front page gives only an upper end, 1 MHz"
+  },
+  {
+   "key": "on_time_min_ns",
+   "reason": "the sheet gives the shortest on-time as an equation of input and output voltage (p. 12 eq. 8), not a value"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "HTSSOP-14 with pad (PWP0014A)",
+  "body_mm": [
+   5,
+   4.4,
+   1.2
+  ],
+  "pins": {
+   "1": "NC",
+   "2": "SW",
+   "3": "BST",
+   "4": "ISEN",
+   "5": "SGND",
+   "6": "RTN",
+   "7": "NC",
+   "8": "NC",
+   "9": "FB",
+   "10": "SS",
+   "11": "RON/SD",
+   "12": "VCC",
+   "13": "VIN",
+   "14": "NC",
+   "15": "ground plane (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "2",
+    -2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "3",
+    -2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "4",
+    -2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "5",
+    -2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "6",
+    -2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "7",
+    -2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "8",
+    2.9,
+    1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "9",
+    2.9,
+    1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "10",
+    2.9,
+    0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "11",
+    2.9,
+    0.0,
+    1.5,
+    0.45
+   ],
+   [
+    "12",
+    2.9,
+    -0.65,
+    1.5,
+    0.45
+   ],
+   [
+    "13",
+    2.9,
+    -1.3,
+    1.5,
+    0.45
+   ],
+   [
+    "14",
+    2.9,
+    -1.95,
+    1.5,
+    0.45
+   ],
+   [
+    "15",
+    0,
+    0,
+    3.4,
+    5
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 31 PWP0014A land pattern"
+ }
+}

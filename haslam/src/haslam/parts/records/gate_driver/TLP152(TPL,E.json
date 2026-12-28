@@ -1,0 +1,259 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TLP152(TPL,E",
+ "manufacturer": "Toshiba",
+ "class": "gate_driver",
+ "status": "research record",
+ "summary": "TLP152(TPL,E: isolated single 2.5 A gate driver with a light-emitting diode as input, 8.7 V lockout for supplies from 10 V, 3.75 kV rms, five-lead SO-6, SOIC-5.",
+ "family": "Toshiba TLP152, optocoupled gate driver",
+ "variants": [
+  {
+   "mpn": "TLP152(TPL,E",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/14f9b225ab8d4467a3d51f40844ef051.pdf?productCode=C150122",
+   "revision": "Rev.6.0",
+   "retrieved": "2026-12-25",
+   "sha256": "0e76dbdf997b0fbaf6cdd3e29ebbc3bc76153c0894d0655097cb971f2d95a5b4",
+   "note": "copy of the maker's sheet kept by LCSC under C150122"
+  }
+ ],
+ "package": {
+  "name": "SOIC-5",
+  "body_mm": [
+   4.55,
+   3.7,
+   2.3
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -3.15,
+    -1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "3",
+    -3.15,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "4",
+    3.15,
+    1.27,
+    1.2,
+    0.8
+   ],
+   [
+    "5",
+    3.15,
+    0.0,
+    1.2,
+    0.8
+   ],
+   [
+    "6",
+    3.15,
+    -1.27,
+    1.2,
+    0.8
+   ]
+  ],
+  "pins": {
+   "1": "ANODE",
+   "3": "CATHODE",
+   "4": "GND",
+   "5": "VO",
+   "6": "VCC"
+  },
+  "src": "ds",
+  "loc": "p. 13 outline 11-4L1S: body 2.1 +0.1 mm on a standoff of 0.1 mm; p. 8 land pattern: rows 6.3 mm apart, pads 0.8 x 1.2 mm"
+ },
+ "params": {
+  "channels_count": {
+   "typ": 1,
+   "cond": "outputs of the pin table, counted",
+   "src": "ds",
+   "loc": "p. 2 pin assignment",
+   "method": "computed"
+  },
+  "supply_V": {
+   "min": 10.0,
+   "max": 30.0,
+   "cond": "output side, recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 7.8,
+   "typ": 8.7,
+   "max": 9.7,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 7.5,
+   "typ": 8.4,
+   "max": 9.4,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "source_current_A": {
+   "min": 1.0,
+   "typ": 2.2,
+   "cond": "peak, 15 V supply, 4 V of drop at the high and 2 V at the low level",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "sink_current_A": {
+   "min": 1.0,
+   "typ": 2.4,
+   "cond": "peak, 15 V supply, 4 V of drop at the high and 2 V at the low level",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rout_high_ohm": {
+   "typ": 1.82,
+   "max": 4.0,
+   "cond": "4 V of drop over the peak current there; at 100 mA the high level is 1.5 V typ under a supply of 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics",
+   "method": "computed"
+  },
+  "rout_low_ohm": {
+   "typ": 1.0,
+   "max": 10.0,
+   "cond": "drop at 100 mA over the current, VCC 10 V",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "propagation_delay_on_ns": {
+   "min": 50.0,
+   "typ": 95.0,
+   "max": 170.0,
+   "cond": "to the output rising",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "propagation_delay_off_ns": {
+   "min": 50.0,
+   "typ": 110.0,
+   "max": 190.0,
+   "cond": "to the output falling",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "rise_time_ns": {
+   "typ": 18.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "fall_time_ns": {
+   "typ": 22.0,
+   "cond": "30 V supply; the span of the edge is not stated",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_load_nF": {
+   "typ": 10.0,
+   "cond": "load of the switching times, behind 20 ohm",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "switching_supply_V": {
+   "typ": 30.0,
+   "cond": "output supply of the switching times",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1900.0,
+   "max": 3000.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "supply_abs_max_V": {
+   "max": 35.0,
+   "cond": "output side",
+   "src": "ds",
+   "loc": "p. 3 ratings"
+  },
+  "input_current_mA": {
+   "min": 10.0,
+   "max": 15.0,
+   "cond": "forward current of the input for the on state",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "input_threshold_mA": {
+   "typ": 1.5,
+   "max": 7.5,
+   "cond": "forward current that turns the output on",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "input_vf_V": {
+   "min": 1.4,
+   "typ": 1.57,
+   "max": 1.8,
+   "cond": "10 mA, 25 C",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "dvdt_immunity_V_ns": {
+   "min": 20.0,
+   "cond": "common-mode transient immunity, 25 C",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "isolation_kV": {
+   "min": 3.75,
+   "cond": "rms, 60 s, UL 1577",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "creepage_mm": {
+   "min": 5.0,
+   "cond": "clearance and creepage of the package",
+   "src": "ds",
+   "loc": "p. 2 electrical characteristics"
+  }
+ },
+ "notes": [
+  "The gate resistor of the switching times is in series with the output, so the delays hold for the gate, not for the pin alone."
+ ],
+ "gaps": [
+  {
+   "key": "input_supply_V",
+   "reason": "The input is a diode: it needs no supply."
+  },
+  {
+   "key": "theta_ja_K_W",
+   "reason": "The sheet gives no thermal resistance."
+  },
+  {
+   "key": "tj_max_C",
+   "reason": "The sheet gives an operating ambient range of -40 to 100 C and no junction temperature."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was looked up: the data sheet names none."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

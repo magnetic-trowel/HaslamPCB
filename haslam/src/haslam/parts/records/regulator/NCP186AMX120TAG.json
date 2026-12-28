@@ -1,0 +1,262 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "NCP186AMX120TAG",
+ "manufacturer": "onsemi",
+ "class": "regulator",
+ "status": "research record",
+ "summary": "NCP186AMX120TAG: 1 A CMOS low-dropout regulator with enable and output discharge, 1.2 V fixed output, 1.8-5.5 V input, 90 uA quiescent current, DFN-8 (XDFN8 1.6 x 1.2 mm, case 711AS).",
+ "family": "NCP186",
+ "variants": [
+  {
+   "mpn": "NCP186AMX120TAG",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.onsemi.com/pdf/datasheet/ncp186-d.pdf",
+   "revision": "September, 2022 - Rev. 7",
+   "retrieved": "2026-12-25",
+   "sha256": "720c19681d74c2a44539e0a48f280c8c9222e1a392bc7cd4aa5e95103c6f7ea4"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.8,
+   "max": 5.5,
+   "cond": "operating input voltage",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 6.0,
+   "cond": "IN",
+   "src": "ds",
+   "loc": "p. 2 absolute maximum ratings"
+  },
+  "vout_V": {
+   "min": 1.176,
+   "typ": 1.2,
+   "max": 1.212,
+   "cond": "0 to 1 A, VIN from VOUT + 0.5 V to 5.5 V, TJ -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "limits printed as -2.0%,+1.0% of the nominal voltage"
+  },
+  "iout_max_A": {
+   "max": 1.0,
+   "cond": "range of the output accuracy",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "line_regulation_mV_V": {
+   "typ": 0.024,
+   "max": 1.2,
+   "cond": "VIN from VOUT + 0.5 V to 5.0 V",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.002/0.1 %/V; times 10*V"
+  },
+  "load_regulation_mV_A": {
+   "typ": 0.7007,
+   "max": 5.005,
+   "cond": "1 to 1000 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table",
+   "method": "computed",
+   "note": "printed as /0.7/5.0 mV; times 1/.999"
+  },
+  "current_limit_A": {
+   "min": 1.1,
+   "typ": 1.4,
+   "cond": "output at 90 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "quiescent_uA": {
+   "typ": 90.0,
+   "max": 140.0,
+   "cond": "no load",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "theta_ja_K_W": {
+   "typ": 111.0,
+   "cond": "XDFN8",
+   "src": "ds",
+   "loc": "p. 2 thermal data"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "range of the guaranteed limits; 150 C is the absolute maximum",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum junction temperature",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "cout_min_uF": {
+   "min": 1.0,
+   "cond": "minimum value given for stability",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "cout_esr_mohm": {
+   "max": 500.0,
+   "cond": "no minimum is required",
+   "src": "ds",
+   "loc": "p. 10 output capacitor"
+  },
+  "en_high_V": {
+   "min": 1.0,
+   "cond": "enabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "en_low_V": {
+   "max": 0.4,
+   "cond": "disabled",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_dB": {
+   "typ": 75.0,
+   "cond": "VIN VOUT + 1 V, 30 mA",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "psrr_at_Hz": {
+   "typ": 1000.0,
+   "cond": "frequency of psrr_dB",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_mV": {
+   "typ": 405.0,
+   "max": 585.0,
+   "cond": "XDFN8, output 100 mV low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  },
+  "dropout_at_A": {
+   "typ": 1.0,
+   "cond": "load current of dropout_mV",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics table"
+  }
+ },
+ "package": {
+  "name": "DFN-8 (XDFN8 1.6 x 1.2 mm, case 711AS)",
+  "pins": {
+   "1": "OUT",
+   "2": "OUT",
+   "3": "NC",
+   "4": "FB/ADJ",
+   "5": "GND",
+   "6": "EN",
+   "7": "IN",
+   "8": "IN",
+   "9": "GND"
+  },
+  "src": "ds",
+  "loc": "p. 14 recommended land pattern",
+  "lands_mm": [
+   [
+    "1",
+    -0.525,
+    -0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "2",
+    -0.525,
+    -0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "3",
+    -0.525,
+    0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "4",
+    -0.525,
+    0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "5",
+    0.525,
+    0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "6",
+    0.525,
+    0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "7",
+    0.525,
+    -0.2,
+    0.35,
+    0.26
+   ],
+   [
+    "8",
+    0.525,
+    -0.6,
+    0.35,
+    0.26
+   ],
+   [
+    "9",
+    0,
+    0,
+    0.44,
+    1.44
+   ]
+  ],
+  "body_mm": [
+   1.6,
+   1.2,
+   0.375
+  ],
+  "note": "the sheet recommends the exposed pad to GND and accepts it open (p. 2)"
+ },
+ "gaps": [
+  {
+   "key": "dropout_vs_current",
+   "reason": "Figures 9 and 11 are of the 1.8 and 3.3 V versions"
+  },
+  {
+   "key": "ground_current_vs_current",
+   "reason": "Figure 13 is of the 1.8 V version"
+  },
+  {
+   "key": "psrr_vs_frequency",
+   "reason": "Figure 22 is of the 1.8 and 3.3 V versions"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

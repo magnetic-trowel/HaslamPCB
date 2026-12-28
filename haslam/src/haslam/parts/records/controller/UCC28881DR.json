@@ -1,0 +1,295 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "UCC28881DR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "UCC28881DR: offline switcher with a 700 V, 14 ohm MOSFET for buck, buck-boost and flyback, 62 kHz, supplied from the high-voltage input, no current sense resistor, SOIC-8 without lead 7 (D0007A).",
+ "family": "UCC28881",
+ "variants": [
+  {
+   "mpn": "UCC28881DR",
+   "note": "this record"
+  },
+  {
+   "mpn": "UCC28881D",
+   "note": "tube"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/ucc28881.pdf",
+   "revision": "SLUSC36B - NOVEMBER 2015 - REVISED JANUARY 2016",
+   "retrieved": "2026-12-25",
+   "sha256": "1fba7780301ae99da68f6a9175f797a910132c2ab3624118b45b6ea189bdcc53"
+  }
+ ],
+ "package": {
+  "name": "SOIC-8 without lead 7 (D0007A)",
+  "body_mm": [
+   4.9,
+   3.9,
+   1.75
+  ],
+  "lands_mm": [
+   [
+    "1",
+    -2.7,
+    -1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "2",
+    -2.7,
+    -0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "3",
+    -2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "4",
+    -2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "5",
+    2.7,
+    1.905,
+    1.55,
+    0.6
+   ],
+   [
+    "6",
+    2.7,
+    0.635,
+    1.55,
+    0.6
+   ],
+   [
+    "8",
+    2.7,
+    -1.905,
+    1.55,
+    0.6
+   ]
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "GND",
+   "3": "FB",
+   "4": "VDD",
+   "5": "HVIN",
+   "6": "NC",
+   "8": "DRAIN"
+  },
+  "src": "ds",
+  "loc": "p. 31 D0007A land pattern"
+ },
+ "params": {
+  "reference_V": {
+   "min": 0.96,
+   "typ": 1.03,
+   "max": 1.105,
+   "cond": "FB pin",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "current_limit_A": {
+   "min": 0.33,
+   "typ": 0.44,
+   "max": 0.57,
+   "cond": "static, TA 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics",
+   "type": "peak"
+  },
+  "on_time_min_ns": {
+   "min": 170.0,
+   "typ": 270.0,
+   "max": 300.0,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 58.0,
+   "max": 100.0,
+   "cond": "no load, FB 1.25 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 5 electrical characteristics"
+  },
+  "theta_ja_K_W": {
+   "typ": 134.4,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "sw_abs_max_V": {
+   "max": 700.0,
+   "cond": "TA 25 C",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "hv_abs_max_V": {
+   "min": -0.3,
+   "max": 700.0,
+   "cond": "HVIN",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "drain_current_abs_max_A": {
+   "max": 0.77,
+   "cond": "single pulse of 25 us",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 42.6,
+   "cond": "D package",
+   "src": "ds",
+   "loc": "p. 5 thermal characteristics"
+  },
+  "drain_supply_min_V": {
+   "max": 30.0,
+   "cond": "least voltage at HVIN to start",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "supply_mA": {
+   "typ": 0.086,
+   "max": 0.12,
+   "cond": "FB 0.75 V",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "vcc_V": {
+   "min": 4.5,
+   "typ": 5.0,
+   "max": 5.5,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_rising_V": {
+   "min": 3.55,
+   "typ": 3.92,
+   "max": 4.28,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "uvlo_falling_V": {
+   "min": 3.28,
+   "typ": 3.62,
+   "max": 3.89,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "switch_mohm": {
+   "typ": 14000.0,
+   "max": 18000.0,
+   "cond": "60 mA, TJ 25 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "clock_max_kHz": {
+   "min": 52.0,
+   "typ": 62.0,
+   "max": 75.0,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "on_time_max_us": {
+   "min": 6.5,
+   "typ": 8.3,
+   "max": 9.7,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "off_time_min_ns": {
+   "min": 6500.0,
+   "typ": 8300.0,
+   "max": 9700.0,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 138.5,
+   "max": 150.0,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  },
+  "tsd_hysteresis_C": {
+   "typ": 37.0,
+   "max": 45.0,
+   "cond": "HVIN 30 V, limits from -40 to 125 C",
+   "src": "ds",
+   "loc": "p. 6 electrical characteristics"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "No setting: the current ripple and the longest on time set the frequency, up to 62 kHz",
+   "src": "ds",
+   "loc": "p. 6",
+   "method": "text",
+   "check": "52 to 75 kHz; cycles are skipped at light load.",
+   "set_by": "none"
+  }
+ },
+ "gaps": [
+  {
+   "key": "clock_kHz",
+   "reason": "Follows the load up to clock_max_kHz."
+  },
+  {
+   "key": "vin_V",
+   "reason": "The part takes its supply from HVIN; the table gives the least voltage to start (drain_supply_min_V) and the maximum rating."
+  },
+  {
+   "key": "vin_abs_max_V",
+   "reason": "See hv_abs_max_V and sw_abs_max_V."
+  },
+  {
+   "key": "equations.output_setting",
+   "reason": "The feedback pin compares with 1.03 V; the divider depends on the circuit, high-side or low-side (p. 16)."
+  },
+  {
+   "key": "spice_model",
+   "reason": "No SPICE model was read for this record."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

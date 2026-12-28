@@ -1,0 +1,341 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "TPS61093DSKR",
+ "manufacturer": "Texas Instruments",
+ "class": "controller",
+ "status": "research record",
+ "summary": "TPS61093DSKR: 1.6-6 V input step-up converter with an integrated 250 mohm switch, power diode and output isolation switch, 1.1 A current limit, 1.2 MHz, output up to 17 V, 0.5 V reference, WSON-10 (DSK0010A).",
+ "family": "TPS61093",
+ "variants": [
+  {
+   "mpn": "TPS61093DSKR",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://www.ti.com/lit/ds/symlink/tps61093.pdf",
+   "revision": "SLVS992D - SEPTEMBER 2009 - REVISED APRIL 2019",
+   "retrieved": "2026-12-25",
+   "sha256": "1f2e8010255bfb6a942b5556fc4730a5194e9c1c6502fd0ab18da97dea58a7fc"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 1.6,
+   "max": 6.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 7.0,
+   "cond": "VIN",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 20.0,
+   "cond": "SW, VO, OUT",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "vout_V": {
+   "max": 17.0,
+   "cond": "at VO",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "recommended operating conditions",
+   "src": "ds",
+   "loc": "p. 4 Specifications"
+  },
+  "tj_abs_max_C": {
+   "max": 150.0,
+   "cond": "maximum operating junction temperature",
+   "src": "ds",
+   "loc": "p. 3 Absolute Maximum Ratings"
+  },
+  "quiescent_uA": {
+   "typ": 900.0,
+   "max": 1500.0,
+   "cond": "switching without load",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "shutdown_uA": {
+   "max": 1.0,
+   "cond": "EN at ground, VIN 6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "uvlo_falling_V": {
+   "typ": 1.5,
+   "max": 1.55,
+   "cond": "50 mV hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_high_V": {
+   "min": 1.2,
+   "cond": "VIN 1.6 to 6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "en_low_V": {
+   "max": 0.3,
+   "cond": "VIN 1.6 to 6 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "reference_V": {
+   "min": 0.49,
+   "typ": 0.5,
+   "max": 0.51,
+   "cond": "FB",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "clock_kHz": {
+   "min": 1000.0,
+   "typ": 1200.0,
+   "max": 1400.0,
+   "cond": "",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "duty_max_pct": {
+   "min": 90.0,
+   "typ": 93.0,
+   "cond": "TA 85 C",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "on_time_min_ns": {
+   "typ": 65.0,
+   "cond": "minimum on pulse width",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "switch_low_side_mohm": {
+   "typ": 250.0,
+   "max": 400.0,
+   "cond": "VIN 3 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "isolation_switch_mohm": {
+   "typ": 2500.0,
+   "max": 4000.0,
+   "cond": "VO 5 V",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "diode_vf_V": {
+   "typ": 0.8,
+   "cond": "integrated power diode, 500 mA",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "current_limit_A": {
+   "min": 0.9,
+   "typ": 1.1,
+   "max": 1.5,
+   "cond": "switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications",
+   "type": "peak"
+  },
+  "overload_limit_mA": {
+   "min": 200.0,
+   "typ": 300.0,
+   "cond": "isolation switch",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "15 C hysteresis",
+   "src": "ds",
+   "loc": "p. 5 Specifications"
+  },
+  "theta_ja_K_W": {
+   "typ": 49.2,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_top_K_W": {
+   "typ": 63.3,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jb_K_W": {
+   "typ": 23.4,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jt_K_W": {
+   "typ": 1.1,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "psi_jb_K_W": {
+   "typ": 23.0,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  },
+  "theta_jc_K_W": {
+   "typ": 5.7,
+   "cond": "board not stated in the sheet",
+   "src": "ds",
+   "loc": "p. 4 Thermal Information"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "Fixed internal oscillator, 1.2 MHz typ; no setting pin",
+   "src": "ds",
+   "loc": "p. 5 oscillator frequency",
+   "method": "table",
+   "set_by": "fixed",
+   "check": "1200 kHz, V_IN 2.4 V, V_OUT 3.3 V: on time (1 - V_IN/V_OUT)/f = 227 ns without the switch and diode drops (computed)"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 0.5 V*(1 + R1/R2) (R1 from V_OUT to FB, R2 from FB to ground)",
+   "src": "ds",
+   "loc": "p. 3 FB pin: 0.5 V feedback regulation with a divider",
+   "check": "V_OUT 15 V with R2 10 kohm: R1 = 290 kohm (computed)"
+  },
+  "soft_start": {
+   "expr": "t_SS = C_SS*0.5 V/5 uA, C_SS from the soft-start pin to ground",
+   "src": "ds",
+   "loc": "p. 11 eq. 2",
+   "check": "10 nF: 1 ms (computed)",
+   "method": "text"
+  }
+ },
+ "gaps": [
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  },
+  {
+   "key": "model_values",
+   "reason": "the model of the product page was not read for this record"
+  }
+ ],
+ "package": {
+  "name": "WSON-10 (DSK0010A)",
+  "body_mm": [
+   2.5,
+   2.5,
+   0.8
+  ],
+  "pins": {
+   "1": "GND",
+   "2": "VIN",
+   "3": "CP2",
+   "4": "CP1",
+   "5": "EN",
+   "6": "SS",
+   "7": "FB",
+   "8": "OUT",
+   "9": "SW",
+   "10": "VO",
+   "11": "ground plane (exposed pad)"
+  },
+  "lands_mm": [
+   [
+    "1",
+    -1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "2",
+    -1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "3",
+    -1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "4",
+    -1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "5",
+    -1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "6",
+    1.15,
+    1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "7",
+    1.15,
+    0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "8",
+    1.15,
+    0.0,
+    0.6,
+    0.25
+   ],
+   [
+    "9",
+    1.15,
+    -0.5,
+    0.6,
+    0.25
+   ],
+   [
+    "10",
+    1.15,
+    -1.0,
+    0.6,
+    0.25
+   ],
+   [
+    "11",
+    0,
+    0,
+    1.2,
+    2
+   ]
+  ],
+  "src": "ds",
+  "loc": "p. 26 DSK0010A land pattern"
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "XL6008E1",
+ "manufacturer": "XLSEMI",
+ "class": "controller",
+ "status": "research record",
+ "summary": "XL6008E1: 3.6 to 32 V input, boost, SEPIC or inverting converter, 60 V 110 mohm switch with 3 A current limit, external Schottky, 400 kHz, current-mode control with internal compensation, TO-252-5L.",
+ "family": "XL6008",
+ "variants": [
+  {
+   "mpn": "XL6008E1",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/e531e7c4b3964895ad62cfc6ff69b523.pdf?productCode=C73012",
+   "revision": "Rev 1.2",
+   "retrieved": "2026-12-25",
+   "sha256": "b3cfae4a1f8b52964947d3066eff3d425569eec6ec3346c48913d293e462efa7",
+   "note": "copy of the maker's sheet kept by LCSC under C73012"
+  }
+ ],
+ "package": {
+  "name": "TO-252-5L",
+  "body_mm": [
+   6.6,
+   5.8,
+   2.4
+  ],
+  "lands_mm": [
+   [
+    1,
+    -2.54,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    2,
+    -1.27,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    3,
+    0.0,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    4,
+    1.27,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    5,
+    2.54,
+    4.5,
+    0.6,
+    2.0
+   ],
+   [
+    6,
+    0.0,
+    -2.7,
+    5.6,
+    5.6
+   ]
+  ],
+  "loc": "p. 8: nominal body without the tab, greatest height; \"Land Pattern Recommendation\": leads 2.0 x 0.6 at 1.27 pitch, tab 5.6 x 5.6, 7.2 between centres, 11.0 over all. Pins from p. 2, 6 is the tab",
+  "pins": {
+   "1": "GND",
+   "2": "EN",
+   "3": "SW",
+   "4": "VIN",
+   "5": "FB",
+   "6": "SW"
+  },
+  "src": "ds"
+ },
+ "params": {
+  "vin_abs_max_V": {
+   "min": -0.3,
+   "max": 36.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "sw_abs_max_V": {
+   "min": -0.3,
+   "max": 60.0,
+   "cond": "absolute maximum",
+   "src": "ds",
+   "loc": "p. 4 absolute maximum ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 50.0,
+   "cond": "free air, no heat sink",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating junction temperature, printed among the absolute maximum ratings",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "vin_V": {
+   "min": 3.6,
+   "max": 32.0,
+   "cond": "recommended operating range",
+   "src": "ds",
+   "loc": "p. 5 recommended operating conditions"
+  },
+  "reference_V": {
+   "min": 1.213,
+   "typ": 1.25,
+   "max": 1.287,
+   "cond": "VIN 12 to 16 V, 18 V output, 0.1 to 1 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "shutdown_uA": {
+   "typ": 70.0,
+   "max": 100.0,
+   "cond": "VEN 0",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "quiescent_uA": {
+   "typ": 2500.0,
+   "max": 5000.0,
+   "cond": "VEN 2 V, VFB at VIN",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "clock_kHz": {
+   "min": 320.0,
+   "typ": 400.0,
+   "max": 480.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "current_limit_A": {
+   "typ": 3.0,
+   "cond": "VFB 0",
+   "src": "ds",
+   "loc": "p. 5",
+   "type": "peak"
+  },
+  "switch_mohm": {
+   "typ": 110.0,
+   "max": 120.0,
+   "cond": "3 A",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_high_V": {
+   "typ": 1.4,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "en_low_V": {
+   "typ": 0.8,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  },
+  "duty_max_pct": {
+   "typ": 90.0,
+   "cond": "TA 25 C, VIN 12 V",
+   "src": "ds",
+   "loc": "p. 5"
+  }
+ },
+ "equations": {
+  "clock_setting": {
+   "expr": "f_SW = 400 kHz fixed",
+   "src": "ds",
+   "loc": "p. 5 switching frequency",
+   "check": "320 to 480 kHz.",
+   "set_by": "fixed"
+  },
+  "output_setting": {
+   "expr": "V_OUT = 1.25 V*(1 + R1/R2), R1 from VOUT to FB, R2 from FB to GND (the sheet numbers them the other way round)",
+   "src": "ds",
+   "loc": "p. 3",
+   "check": "computed: R1 47 kohm, R2 3.3 kohm: 19.05 V (47 kohm, 3.3 kohm: not in the text of the sheet, chosen for the check or read from a drawing)"
+  }
+ },
+ "gaps": [
+  {
+   "key": "on_time_min_ns",
+   "reason": "Not in the data sheet."
+  },
+  {
+   "key": "spice_model",
+   "reason": "The sheet and the listing offer no SPICE model."
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}

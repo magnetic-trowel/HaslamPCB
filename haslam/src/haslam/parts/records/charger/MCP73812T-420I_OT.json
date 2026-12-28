@@ -1,0 +1,388 @@
+{
+ "schema": "haslam.part/1",
+ "mpn": "MCP73812T-420I/OT",
+ "manufacturer": "Microchip",
+ "class": "charger",
+ "status": "research record",
+ "summary": "MCP73812T-420I/OT: 500 mA linear charger for one lithium cell, 4.2 V, charge enable input, no termination, no preconditioning, SOT-23-5.",
+ "family": "MCP73811, MCP73812",
+ "variants": [
+  {
+   "mpn": "MCP73812T-420I/OT",
+   "note": "this record"
+  }
+ ],
+ "sources": [
+  {
+   "id": "ds",
+   "kind": "datasheet",
+   "url": "https://datasheet.lcsc.com/datasheet/pdf/b7df21414f554bd7b4847b63acf5c443.pdf?productCode=C144308",
+   "revision": "DS22036B",
+   "retrieved": "2026-12-25",
+   "sha256": "1acfbc5a2b1e928e43db55e6a80ac0d0607b7f712c6c3a2ac64977274406a9c6",
+   "note": "copy of the maker's sheet kept by LCSC under C144308"
+  }
+ ],
+ "params": {
+  "vin_V": {
+   "min": 3.75,
+   "max": 6.0,
+   "cond": "recommended supply",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "vreg_V": {
+   "typ": 4.2,
+   "cond": "10 mA, supply 1 V above; tolerance 1 % from -5 to 55 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_max_A": {
+   "typ": 0.5,
+   "cond": "RPROG 2 k, the lowest allowed value; tolerance 10 %",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "prog_gain_V": {
+   "typ": 1000.0,
+   "cond": "charge current times RPROG",
+   "src": "ds",
+   "loc": "p. 10 electrical characteristics"
+  },
+  "rds_on_mohm": {
+   "typ": 400.0,
+   "cond": "VDD 3.75 V, 105 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "quiescent_uA": {
+   "typ": 1000.0,
+   "max": 1500.0,
+   "cond": "charging, without the charge current",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "battery_leakage_uA": {
+   "typ": 0.5,
+   "max": 2.0,
+   "cond": "out of the battery, VDD 100 mV below it",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "tj_max_C": {
+   "min": -40.0,
+   "max": 125.0,
+   "cond": "operating range",
+   "src": "ds",
+   "loc": "p. 4 ratings"
+  },
+  "theta_ja_K_W": {
+   "typ": 230.0,
+   "cond": "SOT-23-5, 4-layer JC51-7 board",
+   "src": "ds",
+   "loc": "p. 4 thermal characteristics"
+  },
+  "vin_abs_max_V": {
+   "max": 7.0,
+   "cond": "VDD",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_10k_A": {
+   "typ": 0.1,
+   "cond": "RPROG 10 k; tolerance 10 % from -5 to 55 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "icharge_2k_A": {
+   "typ": 0.5,
+   "cond": "RPROG 2 k; tolerance 10 % from -5 to 55 C",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "standby_uA": {
+   "typ": 50.0,
+   "max": 100.0,
+   "cond": "charge enable low",
+   "src": "ds",
+   "loc": "p. 3 electrical characteristics"
+  },
+  "en_high_V": {
+   "min": 2.0,
+   "cond": "charge enable",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "en_low_V": {
+   "max": 0.8,
+   "cond": "charge enable",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "rprog_kohm": {
+   "min": 2.0,
+   "max": 20.0,
+   "cond": "allowed range",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  },
+  "tsd_C": {
+   "typ": 150.0,
+   "cond": "hysteresis 10 K",
+   "src": "ds",
+   "loc": "p. 4 electrical characteristics"
+  }
+ },
+ "curves": {
+  "icharge_vs_tj": {
+   "x": "tj_C",
+   "y": "icharge_A",
+   "points": [
+    [
+     25.02,
+     0.5055
+    ],
+    [
+     76.9,
+     0.5076
+    ],
+    [
+     79.38,
+     0.5016
+    ],
+    [
+     81.26,
+     0.4912
+    ],
+    [
+     83.13,
+     0.477
+    ],
+    [
+     86.27,
+     0.4464
+    ],
+    [
+     92.51,
+     0.3737
+    ],
+    [
+     98.79,
+     0.2875
+    ],
+    [
+     101.9,
+     0.2419
+    ],
+    [
+     106.2,
+     0.1736
+    ],
+    [
+     107.5,
+     0.155
+    ],
+    [
+     110.0,
+     0.1223
+    ],
+    [
+     112.5,
+     0.09556
+    ],
+    [
+     114.4,
+     0.07812
+    ],
+    [
+     115.6,
+     0.06778
+    ],
+    [
+     117.5,
+     0.05389
+    ],
+    [
+     118.8,
+     0.04571
+    ],
+    [
+     120.0,
+     0.03859
+    ],
+    [
+     120.6,
+     0.03536
+    ],
+    [
+     121.8,
+     0.02968
+    ],
+    [
+     122.5,
+     0.02718
+    ],
+    [
+     123.1,
+     0.02505
+    ],
+    [
+     123.7,
+     0.02326
+    ],
+    [
+     124.4,
+     0.02148
+    ],
+    [
+     125.0,
+     0.02006
+    ],
+    [
+     126.2,
+     0.01756
+    ],
+    [
+     128.7,
+     0.01329
+    ],
+    [
+     130.0,
+     0.01151
+    ],
+    [
+     130.6,
+     0.01081
+    ],
+    [
+     131.2,
+     0.00972
+    ],
+    [
+     132.5,
+     0.008654
+    ],
+    [
+     133.8,
+     0.007958
+    ],
+    [
+     136.2,
+     0.007239
+    ],
+    [
+     137.5,
+     0.007239
+    ],
+    [
+     138.7,
+     0.006892
+    ],
+    [
+     140.0,
+     0.006173
+    ],
+    [
+     141.3,
+     0.005802
+    ],
+    [
+     142.6,
+     0.004735
+    ],
+    [
+     144.0,
+     0.00404
+    ],
+    [
+     146.6,
+     0.002602
+    ],
+    [
+     148.4,
+     0.001536
+    ],
+    [
+     149.0,
+     0.001188
+    ],
+    [
+     149.5,
+     0.0008168
+    ],
+    [
+     150.0,
+     0.0008168
+    ]
+   ],
+   "cond": "R_PROG 2 kohm, typical",
+   "src": "ds",
+   "loc": "p. 7 Fig. 2-14",
+   "method": "digitized",
+   "uncertainty": "2 % of the axis"
+  }
+ },
+ "equations": {
+  "charge_current": {
+   "expr": "I_CHARGE = 1000 V/R_PROG",
+   "src": "ds",
+   "loc": "p. 12 equation 5-1",
+   "method": "text",
+   "check": "R_PROG 2 kohm: 500 mA, as in the table"
+  }
+ },
+ "notes": [
+  "The charge does not end by itself: a controller has to take the enable input low."
+ ],
+ "package": {
+  "name": "SOT-23-5",
+  "body_mm": [
+   2.9,
+   1.55,
+   1.45
+  ],
+  "loc": "p. 15; body p. 16, middle of the limits and greatest height",
+  "pins": {
+   "1": "CE",
+   "2": "VSS",
+   "3": "VBAT",
+   "4": "VDD",
+   "5": "PROG"
+  },
+  "src": "ds"
+ },
+ "gaps": [
+  {
+   "key": "uvlo_rising_V",
+   "reason": "the part has no undervoltage lockout (p. 10); it starts with the supply 150 mV above the battery"
+  },
+  {
+   "key": "iprecharge_ratio",
+   "reason": "the part has no preconditioning (p. 10)"
+  },
+  {
+   "key": "vprecharge_V",
+   "reason": "the part has no preconditioning (p. 10)"
+  },
+  {
+   "key": "iterm_ratio",
+   "reason": "the charge does not end by itself (p. 10): the enable input ends it"
+  },
+  {
+   "key": "recharge_drop_V",
+   "reason": "the charge does not end by itself (p. 10)"
+  },
+  {
+   "key": "tj_reg_C",
+   "reason": "no single temperature: the current falls gradually, see icharge_vs_tj"
+  },
+  {
+   "key": "package.lands_mm",
+   "reason": "the package drawing gives no land pattern"
+  },
+  {
+   "key": "stock",
+   "reason": "not looked up: the distributor listings this library used before are not open to automated requests"
+  }
+ ]
+}
