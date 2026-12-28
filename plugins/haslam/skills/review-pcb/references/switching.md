@@ -70,6 +70,36 @@ one sensitivity case. Only list it if the circuit supports that hypothesis.
 Add a separate `receiver` and `di_dt_A_per_s` to the loop for magnetic
 pickup. Check shared impedance and the signed DC sense offset as applicable.
 
+### Check alternative bypass paths
+
+Version 0.6.1 reports possible commutation paths in the `--netlist`
+handoff. Use the schematic to check device roles, pin numbers and diode
+polarity. A named switch pin can also be a sense connection. For a bank
+of parallel capacitors, `bank_to_confirm` includes the printed values and
+both contacts. The short pad span is only a way to order questions.
+Actual sharing depends on bypass and mounting impedance over frequency.
+
+On a measured loop, `parallel_bypass` uses the identified two-terminal C
+footprints on the same two nets. A static sheet screen transfers a fraction
+`f` of the loop current at **both** pads. The resistance change in mΩ is
+`slope_mohm*f + quadratic_mohm*f*f`. This is one possible substitution
+at a time, at equal phase with the original. A missing result is unknown.
+Static sensitivity can identify where the choice matters. It cannot
+predict the AC split or establish a physically optimal fraction.
+
+To test a complete change of pulse path, add another entry to `loops`
+using the indicated `drive` and verified contact layers. For example,
+with a second capacitor in the opposite orientation, add
+`"other":{"drive":[["VIN","C2.2","U1.1"],["GND","U1.2","C2.1"]]}`.
+Add `"alternate_drives":["other"]` to the switching node. Repeat the same
+receiver and slew settings if applicable. The program solves the new AC
+distribution at the same operating points. Each drive is a separate
+scenario. The original remains the default. A single switched node adds
+`alternate_layout_W/SW/other` to the frontier using the same mean load
+and voltage edges. Never sum scenarios or average their losses to infer
+shared current. If the ranking depends on the chosen capacitor, report
+that dependence and request impedance data or a circuit solution.
+
 ## Decide what to try
 
 ```sh
@@ -83,12 +113,16 @@ haslam-review --report run.json --variant all
   Otherwise reinforce the constriction and its return together. Inspect
   where a proposed pour would displace another rail.
 - In version 0.6.1, read `contact_sensitivity` when present. Confirm
-  exposed pads, tabs and sense pins from the pinout. A negative
-  `slope_mohm` means a small transfer to that other pin would reduce
-  the leg's DC resistance cost. It is a local derivative per unit
-  fraction at zero. A whole-pin switch or a different AC drive
-  requires a new solve. Exclude sense-only pins. Check physical current
-  sharing and parallel capacitors before locking in the excitation.
+  exposed pads, tabs and sense pins from the pinout. A passive sheet
+  normally gives a nonpositive initial slope for another same-net pad.
+  It provides no evidence that the pad can substitute electrically.
+  Exclude sense-only pins. For a physically confirmed fraction `f`
+  transferred from the assumed pin to one other power pin, the change
+  in the isolated leg's DC resistance on this mesh is
+  `slope_mohm*f + quadratic_mohm*f*f` in mΩ. A missing term is unknown.
+  Never add these individual responses across multiple transfers.
+  Check simultaneous loads, pulse excitation and package constraints
+  separately. Confirm the split across parallel capacitors as well.
 - Inspect `via_sections` at the indicated mesh. Each section starts at
   the reported layer. Mean current is signed toward the next deeper
   layer. Pulse RMS covers only the retained harmonics. An unloaded
@@ -104,6 +138,13 @@ haslam-review --report run.json --variant all
   trials need explicit `observations`. Keep deliberate necks, RF, controlled
   impedance, reference and sensitive copper in `preserve_nets`. Naming an
   observation alone does not protect a net from other edit types.
+- In 0.6.1, inspect `branch-flare` when a wide pad feeds a narrow neck.
+  One candidate grows within the existing switch-node hull. A separate
+  width proposal can balance sheet loss against area-related charging.
+  For other editable rails, `transition_array` identifies added barrels
+  at loaded crossings. Compare a network that reserves via positions
+  before pouring with one that fits vias around existing copper.
+  Verify drill spacing, tenting and paste clearance in the editor.
 - Read `costs_uW` as a screen. Proposed changes use resistance and area
   ratios before refill. Include the unchanged board, a compact alternative
   and a contrasting branch treatment when available. Follow the

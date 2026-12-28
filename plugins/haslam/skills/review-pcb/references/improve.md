@@ -105,7 +105,15 @@ haslam-review --report run.json --actions --limit 3
 haslam-review --report run.json --variant ID
 ```
 
-A supplied idea appears first when it produces an edit. With automatic
+A supplied idea appears first when it produces an edit. In 0.6.1 the
+switching reviewer may also offer `corridors_from_edit`. This uses
+space from your projected widths, tracks or pours to extend the
+automatic proposal on editable power rails. Review the exact geometry.
+The original request can include via or switch-node changes that the
+combined trial omits. With three trials you can test the projection,
+an independent automatic choice and the combination together.
+
+With automatic
 proposals, try a joint trace, pour and access change, a compact or
 land-conscious option, or a simple width change. IDs reference separate
 children of one parent. Look for `compact_additions` before trying a switch

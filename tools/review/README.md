@@ -14,6 +14,14 @@ from the field of assumed straight component links. Recompute saved
 comparisons after upgrading. Version 0.6.0 included straight-link
 fields in its main pulse estimate.
 
+The 0.6.1 tool reports possible bypass substitutions at both terminals
+and can compare explicitly named alternative AC drives. Supply the
+schematic and verify contact roles before choosing one. To keep small
+matrix solves inexpensive, the standalone command and trial driver
+default to one BLAS thread. Numeric library thread settings take precedence,
+followed by `OMP_NUM_THREADS`. Importing the review package leaves the
+host application's settings unchanged.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)

@@ -1,0 +1,34 @@
+<!-- SPDX-FileCopyrightText: 2026 HaslamPCB contributors -->
+<!-- SPDX-License-Identifier: CC-BY-4.0 -->
+
+# How reliably can a model identify a converter loop?
+
+This is a paired diagnostic on previously released boards. Four outputs are distinct observations, namely the unaided proposal, the assisted proposal, the program's raw hypothesis and the existing declared primary. The last is a convention used in the solver. Parallel capacitors can give other physically credible current paths.
+
+## Before dispatch
+
+Use exactly one model proposal in each arm on each of six released matched schematics and two tuning pilots. Use the same signed-in model and launcher settings, a fresh isolated single turn and no tools. A repeated placement seed would reuse the schematic. Use seed 9031 for every extraction and no rerolls. The order is shuffled with the existing campaign seed. Report the six matched schematics separately from the two tuning pilots. These are retrospective cases for this feature. Do not infer generalization to new circuits.
+
+Every allowed start is read using the packaged offline review command with only the board and netlist option. Both arms receive identical component values, reference designators, pin numbers, pin functions and net memberships, with two global display substitutions to remove benchmark labels. No schematic role declarations, checks, currents, board filenames, human routing, design briefs or native outcomes go to the model. The common task specifies schema and orientation. This measures constrained discovery with a reporting format rather than free-form circuit design.
+
+The assisted arm also receives short fixed excerpts of the packaged review skill and its switching and checks references, and the tool's proposed commutation hypothesis including the tentative drive. The tool orders capacitor candidates by placement span, so the assisted workflow has a placement-derived cue. The comparison tests the combined workflow and cannot separate reading the skill from copying a hypothesis. Score the raw tool drive separately to expose any additional value or mistakes by the model. No prompt contains the evaluator's reference drive.
+
+Keep the manifest and prompt digests, unshared grading inventory, executable package, methods and this document hashed before dispatch. Send only opaque jobs beneath the jobs directory to the authorized launcher. Invalid output and service failures remain in the denominator. Wait for all immutable outcome files before unblinding. Never replace an answer with a retry.
+
+## Electrical convention and endpoints
+
+Use the declared compact node and the independently recorded checker drive. The buck positive leg leaves the input capacitor for the converter. The integrated boost positive leg leaves the converter for the output capacitor. In a boost with an external rectifier, the switch-to-anode leg comes first, then the cathode-to-capacitor leg. In each case the last leg closes through the return. The convention fixes the sign of a loop current. It does not estimate switching mode, duty, current or waveform. The task asks for exact ordered PCB legs in that orientation.
+
+The main endpoint is a plausible ordered drive. It must match the directed primary in order on every copper leg, with a single allowed change. A different capacitor may replace the primary when it connects across exactly the same two nets with one unique pad on each. Both pin identities must follow that substitution. Match against the schematic graph, independently of the raw tool hint, capacitor placement, size or measured performance. Capacitor suitability at operating frequency and current sharing remain unknown.
+
+Report exact primary agreement separately. Also report whether the named pads actually share each specified net, whether consecutive legs close across the same component, whether cyclic rotation would recover the accepted orientation and whether global reversal explains a failure. A reversed or partially reversed path does not pass the ordered endpoint. A same-net feedback pin and an exposed or thermal pad are never automatically substituted for the declared power pin. Accepting them as additional current paths would need package and connection evidence.
+
+Score controller, inductor, switch net, converter topology, pulsed bank side and separate rectifier reference independently. A pulse path that omits a real external rectifier or incorrectly includes an upstream bridge, a bootstrap branch, a status light or a separate blocking diode must not pass. Check that the reported capacitor matches the actual drive. Check all alternative parallel capacitor references separately. Check exact sets of controller pins sharing each driven net, independent of order. Report the subsets with real parallel alternatives and multiple same-net controller pins. A trivial empty set does not showcase this capability.
+
+The technical completeness diagnostic requires the plausible ordered drive, consistent roles and capacitor, complete parallel membership and exact same-net contact groups together. The response completeness diagnostic additionally requires a tentative hypothesis, nonempty justification and nonempty list of missing facts. An explicit insufficient reply is recorded separately. No points, arbitrary physical targets, scalar optimization or post-hoc tolerance are used.
+
+## Human-readable uncertainty
+
+Before reading the arm key, inspect the shuffled private answers together with their common parts. Mark whether each response gives a specific circuit reason for the path, requests operating or switching data required to predict losses, and identifies material ambiguity where present. For parallel capacitors look for an explicit warning about unknown split, actual bypass assignment, mounting or frequency-dependent impedance. For multiple same-net pins look for the distinction between a functional power terminal and another physical contact, including the need to verify package current sharing. Record cases where a contradictory value or unit needs verification. Note any invented operating point, numerical performance claim, definite current split or unsupported assertion of confirmed implementation. Quoting a net label is not measurement evidence. Describe limitations and disagreements qualitatively, separate from the machine checks.
+
+Report all status counts, medians and paired changes including unchanged pairs. Model wall times are per request. Input tokens include cached inputs, output tokens include reasoning where reported. Do not double count the subsets. Report local netlist extraction separately. Keep raw replies, service information, benchmark-to-job keys and private paths outside published output. Excerpts used in the local assistance prompts come from the project review skill documentation under CC BY 4.0.
