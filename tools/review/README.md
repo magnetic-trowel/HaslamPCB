@@ -7,6 +7,13 @@ coupling, return quality and DC loss. A compact decision includes the
 cost of preserving another objective. Loaded switch branches support
 optional width and path trials. The review runs locally without KiCad.
 
+Version 0.6.1 adds a [geometry check before editing](../../plugins/haslam/skills/review-pcb/references/improve.md#project-an-idea),
+saved-route receipts, concurrent width allocation and terminal checks
+after refill. Switching reports separate current imposed at the pads
+from the field of assumed straight component links. Recompute saved
+comparisons after upgrading. Version 0.6.0 included straight-link
+fields in its main pulse estimate.
+
 Version 0.5 adds per-branch current and loss guidance, clearance-aware copper
 edits, placement refinement and comparisons with a chosen starting board.
 For small signals sharing a return, [declare two sense pads](../../plugins/haslam/skills/review-pcb/references/checks.md)

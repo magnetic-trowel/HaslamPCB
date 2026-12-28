@@ -55,6 +55,7 @@ class SavedCopper:
     artwork: dict
     inputs: dict[str, str]
     teardrops: dict | None = None
+    reliefs: tuple | None = None
 
     def compared_to(self, previous):
         """Reused islands on an edited layer need a refill check, even across nets.
@@ -220,9 +221,13 @@ def read_saved_copper(path, *, with_board=False):
         if any(first(z, "keepout") is None for z in kids(fp, "zone")):
             warnings.append("footprint zone requires native check")
     sidecars = rule_inputs.fingerprints(path, validate=with_board)
+    reliefs = None
+    if with_board and not neutral:
+        from .spokes import capture
+        reliefs = capture(tree,sidecars)
     saved = SavedCopper(sha256(raw).hexdigest(), tuple(rows), tuple(warnings), artwork,
                         _fill_inputs(tree, sidecars, reader.cu),
-                        _teardrops(tree, reader, generated))
+                        _teardrops(tree, reader, generated), reliefs)
     if with_board:
         from haslam.board.kicad_file import from_tree
         rules = False if neutral else rule_inputs.checked(path, tree, sidecars)

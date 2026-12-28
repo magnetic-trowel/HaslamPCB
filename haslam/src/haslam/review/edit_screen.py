@@ -366,9 +366,11 @@ def preflight(snapshot, *, edit=None, before=None, loads=None, checks=None, inte
     board = dict(board_sha256=snapshot.saved.board_sha256, fill_inputs_sha256=digest(snapshot.saved.inputs))
     unavailable = sorted(n for n,v in snapshot.zones.items() if v-{"saved_unverified"})
     if before is not None:
+        from .spokes import changes, observe
         warnings = sorted(n for n,v in before.zones.items() if v-{"saved_unverified"})
         delta = connectivity_changes(before,snapshot,limit=limit)
         return dict(schema="haslam.review.terminals/1",**board,**delta,
+                    thermal_relief=changes(observe(snapshot),observe(before),limit=limit),
                     before_sha256=before.saved.board_sha256,
                     unresolved_fill=dict(before=warnings,after=unavailable))
     from .assist import intent

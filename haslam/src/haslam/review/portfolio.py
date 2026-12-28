@@ -234,11 +234,17 @@ def load(path, *, refine=False):
         records, identities = {}, {}
         baseline = spec["baseline"]
         fixed = protected(checks)
+        from .spokes import changes, observe
+        prior = None
         with quadratures():
             for key in dict.fromkeys([baseline,*files]):
                 snapshot=open_board(key)
                 report=assess(snapshot,loads,checks,pitch,spec.get("film"),request=request)
                 records[key]=record(report)
+                current = observe(snapshot)
+                records[key]["thermal_relief"] = changes(current,prior,limit=0)
+                if key==baseline:
+                    prior = current
                 if refine:
                     confirm(snapshot,report,records[key],loads,checks,pitch,spec.get("film"))
                 if key==baseline:

@@ -64,6 +64,33 @@ def _link(a, b, pitch):
     return np.c_[a+(np.arange(n)[:, None]+.5)*step, np.broadcast_to(step, (n, 3))]
 
 
+def contact_sensitivity(snapshot, net, source, sink, pad_v):
+    """Change in I²R per infinitesimal reassignment of a unit-current leg.
+
+    A voltage difference is the adjoint for a change to either endpoint.
+    An extra pad on the same net and package is a question about the
+    package model. Coincidence of net names never authorizes a pin swap.
+    """
+    from collections import Counter
+    multiplicity = Counter(key for key,_,_ in snapshot.pads[net])
+    rows = []
+    for footprint in snapshot.board.footprints:
+        contacts = {f"{footprint.ref}.{pad.number}" for pad in footprint.pads if pad.net==net}
+        for selected,sign in ((source,1.),(sink,-1.)):
+            if selected not in contacts:
+                continue
+            for pin in sorted(contacts-{source,sink}):
+                row = dict(terminal=selected,other=pin)
+                if multiplicity[pin]!=1 or pin not in pad_v:
+                    row["unavailable"] = "ambiguous or disconnected contact"
+                else:
+                    # At unit excitation dR = 2 dI^T V. Sign reverses
+                    # when redirecting current OUT of a sheet.
+                    row["dR_ohm_per_fraction"] = float(2*sign*(pad_v[pin]-pad_v[selected]).real)
+                rows.append(row)
+    return rows
+
+
 def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None):
     if not isinstance(legs, list) or not legs:
         raise ValueError("expected ordered [net, source pad, sink pad] legs")
@@ -104,6 +131,10 @@ def _loop(snapshot, legs, pitch, contact_layers=None, *, ac=False, passive=None)
                          sheet_ohm=response["sheet_power"],
                          mesh_sha256=response["mesh_sha256"],sample_count=response["sample_count"],
                          nodes=response["nodes"], fills=sorted(snapshot.zones.get(net, ()))))
+        if ac:
+            alternatives = contact_sensitivity(snapshot,net,a,b,response["pad_V"])
+            if alternatives:
+                rows[-1]["same_package_contacts"] = alternatives
     for i, (_, stop) in enumerate(contacts):
         j = (i+1) % len(contacts)
         start = contacts[j][0]

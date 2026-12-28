@@ -301,6 +301,10 @@ def interval(record, axis):
     are a sensitivity check, not a guarantee of numerical accuracy.
     """
     axes = record["samples"]
+    if axis=="linked_layout_W":
+        parts = ["probe_W",*(k for k in axes if k.startswith(("charge_W/","linked_pulse_W/")))]
+        if len(parts)==3 and all(k in axes for k in parts):
+            return [math.fsum(interval(record,k)[j] for k in parts) for j in (0,1)]
     if axis=="layout_W" or axis.startswith("switching_W/"):
         # The DC sheet and electrostatic meshes are independent. A
         # cancellation at the same refinement index is not convergence.
@@ -451,7 +455,9 @@ def _layout(samples):
         return float(f"{1e6*w:.6g}")
     if "layout_W" not in samples:
         return {}
-    return dict(layout_uW=micro(samples["layout_W"][-1]),
+    linked = (dict(linked_layout_uW=micro(samples["linked_layout_W"][-1]))
+              if "linked_layout_W" in samples else {})
+    return dict(layout_uW=micro(samples["layout_W"][-1]),**linked,
                 pulse_uW=micro(next(x[-1] for m,x in samples.items() if m.startswith("pulse_W/"))),
                 charge_uW=micro(next(x[-1] for m,x in samples.items() if m.startswith("charge_W/"))))
 
@@ -636,6 +642,8 @@ def decision(result, limit=0):
                    saved_uW=fine((base["samples"]["probe_W"][-1]-samples["probe_W"][-1])*1e6),
                    worst_mV=fine(samples["max_drop_V"][-1]*1e3),
                    loss=changes["probe_W"], drop=changes["max_drop_V"])
+        from .spokes import notice
+        notice(record,row,limit=limit)
         if "layout_W" in samples:
             row.update(**_layout(samples), layout=changes["layout_W"],
                        layout_saved_uW=fine((base["samples"]["layout_W"][-1]-samples["layout_W"][-1])*1e6))
@@ -743,6 +751,8 @@ def table(result, limit=0):
                                 probe_uW=rounded(values["probe_W"][-1]*1e6),
                                 worst_mV=rounded(values["max_drop_V"][-1]*1e3))
         row.update(_layout(values))
+        from .spokes import notice
+        notice(record,row)
         if "layout_W" in values:
             row["layout"] = direction(interval(record,"layout_W"),interval(base,"layout_W"))
             row["layout_range_uW"] = [rounded(v*1.e6) for v in interval(record,"layout_W")]
@@ -840,4 +850,6 @@ def compact(result, limit=5):
         out["conditional_nets"] = result["records"][key]["conditional_nets"]
         out["land_warnings"] = result["records"][key]["land_warnings"]
         out["lands_checked"] = result["records"][key]["lands_checked"]
+        from .spokes import notice
+        notice(result["records"][key],out,limit=limit)
     return out

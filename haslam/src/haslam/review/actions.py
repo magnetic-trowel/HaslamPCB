@@ -80,6 +80,8 @@ def compact(report, limit=5):
         out["lands"]=land_summary(report["lands"], limit)
         if "previous_lands" in report.get("change", {}):
             out["previous_lands"]=land_summary(report["change"]["previous_lands"], limit)
+    if "thermal_relief" in report:
+        out["thermal_relief"] = report["thermal_relief"]
     if "guide" in report:
         from .assist import brief
         out["guide"]=brief(report["guide"],detail=report["guide"]["detail"],limit=limit)
@@ -136,6 +138,8 @@ def next_step(report):
                step=s["next_experiment"], scope="Saved-board screen only. Confirm schematic and native checks.")
     _switching(report,out)
     _manufacturing(report, out)
+    from .spokes import notice
+    notice(report,out)
     if screening := report.get("assist",{}).get("preflight"):
         out["original_request"] = dict(
             conflict_count=screening["conflict_count"], advisory_count=screening["advisory_count"],

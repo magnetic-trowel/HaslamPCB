@@ -78,6 +78,10 @@ for a finding. Keep field arrays out of chat.
 If authorized to edit, let the program construct exact geometry.
 Use [the edit loop](references/improve.md) to stage a separate copy, test
 the suggested ID, project a custom idea or branch to a different topology.
+For a rough edit, start with `--edit idea.json --preflight` and the same
+loads, checks and intent. Resolve shared limits together. Check saved
+terminal groups with `--before original.kicad_pcb --preflight` after
+refill. Keep the staged route receipt to detect silent net reassignments.
 Already have another route for the same placement? Include that board
 with the optional host's `--candidate` and compare it in the same run.
 Keep the last clean board. Refill and verify native rules, zero opens,
@@ -101,7 +105,9 @@ Confirm the signal's role from its pads. Inspect `drive_mohm` for pulsed
 paths that DC loads barely exercise. A drive alone cannot predict pickup.
 Compare the actual coupled loops and shared return.
 On switchers, compare layout power, extra pulse loss and board charging
-on the refilled copies. Check clamped feedback displacement and magnetic
+on the refilled copies. Confirm which pins carry current, especially
+exposed pads. If the assumed fields of straight package connections
+change the ranking, report that sensitivity. Check clamped feedback displacement and magnetic
 pickup separately. A lower-loss choice may expose a sensitive input.
 Offer the alternative and its power cost. Verify actual waveforms and
 component models before making an efficiency claim.

@@ -394,6 +394,10 @@ def _main(argv=None, *, session=None):
     if args.lands or args.assist or args.edit:
         from .assist import lands
         report["lands"] = lands(board)
+    if old_board is not None or "lands" in report:
+        from .spokes import changes, observe
+        report["thermal_relief"] = changes(observe(board),
+                                          observe(old_board) if old_board is not None else None,limit=0)
     if args.copper:
         from .edits import propose
         if not loads:

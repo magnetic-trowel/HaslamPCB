@@ -18,7 +18,8 @@ from haslam.em.skin import delta
 SCHEMA = "haslam.review.switching/1"
 MODEL = ("Specified centered trapezoid in the ordered loop. Passive reduction of lateral currents, "
          "complex one-sided slab impedance with DC barrels. Includes induced currents in other "
-         "declared mean-probe sheets. Partial harmonics. "
+         "declared mean-probe sheets. Nominal drive at ideal electrodes. Partial harmonics. "
+         "straight_links uses a separate source field with straight contact links and radial pad flux. "
          "No package impedance, component current sharing, semiconductor loss or EMI sign-off. "
          "Hard-edge board charging assumes other conductors fixed. Only the operating case "
          "can be combined with matching mean probes.")
@@ -130,6 +131,8 @@ def pulse(legs, corner, thickness, model=None):
             effective += (scale-1.)*(value/rdc)
         parts.append(dict(net=leg["net"], source=leg["source"], sink=leg["sink"],
                           ac_W=weighted*step**2, dc_shape_W=leg["resistance_ohm"]*variance*step**2))
+        if leg.get("same_package_contacts"):
+            parts[-1]["same_package_contacts"] = leg["same_package_contacts"]
     diagnostics = {}
     induced = {}
     if model:
@@ -147,6 +150,12 @@ def pulse(legs, corner, thickness, model=None):
             for leg, extra in zip(parts, extras[:len(parts)], strict=True):
                 leg["redistribution_W"] = extra*step**2
                 leg["ac_W"] += leg["redistribution_W"]
+        if "straight_links" in model:
+            linked = dict(model)
+            linked.update(linked.pop("straight_links"))
+            other = pulse(legs,corner,thickness,linked)
+            diagnostics["straight_links"] = {k:other[k] for k in (
+                "pulse_W","via_ac_rms_A","carrier_nH","induced_W") if k in other}
     total = math.fsum(x["ac_W"] for x in parts)+math.fsum(induced.values())
     return dict(pulse_W=total, legs=parts, induced_W=induced, **diagnostics,
                 rms_ac_A=step*math.sqrt(variance), harmonics=len(energy),
@@ -174,7 +183,7 @@ def _sample(leg_set, node, spec, cap, thickness):
         if not all(math.isfinite(x) for x in data.values() if isinstance(x, float)):
             raise ValueError("unrepresentable switching result")
     picked = values[spec["operating"]]
-    return dict(pitch_mm=leg_set["pitch_mm"], capacitance=cap, corners=values,
+    return dict(pitch_mm=leg_set["pitch_mm"], capacitance=cap, corners=values,operating=spec["operating"],
                 node_pF=cap["pF"], **{k:picked[k] for k in ("pulse_W", "charge_W", "switching_W")})
 
 
@@ -234,6 +243,8 @@ def _axes(net, sample):
     for m in ("pulse_W", "charge_W", "switching_W"):
         yield m+"/"+net, sample[m]
     for name, v in sample["corners"].items():
+        if "straight_links" in v and name==sample["operating"]:
+            yield "linked_pulse_W/"+net, v["straight_links"]["pulse_W"]
         yield "corner_switching_W/"+_key(net,name), v["switching_W"]
         yield "displacement_A/"+_key(net,name), v["peak_displacement_A"]
 
@@ -257,6 +268,9 @@ def record(report, axes, issues):
         net = next(iter(nodes))
         axes["layout_W"] = [math.fsum([a, b]) for a, b in zip(
             axes["probe_W"], axes["switching_W/"+net], strict=True)]
+        if "linked_pulse_W/"+net in axes:
+            axes["linked_layout_W"] = list(map(math.fsum,zip(axes["probe_W"],axes["charge_W/"+net],
+                                                            axes["linked_pulse_W/"+net],strict=True)))
 
 
 def extend(snapshot, report, row, checks, readings):
@@ -271,10 +285,14 @@ def extend(snapshot, report, row, checks, readings):
         if net in row.get("switching_evidence",{}):
             row["switching_evidence"][net].update(_layout_case(sample,original["operating"]))
         for k, v in _axes(net, sample):
-            if k.startswith(("pulse_W/", "switching_W/", "corner_switching_W/")):
+            if k.startswith(("pulse_W/", "linked_pulse_W/", "switching_W/", "corner_switching_W/")):
                 axes[k].append(v)
     if "layout_W" in axes:
         axes["layout_W"].append(math.fsum([axes["probe_W"][-1], axes["switching_W/"+next(iter(nodes))][-1]]))
+    if "linked_layout_W" in axes:
+        net = next(iter(nodes))
+        axes["linked_layout_W"].append(math.fsum(axes[k][-1] for k in (
+            "probe_W","charge_W/"+net,"linked_pulse_W/"+net)))
     row["confirmation"]["electric"] = "Held at second panel mesh during third current solve."
 
 
@@ -292,7 +310,7 @@ def _leg(case):
 def _layout_case(reading,operating):
     """Keep switching-only sensitivities distinct from a whole operating case."""
     op = reading["corners"][operating]
-    return dict(operating=operating, pulse_leg_uW=_leg(op),
+    return dict(operating=operating, pulse_leg_uW=_leg(op),**_closure(op),
                 corner_switching_uW={name:float(f"{item['switching_W']*1.e6:.5g}")
                                      for name,item in reading["corners"].items()})
 
@@ -309,18 +327,48 @@ def _transitions(report, case, fine):
             key = net,x,y,l
             dc[key] = amps if key not in dc else None
     rows = []
+    linked = {(n,x,y,l):a for n,x,y,l,a in case.get("straight_links",{}).get("via_ac_rms_A",())}
     for n,x,y,l,a in edges:
         mean = dc.get((n,x,y,l))
         amplitude = math.hypot(mean,a) if mean is not None else a
+        scenario = linked.get((n,x,y,l))
         rows.append((amplitude,dict(net=n,xy_mm=[x,y],layer=l,
             mean_A=float(f"{mean:.5g}") if mean is not None else None,
+            straight_links_rms_A=float(f"{scenario:.5g}") if scenario is not None else None,
             pulse_rms_A=float(f"{a:.5g}"))))
     rows.sort(key=lambda r:-r[0])
     shown = rows if len(rows)<=4 else [*rows[:3],rows[-1]]
     return dict(via_sections=dict(count=len(rows),mesh="second" if fine else "first",
         examples=[entry for _,entry in shown],
         scope="Largest and smallest modeled sections by RMS. Signed mean toward increasing stack depth. "
-              "AC only over resolved harmonics of this drive. Missing mean unknown. Check actual paths."))
+              "Pulse and straight links are separate AC scenarios, resolved harmonics only. Missing mean unknown."))
+
+
+def _closure(case):
+    if "straight_links" not in case:
+        return {}
+    return dict(**_contacts(case),straight_links_pulse_uW=float(f"{case['straight_links']['pulse_W']*1.e6:.5g}"),
+                source_fields="Nominal at pads. Straight links add the field of assumed direct paths through parts. "
+                              "Compare separately. Package geometry unknown.")
+
+
+def _contacts(case):
+    rows = []
+    for leg in case["legs"]:
+        for opt in leg.get("same_package_contacts",()):
+            row = dict(net=leg["net"],assumed=opt["terminal"],also=opt["other"])
+            if "dR_ohm_per_fraction" in opt:
+                # Resistance derivative of the unit-current sheet response.
+                row["slope_mohm"] = float(f"{opt['dR_ohm_per_fraction']*1000:.5g}")
+            else:
+                row.update(unavailable=opt["unavailable"])
+            rows.append(row)
+    if not rows:
+        return {}
+    rows.sort(key=lambda r:-abs(r.get("slope_mohm",0.)))
+    return dict(contact_sensitivity=dict(count=len(rows),examples=rows[:3],
+        scope="Confirm tabs, exposed pads and any current split. Same-net pins may serve different purposes. "
+              "Slope is dR per fraction redirected at zero for the DC shape only. Rerun feasible drives separately."))
 
 
 def capture(report):
@@ -357,7 +405,7 @@ def alternatives(result):
     prefixes = ("node_pF/","coupled_pF/","coupled_tracking_pF/","tracking_pF/",
                 "area_mm2/","pulse_W/","magnetic_V/","mutual_nH/","drive_area_mm2/")
     for metric in result["axes"]:
-        if metric not in ("land_warnings","max_drop_V") and not metric.startswith(prefixes):
+        if metric not in ("land_warnings","max_drop_V","linked_layout_W") and not metric.startswith(prefixes):
             continue
         def price(name):
             obs = records[name]
@@ -381,7 +429,7 @@ def measured(result):
     axes = selected["samples"]
     deltas = {}
     for k in result["axes"]:
-        if k not in ("layout_W","probe_W") and not k.startswith(("pulse_W/","charge_W/")):
+        if k not in ("layout_W","probe_W","linked_layout_W") and not k.startswith(("pulse_W/","charge_W/")):
             continue
         sequences = base["samples"][k],axes[k]
         paired = [float(f"{(a-b)*1.e6:.5g}") for a,b in zip(*sequences)]
@@ -417,6 +465,7 @@ def brief(report):
                       costliest_pulse_leg=_leg(sample),
                       sensitivity_uW={k:uw(v["switching_W"]) for k,v in value["corners"].items()})
         fields["mesh"] = "second" if value is fine else "first"
+        fields.update(_closure(sample))
         fields.update(_transitions(report,sample,value is fine))
         if sample.get("induced_W"):
             fields["induced_uW"] = {k:uw(w) for k,w in sample["induced_W"].items()}

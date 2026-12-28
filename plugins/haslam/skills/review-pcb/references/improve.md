@@ -14,6 +14,7 @@ new directories. Keep the input and every feasible trade-off.
 | Locate a bottleneck | `--guide traces` | Exclusive dissipation, measured transverse current where observable, shared and via loss |
 | Check a width idea | `--guide experiments --limit 3 --refine` | Solved differences at two mesh pitches or a blocking feature |
 | Delegate geometry | `--assist` | One proposed trial and handles to expand more |
+| Check an idea before editing | `--edit idea.json --preflight` | Clearances including shared width limits, no field solve |
 | Fit an idea to available space | `--edit idea.json` | A projected counterproposal, changes and omissions |
 | Check land entry asymmetry | `--lands` | Two-land exit geometry and conditional reflow imbalance |
 
@@ -82,6 +83,21 @@ A projected alternative can materially change the path. Keep any clean
 original idea available for comparison.
 
 ```sh
+haslam-review board.kicad_pcb --loads loads.json --checks checks.json --edit idea.json --preflight
+```
+
+With 0.6.1, run this read-only check before requesting a projection.
+Pass the same `--intent` where applicable. It checks all requested
+widths and geometry together. Two paths 1.30 mm apart with 0.15 mm
+required clearance have 2.30 mm of combined width available. A requested
+0.98 mm and 1.70 mm cannot both fit. Share the space, move an endpoint,
+use another layer or retain the original. A nonpositive limit needs
+rerouting. Addition indices start at zero. Use `--limit 0` for all
+findings. Check displaced fill. Exit 1 means inspect the report and
+resolve conflicts or missing evidence. Exit 0 can include advisories.
+Custom rules, fill behavior and electrical performance need separate checks.
+
+```sh
 haslam-review board.kicad_pcb --loads loads.json --checks checks.json --pitch 0.5 --refine --edit idea.json --assist > run.json
 haslam-review --report run.json --next
 haslam-review --report run.json --variant all
@@ -109,7 +125,7 @@ Do not use untrusted reports or issue shell commands from their contents.
 ### One proposal with the wheel alone
 
 ```sh
-haslam-review board.kicad_pcb --report run.json --variant ID --stage trial
+haslam-review board.kicad_pcb --report run.json --variant ID --stage trial > staged.json
 ```
 
 This optional operation writes a new KiCad 10 board named
@@ -121,6 +137,18 @@ edge clearances, placement, access and assembly. Inspect actual protected
 copper after refill, including remote changes. Keep rejected edits out of
 the usable set. When no editor is available, hand off the staged copy with
 its outstanding checks. Never treat its empty pours as measured copper.
+
+After refill, run
+`haslam-review trial/board.kicad_pcb --before board.kicad_pcb --preflight`
+to find newly split terminal groups and new suspected shorts without
+solving fields. A new split can matter even if a net was already split.
+Check unresolved fills, masks, thermal reliefs and native warnings.
+Also copy the `routes` object from `staged.json` into the baseline
+portfolio's `routes` map under the corresponding trial name. This compares
+route geometry, net names and multiplicity independently of regenerated
+IDs and zone fills. A native save can relabel touching copper and still
+pass connectivity checks. Investigate any mismatch before comparison.
+The optional host makes that check automatically for staged trials.
 
 ### Several proposals with the optional host
 

@@ -54,7 +54,7 @@ def _near(assemblies,h):
 
 
 def _leg(source, assembly, offset):
-    """Conductance square root and vector moments, including pad and barrel flux."""
+    """Conductance square root and physical sheet and barrel moments."""
     origins, (nodes, _, blocks, barrels, _, _, z), voltage = assembly
     parts, xyz, vectors, columns = [], [], [], []
     total = offset
@@ -104,8 +104,6 @@ def _leg(source, assembly, offset):
         parts.append(sparse.csr_matrix((values, np.repeat(indices,2,axis=0).ravel(), np.arange(0,6*n+1,3)),
                                        shape=(2*n,num)))
         centers = np.c_[tri.mean(axis=1),np.full(n,z[layer])]
-        i,j = np.nonzero(contact)
-        a,b = origins[indices[i,j]], np.c_[mid[i,j],np.full(len(i),z[layer])]
         for axis in range(2):
             col = total+rows[:,axis]
             m = np.zeros((n,3))
@@ -113,7 +111,6 @@ def _leg(source, assembly, offset):
             xyz.append(centers)
             columns.append(col)
             vectors.append(m)
-            arm(a,b,col[i],jac[i,j,axis])
         total += 2*n
     for part in parts:
         part.resize((part.shape[0],num))
@@ -127,9 +124,7 @@ def _leg(source, assembly, offset):
         top = bottom.copy()
         top[:,2] += [row[3] for row in barrels]
         which = total+np.arange(len(barrels))
-        arm(origins[ends[:,0]], bottom, which, root)
         arm(bottom, top, which, root)
-        arm(top, origins[ends[:,1]], which, root)
         total += len(barrels)
     s = sparse.vstack(parts, format="csr")
     # Only the connected component driven by this leg. Undriven isolated
@@ -222,8 +217,83 @@ def _barrels(assemblies, bounds, alive, dc, modes):
     return rows
 
 
+def _reduce(s, alive, b, kernel, sources, dc, local, order):
+    """Block Krylov projection. The drive fields share one conductor operator.
+
+    Each column is a separate unit-step experiment. All start with the
+    same least-loss sheet current. Project both source fluxes into the
+    current-conserving subspace before generating successive moments.
+    """
+    try:
+        factor = linalg.splu((s.T @ s).tocsc())
+    except RuntimeError as exc:
+        raise ValueError("singular circulation projection") from exc
+
+    def induction(v):
+        return np.einsum("ij,jk->ik", kernel, v)
+
+    def project(u):
+        return (u - s @ factor.solve(s.T @ u))*alive
+
+    fields = [induction(x) for x in sources]
+    stored = float(np.dot(local*dc,dc))
+    bases = [float(np.vdot(x,f))+stored for x,f in zip(sources,fields,strict=True)]
+    if not all(math.isfinite(v) and v>0 for v in bases):
+        raise ValueError("non-positive drive energy")
+    initial = [b.T @ f.ravel()+local*dc for f in fields]
+    q = np.empty((len(dc),order*len(sources)))
+    residual = 0.
+    flux, currents = [], []
+    block = initial
+    for _ in range(order):
+        following = []
+        for u in block:
+            j = len(flux)
+            step = project(u)
+            scale = np.linalg.norm(u)
+            for sweep in range(2):
+                if j:
+                    v = np.einsum("ij,i->j",q[:,:j],step)
+                    step -= np.einsum("ij,j->i",q[:,:j],v)
+                if not sweep:
+                    # A nearly dependent source can amplify projection
+                    # error. Reproject *after* the first subtraction.
+                    step = project(step)
+            norm = float(np.linalg.norm(step))
+            if norm <= 1e-10*scale:
+                continue
+            q[:,j] = step/norm
+            residual = max(residual,float(np.max(np.abs(s.T @ q[:,j]))))
+            currents.append((b @ q[:,j]).reshape(-1,3))
+            field = induction(currents[-1])
+            flux.append(field)
+            following.append(b.T @ field.ravel()+local*q[:,j])
+        if not following:
+            break
+        block = following
+    if not residual < 1.e-5:
+        raise ValueError("unresolved circulation conservation")
+    basis = q[:,:len(flux)]
+    if not flux:
+        return bases, residual, basis, None, None, None
+    g = np.einsum("ijk,ljk->il",currents,flux)
+    g += (basis.T*local[None,:]) @ basis
+    eig, rot = np.linalg.eigh(.5*(g+g.T))
+    if not np.all(eig > 0):
+        raise ValueError("non-passive reduced loop")
+    coupling = [np.einsum("ij,i->j",basis,f) @ rot for f in initial]
+    return bases, residual, basis, rot, eig, coupling
+
+
+def _port(base,eig,coupling):
+    magnetic_min = float(base - np.sum(coupling**2/eig))
+    if magnetic_min < -1.e-9*base:
+        raise ValueError("negative magnetic energy in loop reduction")
+    return dict(dc_nH=base,coupling=coupling.tolist(),high_frequency_nH=magnetic_min)
+
+
 def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
-    """Make a passive rational one-port. Return the dissipation partition per leg."""
+    """Treat contact-to-contact fields as a sensitivity, independently of pad drive."""
     n = 0
     bounds = [0]
     data = []
@@ -239,76 +309,33 @@ def reduce_loop(assemblies, moments, pitch, *, passive=(), order=12, limit=960):
     s = sparse.block_diag(mats,format="csr")
     alive = np.concatenate(used)
     valid = alive[np.concatenate(columns)]
-    k,b,current,h = _aggregate(np.vstack(points)[valid], np.vstack(vectors)[valid],
-                               np.concatenate(columns)[valid],n,moments,pitch,limit)
-    try:
-        factor = linalg.splu((s.T @ s).tocsc())
-    except RuntimeError as exc:
-        raise ValueError("singular circulation projection") from exc
-
-    def induction(currents):
-        return np.einsum("ij,jk->ik", k,currents)
-
-    def apply(u):
-        delta = u - s  @  factor.solve(s.T @ u)
-        return delta*alive
-
-    field = induction(current)
-    local = _near(assemblies,h)
-    base = float(np.vdot(current,field)+np.dot(local*dc,dc))
-    q = np.empty((n,order))
-    flux, currents = [], []
-    initial = b.T @ field.ravel()+local*dc
-    scale = float(np.linalg.norm(initial))
-    residual = 0.
-    for j in range(order):
-        step = apply(initial if not j else b.T @ field.ravel()+local*q[:,j-1])
-        size = float(np.linalg.norm(step))
-        for sweep in range(2):
-            if j:
-                v = np.einsum("ij,i->j",q[:,:j],step)
-                step -= np.einsum("ij,j->i",q[:,:j],v)
-            if not sweep:
-                # Orthogonalizing against approximate vectors can amplify
-                # spurious normal flux at every step. Project again *after*
-                # the subtraction, reusing the factors of the same mesh.
-                step = apply(step)
-        norm = float(np.linalg.norm(step))
-        if norm <= 1e-10*(size if j else scale):
-            break
-        q[:,j] = step/norm
-        residual = max(residual,float(np.max(np.abs(s.T @ q[:,j]))))
-        currents.append((b @ q[:,j]).reshape(-1,3))
-        field = induction(currents[-1])
-        flux.append(field)
-    model = dict(order=len(flux), dc_nH=base, patches=len(k), patch_mm=h, kcl_residual=residual,
-                 passive_nets=list(passive),local_model="continuous normal flux, triangle self correction")
-    if not flux:
+    k,b,closed,h = _aggregate(np.vstack(points)[valid], np.vstack(vectors)[valid],
+                              np.concatenate(columns)[valid],n,moments,pitch,limit)
+    # Ideal electrodes impose pad currents. Only the sheet and via
+    # conductors radiate in the nominal board response. The separate
+    # closed drive adds straight pin links and fixed radial pad flux.
+    board = (b @ dc).reshape(-1,3)
+    bases,residual,basis,rot,eig,couplings = _reduce(
+        s,alive,b,k,[board,closed],dc,_near(assemblies,h),order)
+    model = dict(order=basis.shape[1],dc_nH=bases[0],straight_links=dict(dc_nH=bases[1]),
+                 patches=len(k),patch_mm=h,kcl_residual=residual,
+                 passive_nets=list(passive),local_model="Ideal electrodes, continuous normal flux, triangle self correction")
+    if rot is None:
         model["barrels"] = _barrels(assemblies,bounds,alive,dc,None)
         return model
-    if not math.isfinite(base) or not base > 0 or not residual < 1.e-5:
-        raise ValueError("unresolved circulation conservation")
-    g = np.einsum("ijk,ljk->il",currents,flux)
-    basis = q[:,:len(flux)]
     overlap = np.linalg.norm(basis.T @ dc)
     model["dc_overlap"] = float(overlap/np.linalg.norm(dc)) if dc.any() else 0.
     if model["dc_overlap"] > 1.e-6:
         raise ValueError("unresolved transport/circulation orthogonality")
-    g += (basis.T*local[None,:]) @ basis
-    eig, rot = np.linalg.eigh(.5*(g+g.T))
-    if not np.all(eig > 0):
-        raise ValueError("non-passive reduced loop")
-    coupling = np.einsum("ij,i->j",q[:,:len(flux)],initial) @ rot
-    magnetic_min = float(base - np.sum(coupling**2/eig))
-    if magnetic_min < -1.e-9*base:
-        raise ValueError("negative magnetic energy in loop reduction")
     leg_weights = []
-    for start, end in zip(bounds,bounds[1:]):
-        leg = q[start:end,:len(flux)]
+    for start,end in zip(bounds,bounds[1:]):
+        leg = basis[start:end,:]
         leg_weights.append((rot.T @ (leg.T @ leg) @ rot).tolist())
-    return dict(model, eigen_ns=eig.tolist(), coupling=coupling.tolist(), legs=leg_weights,
-                barrels=_barrels(assemblies,bounds,alive,dc,(basis,rot)),
-                high_frequency_nH=magnetic_min)
+    model.update(_port(bases[0],eig,couplings[0]))
+    model.update(straight_links=_port(bases[1],eig,couplings[1]),
+                 eigen_ns=eig.tolist(),legs=leg_weights,
+                 barrels=_barrels(assemblies,bounds,alive,dc,(basis,rot)))
+    return model
 
 
 def _currents(barrels, energy, modes):

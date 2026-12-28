@@ -74,6 +74,7 @@ def smoke(root, cli):
     loads = save("loads.json", LOADS)
     checks = save("checks.json", CHECKS)
     idea = save("idea.json", {"tracks": {VIN_ID: .4}})
+    assert not run(board, "--loads", loads, "--checks", checks, "--edit", idea, "--preflight")["conflict_count"]
     report = run(board, "--loads", loads, "--checks", checks, "--pitch", ".25",
                  "--refine", "--edit", idea, "--assist")
     saved = save("run.json", report)
@@ -96,7 +97,9 @@ def smoke(root, cli):
     for suffix in (".kicad_pro", ".kicad_dru"):
         assert changed.with_suffix(suffix).read_bytes() == original[board.with_suffix(suffix)]
     spec = save("portfolio.json", dict(baseline="input", loads=LOADS, checks=CHECKS, pitch_mm=.25,
-                boards={"input": board.name, "trial": changed.relative_to(root).as_posix()}))
+                boards={"input": board.name, "trial": changed.relative_to(root).as_posix()},
+                routes={"trial":receipt["routes"]}))
+    assert not run(changed,"--before",board,"--preflight")["count"]
     comparison = run("--portfolio", spec, "--actions")
     loss = comparison["primary"]["probe_W"]
     assert comparison["recommended"] == "trial" and max(loss["after"]) < min(loss["before"])
@@ -121,6 +124,7 @@ def smoke(root, cli):
     choice = run("--portfolio", switched, "--next")
     assert choice["recommended"] == "trial"
     assert choice["switching"]["paired"]["layout_W"]["change"] == "lower"
+    assert "linked_layout_W" in choice["switching"]["paired"]
     assert choice["switching"]["saved"]["VIN"]["pulse_leg_uW"][-1] > 0
 
     draft = root / "draft.kicad_pcb"

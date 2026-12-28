@@ -82,6 +82,19 @@ haslam-review --report run.json --variant all
   capacitor is far from its pins, try a placement change and reroute.
   Otherwise reinforce the constriction and its return together. Inspect
   where a proposed pour would displace another rail.
+- In version 0.6.1, read `contact_sensitivity` when present. Confirm
+  exposed pads, tabs and sense pins from the pinout. A negative
+  `slope_mohm` means a small transfer to that other pin would reduce
+  the leg's DC resistance cost. It is a local derivative per unit
+  fraction at zero. A whole-pin switch or a different AC drive
+  requires a new solve. Exclude sense-only pins. Check physical current
+  sharing and parallel capacitors before locking in the excitation.
+- Inspect `via_sections` at the indicated mesh. Each section starts at
+  the reported layer. Mean current is signed toward the next deeper
+  layer. Pulse RMS covers only the retained harmonics. An unloaded
+  conductor can still carry induced currents. A missing mean is unknown.
+  Treat these as investigation locations. Mesh and package assumptions
+  can materially change local sharing even when net power is similar.
 - With permission, add `"explore_width":true` inside the selected node for
   trials that widen a loaded switch branch. Add `"explore_path":true`
   for a replacement path on a supported two-terminal branch.
@@ -105,6 +118,14 @@ haslam-review --report run.json --variant all
   numerical sensitivity. Overlap leaves direction unresolved. Read
   `switching.alternatives` for the cost of protecting another axis and
   `--summary --limit 0` for all choices. Keep unresolved options.
+- The 0.6.1 nominal AC solve uses current imposed at ideal pad contacts.
+  `linked_layout_W` replaces its pulse term with a separate source field
+  including direct pin-to-pin paths and idealized pad spreading.
+  `straight_links_pulse_uW` and `straight_links_rms_A` show that case on
+  the chosen copy. Never sum these scenarios. A ranking reversal calls
+  for actual package paths or a check with the complete circuit. Neither
+  assumption bounds the result. The separate magnetic pickup screen
+  still needs a closed loop and uses the declared links.
 - Check `clamped_uA` and the closest or facing copper in `witness`. The
   largest displacement is a location to investigate. Actual disturbance
   depends on impedance, timing, magnetic coupling and the return. Try an
