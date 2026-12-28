@@ -4,6 +4,7 @@
 import itertools
 import math
 import random
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -368,3 +369,17 @@ def test_a_width_that_still_fails_names_net_place_and_what_was_tried(tmp_path, m
     assert r["rated"]["SW"]["widened_mm"] == 3 and len(r["lines"]) == 1
     for s in ("SW: still fails", "1 A", "routed 0.35 mm, needs 0.5 mm", "(4.00, 0.00) F.Cu", "0.2 mm from track of ADC_IN"):
         assert s in r["lines"][0]
+
+
+def test_ground_keeps_no_crosstalk_gap_from_a_switch_node_or_an_ordinary_signal():
+    me = SimpleNamespace(o=pc.DEFAULTS, power={"VIN"}, ground={"GND"}, switch={"SW"}, victims={"FB"}, paired={"D+", "D-"}, antenna_fps={"ANT"},
+                         h={"F.Cu": 0.2}, sp=SimpleNamespace(need=lambda *a: 0.2))
+
+    def gap(own, net, fp=None, kind="track"):
+        it = SimpleNamespace(kind=kind, net=net, fp=fp, width=0.25)
+        return pc.PowerCopper._extra(me, it, "F.Cu", "F.Cu", own)
+    for net in ("SW", "DRV"):
+        assert gap("GND", net) is None and gap("VIN", net) > 0.2
+    for net in ("FB", "D+"):
+        assert gap("GND", net) == gap("VIN", net) > 0.2
+    assert gap("GND", "", "ANT", "pad") == pc.DEFAULTS["antenna_gap"]

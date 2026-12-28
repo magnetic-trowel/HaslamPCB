@@ -931,6 +931,7 @@ class PowerCopper:
         from .stage_fill import HeldFill
         self.core = HeldFill(self.sp, fills, core=True)
         self.power, self.ground, self.switch, self.victims = classify(brief, self.board.nets)
+        self.paired = {d[k] for d in brief.get("diff_pairs") or [] for k in ("p", "n") if d.get(k)}
         self.antenna_fps = {s.get("part") for s in brief.get("structures") or [] if s.get("kind") == "antenna"}
         cu = self.sp.cu
         z = self.sp.z
@@ -1235,15 +1236,19 @@ class PowerCopper:
         return float(i) ** 2 * (MAT.RHO_CU_OHM_MM / MAT.CU_1OZ_MM) / max(t.width * max(cap, t.width), 1e-9)
 
     # ---------------------------------------------------------------- spacing
-    def _extra(self, it, layer, own_layer):
-        """Extra spacing (mm, edge to edge) grown power copper keeps from item `it`, None when the
-        board's clearance is all (same group, or not a signal)."""
+    def _extra(self, it, layer, own_layer, own=None):
+        """Extra spacing (mm, edge to edge) grown power copper of net `own` keeps from item `it`, None when the
+        board's clearance is all: the same group, not a signal, or a ground beside a switch node or an ordinary signal.
+        Ground is the reference their charge and current return to, no aggressor and no victim. Beside the nets
+        whose impedance or quiet it can still change (victims: clocks, fast, analog and RF nets; pairs) it keeps the gap."""
         net = it.net or ""
         if it.kind not in ("track", "via", "pad"):
             return None
         if it.kind == "pad" and it.fp in self.antenna_fps:
             return self.o["antenna_gap"]
         if not net or net in self.power or net in self.ground:
+            return None
+        if own in self.ground and net not in self.victims and net not in self.paired:
             return None
         if net in self.switch:
             return self.o["victim_gap_max"]
@@ -1293,7 +1298,7 @@ class PowerCopper:
                     continue
                 if it.net == net and it.kind in ("track", "via", "pad"):
                     continue                # own copper (a switch node's own pads are no victim of it)
-                ex = self._extra(it, l, layer)
+                ex = self._extra(it, l, layer, net)
                 floor = None
                 if l == layer:
                     nd = self.sp.need(it, net, "track", layer)
