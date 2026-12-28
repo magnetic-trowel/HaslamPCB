@@ -39,6 +39,7 @@ def test_cold_layout_cannot_hide_errors_or_overlaps(monkeypatch):
     final = dict(types={"clearance": 16}, overlaps=[], unconnected=0)
     monkeypatch.setattr(restart, "drc", lambda *_: final)
     monkeypatch.setattr(restart, "outside", lambda _: 0)
+    monkeypatch.setattr(restart, "burnt", lambda *_: 0)
     def rank(absolute):
         b = restart.input_allowance(cold, absolute)
         return restart.judge(None, None, b.get("types", {}), 1, True, b.get("overlaps", ()))
@@ -46,6 +47,8 @@ def test_cold_layout_cannot_hide_errors_or_overlaps(monkeypatch):
     assert rank(True) == (0, 1, 0, 16, 0)
     final["overlaps"] = cold["overlaps"]
     assert rank(True) == (1, 1, 0, 16, 1)
+    monkeypatch.setattr(restart, "burnt", lambda *_: 2)
+    assert rank(True) == (1, 1, 2, 16, 1)          # a burnt connection is an open one here too
 
 
 def test_errors_by_type_drops_other_severities_and_library_checks():
