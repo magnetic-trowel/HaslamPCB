@@ -87,6 +87,42 @@ def test_comparison_keeps_tradeoff_and_signed_measurements(tmp_path,capsys):
     assert r["recommended"]=="old" and decision(r)["primary"]["sense"][0]["after_uV"]<0
     assert all(v>0 for v in r["records"]["old"]["samples"][axis])
     assert all(v<0 for v in r["records"]["old"]["signed"][axis])
+    assert max(decision(r)["primary"]["sense"][0]["signed_range_uV"])<0
+
+
+def test_sense_cost_and_direct_sibling_comparison(tmp_path, capsys):
+    from copy import deepcopy
+    from haslam.review.trade import rank
+    measured = read(capsys,campaign(tmp_path,baseline="old")+["--refine"])
+    rows = measured["records"]
+    rows["mid"] = deepcopy(rows["new"])
+    axis = "sense_V/reference"
+    def set_offset(k, amounts):
+        rows[k]["samples"][axis] = [u*1e-6 for u in amounts]
+        rows[k]["signed"][axis] = [-u*1e-6 for u in amounts]
+    for m in ("probe_W","max_drop_V","loss_W/V","drop_V/V"):
+        rows["mid"]["samples"][m]=[(a+b)/2 for a,b in
+                zip(rows["old"]["samples"][m],rows["new"]["samples"][m],strict=True)]
+    set_offset("old",[4,4,4])
+    set_offset("new",[7,8,9])
+    set_offset("mid",[1,2,3])
+    result = rank(rows,"old")
+    assert result["recommended"]=="new"
+    card=decision(result)
+    other=card["alternative"]
+    assert other["choice"]=="mid" and other["avoids"]==[axis]
+    assert other["sense"][0]["signed_range_uV"]==[-3,-1]
+    assert other["sense"][0]["magnitude_vs_primary"]=="lower"
+    set_offset("mid",[3,4,5])
+    assert "alternative" not in decision(rank(rows,"old"))
+    # The finest offsets differ. The entire observed range still overlaps.
+    for k,row in rows.items():
+        row.update(land_warnings=["L1"] if k=="new" else [],lands_checked=1)
+        row["samples"]["land_warnings"]=[len(row["land_warnings"])]
+    set_offset("old",[20,22,21])
+    set_offset("mid",[8.5,10,11])
+    card=decision(rank(rows,"old"))
+    assert card["alternative"]["sense"][0]["magnitude_vs_primary"]=="overlap"
 
 
 def test_explicit_frontier_and_before(tmp_path,capsys):

@@ -6,6 +6,7 @@ an edit against defaults substituted for a damaged or rejected file.
 """
 from hashlib import sha256
 import math
+import re
 from threading import Lock
 
 from .summary import parse_json
@@ -96,11 +97,15 @@ def checked(path, tree, original):
     from haslam.board.kicad_file import read_rules
     try:
         with _rule_read:
-            rules = read_rules(path, tree)
+            rules = read_rules(path, tree, warn_rejection=False)
     except (OSError, TypeError, ValueError, AttributeError, IndexError, OverflowError) as exc:
         raise RuleInputError(".kicad_pro / .kicad_dru", "could not load rules") from exc
     if rules.dru_rejected:
-        raise RuleInputError(".kicad_dru", "rejected by the static rule check")
+        # Report the location without copying arbitrary rule text, paths
+        # or a second (fallback) instruction into the editor's response.
+        match = re.search(r":(\d+):(\d+): error:", rules.dru_rejected)
+        location = f" at line {match[1]}, column {match[2]}" if match else ""
+        raise RuleInputError(".kicad_dru", "rejected by the static rule check"+location)
     current = fingerprints(path)
     for ext in original.keys() | current.keys():
         if original.get(ext) != current.get(ext):

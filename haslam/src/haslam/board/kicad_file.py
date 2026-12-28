@@ -951,7 +951,7 @@ _RULE_FIELDS = dict(clearance="min_clearance", track_min="min_track_width", via_
                     max_error="max_error")
 
 
-def read_rules(pcb_path, tree=None):
+def read_rules(pcb_path, tree=None, *, warn_rejection=True):
     """Rules from the sibling .kicad_pro (KiCad 6+) and .kicad_dru; legacy KiCad 5
     setup and net_class blocks in the board as a fallback; KiCad's defaults otherwise."""
     pcb_path = Path(pcb_path)
@@ -1014,10 +1014,10 @@ def read_rules(pcb_path, tree=None):
         # board rules only (drc-rule-language-reference.md): place against what it checks
         from .dru_check import rejection
         r.dru_rejected = rejection(dru, pcb_path) or ""
-        if r.dru_rejected:
+        if r.dru_rejected and warn_rejection:
             print(f"warning: KiCad drops this rules file ({r.dru_rejected}); using net-class and board "
                   f"rules only, as KiCad's DRC will", file=sys.stderr, flush=True)
-        else:
+        elif not r.dru_rejected:
             try:
                 r.custom = read_dru(dru)
                 r.source = (r.source + " + " if r.source else "") + dru.name

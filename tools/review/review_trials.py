@@ -139,7 +139,8 @@ def select(report, ids, count):
     return options[:count]
 
 
-def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W", exe=None, timeout=300, jobs=1):
+def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W", exe=None, timeout=300, jobs=1,
+        candidate=None):
     if type(jobs) is not int or jobs<1:
         raise ValueError("provide a positive number of native jobs")
     if board.suffix!=".kicad_pcb":
@@ -179,6 +180,14 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
     protected = policy["preserve_nets"]
     old = assembly(source,protected)
     original = _files(board)
+    if sha256(original[".kicad_pcb"]).hexdigest()!=source.saved.board_sha256:
+        raise ValueError("source changed while reading")
+    # An existing revision supplied explicitly by the caller is an independent
+    # competitor. No instructions, paths or trial kinds in a report can request it.
+    supplied = dict(id=None, kind="candidate")
+    if candidate is not None:
+        options = [*options, supplied]
+    candidate_files = None
     out.mkdir(mode=0o700, parents=True, exist_ok=False)
     rows = {}
     started = perf_counter()
@@ -211,12 +220,28 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
             info.update(native=value, status="checked" if value["eligible"] else "rejected")
 
     def prepare(i,item):
-        key = f"trial-{i:02d}" if i else "input"
+        nonlocal candidate_files
+        key = "candidate" if item is supplied else (f"trial-{i:02d}" if i else "input")
         child = out/key
         info = rows[key] = dict(id=item["id"], kind=item["kind"], status="pending")
         start = perf_counter()
         try:
-            if i:
+            if item is supplied:
+                if candidate.suffix!=".kicad_pcb":
+                    raise ValueError("provide a saved .kicad_pcb candidate")
+                raw = _files(candidate)
+                info["input_sha256"] = sha256(raw[".kicad_pcb"]).hexdigest()
+                if any(raw.get(s)!=original.get(s) for s in (".kicad_pro",".kicad_dru")):
+                    raise ValueError("candidate requires the same project and custom rule files")
+                other = Snapshot(candidate)
+                if other.saved.board_sha256!=info["input_sha256"] or _files(candidate)!=raw:
+                    raise ValueError("candidate changed while reading")
+                if assembly(other,protected)!=old:
+                    raise ValueError("candidate changed design, placement or protected geometry")
+                access_guard.require(other,intent,loads=loads)
+                _write(child,raw)
+                candidate_files = raw
+            elif i:
                 receipt = stage(source,report,item["id"],child)
                 save(child/"stage.json",receipt)
             else:
@@ -254,6 +279,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
     def check_files():
         if original!=_files(board):
             raise ValueError("source board or sidecar changed during review")
+        if candidate_files is not None and candidate_files!=_files(candidate):
+            raise ValueError("supplied candidate or sidecar changed during review")
         for key,name in boards.items():
             current = _files(out/name)
             if any(current.get(k)!=original.get(k) for k in (".kicad_pro",".kicad_dru")):
@@ -268,6 +295,8 @@ def run(board, report, loads, checks, out, *, ids=(), count=2, prefer="probe_W",
                            "Check switching, thermal and coupling risks separately."])
     if evidence := regeneration(source, rows):
         result["teardrops"] = evidence
+    if "candidate" in boards:
+        result["pending"].append("Inspect other copper in the supplied revision. Only declared loads are scored.")
     if len(boards)>1 and "input" in boards:
         manifest = dict(boards=boards, baseline="input", loads=loads, checks=checks, pitch_mm=pitch,
                         film=report["assumptions"].get("effective_film_W_m2K"), prefer=prefer)
@@ -334,6 +363,7 @@ def main():
     p.add_argument("--loads", required=True, type=Path)
     p.add_argument("--checks", type=Path)
     p.add_argument("--out", type=Path, required=True, help="new output directory")
+    p.add_argument("--candidate", type=Path, help="also check one saved copper revision with identical placement and rule files")
     group = p.add_mutually_exclusive_group()
     group.add_argument("--variant", action="append", help="ID from the saved report, repeat for multiple edits")
     group.add_argument("--count", type=int, default=2,
@@ -347,7 +377,8 @@ def main():
     try:
         result = run(args.board,read_json(args.report),read_json(args.loads),
                      read_json(args.checks) if args.checks else {},args.out,ids=args.variant,
-                     count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout,jobs=args.jobs)
+                     count=args.count,prefer=args.prefer,exe=args.kicad_cli,timeout=args.timeout,jobs=args.jobs,
+                     candidate=args.candidate)
     except RuleInputError as exc:
         print(json.dumps(exc.report(),allow_nan=False))
         return 1

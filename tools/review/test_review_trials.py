@@ -96,7 +96,7 @@ class TrialHost(unittest.TestCase):
         report["results"]["V"]["injection_A"]={"J1.1":.01,"J2.1":-.01}
         check(self.board,report,"terminal currents")
 
-    def execute(self, effect, *kinds, out=None, jobs=1):
+    def execute(self, effect, *kinds, out=None, jobs=1, candidate=None):
         """Drive the real host and let each case control only the native result."""
         def command(argv, *, cwd, **kwargs):
             self.assertEqual(argv[:3], [str(self.exe), "pcb", "drc"])
@@ -114,7 +114,83 @@ class TrialHost(unittest.TestCase):
 
         with patch.object(host.subprocess, "run", command):
             return host.run(self.board, self.report, LOADS, CHECKS, out or self.out,
-                            ids=[self.ids[k] for k in kinds], exe=self.exe, timeout=17, jobs=jobs)
+                            ids=[self.ids[k] for k in kinds], exe=self.exe, timeout=17, jobs=jobs,
+                            candidate=candidate)
+
+    def supplied(self):
+        path = self.folder / "my own idea.kicad_pcb"
+        path.write_text(BOARD.replace("width 0.2","width 1.5"), encoding="utf-8")
+        for suffix in (".kicad_pro", ".kicad_dru"):
+            path.with_suffix(suffix).write_bytes(self.board.with_suffix(suffix).read_bytes())
+        return path
+
+    def test_compare_external_idea_with_generated_copper(self):
+        path = self.supplied()
+        expected = host._files(path)
+        result = self.execute(lambda *_: None, "joint", jobs=2, candidate=path)
+        self.assertEqual(set(result["boards"]), {"input","trial-01","candidate"})
+        row = result["rows"]["candidate"]
+        self.assertIsNone(row["id"])
+        self.assertEqual(row["kind"], "candidate")
+        self.assertEqual(row["input_sha256"], host.sha256(expected[".kicad_pcb"]).hexdigest())
+        self.assertEqual(row["status"], "checked")
+        self.assertEqual(host._files(path), expected)
+        self.assertEqual(host._files(self.out/"candidate"/host.BOARD), expected)
+        self.assertFalse((self.out/"candidate"/"stage.json").exists())
+        self.assertIn("candidate", host.read_json(self.out/"comparison.json")["records"])
+
+    def test_candidate_stage_only_cannot_promote(self):
+        path = self.supplied()
+        with patch.object(host.subprocess, "run") as call, redirect_stdout(io.StringIO()) as buf, \
+             patch.object(sys, "argv", [str(SCRIPT), *self.args, "--candidate", str(path), "--next"]):
+            self.assertEqual(host.main(), 1)
+        call.assert_not_called()
+        card = json.loads(buf.getvalue())
+        self.assertIsNone(card["selected"])
+        self.assertEqual(card["trials"]["candidate"]["status"], "awaiting refill and checks")
+        self.assertIn("candidate", host.read_json(self.out/"pending.json")["boards"])
+        self.assertFalse((self.out/"comparison.json").exists())
+
+    def test_invalid_candidate_never_displaces_automatic_trial(self):
+        for i, (suffix, old, new) in enumerate([
+            (".kicad_pro", "{}", "{ }"), (".kicad_dru", "(version 1)", "(version 1)\n"),
+            (".kicad_pcb", "(width 0.3)", "(width 0.4)"),
+            (".kicad_pcb", "(at 11 0)", "(at 11.1 0)"),
+            (".kicad_pcb", "(size 1 1)", "(size 1 1.1)"),
+        ]):
+            path = self.supplied()
+            target = path.with_suffix(suffix)
+            target.write_bytes(target.read_bytes().replace(old.encode(), new.encode(), 1))
+            with self.subTest(change=old):
+                calls = []
+                result = self.execute(lambda folder, _: calls.append(folder.name),
+                                      "joint", candidate=path, out=self.out/str(i))
+                self.assertEqual(calls, ["input","trial-01"])
+                self.assertEqual(result["rows"]["candidate"]["status"], "failed")
+                self.assertEqual(set(result["boards"]), {"input","trial-01"})
+                self.assertIn(result["selected"], result["boards"])
+
+    def test_candidate_native_rejection_and_blocked_parent(self):
+        for key in ("candidate","input"):
+            def fail(folder, report):
+                if folder.name == key:
+                    report["unconnected_items"] = [{}]
+            result = self.execute(fail, "joint", candidate=self.supplied(), out=self.out/key)
+            self.assertEqual(result["rows"][key]["status"], "rejected")
+            self.assertNotIn("candidate", result["boards"])
+            if key == "input":
+                self.assertEqual(set(result["rows"]), {"input"})
+            else:
+                self.assertIn(result["selected"], {"input","trial-01"})
+
+    def test_changed_candidate_source_blocks_replay(self):
+        path = self.supplied()
+        def change(folder, report):
+            if folder.name=="candidate":
+                path.write_bytes(path.read_bytes()+b"\n")
+        with self.assertRaisesRegex(ValueError, "candidate or sidecar changed"):
+            self.execute(change, "joint", candidate=path)
+        self.assertFalse((self.out/"comparison.json").exists())
 
     def test_overlap_only_on_eligible_parent_and_same_decisions(self):
         from threading import Barrier

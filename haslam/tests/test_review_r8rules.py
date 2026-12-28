@@ -44,7 +44,10 @@ def test_project_and_rule_rejections(tmp_path, capsys):
             stage(prior, report, trial, tmp_path/"unsafe")
         assert not (tmp_path/"unsafe").exists()
         assert main([str(path),"--assist","--loads",str(loads)])==1
-        block=json.loads(capsys.readouterr().out)
+        response=capsys.readouterr()
+        block=json.loads(response.out)
+        if contents==RULE[:-1].encode():
+            assert "line 2" in block["reason"] and not response.err
         assert block["schema"]=="haslam.review.blocked/1" and block["file_type"]==suffix
         assert "trial" not in block and "assist" not in block
         saved=tmp_path/"blocked.json"

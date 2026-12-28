@@ -49,6 +49,11 @@ If a sense point shares a return, specify the two reference pads using
 the [sense check](checks.md). The comparison ranks the magnitude of
 `sense_V/NAME` and records the signed samples. You can prefer that axis.
 The decision card shows the signed change in microvolts between layouts.
+Read `signed_range_uV` for the range across all measured grids. For a
+second option, `magnitude_vs_primary` compares the two candidates
+directly. Both can improve on the parent and still overlap each other.
+For a declared sense pair the program also looks for an alternative
+that avoids an observed increase in offset while improving the main objective.
 A sign change between meshes leaves the comparison unresolved. An offset
 that changes sign between layouts calls for reviewing polarity, even if
 the magnitudes look similar.
@@ -125,11 +130,18 @@ python -I tools/review/review_trials.py board.kicad_pcb --report run.json --load
 ```
 
 By default this writes pending copies and returns 1 for missing checks.
+If you already have a different route, append
+`--candidate alternative/board.kicad_pcb` to compare it with the automatic
+trials. Supply a trusted copy with the same parts, placement, protected
+copper and byte-identical matching project and custom rule files. No
+extra model turn is needed. Inspect changes to other nets separately.
+For new placements, use the portfolio below.
+
 If the user allows local native verification and KiCad 10 is installed,
 add `--kicad-cli /absolute/path/to/kicad-cli` to that command. The host
 refills and checks copies of the parent and each trial. It compares the
 survivors and writes evidence under the output directory. If the native
-environment supports concurrent checks, `--jobs 2` overlaps the two
+environment supports concurrent checks, `--jobs 2` overlaps two
 trial checks after the parent passes. It uses more memory. Read
 `result.json` before acting on `selected`. Inspect ignored rules and
 warnings. Check `warning_delta_by_type` for new copper slivers or assembly

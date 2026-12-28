@@ -106,8 +106,16 @@ python -I tools/review/review_trials.py board.kicad_pcb --report run.json --load
 
 Omit `--kicad-cli` to stage only. Supply `--variant ID` once per selected
 edit to override the default two trials. Use a new output directory.
+If you already have a different copper layout for the **same placement**,
+append `--candidate alternative/board.kicad_pcb` to compare it alongside
+the proposals. Keep identical matching project and custom rule files with
+both boards. The host copies the candidate, checks assembly and protected
+copper, and gives it the same native checks and measurements. It never
+loads candidate paths from a report. Review undeclared nets separately.
+Use a portfolio for placement changes.
+
 With spare RAM and an editor that supports simultaneous jobs, add `--jobs 2`
-to check the two copies in parallel after the parent passes. The default
+to check two copies at a time after the parent passes. The default
 is one native process. Staging stays serial. Reports preserve request
 order and include separate staging, native and comparison timings.
 Exit 1 signals a pending, failed or unresolved check. Inspect

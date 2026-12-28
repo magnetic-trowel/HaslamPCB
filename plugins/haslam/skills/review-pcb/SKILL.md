@@ -69,6 +69,8 @@ for a finding. Keep field arrays out of chat.
 If authorized to edit, let the program construct exact geometry.
 Use [the edit loop](references/improve.md) to stage a separate copy, test
 the suggested ID, project a custom idea or branch to a different topology.
+Already have another route for the same placement? Include that board
+with the optional host's `--candidate` and compare it in the same run.
 Keep the last clean board. Refill and verify native rules, zero opens,
 mechanics, protected copper and assembly. Without those checks, label the
 result a proposal.
@@ -85,6 +87,7 @@ Wider switching copper can raise switching loss. Verify the relevant
 waveforms and parasitics before making an efficiency claim.
 Keep `withheld` choices available, with savings marked unresolved.
 For effects outside the screen, include `check_next` in deeper checks.
+For two sense options, read `magnitude_vs_primary` on the alternative.
 Check all required operating states before choosing. A return can cover
 the whole path without a connection to the intended reference.
 If the choice is close, run `haslam-review --portfolio portfolio.json --refine --next`

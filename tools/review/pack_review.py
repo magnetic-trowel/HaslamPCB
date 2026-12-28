@@ -59,6 +59,8 @@ These synthetic parser fixtures illustrate the math. They do not specify
 a manufacturable board. Use your own currents, returns, switching nodes,
 sensitive signals, connector constraints and real saved copper for a review.
 The [optional driver](tools/review/review_trials.py) stages separate copies.
+Use `--candidate alternative/board.kicad_pcb` to include an existing route
+with the same placement and identical project and custom rule files.
 With an explicitly supplied KiCad 10 CLI it can also run native checks.
 Before accepting edits, check the actual refill, connectivity, mechanical
 fit, assembly, board rules, circuit function and unmeasured risks.

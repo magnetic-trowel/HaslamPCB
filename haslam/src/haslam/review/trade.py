@@ -440,7 +440,7 @@ def alternative(result, *, pending=None):
     """Explain one measured trade without changing the recommendation or frontier.
 
     Offer an intermediate option when it improves the chosen axis and
-    removes a subset of the observed land or switch penalties without
+    removes a subset of the observed land, switch or sense penalties without
     introducing another. Show residual increases at full precision.
     """
     parent, best = result["baseline"], result["recommended"]
@@ -450,11 +450,16 @@ def alternative(result, *, pending=None):
     base, chosen = data[parent],data[best]
     physical = [k for k in base["samples"] if k.startswith(
         ("area_mm2/","plate_pF/","facing_mm2/","facing_pF/"))]
+    taps = [k for k in base["samples"] if k.startswith("sense_V/")]
+    measured = set(physical + taps)
     def penalties(row):
         if not (base["samples"].keys()<=row["samples"].keys() and
                 set(row["missing"])<=set(base["missing"])):
             return None
         values = [k for k in physical if interval(row,k)[1]>interval(base,k)[0]]
+        # An offset is a field reading. Never call an overlap a strict
+        # increase or use it to claim that an observed increase is gone.
+        values.extend(k for k in taps if direction(interval(row,k),interval(base,k))=="higher")
         if "land_warnings" in base["samples"]:
             values.extend("land/"+k for k in set(row["land_warnings"])-set(base["land_warnings"]))
         return sorted(values)
@@ -471,7 +476,10 @@ def alternative(result, *, pending=None):
         remaining = penalties(row)
         if remaining is None or not set(remaining)<set(costs):
             continue
-        if any(interval(row,m)[1]>interval(chosen,m)[1] for m in remaining if m in physical):
+        if any(m in taps and direction(interval(row,m),interval(base,m))=="overlap"
+               for m in set(costs)-set(remaining)):
+            continue
+        if any(interval(row,m)[1]>interval(chosen,m)[1] for m in remaining if m in measured):
             continue
         change = direction(interval(row,axis),old)
         if change=="lower":
@@ -487,11 +495,11 @@ def alternative(result, *, pending=None):
     key = min(distinct,key=lambda k:(interval(data[k],axis)[1],data[k]["samples"][axis][-1],k))
     result = dict(choice=key,avoids=sorted(set(costs)-set(options[key])),
                   readout=readout(dict(result,recommended=key)),
-                  scope="Improves the preferred axis vs input. Only observed switch area, plate estimates "
-                        "and new land warnings checked here. Inspect all other trade-offs.")
+                  scope="Improves the preferred axis vs input. Check other trade-offs beyond switch area, "
+                        "plate estimates, new land warnings and declared sense offsets.")
     if options[key]:
         result["remaining_vs_input"] = {
-            m:dict(delta=data[key]["samples"][m][-1]-base["samples"][m][-1]) if m in physical
+            m:dict(delta=data[key]["samples"][m][-1]-base["samples"][m][-1]) if m in measured
             else "new warning" for m in options[key]}
     return result
 
@@ -606,10 +614,13 @@ def decision(result, limit=0):
             offsets = []
             for tap, pair in record["sense"].items():
                 m = "sense_V/"+tap
-                offsets.append(dict(name=tap,**pair,
-                                    before_uV=fine(base["signed"][m][-1]*1e6),
-                                    after_uV=fine(record["signed"][m][-1]*1e6),
-                                    magnitude=changes[m]))
+                signed = record["signed"][m]
+                offset = dict(name=tap,**pair,before_uV=fine(base["signed"][m][-1]*1e6),
+                              after_uV=fine(signed[-1]*1e6),magnitude=changes[m],
+                              signed_range_uV=[fine(op(signed)*1e6) for op in (min,max)])
+                if name!=key:
+                    offset["magnitude_vs_primary"] = direction(interval(record,m),interval(records[key],m))
+                offsets.append(offset)
             show(row,"sense",offsets)
         show(row,"check_returns",sorted(record.get("return_concerns",{})))
         show(row,"check_facing",sorted(_faces(base,record),key=lambda f:f["change"]!="new"))
