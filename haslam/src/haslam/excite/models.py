@@ -168,10 +168,11 @@ def body_side(lib_id, fp=None):
     return None, ""
 
 
-def inductor_dcr(L, text, side=None, side_basis=""):
+def inductor_dcr(L, text, side=None, side_basis="", span=None):
     """The winding's DC resistance: dict(DCR, lo, hi, source, basis). A DCR written in the part's value or fields
     ("DCR 30mOhm") is the board's; else DCR_K L / a^2 (a prior with its 5-95 % range); else, without a body size,
-    the prior at a 4 mm body (the series tables' most common size) with the whole tables' range around it."""
+    the prior at a 4 mm body (the series tables' most common size) with the whole tables' range around it. span: (low, high)
+    of an inductance that is itself assumed: K and L are independent, so the logarithms of their ranges add as squares."""
     m = DCR_TEXT.search(text or "")
     if m:
         R = float(m.group(1)) * {"m": 1e-3, "u": 1e-6, "µ": 1e-6}.get((m.group(2) or "").lower(), 1.0)
@@ -186,10 +187,13 @@ def inductor_dcr(L, text, side=None, side_basis=""):
         maximum,_,_,src = model["DCR_max_ohm"]
         return dict(DCR=maximum,lo=maximum,hi=maximum,source="part_table",basis="Worst-case DCR only. "+src)
     k_lo, k, k_hi = DCR_K
+    wide = " with the range of the assumed inductance in it" if span else ""
+    if span:
+        k_lo, k_hi = (k * math.exp(s * math.hypot(math.log(e / k), math.log(x / L))) for s, e, x in ((-1, k_lo, span[0]), (1, k_hi, span[1])))
     if side:
         return dict(DCR=k * L / side ** 2, lo=k_lo * L / side ** 2, hi=k_hi * L / side ** 2, source="prior",
                     basis=f"DCR = K L / a^2 for {L * 1e6:.3g} uH and a {side:.3g} mm ({side_basis}); K {k_lo:.2g} .. "
-                          f"{k_hi:.2g} ohm mm^2/H from 375 power inductors' datasheets (haslam.excite.models.DCR_K); "
+                          f"{k_hi:.2g} ohm mm^2/H from 375 power inductors' datasheets (haslam.excite.models.DCR_K){wide}; "
                           f"state parts.<ref>.DCR_ohm")
     return dict(DCR=k * L / 16.0, lo=k_lo * L / 144.0, hi=k_hi * L / 5.0, source="prior",
                 basis=f"DCR = K L / a^2 for {L * 1e6:.3g} uH, body size unknown (a 4 mm typical, 2.2 .. 12 mm range); "
@@ -204,7 +208,22 @@ def inductance_questions(bd):
                  field=f"value field of {ref}", converter="converter" in why,
                  ask=f"What is the inductance of {ref}? {why[0].upper()}{why[1:]}, so {v * 1e6:g} uH is assumed; state it in the "
                      f"part's value field.")
-            for ref, why in sorted(bd.L_unstated.items())]
+            for ref, why in sorted(bd.L_unstated.items())] + unstated_questions(bd.unstated)
+
+
+def unstated_questions(unstated):
+    """The questions for the parts whose value field holds a part number or a body size instead of a value (ref -> the brief's
+    attrs['value_unstated']): one for all parts of one text, with what the evaluation takes meanwhile."""
+    out = {}
+    for ref, u in sorted(unstated.items()):
+        out.setdefault((u["quantity"], u["why"], u["value"]), (u, []))[1].append(ref)
+    return [dict(subject=", ".join(refs), name=u["quantity"], value=u["value"], lo=u["lo"], hi=u["hi"], unit=u["unit"], kind="unstated_value",
+                 basis=f"{u['why']}; {V.si(u['value'], u['unit'])} assumed, as boards fit in that body",
+                 field=[f"value field of {r}" for r in refs],
+                 ask=f"What is the {u['quantity']}{' at 100 MHz' * (u['quantity'] == 'impedance')} of {', '.join(refs)}? "
+                     f"{u['why'][0].upper()}{u['why'][1:]}, so {V.si(u['value'], u['unit'])} is assumed (boards fit {V.si(u['lo'], u['unit'])} "
+                     f"to {V.si(u['hi'], u['unit'])} in that body); state it in the value field.")
+            for u, refs in out.values()]
 
 
 def set_inductor_dcr(bd, ref, d):
@@ -247,6 +266,7 @@ class Board:
     part_kind: dict               # ref -> (kind, subtype, role)
     assumptions: list = field(default_factory=list)
     L_unstated: dict = field(default_factory=dict)  # inductor ref -> why its value field states no inductance
+    unstated: dict = field(default_factory=dict)    # ref -> the brief's attrs['value_unstated']: a part number in the value field
     ic_nodes: dict = field(default_factory=dict)   # ref -> {"g": node, rail: node}
     module_nodes: dict = field(default_factory=dict)  # ref -> {"g": node, rail: node}: a clocked module's inside
     radios: dict = field(default_factory=dict)     # ref -> kind: radios the operating facts name (haslam.excite.observe)
@@ -551,12 +571,20 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
 
     def tok(p):
         return f"{ref}.{p.number}"
+    said_by, unknown = (attrs or {}).get("value_stated"), (attrs or {}).get("value_unstated")
+    if unknown:
+        bd.unstated[ref] = unknown
+        bd.assumptions.append(f"{ref}: {unknown['why']}; {V.si(unknown['value'], unknown['unit'])} assumed "
+                              f"({V.si(unknown['lo'], unknown['unit'])} to {V.si(unknown['hi'], unknown['unit'])}); state it")
     if kind == "capacitor" and len(tw) == 2:
         from haslam.parts import board as records, library
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
         record = records.capacitor(text)
         C = V.capacitance(part.value)
         origin, curve_used = "board", False
+        if said_by:
+            C = said_by["value"]
+            bd.assumptions.append(f"{ref}: {C * 1e6:g} uF from its {said_by['where']}")
         if record:
             nominal = record["params"]["capacitance_uF"]["typ"] * 1e-6
             if C is None or part.value.upper() == record["mpn"].upper():
@@ -566,6 +594,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             elif not math.isclose(C, nominal):
                 bd.assumptions.append(f"{ref}: capacitance disagrees with {record['mpn']}, using board value without part curve")
                 record = None
+        if unknown:
+            C, origin = unknown["value"], "fallback"
         if not C or C < 0:              # unread, or no capacitance at all ('0pF': a placeholder)
             C = 100e-9
             origin = "fallback"
@@ -602,6 +632,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
                      nominal_source=origin, bias_curve=curve_used))
     elif kind == "resistor" and len(tw) == 2:
         R = said[0] if said else V.resistance(part.value)
+        if R is None and unknown:
+            R = unknown["value"]
         if R is None:
             R = 1e3
             two = V.e_ohms(part.value)[1]
@@ -622,12 +654,14 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             bd.assumptions.append(f"{ref}: fuse at {cls[0] * 1e3:.3g} mOhm cold resistance ({how})")
     elif kind == "inductor" and len(tw) == 2:
         text = part.text() if hasattr(part, "text") else f"{part.value} {part.lib_id}"
-        L, how = inductance_of(part.value, text)
+        L, how = (said_by["value"], said_by["where"]) if said_by else inductance_of(part.value, text)
         from .beliefs import lookup
         model = lookup(text)
-        if "L_H" in model and how!="value":
+        if "L_H" in model and how!="value" and not said_by:
             L,how = model["L_H"][0],"part_table"
-        if L is None:
+        if unknown and L is None:
+            L = unknown["value"]
+        elif L is None:
             # a part number for a value with no "R" code (XAL4020-222MEC) reads as nothing: the stand-in sets the
             # cell's ripple and so its peak current and AC losses, and was assumed without a word
             L = L_DEFAULT
@@ -645,7 +679,7 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             from haslam.intent.facts import interval
             said = tuple(max(x, R_MIN) for x in interval(field, f"facts.parts.{ref}.DCR_ohm"))
         d = dict(DCR=said[0], lo=said[1], hi=said[2], source="intent", basis=f"parts.{ref}.{key} (the intent file)") if said else \
-            inductor_dcr(L, text, side, sbasis)
+            inductor_dcr(L, text, side, sbasis, unknown and how == "" and (unknown["lo"], unknown["hi"]))
         bd.inductors[ref] = dict(d, L=L, nominal_source=how or "fallback")
         if d["source"]=="part_table":
             bd.assumptions.append(f"{ref}: winding {d['DCR']:.6g} ohm from {d['basis']}")
@@ -668,6 +702,8 @@ def _part(bd, ref, part, pins, kind, sub, role, rec, in_cell, attrs=None):
             elif two:
                 bd.assumptions.append(f"{ref}: impedance '{part.value}' unread ({two[0]:g} or {two[1]:g} ohm: the text does not say "
                                       f"which); {R100:g} ohm at 100 MHz assumed")
+            elif unknown:
+                R100 = unknown["value"]
         Lb = R100 / (2 * 3.14159 * 50e6)
         c.z(ref, a.net, b.net, _par(_rl(said[0] if said else FERRITE_R, Lb), _rl(R100, 0)), tok(a), tok(b), "FB",
             par=series_R((FERRITE_R,) * 3, "a ferrite bead (one class value, its spread not known)"))

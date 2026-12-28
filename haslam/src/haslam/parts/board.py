@@ -583,10 +583,19 @@ def _passive_names():
     return paths
 
 
+def _digit_numbers(groups):
+    """The numbers that neighbouring groups of digits can be together, of the length of an order number ('744 393 465 100 0805')."""
+    d = re.findall(r'\d+',groups)
+    return [n for i in range(len(d)) for j in range(i+1,min(len(d),i+6)+1) if len(n := ''.join(d[i:j]))>=8]
+
+
 @lru_cache(maxsize=4096)
 def passive_path(text):
     names = _passive_names()
-    matches = {names[w] for w in re.split(r'[\s:,;()]+', (text or '').upper()) if w in names}
+    words = re.split(r'[\s:,;()]+', (text or '').upper())
+    # a number of digits only has no punctuation to preserve: Wurth prints 744 393 465 100, boards write WE-744393465100 and WE_744393465100
+    words += [n for w in re.findall(r'(?<![0-9.])\d+(?:[ .\-]\d+)*(?![0-9.])', text or '') for n in _digit_numbers(w)]
+    matches = {names[w] for w in words if w in names}
     return matches.pop() if len(matches) == 1 else None
 
 

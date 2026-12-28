@@ -2245,7 +2245,7 @@ def crystals(b: _B) -> list:
             vals = [cap_class(b.nl.parts[c])[1] for c in loads]
             evs.append(ev('topology', f"load capacitors {', '.join(loads)} ({', '.join(V.si(v, 'F') for v in vals)})", MODERATE))
         fb = [p.ref for p in b.nl.pins(xn[0]) if b.k(p.ref) == 'resistor' and set(b.nl.parts[p.ref].nets) == set(xn[:2])]
-        f = V.frequency(part.value) or V.frequency(' '.join(str(v) for v in part.fields.values()))
+        f = V.frequency(part.value) or V.frequency(' '.join(str(v) for v in part.fields.values())) or (pr.attrs.get('value_unstated') or {}).get('value')
         cl_pf, cl_basis = crystal_load(part, [cap_class(b.nl.parts[c])[1] for c in per_side.get(xin[0], [])] if xin else [],
                                        [cap_class(b.nl.parts[c])[1] for c in per_side.get(xout[0], [])] if xout else [])
         st = _struct('crystal', f"xtal:{ref}", evs, conf_cap=pr.kind_confidence, prior=0.0,
@@ -2287,7 +2287,7 @@ def oscillators(b: _B) -> list:
         evs = [ev('topology', f"oscillator {ref} output {o.label} on '{b.short(o.net)}'", MODERATE)]
         if loads:
             evs.append(ev('topology', f"drives {', '.join(r for r, _ in loads[:3])}", MODERATE))
-        f = V.frequency(part.value) or V.frequency(' '.join(str(v) for v in part.fields.values()))
+        f = V.frequency(part.value) or V.frequency(' '.join(str(v) for v in part.fields.values())) or (pr.attrs.get('value_unstated') or {}).get('value')
         out.append(_struct('oscillator', f"osc:{ref}", evs, conf_cap=pr.kind_confidence, part=ref, out_net=o.net, out_pin=o.number,
                            loads=loads, series_r=series, f_Hz=f))
     return out

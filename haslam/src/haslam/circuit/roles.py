@@ -875,9 +875,13 @@ def classify_part(part: Part) -> tuple[str, str | None, float, list]:
     if pfx.startswith(('KIBUZZARD', 'LOGO', 'REF**', 'GRAPHIC', 'SIGN_', 'MOUSE')) and part.npads == 0:
         add('graphic', 3.0, ev('refdes', f"reference '{part.refdes}' with no pads", 3.0))
     lib = part.lib_id
+    # a bead or an inductor drawn on a resistor's or a capacitor's land pattern of its size: where the value field holds a part number of
+    # digits ('742792662', 'MFB-201209-0011PW'), no value speaks for a resistor (10k) or a capacitor (100nF), and the reference says what it is
+    borrowed = ('resistor', 'capacitor') if {'inductor', 'ferrite'} & set(PREFIX.get(pfx, {})) and \
+        re.search(r'\d{6}', re.sub(r'(?<=\d)[ .\-](?=\d)', '', part.value)) and V.resistance(part.value) is None and V.capacitance(part.value) is None else ()
     for k, w, r in LIB_RULES:
         m = r.search(lib)
-        if m:
+        if m and k not in borrowed:
             add(k, w, ev('lib_id', f"footprint '{lib}' ({m.group(0).strip(':_')})", w))
     if 'fuse' in sc and re.fullmatch(r'\s*(\d+(\.\d+)?|\.\d+)\s*m?A(\b.*)?|.*fuse.*', part.value, re.I):
         # a fuse on the footprint of another chip or diode package: its reference and its value (a current) say what it is
@@ -1275,6 +1279,7 @@ def infer_roles(nl: Netlist, inverting: bool = False) -> Roles:
                 roles.parts[ref].confidence = min(p, confidence(sevs, prior=0.0)) if sub else p
     _grounds(nl, roles)
     _unfilled_inductors(nl, roles)
+    _number_for_value(nl, roles)
     if inverting:
         _demote_inverter_outputs(nl, roles)
     _caps_index(nl, roles)
@@ -1661,6 +1666,43 @@ def _unfilled_inductors(nl: Netlist, roles: Roles):
             continue
         if inductance_of(part.value, part.text())[0] is None:
             pr.attrs['L_unstated'] = f"its value field says '{part.value}'" + (f" and it is a converter's inductor ({on})" if on else '')
+
+
+_QUANTITY = {'capacitor': ('capacitance', 'F'), 'resistor': ('resistance', 'ohm'), 'inductor': ('inductance', 'H'), 'ferrite': ('impedance', 'ohm'),
+             'crystal': ('frequency', 'Hz'), 'oscillator': ('frequency', 'Hz')}
+
+
+def _number_for_value(nl: Netlist, roles: Roles):
+    """The parts whose value field holds a part number of digits only ('742792625') or a body size ('1206') where a value belongs
+    (haslam.circuit.values.order_number). What another field states is their value (`attrs['value_stated']`), then what the parts library's
+    record of that number says (read by haslam.excite.models); else it is unknown: `attrs['value_unstated']` holds the values that boards fit in
+    such a body, assumed by the readers and asked for (haslam.circuit.resolve)."""
+    from haslam.excite.models import inductance_of
+    from haslam.parts.board import passive_path
+    for ref, part in nl.parts.items():
+        pr = roles.parts[ref]
+        if pr.kind not in _QUANTITY or part.dnp or len({p.net for p in part.active_pins()}) < 2:
+            continue
+        quantity, unit = _QUANTITY[pr.kind]
+        reader = 'inductance' if quantity == 'impedance' else quantity
+        if not V.order_number(part.value, reader):
+            continue
+        if quantity in ('capacitance', 'inductance'):
+            said = V.field_value(part.fields, quantity)
+            if said:
+                pr.attrs['value_stated'] = dict(quantity=quantity, value=said[0], where=said[1])
+                continue
+            if passive_path(part.text()) or quantity == 'inductance' and inductance_of(part.value, part.text())[0]:
+                continue
+        if quantity == 'resistance' and shunt_ohms(part.text()) is not None or \
+                quantity == 'frequency' and V.frequency(' '.join(str(v) for v in part.fields.values())):
+            continue
+        lo, typ, hi = V.class_value(quantity, part.lib_id)
+        t = nl.two_nets(part) if pr.kind == 'inductor' else None
+        on = t and (_on_switch_pin(nl, roles, t[0], t[1], ref) or _on_switch_pin(nl, roles, t[1], t[0], ref))
+        pr.attrs['value_unstated'] = dict(quantity=quantity, unit=unit, value=typ, lo=lo, hi=hi,
+                                          why=f"its value field says '{part.value}', a part number or a body size and no {quantity}"
+                                              + (f"; it is a converter's inductor ({on})" if on else ''))
 
 
 def _is_power_inductor(part: Part, pr: PartRole) -> tuple[bool, float | None]:

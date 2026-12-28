@@ -52,6 +52,7 @@ questions, facts key, F_SW_PRIOR, V_IN_RANGE, I_SHARE, VOLTS_FLOOR, VOLTS_SELV, 
 | a cell's t_sw | part table `t_i_s`, else the brief's class default for its switch kind (a gate driver with external FETs is a discrete bridge) within the evaluator's class range `excite.params.T_I` |
 | a power path's I | its pass elements' ratings and dissipation (`structures._path_current`) |
 | an inductor whose value field states none: "0nH", "0u" or "0H", or a 0 on a converter's switch pin (`roles._unfilled_inductors`) | a value coded in its part number, else the evaluator's 10 uH stand-in (`excite.models.L_DEFAULT`). `fact` is the part's value field, no facts key; the evaluation asks for it in `questions` (`unstated_inductance`). Elsewhere "0", "0R" or "0E" in an inductor's or a bead's position is a 0-ohm link, a resistor to every stage |
+| a part whose value field holds a part number of digits only (`742792625`) or a body size (`1206`) (`roles._number_for_value`) | the value another field states, else the parts library's record of the number, else the median that boards fit in that body, with their 5-95 % range (`circuit.values.CLASS_VALUES`, [component-priors](../../research/physics/component-priors.md#part-numbers-in-value-fields)). `fact` is the value field; one row and one question (`unstated_value`) for all parts of one text |
 
 ## Open questions
 
