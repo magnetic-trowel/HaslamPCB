@@ -839,7 +839,7 @@ def evaluate(path, pitch=0.25, window=None, nsub=2, b=None, brief=None, fills=No
             row["external_port"] = True
     result = dict(board=src_path, pitch=pitch, window=window, seconds=round(time.time() - t0, 1), seed=seed,
                 total=totals(tot, uncomputed),
-                ledger=ledger.rows(), questions=_questions(ledger, dcp),
+                ledger=ledger.rows(), questions=_questions(ledger, dcp) + M.inductance_questions(bd),
                 dc_open_rails=(getattr(dcp, "open_rails", None) or {}) if dcp else {},
                 rules=dict(source=rules["source"], files=[str(f) for f in rules["files"]]),
                 bands={k: v for k, v in bands.items()}, rings=rings,
