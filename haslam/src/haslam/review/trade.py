@@ -707,7 +707,8 @@ def table(result, limit=0):
                 row[label] = direction(interval(record,key),interval(base,key))
         row["worst_rails"] = sorted(m[7:] for m,x in values.items()
                                     if m.startswith("drop_V/") and x[-1]==values["max_drop_V"][-1])
-        for prefix,label in (("area_mm2/","switch_mm2"),("plate_pF/","plate_pF")):
+        for prefix,label in (("area_mm2/","switch_mm2"),("plate_pF/","plate_pF"),
+                             ("drive_area_mm2/","drive_area_mm2")):
             by_net = {k[len(prefix):]:rounded(v[-1]) for k,v in values.items() if k.startswith(prefix)}
             if by_net:
                 row[label] = by_net

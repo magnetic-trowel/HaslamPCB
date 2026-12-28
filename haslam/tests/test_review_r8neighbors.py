@@ -118,6 +118,8 @@ def test_receiver_declared_first_and_only_unpaired_drives_flagged(tmp_path,capsy
         actual = 2*10*1.72e-5*1e3/(.5*.035)
         assert item["before"]==item["after"]==pytest.approx(actual,rel=1e-5)
         assert summary["rows"]["old"]["drive_mohm"][loop]==pytest.approx(actual,rel=1e-5)
+        assert summary["rows"]["old"]["drive_area_mm2"][loop]==pytest.approx(33)
+        assert summary["rows"]["new"]["drive_area_mm2"][loop]==pytest.approx(33)
     old = dict(observed=["G","P"],contacts={"B":[f"R{i}.1" for i in range(4)]},named=["B"],faces=[])
     new = dict(old,faces=[dict(net=n,layer="F",neighbor=d,opposite="B",mm2=mm2)
                         for n,d,mm2 in (("A","P",20.),("B","P",.01),("B","G",1.))])

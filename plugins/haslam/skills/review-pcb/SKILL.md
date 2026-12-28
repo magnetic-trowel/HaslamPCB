@@ -20,6 +20,9 @@ returns, switching nodes and sensitive signals. Check locks and mating
 constraints with `--inspect --actions`. For placement or unrouted designs,
 use [placement and layout](references/layout.md).
 
+If an independent netlist is available, [compare its pin groups and parts](references/checks.md)
+before optimizing. A board can pass connectivity while missing a symbol pin.
+
 Ask once for consequential missing requirements. Label assumptions. Per
 simultaneous state write `loads.json` using board terminal names. Positive
 amperes enter copper, negative leave. Balance each net, including returns.
@@ -80,6 +83,8 @@ worst drop, individual rails, return coverage, loop and coupling changes.
 Start with `--report comparison.json --next` for one measured choice,
 its costs and a contrasting option when available. Use `--summary --limit 0`
 on that report for every measured layout or `--actions` for the rationale.
+When budgets allow more than two switch options, compare `drive_area_mm2`
+and `drive_mohm` there. Equal switch surfaces can hide very different loops.
 Inspect `check_facing` for switching copper over a new or more exposed
 victim. Equal overlap totals can hide a shift from a shield to a sensor.
 Use `check_neighbors` to see where supply or reference overlap changed.

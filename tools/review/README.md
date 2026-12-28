@@ -62,6 +62,16 @@ license text. Preserve applicable licenses when redistributing dependencies.
 
 ## Start with one decision
 
+Compare the board with a separate netlist before editing when one is
+available. The optional [source checker](review_source.py) uses the same
+installed wheel and accepts KiCad XML and S-expression netlist exports
+or a reference board's `--netlist` JSON. See the
+[input guide](../../plugins/haslam/skills/review-pcb/references/checks.md).
+
+```sh
+python -I tools/review/review_source.py board.kicad_pcb source.xml
+```
+
 Keep the project and any custom rules next to the input board. Run
 `haslam-review board.kicad_pcb --netlist` to recover terminal names.
 Add known loads and [circuit intent](../../plugins/haslam/skills/review-pcb/references/checks.md).
@@ -93,6 +103,8 @@ or plate estimate by opposing net. Review what that net does in the circuit.
 a driven supply or return. Version 0.5.11 subtracts drill bores from the
 union of the saved copper for surface and reference projections. Check
 the receiver and return path even if those projections hardly changed.
+With 0.5.12, `--report comparison.json --summary --limit 0` includes
+`drive_area_mm2` and `drive_mohm` together for measured loops.
 If the sample ranges of a contrasting choice overlap the input, the short
 decision can show it as `withheld` with both ranges.
 

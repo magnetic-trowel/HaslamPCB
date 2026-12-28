@@ -40,6 +40,7 @@ review environment you can test the installation with
 
 ## Try two power paths
 
+    python -I tools/review/review_source.py example/input.kicad_pcb example/circuit.net
     haslam-review example/input.kicad_pcb --loads example/loads.json --checks example/checks.json --refine --pitch 0.25 --edit example/idea.json --assist > run.json
     haslam-review --report run.json --next
     haslam-review --report run.json --variant all
@@ -59,7 +60,9 @@ These synthetic parser fixtures illustrate the math. They do not specify
 a manufacturable board. Use your own currents, returns, switching nodes,
 sensitive signals, connector constraints and real saved copper for a review.
 The [optional driver](tools/review/review_trials.py) stages separate copies.
-Use `--count 3` to include a smaller switch pour when offered. Review any
+Use `--count 3` to include a smaller switch pour when offered. Read
+`--report comparison.json --summary --limit 0` to compare every option,
+including drive loop area and resistance where measured. Review any
 `check_facing` and `check_neighbors` changes against the circuit and
 return paths. A drive loop alone cannot establish feedback pickup.
 Use `--candidate alternative/board.kicad_pcb` to include an existing route
@@ -67,6 +70,15 @@ with the same placement and identical project and custom rule files.
 With an explicitly supplied KiCad 10 CLI it can also run native checks.
 Before accepting edits, check the actual refill, connectivity, mechanical
 fit, assembly, board rules, circuit function and unmeasured risks.
+
+## Compare to the source
+
+If you have a separate KiCad XML or .net export, compare it before
+optimizing. Run `python -I tools/review/review_source.py board.kicad_pcb circuit.xml`.
+The helper can also read an independent `haslam-review --netlist` JSON.
+It prints differences and returns 1 for findings. Inspect changed labels,
+connector footprints and missing or extra assignments. A netlist check
+does not establish physical continuity.
 """
 
 
@@ -96,12 +108,20 @@ def package(wheel, target):
              "START.md":START.format(wheel=wheel.name).encode()}
     for rel in [SKILL/"SKILL.md", *sorted((ROOT/SKILL/"references").glob("*.md")),
                 Path("tools/review/smoke_install.py"),
+                Path("tools/review/review_source.py"),Path("tools/review/test_review_source.py"),
                 Path("tools/review/review_trials.py"),Path("tools/review/test_review_trials.py"),
                 Path("LICENSE"),Path("LICENSES/CC-BY-4.0.txt")]:
         path=(ROOT/rel).resolve()
         entries[path.relative_to(ROOT).as_posix()]=path.read_text(encoding="utf-8").encode()
     parent=example.BOARD.format(tracks=example.TRACKS)
     entries["example/input.kicad_pcb"]=parent.encode()
+    entries["example/circuit.net"]=b"""(export
+ (components
+  (comp (ref J1)(value Supply)(footprint Terminal))
+  (comp (ref U1)(value Load)(footprint Terminal)))
+ (nets (net (name VIN)(node(ref J1)(pin 1))(node(ref U1)(pin 1)))
+       (net (name GND)(node(ref J1)(pin 2))(node(ref U1)(pin 2)))))
+"""
     entries["example/wider.kicad_pcb"]=parent.replace("(width 0.2)","(width 0.4)").encode()
     for name,value in {
         "checks":example.CHECKS,"loads":example.LOADS,"idea":{"tracks":{example.VIN_ID:.4}},

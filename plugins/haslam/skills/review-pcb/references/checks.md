@@ -92,3 +92,31 @@ drive_area_mm2, drive_resistance_ohm, mutual_nH, shared_ohm, magnetic_V
 and shared_V. Return checks support uncovered_mm. A variant with an empty
 dominated_by list remains a candidate within its group. Mesh samples do
 not bound model error. Retain benefits and costs outside the chosen axes.
+
+## Compare a complete source netlist
+
+With the installed wheel and the kit's helper, run from the kit root.
+
+```sh
+python -I tools/review/review_source.py board.kicad_pcb source.xml
+```
+
+Supply a separate KiCad XML or S-expression netlist export, or a trusted
+`--netlist` JSON from a reference design. No editor is needed to read those
+files. A raw schematic needs a netlist export first. For a few known pins
+use `parts` above. Do not derive the expected signals from the board being
+checked.
+
+The helper returns 0 for no differences, 1 for findings and 2 for bad
+inputs. `--limit 0` shows every difference. A source warning or a repeated
+mechanical ID is advisory. Check `groups_match` for terminal group
+membership and `assignments_match` for membership with identical labels.
+The checker also flags an exact self-export by its board digest. A different
+digest alone cannot establish independence. Compare names as well as pin
+groups. A signal can have an equivalent group under a generated name or
+the wrong supply name. Check the schematic revision, connector pitch and
+any unassigned numbered pads. Never assign a mounting tab to ground just
+because the footprint has fewer numbered pins than the symbol.
+The JSON format lacks footprint IDs. The helper compares the supplied
+assignments, values and available IDs. It cannot check pin functions,
+signals absent from both inputs, actual currents, copper continuity or fit.
